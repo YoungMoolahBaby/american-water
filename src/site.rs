@@ -313,7 +313,7 @@ fn render_scorecard_section(
         }
         out.push_str("</div>");
     }
-    out.push_str("<div class=\"bench-item bench-future\"><strong>Next peers</strong><span>Schema supports adding cold-climate freshwater leaders (Netherlands, Denmark, Switzerland, Tokyo) directly in <code>data/scorecard.toml</code>.</span></div>");
+    out.push_str("<div class=\"bench-item bench-future\"><strong>Extensible</strong><span>Add more global leaders (e.g. Switzerland, Tokyo, Vienna) directly in <code>data/scorecard.toml</code> — tables and governance views update automatically.</span></div>");
     out.push_str("</div></div>\n");
 
     // Filter toolbar

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 Layer 3 showed that smaller Minnesota groundwater cities pay **$1,747–$4,840/person** for single-hazard treatment plants while St. Paul's regional plant runs **$556/person**. This page maps who legally owns each piece of the system, where the capital money actually comes from, and where water problems fall between agencies.
 
-**10 Minnesota bodies/actor groups mapped (vs. Israel and Singapore), 9 funding streams tracked, 7 structural seams identified.**
+**10 Minnesota bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 9 funding streams tracked, 7 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -22,7 +22,7 @@ Three accounting rules keep this table honest:
 | *Separate:* Recurring watershed & source protection (Clean Water Fund) | $152M/yr | **No** — lakes, farms, monitoring & source protection | State Legacy 3/8% sales tax |
 | *Separate:* Finite one-time infrastructure pots (LSLR, 3M settlement, IIJA EC) | $1,287M–$1,412M total | **Temporary** — expires or restricted by geography | State GF/bonds, federal IIJA, 3M settlement |
 
-## Who owns what: Minnesota vs. Israel and Singapore
+## Who owns what: Minnesota vs. Israel, Singapore, Netherlands, and Denmark
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
@@ -39,6 +39,9 @@ Three accounting rules keep this table honest:
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national water tariffs that recover full infrastructure cost across 56 municipal water corporations. | Still faces local municipal distribution-loss variation and relies on coastal Mediterranean desalination access that landlocked Minnesota does not have. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipes supplying local corporations. | Operates bulk supply rather than local household service lines, though its unified grid prevents small towns from each building isolated treatment plants. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board (since 2001) running the entire water loop—catchments, drinking-water treatment, 100% piped distribution, used-water collection, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine and no agricultural watershed politics, so its reuse/desalination mix does not copy straight onto Minnesota. |
+| Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional monopolies (consolidated from >200 utilities since 1950) supplying 18.05 million residents through 121,565 km of chlorine-free pipes, funding €899M/yr in capital investment from full-cost water tariffs (~€2.17/m³). | Do not directly regulate upstream farm fertilizer, pesticide, or industrial PFAS discharges—so Dutch utilities still depend on national and EU source-protection enforcement to avoid escalating treatment costs. |
+| Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% of statutory measurements met in 2025), supply security, and asset resilience across all 10 regional utilities. | Cannot directly remediate private indoor lead plumbing inside older buildings or unilaterally restrict upstream transboundary river pollution entering from outside the Netherlands. |
+| Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized municipal and cooperative waterworks supplying ~99% minimally treated groundwater, paired with national GEUS aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax (6.85% average loss). | Heavy reliance on untreated groundwater makes Danish utilities acutely vulnerable to legacy agricultural pesticides and nitrate, forcing stricter land-use protection zones around wellfields. |
 
 ## Funding streams
 
@@ -185,6 +188,18 @@ Three accounting rules keep this table honest:
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
   - Owns: Single national statutory board (since 2001) running the entire water loop—catchments, drinking-water treatment, 100% piped distribution, used-water collection, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine and no agricultural watershed politics, so its reuse/desalination mix does not copy straight onto Minnesota. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
+
+**10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands
+  - Owns: Ten publicly owned regional monopolies (consolidated from >200 utilities since 1950) supplying 18.05 million residents through 121,565 km of chlorine-free pipes, funding €899M/yr in capital investment from full-cost water tariffs (~€2.17/m³).
+  - Limit: Do not directly regulate upstream farm fertilizer, pesticide, or industrial PFAS discharges—so Dutch utilities still depend on national and EU source-protection enforcement to avoid escalating treatment costs. [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
+
+**Human Environment and Transport Inspectorate (ILT, Netherlands)** (`nl_ilt`) — Netherlands
+  - Owns: National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% of statutory measurements met in 2025), supply security, and asset resilience across all 10 regional utilities.
+  - Limit: Cannot directly remediate private indoor lead plumbing inside older buildings or unilaterally restrict upstream transboundary river pollution entering from outside the Netherlands. [source](https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025)
+
+**Danish Waterworks & National Groundwater Framework (DANVA / GEUS)** (`dk_waterworks_framework`) — Denmark
+  - Owns: Decentralized municipal and cooperative waterworks supplying ~99% minimally treated groundwater, paired with national GEUS aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax (6.85% average loss).
+  - Limit: Heavy reliance on untreated groundwater makes Danish utilities acutely vulnerable to legacy agricultural pesticides and nitrate, forcing stricter land-use protection zones around wellfields. [source](https://www.danva.dk/vandital)
 
 **Drinking Water State Revolving Fund (DWSRF)** (`dwsrf_loans`)
   - pipes & plants · revolving loan (repaid) · recurring / yr · $64M/yr

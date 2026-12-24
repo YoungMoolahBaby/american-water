@@ -8,41 +8,41 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 ## Safe to drink
 
-| Measure | Minnesota | Israel | Singapore | Target | Status |
-|---|---|---|---|---|---|
-| Public water systems meeting every federal health standard | 99.1% (2025) | 99.5% (2024) | 100% (2025) | 100% | **behind** by 0.9% |
-| Lead service lines still in the ground | 100,000 lines (2026) | n/a | n/a | 0 lines | **behind** by 100,000 lines |
-| People on public water with manganese above the infant guidance (100 µg/L) | 10% (2026) | n/a | n/a | 0% | **behind** by 10% |
-| People drinking from a private well | 1,200,000 people (2024) | n/a | 0 people (2025) | none yet | no target yet |
-| Private wells above the nitrate limit (10 mg/L) | no number | n/a | n/a | 0% | **not measured** |
-| New private wells above the arsenic limit (10 µg/L) | 11% (2020) | n/a | n/a | none yet | no target yet |
-| People served by water systems that tested above the federal PFAS limits | 264,871 people (2026) | n/a | n/a | 0 people | **behind** by 264,871 people |
+| Measure | Minnesota | Israel | Singapore | Netherlands | Denmark | Target | Status |
+|---|---|---|---|---|---|---|---|
+| Public water systems meeting every federal health standard | 99.1% (2025) | 99.5% (2024) | 100% (2025) | 99.8% (2025) | 99.5% (2025) | 100% | **behind** by 0.9% |
+| Lead service lines still in the ground | 100,000 lines (2026) | n/a | n/a | n/a | n/a | 0 lines | **behind** by 100,000 lines |
+| People on public water with manganese above the infant guidance (100 µg/L) | 10% (2026) | n/a | n/a | n/a | n/a | 0% | **behind** by 10% |
+| People drinking from a private well | 1,200,000 people (2024) | n/a | 0 people (2025) | n/a | n/a | none yet | no target yet |
+| Private wells above the nitrate limit (10 mg/L) | no number | n/a | n/a | n/a | n/a | 0% | **not measured** |
+| New private wells above the arsenic limit (10 µg/L) | 11% (2020) | n/a | n/a | n/a | n/a | none yet | no target yet |
+| People served by water systems that tested above the federal PFAS limits | 264,871 people (2026) | n/a | n/a | n/a | n/a | 0 people | **behind** by 264,871 people |
 
 ## Rivers, lakes and groundwater
 
-| Measure | Minnesota | Israel | Singapore | Target | Status |
-|---|---|---|---|---|---|
-| Assessed water bodies that fail at least one standard | 56% (2025) | n/a | n/a | 0% | **behind** by 56% |
-| Waters impaired by salt (chloride) | 69 waters (2026) | n/a | n/a | 0 waters | **behind** by 69 waters |
-| Supply that does not depend on the weather | no number | 43.6% (2024) | 65% (2017) | none yet | **not measured** |
+| Measure | Minnesota | Israel | Singapore | Netherlands | Denmark | Target | Status |
+|---|---|---|---|---|---|---|---|
+| Assessed water bodies that fail at least one standard | 56% (2025) | n/a | n/a | n/a | n/a | 0% | **behind** by 56% |
+| Waters impaired by salt (chloride) | 69 waters (2026) | n/a | n/a | n/a | n/a | 0 waters | **behind** by 69 waters |
+| Supply that does not depend on the weather | no number | 43.6% (2024) | 65% (2017) | n/a | n/a | none yet | **not measured** |
 
 ## Using it well
 
-| Measure | Minnesota | Israel | Singapore | Target | Status |
-|---|---|---|---|---|---|
-| Treated water lost between the plant and the customer | 6.6% (2020) | 6% (2021) | 7.2% (2025) | 7.2% | at level |
-| Large utilities that keep water loss under 10% | 61% (2020) | n/a | n/a | 100% | **behind** by 39% |
-| Treated wastewater that is used again | no number | 87% (2021) | 40% (2017) | 87% | **not measured** |
-| Water used at home, per person per day | 208 L (2018) | 152 L (2020) | 141 L (2025) | 141 L | **behind** by 67 L |
+| Measure | Minnesota | Israel | Singapore | Netherlands | Denmark | Target | Status |
+|---|---|---|---|---|---|---|---|
+| Treated water lost between the plant and the customer | 6.6% (2020) | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 7.2% | at level |
+| Large utilities that keep water loss under 10% | 61% (2020) | n/a | n/a | n/a | n/a | 100% | **behind** by 39% |
+| Treated wastewater that is used again | no number | 87% (2021) | 40% (2017) | n/a | n/a | 87% | **not measured** |
+| Water used at home, per person per day | 208 L (2018) | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 141 L | **behind** by 67 L |
 
 ## Running the system
 
-| Measure | Minnesota | Israel | Singapore | Target | Status |
-|---|---|---|---|---|---|
-| State and regional bodies that share responsibility for water | 7 agencies (2026) | 1 agency (2007) | 1 agency (2025) | 1 agency | **behind** by 6 agencies |
-| Separate public water systems | 6,582 systems (2025) | 56 systems (2021) | 1 system (2025) | none yet | no target yet |
-| Water systems hit in the July 2026 cyberattack | 36 systems (2026) | n/a | n/a | 0 systems | **behind** by 36 systems |
-| Drinking water and wastewater work needed over 20 years | $16.9 bn (2022) | n/a | n/a | none yet | no target yet |
+| Measure | Minnesota | Israel | Singapore | Netherlands | Denmark | Target | Status |
+|---|---|---|---|---|---|---|---|
+| State and regional bodies that share responsibility for water | 7 agencies (2026) | 1 agency (2007) | 1 agency (2025) | n/a | n/a | 1 agency | **behind** by 6 agencies |
+| Separate public water systems | 6,582 systems (2025) | 56 systems (2021) | 1 system (2025) | 10 systems (2024) | 2,300 systems (2025) | none yet | no target yet |
+| Water systems hit in the July 2026 cyberattack | 36 systems (2026) | n/a | n/a | n/a | n/a | 0 systems | **behind** by 36 systems |
+| Drinking water and wastewater work needed over 20 years | $16.9 bn (2022) | n/a | n/a | n/a | n/a | none yet | no target yet |
 
 ## Notes and sources
 
@@ -52,6 +52,8 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Minnesota: 99.1 (range 97.5 to 99.4), confidence high. MDH's 2025 annual report says 'more than 99%' of all 6,582 public systems met federal health standards: 97.5% of the 965 community systems where people live (low end) and 99.4% of the 5,617 noncommunity systems (high end), or 99.1% combined. Among community systems, 17 exceeded radionuclide limits (98,251 people), 6 arsenic (711) and 4 disinfection byproducts (4,889), plus 23 copper (87,516) and 7 lead (28,277) action-level exceedances. [source](https://www2cdn.web.health.state.mn.us/communities/environment/water/docs/report2025.pdf)
   - Israel: 99.5, confidence high. A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard (0.5% exceeded), from Ministry of Health data via the Central Bureau of Statistics. Chemical tests are not in this table. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf)
   - Singapore: 100, confidence high. A different measure: share of water tests that meet World Health Organization guidelines. 100% every year for ten years. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
+  - Netherlands: 99.8 (range 99.8 to 99.9), confidence high. A different measure: share of statutory drinking-water measurements meeting Dutch Drinking Water Decree limits (99.83% in 2025, 99.84% in 2024, 99.9% in 2023), distributed without residual chlorine. ILT warns raw-source pressure from PFAS and farm runoff is rising. [source](https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025)
+  - Denmark: 99.5, confidence medium. A different measure: share of accredited microbiological drinking-water samples meeting Danish quality requirements in DANVA's Vand i tal 2026 (2025 data); Denmark supplies ~99% groundwater with minimal or no chlorination. [source](https://www.danva.dk/vandital)
 
 **Lead service lines still in the ground** (`lead_lines`)
   - At $15,000 a line the state prices the job at $1.5 billion. So far $527 million is committed (state $258 million, federal $269 million). In 2026 cities asked for $376 million and the state had to cap it at $229 million. St. Paul alone has about 17,000.
@@ -104,6 +106,8 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Minnesota: 6.6 (range 6.6 to 11), confidence medium. All the water of the 236 large utilities with believable data, taken together. It was 8.9% in 2017. Not the whole state: 106 other large utilities did not report believable data, and small utilities lose about 11%. [source](https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/statewide-report.pdf)
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% on average in the ordinary water corporations, 18% in the 13 weak ones. No single national figure given. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network: 7.2% in 2023, 7.1% in 2024, 7.2% in 2025. The older measure was 5.0% to 5.6% in 2016 to 2019. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
+  - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water from Vewin's Kerngegevens Drinkwater 2025: 75 million m³ out of 1,160 million m³ produced in 2024 (6.5%, provisional; 77 of 1,158 million m³ or 6.6% in 2023). Includes physical leaks, main flushing, firefighting, and meter error across 121,565 km of pipes. [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
+  - Denmark: 6.9 (range 6.8 to 7.5), confidence medium. DANVA Vand i tal 2026 (2025 data) reports 6.85% average distribution water loss across reporting utilities (down from ~7.5% in 2024). Denmark levies a penalty tax on utilities exceeding 10% water loss, keeping national losses well below the ~20% European average. [source](https://www.danva.dk/vandital)
 
 **Large utilities that keep water loss under 10%** (`loss_goal_met`)
   - The total looks good because the biggest utilities are tight. This row shows the tail: 143 of 236 met the goal, so about 4 in 10 did not.
@@ -123,6 +127,8 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Minnesota: 208 (range 197 to 208), confidence medium. 52 gallons in 2017, measured over 3.4 million people (the low end), then 55 in 2018. It rose again in 2020 with people at home; the 2020 report shows only an unlabeled chart. [source](https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/2018-water-conservation-report.pdf)
   - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day), reported by the Jerusalem Institute for Policy Research from Israel Central Bureau of Statistics household data. Broader municipal use including public and commercial water was 79.9 m³ per person (218 L/day) in 2024. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
+  - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS Watergebruik Thuis 2025 household survey recorded 123 L/person/day (down from 128 L in 2021). Low end (117 L) is 2024 household utility sales on Vewin's Drinkwaterdashboard. National target is 100 L/day by 2035. [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
+  - Denmark: 97 (range 97 to 108), confidence medium. DANVA Vand i tal 2026 (2025 data) reports a record-low 97 L/person/day at home, driven by universal metering, water-saving fixtures, and volumetric water pricing (Statistics Denmark broader series ranges up to ~108 L depending on year and method). [source](https://www.danva.dk/vandital)
 
 **State and regional bodies that share responsibility for water** (`state_agencies`)
   - Minnesota: Health (drinking water), Pollution Control (pollution), Natural Resources (quantity), Agriculture (fertilizer and pesticide), Board of Water and Soil Resources (land), Public Facilities Authority (money), Met Council (Twin Cities). A 2019 legislative subcommittee said this 'may be standing in the way of achieving clean water goals'; a 2021 draft floated one Department of Water Resources.
@@ -136,6 +142,8 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Minnesota: 6,582, confidence high. [source](https://www2cdn.web.health.state.mn.us/communities/environment/water/docs/report2025.pdf)
   - Israel: 56, confidence medium. A different measure: city water and sewage corporations, all under one national regulator. The plan was to merge them down to 30. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 1, confidence high. PUB operates Singapore's single piped drinking water network, serving 100% of the population. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
+  - Netherlands: 10, confidence high. Consolidated from over 200 local utilities in 1950 down to 10 publicly owned regional drinking water companies serving 18.05 million residents (Vewin Kerngegevens 2025, p. 3 & 11) — achieving regional scale while keeping public ownership. [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
+  - Denmark: 2,300 (range 2,300 to 2,600), confidence medium. Honest contrast: Denmark keeps ~2,300–2,600 decentralized local waterworks (including cooperative rural plants) alongside ~78 larger regulated municipal utilities — showing low leaks and 97 L/day use are achievable even without full consolidation when paired with a >10% water-loss penalty tax and national groundwater mapping. [source](https://www.danva.dk/vandital)
 
 **Water systems hit in the July 2026 cyberattack** (`cyber_systems_hit`)
   - Attackers reached control equipment; one city's well was switched off. One city said the affected equipment was connected by cellular. The water stayed safe to drink. How they got in has not been published.

@@ -129,6 +129,33 @@ owns = "Single national statutory board (since 2001) running the entire water lo
 cannot_do = "Operates in a dense island city-state with sea outfall for brine and no agricultural watershed politics, so its reuse/desalination mix does not copy straight onto Minnesota."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
+[[body]]
+id = "nl_drinking_water_companies"
+jurisdiction = "netherlands"
+name = "10 Dutch Public Regional Drinking Water Companies (Vewin)"
+role = "operator"
+owns = "Ten publicly owned regional monopolies (consolidated from >200 utilities since 1950) supplying 18.05 million residents through 121,565 km of chlorine-free pipes, funding €899M/yr in capital investment from full-cost water tariffs (~€2.17/m³)."
+cannot_do = "Do not directly regulate upstream farm fertilizer, pesticide, or industrial PFAS discharges—so Dutch utilities still depend on national and EU source-protection enforcement to avoid escalating treatment costs."
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+
+[[body]]
+id = "nl_ilt"
+jurisdiction = "netherlands"
+name = "Human Environment and Transport Inspectorate (ILT, Netherlands)"
+role = "regulator"
+owns = "National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% of statutory measurements met in 2025), supply security, and asset resilience across all 10 regional utilities."
+cannot_do = "Cannot directly remediate private indoor lead plumbing inside older buildings or unilaterally restrict upstream transboundary river pollution entering from outside the Netherlands."
+source = "https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025"
+
+[[body]]
+id = "dk_waterworks_framework"
+jurisdiction = "denmark"
+name = "Danish Waterworks & National Groundwater Framework (DANVA / GEUS)"
+role = "operator"
+owns = "Decentralized municipal and cooperative waterworks supplying ~99% minimally treated groundwater, paired with national GEUS aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax (6.85% average loss)."
+cannot_do = "Heavy reliance on untreated groundwater makes Danish utilities acutely vulnerable to legacy agricultural pesticides and nitrate, forcing stricter land-use protection zones around wellfields."
+source = "https://www.danva.dk/vandital"
+
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]

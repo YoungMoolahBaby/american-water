@@ -30,6 +30,16 @@ id = "singapore"
 name = "Singapore"
 context = "Island city-state; benchmark for one full-loop agency (PUB), 100% WHO tap compliance, and low home water use."
 
+[[benchmark]]
+id = "netherlands"
+name = "Netherlands"
+context = "Cold-climate river and groundwater leader; 10 consolidated public regional utilities, chlorine-free distribution, 6.5% unbilled water, and 99.8% tap compliance."
+
+[[benchmark]]
+id = "denmark"
+name = "Denmark"
+context = "Cold-climate ~99% groundwater leader; 97 L/day home use and 6.9% leaks enforced by a >10% water-loss penalty tax."
+
 # ---------------------------------------------------------------- Safe to drink
 
 [[metric]]
@@ -67,6 +77,22 @@ year = 2025
 conf = "high"
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 note = "A different measure: share of water tests that meet World Health Organization guidelines. 100% every year for ten years."
+[metric.benchmarks.netherlands]
+value = 99.8
+low = 99.8
+high = 99.9
+year = 2025
+conf = "high"
+source = "https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025"
+note = "A different measure: share of statutory drinking-water measurements meeting Dutch Drinking Water Decree limits (99.83% in 2025, 99.84% in 2024, 99.9% in 2023), distributed without residual chlorine. ILT warns raw-source pressure from PFAS and farm runoff is rising."
+[metric.benchmarks.denmark]
+value = 99.5
+low = 99.5
+high = 99.5
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "A different measure: share of accredited microbiological drinking-water samples meeting Danish quality requirements in DANVA's Vand i tal 2026 (2025 data); Denmark supplies ~99% groundwater with minimal or no chlorination."
 
 [[metric]]
 id = "lead_lines"
@@ -289,6 +315,22 @@ year = 2025
 conf = "high"
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 note = "Distribution loss in the drinking water network: 7.2% in 2023, 7.1% in 2024, 7.2% in 2025. The older measure was 5.0% to 5.6% in 2016 to 2019."
+[metric.benchmarks.netherlands]
+value = 6.5
+low = 6.5
+high = 6.7
+year = 2024
+conf = "high"
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+note = "Unbilled/non-revenue water from Vewin's Kerngegevens Drinkwater 2025: 75 million m³ out of 1,160 million m³ produced in 2024 (6.5%, provisional; 77 of 1,158 million m³ or 6.6% in 2023). Includes physical leaks, main flushing, firefighting, and meter error across 121,565 km of pipes."
+[metric.benchmarks.denmark]
+value = 6.9
+low = 6.8
+high = 7.5
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "DANVA Vand i tal 2026 (2025 data) reports 6.85% average distribution water loss across reporting utilities (down from ~7.5% in 2024). Denmark levies a penalty tax on utilities exceeding 10% water loss, keeping national losses well below the ~20% European average."
 
 [[metric]]
 id = "loss_goal_met"
@@ -374,6 +416,22 @@ year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
 note = "55.7 m³ per person in 2020 (152 L/day), reported by the Jerusalem Institute for Policy Research from Israel Central Bureau of Statistics household data. Broader municipal use including public and commercial water was 79.9 m³ per person (218 L/day) in 2024."
+[metric.benchmarks.netherlands]
+value = 123
+low = 117
+high = 123
+year = 2025
+conf = "high"
+source = "https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/"
+note = "Vewin/CBS Watergebruik Thuis 2025 household survey recorded 123 L/person/day (down from 128 L in 2021). Low end (117 L) is 2024 household utility sales on Vewin's Drinkwaterdashboard. National target is 100 L/day by 2035."
+[metric.benchmarks.denmark]
+value = 97
+low = 97
+high = 108
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "DANVA Vand i tal 2026 (2025 data) reports a record-low 97 L/person/day at home, driven by universal metering, water-saving fixtures, and volumetric water pricing (Statistics Denmark broader series ranges up to ~108 L depending on year and method)."
 
 # ---------------------------------------- Running the system: who, money, security
 
@@ -443,6 +501,22 @@ year = 2025
 conf = "high"
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 note = "PUB operates Singapore's single piped drinking water network, serving 100% of the population."
+[metric.benchmarks.netherlands]
+value = 10
+low = 10
+high = 10
+year = 2024
+conf = "high"
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+note = "Consolidated from over 200 local utilities in 1950 down to 10 publicly owned regional drinking water companies serving 18.05 million residents (Vewin Kerngegevens 2025, p. 3 & 11) — achieving regional scale while keeping public ownership."
+[metric.benchmarks.denmark]
+value = 2300
+low = 2300
+high = 2600
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "Honest contrast: Denmark keeps ~2,300–2,600 decentralized local waterworks (including cooperative rural plants) alongside ~78 larger regulated municipal utilities — showing low leaks and 97 L/day use are achievable even without full consolidation when paired with a >10% water-loss penalty tax and national groundwater mapping."
 
 [[metric]]
 id = "cyber_systems_hit"
