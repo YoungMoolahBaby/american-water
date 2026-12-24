@@ -1,0 +1,610 @@
+use mnwater::fixes::{fixes_report, Fixes};
+use mnwater::governance::{governance_report, Governance};
+use mnwater::standards::{concentration, standards_report, CityReport, CityStatus, GapKind, Standards};
+use mnwater::{normalize_newlines, number, report, BubbleKind, Scorecard, Status};
+use std::path::PathBuf;
+use std::process::Command;
+
+fn repo_root() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+}
+
+fn shipped() -> Scorecard {
+    let text = std::fs::read_to_string(repo_root().join("data").join("scorecard.toml")).unwrap();
+    Scorecard::parse(&text).unwrap()
+}
+
+fn one(body: &str) -> Scorecard {
+    let text = format!("[[metric]]\nid = \"x\"\ntheme = \"t\"\nname = \"n\"\nunit = \"%\"\n{body}");
+    Scorecard::parse(&text).unwrap()
+}
+
+const SOURCED: &str =
+    "low = 0\nhigh = 100\nyear = 2026\nconf = \"low\"\nsource = \"https://example.com/report\"";
+
+#[test]
+fn shipped_data_has_no_problems() {
+    assert_eq!(shipped().check(), Vec::<String>::new());
+}
+
+#[test]
+fn shipped_report_matches_data() {
+    let generated = report(&shipped());
+    let committed = std::fs::read_to_string(repo_root().join("docs").join("SCORECARD.md")).unwrap();
+    assert_eq!(
+        normalize_newlines(&committed),
+        normalize_newlines(&generated),
+        "docs/SCORECARD.md is out of date with data/scorecard.toml; run `cargo run -- report`"
+    );
+}
+
+#[test]
+fn report_names_every_measure() {
+    let card = shipped();
+    let page = report(&card);
+    for m in &card.metric {
+        assert!(page.contains(&m.name), "missing {}", m.id);
+    }
+}
+
+#[test]
+fn lower_is_better_and_above_target_is_behind() {
+    let card = one(&format!(
+        "better = \"lower\"\n[metric.target]\nvalue = 5\nfrom = \"standard\"\nwhy = \"w\"\n[metric.minnesota]\nvalue = 8\n{SOURCED}"
+    ));
+    assert_eq!(card.metric[0].status(), Status::Behind(3.0));
+}
+
+#[test]
+fn higher_is_better_and_meeting_target_is_at_level() {
+    let card = one(&format!(
+        "better = \"higher\"\n[metric.target]\nvalue = 87\nfrom = \"standard\"\nwhy = \"w\"\n[metric.minnesota]\nvalue = 90\n{SOURCED}"
+    ));
+    assert_eq!(card.metric[0].status(), Status::AtLevel);
+}
+
+#[test]
+fn no_value_is_not_measured_even_with_a_target() {
+    let card = one("better = \"lower\"\n[metric.target]\nvalue = 5\nfrom = \"standard\"\nwhy = \"w\"\n[metric.minnesota]\nnote = \"looked, found none\"");
+    assert_eq!(card.metric[0].status(), Status::NotMeasured);
+    assert!(card.check().is_empty());
+}
+
+#[test]
+fn value_without_a_source_is_a_problem() {
+    let card = one("better = \"lower\"\n[metric.minnesota]\nvalue = 8\nlow = 0\nhigh = 10\nyear = 2026\nconf = \"low\"");
+    assert_eq!(card.check(), vec!["x.minnesota: a value needs a source"]);
+}
+
+#[test]
+fn benchmark_target_must_match_the_benchmark() {
+    let card = one(&format!(
+        "better = \"lower\"\n[metric.target]\nvalue = 5\nfrom = \"singapore\"\nwhy = \"w\"\n[metric.minnesota]\nnote = \"none\"\n[metric.singapore]\nvalue = 6\n{SOURCED}"
+    ));
+    assert_eq!(card.check().len(), 1);
+}
+
+#[test]
+fn invalid_source_url_is_a_problem() {
+    let card = one("better = \"lower\"\n[metric.minnesota]\nvalue = 8\nlow = 0\nhigh = 10\nyear = 2026\nconf = \"low\"\nsource = \"not a url\"");
+    assert_eq!(
+        card.check(),
+        vec!["x.minnesota: source must be an http:// or https:// link with no spaces"]
+    );
+}
+
+#[test]
+fn blank_note_and_orphan_fields_without_value_are_problems() {
+    let card = one("better = \"lower\"\n[metric.minnesota]\nnote = \"   \"\nyear = 2026");
+    let problems = card.check();
+    assert_eq!(problems.len(), 2);
+    assert!(problems[0].contains("needs a note"));
+    assert!(problems[1].contains("must be left out"));
+}
+
+#[test]
+fn non_finite_numbers_and_bad_year_are_problems() {
+    let card = one("better = \"lower\"\n[metric.target]\nvalue = nan\nfrom = \"standard\"\nwhy = \"\"\n[metric.minnesota]\nvalue = inf\nlow = 0\nhigh = 100\nyear = 26\nconf = \"low\"\nsource = \"https://example.com/a\"");
+    let problems = card.check();
+    assert!(problems.iter().any(|p| p.contains("target value must be a finite number")));
+    assert!(problems.iter().any(|p| p.contains("target needs a non-empty why")));
+    assert!(problems.iter().any(|p| p.contains("value must be a finite number")));
+    assert!(problems.iter().any(|p| p.contains("year 26 looks wrong")));
+}
+
+#[test]
+fn invalid_id_and_empty_fields_are_problems() {
+    let text = "[[metric]]\nid = \"Bad-ID\"\ntheme = \"\"\nname = \"line1\\nline2\"\nunit = \"  \"\nbetter = \"lower\"\n[metric.minnesota]\nnote = \"none\"";
+    let card = Scorecard::parse(text).unwrap();
+    let problems = card.check();
+    assert!(problems.iter().any(|p| p.contains("id must start with a lowercase letter")));
+    assert!(problems.iter().any(|p| p.contains("theme must be a non-empty single line")));
+    assert!(problems.iter().any(|p| p.contains("name must be a non-empty single line")));
+    assert!(problems.iter().any(|p| p.contains("unit must be a non-empty single line")));
+}
+
+#[test]
+fn empty_scorecard_is_a_problem() {
+    let card = Scorecard::parse("metric = []").unwrap();
+    assert_eq!(card.check(), vec!["scorecard has no measures"]);
+}
+
+#[test]
+fn one_of_something_is_singular() {
+    let page = report(&shipped());
+    assert!(page.contains("1 agency"));
+    assert!(page.contains("1 system "));
+    assert!(!page.contains("1 agencies"));
+
+    let card = Scorecard::parse(&format!(
+        "[[metric]]\nid = \"p\"\ntheme = \"t\"\nname = \"Pipe | test\"\nunit = \"people\"\nbetter = \"lower\"\n[metric.target]\nvalue = 0\nfrom = \"standard\"\nwhy = \"zero\"\n[metric.minnesota]\nvalue = 1\n{SOURCED}"
+    ))
+    .unwrap();
+    let rendered = report(&card);
+    assert!(rendered.contains("1 person"));
+    assert!(!rendered.contains("1 people"));
+    assert!(rendered.contains("Pipe \\| test"));
+}
+
+#[test]
+fn numbers_read_well() {
+    assert_eq!(number(100000.0), "100,000");
+    assert_eq!(number(1200000.0), "1,200,000");
+    assert_eq!(number(12.3), "12.3");
+    assert_eq!(number(5.0), "5");
+    assert_eq!(number(6582.0), "6,582");
+    assert_eq!(number(-0.01), "0");
+    assert_eq!(number(-0.0), "0");
+}
+
+#[test]
+fn audit_finds_every_bubble_kind_and_shipped_data_has_no_soft_citations() {
+    let clean = one("better = \"lower\"\n[metric.target]\nvalue = 0\nfrom = \"standard\"\nwhy = \"zero\"\n[metric.minnesota]\nvalue = 0\nlow = 0\nhigh = 0\nyear = 2026\nconf = \"high\"\nsource = \"https://example.gov/report\"");
+    assert!(clean.audit().is_empty());
+
+    let bubbly = one("better = \"lower\"\n[metric.minnesota]\nnote = \"none\"\n[metric.israel]\nnote = \"not found\"\n[metric.singapore]\nvalue = 10\nlow = 10\nhigh = 10\nyear = 2025\nconf = \"low\"\nsource = \"https://en.wikipedia.org/wiki/Example\"");
+    let kinds: Vec<BubbleKind> = bubbly.audit().into_iter().map(|b| b.kind).collect();
+    assert!(kinds.contains(&BubbleKind::NotMeasured));
+    assert!(kinds.contains(&BubbleKind::NoTarget));
+    assert!(kinds.contains(&BubbleKind::UnresolvedBenchmark));
+    assert!(kinds.contains(&BubbleKind::LowConfidence));
+    assert!(kinds.contains(&BubbleKind::SecondarySource));
+
+    // Shipped data should stay free of Wikipedia links, low-confidence values, and unresolved benchmarks.
+    let bubbles = shipped().audit();
+    assert!(!bubbles.iter().any(|b| b.kind == BubbleKind::SecondarySource));
+    assert!(!bubbles.iter().any(|b| b.kind == BubbleKind::LowConfidence));
+    assert!(!bubbles.iter().any(|b| b.kind == BubbleKind::UnresolvedBenchmark));
+    assert!(bubbles.iter().any(|b| b.metric_id == "wells_nitrate" && b.kind == BubbleKind::NotMeasured));
+    assert!(bubbles.iter().any(|b| b.metric_id == "funding_need" && b.kind == BubbleKind::NoTarget));
+}
+
+#[test]
+fn cli_verify_report_and_audit_work_with_custom_root() {
+    let bin = env!("CARGO_BIN_EXE_mnwater");
+    let unique = format!(
+        "mnwater-test-{}",
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    );
+    let tmp = std::env::temp_dir().join(unique);
+    std::fs::create_dir_all(tmp.join("data")).unwrap();
+    let sample = "[[metric]]\nid = \"x\"\ntheme = \"t\"\nname = \"n\"\nunit = \"%\"\nbetter = \"lower\"\n[metric.target]\nvalue = 0\nfrom = \"standard\"\nwhy = \"zero\"\n[metric.minnesota]\nvalue = 5\nlow = 4\nhigh = 6\nyear = 2026\nconf = \"high\"\nsource = \"https://example.gov/data\"\n";
+    std::fs::write(tmp.join("data").join("scorecard.toml"), sample).unwrap();
+
+    // verify fails before report is generated
+    let verify_missing = Command::new(bin)
+        .args(["verify", "--root"])
+        .arg(&tmp)
+        .output()
+        .unwrap();
+    assert!(!verify_missing.status.success());
+
+    // report generates docs/SCORECARD.md
+    let gen = Command::new(bin)
+        .args(["report", "--root"])
+        .arg(&tmp)
+        .output()
+        .unwrap();
+    assert!(gen.status.success(), "{}", String::from_utf8_lossy(&gen.stderr));
+
+    // verify now passes
+    let verify_ok = Command::new(bin)
+        .args(["verify", "--root"])
+        .arg(&tmp)
+        .output()
+        .unwrap();
+    assert!(verify_ok.status.success(), "{}", String::from_utf8_lossy(&verify_ok.stderr));
+
+    // audit succeeds and reports 0 weak spots
+    let audit = Command::new(bin)
+        .args(["audit", "--root"])
+        .arg(&tmp)
+        .output()
+        .unwrap();
+    assert!(audit.status.success());
+    assert!(String::from_utf8_lossy(&audit.stdout).contains("0 weak spots"));
+
+    let _ = std::fs::remove_dir_all(&tmp);
+}
+
+fn shipped_standards() -> Standards {
+    let text = std::fs::read_to_string(repo_root().join("data").join("standards.toml")).unwrap();
+    Standards::parse(&text).unwrap()
+}
+
+fn shipped_cities() -> Vec<CityReport> {
+    let mut paths: Vec<PathBuf> = std::fs::read_dir(repo_root().join("data").join("cities"))
+        .unwrap()
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("toml"))
+        .collect();
+    paths.sort();
+    paths
+        .into_iter()
+        .map(|p| CityReport::parse(&std::fs::read_to_string(p).unwrap()).unwrap())
+        .collect()
+}
+
+#[test]
+fn shipped_standards_and_cities_have_no_problems_and_match_doc() {
+    let standards = shipped_standards();
+    assert_eq!(standards.check(), Vec::<String>::new());
+
+    let cities = shipped_cities();
+    assert!(!cities.is_empty());
+    for c in &cities {
+        assert_eq!(c.check(&standards), Vec::<String>::new(), "problems in {}", c.id);
+    }
+
+    let generated = standards_report(&standards, &cities);
+    let committed = std::fs::read_to_string(repo_root().join("docs").join("STANDARDS.md")).unwrap();
+    assert_eq!(
+        normalize_newlines(&committed),
+        normalize_newlines(&generated),
+        "docs/STANDARDS.md is out of date; run `cargo run -- report`"
+    );
+}
+
+#[test]
+fn standards_check_catches_health_looser_than_legal_and_missing_health_note() {
+    let bad = r#"
+[[standard]]
+id = "bad_order"
+name = "Bad"
+unit = "ppb"
+why_gap = "test"
+[standard.legal]
+value = 5
+label = "legal"
+source = "https://example.gov/a"
+[standard.health]
+value = 10
+label = "health"
+source = "https://example.gov/b"
+
+[[standard]]
+id = "no_health_note"
+name = "Missing"
+unit = "ppb"
+why_gap = "test"
+[standard.legal]
+value = 5
+label = "legal"
+source = "https://example.gov/a"
+"#;
+    let parsed = Standards::parse(bad).unwrap();
+    let problems = parsed.check();
+    assert!(problems.iter().any(|p| p.contains("cannot be looser than legal bar")));
+    assert!(problems.iter().any(|p| p.contains("health_note is required")));
+}
+
+#[test]
+fn city_check_catches_unit_mismatch_and_unknown_standard() {
+    let standards = shipped_standards();
+    let bad_city = r#"
+id = "test_city"
+name = "Test City"
+utility = "Test Water"
+pwsid = "MN0000001"
+population = 1000
+source_water = "Groundwater"
+year = 2025
+source = "https://example.gov/ccr"
+
+[[reading]]
+standard = "lead"
+value = 5
+unit = "ppm"
+
+[[reading]]
+standard = "made_up"
+value = 1
+unit = "ppb"
+"#;
+    let city = CityReport::parse(bad_city).unwrap();
+    let problems = city.check(&standards);
+    assert!(problems.iter().any(|p| p.contains("unit 'ppm' does not match standard unit 'ppb'")));
+    assert!(problems.iter().any(|p| p.contains("unknown standard id")));
+}
+
+#[test]
+fn st_paul_verdicts_separate_legal_compliance_from_health_goals() {
+    let standards = shipped_standards();
+    let st_paul = shipped_cities().into_iter().find(|c| c.id == "st_paul").unwrap();
+    let verdict = |id: &str| {
+        let r = st_paul.reading.iter().find(|r| r.standard == id).unwrap();
+        r.evaluate(standards.by_id(id).unwrap())
+    };
+    assert_eq!(verdict("lead"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(verdict("pfoa"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(verdict("pfos"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(verdict("sodium"), CityStatus::UnregulatedAboveHealth);
+    assert_eq!(verdict("anatoxin_a"), CityStatus::PeakAboveHealth);
+    assert_eq!(verdict("nitrate"), CityStatus::PassesBoth);
+    assert_eq!(verdict("manganese"), CityStatus::NotDetected);
+    assert_eq!(standards.by_id("manganese").unwrap().gap(), GapKind::Unregulated);
+    assert_eq!(standards.by_id("lead").unwrap().gap(), GapKind::HealthIsZero { legal: 15.0 });
+    assert_eq!(concentration(0.02), "0.02");
+    assert_eq!(concentration(0.91), "0.91");
+    assert_eq!(concentration(8.0), "8");
+    assert_eq!(concentration(1300.0), "1,300");
+}
+
+#[test]
+fn woodbury_verdicts_highlight_pfas_and_groundwater_radioactivity() {
+    let standards = shipped_standards();
+    let woodbury = shipped_cities().into_iter().find(|c| c.id == "woodbury").unwrap();
+    let verdict = |id: &str| {
+        let r = woodbury.reading.iter().find(|r| r.standard == id).unwrap();
+        r.evaluate(standards.by_id(id).unwrap())
+    };
+    assert_eq!(verdict("pfoa"), CityStatus::FailsLegal);
+    assert_eq!(verdict("pfos"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(verdict("pfhxs"), CityStatus::PeakAboveHealth);
+    assert_eq!(verdict("gross_alpha"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(verdict("lead"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(verdict("sodium"), CityStatus::UnregulatedAboveHealth);
+    assert_eq!(verdict("nitrate"), CityStatus::PassesBoth);
+    assert_eq!(verdict("copper"), CityStatus::PassesBoth);
+    assert_eq!(verdict("anatoxin_a"), CityStatus::NotDetected);
+}
+
+#[test]
+fn metro_bingo_card_covers_every_standard_with_real_detections() {
+    let standards = shipped_standards();
+    let cities = shipped_cities();
+    assert!(cities.len() >= 6);
+
+    // Every single hazard in data/standards.toml must be detected in at least one shipped city.
+    for std in &standards.standard {
+        let detected = cities.iter().any(|c| {
+            c.reading
+                .iter()
+                .any(|r| r.standard == std.id && r.value.is_some())
+        });
+        assert!(detected, "standard '{}' has no real city detection yet", std.id);
+    }
+
+    let check = |city_id: &str, std_id: &str| {
+        let c = cities.iter().find(|c| c.id == city_id).unwrap();
+        let r = c.reading.iter().find(|r| r.standard == std_id).unwrap();
+        r.evaluate(standards.by_id(std_id).unwrap())
+    };
+    assert_eq!(check("hastings", "pfoa"), CityStatus::FailsLegal);
+    assert_eq!(check("hastings", "nitrate"), CityStatus::PassesBoth);
+    assert_eq!(check("inver_grove_heights", "gross_alpha"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(check("inver_grove_heights", "pfoa"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(check("south_st_paul", "gross_alpha"), CityStatus::FailsLegal);
+    assert_eq!(check("south_st_paul", "radium"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(check("lino_lakes", "manganese"), CityStatus::UnregulatedAboveHealth);
+    assert_eq!(check("coon_rapids", "arsenic"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(check("coon_rapids", "copper"), CityStatus::PeakAboveHealth);
+}
+
+fn shipped_fixes() -> Fixes {
+    let text = std::fs::read_to_string(repo_root().join("data").join("fixes.toml")).unwrap();
+    Fixes::parse(&text).unwrap()
+}
+
+#[test]
+fn shipped_fixes_have_no_problems_and_match_doc() {
+    let standards = shipped_standards();
+    let cities = shipped_cities();
+    let fixes = shipped_fixes();
+    assert_eq!(fixes.check(&standards, &cities), Vec::<String>::new());
+
+    let generated = fixes_report(&fixes, &standards, &cities);
+    let committed = std::fs::read_to_string(repo_root().join("docs").join("FIXES.md")).unwrap();
+    assert_eq!(
+        normalize_newlines(&committed),
+        normalize_newlines(&generated),
+        "docs/FIXES.md is out of date; run `cargo run -- report`"
+    );
+}
+
+#[test]
+fn fixes_check_catches_unknown_refs_and_uncovered_failing_hazards() {
+    let standards = shipped_standards();
+    let cities = shipped_cities();
+    let bad = r#"
+[[fix]]
+id = "only_lead"
+name = "Only lead"
+scale = "pipe"
+addresses = ["lead", "not_a_hazard"]
+cost_low = 100
+cost_high = 200
+cost_unit = "per line"
+years_low = 1
+years_high = 2
+tradeoffs = "none"
+source = "https://example.gov/fix"
+
+[[project]]
+id = "bad_proj"
+city = "atlantis"
+name = "Bad"
+fixes = ["missing_fix"]
+cost_million_low = 10.0
+cost_million_high = 20.0
+target_year = 2028
+status = "planned"
+funding = "state"
+source = "https://example.gov/proj"
+"#;
+    let parsed = Fixes::parse(bad).unwrap();
+    let problems = parsed.check(&standards, &cities);
+    assert!(problems.iter().any(|p| p.contains("unknown standard id 'not_a_hazard'")));
+    assert!(problems.iter().any(|p| p.contains("unknown city id 'atlantis'")));
+    assert!(problems.iter().any(|p| p.contains("unknown fix id 'missing_fix'")));
+    assert!(problems.iter().any(|p| p.contains("failing hazard 'pfoa' has no fix")));
+}
+
+#[test]
+fn city_plans_identify_what_planned_projects_close_and_leave_open() {
+    let standards = shipped_standards();
+    let cities = shipped_cities();
+    let fixes = shipped_fixes();
+
+    let woodbury = cities.iter().find(|c| c.id == "woodbury").unwrap();
+    let w_plan = fixes.plan_for(woodbury, &standards);
+    let closed_ids: Vec<&str> = w_plan.covered_by_projects.iter().map(|s| s.id.as_str()).collect();
+    let open_ids: Vec<&str> = w_plan.still_open_after_projects.iter().map(|s| s.id.as_str()).collect();
+    assert!(closed_ids.contains(&"pfoa"));
+    assert!(closed_ids.contains(&"pfos"));
+    assert!(closed_ids.contains(&"pfhxs"));
+    assert!(open_ids.contains(&"gross_alpha"));
+    assert!(open_ids.contains(&"lead"));
+    assert!(open_ids.contains(&"sodium"));
+
+    let lino = cities.iter().find(|c| c.id == "lino_lakes").unwrap();
+    let l_plan = fixes.plan_for(lino, &standards);
+    assert!(l_plan.covered_by_projects.iter().any(|s| s.id == "manganese"));
+    assert!(l_plan.still_open_after_projects.iter().any(|s| s.id == "radium"));
+
+    let ssp = cities.iter().find(|c| c.id == "south_st_paul").unwrap();
+    let ssp_plan = fixes.plan_for(ssp, &standards);
+    assert!(ssp_plan.covered_by_projects.iter().any(|s| s.id == "radium"));
+    assert!(ssp_plan.covered_by_projects.iter().any(|s| s.id == "gross_alpha"));
+    assert!(ssp_plan.covered_by_projects.iter().any(|s| s.id == "lead"));
+    assert!(ssp_plan.still_open_after_projects.iter().any(|s| s.id == "pfoa"));
+    assert!(ssp_plan.still_open_after_projects.iter().any(|s| s.id == "pfos"));
+
+    let igh = cities.iter().find(|c| c.id == "inver_grove_heights").unwrap();
+    let igh_plan = fixes.plan_for(igh, &standards);
+    assert!(igh_plan.covered_by_projects.iter().any(|s| s.id == "radium"));
+    assert!(igh_plan.covered_by_projects.iter().any(|s| s.id == "gross_alpha"));
+    assert!(igh_plan.still_open_after_projects.iter().any(|s| s.id == "pfoa"));
+    assert!(igh_plan.still_open_after_projects.iter().any(|s| s.id == "lead"));
+
+    for city in &cities {
+        assert!(
+            !fixes.plan_for(city, &standards).projects.is_empty(),
+            "city '{}' has no anchored capital project yet",
+            city.id
+        );
+    }
+}
+
+fn shipped_governance() -> Governance {
+    let text = std::fs::read_to_string(repo_root().join("data").join("governance.toml")).unwrap();
+    Governance::parse(&text).unwrap()
+}
+
+#[test]
+fn shipped_governance_has_no_problems_and_matches_doc() {
+    let card = shipped();
+    let standards = shipped_standards();
+    let cities = shipped_cities();
+    let fixes = shipped_fixes();
+    let gov = shipped_governance();
+    assert_eq!(gov.check(&card, &standards, &cities, &fixes), Vec::<String>::new());
+
+    let generated = governance_report(&gov, &card, &standards, &cities, &fixes);
+    let committed = std::fs::read_to_string(repo_root().join("docs").join("GOVERNANCE.md")).unwrap();
+    assert_eq!(
+        normalize_newlines(&committed),
+        normalize_newlines(&generated),
+        "docs/GOVERNANCE.md is out of date; run `cargo run -- report`"
+    );
+}
+
+#[test]
+fn governance_funding_summary_keeps_grants_loans_watershed_and_onetime_separate() {
+    let card = shipped();
+    let gov = shipped_governance();
+    let s = gov.funding_summary(&card);
+
+    // $16.9B / 20 yrs = $845M/yr baseline need
+    assert_eq!(s.annual_need_million, Some(845.0));
+    // Recurring infrastructure grants (WIF + PSIG) stay separate from loans & watershed
+    assert_eq!(s.recurring_infra_grants_low, 50.0);
+    assert_eq!(s.recurring_infra_grants_high, 100.0);
+    // Recurring SRF loans (DWSRF $64M + CWSRF $184M = $248M/yr) are never added to grants
+    assert_eq!(s.recurring_infra_loans_low, 248.0);
+    assert_eq!(s.recurring_infra_loans_high, 248.0);
+    // Watershed Clean Water Fund ($152M/yr) is never counted against pipes & plants
+    assert_eq!(s.recurring_watershed_low, 152.0);
+    assert_eq!(s.recurring_watershed_high, 152.0);
+    // Residual ratepayer burden = $845M - [$50M..$100M] = [$745M..$795M]
+    assert_eq!(s.ratepayer_burden_million(), Some((745.0, 795.0)));
+    // Finite one-time pots stay strictly separate
+    assert!(s.one_time_infra_low > 1200.0);
+}
+
+#[test]
+fn governance_check_catches_bad_cross_refs_and_cadence_mixing() {
+    let card = shipped();
+    let standards = shipped_standards();
+    let cities = shipped_cities();
+    let fixes = shipped_fixes();
+    let bad = r#"
+[[body]]
+id = "mn_test"
+jurisdiction = "minnesota"
+name = "Test Agency"
+role = "regulator"
+owns = "Testing"
+cannot_do = "Nothing"
+source = "https://example.gov/agency"
+
+[[funding_stream]]
+id = "bad_stream"
+name = "Bad Stream"
+administrator = "ghost_agency"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "recurring"
+total_million_low = 10.0
+total_million_high = 20.0
+eligible_fixes = ["no_such_fix"]
+bottleneck = "none"
+source = "https://example.gov/stream"
+
+[[seam]]
+id = "bad_seam"
+title = "Bad Seam"
+bodies = ["ghost_agency"]
+metrics = ["no_such_metric"]
+standards = ["no_such_standard"]
+fixes = ["no_such_fix"]
+cities = ["atlantis"]
+what_drops = "everything"
+minnesota_lever = ""
+benchmark_contrast = "none"
+source = "https://example.gov/seam"
+"#;
+    let parsed = Governance::parse(bad).unwrap();
+    let problems = parsed.check(&card, &standards, &cities, &fixes);
+    assert!(problems.iter().any(|p| p.contains("unknown administrator body 'ghost_agency'")));
+    assert!(problems.iter().any(|p| p.contains("recurring stream must use annual_million_*")));
+    assert!(problems.iter().any(|p| p.contains("unknown fix id 'no_such_fix'")));
+    assert!(problems.iter().any(|p| p.contains("unknown scorecard metric id 'no_such_metric'")));
+    assert!(problems.iter().any(|p| p.contains("unknown standard id 'no_such_standard'")));
+    assert!(problems.iter().any(|p| p.contains("unknown city id 'atlantis'")));
+    assert!(problems.iter().any(|p| p.contains("minnesota_lever is blank")));
+    assert!(problems.iter().any(|p| p.contains("not covered by any [[funding_stream]]")));
+}

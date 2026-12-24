@@ -1,0 +1,121 @@
+# City of Woodbury — 2025 monitoring data
+# From the 2025 Drinking Water Quality Report (published May 2026).
+
+id = "woodbury"
+name = "Woodbury"
+utility = "City of Woodbury Utility Division"
+pwsid = "MN1820025"
+population = 82643
+source_water = "Groundwater (20 wells in the Jordan aquifer, 380–540 ft deep)"
+year = 2025
+source = "https://www.woodburymn.gov/1052/Drinking-Water-Report"
+note = "Woodbury's cover page reports zero Safe Drinking Water Act violations in 2025 because federal PFAS limits are not enforceable until 2029. In reality, 9 of 20 wells have MDH PFAS advisories from 3M disposal sites in Washington County, PFOA averaged 12 ppt (3 times EPA's 2029 limit and 50 times MDH's 0.24 ppt health value), and a permanent 32 MGD treatment plant is not scheduled to open until 2028. Unlike St. Paul, Woodbury has 0 confirmed lead service lines (43 unknown out of 26,667) and much lower disinfection byproducts, but detects groundwater radioactivity (gross alpha) and 15+ unregulated PFAS compounds."
+
+[[reading]]
+standard = "lead"
+value = 2.2
+low = 0.0
+high = 22.5
+unit = "ppb"
+basis = "90th pct of 61 homes, May 2025"
+note = "1 of 61 homes exceeded 15 ppb (peak 22.5 ppb) in May 2025; an earlier January 2025 round (35 homes) had a 90th percentile of 2.4 ppb (range 0–4.6 ppb, 0 over 15 ppb). Woodbury has 0 confirmed lead service lines, showing home plumbing still adds lead."
+
+[[reading]]
+standard = "pfoa"
+value = 12.0
+low = 0.0
+high = 14.0
+unit = "ppt"
+basis = "highest average"
+note = "3 times EPA's 4 ppt MCL (marked 'TBD in Future' because enforcement begins in 2029) and 50 times MDH's 0.24 ppt Health-Based Value. Four temporary plants treat 9 of 20 wells until the permanent 2028 plant opens."
+
+[[reading]]
+standard = "pfos"
+value = 4.0
+low = 0.0
+high = 4.2
+unit = "ppt"
+basis = "highest average"
+note = "Right at EPA's 4 ppt legal limit (with peak samples at 4.2 ppt) and fails EPA's 0 ppt health goal."
+
+[[reading]]
+standard = "pfhxs"
+value = 9.7
+low = 0.0
+high = 16.0
+unit = "ppt"
+basis = "highest average"
+note = "Highest average (9.7 ppt) is just under EPA's 10 ppt MCL/MCLG, while peak samples reached 16 ppt. Woodbury also detected 15 other unregulated PFAS compounds in 2025, including PFBA up to 370 ppt."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+note = "Not reported as detected in Woodbury's 2025 monitoring tables."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in Woodbury's 2025 monitoring tables."
+
+[[reading]]
+standard = "radium"
+unit = "pCi/L"
+note = "Not reported as detected in Woodbury's 2025 monitoring tables (gross alpha radiation was detected separately)."
+
+[[reading]]
+standard = "gross_alpha"
+value = 8.8
+low = 0.0
+high = 9.9
+unit = "pCi/L"
+basis = "highest average"
+note = "Passes EPA's 15 pCi/L legal limit, but fails EPA's 0 pCi/L health goal for radioactive contaminants."
+
+[[reading]]
+standard = "nitrate"
+value = 2.1
+low = 0.0
+high = 2.2
+unit = "ppm"
+basis = "highest average"
+note = "Passes the 10 ppm legal limit and acute infant MCLG, though 14 times higher than St. Paul's surface water (0.15 ppm)."
+
+[[reading]]
+standard = "tthm"
+value = 13.8
+low = 3.5
+high = 13.8
+unit = "ppb"
+basis = "highest average"
+note = "Much lower than St. Paul's 42 ppb because groundwater requires less chlorination than river water."
+
+[[reading]]
+standard = "haa5"
+value = 2.3
+low = 0.0
+high = 2.3
+unit = "ppb"
+basis = "highest average"
+
+[[reading]]
+standard = "copper"
+value = 0.24
+low = 0.02
+high = 0.64
+unit = "ppm"
+basis = "90th pct of 61 homes, May 2025"
+note = "0 of 61 homes exceeded 1.3 ppm in May 2025 (January 2025 round: 90th percentile 0.36 ppm, range 0.04–0.59 ppm, 0 of 35 over)."
+
+[[reading]]
+standard = "anatoxin_a"
+unit = "ppb"
+note = "Not detected (groundwater supply; anatoxin-a comes from surface-water algae blooms)."
+
+[[reading]]
+standard = "sodium"
+value = 23.6
+low = 5.7
+high = 23.6
+unit = "ppm"
+basis = "highest result"
+note = "Above EPA's 20 ppm guidance for people on severe low-sodium diets; home water softening adds further sodium."

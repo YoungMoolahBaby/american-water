@@ -1,0 +1,117 @@
+# City of South St. Paul — 2025 monitoring data
+# From the 2025 Drinking Water Report (CCR).
+
+id = "south_st_paul"
+name = "South St. Paul"
+utility = "City of South St. Paul Public Works"
+pwsid = "MN1190020"
+population = 20664
+source_water = "Groundwater (5 wells in Prairie du Chien-Jordan and St. Lawrence aquifers, 339–500 ft deep)"
+year = 2025
+source = "https://www.southstpaulmn.gov/432/Current-Water-Quality-Report-PDF"
+note = "Dakota County groundwater system directly south of St. Paul showing natural bedrock radioactivity, PFAS, and older lead lines together. Gross alpha reached 21 pCi/L (above EPA's 15 pCi/L legal MCL, though no formal violation was issued due to a compliance agreement with MDH), combined radium hit 3.9 pCi/L, PFOA reached 5.7 ppt, and 737 lead service lines remained as of October 2025."
+
+[[reading]]
+standard = "lead"
+value = 7.99
+low = 0.0
+high = 16.4
+unit = "ppb"
+basis = "90th pct of 30 homes"
+note = "1 of 30 homes exceeded 15 ppb (peak 16.4 ppb). Oct 2025 inventory listed 737 lead lines, 174 galvanized requiring replacement, and 87 unknown; citywide no-cost replacement began in 2026 and cut the Dec 4, 2026 inventory to 473 lead, 109 galvanized requiring replacement, and 66 unknown."
+
+[[reading]]
+standard = "pfoa"
+value = 5.7
+low = 0.0
+high = 6.1
+unit = "ppt"
+basis = "highest average"
+note = "Above EPA's 4 ppt MCL (effective 2029) and 24 times MDH's 0.24 ppt Health-Based Value. City Council reviewed a PFAS treatment feasibility report in February 2026."
+
+[[reading]]
+standard = "pfos"
+value = 3.4
+low = 0.0
+high = 3.6
+unit = "ppt"
+basis = "highest average"
+note = "Below EPA's 4 ppt 2029 limit, but fails EPA's 0 ppt health goal."
+
+[[reading]]
+standard = "pfhxs"
+value = 5.1
+low = 0.0
+high = 5.5
+unit = "ppt"
+basis = "highest average"
+note = "South St. Paul also detected 7 other unregulated PFAS compounds in 2025, including PFBA up to 160 ppt."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+note = "Not reported as detected in South St. Paul's 2025 CCR tables."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in South St. Paul's 2025 CCR tables."
+
+[[reading]]
+standard = "radium"
+value = 3.9
+low = 0.0
+high = 3.9
+unit = "pCi/L"
+basis = "highest result"
+note = "Below EPA's 5 pCi/L legal limit, but fails EPA's 0 pCi/L health goal for radioactive contaminants."
+
+[[reading]]
+standard = "gross_alpha"
+value = 21.0
+low = 3.5
+high = 21.0
+unit = "pCi/L"
+basis = "highest result"
+note = "Exceeded EPA's 15 pCi/L legal MCL in 2025; the CCR still lists 'Violation: NO' because South St. Paul signed an agreement with MDH limiting pumping from elevated-radionuclide sources."
+
+[[reading]]
+standard = "nitrate"
+value = 2.8
+low = 0.0
+high = 2.8
+unit = "ppm"
+basis = "highest result"
+
+[[reading]]
+standard = "tthm"
+unit = "ppb"
+note = "Not reported as detected in South St. Paul's 2025 CCR tables."
+
+[[reading]]
+standard = "haa5"
+unit = "ppb"
+note = "Not reported as detected in South St. Paul's 2025 CCR tables."
+
+[[reading]]
+standard = "copper"
+value = 0.23
+low = 0.01
+high = 0.39
+unit = "ppm"
+basis = "90th pct of 30 homes"
+note = "0 of 30 homes exceeded 1.3 ppm."
+
+[[reading]]
+standard = "anatoxin_a"
+unit = "ppb"
+note = "Not detected (groundwater supply)."
+
+[[reading]]
+standard = "sodium"
+value = 6.27
+low = 5.0
+high = 6.27
+unit = "ppm"
+year = 2024
+basis = "2024 sample"

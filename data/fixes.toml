@@ -1,0 +1,284 @@
+# Minnesota drinking water: fixes, tradeoffs and real local project costs.
+#
+# [[fix]]     one treatment, pipe, source, or home intervention.
+#             `addresses` must match standard IDs in data/standards.toml.
+# [[project]] a real Minnesota capital project anchoring costs to reality.
+#             `city` must match a city in data/cities/*.toml and `fixes` must
+#             match IDs above.
+#
+# Run `cargo run -- check` after editing, then `cargo run -- report`.
+
+# ------------------------------------------------------------------ Fix catalog
+
+[[fix]]
+id = "lead_line_replacement"
+name = "Full lead service line replacement"
+scale = "pipe"
+addresses = ["lead"]
+cost_low = 10000
+cost_high = 15000
+cost_unit = "per service line"
+years_low = 5
+years_high = 10
+tradeoffs = "Permanently removes the buried lead pipe, but does not remove lead solder or brass fixtures inside homes and requires property-owner consent and excavation."
+source = "https://www.lrl.mn.gov/docs/2026/mandated/261349.pdf"
+note = "Minnesota prices statewide replacement at roughly $15,000 per line ($1.5 billion for ~100,000 lines); St. Paul's remaining ~$250 million for ~17,772 lines works out to ~$14,000 per line."
+
+[[fix]]
+id = "corrosion_control"
+name = "Corrosion control treatment (orthophosphate / pH)"
+scale = "plant"
+addresses = ["lead", "copper"]
+cost_low = 1
+cost_high = 5
+cost_unit = "per person/yr (est.)"
+years_low = 1
+years_high = 2
+tradeoffs = "Coats pipes to cut leaching quickly, but does not remove lead pipes and cannot guarantee zero lead at every tap; orthophosphate adds phosphorus to wastewater."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "Per-person chemical operating cost range is a rough utility estimate; capital cost depends on existing chemical feed systems."
+
+[[fix]]
+id = "gac_filtration"
+name = "Granular Activated Carbon (GAC) plant"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "tthm", "haa5", "anatoxin_a"]
+cost_low = 1000
+cost_high = 4500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "Removes PFAS, algal toxins and disinfection-byproduct precursors, but does not remove nitrate, arsenic, radium, manganese or sodium; spent carbon must be reactivated or disposed of."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+note = "EPA Best Available Technology for PFAS. Capital cost per person varies sharply with city size and how many scattered wells must be piped together (Hastings ~$2,967/person; Woodbury ~$3,630–$4,840/person)."
+
+[[fix]]
+id = "anion_ion_exchange"
+name = "Anion exchange treatment"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic"]
+cost_low = 1500
+cost_high = 3500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "Removes nitrate, PFAS and arsenate in a smaller footprint than GAC, but creates concentrated brine/resin waste that landlocked Minnesota utilities must haul or manage carefully; does not remove radium or manganese."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+note = "Used alongside GAC in Hastings to knock down both PFAS and agricultural nitrate."
+
+[[fix]]
+id = "radium_softening_hmo"
+name = "Radium removal (HMO media or cation softening)"
+scale = "plant"
+addresses = ["radium", "gross_alpha", "manganese"]
+cost_low = 1000
+cost_high = 3000
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Strips natural radium and alpha emitters from deep bedrock wells, but salt-based softening adds sodium and chloride, and radioactive filter backwash requires regulated disposal."
+source = "https://www2cdn.web.health.state.mn.us/communities/environment/water/docs/report2025.pdf"
+note = "Seventeen Minnesota community systems (98,251 people) exceeded even the federal radionuclide MCL in 2025; South St. Paul recently built radium treatment and Inver Grove Heights replaced filter media to regain compliance."
+
+[[fix]]
+id = "iron_manganese_biofiltration"
+name = "Oxidation and biological/gravity filtration"
+scale = "plant"
+addresses = ["manganese", "arsenic"]
+cost_low = 1500
+cost_high = 2500
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Removes iron, manganese and co-precipitated arsenic without adding sodium, but does not remove PFAS, nitrate or radium."
+source = "https://www.linolakes.gov/548/Water-Treatment-Facility"
+note = "Anchored by Lino Lakes's ~$32.5 million iron-and-manganese filtration plant for 18,608 people (~$1,747/person)."
+
+[[fix]]
+id = "ozonation_plant_upgrade"
+name = "Surface-water plant upgrade with ozonation"
+scale = "plant"
+addresses = ["tthm", "haa5", "anatoxin_a"]
+cost_low = 500
+cost_high = 1200
+cost_unit = "per person capex"
+years_low = 4
+years_high = 7
+tradeoffs = "Destroys algal toxins and cuts chlorine disinfection byproducts at large scale, but does not remove PFAS, dissolved salts, or lead leached from service lines."
+source = "https://www.stpaul.gov/waterquality"
+note = "Anchored by St. Paul's $250 million McCarrons plant rebuild serving ~450,000 people (~$556/person), illustrating large-system economies of scale."
+
+[[fix]]
+id = "centralized_ro"
+name = "Centralized Reverse Osmosis (RO) plant"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic", "radium", "gross_alpha", "manganese", "sodium", "tthm", "haa5"]
+cost_low = 2500
+cost_high = 5000
+cost_unit = "per person capex (est.)"
+years_low = 4
+years_high = 7
+tradeoffs = "Removes nearly every dissolved contaminant including sodium, but uses heavy electricity, rejects 15–25% of water as salty brine with no ocean outfall in Minnesota, and needs remineralization so pipes do not corrode."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+note = "Cost range is an engineering estimate for inland municipal RO including concentrate management; Israel and Singapore discharge desalination/RO brine to the sea, which Minnesota cannot do."
+
+[[fix]]
+id = "source_protection"
+name = "Watershed & salt/fertilizer source protection"
+scale = "source"
+addresses = ["nitrate", "sodium", "anatoxin_a"]
+cost_low = 50
+cost_high = 300
+cost_unit = "per person over 10 yrs (est.)"
+years_low = 5
+years_high = 15
+tradeoffs = "Stops nitrate, road salt and nutrient runoff before treatment is needed, but takes years to show up in deep aquifers and requires multi-agency and farm/road-salt coordination."
+source = "https://www.eqb.state.mn.us/sites/eqb/files/appendix_a_0.pdf"
+note = "Cost range is a rough policy-program estimate because spending varies widely by watershed; once chloride enters a lake or aquifer it does not settle out."
+
+[[fix]]
+id = "pou_reverse_osmosis"
+name = "Under-sink Reverse Osmosis (NSF/ANSI 58)"
+scale = "home"
+addresses = ["lead", "copper", "pfoa", "pfos", "pfhxs", "manganese", "arsenic", "radium", "gross_alpha", "nitrate", "sodium", "tthm", "haa5", "anatoxin_a"]
+cost_low = 300
+cost_high = 800
+cost_unit = "per home upfront (+$100–$200/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Protects drinking and cooking water at one tap immediately at a fraction of plant cost, but shifts upkeep onto residents (neglected filters fail, renters get left out), wastes reject water, and does not kill bacteria."
+source = "https://www.health.state.mn.us/communities/environment/hazardous/topics/pfashometreat.html"
+note = "MDH recommends units certified to NSF/ANSI 58 (and NSF/ANSI 53 for lead/PFAS) only on biologically safe water."
+
+[[fix]]
+id = "pou_nsf53_carbon"
+name = "Certified carbon filter (NSF/ANSI 53)"
+scale = "home"
+addresses = ["lead", "pfoa", "pfos", "pfhxs", "tthm", "haa5"]
+cost_low = 50
+cost_high = 250
+cost_unit = "per home upfront (+$60–$150/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Low-cost, immediate reduction for lead and PFAS at one faucet or pitcher when NSF/ANSI 53 certified, but does not remove nitrate, arsenic, radium, manganese or sodium and fails if cartridges are not swapped on time."
+source = "https://www.health.state.mn.us/communities/environment/hazardous/topics/pfashometreat.html"
+note = "Standard taste-and-odor filters (NSF 42 only) do not remove lead or PFAS; look for NSF/ANSI 53 certification for the specific contaminant."
+
+# ------------------------------------------------ Real Minnesota project anchors
+
+[[project]]
+id = "st_paul_mccarrons"
+city = "st_paul"
+name = "New McCarrons Water Treatment Plant (ozonation & clarifiers)"
+fixes = ["ozonation_plant_upgrade"]
+cost_million_low = 250.0
+cost_million_high = 250.0
+target_year = 2025
+status = "online (fall 2025)"
+funding = "SPRWS capital financing and water rates"
+source = "https://www.stpaul.gov/waterquality"
+note = "84 MGD facility replacing the 1920 plant; adds ozonation for algal-toxin and taste/odor control and redundancy for ~450,000 customers."
+
+[[project]]
+id = "st_paul_lead_free"
+city = "st_paul"
+name = "Lead Free SPRWS (remaining lead service lines)"
+fixes = ["lead_line_replacement"]
+cost_million_low = 250.0
+cost_million_high = 250.0
+target_year = 2033
+status = "underway (~4,500 replaced; 2,249 planned in 2026)"
+funding = "State PFA grants ($35M in 2026) plus federal IIJA; additional state funding needed to finish"
+source = "https://www.stpaul.gov/waterquality"
+note = "SPRWS estimates an additional $250 million is needed to remove the ~17,772 remaining lead service lines at no direct cost to property owners."
+
+[[project]]
+id = "woodbury_pfas_plant"
+city = "woodbury"
+name = "Permanent 32 MGD PFAS treatment plant & well pipelines"
+fixes = ["gac_filtration"]
+cost_million_low = 300.0
+cost_million_high = 400.0
+target_year = 2028
+status = "under construction (first half 2028)"
+funding = "Primarily State of Minnesota 3M PFAS settlement funds"
+source = "https://www.woodburymn.gov/faq.aspx?TID=21"
+note = "Treats all 20 Jordan aquifer wells for PFAS (replacing 4 temporary facilities covering 9 wells). Does not remove natural gross alpha radiation or plumbing lead."
+
+[[project]]
+id = "hastings_three_plants"
+city = "hastings"
+name = "Three decentralized PFAS & nitrate treatment plants (Central, East, West)"
+fixes = ["gac_filtration", "anion_ion_exchange"]
+cost_million_low = 68.9
+cost_million_high = 68.9
+target_year = 2029
+status = "Central plant under construction"
+funding = "3M settlement, $17.5M 2026 state bonding, $3.2M MPCA grant, state PFA grants/loans, city rates"
+source = "https://www.hastingsmn.gov/home-living/pfas-and-drinking-water/water-treatment-plant-projects/"
+note = "Pairs Granular Activated Carbon for PFAS (up to 18 ppt PFOA) with Ion Exchange to cut nitrate (up to 8.8 ppm)."
+
+[[project]]
+id = "lino_lakes_manganese_plant"
+city = "lino_lakes"
+name = "First Drinking Water Treatment Plant (8.6 MGD iron & manganese)"
+fixes = ["iron_manganese_biofiltration"]
+cost_million_low = 32.5
+cost_million_high = 34.0
+target_year = 2026
+status = "nearing completion (fall 2026)"
+funding = "Minnesota Public Facilities Authority financing ($32.5M) and city utility funds"
+source = "https://www.linolakes.gov/548/Water-Treatment-Facility"
+note = "Conventional and biological filtration built specifically for unregulated manganese exceeding MDH's 100 ppb infant and 300 ppb general guidelines."
+
+[[project]]
+id = "inver_grove_heights_wtp_rehab"
+city = "inver_grove_heights"
+name = "Water Treatment Plant Rehabilitation (Greensand Plus/anthracite filter media)"
+fixes = ["radium_softening_hmo"]
+cost_million_low = 4.79
+cost_million_high = 4.79
+target_year = 2026
+status = "completed (May 2026; MDH cleared Sept 2026)"
+funding = "$2.5M ARPA, $2.17M PFA Drinking Water Revolving Fund loan, $128k city water capital fund"
+source = "https://www.ighmn.gov/DocumentCenter/View/16522/RFCA---WTP-Contract-Award-2024-05-13"
+note = "Approved budget $4,792,901 ($4.03M construction bid + engineering & contingency) to rehabilitate an existing plant's 25-year-old filter media—far cheaper per person than building a new plant from scratch. Brought radium and gross alpha back under EPA legal limits (MDH Return-to-Compliance letter Sept 28, 2026), while leaving low-level PFOA (1.1 ppt) and 1,757 unknown service lines open."
+
+[[project]]
+id = "south_st_paul_well3_plant"
+city = "south_st_paul"
+name = "Well No. 3 Water Treatment Plant (radium, iron & manganese)"
+fixes = ["radium_softening_hmo", "iron_manganese_biofiltration"]
+cost_million_low = 9.99
+cost_million_high = 9.99
+target_year = 2025
+status = "funded & built (PFA loan closed Oct 2023)"
+funding = "$9.99M PFA Drinking Water Revolving Fund 20-year loan (2.301%)"
+source = "https://mn.gov/deed/assets/2024-drinking-water-annual-report_tcm1045-678041.pdf"
+note = "PFA binding loan commitment of $9,986,235 (on an $8.09M construction bid awarded Oct 2, 2023) to treat natural radium (8.4 pCi/L raw) at Well No. 3. Leaves South St. Paul's PFAS exceedances (5.7 ppt PFOA; Feb 2026 feasibility study weighing treatment vs. connecting to St. Paul) open."
+
+[[project]]
+id = "south_st_paul_lslr"
+city = "south_st_paul"
+name = "Citywide Lead Service Line Replacement (Phase 1)"
+fixes = ["lead_line_replacement"]
+cost_million_low = 3.48
+cost_million_high = 3.48
+target_year = 2026
+status = "underway (737 lead lines cut to 473 by Dec 2026)"
+funding = "100% PFA Lead Service Line Replacement grant ($3.48M awarded June 2026)"
+source = "https://mn.gov/deed/assets/mpfa-2026-lead-service-line-replacement-report_tcm1045-768161.pdf"
+note = "State/federal PFA grant of $3,483,451 (Contract South Saint Paul_LSLR_01) replacing private lead service lines at no direct cost to property owners."
+
+[[project]]
+id = "coon_rapids_lslr"
+city = "coon_rapids"
+name = "2026 Lead Service Line Replacement"
+fixes = ["lead_line_replacement"]
+cost_million_low = 0.65
+cost_million_high = 1.6
+target_year = 2026
+status = "2026 PFA IUP approved ($650k cap of $1.6M request)"
+funding = "State/federal PFA Lead Service Line Replacement program (IUP Fundable-B)"
+source = "https://mn.gov/deed/assets/mpfa-2026-lead-service-line-replacement-report_tcm1045-768161.pdf"
+note = "2026 Intended Use Plan Project 1020017-05 (91 known lead lines; capped at $650k of $1.6M requested due to statewide LSLR funding cap). Leaves Coon Rapids's PFAS, arsenic, radium, gross alpha, copper and sodium gaps unaddressed."

@@ -1,0 +1,118 @@
+# City of Hastings — 2025 monitoring data
+# From the 2025 Drinking Water Report (CCR).
+
+id = "hastings"
+name = "Hastings"
+utility = "City of Hastings Public Works"
+pwsid = "MN1190012"
+population = 23222
+source_water = "Groundwater (6 wells in the Jordan aquifer, 280–400 ft deep)"
+year = 2025
+source = "https://www.hastingsmn.gov/media/l4ug45q3/city-of-hastings-2025-drinking-water-report-ccr.pdf"
+note = "Dakota County groundwater system hit by both agricultural nitrate and 3M-area PFAS. Hastings passed every currently enforced federal limit in 2025, yet nitrate reached 8.8 ppm (close enough to 10 ppm that the report warns families with infants to consider alternate water) and PFOA hit 18 ppt (4.5 times EPA's 2029 limit and 75 times MDH's 0.24 ppt health value). Hastings is building the first of three water treatment plants required to remove PFAS system-wide."
+
+[[reading]]
+standard = "lead"
+value = 2.61
+low = 0.0
+high = 11.4
+unit = "ppb"
+year = 2024
+basis = "90th pct of 30 homes, Oct 2024"
+note = "0 of 30 homes exceeded 15 ppb. As of October 29, 2025, inventory had 2 lead lines, 145 galvanized requiring replacement, and 970 unknown."
+
+[[reading]]
+standard = "pfoa"
+value = 18.0
+low = 3.9
+high = 18.0
+unit = "ppt"
+basis = "highest average"
+note = "4.5 times EPA's 4 ppt MCL (effective 2029; marked 'TBD in Future') and 75 times MDH's 0.24 ppt Health-Based Value. Three treatment plants are required for full-system removal."
+
+[[reading]]
+standard = "pfos"
+value = 3.9
+low = 0.0
+high = 4.5
+unit = "ppt"
+basis = "highest average"
+note = "Average (3.9 ppt) sits just below EPA's 4 ppt 2029 limit while peak samples reached 4.5 ppt; fails EPA's 0 ppt health goal."
+
+[[reading]]
+standard = "pfhxs"
+value = 2.71
+low = 0.97
+high = 3.3
+unit = "ppt"
+basis = "highest average"
+note = "Hastings also detected 10 other unregulated PFAS compounds in 2025, including PFBA up to 380 ppt."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+note = "Not reported as detected in Hastings's 2025 CCR tables."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in Hastings's 2025 CCR tables."
+
+[[reading]]
+standard = "radium"
+unit = "pCi/L"
+note = "Not reported as detected in Hastings's 2025 CCR tables."
+
+[[reading]]
+standard = "gross_alpha"
+unit = "pCi/L"
+note = "Not reported as detected in Hastings's 2025 CCR tables."
+
+[[reading]]
+standard = "nitrate"
+value = 8.8
+low = 4.3
+high = 8.8
+unit = "ppm"
+basis = "highest result (quarterly testing)"
+note = "Legally passes the 10 ppm MCL, but sits close enough that Hastings's report advises families preparing infant formula to consider alternate water or consult a doctor."
+
+[[reading]]
+standard = "tthm"
+value = 53.0
+low = 9.5
+high = 53.0
+unit = "ppb"
+basis = "highest result"
+
+[[reading]]
+standard = "haa5"
+value = 3.2
+low = 1.0
+high = 3.2
+unit = "ppb"
+basis = "highest result"
+
+[[reading]]
+standard = "copper"
+value = 0.19
+low = 0.04
+high = 0.31
+unit = "ppm"
+year = 2024
+basis = "90th pct of 30 homes, Oct 2024"
+note = "0 of 30 homes exceeded 1.3 ppm."
+
+[[reading]]
+standard = "anatoxin_a"
+unit = "ppb"
+note = "Not detected (groundwater supply)."
+
+[[reading]]
+standard = "sodium"
+value = 17.6
+low = 6.73
+high = 17.6
+unit = "ppm"
+basis = "highest result"
+note = "Below EPA's 20 ppm low-sodium diet guidance before home water softening."

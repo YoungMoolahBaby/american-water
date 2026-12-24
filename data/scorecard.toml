@@ -1,0 +1,464 @@
+# Minnesota water scorecard: the numbers.
+#
+# One [[metric]] per measure. Each reading has a value with a low/high range,
+# the year it describes, a confidence (high / medium / low) and a source link.
+# A reading with no `value` means "we looked and found no number"; its `note`
+# says what we did find. Leaving out [metric.israel] or [metric.singapore]
+# means the measure does not apply there or has not been looked up yet.
+#
+# `better` says which direction is good. A [metric.target] says what "same
+# level" means for this measure and where that target comes from:
+#   israel / singapore  the benchmark country's own number
+#   minnesota           a goal Minnesota has already set for itself
+#   standard            a legal or health standard
+#
+# Run `cargo run -- check` after editing, then `cargo run -- report`.
+
+# ---------------------------------------------------------------- Safe to drink
+
+[[metric]]
+id = "meets_standards"
+theme = "Safe to drink"
+name = "Public water systems meeting every federal health standard"
+unit = "%"
+better = "higher"
+note = "Covers public systems only, not private wells. Federal standards do not cover everything: manganese, for one, has only a health guidance value."
+[metric.target]
+value = 100
+from = "standard"
+why = "Every system meets every standard."
+[metric.minnesota]
+value = 99.1
+low = 97.5
+high = 99.4
+year = 2025
+conf = "high"
+source = "https://www2cdn.web.health.state.mn.us/communities/environment/water/docs/report2025.pdf"
+note = "MDH's 2025 annual report says 'more than 99%' of all 6,582 public systems met federal health standards: 97.5% of the 965 community systems where people live (low end) and 99.4% of the 5,617 noncommunity systems (high end), or 99.1% combined. Among community systems, 17 exceeded radionuclide limits (98,251 people), 6 arsenic (711) and 4 disinfection byproducts (4,889), plus 23 copper (87,516) and 7 lead (28,277) action-level exceedances."
+[metric.israel]
+value = 99.5
+low = 99.5
+high = 99.5
+year = 2024
+conf = "high"
+source = "https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf"
+note = "A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard (0.5% exceeded), from Ministry of Health data via the Central Bureau of Statistics. Chemical tests are not in this table."
+[metric.singapore]
+value = 100
+low = 100
+high = 100
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "A different measure: share of water tests that meet World Health Organization guidelines. 100% every year for ten years."
+
+[[metric]]
+id = "lead_lines"
+theme = "Safe to drink"
+name = "Lead service lines still in the ground"
+unit = "lines"
+better = "lower"
+note = "At $15,000 a line the state prices the job at $1.5 billion. So far $527 million is committed (state $258 million, federal $269 million). In 2026 cities asked for $376 million and the state had to cap it at $229 million. St. Paul alone has about 17,000."
+[metric.target]
+value = 0
+from = "minnesota"
+why = "State goal: all lead lines replaced by 2033 (federal deadline 2037)."
+[metric.minnesota]
+value = 100000
+low = 86316
+high = 136873
+year = 2026
+conf = "medium"
+source = "https://www.lrl.mn.gov/docs/2026/mandated/261349.pdf"
+note = "State estimate. Low end: lines confirmed as lead on 1 September 2026. High end: the EPA's 2023 projection. Another 196,990 lines are still of unknown material, out of 1.52 million."
+
+[[metric]]
+id = "manganese_people"
+theme = "Safe to drink"
+name = "People on public water with manganese above the infant guidance (100 µg/L)"
+unit = "%"
+better = "lower"
+note = "Manganese is natural in Minnesota groundwater. There is no enforceable limit, only guidance, so systems are not required to treat it. About 3% get water above 300 µg/L, the guidance for everyone else. News reports say more than three dozen cities have warned residents; the fix is a treatment plant, which small cities struggle to pay for."
+[metric.target]
+value = 0
+from = "standard"
+why = "Nobody is served water above the health guidance value."
+[metric.minnesota]
+value = 10
+low = 10
+high = 10
+year = 2026
+conf = "medium"
+source = "https://www.health.state.mn.us/communities/environment/water/contaminants/manganese.html"
+note = "State estimate: about 90% of people on community systems are below 100 µg/L. The page gives no date for the estimate."
+
+[[metric]]
+id = "private_well_people"
+theme = "Safe to drink"
+name = "People drinking from a private well"
+unit = "people"
+better = "lower"
+note = "Not bad in itself. But each of these homes is its own water utility: after the well is drilled, nobody is required to test the water again. No target until we have a better measure, such as the share of wells tested each year."
+[metric.minnesota]
+value = 1200000
+low = 1000000
+high = 1200000
+year = 2024
+conf = "medium"
+source = "https://www.health.mn.gov/communities/environment/water/cwf/wells.html"
+note = "About 21% of Minnesotans."
+[metric.singapore]
+value = 0
+low = 0
+high = 0
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "100% of Singapore's population is served by PUB's piped water supply (2023 to 2025)."
+
+[[metric]]
+id = "wells_nitrate"
+theme = "Safe to drink"
+name = "Private wells above the nitrate limit (10 mg/L)"
+unit = "%"
+better = "lower"
+note = "Comes from farm fertilizer and manure leaching past the roots. Worst in the southeast karst counties and the Central Sands."
+[metric.target]
+value = 0
+from = "standard"
+why = "Nobody drinks water above the federal limit."
+[metric.minnesota]
+note = "No statewide random survey. In the Department of Agriculture's Township Testing Program across 344 vulnerable townships (2013 to 2019), 9.1% of 32,217 wells exceeded 10 mg/L on initial tests (4.7% of 28,932 in the final fertilizer-attributed set, and 143 townships had 10% or more over). In the Southeast volunteer network (2008 to 2023) it ranged from 7.5% to 14.6%; in Central Sands (2011 to 2023), 1.1% to 4.5%."
+source = "https://www.eqb.state.mn.us/sites/eqb/files/appendix_a_0.pdf"
+
+[[metric]]
+id = "wells_arsenic"
+theme = "Safe to drink"
+name = "New private wells above the arsenic limit (10 µg/L)"
+unit = "%"
+better = "lower"
+note = "Arsenic is natural here, so this share will not fall. The measure that matters is how many households drink it untreated, and nobody counts that yet."
+[metric.minnesota]
+value = 11
+low = 10
+high = 11
+year = 2020
+conf = "high"
+source = "https://www.usgs.gov/news/not-all-arsenic-tests-are-created-equal"
+note = "Wells drilled 2008 to 2020. Over 35% in some counties."
+
+[[metric]]
+id = "pfas"
+theme = "Safe to drink"
+name = "People served by water systems that tested above the federal PFAS limits"
+unit = "people"
+better = "lower"
+note = "13 community systems tested above the federal MCLs (led by Brooklyn Park, Woodbury, Hastings, South St. Paul and Stillwater), plus Scanlon which buys from Cloquet — down from 22 systems and 309,000 people in April 2024. Systems have until 2029 to meet the limits, and the EPA proposed changes to the rule in May 2026. The east metro plume (3M) is still spreading toward the Mississippi and St. Croix despite treatment in the cities."
+[metric.target]
+value = 0
+from = "standard"
+why = "Nobody drinks water above the federal PFAS limits."
+[metric.minnesota]
+value = 264871
+low = 263868
+high = 264871
+year = 2026
+conf = "high"
+source = "https://www.health.state.mn.us/communities/environment/water/pfasmap.html"
+note = "MDH PFAS dashboard dataset (PFAS_Unified_Feature_Layer, updated 23 December 2026): 13 community systems directly above federal MCLs (263,868 people, low end) plus Scanlon (1,003 people), which purchases water from Cloquet. Only 1 system (Waite Park, 8,354 people) is above Minnesota's Health Risk Index of 1."
+
+# ------------------------------------------------- Rivers, lakes and groundwater
+
+[[metric]]
+id = "impaired_waters"
+theme = "Rivers, lakes and groundwater"
+name = "Assessed water bodies that fail at least one standard"
+unit = "%"
+better = "lower"
+note = "MPCA's August 2026 final Impaired Waters List (wq-iw1-85.xlsx) has 3,998 unique impaired water bodies with 6,518 impairments (3,198 on the 303(d) TMDL list); 49 impairments were delisted in 2026."
+[metric.target]
+value = 0
+from = "standard"
+why = "Clean Water Act goal: every water meets its standards."
+[metric.minnesota]
+value = 56
+low = 56
+high = 56
+year = 2025
+conf = "medium"
+source = "https://www.eqb.state.mn.us/sites/eqb/files/appendix_a_0.pdf"
+note = "MPCA and MDA's September 2025 five-year assessment states 'about 56% of surface waters do not meet basic water quality standards' (page 3). Confidence is medium because neither the summary nor the 2026 Impaired Waters List workbook includes unimpaired assessed waters to give the exact denominator."
+
+[[metric]]
+id = "chloride_waters"
+theme = "Rivers, lakes and groundwater"
+name = "Waters impaired by salt (chloride)"
+unit = "waters"
+better = "lower"
+note = "Mostly road and sidewalk salt, plus water softeners. Salt does not break down or settle out, so a salted lake stays salted."
+[metric.target]
+value = 0
+from = "standard"
+why = "Clean Water Act goal: every water meets its standards."
+[metric.minnesota]
+value = 69
+low = 69
+high = 69
+year = 2026
+conf = "high"
+source = "https://www.pca.state.mn.us/air-water-land-climate/minnesotas-impaired-waters-list"
+note = "Exact count from MPCA's August 2026 Impaired Waters List workbook (wq-iw1-85.xlsx): 69 chloride impairments across 69 distinct water bodies (up from 68 in 2024 and 50 on the 2018 list)."
+
+[[metric]]
+id = "weather_proof_supply"
+theme = "Rivers, lakes and groundwater"
+name = "Supply that does not depend on the weather"
+unit = "%"
+better = "higher"
+note = "This is the heart of what Israel and Singapore did: desalination and recycled water. Minnesota does not need seawater plants. Its version of this measure is the share of supply drawn from sources that are not being drawn down, and nobody publishes that."
+[metric.minnesota]
+note = "Not measured. In the DNR's 2025 assessment of 374 observation wells (2005 to 2024), 5.3% showed downward trends statewide — 16% in the Red River watershed and 15.4% in south-central Minnesota — while the metro province was stable or upward except one well."
+source = "https://www.eqb.state.mn.us/sites/eqb/files/appendix_c.pdf"
+[metric.israel]
+value = 43.6
+low = 43.6
+high = 46.0
+year = 2024
+conf = "high"
+source = "https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf"
+note = "Desalinated seawater (560 million m³, 21.1%) plus reclaimed effluents (596 million m³, 22.5%) out of 2,652 million m³ produced in 2024 (46.0% in 2023), from Water Authority data via the Central Bureau of Statistics. Desalination covers most drinking water; reclaimed effluents go mainly to farms."
+[metric.singapore]
+value = 65
+low = 65
+high = 65
+year = 2017
+conf = "medium"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf"
+note = "Capacity, not actual yearly share: PUB reported NEWater could meet up to 40% of demand and desalination up to 25% in 2017 (goal: 85% by 2060). Three more desalination plants opened by 2022, raising capacity further."
+
+# --------------------------------------------------------------- Using it well
+
+[[metric]]
+id = "water_loss"
+theme = "Using it well"
+name = "Treated water lost between the plant and the customer"
+unit = "%"
+better = "lower"
+note = "Leaks, meter error and theft. Every lost gallon was pumped and treated for nothing. Singapore's famous 5% was an older, narrower measure; it switched in 2019 to one that counts every leak."
+[metric.target]
+value = 7.2
+from = "singapore"
+why = "Singapore's level."
+[metric.minnesota]
+value = 6.6
+low = 6.6
+high = 11
+year = 2020
+conf = "medium"
+source = "https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/statewide-report.pdf"
+note = "All the water of the 236 large utilities with believable data, taken together. It was 8.9% in 2017. Not the whole state: 106 other large utilities did not report believable data, and small utilities lose about 11%."
+[metric.israel]
+value = 6
+low = 6
+high = 18
+year = 2021
+conf = "medium"
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+note = "State Comptroller: 6% on average in the ordinary water corporations, 18% in the 13 weak ones. No single national figure given."
+[metric.singapore]
+value = 7.2
+low = 7.1
+high = 7.2
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "Distribution loss in the drinking water network: 7.2% in 2023, 7.1% in 2024, 7.2% in 2025. The older measure was 5.0% to 5.6% in 2016 to 2019."
+
+[[metric]]
+id = "loss_goal_met"
+theme = "Using it well"
+name = "Large utilities that keep water loss under 10%"
+unit = "%"
+better = "higher"
+note = "The total looks good because the biggest utilities are tight. This row shows the tail: 143 of 236 met the goal, so about 4 in 10 did not."
+[metric.target]
+value = 100
+from = "minnesota"
+why = "State goal for every city serving over 1,000 people."
+[metric.minnesota]
+value = 61
+low = 61
+high = 61
+year = 2020
+conf = "high"
+source = "https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/statewide-report.pdf"
+
+[[metric]]
+id = "wastewater_reuse"
+theme = "Using it well"
+name = "Treated wastewater that is used again"
+unit = "%"
+better = "higher"
+note = "Honest caveat: Minnesota puts treated wastewater back in rivers that carry it downstream, so reuse matters less here than in a desert. Its value here is pumping less groundwater. Israel's 87% may be the wrong target for Minnesota; it stays until we pick a better one."
+[metric.target]
+value = 87
+from = "israel"
+why = "Israel's level, the highest in the world."
+[metric.minnesota]
+note = "No statewide number published. A few dozen cities reuse some: about 32 cities irrigated with it in 2009, and Mankato reused about 400 million gallons in 2013."
+source = "https://www.health.mn.gov/communities/environment/water/docs/cwf/2018report.pdf"
+[metric.israel]
+value = 87
+low = 82
+high = 90
+year = 2021
+conf = "medium"
+source = "https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html"
+note = "Mostly to farm irrigation. Three sources give 82%, 87% and nearly 90%."
+[metric.singapore]
+value = 40
+low = 23
+high = 40
+year = 2017
+conf = "medium"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf"
+note = "A different measure: NEWater capacity as a share of total water demand (up to 40%), not share of wastewater. Low end (23%) is direct NEWater sales in PUB's 2025/2026 report (153.8 of 669.3 million m³ sold), which leaves out NEWater blended into reservoirs."
+
+[[metric]]
+id = "home_use"
+theme = "Using it well"
+name = "Water used at home, per person per day"
+unit = "L"
+better = "lower"
+note = "Minnesota's figure is 55 gallons. The state goal is 75 gallons; 88% of large utilities met it in 2020, dropping to 83% in the dry summer of 2023."
+[metric.target]
+value = 141
+from = "singapore"
+why = "Singapore's level; its own goal is 130 L by 2030."
+[metric.minnesota]
+value = 208
+low = 197
+high = 208
+year = 2018
+conf = "medium"
+source = "https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/2018-water-conservation-report.pdf"
+note = "52 gallons in 2017, measured over 3.4 million people (the low end), then 55 in 2018. It rose again in 2020 with people at home; the 2020 report shows only an unlabeled chart."
+[metric.singapore]
+value = 141
+low = 141
+high = 142
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+[metric.israel]
+value = 152
+low = 152
+high = 152
+year = 2020
+conf = "medium"
+source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
+note = "55.7 m³ per person in 2020 (152 L/day), reported by the Jerusalem Institute for Policy Research from Israel Central Bureau of Statistics household data. Broader municipal use including public and commercial water was 79.9 m³ per person (218 L/day) in 2024."
+
+# ---------------------------------------- Running the system: who, money, security
+
+[[metric]]
+id = "state_agencies"
+theme = "Running the system"
+name = "State and regional bodies that share responsibility for water"
+unit = "agencies"
+better = "lower"
+note = "Minnesota: Health (drinking water), Pollution Control (pollution), Natural Resources (quantity), Agriculture (fertilizer and pesticide), Board of Water and Soil Resources (land), Public Facilities Authority (money), Met Council (Twin Cities). A 2019 legislative subcommittee said this 'may be standing in the way of achieving clean water goals'; a 2021 draft floated one Department of Water Resources."
+[metric.target]
+value = 1
+from = "singapore"
+why = "Singapore's PUB runs the whole loop: rain, reservoirs, taps, sewers, recycling."
+[metric.minnesota]
+value = 7
+low = 6
+high = 9
+year = 2026
+conf = "medium"
+source = "https://bwsr.state.mn.us/state-agencies"
+note = "The count depends on who you include."
+[metric.israel]
+value = 1
+low = 1
+high = 1
+year = 2007
+conf = "medium"
+source = "https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf"
+note = "One Water Authority since 2007."
+[metric.singapore]
+value = 1
+low = 1
+high = 1
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "PUB was reconstituted as Singapore's national water agency in 2001 and runs the whole water loop under one statutory board."
+
+[[metric]]
+id = "water_systems"
+theme = "Running the system"
+name = "Separate public water systems"
+unit = "systems"
+better = "lower"
+note = "965 are community systems (729 run by a city or town); the rest serve places like schools, resorts and factories. Most are tiny, and tiny systems are the ones that struggle to pay for treatment and security. No target: merging is not always the answer, shared services may be."
+[metric.minnesota]
+value = 6582
+low = 6582
+high = 6582
+year = 2025
+conf = "high"
+source = "https://www2cdn.web.health.state.mn.us/communities/environment/water/docs/report2025.pdf"
+[metric.israel]
+value = 56
+low = 56
+high = 56
+year = 2021
+conf = "medium"
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+note = "A different measure: city water and sewage corporations, all under one national regulator. The plan was to merge them down to 30."
+[metric.singapore]
+value = 1
+low = 1
+high = 1
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "PUB operates Singapore's single piped drinking water network, serving 100% of the population."
+
+[[metric]]
+id = "cyber_systems_hit"
+theme = "Running the system"
+name = "Water systems hit in the July 2026 cyberattack"
+unit = "systems"
+better = "lower"
+note = "Attackers reached control equipment; one city's well was switched off. One city said the affected equipment was connected by cellular. The water stayed safe to drink. How they got in has not been published."
+[metric.target]
+value = 0
+from = "standard"
+why = "No outsider can operate a pump or a valve."
+[metric.minnesota]
+value = 36
+low = 30
+high = 36
+year = 2026
+conf = "medium"
+source = "https://www.mprnews.org/story/2026/07/28/30-minnesota-municipal-water-systems-targeted-cyberattack"
+
+[[metric]]
+id = "funding_need"
+theme = "Running the system"
+name = "Drinking water and wastewater work needed over 20 years"
+unit = "$ bn"
+better = "lower"
+note = "From the two EPA surveys. Drinking water $10.2 billion, of which $6.0 billion is pipes. Wastewater and stormwater $6.7 billion, of which about $3.1 billion is septic and other small on-site systems. No target until we compare it with what is actually being spent each year."
+[metric.minnesota]
+value = 16.9
+low = 16.9
+high = 16.9
+year = 2022
+conf = "medium"
+source = "https://www.epa.gov/system/files/documents/2023-09/Seventh%20DWINSA_September2023_Final.pdf"
+note = "Drinking water in January 2021 dollars, wastewater in January 2022 dollars (https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf). The wastewater total was read by adding up its parts, because the table in the file is scrambled; it matches a second source. These are needs utilities reported, so the real figure is likely higher."

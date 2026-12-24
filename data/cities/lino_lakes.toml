@@ -1,0 +1,107 @@
+# City of Lino Lakes — 2025 monitoring data (plus city manganese log)
+# From the 2025 Drinking Water Report (CCR) and Lino Lakes manganese monitoring page.
+
+id = "lino_lakes"
+name = "Lino Lakes"
+utility = "City of Lino Lakes Public Works"
+pwsid = "MN1020023"
+population = 18608
+source_water = "Groundwater (6 wells in Prairie du Chien-Jordan and Jordan-St. Lawrence aquifers, 258–338 ft deep)"
+year = 2025
+source = "https://www.linolakes.gov/327/Lino-Lakes-Water-Quality-Report-PDF"
+note = "Northeast Metro groundwater system illustrating Minnesota's unregulated-manganese gap. Lino Lakes reports full compliance with every state and federal standard (and has 0 lead and 0 unknown service lines), yet its 2025 report confirms manganese exceeds both MDH's 100 ppb infant guidance and 300 ppb general guidance — prompting construction of the city's first water treatment plant (scheduled for fall 2026)."
+
+[[reading]]
+standard = "lead"
+value = 2.28
+low = 0.0
+high = 6.1
+unit = "ppb"
+year = 2023
+basis = "90th pct of 30 homes, Sep 2023"
+note = "0 of 30 homes exceeded 15 ppb. As of November 17, 2025, Lino Lakes had 0 lead, 0 galvanized requiring replacement, and 0 unknown service lines out of 6,035."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+note = "Not reported as detected in Lino Lakes's 2025 CCR tables."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+note = "Not reported as detected in Lino Lakes's 2025 CCR tables."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+note = "Not reported as detected in Lino Lakes's 2025 CCR tables (PFBA up to 47 ppt was detected)."
+
+[[reading]]
+standard = "manganese"
+value = 293.0
+low = 52.0
+high = 479.0
+unit = "ppb"
+year = 2021
+basis = "highest monthly supply avg (city log)"
+note = "Because manganese is unregulated, it does not appear in the CCR compliance table at all; page 6 confirms levels still exceed both MDH's 100 ppb infant guidance and 300 ppb general guidance. The city's supply log (linolakes.us/DocumentCenter/View/714) recorded 52–479 ppb in blended water (and up to 527 ppb at Well #2 on linolakes.gov/549/Manganese). First treatment plant scheduled for fall 2026."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in Lino Lakes's 2025 CCR tables."
+
+[[reading]]
+standard = "radium"
+value = 1.6
+unit = "pCi/L"
+year = 2023
+basis = "2023 sample"
+note = "Passes EPA's 5 pCi/L legal limit, fails EPA's 0 pCi/L health goal."
+
+[[reading]]
+standard = "gross_alpha"
+value = 5.7
+unit = "pCi/L"
+year = 2023
+basis = "2023 sample"
+note = "Passes EPA's 15 pCi/L legal limit, fails EPA's 0 pCi/L health goal."
+
+[[reading]]
+standard = "nitrate"
+unit = "ppm"
+note = "Not reported as detected in Lino Lakes's 2025 CCR tables."
+
+[[reading]]
+standard = "tthm"
+value = 2.2
+low = 1.0
+high = 2.2
+unit = "ppb"
+basis = "highest result"
+
+[[reading]]
+standard = "haa5"
+unit = "ppb"
+note = "Not reported as detected in Lino Lakes's 2025 CCR tables."
+
+[[reading]]
+standard = "copper"
+value = 0.44
+low = 0.01
+high = 0.51
+unit = "ppm"
+year = 2023
+basis = "90th pct of 30 homes, Sep 2023"
+note = "0 of 30 homes exceeded 1.3 ppm."
+
+[[reading]]
+standard = "anatoxin_a"
+unit = "ppb"
+note = "Not detected (groundwater supply)."
+
+[[reading]]
+standard = "sodium"
+value = 6.35
+unit = "ppm"
+basis = "highest result"

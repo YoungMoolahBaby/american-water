@@ -1,0 +1,210 @@
+# Minnesota drinking water: what cities must meet legally vs. what is healthy.
+#
+# One [[standard]] per hazard.
+# - [standard.legal]: enforceable federal or state limit a MN city must meet.
+#   Leave out when there is no enforceable limit (unregulated).
+# - [standard.health]: health-based goal or guidance (EPA MCLG, MDH HBV/guidance).
+#   When a regulated group has no single numeric health goal, leave out
+#   [standard.health] and explain in `health_note`.
+#
+# Run `cargo run -- check` after editing, then `cargo run -- report`.
+
+[[standard]]
+id = "lead"
+name = "Lead"
+unit = "ppb"
+why_gap = "Federal rules only require action when more than 10% of sampled homes exceed 15 ppb (dropping to 10 ppb in November 2027), even though EPA and MDH both state there is no safe level of lead."
+[standard.legal]
+value = 15.0
+label = "EPA Action Level, 90th pct"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "Triggers corrosion control and public notice if exceeded in more than 10% of sampled homes. EPA's Lead and Copper Rule Improvements lower the action level to 10 ppb in November 2027."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "There is no safe level of lead. Minnesota requires remediation in public schools and child care centers at 5 ppb."
+
+[[standard]]
+id = "pfoa"
+name = "PFOA (PFAS)"
+unit = "ppt"
+why_gap = "EPA's health goal is 0 ppt and MDH's 2024 health-based value is 0.24 ppt, but the federal legal limit was set at 4 ppt because that was the lowest level labs could reliably measure — and it is not enforced until 2029."
+[standard.legal]
+value = 4.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "Finalized in April 2024 with a 2029 compliance deadline (EPA announced in May 2025 it will keep the 4 ppt PFOA limit while proposing to extend compliance timelines)."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "EPA set the MCLG at 0 ppt because no exposure is known to be without risk. MDH's 2024 Health-Based Value for PFOA is 0.24 ppt (over 16 times stricter than the 4 ppt federal limit)."
+
+[[standard]]
+id = "pfos"
+name = "PFOS (PFAS)"
+unit = "ppt"
+why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (set at reliable lab detection) and does not take effect until 2029."
+[standard.legal]
+value = 4.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "Finalized in April 2024 with a 2029 compliance deadline (EPA announced in May 2025 it will keep the 4 ppt PFOS limit while proposing extra compliance time)."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "EPA set the MCLG at 0 ppt."
+
+[[standard]]
+id = "pfhxs"
+name = "PFHxS (PFAS)"
+unit = "ppt"
+why_gap = "EPA set both the legal limit and health goal at 10 ppt (effective 2029), but announced in May 2025 that it intends to rescind and reconsider the federal PFHxS standard."
+[standard.legal]
+value = 10.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "Finalized in April 2024; EPA announced in May 2025 its intent to rescind and reconsider the PFHxS MCL."
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "MDH's state health risk limit for PFHxS is 47 ppt."
+
+[[standard]]
+id = "manganese"
+name = "Manganese"
+unit = "ppb"
+why_gap = "There is no enforceable federal or state health limit at all, so a city can serve water above Minnesota's infant health guidance (100 ppb) and still count as 100% compliant."
+[standard.health]
+value = 100.0
+label = "MDH infant guidance"
+source = "https://www.health.state.mn.us/communities/environment/water/contaminants/manganese.html"
+note = "100 ppb protects infants under 1 year; 300 ppb is MDH's guidance for everyone else. EPA has only an unenforceable Secondary MCL of 50 ppb for taste and staining."
+
+[[standard]]
+id = "arsenic"
+name = "Arsenic"
+unit = "ppb"
+why_gap = "EPA's own health goal for arsenic is 0 ppb (cancer risk), but the legal limit was set at 10 ppb as a cost-and-feasibility compromise."
+[standard.legal]
+value = 10.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "Six Minnesota community systems and three noncommunity systems still exceeded this legal limit in 2025."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "Arsenic is a known carcinogen with an EPA health goal of zero."
+
+[[standard]]
+id = "radium"
+name = "Radium-226 & 228 (combined)"
+unit = "pCi/L"
+why_gap = "EPA's health goal is 0 pCi/L (cancer risk), while the legal limit allows up to 5 pCi/L as a four-quarter running average."
+[standard.legal]
+value = 5.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "Natural in deep Minnesota bedrock aquifers; 17 community systems serving 98,251 people exceeded even the legal limit in 2025."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "EPA sets the health goal for radioactive contaminants at zero."
+
+[[standard]]
+id = "gross_alpha"
+name = "Gross Alpha (radioactive)"
+unit = "pCi/L"
+why_gap = "EPA's health goal for alpha-emitting radioactivity is 0 pCi/L (cancer risk), while the legal limit allows up to 15 pCi/L."
+[standard.legal]
+value = 15.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "Measures naturally occurring radioactive alpha emitters in bedrock groundwater."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "EPA sets the health goal for radioactive contaminants at zero."
+
+[[standard]]
+id = "nitrate"
+name = "Nitrate (as nitrogen)"
+unit = "ppm"
+why_gap = "The 10 ppm legal limit and MCLG match, but they were set to stop acute infant illness ('blue baby syndrome'); MDH's 2025 report notes emerging science pointing to long-term health risks below 10 ppm."
+[standard.legal]
+value = 10.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "Enforced for public water systems only; Minnesota's 1.2 million private-well residents have no ongoing testing requirement."
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "Protects infants under six months against methemoglobinemia. MDH's 2025 Drinking Water Annual Report (page 13) notes emerging evidence of chronic health effects below 10 ppm."
+
+[[standard]]
+id = "tthm"
+name = "Total Trihalomethanes (TTHM)"
+unit = "ppb"
+why_gap = "Disinfection byproducts formed when chlorine reacts with organic matter in surface water. The legal limit caps the group at 80 ppb, even though two of the four compounds inside it have a health goal of 0 ppb."
+health_note = "No single group MCLG; bromodichloromethane and bromoform have EPA health goals of 0 ppb (chloroform is 70 ppb)."
+[standard.legal]
+value = 80.0
+label = "EPA MCL, annual avg"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "Measured as a locational running annual average."
+
+[[standard]]
+id = "haa5"
+name = "Haloacetic Acids (HAA5)"
+unit = "ppb"
+why_gap = "Disinfection byproducts formed during chlorination. The legal limit caps the five-chemical group at 60 ppb, while dichloroacetic acid inside the group has an EPA health goal of 0 ppb."
+health_note = "No single group MCLG; dichloroacetic acid has an EPA health goal of 0 ppb (trichloroacetic acid is 20 ppb)."
+[standard.legal]
+value = 60.0
+label = "EPA MCL, annual avg"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "Measured as a locational running annual average."
+
+[[standard]]
+id = "copper"
+name = "Copper"
+unit = "ppm"
+why_gap = "The 1.3 ppm legal action level matches EPA's health goal, though like lead it only triggers action when more than 10% of sampled homes exceed it."
+[standard.legal]
+value = 1.3
+label = "EPA Action Level, 90th pct"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "23 Minnesota community systems (87,516 people) exceeded the copper action level in 2025."
+[standard.health]
+value = 1.3
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "anatoxin_a"
+name = "Anatoxin-a (algal toxin)"
+unit = "ppb"
+why_gap = "Produced by blue-green algae in surface water sources. No enforceable federal or state legal limit exists, only MDH's 0.1 ppb health guidance."
+[standard.health]
+value = 0.1
+label = "MDH health guidance"
+source = "https://www.stpaul.gov/waterquality"
+note = "Listed as MDH's human-health comparison value in St. Paul's 2026 Water Quality Report (page 5)."
+
+[[standard]]
+id = "sodium"
+name = "Sodium"
+unit = "ppm"
+why_gap = "Unregulated in drinking water, even though road salt and water softening push levels above EPA's 20 ppm guidance for people on severe low-sodium diets."
+[standard.health]
+value = 20.0
+label = "EPA low-sodium guidance"
+source = "https://www.stpaul.gov/waterquality"
+note = "Comparison value for people on physician-prescribed sodium-restricted diets; home water softeners add further sodium."

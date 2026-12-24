@@ -1,0 +1,350 @@
+# Minnesota water: governance, funding streams and structural seams.
+#
+# [[body]]            an agency, authority, utility group, or benchmark body.
+# [[funding_stream]]  a real capital, watershed, or household funding stream.
+#                     Guardrail #1: `scope` keeps pipes/plants separate from watershed money.
+#                     Guardrail #2: `mechanism` keeps grants separate from loans repaid by ratepayers,
+#                     and `cadence` keeps recurring annual capacity separate from one-time pots.
+# [[seam]]            a concrete crack where a water problem falls between bodies or funding pools,
+#                     anchored to real cities, metrics, standards, fixes, and a Minnesota lever.
+#
+# Run `cargo run -- check` after editing, then `cargo run -- report`.
+
+# ----------------------------------------------------------------------- Bodies
+
+[[body]]
+id = "mdh"
+jurisdiction = "minnesota"
+name = "Minnesota Department of Health (MDH)"
+role = "regulator"
+owns = "Enforces federal Safe Drinking Water Act rules for 6,582 public water systems, ranks drinking-water projects on the Project Priority List (PPL), licenses well drillers, and sets non-binding Health-Based Values (HBVs) for contaminants like manganese and PFAS."
+cannot_do = "Cannot enforce its own stricter health guidance (such as 100 ppb manganese or 0.24 ppt PFOA) without federal or statutory MCLs, cannot force private well owners to re-test after drilling, and does not build or finance treatment plants."
+source = "https://www2cdn.web.health.state.mn.us/communities/environment/water/docs/report2025.pdf"
+
+[[body]]
+id = "mpca"
+jurisdiction = "minnesota"
+name = "Minnesota Pollution Control Agency (MPCA)"
+role = "regulator"
+owns = "Monitors surface and groundwater quality, compiles the Impaired Waters List (3,998 impaired waters in 2026), permits wastewater and stormwater discharges, ranks Clean Water PPL projects, and co-manages the 3M PFAS settlement with DNR."
+cannot_do = "Does not regulate public drinking water taps or farm fertilizer practices directly, and lacks direct authority over municipal road-salt application rates or home water softeners."
+source = "https://www.pca.state.mn.us/air-water-land-climate/minnesotas-impaired-waters-list"
+
+[[body]]
+id = "dnr"
+jurisdiction = "minnesota"
+name = "Minnesota Department of Natural Resources (DNR)"
+role = "regulator"
+owns = "Issues groundwater and surface-water appropriation permits (over 10,000 gal/day or 1M gal/yr), tracks municipal water loss and conservation plans, manages lake/stream levels, and co-manages the 3M PFAS settlement."
+cannot_do = "Does not enforce drinking-water quality standards or finance municipal water plants; about a third of large utilities still report questionable water-loss figures."
+source = "https://files.dnr.state.mn.us/waters/watermgmt_section/appropriations/water-loss-2024.pdf"
+
+[[body]]
+id = "mda"
+jurisdiction = "minnesota"
+name = "Minnesota Department of Agriculture (MDA)"
+role = "regulator"
+owns = "Regulates agricultural fertilizers and pesticides, implements the Groundwater Protection Rule for nitrogen fertilizer, and runs voluntary private-well nitrate testing in agricultural townships."
+cannot_do = "Does not treat drinking water or regulate municipal utilities; nitrate reductions from farm practices can take years to decades to reach deep wells."
+source = "https://bwsr.state.mn.us/state-agencies"
+
+[[body]]
+id = "bwsr"
+jurisdiction = "minnesota"
+name = "Board of Water and Soil Resources (BWSR)"
+role = "planner"
+owns = "Administers the largest share of Legacy Clean Water Fund watershed grants ($139.3M in FY2026–27) through 88 soil and water conservation districts and watershed districts for nonpoint runoff, buffers, and soil health."
+cannot_do = "Does not regulate public utilities, enforce Safe Drinking Water Act rules, or fund municipal drinking-water treatment plants or lead pipe replacement."
+source = "https://bwsr.state.mn.us/state-agencies"
+
+[[body]]
+id = "eqb"
+jurisdiction = "minnesota"
+name = "Environmental Quality Board (EQB)"
+role = "planner"
+owns = "Publishes the five-year State Water Plan and coordinates policy across the water agencies."
+cannot_do = "Has no regulatory enforcement power, no utility operations, and no capital funding authority to make agencies or cities execute the plan."
+source = "https://www.eqb.state.mn.us/sites/eqb/files/appendix_a_0.pdf"
+
+[[body]]
+id = "met_council"
+jurisdiction = "minnesota"
+name = "Metropolitan Council (Environmental Services)"
+role = "operator"
+owns = "Operates regional wastewater interceptors and treatment plants for the seven-county Twin Cities metro and conducts regional water-supply planning."
+cannot_do = "Does not own, operate, or wholesale drinking-water treatment plants or pipes—each metro suburb still builds and finances its own drinking-water system independently."
+source = "https://bwsr.state.mn.us/state-agencies"
+
+[[body]]
+id = "mpfa"
+jurisdiction = "minnesota"
+name = "Minnesota Public Facilities Authority (PFA)"
+role = "funder"
+owns = "Manages $2.5B in revolving fund assets (DWSRF, CWSRF), issues AAA revenue bonds, and awards state WIF, PSIG, LSLR, and Emerging Contaminants grants on a board of six agency commissioners (DEED, MPCA, MDH, MDA, MnDOT, MMB)."
+cannot_do = "Cannot initiate projects, mandate regional sharing, or fund projects that have not first cleared MDH or MPCA priority lists and municipal credit reviews; sustainable SRF lending ($248M/yr) is far below $2.04B in 2026 IUP requests."
+source = "https://mn.gov/deed/assets/pfa-annual-report_tcm1045-290187.pdf"
+
+[[body]]
+id = "local_utilities"
+jurisdiction = "minnesota"
+name = "Minnesota Local Public Water Systems (965 community systems)"
+role = "operator"
+owns = "729 cities/towns plus 236 other community systems drill wells, run treatment plants, maintain distribution pipes, set local water rates, and carry municipal debt for capital projects."
+cannot_do = "Small and mid-size utilities lack economies of scale ($1,747–$4,840/person for new plants vs. $556/person in St. Paul), cannot control upstream farm/road-salt pollution, and struggle with dedicated cybersecurity and engineering staff."
+source = "https://www2cdn.web.health.state.mn.us/communities/environment/water/docs/report2025.pdf"
+
+[[body]]
+id = "private_well_owners"
+jurisdiction = "minnesota"
+name = "Private Well Owners (~1.2 million Minnesotans)"
+role = "owner"
+owns = "Each homeowner owns, tests, maintains, and pays to treat their own well (about 21% of the state population)."
+cannot_do = "Not covered by the Safe Drinking Water Act or municipal capital grants; after initial well construction, no agency requires ongoing testing for nitrate, arsenic, manganese, or PFAS."
+source = "https://www.health.mn.gov/communities/environment/water/cwf/wells.html"
+
+[[body]]
+id = "israel_water_authority"
+jurisdiction = "israel"
+name = "Israel Water Authority"
+role = "regulator"
+owns = "Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national water tariffs that recover full infrastructure cost across 56 municipal water corporations."
+cannot_do = "Still faces local municipal distribution-loss variation and relies on coastal Mediterranean desalination access that landlocked Minnesota does not have."
+source = "https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf"
+
+[[body]]
+id = "israel_mekorot"
+jurisdiction = "israel"
+name = "Mekorot (Israel National Water Company)"
+role = "operator"
+owns = "National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipes supplying local corporations."
+cannot_do = "Operates bulk supply rather than local household service lines, though its unified grid prevents small towns from each building isolated treatment plants."
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+
+[[body]]
+id = "singapore_pub"
+jurisdiction = "singapore"
+name = "PUB, Singapore's National Water Agency"
+role = "operator"
+owns = "Single national statutory board (since 2001) running the entire water loop—catchments, drinking-water treatment, 100% piped distribution, used-water collection, NEWater reuse, desalination, drainage, and unified tariffs."
+cannot_do = "Operates in a dense island city-state with sea outfall for brine and no agricultural watershed politics, so its reuse/desalination mix does not copy straight onto Minnesota."
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+
+# -------------------------------------------------------------- Funding streams
+
+[[funding_stream]]
+id = "dwsrf_loans"
+name = "Drinking Water State Revolving Fund (DWSRF)"
+administrator = "mpfa"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 64.0
+annual_million_high = 64.0
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "ozonation_plant_upgrade", "centralized_ro"]
+bottleneck = "Sustainable lending capacity is $64M/yr against $923M in 2026 regular IUP requests ($3.0B on the 5-year PPL). Loans save interest (e.g., South St. Paul's 2.3% rate) but ratepayers still repay 100% of principal."
+source = "https://mn.gov/deed/assets/pfa-annual-report_tcm1045-290187.pdf"
+note = "FY2025 PFA Annual Report (p. 7–8) reports $64M/yr sustainable perpetual lending capacity, $923M in 2026 regular IUP requests (227 projects), and $3.0B across 879 PPL projects."
+
+[[funding_stream]]
+id = "cwsrf_loans"
+name = "Clean Water State Revolving Fund (CWSRF)"
+administrator = "mpfa"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 184.0
+annual_million_high = 184.0
+eligible_fixes = ["source_protection"]
+bottleneck = "Sustainable lending capacity is $184M/yr against $888M in 2026 IUP requests ($4.3B on the 5-year PPL). Primarily finances municipal wastewater and stormwater systems via loans repaid on sewer bills."
+source = "https://mn.gov/deed/assets/pfa-annual-report_tcm1045-290187.pdf"
+note = "FY2025 PFA Annual Report (p. 7–8) reports $184M/yr sustainable capacity; also allocates $96M cumulative to nonpoint source revolving loans."
+
+[[funding_stream]]
+id = "wif_psig_grants"
+name = "State WIF & PSIG Infrastructure Grants"
+administrator = "mpfa"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "recurring"
+annual_million_low = 50.0
+annual_million_high = 100.0
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "ozonation_plant_upgrade", "centralized_ro"]
+bottleneck = "Depends on biennial legislative bonding; WIF only triggers when household water bills exceed 1.2% of median household income (1.4% wastewater) and caps grants at $10M ($12M for PSIG). PFA reported $103M in unfunded WIF backlog in Feb 2025."
+source = "https://mn.gov/deed/assets/pfa-annual-report_tcm1045-290187.pdf"
+note = "Range reflects FY2017–2023 historical PFA annual grant levels (~$47M–$115M/yr) and FY2025 WIF ($42.5M) + PSIG ($47.7M) = $90.2M combined (excluding temporary federal IIJA LSLR and one-off legislative SPAP earmarks)."
+
+[[funding_stream]]
+id = "lslr_program"
+name = "Lead Service Line Replacement Program (State + IIJA)"
+administrator = "mpfa"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 527.0
+total_million_high = 527.0
+period_note = "FY2023–2026 committed ($243M state GF, $15M bonds, $269M IIJA) vs. $1.5B need"
+eligible_fixes = ["lead_line_replacement"]
+bottleneck = "Covers only about one-third of Minnesota's $1.5B estimated cost (~100,000 lines). In 2026 cities requested $376M and PFA had to cap the fundable IUP at $229M—leaving cities like Coon Rapids ($650k cap of $1.6M) and St. Paul ($250M short) waiting for more appropriations."
+source = "https://mn.gov/deed/assets/mpfa-2026-lead-service-line-replacement-report_tcm1045-768161.pdf"
+note = "Combines federal IIJA principal forgiveness and 0% loans paid off by state grants so both public and private lead line portions are replaced at no direct cost to owners."
+
+[[funding_stream]]
+id = "emerging_contaminants_grants"
+name = "Emerging Contaminants Grants (IIJA + 2025 State Statute)"
+administrator = "mpfa"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 40.4
+total_million_high = 65.0
+period_note = "IIJA FY2022–2026 federal EC grants ($40.4M in first 3 yrs) plus 2025 state cap ($5M/project)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "iron_manganese_biofiltration", "centralized_ro"]
+bottleneck = "Tiny next to multi-well PFAS costs: Minnesota's 2025 Emerging Contaminants grant (MS 446A.082) caps state aid at 50% up to $5M minus federal EC funds, while single-city PFAS plants cost $69M (Hastings) to $300M–$400M (Woodbury)."
+source = "https://mn.gov/deed/assets/2024-drinking-water-annual-report_tcm1045-678041.pdf"
+note = "Low end sums exact IIJA Years 1–3 EC awards ($13.25M + $15.54M + $11.56M = $40.35M in PFA 2024 DWSRF Report p. 5); high end reflects full 5-year IIJA run rate plus initial state EC appropriations."
+
+[[funding_stream]]
+id = "three_m_pfas_settlement"
+name = "3M East Metro PFAS Settlement"
+administrator = "mpca"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 720.0
+total_million_high = 820.0
+period_note = "2018 $850M settlement (~$720M net, >$820M with interest), East Metro only"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro", "source_protection"]
+bottleneck = "Legally restricted to the East Metro 3M contamination area (e.g., Woodbury and Hastings). Communities elsewhere in Minnesota—and even nearby systems outside settlement priority—cannot use it for PFAS plants."
+source = "https://3msettlement.state.mn.us/"
+note = "Co-managed by MPCA and DNR under the Water Quality and Sustainability Account. Priority 1 is safe drinking water in East Metro communities."
+
+[[funding_stream]]
+id = "clean_water_fund"
+name = "Clean Water Fund (Legacy Amendment)"
+administrator = "bwsr"
+scope = "watershed"
+mechanism = "grant"
+cadence = "recurring"
+annual_million_low = 152.0
+annual_million_high = 152.0
+eligible_fixes = ["source_protection"]
+bottleneck = "Dedicated constitutional sales-tax revenue (~$303.9M in FY2026–27) split across seven agencies primarily for farm conservation, buffers, lakes, rivers, and monitoring—not municipal drinking-water treatment plants or distribution pipes."
+source = "https://www.pca.state.mn.us/about-mpca/clean-water-fund"
+note = "FY2026–27 biennial appropriation ($303.93M = ~$152M/yr): BWSR $139.3M, MPCA $49.2M, MDA $33.6M, MDH $30.1M, DNR $28.8M, plus Met Council and PFA (PSIG/SCWW). Kept strictly separate from municipal pipe-and-plant capital totals."
+
+[[funding_stream]]
+id = "local_water_rates"
+name = "Local Utility Water & Sewer Rates and Municipal Bonds"
+administrator = "local_utilities"
+scope = "infrastructure"
+mechanism = "rates"
+cadence = "recurring"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "ozonation_plant_upgrade", "centralized_ro", "source_protection"]
+bottleneck = "Carries the overwhelming share of Minnesota's $845M/yr capital need plus all ongoing operations—and hits small cities hardest because costs split across far fewer ratepayers."
+source = "https://mn.gov/deed/assets/pfa-annual-report_tcm1045-290187.pdf"
+note = "No single statewide annual capital-spending total is published across Minnesota's 965 community systems, so no guessed dollar figure is entered here."
+
+[[funding_stream]]
+id = "home_out_of_pocket"
+name = "Resident Out-of-Pocket Filters & Private Well Upkeep"
+administrator = "private_well_owners"
+scope = "home_private"
+mechanism = "rates"
+cadence = "recurring"
+eligible_fixes = ["pou_reverse_osmosis", "pou_nsf53_carbon"]
+bottleneck = "Cheapest immediate protection ($50–$800 upfront) for drinking/cooking water, but leaves renters and low-income households behind and fails when cartridges are not maintained."
+source = "https://www.health.state.mn.us/communities/environment/hazardous/topics/pfashometreat.html"
+note = "No statewide household spending total exists; left blank rather than guessed."
+
+# ------------------------------------------------------------- Structural seams
+
+[[seam]]
+id = "city_by_city_duplication"
+title = "965 utilities building single-hazard plants one city at a time"
+bodies = ["local_utilities", "mpfa", "met_council", "mdh"]
+metrics = ["water_systems", "state_agencies", "funding_need"]
+standards = ["pfoa", "pfos", "manganese", "radium", "gross_alpha"]
+fixes = ["gac_filtration", "radium_softening_hmo", "iron_manganese_biofiltration", "ozonation_plant_upgrade"]
+cities = ["south_st_paul", "inver_grove_heights", "woodbury", "hastings", "lino_lakes", "st_paul"]
+what_drops = "Every suburb builds its own wells and single-contaminant plant even when neighbors sit across the street. Per-person capital cost explodes from $556/person in St. Paul to $1,747–$4,840/person in Lino Lakes, Hastings, and Woodbury, while South St. Paul now has to weigh building a standalone PFAS plant against simply piping in treated water from St. Paul Regional Water Services."
+minnesota_lever = "Fund regional wholesale interconnections and joint-powers water treatment plants through PFA priority-list bonus points and Met Council regional drinking-water authority (similar to how Met Council already regionalizes metro wastewater)."
+benchmark_contrast = "Israel's Mekorot runs a unified national bulk water grid and Singapore's PUB runs one system for the entire country—neither expects a 20,000-person suburb to finance its own advanced treatment plant from scratch."
+source = "https://www.southstpaulmn.gov/895/PFAS"
+
+[[seam]]
+id = "unregulated_tap_hazards"
+title = "MDH health guidance with zero legal enforcement power"
+bodies = ["mdh", "local_utilities"]
+metrics = ["manganese_people", "meets_standards"]
+standards = ["manganese", "sodium", "anatoxin_a", "pfoa"]
+fixes = ["iron_manganese_biofiltration", "centralized_ro", "pou_reverse_osmosis"]
+cities = ["lino_lakes", "woodbury", "st_paul", "coon_rapids"]
+what_drops = "MDH publishes health limits (100 ppb infant manganese, 0.24 ppt PFOA, 0.1 ppb anatoxin-a) and EPA publishes 20 ppm low-sodium guidance, yet cities can exceed them while still reporting 100% legal compliance and zero violations—leaving 1 in 10 Minnesotans on public water above infant manganese guidance."
+minnesota_lever = "Authorize MDH by statute to adopt enforceable Minnesota Maximum Contaminant Levels (starting with manganese above 100/300 ppb) paired with dedicated PFA grant eligibility so small cities are not hit with an unfunded mandate."
+benchmark_contrast = "PUB Singapore enforces strict WHO-aligned standards across every tap directly (100% compliance for 10 straight years), and Israel's single Ministry/Water Authority structure pairs health rules directly with national tariff funding."
+source = "https://www.health.state.mn.us/communities/environment/water/contaminants/manganese.html"
+
+[[seam]]
+id = "lead_line_funding_cap"
+title = "2033 lead-free goal colliding with capped state grants"
+bodies = ["mpfa", "mdh", "local_utilities"]
+metrics = ["lead_lines", "funding_need"]
+standards = ["lead"]
+fixes = ["lead_line_replacement", "corrosion_control"]
+cities = ["st_paul", "south_st_paul", "coon_rapids", "hastings", "inver_grove_heights"]
+what_drops = "Minnesota targets zero lead lines by 2033 ($1.5B total), but only $527M is committed so far. In 2026 cities asked for $376M and PFA had to cap awards at $229M (Coon Rapids capped at $650k of $1.6M; St. Paul needs $250M more; Inver Grove Heights still has 1,757 unknown lines). Meanwhile split public/private pipe ownership slows excavation unless owners sign access agreements."
+minnesota_lever = "Enact multi-year predictable state LSLR funding (~$150M/yr through 2033) plus mandatory material verification at home sale and streamlined right-of-entry ordinances so cities replace full lines block-by-block."
+benchmark_contrast = "Israel and Singapore do not split street-to-meter pipe governance across 965 separate city ordinances or rely on one-off legislative bonding sessions to finish basic pipe replacement."
+source = "https://mn.gov/deed/assets/mpfa-2026-lead-service-line-replacement-report_tcm1045-768161.pdf"
+
+[[seam]]
+id = "pfas_geography_lottery"
+title = "PFAS funding depends on zip code, not contamination"
+bodies = ["mpca", "dnr", "mpfa", "mdh", "local_utilities"]
+metrics = ["pfas", "funding_need"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+cities = ["woodbury", "hastings", "south_st_paul", "st_paul", "coon_rapids", "inver_grove_heights"]
+what_drops = "East Metro cities inside the 3M settlement area (Woodbury, Hastings) access hundreds of millions in settlement grants, while PFAS-affected systems elsewhere face a $5M state Emerging Contaminants grant cap and must either hike water bills or wait out federal 2029 deadline extensions."
+minnesota_lever = "Create a statewide polluter-pays / PFAS remediation pool outside the 3M settlement boundary and raise the MS 446A.082 Emerging Contaminants grant cap above $5M for multi-well or regional PFAS plants."
+benchmark_contrast = "Israel's uniform national water tariff pools major treatment capital across all ratepayers nationwide instead of making a town's water bill depend on which company polluted its aquifer."
+source = "https://3msettlement.state.mn.us/"
+
+[[seam]]
+id = "source_vs_tap_split"
+title = "Upstream polluters regulated by one agency; downstream cities pay to treat"
+bodies = ["mda", "mpca", "bwsr", "mdh", "local_utilities"]
+metrics = ["impaired_waters", "chloride_waters", "wells_nitrate"]
+standards = ["nitrate", "sodium", "anatoxin_a"]
+fixes = ["source_protection", "anion_ion_exchange", "ozonation_plant_upgrade", "centralized_ro"]
+cities = ["hastings", "st_paul", "woodbury", "coon_rapids", "inver_grove_heights"]
+what_drops = "Farm fertilizer runoff (MDA/BWSR), road salt and home water-softener brine (MPCA/local), and lake nutrient loading (MPCA/DNR) contaminate aquifers and rivers—while city water utilities (MDH) and ratepayers absorb millions in nitrate ion-exchange plants, ozonation upgrades, and rising sodium/chloride with no ocean outfall for RO brine."
+minnesota_lever = "Tie Clean Water Fund watershed grants directly to drinking-water wellhead nitrate/chloride reduction targets, expand smart-salting liability reform and softener-efficiency rebates, and fund centralized lime softening where hard water (like IGH's 20–22 grains) drives household salt dumping."
+benchmark_contrast = "PUB Singapore controls both the catchment and the treatment plant under one roof; Minnesota's inland geography also means salty RO/IX brine cannot be piped to an ocean like in Israel and Singapore, making upstream salt and nitrate prevention even more essential."
+source = "https://www.eqb.state.mn.us/sites/eqb/files/appendix_a_0.pdf"
+
+[[seam]]
+id = "untested_private_wells"
+title = "1.2 million Minnesotans on private wells with no required re-testing"
+bodies = ["private_well_owners", "mdh", "mda"]
+metrics = ["private_well_people", "wells_nitrate", "wells_arsenic"]
+standards = ["nitrate", "arsenic", "manganese", "radium"]
+fixes = ["pou_reverse_osmosis", "pou_nsf53_carbon"]
+cities = []
+what_drops = "About 21% of Minnesotans drink from private wells that fall completely outside the Safe Drinking Water Act. After a well is drilled, nobody is required to test it again—even though roughly 1 in 10 tested new wells fail arsenic and Southeast/Central Minnesota aquifers show widespread nitrate."
+minnesota_lever = "Require certified water-quality testing (nitrate, arsenic, manganese, coliform, and local PFAS where flagged) at property transfer and offer income-tiered state rebates for certified NSF 58/53 point-of-use treatment or rural water hookups."
+benchmark_contrast = "Singapore serves 100% of residents on a single tested public network; Minnesota's rural geography means private wells will remain, so mandatory point-of-sale testing and subsidized home filtration are the realistic bridge."
+source = "https://www.health.mn.gov/communities/environment/water/cwf/wells.html"
+
+[[seam]]
+id = "small_system_capacity_and_cyber"
+title = "Hundreds of tiny utilities exposed on leaks and cybersecurity"
+bodies = ["local_utilities", "dnr", "mdh", "mpfa"]
+metrics = ["cyber_systems_hit", "loss_goal_met", "water_systems"]
+standards = ["lead"]
+fixes = ["corrosion_control"]
+cities = ["coon_rapids", "south_st_paul", "inver_grove_heights"]
+what_drops = "Thirty-six Minnesota water systems were hit in the July 2026 cyberattack (with attackers reaching cellular-connected pump controls), and 4 in 10 large utilities miss the state's 10% water-loss goal while a third submit unusable leak reports—because small city staffs handle water, streets, and parks at once."
+minnesota_lever = "Fund shared regional circuit-rider engineering, OT cybersecurity hardening (air-gapping/zero-trust SCADA), and standardized AWWA water-loss audits through MDH/DNR/PFA technical-assistance set-asides rather than leaving 729 municipalities to defend SCADA networks alone."
+benchmark_contrast = "Israel consolidated municipal systems into 56 regulated water corporations (targeting 30) with national cyber and leak oversight; Singapore runs one national cyber-hardened SCADA network under PUB."
+source = "https://www.mprnews.org/story/2026/07/28/30-minnesota-municipal-water-systems-targeted-cyberattack"

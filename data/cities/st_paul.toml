@@ -1,0 +1,110 @@
+# Saint Paul Regional Water Services — 2025 monitoring data
+# From the 2026 Water Quality Report (monitoring Jan 1 – Dec 31, 2025).
+
+id = "st_paul"
+name = "St. Paul"
+utility = "Saint Paul Regional Water Services"
+pwsid = "MN1620026"
+population = 450000
+source_water = "Surface water (Mississippi River and Chain of Lakes)"
+year = 2025
+source = "https://www.stpaul.gov/waterquality"
+note = "Serves ~450,000 people across St. Paul and 13 surrounding communities. SPRWS passed every federal drinking water standard in 2025, yet still has 17,772 confirmed lead service lines and 6,084 unknown lines in the ground (as of December 4, 2025) and detects lead, PFOA, PFOS, sodium and peak anatoxin-a above health-based goals."
+
+[[reading]]
+standard = "lead"
+value = 8.0
+low = 0.0
+high = 63.6
+unit = "ppb"
+basis = "90th pct of 105 homes"
+note = "2 of 105 sampled homes exceeded the 15 ppb action level, with a peak tap sample of 63.6 ppb. SPRWS replaced ~4,500 lead lines since 2022 and plans 2,249 more in 2026, with ~$250 million more needed to finish."
+
+[[reading]]
+standard = "pfoa"
+value = 1.6
+unit = "ppt"
+basis = "highest result"
+note = "Passes EPA's 4 ppt legal limit (effective 2029), but fails EPA's 0 ppt health goal and is 6.7 times MDH's 0.24 ppt Health-Based Value."
+
+[[reading]]
+standard = "pfos"
+value = 0.91
+unit = "ppt"
+basis = "highest result"
+note = "Passes EPA's 4 ppt legal limit (effective 2029), but fails EPA's 0 ppt health goal."
+
+[[reading]]
+standard = "pfhxs"
+value = 0.87
+unit = "ppt"
+basis = "highest result"
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+note = "Not reported as detected in SPRWS's 2025 tables (surface water supply; manganese is mainly a Minnesota groundwater hazard)."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in SPRWS's 2025 tables (surface water supply; arsenic is mainly a Minnesota groundwater hazard)."
+
+[[reading]]
+standard = "radium"
+unit = "pCi/L"
+note = "Not reported as detected in SPRWS's 2025 tables (surface water supply; radium is mainly a deep bedrock aquifer hazard)."
+
+[[reading]]
+standard = "gross_alpha"
+unit = "pCi/L"
+note = "Not reported as detected in SPRWS's 2025 tables (surface water supply; alpha radiation is mainly a bedrock groundwater hazard)."
+
+[[reading]]
+standard = "nitrate"
+value = 0.15
+unit = "ppm"
+basis = "highest result"
+
+[[reading]]
+standard = "tthm"
+value = 42.0
+low = 21.4
+high = 45.8
+unit = "ppb"
+basis = "highest average"
+note = "Meets the 80 ppb federal group limit; SPRWS brought its new $250 million McCarrons treatment plant with ozonation online in fall 2025."
+
+[[reading]]
+standard = "haa5"
+value = 29.4
+low = 12.7
+high = 33.8
+unit = "ppb"
+basis = "highest average"
+
+[[reading]]
+standard = "copper"
+value = 0.03
+low = 0.0
+high = 0.14
+unit = "ppm"
+basis = "90th pct of 105 homes"
+note = "0 of 105 homes exceeded the 1.3 ppm action level."
+
+[[reading]]
+standard = "anatoxin_a"
+value = 0.02
+low = 0.0
+high = 0.27
+unit = "ppb"
+basis = "highest average"
+note = "Average (0.02 ppb) stayed below MDH's 0.1 ppb guidance, but peak sampling reached 0.27 ppb (2.7 times the health comparison value)."
+
+[[reading]]
+standard = "sodium"
+value = 26.6
+unit = "ppm"
+year = 2024
+basis = "2024 sample"
+note = "Above EPA's 20 ppm guidance for people on severe low-sodium diets; home water softening raises it further."

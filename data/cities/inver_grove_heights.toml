@@ -1,0 +1,117 @@
+# City of Inver Grove Heights — 2025 monitoring data
+# From the 2025 Consumer Confidence Report on Inver Grove Heights Drinking Water Quality.
+
+id = "inver_grove_heights"
+name = "Inver Grove Heights"
+utility = "City of Inver Grove Heights Utilities Division"
+pwsid = "MN1190014"
+population = 34189
+source_water = "Groundwater (6 wells, 360–542 ft deep, Jordan aquifer)"
+year = 2025
+source = "https://www.ighmn.gov/DocumentCenter/View/20057/IGH-2025-Water-Quality-Report"
+note = "Dakota County Jordan-aquifer groundwater system directly south of South St. Paul. Had EPA/MDH MCL violations for combined radium (issued Jan 2023 at 6.0 pCi/L) and gross alpha (issued Mar 2025 at 16.6 pCi/L; 2025 peak hit 19.3 pCi/L). After completing a $4.79M water treatment plant filter-media rehabilitation in May 2026, MDH issued a Return-to-Compliance letter on Sept 28, 2026 (rolling averages down to 3.2 pCi/L radium and 9.2 pCi/L gross alpha). Water is very hard (20–22 grains), so most homes run salt water softeners."
+
+[[reading]]
+standard = "lead"
+value = 2.61
+low = 0.0
+high = 3.4
+unit = "ppb"
+basis = "90th pct of 30 homes"
+note = "0 of 30 homes exceeded 15 ppb. Service line inventory as of Nov 17, 2025 listed 0 confirmed lead lines and 0 galvanized requiring replacement, but 1,757 lines of unknown material (out of 8,576 total)."
+
+[[reading]]
+standard = "pfoa"
+value = 1.1
+low = 1.0
+high = 1.2
+unit = "ppt"
+basis = "highest average"
+note = "Below EPA's 4 ppt 2029 limit, but above EPA's 0 ppt health goal and MDH's 0.24 ppt Health-Based Value. Note: the printed 2025 CCR p. 6 misprints 'ppm' instead of 'ppt' across the entire PFOA row (including EPA's 4.0 ppt limit); MDH's PFAS dashboard confirms EPA-regulated PFAS were below lab reporting limits (PQL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+note = "Not reported as detected in Inver Grove Heights's 2025 CCR; MDH's PFAS dashboard confirms below reporting limits."
+
+[[reading]]
+standard = "pfhxs"
+value = 0.03
+low = 0.0
+high = 0.6
+unit = "ppt"
+basis = "highest average"
+note = "Inver Grove Heights also detected PFBA at 64 ppt (range 56–72 ppt), PFHxA at 0.38 ppt, and PFPeA at 2.3 ppt in 2025, plus lithium at 4.8 ppb (range 0–9.6 ppb, 2023)."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+note = "Not reported as detected in Inver Grove Heights's 2025 CCR tables (treated at the city's filtration plant)."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in Inver Grove Heights's 2025 CCR tables."
+
+[[reading]]
+standard = "radium"
+value = 2.9
+low = 2.4
+high = 3.3
+unit = "pCi/L"
+basis = "highest average"
+note = "Marked 'Violation: YES' in the 2025 CCR under the open Jan 2023 compliance agreement (prior avg 6.0 pCi/L). Following May 2026 Greensand Plus/anthracite filter media replacement, MDH cleared the violation on Sept 28, 2026 (3.2 pCi/L rolling avg), though levels remain above EPA's 0 pCi/L health goal."
+
+[[reading]]
+standard = "gross_alpha"
+value = 13.1
+low = 7.8
+high = 19.3
+unit = "pCi/L"
+basis = "highest average"
+note = "Marked 'Violation: YES' in the 2025 CCR (violation issued Mar 26, 2025 from a Dec 2024 16.6 pCi/L average; 2025 single sample peaked at 19.3 pCi/L). Dropped to a 9.2 pCi/L rolling average by July 2026 after filter replacement and cleared by MDH on Sept 28, 2026, but remains above EPA's 0 pCi/L health goal."
+
+[[reading]]
+standard = "nitrate"
+unit = "ppm"
+note = "Not reported as detected in Inver Grove Heights's 2025 CCR tables."
+
+[[reading]]
+standard = "tthm"
+value = 40.7
+low = 18.3
+high = 40.7
+unit = "ppb"
+basis = "highest average"
+
+[[reading]]
+standard = "haa5"
+value = 7.0
+low = 3.7
+high = 7.0
+unit = "ppb"
+basis = "highest average"
+
+[[reading]]
+standard = "copper"
+value = 0.13
+low = 0.06
+high = 0.24
+unit = "ppm"
+basis = "90th pct of 30 homes"
+note = "0 of 30 homes exceeded 1.3 ppm."
+
+[[reading]]
+standard = "anatoxin_a"
+unit = "ppb"
+note = "Not detected (groundwater supply)."
+
+[[reading]]
+standard = "sodium"
+value = 7.95
+low = 7.95
+high = 7.95
+unit = "ppm"
+year = 2024
+basis = "2024 sample"
+note = "Below EPA's 20 ppm low-sodium diet guidance leaving the plant, but the CCR notes 20–22 grain hardness means most homes run salt water softeners that raise tap sodium. Note: the printed 2025 CCR p. 7 misprints 'ppb' instead of 'ppm' for both Sodium (20 ppm guidance) and Sulfate (500 ppm guidance)."
