@@ -23,6 +23,160 @@ pub struct Regional {
     pub case_study: Vec<RegionalCaseStudy>,
 }
 
+/// Verified snapshot exported by `models/interconnect` (`cortenforge 0.10.0`).
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct InterconnectModel {
+    pub meta: InterconnectMeta,
+    #[serde(default)]
+    pub scenario: Vec<InterconnectScenario>,
+    #[serde(default)]
+    pub gate_check: Vec<InterconnectGateCheck>,
+    #[serde(default)]
+    pub breakeven_curve: Vec<InterconnectBreakevenCurve>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct InterconnectMeta {
+    pub case_study: String,
+    pub engine: String,
+    pub title: String,
+    pub population: u64,
+    pub reference_wholesale_usd_per_kgal: f64,
+    pub sprws_retail_winter_usd_per_kgal: f64,
+    pub sprws_retail_summer_usd_per_kgal: f64,
+    pub arden_hills_tier1_retail_usd_per_kgal: f64,
+    pub roseville_tier1_retail_usd_per_kgal: f64,
+    pub standalone_incremental_npv_m: f64,
+    pub standalone_all_in_npv_m: f64,
+    pub avg_demand_mgd: f64,
+    pub peak_demand_mgd: f64,
+    pub fire_flow_gpm: f64,
+    pub corridor_miles: f64,
+    pub frost_burial_depth_ft: f64,
+    pub corrosion_control_capex_k: f64,
+    pub corrosion_control_om_k_yr: f64,
+    pub assumptions_note: String,
+    pub key_finding: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct InterconnectScenario {
+    pub id: String,
+    pub label: String,
+    pub commercial_awwa: bool,
+    pub diameter_in: f64,
+    pub booster_head_ft: f64,
+    pub sprws_share_pct: f64,
+    pub capex_m: f64,
+    pub npv_m: f64,
+    pub stressed_npv_m: f64,
+    pub blended_pfoa_ppt: f64,
+    pub blended_sum4_pfas_ppt: f64,
+    pub blended_gross_alpha_pci_l: f64,
+    pub passed: bool,
+    pub checks_passed: usize,
+    pub checks_total: usize,
+    pub summary: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct InterconnectGateCheck {
+    pub id: String,
+    pub name: String,
+    pub is_holdout: bool,
+    pub actual: f64,
+    pub threshold: f64,
+    pub op: String,
+    pub unit: String,
+    pub passed: bool,
+    pub note: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct InterconnectBreakevenCurve {
+    pub id: String,
+    pub label: String,
+    pub breakeven_incremental_usd_per_kgal: Option<f64>,
+    pub breakeven_all_in_usd_per_kgal: Option<f64>,
+    #[serde(default)]
+    pub point: Vec<InterconnectSweepPoint>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct InterconnectSweepPoint {
+    pub wholesale_usd_per_kgal: f64,
+    pub diameter_in: f64,
+    pub booster_head_ft: f64,
+    pub sprws_share_pct: f64,
+    pub capex_m: f64,
+    pub npv_m: f64,
+    pub stressed_npv_m: f64,
+    pub vs_incremental_m: f64,
+    pub vs_all_in_m: f64,
+}
+
+impl InterconnectModel {
+    pub fn parse(text: &str) -> Result<Self, toml::de::Error> {
+        toml::from_str(text)
+    }
+
+    pub fn check(&self, regional: &Regional) -> Vec<String> {
+        let mut problems = Vec::new();
+        if !regional.case_study.iter().any(|cs| cs.id == self.meta.case_study) {
+            problems.push(format!(
+                "interconnect_model: unknown regional case_study '{}'",
+                self.meta.case_study
+            ));
+        }
+        if self.scenario.is_empty() {
+            problems.push("interconnect_model: no [[scenario]] entries".into());
+        }
+        if self.gate_check.is_empty() {
+            problems.push("interconnect_model: no [[gate_check]] entries".into());
+        }
+        if self.breakeven_curve.is_empty() {
+            problems.push("interconnect_model: no [[breakeven_curve]] entries".into());
+        }
+        for s in &self.scenario {
+            if !is_valid_id(&s.id) {
+                problems.push(format!("interconnect_model.scenario.{}: invalid id", s.id));
+            }
+            if s.checks_passed > s.checks_total || s.checks_total == 0 {
+                problems.push(format!(
+                    "interconnect_model.scenario.{}: invalid check count {}/{}",
+                    s.id, s.checks_passed, s.checks_total
+                ));
+            }
+            if s.passed != (s.checks_passed == s.checks_total) {
+                problems.push(format!(
+                    "interconnect_model.scenario.{}: passed flag inconsistent with check counts",
+                    s.id
+                ));
+            }
+        }
+        for c in &self.breakeven_curve {
+            if c.point.is_empty() {
+                problems.push(format!("interconnect_model.breakeven_curve.{}: no points", c.id));
+            }
+            for pair in c.point.windows(2) {
+                if pair[1].wholesale_usd_per_kgal <= pair[0].wholesale_usd_per_kgal {
+                    problems.push(format!(
+                        "interconnect_model.breakeven_curve.{}: rates must be strictly increasing",
+                        c.id
+                    ));
+                }
+            }
+        }
+        problems
+    }
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct RegionalHub {
@@ -348,8 +502,13 @@ fn check_opt_range(problems: &mut Vec<String>, label: &str, field: &str, lo: Opt
     }
 }
 
-/// Write `docs/REGIONAL.md`: core hubs, standalone vs. regionalization economics, and CortenForge hooks.
-pub fn regional_report(regional: &Regional, cities: &[CityReport], fixes: &Fixes) -> String {
+/// Write `docs/REGIONAL.md`: core hubs, standalone vs. regionalization economics, and CortenForge model results.
+pub fn regional_report(
+    regional: &Regional,
+    cities: &[CityReport],
+    fixes: &Fixes,
+    model: Option<&InterconnectModel>,
+) -> String {
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
     let proj_map: HashMap<&str, &Project> = fixes.project.iter().map(|p| (p.id.as_str(), p)).collect();
     let rollup = regional.scale_rollup(cities, fixes);
@@ -438,6 +597,87 @@ pub fn regional_report(regional: &Regional, cities: &[CityReport], fixes: &Fixes
         let _ = writeln!(out, "- **Why:** {}", cs.why_outcome);
         let _ = writeln!(out, "- **Next engineering question (CortenForge):** {}", cs.cortenforge_hook);
         let _ = writeln!(out, "- [source]({})", cs.source);
+    }
+
+    if let Some(m) = model {
+        out.push_str("\n## CortenForge Goodhart-gated physical model: South St. Paul <-> SPRWS\n\n");
+        let _ = writeln!(
+            out,
+            "Generated by `{}` (`models/interconnect` -> `data/interconnect_model.toml`). {}\n",
+            m.meta.engine, m.meta.key_finding
+        );
+        let _ = writeln!(out, "> **Anchors vs. assumptions:** {}\n", m.meta.assumptions_note);
+        let _ = writeln!(
+            out,
+            "### Goodhart Gate comparison (at ${:.2}/1,000 gal bulk wholesale benchmark)\n",
+            m.meta.reference_wholesale_usd_per_kgal
+        );
+        out.push_str("| Scenario | Pipe D | Booster H | SPRWS Share | Capex | 20-yr NPV | Stressed NPV (+20% capex / +40% elec) | Goodhart Gate |\n");
+        out.push_str("|---|---|---|---|---|---|---|---|\n");
+        for s in &m.scenario {
+            let pipe = if s.commercial_awwa {
+                format!("{:.0} in (AWWA)", s.diameter_in)
+            } else {
+                format!("{:.1} in", s.diameter_in)
+            };
+            let verdict = if s.passed {
+                format!("**PASS ({}/{})**", s.checks_passed, s.checks_total)
+            } else {
+                format!("FAIL ({}/{})", s.checks_passed, s.checks_total)
+            };
+            let _ = writeln!(
+                out,
+                "| {} | {} | {:.1} ft | {:.0}% | ${:.2}M | ${:.2}M | ${:.2}M | {} |",
+                escape_cell(&s.label),
+                pipe,
+                s.booster_head_ft,
+                s.sprws_share_pct,
+                s.capex_m,
+                s.npv_m,
+                s.stressed_npv_m,
+                verdict,
+            );
+        }
+
+        out.push_str("\n### SPRWS wholesale tariff break-even summary\n\n");
+        let _ = writeln!(
+            out,
+            "Reference Minnesota rates: SPRWS direct retail **${:.2}–${:.2}/1,000 gal**; SPRWS-supplied wholesale suburbs **${:.2}/1,000 gal** (Arden Hills Tier 1) and **${:.2}/1,000 gal** (Roseville Tier 1). South St. Paul standalone 20-yr NPV baselines: **${:.2}M** incremental ($6.6M PFAS, Well #3 sunk) and **${:.2}M** all-in ($16.59M Well #3 + PFAS).\n",
+            m.meta.sprws_retail_winter_usd_per_kgal,
+            m.meta.sprws_retail_summer_usd_per_kgal,
+            m.meta.arden_hills_tier1_retail_usd_per_kgal,
+            m.meta.roseville_tier1_retail_usd_per_kgal,
+            m.meta.standalone_incremental_npv_m,
+            m.meta.standalone_all_in_npv_m,
+        );
+        out.push_str("| Operating policy (AWWA C151, Goodhart-certified) | Break-even vs. incremental ($21.54M) | Break-even vs. all-in ($31.53M) | NPV @ $2.50/kgal | NPV @ $6.72/kgal (SPRWS retail) |\n");
+        out.push_str("|---|---|---|---|---|\n");
+        for curve in &m.breakeven_curve {
+            let be_inc = curve
+                .breakeven_incremental_usd_per_kgal
+                .map_or_else(|| "< $0.75/kgal".into(), |v| format!("**${v:.2}/kgal**"));
+            let be_all = curve
+                .breakeven_all_in_usd_per_kgal
+                .map_or_else(|| "< $0.75/kgal".into(), |v| format!("**${v:.2}/kgal**"));
+            let npv_250 = curve
+                .point
+                .iter()
+                .find(|p| (p.wholesale_usd_per_kgal - 2.50).abs() < 0.05)
+                .map_or_else(|| "—".into(), |p| format!("${:.2}M", p.npv_m));
+            let npv_retail = curve
+                .point
+                .last()
+                .map_or_else(|| "—".into(), |p| format!("${:.2}M", p.npv_m));
+            let _ = writeln!(
+                out,
+                "| {} | {} | {} | {} | {} |",
+                escape_cell(&curve.label),
+                be_inc,
+                be_all,
+                npv_250,
+                npv_retail,
+            );
+        }
     }
 
     out.push_str("\n## Hub notes and sources\n");

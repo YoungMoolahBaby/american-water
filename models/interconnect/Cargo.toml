@@ -1,0 +1,9 @@
+[package]
+name = "mnwater-interconnect"
+version = "0.1.0"
+edition = "2021"
+description = "Goodhart-gated CortenForge hydraulic and lifecycle NPV co-design model for South St. Paul <-> SPRWS interconnection."
+publish = false
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

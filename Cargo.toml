@@ -1,3 +1,8 @@
+[workspace]
+members = [".", "models/interconnect"]
+default-members = ["."]
+resolver = "2"
+
 [package]
 name = "mnwater"
 version = "0.1.0"

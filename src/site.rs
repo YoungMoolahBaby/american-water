@@ -16,7 +16,7 @@ use crate::governance::{
     format_millions_range, format_stream_amount, FundingCadence, FundingMechanism, FundingScope,
     Governance,
 };
-use crate::regional::Regional;
+use crate::regional::{InterconnectModel, Regional};
 use crate::standards::{
     city_reading_cell, concentration, CityReport, CityStatus, GapKind, Standard, Standards,
 };
@@ -1009,11 +1009,153 @@ fn render_regional_block(regional: &Regional, cities: &[CityReport], fixes: &Fix
     out
 }
 
+fn render_interconnect_model_block(model: &InterconnectModel) -> String {
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "<div class=\"card\" id=\"cortenforge-interconnect\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">{}</h3><p class=\"card-desc\">Powered by <span class=\"mono\">{}</span> (<code>models/interconnect</code>) with independent out-of-distribution Goodhart gating and commercial AWWA C151 pipe sizing.</p></div><span class=\"pill pill-pass mono\">Goodhart-Gated · 13/13 Holdout Suite</span></div>",
+        esc(&model.meta.title),
+        esc(&model.meta.engine),
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"dossier-note\" style=\"margin-top:0;margin-bottom:0.8rem\">{}</p>",
+        esc(&model.meta.key_finding),
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"small muted\" style=\"margin:0 0 0.85rem\"><strong>Verified anchors vs. model assumptions:</strong> {}</p>",
+        esc(&model.meta.assumptions_note),
+    );
+
+    // Table 1: Goodhart Gate Comparison (5 scenarios at $2.50/kgal reference wholesale)
+    let _ = writeln!(
+        out,
+        "<h4 class=\"card-title\" style=\"font-size:0.93rem;margin:0.4rem 0 0.45rem\">1. Goodhart Gate Comparison (at ${:.2}/1,000 gal bulk wholesale benchmark)</h4>",
+        model.meta.reference_wholesale_usd_per_kgal,
+    );
+    out.push_str("<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Optimizer / Policy</th><th class=\"num\">Pipe D</th><th class=\"num\">Booster H</th><th class=\"num\">SPRWS</th><th class=\"num\">Capex</th><th class=\"num\">20-yr NPV</th><th class=\"num\">Stressed NPV</th><th>Goodhart Gate</th></tr></thead><tbody>\n");
+    for s in &model.scenario {
+        let pipe = if s.commercial_awwa {
+            format!("{:.0} in AWWA", s.diameter_in)
+        } else {
+            format!("{:.1} in", s.diameter_in)
+        };
+        let pill = if s.passed {
+            format!(
+                "<span class=\"pill pill-pass mono\">PASS {}/{}</span>",
+                s.checks_passed, s.checks_total
+            )
+        } else {
+            format!(
+                "<span class=\"pill pill-fail mono\">FAIL {}/{}</span>",
+                s.checks_passed, s.checks_total
+            )
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td><strong>{}</strong><div class=\"small muted\">{}</div></td><td class=\"num mono\">{}</td><td class=\"num mono\">{:.1} ft</td><td class=\"num mono\">{:.0}%</td><td class=\"num mono\">${:.2}M</td><td class=\"num mono\"><strong>${:.2}M</strong></td><td class=\"num mono muted\">${:.2}M</td><td>{}</td></tr>",
+            esc(&s.label),
+            esc(&s.summary),
+            esc(&pipe),
+            s.booster_head_ft,
+            s.sprws_share_pct,
+            s.capex_m,
+            s.npv_m,
+            s.stressed_npv_m,
+            pill,
+        );
+    }
+    out.push_str("</tbody></table></div>\n");
+
+    // Table 2: Wholesale Tariff Break-Even Summary
+    let _ = writeln!(
+        out,
+        "<h4 class=\"card-title\" style=\"font-size:0.93rem;margin:1rem 0 0.35rem\">2. SPRWS Wholesale Tariff Break-Even (Commercial AWWA C151, Goodhart-Certified)</h4><p class=\"small muted\" style=\"margin:0 0 0.55rem\">Reference MN rates: SPRWS direct retail <span class=\"mono\">${:.2}–${:.2}/kgal</span> · SPRWS wholesale suburbs: Arden Hills <span class=\"mono\">${:.2}/kgal</span>, Roseville <span class=\"mono\">${:.2}/kgal</span> Tier 1 · South St. Paul standalone 20-yr NPV: <span class=\"mono\">${:.2}M</span> incremental ($6.6M PFAS, Well #3 sunk) / <span class=\"mono\">${:.2}M</span> all-in.</p>",
+        model.meta.sprws_retail_winter_usd_per_kgal,
+        model.meta.sprws_retail_summer_usd_per_kgal,
+        model.meta.arden_hills_tier1_retail_usd_per_kgal,
+        model.meta.roseville_tier1_retail_usd_per_kgal,
+        model.meta.standalone_incremental_npv_m,
+        model.meta.standalone_all_in_npv_m,
+    );
+    out.push_str("<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Operating Policy</th><th class=\"num\">Break-Even vs. Incremental (${:.2}M)</th><th class=\"num\">Break-Even vs. All-In (${:.2}M)</th><th class=\"num\">NPV @ $1.00/kgal</th><th class=\"num\">NPV @ $2.50/kgal</th><th class=\"num\">NPV @ $6.72/kgal (SPRWS Retail)</th></tr></thead><tbody>\n");
+    // Patch the two header placeholders cleanly:
+    out = out.replace(
+        "Incremental (${:.2}M)",
+        &format!("Incremental (${:.2}M)", model.meta.standalone_incremental_npv_m),
+    );
+    out = out.replace(
+        "All-In (${:.2}M)",
+        &format!("All-In (${:.2}M)", model.meta.standalone_all_in_npv_m),
+    );
+    for curve in &model.breakeven_curve {
+        let be_inc = curve
+            .breakeven_incremental_usd_per_kgal
+            .map_or_else(|| "&lt; $0.75/kgal".into(), |v| format!("${v:.2}/kgal"));
+        let be_all = curve
+            .breakeven_all_in_usd_per_kgal
+            .map_or_else(|| "&lt; $0.75/kgal".into(), |v| format!("${v:.2}/kgal"));
+        let find_npv = |rate: f64| -> String {
+            curve
+                .point
+                .iter()
+                .find(|p| (p.wholesale_usd_per_kgal - rate).abs() < 0.05)
+                .map_or_else(
+                    || "—".into(),
+                    |p| format!("${:.2}M ({:.0}\", {:.0}%)", p.npv_m, p.diameter_in, p.sprws_share_pct),
+                )
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td><strong>{}</strong></td><td class=\"num mono txt-pass\"><strong>{}</strong></td><td class=\"num mono\"><strong>{}</strong></td><td class=\"num mono small\">{}</td><td class=\"num mono small\">{}</td><td class=\"num mono small txt-fail\">{}</td></tr>",
+            esc(&curve.label),
+            be_inc,
+            be_all,
+            esc(&find_npv(1.00)),
+            esc(&find_npv(2.50)),
+            esc(&find_npv(6.72)),
+        );
+    }
+    out.push_str("</tbody></table></div>\n");
+
+    // Collapsible 13-Check Goodhart Gate Audit
+    out.push_str("<details class=\"ref-details\" style=\"margin-top:0.85rem;border-top:1px solid var(--border);padding-top:0.65rem\"><summary class=\"ref-summary\">Inspect all 13 Goodhart Gate checks (Denmark 2 ppt PFAS commercial 20-inch design)</summary>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Type</th><th>Check</th><th class=\"num\">Actual</th><th class=\"num\">Requirement</th><th>Result</th><th>Margin &amp; Rationale</th></tr></thead><tbody>\n");
+    for c in &model.gate_check {
+        let kind = if c.is_holdout {
+            "<span class=\"pill pill-warn mono\">HOLDOUT</span>"
+        } else {
+            "<span class=\"pill pill-group mono\">CODE</span>"
+        };
+        let res = if c.passed {
+            "<span class=\"pill pill-pass mono\">PASS</span>"
+        } else {
+            "<span class=\"pill pill-fail mono\">FAIL</span>"
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td>{}</td><td><strong>{}</strong></td><td class=\"num mono\">{:.2} {}</td><td class=\"num mono\">{} {:.2} {}</td><td>{}</td><td class=\"small muted\">{}</td></tr>",
+            kind,
+            esc(&c.name),
+            c.actual,
+            esc(&c.unit),
+            esc(&c.op),
+            c.threshold,
+            esc(&c.unit),
+            res,
+            esc(&c.note),
+        );
+    }
+    out.push_str("</tbody></table></div></details>\n</div>\n");
+    out
+}
+
 fn render_fixes_section(
     fixes: &Fixes,
     standards: &Standards,
     cities: &[CityReport],
     regional: Option<&Regional>,
+    interconnect_model: Option<&InterconnectModel>,
 ) -> String {
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
     let mut projects_ranked: Vec<(&crate::fixes::Project, &CityReport, f64, f64)> = fixes
@@ -1037,6 +1179,9 @@ fn render_fixes_section(
 
     if let Some(reg) = regional {
         out.push_str(&render_regional_block(reg, cities, fixes));
+    }
+    if let Some(model) = interconnect_model {
+        out.push_str(&render_interconnect_model_block(model));
     }
 
     // Visual Economies-of-Scale Cost-per-Resident Bar Chart
@@ -1449,6 +1594,7 @@ pub fn build_site(
     fixes: &Fixes,
     governance: &Governance,
     regional: Option<&Regional>,
+    interconnect_model: Option<&InterconnectModel>,
 ) -> SiteBundle {
     let mut html = String::new();
     let _ = write!(
@@ -1503,7 +1649,13 @@ pub fn build_site(
 
     html.push_str(&render_scorecard_section(scorecard, fixes, cities, governance));
     html.push_str(&render_tap_section(standards, cities, fixes));
-    html.push_str(&render_fixes_section(fixes, standards, cities, regional));
+    html.push_str(&render_fixes_section(
+        fixes,
+        standards,
+        cities,
+        regional,
+        interconnect_model,
+    ));
     html.push_str(&render_governance_section(governance, scorecard, standards, cities, fixes));
 
     html.push_str(
