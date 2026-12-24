@@ -6,14 +6,15 @@ Netherlands, and Denmark. The goal is to find where Minnesota is actually
 behind, then work on closing each gap.
 
 The interactive static website is generated directly from the TOML data into
-[site/index.html](site/index.html) (`cargo run -- site`). The generated
+[site/index.html](site/index.html) (`cargo run -- site`) and deployed live at
+https://youngmoolahbaby.github.io/minnesota-water/. The generated
 Markdown reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 [docs/STANDARDS.md](docs/STANDARDS.md) (including the St. Paul Metro vs. global
 best-in-class tap comparison and 16-city Twin Cities metro tap checks covering
 ~1.46 million residents),
 [docs/FIXES.md](docs/FIXES.md), [docs/REGIONAL.md](docs/REGIONAL.md) (core
-river hubs vs. standalone suburban plants and CortenForge modeling hooks), and
-[docs/GOVERNANCE.md](docs/GOVERNANCE.md).
+river hubs vs. standalone suburban plants plus two Goodhart-gated CortenForge
+co-design models), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
 ## How it works
 
@@ -28,6 +29,11 @@ river hubs vs. standalone suburban plants and CortenForge modeling hooks), and
 - `data/regional.toml` compares core Twin Cities river hubs (St. Paul McCarrons
   and Minneapolis Columbia Heights) against tracked standalone suburban plants
   and real Minnesota regionalization studies.
+- `models/interconnect` and `models/east_metro` are isolated Cargo workspace
+  members using `cortenforge 0.10.0` (`sim` feature) for Goodhart-gated
+  hydraulic and 20-year lifecycle NPV co-design, exporting verified snapshots
+  to `data/interconnect_model.toml` and `data/east_metro_model.toml` so the
+  root `mnwater` crate stays lightweight (`serde` + `toml` only).
 - `data/governance.toml` maps Minnesota's agencies vs. global benchmarks,
   separates grants from loans and watershed money from pipes/plants, and ties
   each structural seam to real cities and concrete Minnesota policy levers.
@@ -35,14 +41,14 @@ river hubs vs. standalone suburban plants and CortenForge modeling hooks), and
   without a source, a value outside its range, mismatched units, uncovered
   hazards, or a target that does not match the country it claims to come from).
 - `cargo run -- report` checks, then writes `docs/SCORECARD.md`,
-  `docs/STANDARDS.md`, `docs/FIXES.md`, and `docs/GOVERNANCE.md`.
-- `cargo run -- site` checks, then writes the 4-view static website to
-  `site/index.html`, `site/style.css`, and `site/app.js`.
+  `docs/STANDARDS.md`, `docs/FIXES.md`, `docs/REGIONAL.md`, and `docs/GOVERNANCE.md`.
+- `cargo run -- site` checks, then writes the 4-view static website (including
+  inline SVG model charts) to `site/index.html`, `site/style.css`, and `site/app.js`.
 - `cargo run -- verify` checks the data and fails if generated docs or `site/`
   files are out of date.
 - `cargo run -- audit` lists remaining weak spots in the data (unmeasured rows,
   missing targets, low confidence, Wikipedia sources, missing benchmarks).
-- `cargo test` runs the tests.
+- `cargo test --workspace` runs all 46 tests (33 root + 8 interconnect + 5 east_metro).
 
 To change any figure, edit the TOML file and run `report` and `site`. Never
 edit `docs/*.md` or `site/*` by hand.
@@ -80,5 +86,7 @@ edit `docs/*.md` or `site/*` by hand.
 
 ## Next
 
-1. Pick the first gap to work on. Physical models (groundwater, pipes) go in
-   CortenForge when a gap needs one; the scorecard itself does not.
+1. Extend the Goodhart-gated CortenForge models to the Northeast Metro / White
+   Bear Lake aquifer-drawdown corridor (Lino Lakes, White Bear Lake, SPRWS
+   Vadnais chain) and evaluate interactive client-side WASM once multi-city
+   coalition toggling warrants it.

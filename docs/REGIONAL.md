@@ -23,7 +23,7 @@ Twin Cities core river utilities (St. Paul Regional Water Services and Minneapol
 - **Regional path:** 3M Plan Option 3: Pipe Mississippi River water via SPRWS to Oakdale/Lake Elmo + regional links ($299.1M)
 - **Outcome:** Rejected regional Option 3; cities built standalone PFAS plants
 - **Why:** East Metro suburbs strongly preferred groundwater independence and feared losing rate control to St. Paul (SPRWS). Yet real 2025–2028 standalone bids in just these tracked cities have already surged to $546M–$647M (more than double the 2021 conceptual estimate) while still leaving Cottage Grove's 14.9 pCi/L gross alpha / 4.0 pCi/L radium and Woodbury's 8.8 pCi/L gross alpha untreated.
-- **Next engineering question (CortenForge):** Model transmission-main hydraulics, booster pumping energy, and lifecycle NPV of a shared East Metro regional backbone vs. six independent GAC/IX plants with multi-hazard polishing.
+- **Next engineering question (CortenForge):** Modeled in models/east_metro (12/12 Goodhart checks): a 4-city Washington County AWWA backbone + paid McCarrons expansion & local peak-shaving costs $269.2M capex vs. $477M–$578M standalone (break-even <= $2.81–$3.73/kgal), while crossing the Mississippi to Hastings is marginally costlier than local plants.
 - [source](https://3msettlement.state.mn.us/projects/investing-east-metro-drinking-water)
 
 ### South St. Paul: Standalone PFAS Plant vs. Wholesale SPRWS Interconnection (2026)
@@ -34,7 +34,7 @@ Twin Cities core river utilities (St. Paul Regional Water Services and Minneapol
 - **Regional path:** Wholesale interconnection to bordering St. Paul Regional Water Services (SPRWS) (cost not publicly released yet)
 - **Outcome:** PFAS Feasibility Study accepted Feb 17, 2026; decision pending
 - **Why:** South St. Paul (~20,664 people) sits directly across the city line from SPRWS pipes (West St. Paul and St. Paul) and already carries a $9.99M PFA loan for Well #3 radium treatment plus $0.75/1,000 gal surcharges. The Feb 2026 consultant study explicitly weighed standalone GAC/RO treatment against connecting to SPRWS, though detailed interconnect cost figures are not yet posted in a public summary.
-- **Next engineering question (CortenForge):** Size a border-crossing SPRWS wholesale meter/booster station and blend-chemistry corrosion check (chloraminated river water into iron/lead mains) against standalone wellhead GAC + radium O&M.
+- **Next engineering question (CortenForge):** Modeled in models/interconnect (13/13 Goodhart checks): commercial 18–20 in AWWA main + N+1 booster + locked lead corrosion control costs $9.3M–$9.5M capex, beating standalone incremental PFAS ($21.5M 20-yr NPV) only under marginal-headroom pricing <= $0.84–$1.28/kgal ($1.65–$3.42/kgal all-in).
 - [source](https://www.southstpaulmn.gov/895/PFAS)
 
 ### Northeast Metro / White Bear Lake: SPRWS Surface-Water Switch vs. Isolated Wells (2014)

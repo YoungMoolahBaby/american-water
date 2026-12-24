@@ -157,6 +157,14 @@ year = 2025
 conf = "high"
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 note = "100% of Singapore's population is served by PUB's piped water supply (2023 to 2025)."
+[metric.benchmarks.netherlands]
+value = 0
+low = 0
+high = 20000
+year = 2024
+conf = "high"
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+note = "Effectively zero (~99.9%+ connected): Vewin's Kerngegevens 2025 records 18,048,000 residents across 8.69 million piped connections served by the 10 regional public water companies (high end allows for <0.1% remote off-grid residences)."
 
 [[metric]]
 id = "wells_nitrate"
@@ -170,7 +178,7 @@ value = 0
 from = "standard"
 why = "Nobody drinks water above the federal limit."
 [metric.minnesota]
-note = "No statewide random survey. In the Department of Agriculture's Township Testing Program across 344 vulnerable townships (2013 to 2019), 9.1% of 32,217 wells exceeded 10 mg/L on initial tests (4.7% of 28,932 in the final fertilizer-attributed set, and 143 townships had 10% or more over). In the Southeast volunteer network (2008 to 2023) it ranged from 7.5% to 14.6%; in Central Sands (2011 to 2023), 1.1% to 4.5%."
+note = "No statewide random survey. In the Department of Agriculture's Township Testing Program across 344 vulnerable townships (2013 to 2019), 9.1% of 32,217 wells exceeded 10 mg/L on initial tests (4.7% of 28,932 in the final fertilizer-attributed set, and 143 townships had 10% or more over). In the 2024 Southeast Volunteer Nitrate Monitoring Network (376 wells across 8 karst counties), 9.8% exceeded 10 mg/L (2008 to 2023 range: 7.5% to 14.6%); Central Sands network runs ~2% (2011 to 2023 range: 1.1% to 4.5%)."
 source = "https://www.eqb.state.mn.us/sites/eqb/files/appendix_a_0.pdf"
 
 [[metric]]
@@ -298,7 +306,7 @@ high = 11
 year = 2020
 conf = "medium"
 source = "https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/statewide-report.pdf"
-note = "All the water of the 236 large utilities with believable data, taken together. It was 8.9% in 2017. Not the whole state: 106 other large utilities did not report believable data, and small utilities lose about 11%."
+note = "All the water of the 236 large utilities with believable data, taken together. It was 8.9% in 2017. Not the whole state: 106 other large utilities did not report believable data, and small utilities lose about 11%. Recent Minn. Stat. 103G.291 updates shift utilities toward AWWA real-loss vs. apparent-loss audits, but no newer statewide average is published yet."
 [metric.benchmarks.israel]
 value = 6
 low = 6
@@ -396,7 +404,7 @@ high = 208
 year = 2018
 conf = "medium"
 source = "https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/2018-water-conservation-report.pdf"
-note = "52 gallons in 2017, measured over 3.4 million people (the low end), then 55 in 2018. It rose again in 2020 with people at home; the 2020 report shows only an unlabeled chart."
+note = "52 gallons in 2017 (measured over 3.4 million people, also DNR's current indoor baseline estimate), rising to 55 gallons (208 L) in 2018. No newer statewide average is published; the 2020 report shows only an unlabeled chart, and the 2025 EQB Water Availability Report notes 83% of reporting suppliers met the 75-gallon goal in 2023 (down from 92% in 2018 during dry summers)."
 [metric.benchmarks.singapore]
 value = 141
 low = 141
@@ -539,7 +547,7 @@ theme = "Running the system"
 name = "Drinking water and wastewater work needed over 20 years"
 unit = "$ bn"
 better = "lower"
-note = "From the two EPA surveys. Drinking water $10.2 billion, of which $6.0 billion is pipes. Wastewater and stormwater $6.7 billion, of which about $3.1 billion is septic and other small on-site systems. No target until we compare it with what is actually being spent each year."
+note = "From the two EPA surveys. Drinking water $10.2 billion, of which $6.0 billion is pipes. Wastewater and stormwater $6.7 billion, of which about $3.1 billion is septic and other small on-site systems. Equals ~$845M/yr over 20 years against $50M–$100M/yr in recurring state capital grants and $200M–$400M/yr in repayable PFA loans (tracked in docs/GOVERNANCE.md); left without a target because it is an inventory of needed work rather than a zero-spending goal."
 [metric.minnesota]
 value = 16.9
 low = 16.9
