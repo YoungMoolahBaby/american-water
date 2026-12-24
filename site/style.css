@@ -794,6 +794,78 @@ code {
 
 .empty-msg { text-align: center; color: var(--muted); padding: 1.5rem; }
 
+/* Live WASM Sandbox */
+.sb-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.9fr) minmax(0, 1.45fr);
+  gap: 1rem;
+  align-items: start;
+}
+.sb-controls-card { position: sticky; top: 112px; }
+.sb-presets-wrap {
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.sb-sliders { display: flex; flex-direction: column; gap: 0.72rem; }
+.sb-ctrl { display: flex; flex-direction: column; gap: 0.25rem; }
+.sb-ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.83rem;
+}
+.sb-ctrl-val { font-weight: 700; color: var(--accent); font-size: 0.84rem; }
+.sb-ctrl input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+.sb-ctrl select {
+  width: 100%;
+  padding: 0.36rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.83rem;
+}
+.sb-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+.sb-kpi {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+}
+.sb-kpi-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+.sb-kpi-val { font-size: 1.18rem; font-weight: 750; margin: 0.15rem 0 0.1rem; color: var(--ink); }
+.sb-kpi-sub { font-size: 0.76rem; color: var(--ink-2); }
+.sb-bars { display: flex; flex-direction: column; gap: 0.55rem; }
+.sb-bar-row { display: grid; grid-template-columns: 155px 1fr 78px; align-items: center; gap: 0.6rem; font-size: 0.8rem; }
+.sb-bar-track {
+  position: relative;
+  height: 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.sb-bar-fill { height: 100%; border-radius: 3px; transition: width 80ms linear; }
+.sb-bar-mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: #0d6832;
+}
+.sb-row-fail { background: #fef2f2 !important; }
+@media (max-width: 960px) {
+  .sb-layout { grid-template-columns: 1fr; }
+  .sb-controls-card { position: static; }
+  .sb-bar-row { grid-template-columns: 125px 1fr 68px; }
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);

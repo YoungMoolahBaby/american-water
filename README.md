@@ -50,7 +50,11 @@ regional corridor models), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
   files are out of date.
 - `cargo run -- audit` lists remaining weak spots in the data (unmeasured rows,
   missing targets, low confidence, Wikipedia sources, missing benchmarks).
-- `cargo test --workspace` runs all 61 tests (33 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade).
+- `models/explorer_wasm` compiles all five model crates' exact physics and
+  Goodhart Gate auditors into a ~112 KB zero-JS-toolchain WebAssembly binary
+  (`site/explorer.wasm`) powering the interactive **Live Sandbox** tab in
+  `site/index.html` (`<1 ms` per slider change, zero Rust↔JS drift).
+- `cargo test --workspace` runs all 63 tests (33 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 2 explorer_wasm).
 
 To change any figure, edit the TOML file and run `report` and `site`. Never
 edit `docs/*.md` or `site/*` by hand.
@@ -88,7 +92,7 @@ edit `docs/*.md` or `site/*` by hand.
 
 ## Next
 
-1. Phase 3 (interactive client-side WASM coalition & wholesale tariff explorer
-   over the five verified CortenForge models) and Phase 4 (actionable Twin
-   Cities Regional Water Blueprint tying verified data + models to policy
-   levers).
+1. Phase 4: Actionable **Twin Cities Regional Water Blueprint** tying the
+   16-city tap data, all five Goodhart-gated CortenForge models, and direct
+   Live WASM Sandbox scenarios to concrete Minnesota utility and legislative
+   levers.

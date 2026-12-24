@@ -884,9 +884,17 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
         bundle.index_html.contains("<svg viewBox="),
         "missing inline SVG charts in site/index.html"
     );
-    for view in ["view-scorecard", "view-tap", "view-fixes", "view-governance"] {
+    for view in ["view-scorecard", "view-tap", "view-fixes", "view-governance", "view-sandbox"] {
         assert!(bundle.index_html.contains(view), "missing view {view}");
     }
+    assert!(
+        bundle.app_js.contains("explorer.wasm"),
+        "missing Rust->WASM loader in site/app.js"
+    );
+    assert!(
+        repo_root().join("site").join("explorer.wasm").is_file(),
+        "missing compiled site/explorer.wasm binary"
+    );
     for m in &card.metric {
         assert!(bundle.index_html.contains(&m.id), "missing metric {}", m.id);
     }

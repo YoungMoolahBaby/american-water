@@ -1,0 +1,15 @@
+[package]
+name = "mnwater-explorer-wasm"
+version = "0.1.0"
+edition = "2024"
+description = "Zero-drift Rust->WASM live physics & Goodhart Gate evaluator for all five Minnesota Water engineering models"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mnwater-interconnect = { path = "../interconnect" }
+mnwater-east-metro = { path = "../east_metro" }
+mnwater-northeast-metro = { path = "../northeast_metro" }
+mnwater-joint-powers = { path = "../joint_powers" }
+mnwater-st-paul-upgrade = { path = "../st_paul_upgrade" }

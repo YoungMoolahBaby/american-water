@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const views = ["scorecard", "tap", "fixes", "governance"];
+  const views = ["scorecard", "tap", "fixes", "governance", "sandbox"];
   const navTabs = Array.from(document.querySelectorAll("[data-nav]"));
   const panels = Array.from(document.querySelectorAll("[data-view]"));
 
@@ -68,6 +68,8 @@
         el.classList.add("flash");
         el.scrollIntoView({ behavior: "smooth", block: "center" });
       }
+    } else if (view === "sandbox" && sub && typeof selectSandboxModel === "function") {
+      selectSandboxModel(sub, false);
     }
   }
 
@@ -279,5 +281,302 @@
     });
   });
 
+  // =========================================================================
+  // Live Rust -> WebAssembly Sandbox (`site/explorer.wasm`)
+  // =========================================================================
+  const SB_SPECS = {
+    st_paul: {
+      title: "St. Paul (SPRWS) to Global Best-in-Class",
+      desc: "Optimize lead-line dig-out pace, McCarrons post-filter GAC polishing (under locked US EPA SWTR chloramine law), DMA leak sensors, LSLR grant share, and Phase-1 regional headroom sharing.",
+      controls: [
+        { id: "lsl_rate", label: "Lead line pace (lines/yr)", min: 1200, max: 4000, step: 50, val: 2200, fmt: (v) => v + "/yr" },
+        { id: "pou", label: "Interim NSF-53 filters (% LSL homes)", min: 0, max: 100, step: 5, val: 95, fmt: (v) => v + "%" },
+        { id: "ebct", label: "McCarrons post-filter GAC EBCT (min)", min: 0, max: 20, step: 0.5, val: 15.0, fmt: (v) => (v < 0.1 ? "none" : v.toFixed(1) + " min") },
+        { id: "regen", label: "GAC reactivation interval (yr)", min: 0.5, max: 3.0, step: 0.05, val: 0.95, fmt: (v) => v.toFixed(2) + " yr" },
+        { id: "dma", label: "DMA + acoustic leak sensors (% grid)", min: 0, max: 100, step: 5, val: 100, fmt: (v) => v + "%" },
+        { id: "renewal", label: "Cast-iron main renewal (mi/yr)", min: 4, max: 24, step: 0.5, val: 14.0, fmt: (v) => v.toFixed(1) + " mi/yr" },
+        { id: "grant", label: "State/Federal LSLR grant share (%)", min: 0, max: 100, step: 5, val: 50, fmt: (v) => v + "%" },
+        { id: "export", label: "Phase-1 regional headroom sold (MGD)", min: 0, max: 30, step: 1, val: 15, fmt: (v) => v + " MGD" },
+      ],
+      presets: [
+        { label: "Certified + 15 MGD Sharing", vals: { lsl_rate: 2200, pou: 95, ebct: 15.0, regen: 0.95, dma: 100, renewal: 14.0, grant: 50, export: 15 } },
+        { label: "Certified Standalone", vals: { lsl_rate: 2200, pou: 95, ebct: 15.0, regen: 0.95, dma: 100, renewal: 14.0, grant: 50, export: 0 } },
+        { label: "0% LSLR Grants", vals: { lsl_rate: 2200, pou: 95, ebct: 15.0, regen: 0.95, dma: 100, renewal: 14.0, grant: 0, export: 0 } },
+        { label: "No DMA (Dig 24 mi/yr — Fail)", vals: { lsl_rate: 2300, pou: 100, ebct: 14.0, regen: 0.90, dma: 0, renewal: 24.0, grant: 50, export: 0 } },
+        { label: "Status Quo 2025 (Fail)", vals: { lsl_rate: 1400, pou: 0, ebct: 0, regen: 4.0, dma: 0, renewal: 8.0, grant: 50, export: 0 } },
+      ],
+      evalWasm: (w, v) => w.eval_st_paul(v.lsl_rate, v.pou, v.ebct, v.regen, v.dma, v.renewal, v.grant, v.export),
+    },
+    interconnect: {
+      title: "South St. Paul <-> SPRWS Wholesale Interconnect",
+      desc: "Explore why SPRWS retail pricing ($6.72/kgal) kills a physically optimal AWWA C151 interconnect, and watch undersized pipes fail unseen Year-20 fire-flow & sag holdouts.",
+      controls: [
+        { id: "rate", label: "SPRWS wholesale tariff ($/1,000 gal)", min: 0.50, max: 7.00, step: 0.05, val: 1.25, fmt: (v) => "$" + v.toFixed(2) },
+        { id: "diam", label: "Transmission pipe diameter (in)", min: 8, max: 24, step: 2, val: 20, fmt: (v) => v + "\"" },
+        { id: "head", label: "N+1 booster pump head (ft)", min: 20, max: 200, step: 5, val: 110, fmt: (v) => v + " ft" },
+        { id: "share", label: "SPRWS blend share (% avg demand)", min: 15, max: 100, step: 1, val: 100, fmt: (v) => v + "%" },
+        { id: "policy", label: "Water quality target bar", type: "select", val: 1, options: [[0, "EPA 2029 Legal Bar (PFOA <= 4 ppt)"], [1, "Denmark Best-in-Class (Sum-4-PFAS <= 2 ppt)"]] },
+      ],
+      presets: [
+        { label: "Certified 20\" @ $1.25 Marginal", vals: { rate: 1.25, diam: 20, head: 110, share: 100, policy: 1 } },
+        { label: "Certified @ SPRWS Retail ($6.72)", vals: { rate: 6.72, diam: 20, head: 110, share: 100, policy: 1 } },
+        { label: "Denmark 2 ppt Blend (86%)", vals: { rate: 0.90, diam: 20, head: 105, share: 86, policy: 1 } },
+        { label: "Naive 8\" Pipe (Fail)", vals: { rate: 2.50, diam: 8, head: 25, share: 25, policy: 0 } },
+      ],
+      evalWasm: (w, v) => w.eval_interconnect(v.rate, v.diam, v.head, v.share, v.policy),
+    },
+    east_metro: {
+      title: "East Metro 3M Plume 5-City Branching Backbone",
+      desc: "Test Washington County coalitions against $546M-$647M standalone bids, SPRWS wholesale pricing, and McCarrons's 42 MGD structural peak ceiling.",
+      controls: [
+        { id: "coalition", label: "Regional coalition", type: "select", val: 2, options: [[0, "Inner Plume (Oakdale + Lake Elmo, 45k)"], [1, "Core Plume (+ Woodbury, 128k)"], [2, "WashCo 4-City (+ Cottage Grove, 172k)"], [3, "Full 5-City (+ Hastings across river, 195k)"]] },
+        { id: "rate", label: "SPRWS wholesale tariff ($/1,000 gal)", min: 0.50, max: 7.00, step: 0.05, val: 2.50, fmt: (v) => "$" + v.toFixed(2) },
+        { id: "peak", label: "Peak demand served by backbone (%)", min: 30, max: 100, step: 1, val: 38, fmt: (v) => v + "%" },
+        { id: "head", label: "Main booster head (ft)", min: 60, max: 220, step: 5, val: 155, fmt: (v) => v + " ft" },
+        { id: "offset", label: "Trunk pipe size shift vs. certified (in)", min: -12, max: 12, step: 6, val: 0, fmt: (v) => (v >= 0 ? "+" : "") + v + "\"" },
+      ],
+      presets: [
+        { label: "WashCo 4-City @ $2.50 Bulk", vals: { coalition: 2, rate: 2.50, peak: 38, head: 155, offset: 0 } },
+        { label: "WashCo @ SPRWS Retail ($6.72)", vals: { coalition: 2, rate: 6.72, peak: 38, head: 155, offset: 0 } },
+        { label: "Full 5-City (+ Hastings)", vals: { coalition: 3, rate: 2.50, peak: 39, head: 165, offset: 0 } },
+        { label: "100% Peak Oversubscribed (Fail)", vals: { coalition: 3, rate: 2.50, peak: 100, head: 165, offset: 0 } },
+        { label: "Undersized Trunks -12\" (Fail)", vals: { coalition: 2, rate: 2.50, peak: 38, head: 155, offset: -12 } },
+      ],
+      evalWasm: (w, v) => w.eval_east_metro(v.coalition, v.rate, v.peak, v.head, v.offset),
+    },
+    northeast_metro: {
+      title: "Northeast Metro / White Bear Lake Aquifer Recovery",
+      desc: "Balance annual base-load SPRWS conversion vs. summer peak well-shaving to hold White Bear Lake above DNR's 922.0 ft floor through an unseen 2012-style drought.",
+      controls: [
+        { id: "corridor", label: "Northeast Metro scope", type: "select", val: 0, options: [[0, "Met Council Phase I Core 5 Cities (83.4k)"], [1, "Phase I + Lino Lakes (+8.6 MGD, 102k)"]] },
+        { id: "rate", label: "SPRWS wholesale tariff ($/1,000 gal)", min: 0.50, max: 7.00, step: 0.05, val: 2.50, fmt: (v) => "$" + v.toFixed(2) },
+        { id: "annual", label: "Annual volume from SPRWS (%)", min: 20, max: 100, step: 1, val: 74, fmt: (v) => v + "%" },
+        { id: "peak", label: "Summer peak from SPRWS (%)", min: 20, max: 100, step: 1, val: 34, fmt: (v) => v + "%" },
+        { id: "head", label: "Main booster head (ft)", min: 60, max: 210, step: 5, val: 155, fmt: (v) => v + " ft" },
+      ],
+      presets: [
+        { label: "Conjunctive Optimal ($95M, 13/13)", vals: { corridor: 0, rate: 2.50, annual: 74, peak: 34, head: 155 } },
+        { label: "Full-Peak 100% ($174M)", vals: { corridor: 0, rate: 2.50, annual: 100, peak: 100, head: 135 } },
+        { label: "Phase I + Lino Lakes", vals: { corridor: 1, rate: 2.50, annual: 68, peak: 32, head: 165 } },
+        { label: "Naive 25% (WBL Crashes — Fail)", vals: { corridor: 0, rate: 2.50, annual: 25, peak: 44, head: 110 } },
+      ],
+      evalWasm: (w, v) => w.eval_northeast_metro(v.corridor, v.rate, v.annual, v.peak, v.head),
+    },
+    joint_powers: {
+      title: "Non-Settlement Suburbs: Hybrid RO/GAC & Joint Powers",
+      desc: "Balance RO split and membrane recovery against unseen +20% silica scaling, MCES sewer radium limits, and 4 deg C winter RO pressure across non-3M suburbs.",
+      controls: [
+        { id: "case_idx", label: "Non-settlement city / coalition", type: "select", val: 0, options: [[0, "Apple Valley Standalone (22 MGD, 55k)"], [1, "Apple Valley + Burnsville Joint-Powers (40 MGD, 120k)"], [2, "Stillwater 1-Plant Consolidated GAC (7 MGD, 21k)"], [3, "Brooklyn Park Hybrid RO/GAC (28 MGD, 84k)"]] },
+        { id: "split", label: "Reverse Osmosis (RO) split (% flow)", min: 0, max: 100, step: 1, val: 62, fmt: (v) => v + "%" },
+        { id: "rec", label: "RO membrane recovery (%)", min: 65, max: 92, step: 1, val: 82, fmt: (v) => v + "%" },
+        { id: "brine", label: "MCES sewer brine fee ($/1,000 gal)", min: 2.0, max: 12.0, step: 0.25, val: 6.50, fmt: (v) => "$" + v.toFixed(2) },
+      ],
+      presets: [
+        { label: "AV Hybrid RO/GAC (62% / 82%)", vals: { case_idx: 0, split: 62, rec: 82, brine: 6.50 } },
+        { label: "AV + Burnsville 40 MGD Joint Powers", vals: { case_idx: 1, split: 50, rec: 82, brine: 6.50 } },
+        { label: "Stillwater 1-Plant Pure GAC (0% RO)", vals: { case_idx: 2, split: 0, rec: 80, brine: 6.50 } },
+        { label: "Brooklyn Park Hybrid (PFAS + Alpha)", vals: { case_idx: 3, split: 65, rec: 82, brine: 6.50 } },
+        { label: "Naive 92% Brine Crank (Fail)", vals: { case_idx: 0, split: 100, rec: 92, brine: 6.50 } },
+        { label: "Naive 0% RO on AV (Fail Radium)", vals: { case_idx: 0, split: 0, rec: 80, brine: 6.50 } },
+      ],
+      evalWasm: (w, v) => w.eval_joint_powers(v.case_idx, v.split, v.rec, v.brine),
+    },
+  };
+
+  let wasmExports = null;
+  let activeSbModel = "st_paul";
+  const sbState = {};
+  Object.keys(SB_SPECS).forEach((k) => {
+    sbState[k] = {};
+    SB_SPECS[k].controls.forEach((c) => {
+      sbState[k][c.id] = c.val;
+    });
+  });
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function readWasmJson(len) {
+    const ptr = wasmExports.out_ptr();
+    const bytes = new Uint8Array(wasmExports.memory.buffer, ptr, len);
+    return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+  }
+
+  function renderSandboxControls(modelId) {
+    const spec = SB_SPECS[modelId];
+    const titleEl = document.getElementById("sb-model-title");
+    const descEl = document.getElementById("sb-model-desc");
+    const presetsEl = document.getElementById("sb-presets");
+    const controlsEl = document.getElementById("sb-controls");
+    if (!spec || !controlsEl) return;
+
+    titleEl.textContent = spec.title;
+    descEl.textContent = spec.desc;
+
+    presetsEl.innerHTML = "";
+    spec.presets.forEach((p) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = p.label;
+      btn.addEventListener("click", () => {
+        Object.assign(sbState[modelId], p.vals);
+        renderSandboxControls(modelId);
+        runSandboxEval();
+      });
+      presetsEl.appendChild(btn);
+    });
+
+    controlsEl.innerHTML = "";
+    spec.controls.forEach((c) => {
+      const wrap = document.createElement("div");
+      wrap.className = "sb-ctrl";
+      const cur = sbState[modelId][c.id];
+      if (c.type === "select") {
+        wrap.innerHTML = '<div class="sb-ctrl-head"><label for="sb-c-' + c.id + '">' + escHtml(c.label) + '</label></div>';
+        const sel = document.createElement("select");
+        sel.id = "sb-c-" + c.id;
+        c.options.forEach(([ov, ol]) => {
+          const opt = document.createElement("option");
+          opt.value = String(ov);
+          opt.textContent = ol;
+          if (Number(ov) === Number(cur)) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener("change", () => {
+          sbState[modelId][c.id] = Number(sel.value);
+          runSandboxEval();
+        });
+        wrap.appendChild(sel);
+      } else {
+        const valSpanId = "sb-v-" + c.id;
+        wrap.innerHTML = '<div class="sb-ctrl-head"><label for="sb-c-' + c.id + '">' + escHtml(c.label) + '</label><span class="sb-ctrl-val mono" id="' + valSpanId + '">' + escHtml(c.fmt(cur)) + '</span></div>';
+        const inp = document.createElement("input");
+        inp.type = "range";
+        inp.id = "sb-c-" + c.id;
+        inp.min = String(c.min);
+        inp.max = String(c.max);
+        inp.step = String(c.step);
+        inp.value = String(cur);
+        inp.addEventListener("input", () => {
+          const nv = Number(inp.value);
+          sbState[modelId][c.id] = nv;
+          const vs = document.getElementById(valSpanId);
+          if (vs) vs.textContent = c.fmt(nv);
+          runSandboxEval();
+        });
+        wrap.appendChild(inp);
+      }
+      controlsEl.appendChild(wrap);
+    });
+  }
+
+  function runSandboxEval() {
+    if (!wasmExports) return;
+    const spec = SB_SPECS[activeSbModel];
+    const t0 = performance.now();
+    const len = spec.evalWasm(wasmExports, sbState[activeSbModel]);
+    const data = readWasmJson(len);
+    const dt = performance.now() - t0;
+
+    const verdict = document.getElementById("sb-verdict-pill");
+    const meta = document.getElementById("sb-eval-meta");
+    if (verdict) {
+      verdict.className = "pill mono " + (data.passed ? "pill-pass" : "pill-fail");
+      verdict.textContent = (data.passed ? "PASS " : "FAIL ") + data.passed_count + "/" + data.total_checks;
+    }
+    if (meta) {
+      meta.textContent = "Rust WASM evaluated all " + data.total_checks + " code & unseen holdout checks in " + dt.toFixed(2) + " ms";
+    }
+
+    const kpisEl = document.getElementById("sb-kpis");
+    if (kpisEl) {
+      kpisEl.innerHTML = data.kpis.map((k) =>
+        '<div class="sb-kpi"><div class="sb-kpi-lbl">' + escHtml(k.label) + '</div><div class="sb-kpi-val mono">' + escHtml(k.value) + '</div><div class="sb-kpi-sub">' + escHtml(k.sub) + '</div></div>'
+      ).join("");
+    }
+
+    const barsEl = document.getElementById("sb-bars");
+    if (barsEl && data.bars) {
+      barsEl.innerHTML = data.bars.map((b) => {
+        const vmax = Math.max(b.now, b.val, b.bar, 0.001) * 1.08;
+        const pctVal = Math.min(100, Math.max(0, (b.val / vmax) * 100));
+        const pctBar = Math.min(100, Math.max(0, (b.bar / vmax) * 100));
+        const fill = data.passed ? "#0d6832" : "#c83232";
+        return '<div class="sb-bar-row"><span class="small"><strong>' + escHtml(b.label) + '</strong></span><div class="sb-bar-track"><div class="sb-bar-fill" style="width:' + pctVal.toFixed(1) + '%;background:' + fill + '"></div><div class="sb-bar-mark" style="left:' + pctBar.toFixed(1) + '%" title="' + escHtml(b.bar_lbl) + '"></div></div><span class="mono small" style="text-align:right">' + escHtml(b.bar_lbl) + '</span></div>';
+      }).join("");
+    }
+
+    const tbody = document.getElementById("sb-checks-body");
+    if (tbody) {
+      tbody.innerHTML = data.checks.map((c) => {
+        const rowCls = c.passed ? "" : "sb-row-fail";
+        const kind = c.holdout ? '<span class="pill pill-warn mono">HOLDOUT</span>' : '<span class="pill pill-group mono">CODE</span>';
+        const res = c.passed ? '<span class="pill pill-pass mono">PASS</span>' : '<span class="pill pill-fail mono">FAIL</span>';
+        return '<tr class="' + rowCls + '"><td>' + kind + '</td><td><strong>' + escHtml(c.name) + '</strong></td><td class="num mono">' + c.actual.toFixed(2) + ' ' + escHtml(c.unit) + '</td><td class="num mono">' + escHtml(c.op) + ' ' + c.threshold.toFixed(2) + ' ' + escHtml(c.unit) + '</td><td>' + res + '</td><td class="small muted">' + escHtml(c.note) + '</td></tr>';
+      }).join("");
+    }
+  }
+
+  function selectSandboxModel(modelId, pushHash) {
+    if (!SB_SPECS[modelId]) return;
+    activeSbModel = modelId;
+    document.querySelectorAll("[data-sb-model]").forEach((btn) => {
+      const on = btn.dataset.sbModel === modelId;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    renderSandboxControls(modelId);
+    runSandboxEval();
+    if (pushHash) history.replaceState(null, "", "#sandbox/" + modelId);
+  }
+
+  document.querySelectorAll("[data-sb-model]").forEach((btn) => {
+    btn.addEventListener("click", () => selectSandboxModel(btn.dataset.sbModel, true));
+  });
+  document.querySelectorAll("[data-jump-sandbox]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const mid = a.dataset.jumpSandbox;
+      showView("sandbox", false);
+      selectSandboxModel(mid, true);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+  });
+
+  async function initWasmSandbox() {
+    const pill = document.getElementById("sb-engine-pill");
+    const fb = document.getElementById("sb-fallback");
+    const ws = document.getElementById("sb-workspace");
+    renderSandboxControls(activeSbModel);
+    try {
+      const resp = await fetch("explorer.wasm");
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const bytes = await resp.arrayBuffer();
+      const { instance } = await WebAssembly.instantiate(bytes, {});
+      wasmExports = instance.exports;
+      if (pill) {
+        pill.className = "pill pill-pass mono";
+        pill.textContent = "Rust WASM Active · Zero Drift";
+      }
+      if (fb) fb.hidden = true;
+      if (ws) ws.hidden = false;
+      runSandboxEval();
+    } catch (err) {
+      if (pill) {
+        pill.className = "pill pill-warn mono";
+        pill.textContent = "WASM Offline (HTTP required)";
+      }
+      if (fb) fb.hidden = false;
+      if (ws) ws.hidden = true;
+      const msg = document.getElementById("sb-fallback-msg");
+      if (msg) {
+        msg.textContent = "Could not load explorer.wasm (" + err.message + "). Open via GitHub Pages or a local HTTP server in site/ (browsers block fetch() on file://).";
+      }
+    }
+  }
+
+  initWasmSandbox();
   routeFromHash();
 })();

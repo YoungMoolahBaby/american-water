@@ -1,0 +1,717 @@
+//! Zero-drift Rust -> WASM live physics & Goodhart Gate evaluator.
+//!
+//! Imports the exact physical solvers and independent Goodhart Gate auditors
+//! from all five verified `models/*` workspace crates (`st_paul_upgrade`,
+//! `interconnect`, `east_metro`, `northeast_metro`, `joint_powers`) with
+//! zero duplicated equations, zero `unsafe` code, and zero JS toolchain deps.
+//!
+//! Browser JS calls any `eval_*` export, which writes compact UTF-8 JSON into
+//! a static output buffer and returns its byte length; JS then reads the slice
+//! from linear memory at `(out_ptr(), len)`.
+
+#![deny(unsafe_op_in_unsafe_fn)]
+
+use std::fmt::Write as _;
+use std::sync::Mutex;
+
+use mnwater_east_metro::{
+    AWWA_TRUNK_DIAMETERS_IN, BackboneDesign, BackboneParams, Coalition, EastMetroGoodhartGate,
+};
+use mnwater_interconnect::{
+    DesignVars, GoodhartGate, QualityPolicy, SiteParams, eval_standalone_baseline,
+};
+use mnwater_joint_powers::{CASES, JointPowersGoodhartGate, PlantDesign, ProcessParams};
+use mnwater_northeast_metro::{
+    NeCorridor, NeDesign, NeMetroGoodhartGate, NeMetroParams,
+};
+use mnwater_st_paul_upgrade::{StPaulDesign, StPaulGoodhartGate, StPaulParams};
+
+static OUT_BUF: Mutex<Vec<u8>> = Mutex::new(Vec::new());
+
+fn store_json(s: String) -> usize {
+    let mut guard = OUT_BUF.lock().unwrap_or_else(|e| e.into_inner());
+    *guard = s.into_bytes();
+    guard.len()
+}
+
+/// Pointer to the start of the most recent UTF-8 JSON output buffer in WASM linear memory.
+#[unsafe(no_mangle)]
+pub extern "C" fn out_ptr() -> *const u8 {
+    let guard = OUT_BUF.lock().unwrap_or_else(|e| e.into_inner());
+    guard.as_ptr()
+}
+
+/// Byte length of the most recent UTF-8 JSON output buffer.
+#[unsafe(no_mangle)]
+pub extern "C" fn out_len() -> usize {
+    let guard = OUT_BUF.lock().unwrap_or_else(|e| e.into_inner());
+    guard.len()
+}
+
+fn json_esc(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push('"');
+    for ch in s.chars() {
+        match ch {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if (c as u32) < 0x20 => {
+                let _ = write!(out, "\\u{:04x}", c as u32);
+            }
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
+fn num_or_zero(v: f64) -> f64 {
+    if v.is_finite() { v } else { 0.0 }
+}
+
+struct CheckRow<'a> {
+    id: &'a str,
+    name: &'a str,
+    is_holdout: bool,
+    actual: f64,
+    threshold: f64,
+    op: &'a str,
+    unit: &'a str,
+    passed: bool,
+    note: &'a str,
+}
+
+fn append_checks(out: &mut String, checks: &[CheckRow<'_>]) {
+    out.push_str("\"checks\":[");
+    for (i, c) in checks.iter().enumerate() {
+        if i > 0 {
+            out.push(',');
+        }
+        let _ = write!(
+            out,
+            "{{\"id\":{},\"name\":{},\"holdout\":{},\"actual\":{:.3},\"threshold\":{:.3},\"op\":{},\"unit\":{},\"passed\":{},\"note\":{}}}",
+            json_esc(c.id),
+            json_esc(c.name),
+            c.is_holdout,
+            num_or_zero(c.actual),
+            num_or_zero(c.threshold),
+            json_esc(c.op),
+            json_esc(c.unit),
+            c.passed,
+            json_esc(c.note),
+        );
+    }
+    out.push(']');
+}
+
+// =========================================================================
+// 1. St. Paul (SPRWS) to Global Best-in-Class (`models/st_paul_upgrade`)
+// =========================================================================
+
+#[allow(clippy::too_many_arguments)]
+pub fn eval_st_paul_json(
+    lsl_rate_per_yr: f64,
+    interim_pou_pct: f64,
+    gac_ebct_min: f64,
+    gac_regen_years: f64,
+    dma_pct: f64,
+    main_renewal_mi_yr: f64,
+    lsl_grant_pct: f64,
+    regional_export_mgd: f64,
+) -> String {
+    let params = StPaulParams {
+        lsl_grant_share: (lsl_grant_pct / 100.0).clamp(0.0, 1.0),
+        regional_export_mgd: regional_export_mgd.clamp(0.0, 35.0),
+        ..Default::default()
+    };
+
+    let design = StPaulDesign {
+        lsl_rate_per_yr: lsl_rate_per_yr.clamp(800.0, 4_500.0),
+        interim_pou_coverage: (interim_pou_pct / 100.0).clamp(0.0, 1.0),
+        gac_ebct_min: gac_ebct_min.clamp(0.0, 22.0),
+        gac_regen_years: gac_regen_years.clamp(0.4, 4.0),
+        dma_sensor_coverage: (dma_pct / 100.0).clamp(0.0, 1.0),
+        main_renewal_mi_yr: main_renewal_mi_yr.clamp(4.0, 26.0),
+    };
+
+    let rep = StPaulGoodhartGate::audit(&params, "Live St. Paul Sandbox", design);
+    let n = rep.nominal;
+    let checks: Vec<CheckRow<'_>> = rep
+        .checks
+        .iter()
+        .map(|c| CheckRow {
+            id: c.id,
+            name: c.name,
+            is_holdout: c.is_holdout,
+            actual: c.actual,
+            threshold: c.threshold,
+            op: c.op,
+            unit: c.unit,
+            passed: c.passed,
+            note: &c.note,
+        })
+        .collect();
+
+    let mut out = String::with_capacity(2048);
+    let _ = write!(
+        out,
+        "{{\"model\":\"st_paul\",\"passed\":{},\"passed_count\":{},\"total_checks\":{},\"kpis\":[{{\"label\":\"Net Household Bill\",\"value\":\"${:.2}/mo\",\"sub\":\"After {:.0}% LSLR grant + {:.0} MGD sharing\"}},{{\"label\":\"Non-Lead Modernization\",\"value\":\"${:.1}M\",\"sub\":\"${:.0}/person (GAC ${:.1}M + Grid ${:.1}M)\"}},{{\"label\":\"Total Program Capex\",\"value\":\"${:.1}M\",\"sub\":\"Incl. ${:.1}M Lead Free SPRWS ({:.1} yr)\"}},{{\"label\":\"Tap & Leaks\",\"value\":\"{:.2} ppt · {:.2}%\",\"sub\":\"Lead {:.1} ppb · TTHM {:.1} ppb · {:.1} brk/100mi\"}}],\"bars\":[{{\"label\":\"Lead 90th (ppb)\",\"now\":8.0,\"val\":{:.2},\"bar\":5.0,\"bar_lbl\":\"NL 5\"}},{{\"label\":\"Sum-4-PFAS (ppt)\",\"now\":3.38,\"val\":{:.2},\"bar\":2.0,\"bar_lbl\":\"DK 2\"}},{{\"label\":\"TTHM (ppb)\",\"now\":33.6,\"val\":{:.2},\"bar\":25.0,\"bar_lbl\":\"NL 25\"}},{{\"label\":\"Water Loss (%)\",\"now\":9.7,\"val\":{:.2},\"bar\":6.5,\"bar_lbl\":\"NL 6.5%\"}}],",
+        rep.passed(),
+        rep.passed_count(),
+        rep.checks.len(),
+        n.monthly_bill_impact_usd,
+        lsl_grant_pct.clamp(0.0, 100.0),
+        params.regional_export_mgd,
+        n.non_lead_capex_m,
+        n.non_lead_per_person_usd,
+        n.gac_capex_m,
+        n.leak_grid_capex_m,
+        n.total_program_capex_m,
+        n.lsl_capex_m,
+        n.lsl_completion_years,
+        n.finished_sum4_pfas_ppt,
+        n.water_loss_pct,
+        n.post_program_lead_90th_ppb,
+        n.finished_tthm_ppb,
+        n.breaks_per_100mi_yr,
+        n.post_program_lead_90th_ppb,
+        n.finished_sum4_pfas_ppt,
+        n.finished_tthm_ppb,
+        n.water_loss_pct,
+    );
+    append_checks(&mut out, &checks);
+    out.push('}');
+    out
+}
+
+#[allow(clippy::too_many_arguments)]
+#[unsafe(no_mangle)]
+pub extern "C" fn eval_st_paul(
+    lsl_rate_per_yr: f64,
+    interim_pou_pct: f64,
+    gac_ebct_min: f64,
+    gac_regen_years: f64,
+    dma_pct: f64,
+    main_renewal_mi_yr: f64,
+    lsl_grant_pct: f64,
+    regional_export_mgd: f64,
+) -> usize {
+    store_json(eval_st_paul_json(
+        lsl_rate_per_yr,
+        interim_pou_pct,
+        gac_ebct_min,
+        gac_regen_years,
+        dma_pct,
+        main_renewal_mi_yr,
+        lsl_grant_pct,
+        regional_export_mgd,
+    ))
+}
+
+// =========================================================================
+// 2. South St. Paul <-> SPRWS Interconnect (`models/interconnect`)
+// =========================================================================
+
+pub fn eval_interconnect_json(
+    wholesale_usd_per_kgal: f64,
+    pipe_diam_in: f64,
+    booster_head_ft: f64,
+    sprws_share_pct: f64,
+    policy_idx: u32,
+) -> String {
+    let site = SiteParams::south_st_paul(wholesale_usd_per_kgal.clamp(0.25, 8.0));
+    let policy = match policy_idx {
+        0 => QualityPolicy::EpaLegal2029,
+        _ => QualityPolicy::GlobalBestInClass,
+    };
+    let design = DesignVars {
+        diameter_in: pipe_diam_in.clamp(6.0, 30.0),
+        booster_head_ft: booster_head_ft.clamp(10.0, 240.0),
+        sprws_share: (sprws_share_pct / 100.0).clamp(0.05, 1.0),
+    };
+    let rep = GoodhartGate::new(policy).audit(&site, design);
+    let base = eval_standalone_baseline(&site);
+    let npv_m = rep.costs.total_npv_usd / 1_000_000.0;
+    let capex_m = rep.costs.total_capex_usd / 1_000_000.0;
+    let base_inc_m = base.incremental_npv_usd / 1_000_000.0;
+    let base_all_m = base.all_in_npv_usd / 1_000_000.0;
+    let delta_inc_m = npv_m - base_inc_m;
+    let verdict_sub = if delta_inc_m <= 0.0 {
+        format!("Saves ${:.1}M vs. ${:.1}M standalone PFAS", -delta_inc_m, base_inc_m)
+    } else {
+        format!("+${:.1}M over ${:.1}M standalone PFAS", delta_inc_m, base_inc_m)
+    };
+
+    let checks: Vec<CheckRow<'_>> = rep
+        .checks
+        .iter()
+        .map(|c| CheckRow {
+            id: c.id,
+            name: c.name,
+            is_holdout: c.is_holdout,
+            actual: c.actual,
+            threshold: c.threshold,
+            op: c.op,
+            unit: c.unit,
+            passed: c.passed,
+            note: &c.note,
+        })
+        .collect();
+
+    let mut out = String::with_capacity(2048);
+    let _ = write!(
+        out,
+        "{{\"model\":\"interconnect\",\"passed\":{},\"passed_count\":{},\"total_checks\":{},\"kpis\":[{{\"label\":\"20-Year Interconnect NPV\",\"value\":\"${:.2}M\",\"sub\":{}}},{{\"label\":\"Interconnect Capex\",\"value\":\"${:.2}M\",\"sub\":\"{:.0}\\\" main + {:.0} ft N+1 booster + corrosion\"}},{{\"label\":\"Blended Tap Quality\",\"value\":\"{:.2} ppt PFAS\",\"sub\":\"PFOA {:.2} ppt · Alpha {:.1} pCi/L ({:.0}% SPRWS)\"}},{{\"label\":\"Fire Flow Holdout (Yr-20)\",\"value\":\"{:.1} psi\",\"sub\":\"Min >= 20 psi (Ten States) · Vel {:.2} ft/s\"}}],\"bars\":[{{\"label\":\"Interconnect 20-yr NPV ($M)\",\"now\":{:.2},\"val\":{:.2},\"bar\":{:.2},\"bar_lbl\":\"Incr ${:.1}M\"}},{{\"label\":\"vs. All-In Standalone ($M)\",\"now\":{:.2},\"val\":{:.2},\"bar\":{:.2},\"bar_lbl\":\"All-In ${:.1}M\"}}],",
+        rep.passed(),
+        rep.passed_count(),
+        rep.checks.len(),
+        npv_m,
+        json_esc(&verdict_sub),
+        capex_m,
+        design.diameter_in,
+        design.booster_head_ft,
+        rep.quality.sum4_pfas_ppt,
+        rep.quality.pfoa_ppt,
+        rep.quality.gross_alpha_pci_l,
+        design.sprws_share * 100.0,
+        rep.fire_aged_sag_hyd.delivery_psi_hw,
+        rep.peak_aged_hyd.velocity_ft_s,
+        base_all_m.max(npv_m),
+        npv_m,
+        base_inc_m,
+        base_inc_m,
+        base_all_m.max(npv_m),
+        npv_m,
+        base_all_m,
+        base_all_m,
+    );
+    append_checks(&mut out, &checks);
+    out.push('}');
+    out
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn eval_interconnect(
+    wholesale_usd_per_kgal: f64,
+    pipe_diam_in: f64,
+    booster_head_ft: f64,
+    sprws_share_pct: f64,
+    policy_idx: u32,
+) -> usize {
+    store_json(eval_interconnect_json(
+        wholesale_usd_per_kgal,
+        pipe_diam_in,
+        booster_head_ft,
+        sprws_share_pct,
+        policy_idx,
+    ))
+}
+
+// =========================================================================
+// 3. East Metro 3M Plume 5-City Backbone (`models/east_metro`)
+// =========================================================================
+
+fn snap_awwa(d: f64) -> f64 {
+    AWWA_TRUNK_DIAMETERS_IN
+        .iter()
+        .copied()
+        .min_by(|a, b| (a - d).abs().total_cmp(&(b - d).abs()))
+        .unwrap_or(24.0)
+}
+
+pub fn eval_east_metro_json(
+    coalition_idx: u32,
+    wholesale_usd_per_kgal: f64,
+    peak_backbone_pct: f64,
+    main_booster_ft: f64,
+    pipe_size_offset_in: f64,
+) -> String {
+    let coalition = match coalition_idx {
+        0 => Coalition::InnerPlume,
+        1 => Coalition::CoreWoodbury,
+        2 => Coalition::WashCoFourCity,
+        _ => Coalition::FullFiveCity,
+    };
+    let params = BackboneParams::east_metro(wholesale_usd_per_kgal.clamp(0.25, 8.0));
+
+    // Certified commercial AWWA baseline diameters per coalition
+    let base_diams: [f64; 5] = match coalition {
+        Coalition::InnerPlume => [30.0, 20.0, 24.0, 24.0, 24.0],
+        Coalition::CoreWoodbury => [36.0, 16.0, 30.0, 24.0, 24.0],
+        Coalition::WashCoFourCity => [36.0, 18.0, 42.0, 30.0, 24.0],
+        Coalition::FullFiveCity => [36.0, 18.0, 48.0, 36.0, 24.0],
+    };
+    let diams = [
+        snap_awwa(base_diams[0] + pipe_size_offset_in),
+        snap_awwa(base_diams[1] + pipe_size_offset_in),
+        snap_awwa(base_diams[2] + pipe_size_offset_in),
+        snap_awwa(base_diams[3] + pipe_size_offset_in),
+        snap_awwa(base_diams[4] + pipe_size_offset_in),
+    ];
+    let south_booster_ft = match coalition {
+        Coalition::WashCoFourCity => 55.0,
+        Coalition::FullFiveCity => 75.0,
+        _ => 40.0,
+    };
+    let design = BackboneDesign {
+        diameters_in: diams,
+        main_booster_head_ft: main_booster_ft.clamp(30.0, 240.0),
+        south_booster_head_ft: south_booster_ft,
+        peak_backbone_share: (peak_backbone_pct / 100.0).clamp(0.25, 1.0),
+    };
+
+    let rep = EastMetroGoodhartGate::audit(&params, coalition, design);
+    let c = rep.costs;
+    let (st_lo, st_hi) = coalition.standalone_capex_m();
+    let per_p = (c.total_capex_m * 1_000_000.0 / coalition.total_population() as f64).round();
+    let checks: Vec<CheckRow<'_>> = rep
+        .checks
+        .iter()
+        .map(|ck| CheckRow {
+            id: ck.id,
+            name: ck.name,
+            is_holdout: ck.is_holdout,
+            actual: ck.actual,
+            threshold: ck.threshold,
+            op: ck.op,
+            unit: ck.unit,
+            passed: ck.passed,
+            note: &ck.note,
+        })
+        .collect();
+
+    let mut out = String::with_capacity(2048);
+    let _ = write!(
+        out,
+        "{{\"model\":\"east_metro\",\"passed\":{},\"passed_count\":{},\"total_checks\":{},\"kpis\":[{{\"label\":\"Backbone Capex\",\"value\":\"${:.1}M\",\"sub\":\"${:.0}/person vs. ${:.0}-${:.0}M standalone bids\"}},{{\"label\":\"20-Year Backbone NPV\",\"value\":\"${:.1}M\",\"sub\":\"vs. ${:.0}-${:.0}M standalone NPV (@ ${:.2}/kgal)\"}},{{\"label\":\"McCarrons Peak Draw\",\"value\":\"{:.1} MGD\",\"sub\":\"Cap 42 MGD max · Exp ${:.1}M · Shave ${:.1}M\"}},{{\"label\":\"Worst Node Pressure\",\"value\":\"{:.1} psi\",\"sub\":\"Peak nominal (min 35, max 115 psi)\"}}],\"bars\":[{{\"label\":\"Capex vs. Standalone Low ($M)\",\"now\":{:.1},\"val\":{:.1},\"bar\":{:.1},\"bar_lbl\":\"Bids ${:.0}M\"}},{{\"label\":\"20-yr NPV vs. Standalone ($M)\",\"now\":{:.1},\"val\":{:.1},\"bar\":{:.1},\"bar_lbl\":\"Base ${:.0}M\"}}],",
+        rep.passed(),
+        rep.passed_count(),
+        rep.checks.len(),
+        c.total_capex_m,
+        per_p,
+        st_lo,
+        st_hi,
+        c.total_npv_m,
+        c.standalone_npv_low_m,
+        c.standalone_npv_high_m,
+        params.wholesale_usd_per_kgal,
+        c.backbone_peak_mgd,
+        c.mccarrons_expansion_capex_m,
+        c.local_peak_shaving_capex_m,
+        rep.peak_aged_hyd.min_node_psi_hw,
+        st_hi.max(c.total_capex_m),
+        c.total_capex_m,
+        st_lo,
+        st_lo,
+        c.standalone_npv_high_m.max(c.total_npv_m),
+        c.total_npv_m,
+        c.standalone_npv_low_m,
+        c.standalone_npv_low_m,
+    );
+    append_checks(&mut out, &checks);
+    out.push('}');
+    out
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn eval_east_metro(
+    coalition_idx: u32,
+    wholesale_usd_per_kgal: f64,
+    peak_backbone_pct: f64,
+    main_booster_ft: f64,
+    pipe_size_offset_in: f64,
+) -> usize {
+    store_json(eval_east_metro_json(
+        coalition_idx,
+        wholesale_usd_per_kgal,
+        peak_backbone_pct,
+        main_booster_ft,
+        pipe_size_offset_in,
+    ))
+}
+
+// =========================================================================
+// 4. Northeast Metro / White Bear Lake (`models/northeast_metro`)
+// =========================================================================
+
+pub fn eval_northeast_metro_json(
+    corridor_idx: u32,
+    wholesale_usd_per_kgal: f64,
+    surface_annual_pct: f64,
+    surface_peak_pct: f64,
+    booster_head_ft: f64,
+) -> String {
+    let corridor = match corridor_idx {
+        0 => NeCorridor::PhaseOneCore,
+        _ => NeCorridor::PhaseOnePlusLinoLakes,
+    };
+    let params = NeMetroParams::default_2026(wholesale_usd_per_kgal.clamp(0.25, 8.0));
+
+    // Scale commercial AWWA pipe set smoothly based on peak share so full-peak vs conjunctive both work
+    let diams: [f64; 5] = if surface_peak_pct >= 75.0 {
+        [48.0, 24.0, 42.0, 20.0, 24.0]
+    } else if surface_peak_pct >= 50.0 {
+        [36.0, 20.0, 30.0, 18.0, 24.0]
+    } else if corridor == NeCorridor::PhaseOneCore {
+        [30.0, 18.0, 24.0, 16.0, 20.0]
+    } else {
+        [30.0, 16.0, 30.0, 18.0, 20.0]
+    };
+
+    let design = NeDesign {
+        diameters_in: diams,
+        main_booster_head_ft: booster_head_ft.clamp(30.0, 240.0),
+        surface_annual_share: (surface_annual_pct / 100.0).clamp(0.15, 1.0),
+        surface_peak_share: (surface_peak_pct / 100.0).clamp(0.20, 1.0),
+    };
+
+    let rep = NeMetroGoodhartGate::audit(&params, corridor, design);
+    let aq = rep.aquifer;
+    let c = rep.costs;
+    let checks: Vec<CheckRow<'_>> = rep
+        .checks
+        .iter()
+        .map(|ck| CheckRow {
+            id: ck.id,
+            name: ck.name,
+            is_holdout: ck.is_holdout,
+            actual: ck.actual,
+            threshold: ck.threshold,
+            op: ck.op,
+            unit: ck.unit,
+            passed: ck.passed,
+            note: &ck.note,
+        })
+        .collect();
+
+    let mut out = String::with_capacity(2048);
+    let _ = write!(
+        out,
+        "{{\"model\":\"northeast_metro\",\"passed\":{},\"passed_count\":{},\"total_checks\":{},\"kpis\":[{{\"label\":\"WBL Drought Floor\",\"value\":\"{:.2} ft\",\"sub\":\"DNR protective floor >= 922.0 ft (normal {:.2} ft)\"}},{{\"label\":\"Aquifer Head Recovery\",\"value\":\"+{:.1} ft\",\"sub\":\"Prairie du Chien-Jordan recovery (min +15 ft)\"}},{{\"label\":\"2026$ Capex\",\"value\":\"${:.1}M\",\"sub\":\"McCarrons exp ${:.1}M · Peak draw {:.1} MGD\"}},{{\"label\":\"GWMA Basin Fee\",\"value\":\"${:.2}/kgal\",\"sub\":\"Texas-style across 31 BG/yr vs. ${:.2}/kgal solo\"}}],\"bars\":[{{\"label\":\"Capex vs. Full-Peak ($174M)\",\"now\":174.4,\"val\":{:.1},\"bar\":94.7,\"bar_lbl\":\"Conj $95M\"}},{{\"label\":\"Aquifer Recovery (ft)\",\"now\":20.8,\"val\":{:.1},\"bar\":15.0,\"bar_lbl\":\"Min +15 ft\"}}],",
+        rep.passed(),
+        rep.passed_count(),
+        rep.checks.len(),
+        aq.wbl_drought_elev_ft,
+        aq.wbl_normal_elev_ft,
+        aq.aquifer_head_recovery_ft,
+        c.total_capex_m,
+        c.mccarrons_expansion_capex_m,
+        c.backbone_peak_mgd,
+        c.gwma_basin_fee_usd_per_kgal,
+        c.solo_suburb_rate_usd_per_kgal,
+        c.total_capex_m,
+        aq.aquifer_head_recovery_ft,
+    );
+    append_checks(&mut out, &checks);
+    out.push('}');
+    out
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn eval_northeast_metro(
+    corridor_idx: u32,
+    wholesale_usd_per_kgal: f64,
+    surface_annual_pct: f64,
+    surface_peak_pct: f64,
+    booster_head_ft: f64,
+) -> usize {
+    store_json(eval_northeast_metro_json(
+        corridor_idx,
+        wholesale_usd_per_kgal,
+        surface_annual_pct,
+        surface_peak_pct,
+        booster_head_ft,
+    ))
+}
+
+// =========================================================================
+// 5. Non-Settlement Hybrid RO/GAC & Joint Powers (`models/joint_powers`)
+// =========================================================================
+
+pub fn eval_joint_powers_json(
+    case_idx: u32,
+    ro_split_pct: f64,
+    ro_recovery_pct: f64,
+    brine_disposal_usd_per_kgal: f64,
+) -> String {
+    let idx = (case_idx as usize).min(CASES.len() - 1);
+    let case = &CASES[idx];
+    let params = ProcessParams {
+        brine_disposal_usd_per_kgal: brine_disposal_usd_per_kgal.clamp(1.5, 15.0),
+        ..Default::default()
+    };
+
+    let pipe_d = match idx {
+        1 => 30.0, // AV + Burnsville 40 MGD trunk
+        2 => 20.0, // Stillwater 7 MGD collector
+        _ => 24.0,
+    };
+    let design = PlantDesign {
+        ro_split: (ro_split_pct / 100.0).clamp(0.0, 1.0),
+        ro_recovery: (ro_recovery_pct / 100.0).clamp(0.60, 0.94),
+        pipe_diameter_in: pipe_d,
+    };
+
+    let rep = JointPowersGoodhartGate::audit(&params, case, design);
+    let n = rep.nominal;
+    let checks: Vec<CheckRow<'_>> = rep
+        .checks
+        .iter()
+        .map(|ck| CheckRow {
+            id: ck.id,
+            name: ck.name,
+            is_holdout: ck.is_holdout,
+            actual: ck.actual,
+            threshold: ck.threshold,
+            op: ck.op,
+            unit: ck.unit,
+            passed: ck.passed,
+            note: &ck.note,
+        })
+        .collect();
+
+    let mut out = String::with_capacity(2048);
+    let _ = write!(
+        out,
+        "{{\"model\":\"joint_powers\",\"passed\":{},\"passed_count\":{},\"total_checks\":{},\"kpis\":[{{\"label\":\"Plant Capex\",\"value\":\"${:.1}M\",\"sub\":\"${:.0}/person · $5M EC cap covers {:.0}%\"}},{{\"label\":\"20-Year Lifecycle NPV\",\"value\":\"${:.1}M\",\"sub\":\"Brine disposal ${:.2}M/yr (@ ${:.2}/kgal)\"}},{{\"label\":\"Radioactive Brine Flow\",\"value\":\"{:.2} MGD\",\"sub\":\"Concentrate radium {:.1} pCi/L · Silica {:.0} mg/L\"}},{{\"label\":\"Finished Tap Water\",\"value\":\"{:.2} ppt PFAS\",\"sub\":\"Radium {:.2} pCi/L · Alpha {:.1} pCi/L · TDS {:.0}\"}}],\"bars\":[{{\"label\":\"Capex per Resident ($/p)\",\"now\":1942.0,\"val\":{:.0},\"bar\":1378.0,\"bar_lbl\":\"JP $1,378\"}},{{\"label\":\"Avg Brine vs. Full RO (MGD)\",\"now\":1.65,\"val\":{:.2},\"bar\":1.00,\"bar_lbl\":\"Hybrid 1.0\"}}],",
+        rep.passed(),
+        rep.passed_count(),
+        rep.checks.len(),
+        n.total_capex_m,
+        n.capex_per_person_usd,
+        n.ec_grant_coverage_pct,
+        n.total_npv_m,
+        n.annual_brine_cost_m,
+        params.brine_disposal_usd_per_kgal,
+        n.avg_brine_mgd,
+        n.brine_radium_pci_l,
+        n.brine_silica_mg_l,
+        n.finished_sum4_pfas_ppt,
+        n.finished_radium_pci_l,
+        n.finished_gross_alpha_pci_l,
+        n.finished_tds_mg_l,
+        n.capex_per_person_usd,
+        n.avg_brine_mgd,
+    );
+    append_checks(&mut out, &checks);
+    out.push('}');
+    out
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn eval_joint_powers(
+    case_idx: u32,
+    ro_split_pct: f64,
+    ro_recovery_pct: f64,
+    brine_disposal_usd_per_kgal: f64,
+) -> usize {
+    store_json(eval_joint_powers_json(
+        case_idx,
+        ro_split_pct,
+        ro_recovery_pct,
+        brine_disposal_usd_per_kgal,
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn all_five_wasm_evaluators_certify_optimal_presets_and_catch_bad_presets() {
+        // 1. St. Paul: certified passes 12/12, status quo fails
+        let sp_ok = eval_st_paul_json(2200.0, 95.0, 15.0, 0.95, 100.0, 14.0, 50.0, 15.0);
+        assert!(sp_ok.contains("\"passed\":true"), "{sp_ok}");
+        assert!(sp_ok.contains("\"passed_count\":12"), "{sp_ok}");
+        let sp_bad = eval_st_paul_json(1400.0, 0.0, 0.0, 4.0, 0.0, 8.0, 50.0, 0.0);
+        assert!(sp_bad.contains("\"passed\":false"), "{sp_bad}");
+
+        // 2. Interconnect: certified 20" passes 13/13, undersized 8" fails
+        let ic_ok = eval_interconnect_json(1.25, 20.0, 110.0, 100.0, 1);
+        assert!(ic_ok.contains("\"passed\":true"), "{ic_ok}");
+        assert!(ic_ok.contains("\"passed_count\":13"), "{ic_ok}");
+        let ic_bad = eval_interconnect_json(2.50, 8.0, 25.0, 25.0, 0);
+        assert!(ic_bad.contains("\"passed\":false"), "{ic_bad}");
+
+        // 3. East Metro: WashCo 4-city passes 12/12, 100% peak oversubscribed fails
+        let em_ok = eval_east_metro_json(2, 2.50, 38.4, 155.0, 0.0);
+        assert!(em_ok.contains("\"passed\":true"), "{em_ok}");
+        assert!(em_ok.contains("\"passed_count\":12"), "{em_ok}");
+        let em_bad = eval_east_metro_json(3, 2.50, 100.0, 155.0, 0.0);
+        assert!(em_bad.contains("\"passed\":false"), "{em_bad}");
+
+        // 4. Northeast Metro: conjunctive passes 13/13, 25% naive fails WBL drought
+        let ne_ok = eval_northeast_metro_json(0, 2.50, 74.4, 33.9, 155.0);
+        assert!(ne_ok.contains("\"passed\":true"), "{ne_ok}");
+        assert!(ne_ok.contains("\"passed_count\":13"), "{ne_ok}");
+        let ne_bad = eval_northeast_metro_json(0, 2.50, 25.0, 40.0, 80.0);
+        assert!(ne_bad.contains("\"passed\":false"), "{ne_bad}");
+
+        // 5. Joint Powers: Apple Valley hybrid passes 9/9, 92% recovery fails brine scaling
+        let jp_ok = eval_joint_powers_json(0, 62.0, 82.0, 6.50);
+        assert!(jp_ok.contains("\"passed\":true"), "{jp_ok}");
+        assert!(jp_ok.contains("\"passed_count\":9"), "{jp_ok}");
+        let jp_bad = eval_joint_powers_json(0, 100.0, 92.0, 6.50);
+        assert!(jp_bad.contains("\"passed\":false"), "{jp_bad}");
+    }
+
+    #[test]
+    fn shipped_explorer_wasm_has_zero_host_imports_and_all_required_exports() {
+        let wasm_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../site/explorer.wasm");
+        if !wasm_path.is_file() {
+            return;
+        }
+        let bytes = std::fs::read(&wasm_path).expect("read site/explorer.wasm");
+        assert!(bytes.len() > 8 && &bytes[..8] == b"\0asm\x01\0\0\0", "invalid wasm header");
+
+        let mut pos = 8usize;
+        let mut has_imports = false;
+        let mut export_section: Option<&[u8]> = None;
+        while pos < bytes.len() {
+            let sec_id = bytes[pos];
+            pos += 1;
+            let mut size = 0usize;
+            let mut shift = 0u32;
+            loop {
+                let b = bytes[pos];
+                pos += 1;
+                size |= usize::from(b & 0x7f) << shift;
+                if b & 0x80 == 0 {
+                    break;
+                }
+                shift += 7;
+            }
+            let end = pos + size;
+            if sec_id == 2 {
+                has_imports = true;
+            } else if sec_id == 7 {
+                export_section = Some(&bytes[pos..end]);
+            }
+            pos = end;
+        }
+        assert!(
+            !has_imports,
+            "site/explorer.wasm must have zero external host imports for standalone browser WebAssembly.instantiate(bytes, {{}})"
+        );
+        let exp = export_section.expect("missing export section in site/explorer.wasm");
+        for sym in [
+            "memory",
+            "out_ptr",
+            "out_len",
+            "eval_st_paul",
+            "eval_interconnect",
+            "eval_east_metro",
+            "eval_northeast_metro",
+            "eval_joint_powers",
+        ] {
+            assert!(
+                exp.windows(sym.len()).any(|w| w == sym.as_bytes()),
+                "missing WASM export '{sym}' in site/explorer.wasm"
+            );
+        }
+    }
+}

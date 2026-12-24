@@ -6,9 +6,18 @@ members = [
   "models/northeast_metro",
   "models/joint_powers",
   "models/st_paul_upgrade",
+  "models/explorer_wasm",
 ]
 default-members = ["."]
 resolver = "2"
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
 
 [package]
 name = "mnwater"

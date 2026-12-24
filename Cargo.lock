@@ -979,6 +979,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "mnwater-explorer-wasm"
+version = "0.1.0"
+dependencies = [
+ "mnwater-east-metro",
+ "mnwater-interconnect",
+ "mnwater-joint-powers",
+ "mnwater-northeast-metro",
+ "mnwater-st-paul-upgrade",
+]
+
+[[package]]
 name = "mnwater-interconnect"
 version = "0.1.0"
 dependencies = [
