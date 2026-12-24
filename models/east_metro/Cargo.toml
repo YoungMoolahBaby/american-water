@@ -1,0 +1,9 @@
+[package]
+name = "mnwater-east-metro"
+version = "0.1.0"
+edition = "2021"
+description = "Goodhart-gated CortenForge multi-city branching backbone co-design model for the East Metro 3M PFAS plume."
+publish = false
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

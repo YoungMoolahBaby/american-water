@@ -16,7 +16,7 @@ use crate::governance::{
     format_millions_range, format_stream_amount, FundingCadence, FundingMechanism, FundingScope,
     Governance,
 };
-use crate::regional::{InterconnectModel, Regional};
+use crate::regional::{EastMetroModel, InterconnectModel, Regional};
 use crate::standards::{
     city_reading_cell, concentration, CityReport, CityStatus, GapKind, Standard, Standards,
 };
@@ -1009,6 +1009,384 @@ fn render_regional_block(regional: &Regional, cities: &[CityReport], fixes: &Fix
     out
 }
 
+fn render_ssp_breakeven_svg(model: &InterconnectModel) -> String {
+    // Editorial inline SVG: 20-year NPV ($M) vs. SPRWS wholesale rate ($/1,000 gal)
+    let (w, h) = (740.0_f64, 285.0_f64);
+    let (pad_l, pad_r, pad_t, pad_b) = (64.0_f64, 162.0_f64, 28.0_f64, 42.0_f64);
+    let plot_w = w - pad_l - pad_r;
+    let plot_h = h - pad_t - pad_b;
+    let (x_min, x_max) = (0.50_f64, 7.00_f64);
+    let (y_min, y_max) = (0.0_f64, 100.0_f64);
+    let sx = |rate: f64| pad_l + ((rate - x_min) / (x_max - x_min)).clamp(0.0, 1.0) * plot_w;
+    let sy = |npv: f64| pad_t + (1.0 - ((npv - y_min) / (y_max - y_min)).clamp(0.0, 1.0)) * plot_h;
+
+    let mut svg = String::new();
+    let _ = writeln!(
+        svg,
+        "<figure class=\"svg-chart-wrap\"><figcaption class=\"small muted\" style=\"margin-bottom:0.35rem\"><strong>Chart:</strong> 20-year South St. Paul lifecycle NPV vs. SPRWS wholesale tariff (commercial AWWA C151, Goodhart-certified). Curves beat standalone only below the dashed baselines.</figcaption><svg viewBox=\"0 0 {w:.0} {h:.0}\" class=\"data-svg\" role=\"img\" aria-label=\"South St. Paul SPRWS wholesale tariff break-even chart\">"
+    );
+    svg.push_str("<rect x=\"0\" y=\"0\" width=\"740\" height=\"285\" fill=\"#faf9f7\" rx=\"6\"/>");
+
+    // Horizontal Y gridlines ($0M, $20M, $40M, $60M, $80M, $100M)
+    for tick in [0.0, 20.0, 40.0, 60.0, 80.0, 100.0] {
+        let y = sy(tick);
+        let _ = writeln!(
+            svg,
+            "<line x1=\"{pad_l:.1}\" y1=\"{y:.1}\" x2=\"{:.1}\" y2=\"{y:.1}\" stroke=\"#e5e1d8\" stroke-width=\"1\"/>",
+            pad_l + plot_w
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"{:.1}\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">${:.0}M</text>",
+            pad_l - 8.0,
+            y + 3.5,
+            tick
+        );
+    }
+
+    // X axis ticks ($1, $2, $3, $4, $5, $6, $7)
+    for tick in [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0] {
+        let x = sx(tick);
+        let _ = writeln!(
+            svg,
+            "<line x1=\"{x:.1}\" y1=\"{:.1}\" x2=\"{x:.1}\" y2=\"{:.1}\" stroke=\"#d0cabd\" stroke-width=\"1\"/>",
+            pad_t + plot_h,
+            pad_t + plot_h + 4.0
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"{x:.1}\" y=\"{:.1}\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">${:.0}</text>",
+            pad_t + plot_h + 17.0,
+            tick
+        );
+    }
+    let _ = writeln!(
+        svg,
+        "<text x=\"{:.1}\" y=\"{:.1}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#3f4854\" font-weight=\"600\">SPRWS Wholesale Rate ($ per 1,000 gallons)</text>",
+        pad_l + plot_w / 2.0,
+        h - 7.0
+    );
+
+    // Vertical reference lines: Arden Hills Tier 1 ($3.70) & SPRWS Direct Retail ($6.72)
+    let x_ah = sx(model.meta.arden_hills_tier1_retail_usd_per_kgal);
+    let _ = writeln!(
+        svg,
+        "<line x1=\"{x_ah:.1}\" y1=\"{pad_t:.1}\" x2=\"{x_ah:.1}\" y2=\"{:.1}\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>",
+        pad_t + plot_h
+    );
+    let _ = writeln!(
+        svg,
+        "<text x=\"{:.1}\" y=\"{:.1}\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Arden Hills T1 ($3.70)</text>",
+        x_ah,
+        pad_t - 7.0
+    );
+    let x_ret = sx(6.72);
+    let _ = writeln!(
+        svg,
+        "<line x1=\"{x_ret:.1}\" y1=\"{pad_t:.1}\" x2=\"{x_ret:.1}\" y2=\"{:.1}\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>",
+        pad_t + plot_h
+    );
+    let _ = writeln!(
+        svg,
+        "<text x=\"{:.1}\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#a61b1b\" font-weight=\"600\">SPRWS Retail ($6.72)</text>",
+        x_ret - 3.0,
+        pad_t - 7.0
+    );
+
+    // Horizontal dashed standalone baselines
+    let y_inc = sy(model.meta.standalone_incremental_npv_m);
+    let y_all = sy(model.meta.standalone_all_in_npv_m);
+    let _ = writeln!(
+        svg,
+        "<line x1=\"{pad_l:.1}\" y1=\"{y_inc:.1}\" x2=\"{:.1}\" y2=\"{y_inc:.1}\" stroke=\"#0f766e\" stroke-width=\"1.5\" stroke-dasharray=\"6,4\"/>",
+        pad_l + plot_w
+    );
+    let _ = writeln!(
+        svg,
+        "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10\" fill=\"#0f766e\" font-weight=\"600\">Incr. Base (${:.1}M)</text>",
+        pad_l + plot_w + 6.0,
+        y_inc + 3.5,
+        model.meta.standalone_incremental_npv_m
+    );
+    let _ = writeln!(
+        svg,
+        "<line x1=\"{pad_l:.1}\" y1=\"{y_all:.1}\" x2=\"{:.1}\" y2=\"{y_all:.1}\" stroke=\"#8a4b00\" stroke-width=\"1.5\" stroke-dasharray=\"6,4\"/>",
+        pad_l + plot_w
+    );
+    let _ = writeln!(
+        svg,
+        "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10\" fill=\"#8a4b00\" font-weight=\"600\">All-In Base (${:.1}M)</text>",
+        pad_l + plot_w + 6.0,
+        y_all + 3.5,
+        model.meta.standalone_all_in_npv_m
+    );
+
+    // Plot the 3 Goodhart-certified curves
+    let styles = [
+        ("full_switch", "#0f4c81", "100% SPRWS"),
+        ("denmark_2ppt", "#0d6832", "Denmark 2 ppt"),
+        ("epa_2029", "#b45309", "EPA 2029 Blend"),
+    ];
+    for (curve_id, color, short_lbl) in styles {
+        let Some(curve) = model.breakeven_curve.iter().find(|c| c.id == curve_id) else {
+            continue;
+        };
+        let pts: Vec<String> = curve
+            .point
+            .iter()
+            .map(|p| format!("{:.1},{:.1}", sx(p.wholesale_usd_per_kgal), sy(p.npv_m)))
+            .collect();
+        let _ = writeln!(
+            svg,
+            "<polyline fill=\"none\" stroke=\"{color}\" stroke-width=\"2.3\" points=\"{}\"/>",
+            pts.join(" ")
+        );
+        for p in &curve.point {
+            let _ = writeln!(
+                svg,
+                "<circle cx=\"{:.1}\" cy=\"{:.1}\" r=\"3\" fill=\"{color}\"/>",
+                sx(p.wholesale_usd_per_kgal),
+                sy(p.npv_m)
+            );
+        }
+        if let Some(last) = curve.point.last() {
+            let _ = writeln!(
+                svg,
+                "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10.5\" fill=\"{color}\" font-weight=\"700\">{short_lbl} (${:.0}M)</text>",
+                pad_l + plot_w + 6.0,
+                sy(last.npv_m) + 3.5,
+                last.npv_m
+            );
+        }
+    }
+
+    svg.push_str("</svg></figure>\n");
+    svg
+}
+
+fn render_east_metro_capex_svg(model: &EastMetroModel) -> String {
+    // Horizontal paired bar chart: Verified Standalone Bids vs. Goodhart-Gated Backbone Capex
+    let (w, h) = (740.0_f64, 275.0_f64);
+    let (pad_l, pad_r, pad_t) = (186.0_f64, 154.0_f64, 34.0_f64);
+    let plot_w = w - pad_l - pad_r;
+    let max_m = 660.0_f64;
+    let sx = |m: f64| pad_l + (m / max_m).clamp(0.0, 1.0) * plot_w;
+    let sw = |m: f64| (m / max_m).clamp(0.0, 1.0) * plot_w;
+
+    let mut svg = String::new();
+    let _ = writeln!(
+        svg,
+        "<figure class=\"svg-chart-wrap\"><figcaption class=\"small muted\" style=\"margin-bottom:0.35rem\"><strong>Chart:</strong> Verified 2025–2028 standalone plant bids vs. Goodhart-gated commercial AWWA backbone capital (pipes/boosters + paid McCarrons expansion + paid local peak-shaving).</figcaption><svg viewBox=\"0 0 {w:.0} {h:.0}\" class=\"data-svg\" role=\"img\" aria-label=\"East Metro coalition capex comparison chart\">"
+    );
+    svg.push_str("<rect x=\"0\" y=\"0\" width=\"740\" height=\"275\" fill=\"#faf9f7\" rx=\"6\"/>");
+
+    // Top compact legend
+    svg.push_str("<g font-size=\"10\" font-family=\"Inter,sans-serif\" fill=\"#3f4854\">");
+    svg.push_str("<rect x=\"18\" y=\"10\" width=\"10\" height=\"10\" fill=\"#dc2626\" opacity=\"0.82\" rx=\"2\"/><text x=\"32\" y=\"18.5\">Standalone Bids (low–high)</text>");
+    svg.push_str("<rect x=\"195\" y=\"10\" width=\"10\" height=\"10\" fill=\"#0f4c81\" rx=\"2\"/><text x=\"209\" y=\"18.5\">Trunks/Boosters/Corrosion</text>");
+    svg.push_str("<rect x=\"368\" y=\"10\" width=\"10\" height=\"10\" fill=\"#0f766e\" rx=\"2\"/><text x=\"382\" y=\"18.5\">McCarrons Expansion</text>");
+    svg.push_str("<rect x=\"512\" y=\"10\" width=\"10\" height=\"10\" fill=\"#b45309\" rx=\"2\"/><text x=\"526\" y=\"18.5\">Local Peak-Shaving</text>");
+    svg.push_str("</g>");
+
+    // Vertical gridlines
+    for tick in [0.0, 150.0, 300.0, 450.0, 600.0] {
+        let x = sx(tick);
+        let _ = writeln!(
+            svg,
+            "<line x1=\"{x:.1}\" y1=\"{pad_t:.1}\" x2=\"{x:.1}\" y2=\"244\" stroke=\"#e5e1d8\" stroke-width=\"1\"/>"
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"{x:.1}\" y=\"260\" text-anchor=\"middle\" font-size=\"10\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">${:.0}M</text>",
+            tick
+        );
+    }
+
+    let row_h = 52.0_f64;
+    for (idx, c) in model.coalition.iter().enumerate() {
+        let y0 = pad_t + 6.0 + (idx as f64) * row_h;
+        let short_name = match c.id.as_str() {
+            "inner_plume_2city" => "1. Inner Plume (2 cities)",
+            "core_plume_3city" => "2. Core 3M (+ Woodbury)",
+            "washco_backbone_4city" => "3. WashCo 4-City (+ CG)",
+            "east_metro_full_5city" => "4. Full 5-City (+ Hastings)",
+            _ => c.label.as_str(),
+        };
+        let _ = writeln!(
+            svg,
+            "<text x=\"{:.1}\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#14191f\">{}</text>",
+            pad_l - 10.0,
+            y0 + 13.0,
+            esc(short_name)
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"{:.1}\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">{} people · {:.1}/{:.1} MGD pk</text>",
+            pad_l - 10.0,
+            y0 + 27.0,
+            esc(&number(c.population as f64)),
+            c.backbone_peak_mgd,
+            c.peak_demand_mgd
+        );
+
+        // Top bar: Standalone low + lighter high extension
+        let w_lo = sw(c.standalone_capex_low_m);
+        let w_hi = sw(c.standalone_capex_high_m);
+        let _ = writeln!(
+            svg,
+            "<rect x=\"{pad_l:.1}\" y=\"{:.1}\" width=\"{w_lo:.1}\" height=\"13\" fill=\"#dc2626\" opacity=\"0.82\" rx=\"2\"/>",
+            y0 + 2.0
+        );
+        if w_hi > w_lo + 0.5 {
+            let _ = writeln!(
+                svg,
+                "<rect x=\"{:.1}\" y=\"{:.1}\" width=\"{:.1}\" height=\"13\" fill=\"#fca5a5\" rx=\"2\"/>",
+                pad_l + w_lo,
+                y0 + 2.0,
+                w_hi - w_lo
+            );
+        }
+        let st_lbl = format_millions(c.standalone_capex_low_m, c.standalone_capex_high_m);
+        let _ = writeln!(
+            svg,
+            "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10\" fill=\"#a61b1b\" font-family=\"ui-monospace,monospace\" font-weight=\"600\">{}</text>",
+            pad_l + w_hi + 6.0,
+            y0 + 12.0,
+            esc(&st_lbl)
+        );
+
+        // Bottom bar: Stacked Backbone Capex (conveyance + McCarrons exp + local shaving)
+        let conv_m = (c.backbone_capex_m - c.mccarrons_expansion_capex_m - c.local_shaving_capex_m)
+            .max(0.0);
+        let w_conv = sw(conv_m);
+        let w_exp = sw(c.mccarrons_expansion_capex_m);
+        let w_shave = sw(c.local_shaving_capex_m);
+        let y_bb = y0 + 18.0;
+        let _ = writeln!(
+            svg,
+            "<rect x=\"{pad_l:.1}\" y=\"{y_bb:.1}\" width=\"{w_conv:.1}\" height=\"13\" fill=\"#0f4c81\" rx=\"2\"/>"
+        );
+        if w_exp > 0.4 {
+            let _ = writeln!(
+                svg,
+                "<rect x=\"{:.1}\" y=\"{y_bb:.1}\" width=\"{w_exp:.1}\" height=\"13\" fill=\"#0f766e\"/>",
+                pad_l + w_conv
+            );
+        }
+        if w_shave > 0.4 {
+            let _ = writeln!(
+                svg,
+                "<rect x=\"{:.1}\" y=\"{y_bb:.1}\" width=\"{w_shave:.1}\" height=\"13\" fill=\"#b45309\" rx=\"2\"/>",
+                pad_l + w_conv + w_exp
+            );
+        }
+        let _ = writeln!(
+            svg,
+            "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10\" fill=\"#0f4c81\" font-family=\"ui-monospace,monospace\" font-weight=\"700\">${:.1}M (BE ${:.2}–${:.2})</text>",
+            pad_l + w_conv + w_exp + w_shave + 6.0,
+            y_bb + 10.0,
+            c.backbone_capex_m,
+            c.breakeven_low_usd_per_kgal,
+            c.breakeven_high_usd_per_kgal
+        );
+    }
+
+    svg.push_str("</svg></figure>\n");
+    svg
+}
+
+fn render_east_metro_model_block(model: &EastMetroModel) -> String {
+    let checks_total = model
+        .coalition
+        .first()
+        .map_or(model.meta.naive_washco_checks_total, |c| c.checks_total);
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "<div class=\"card\" id=\"cortenforge-east-metro\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">{}</h3><p class=\"card-desc\">Powered by <span class=\"mono\">{}</span> (<code>models/east_metro</code>) — branching-tree hydraulics, McCarrons +{:.0} MGD firm / +{:.0} MGD structural peak ceiling, commercial AWWA C151/C200 trunks, and {}/{} Goodhart gating.</p></div><span class=\"pill pill-pass mono\">Goodhart-Gated · 4 Coalitions</span></div>",
+        esc(&model.meta.title),
+        esc(&model.meta.engine),
+        model.meta.mccarrons_firm_peak_headroom_mgd,
+        model.meta.mccarrons_max_peak_headroom_mgd,
+        checks_total,
+        checks_total,
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"dossier-note\" style=\"margin-top:0;margin-bottom:0.8rem\">{}</p>",
+        esc(&model.meta.key_finding),
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"small muted\" style=\"margin:0 0 0.85rem\"><strong>Verified anchors vs. model assumptions:</strong> {}</p>",
+        esc(&model.meta.assumptions_note),
+    );
+
+    out.push_str(&render_east_metro_capex_svg(model));
+
+    out.push_str("<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>East Metro Coalition</th><th class=\"num\">People</th><th class=\"num\">Peak Export / Total</th><th class=\"num\">Standalone Bids</th><th class=\"num\">Backbone Capex</th><th class=\"num\">Break-Even Wholesale</th><th class=\"num\">NPV @ $2.50</th><th class=\"num\">NPV @ $6.72 Retail</th></tr></thead><tbody>\n");
+    for c in &model.coalition {
+        let be = if (c.breakeven_high_usd_per_kgal - c.breakeven_low_usd_per_kgal).abs() < 0.01 {
+            format!("${:.2}/kgal", c.breakeven_low_usd_per_kgal)
+        } else {
+            format!(
+                "${:.2}–${:.2}/kgal",
+                c.breakeven_low_usd_per_kgal, c.breakeven_high_usd_per_kgal
+            )
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td><strong>{}</strong><div class=\"small muted mono\">{}</div></td><td class=\"num mono\">{}</td><td class=\"num mono\">{:.1} / {:.1} MGD</td><td class=\"num mono txt-fail\">{}</td><td class=\"num mono txt-pass\"><strong>${:.1}M</strong></td><td class=\"num mono\"><strong>{}</strong></td><td class=\"num mono\">${:.1}M</td><td class=\"num mono txt-fail\">${:.1}M</td></tr>",
+            esc(&c.label),
+            esc(&c.awwa_trunks),
+            esc(&number(c.population as f64)),
+            c.backbone_peak_mgd,
+            c.peak_demand_mgd,
+            esc(&format_millions(c.standalone_capex_low_m, c.standalone_capex_high_m)),
+            c.backbone_capex_m,
+            esc(&be),
+            c.npv_bulk_m,
+            c.npv_retail_m,
+        );
+    }
+    out.push_str("</tbody></table></div>\n");
+
+    let _ = writeln!(
+        out,
+        "<details class=\"ref-details\" style=\"margin-top:0.85rem;border-top:1px solid var(--border);padding-top:0.65rem\"><summary class=\"ref-summary\">Inspect all {} Goodhart Gate checks (Washington Co. 4-city backbone; naive ungated failed {}/{})</summary>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Type</th><th>Check</th><th class=\"num\">Actual</th><th class=\"num\">Requirement</th><th>Result</th><th>Margin &amp; Rationale</th></tr></thead><tbody>",
+        model.washco_gate_check.len(),
+        model.meta.naive_washco_checks_passed,
+        model.meta.naive_washco_checks_total,
+    );
+    for c in &model.washco_gate_check {
+        let kind = if c.is_holdout {
+            "<span class=\"pill pill-warn mono\">HOLDOUT</span>"
+        } else {
+            "<span class=\"pill pill-group mono\">CODE</span>"
+        };
+        let res = if c.passed {
+            "<span class=\"pill pill-pass mono\">PASS</span>"
+        } else {
+            "<span class=\"pill pill-fail mono\">FAIL</span>"
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td>{}</td><td><strong>{}</strong></td><td class=\"num mono\">{:.2} {}</td><td class=\"num mono\">{} {:.2} {}</td><td>{}</td><td class=\"small muted\">{}</td></tr>",
+            kind,
+            esc(&c.name),
+            c.actual,
+            esc(&c.unit),
+            esc(&c.op),
+            c.threshold,
+            esc(&c.unit),
+            res,
+            esc(&c.note),
+        );
+    }
+    out.push_str("</tbody></table></div></details>\n</div>\n");
+    out
+}
+
 fn render_interconnect_model_block(model: &InterconnectModel) -> String {
     let mut out = String::new();
     let _ = writeln!(
@@ -1079,6 +1457,7 @@ fn render_interconnect_model_block(model: &InterconnectModel) -> String {
         model.meta.standalone_incremental_npv_m,
         model.meta.standalone_all_in_npv_m,
     );
+    out.push_str(&render_ssp_breakeven_svg(model));
     out.push_str("<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Operating Policy</th><th class=\"num\">Break-Even vs. Incremental (${:.2}M)</th><th class=\"num\">Break-Even vs. All-In (${:.2}M)</th><th class=\"num\">NPV @ $1.00/kgal</th><th class=\"num\">NPV @ $2.50/kgal</th><th class=\"num\">NPV @ $6.72/kgal (SPRWS Retail)</th></tr></thead><tbody>\n");
     // Patch the two header placeholders cleanly:
     out = out.replace(
@@ -1156,6 +1535,7 @@ fn render_fixes_section(
     cities: &[CityReport],
     regional: Option<&Regional>,
     interconnect_model: Option<&InterconnectModel>,
+    east_metro_model: Option<&EastMetroModel>,
 ) -> String {
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
     let mut projects_ranked: Vec<(&crate::fixes::Project, &CityReport, f64, f64)> = fixes
@@ -1179,6 +1559,9 @@ fn render_fixes_section(
 
     if let Some(reg) = regional {
         out.push_str(&render_regional_block(reg, cities, fixes));
+    }
+    if let Some(em) = east_metro_model {
+        out.push_str(&render_east_metro_model_block(em));
     }
     if let Some(model) = interconnect_model {
         out.push_str(&render_interconnect_model_block(model));
@@ -1587,6 +1970,7 @@ fn render_governance_section(
 }
 
 /// Build the complete static website (`index.html`, `style.css`, `app.js`).
+#[allow(clippy::too_many_arguments)]
 pub fn build_site(
     scorecard: &Scorecard,
     standards: &Standards,
@@ -1595,6 +1979,7 @@ pub fn build_site(
     governance: &Governance,
     regional: Option<&Regional>,
     interconnect_model: Option<&InterconnectModel>,
+    east_metro_model: Option<&EastMetroModel>,
 ) -> SiteBundle {
     let mut html = String::new();
     let _ = write!(
@@ -1655,6 +2040,7 @@ pub fn build_site(
         cities,
         regional,
         interconnect_model,
+        east_metro_model,
     ));
     html.push_str(&render_governance_section(governance, scorecard, standards, cities, fixes));
 
@@ -1663,7 +2049,7 @@ pub fn build_site(
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Generated directly from validated TOML files (<code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/governance.toml</code>) via <code>cargo run -- site</code>.</div>
+      <div>Generated directly from validated TOML files (<code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/governance.toml</code>, plus verified CortenForge model snapshots) via <code>cargo run -- site</code>.</div>
       <div class="muted">Every number carries a range, year, confidence level, and primary source link. Gaps are left unmeasured rather than guessed.</div>
     </div>
   </footer>
@@ -1860,6 +2246,16 @@ code {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.8rem;
   margin-bottom: 0.9rem;
+}
+.svg-chart-wrap {
+  margin: 0.5rem 0 0.9rem;
+}
+.data-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 .kpi-card {
   background: var(--surface);

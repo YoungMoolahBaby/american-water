@@ -2,7 +2,7 @@
 
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
-use mnwater::regional::{regional_report, InterconnectModel, Regional};
+use mnwater::regional::{regional_report, EastMetroModel, InterconnectModel, Regional};
 use mnwater::site::build_site;
 use mnwater::standards::{standards_report, CityReport, Standards};
 use mnwater::{normalize_newlines, report, Scorecard};
@@ -84,6 +84,7 @@ struct ExtraData {
     governance: Option<Governance>,
     regional: Option<Regional>,
     interconnect_model: Option<InterconnectModel>,
+    east_metro_model: Option<EastMetroModel>,
 }
 
 fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
@@ -153,6 +154,18 @@ fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
         None
     };
 
+    let em_path = root.join("data").join("east_metro_model.toml");
+    let east_metro_model = if em_path.is_file() {
+        let text = std::fs::read_to_string(&em_path)
+            .map_err(|e| format!("cannot read {}: {e}", em_path.display()))?;
+        Some(
+            EastMetroModel::parse(&text)
+                .map_err(|e| format!("{}: {e}", em_path.display()))?,
+        )
+    } else {
+        None
+    };
+
     Ok(Some(ExtraData {
         standards,
         cities,
@@ -160,6 +173,7 @@ fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
         governance,
         regional,
         interconnect_model,
+        east_metro_model,
     }))
 }
 
@@ -274,8 +288,16 @@ fn main() -> ExitCode {
                 if let Some(m) = &ex.interconnect_model {
                     problems.extend(m.check(reg));
                 }
-            } else if ex.interconnect_model.is_some() {
-                problems.push("interconnect_model: data/interconnect_model.toml requires data/regional.toml".into());
+                if let Some(em) = &ex.east_metro_model {
+                    problems.extend(em.check(reg));
+                }
+            } else {
+                if ex.interconnect_model.is_some() {
+                    problems.push("interconnect_model: data/interconnect_model.toml requires data/regional.toml".into());
+                }
+                if ex.east_metro_model.is_some() {
+                    problems.push("east_metro_model: data/east_metro_model.toml requires data/regional.toml".into());
+                }
             }
         } else {
             if ex.governance.is_some() {
@@ -312,7 +334,7 @@ fn main() -> ExitCode {
                         check_doc_sync(&gov_page, &governance_report(gov, &card, &ex.standards, &ex.cities, fx), false);
                     }
                     if let Some(reg) = &ex.regional {
-                        check_doc_sync(&reg_page, &regional_report(reg, &ex.cities, fx, ex.interconnect_model.as_ref()), false);
+                        check_doc_sync(&reg_page, &regional_report(reg, &ex.cities, fx, ex.interconnect_model.as_ref(), ex.east_metro_model.as_ref()), false);
                     }
                 }
             }
@@ -348,7 +370,7 @@ fn main() -> ExitCode {
                         println!("wrote {}", gov_page.display());
                     }
                     if let Some(reg) = &ex.regional {
-                        if let Err(e) = std::fs::write(&reg_page, regional_report(reg, &ex.cities, fx, ex.interconnect_model.as_ref())) {
+                        if let Err(e) = std::fs::write(&reg_page, regional_report(reg, &ex.cities, fx, ex.interconnect_model.as_ref(), ex.east_metro_model.as_ref())) {
                             eprintln!("cannot write {}: {e}", reg_page.display());
                             return ExitCode::FAILURE;
                         }
@@ -374,6 +396,7 @@ fn main() -> ExitCode {
                 gov,
                 ex.regional.as_ref(),
                 ex.interconnect_model.as_ref(),
+                ex.east_metro_model.as_ref(),
             );
             let site_dir = root.join("site");
             if let Err(e) = std::fs::create_dir_all(&site_dir) {
@@ -403,7 +426,7 @@ fn main() -> ExitCode {
                     if let Some(gov) = &ex.governance {
                         ok &= check_doc_sync(&gov_page, &governance_report(gov, &card, &ex.standards, &ex.cities, fx), true);
                         if let Some(reg) = &ex.regional {
-                            ok &= check_doc_sync(&reg_page, &regional_report(reg, &ex.cities, fx, ex.interconnect_model.as_ref()), true);
+                            ok &= check_doc_sync(&reg_page, &regional_report(reg, &ex.cities, fx, ex.interconnect_model.as_ref(), ex.east_metro_model.as_ref()), true);
                         }
                         let site_dir = root.join("site");
                         if site_dir.join("index.html").is_file() {
@@ -415,6 +438,7 @@ fn main() -> ExitCode {
                                 gov,
                                 ex.regional.as_ref(),
                                 ex.interconnect_model.as_ref(),
+                                ex.east_metro_model.as_ref(),
                             );
                             for (name, expected) in [
                                 ("index.html", &bundle.index_html),

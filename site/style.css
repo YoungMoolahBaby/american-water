@@ -180,6 +180,16 @@ code {
   gap: 0.8rem;
   margin-bottom: 0.9rem;
 }
+.svg-chart-wrap {
+  margin: 0.5rem 0 0.9rem;
+}
+.data-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
 .kpi-card {
   background: var(--surface);
   border: 1px solid var(--border);
