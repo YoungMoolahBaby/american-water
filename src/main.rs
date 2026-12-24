@@ -7,7 +7,7 @@ use mnwater::regional::{
     Regional,
 };
 use mnwater::site::build_site;
-use mnwater::standards::{standards_report, CityReport, Standards};
+use mnwater::standards::{standards_report, CityReport, StPaulUpgradeModel, Standards};
 use mnwater::{normalize_newlines, report, Scorecard};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -90,6 +90,7 @@ struct ExtraData {
     east_metro_model: Option<EastMetroModel>,
     northeast_metro_model: Option<NortheastMetroModel>,
     joint_powers_model: Option<JointPowersModel>,
+    st_paul_upgrade_model: Option<StPaulUpgradeModel>,
 }
 
 fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
@@ -195,6 +196,18 @@ fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
         None
     };
 
+    let sp_path = root.join("data").join("st_paul_upgrade_model.toml");
+    let st_paul_upgrade_model = if sp_path.is_file() {
+        let text = std::fs::read_to_string(&sp_path)
+            .map_err(|e| format!("cannot read {}: {e}", sp_path.display()))?;
+        Some(
+            StPaulUpgradeModel::parse(&text)
+                .map_err(|e| format!("{}: {e}", sp_path.display()))?,
+        )
+    } else {
+        None
+    };
+
     Ok(Some(ExtraData {
         standards,
         cities,
@@ -205,6 +218,7 @@ fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
         east_metro_model,
         northeast_metro_model,
         joint_powers_model,
+        st_paul_upgrade_model,
     }))
 }
 
@@ -309,6 +323,9 @@ fn main() -> ExitCode {
             }
             problems.extend(city.check(&ex.standards));
         }
+        if let Some(sp) = &ex.st_paul_upgrade_model {
+            problems.extend(sp.check(&ex.cities));
+        }
         if let Some(fx) = &ex.fixes {
             problems.extend(fx.check(&ex.standards, &ex.cities));
             if let Some(gov) = &ex.governance {
@@ -370,7 +387,11 @@ fn main() -> ExitCode {
             println!("{}", summary_line(&card, &extra));
             check_doc_sync(&page, &report(&card), false);
             if let Some(ex) = &extra {
-                check_doc_sync(&std_page, &standards_report(&ex.standards, &ex.cities), false);
+                check_doc_sync(
+                    &std_page,
+                    &standards_report(&ex.standards, &ex.cities, ex.st_paul_upgrade_model.as_ref()),
+                    false,
+                );
                 if let Some(fx) = &ex.fixes {
                     check_doc_sync(&fix_page, &fixes_report(fx, &ex.standards, &ex.cities), false);
                     if let Some(gov) = &ex.governance {
@@ -406,7 +427,10 @@ fn main() -> ExitCode {
             println!("{}", summary_line(&card, &extra));
             println!("wrote {}", page.display());
             if let Some(ex) = &extra {
-                if let Err(e) = std::fs::write(&std_page, standards_report(&ex.standards, &ex.cities)) {
+                if let Err(e) = std::fs::write(
+                    &std_page,
+                    standards_report(&ex.standards, &ex.cities, ex.st_paul_upgrade_model.as_ref()),
+                ) {
                     eprintln!("cannot write {}: {e}", std_page.display());
                     return ExitCode::FAILURE;
                 }
@@ -465,6 +489,7 @@ fn main() -> ExitCode {
                 ex.east_metro_model.as_ref(),
                 ex.northeast_metro_model.as_ref(),
                 ex.joint_powers_model.as_ref(),
+                ex.st_paul_upgrade_model.as_ref(),
             );
             let site_dir = root.join("site");
             if let Err(e) = std::fs::create_dir_all(&site_dir) {
@@ -488,7 +513,11 @@ fn main() -> ExitCode {
         Command::Verify => {
             let mut ok = check_doc_sync(&page, &report(&card), true);
             if let Some(ex) = &extra {
-                ok &= check_doc_sync(&std_page, &standards_report(&ex.standards, &ex.cities), true);
+                ok &= check_doc_sync(
+                    &std_page,
+                    &standards_report(&ex.standards, &ex.cities, ex.st_paul_upgrade_model.as_ref()),
+                    true,
+                );
                 if let Some(fx) = &ex.fixes {
                     ok &= check_doc_sync(&fix_page, &fixes_report(fx, &ex.standards, &ex.cities), true);
                     if let Some(gov) = &ex.governance {
@@ -521,6 +550,7 @@ fn main() -> ExitCode {
                                 ex.east_metro_model.as_ref(),
                                 ex.northeast_metro_model.as_ref(),
                                 ex.joint_powers_model.as_ref(),
+                                ex.st_paul_upgrade_model.as_ref(),
                             );
                             for (name, expected) in [
                                 ("index.html", &bundle.index_html),

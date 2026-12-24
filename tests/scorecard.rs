@@ -5,7 +5,9 @@ use mnwater::regional::{
     Regional,
 };
 use mnwater::site::build_site;
-use mnwater::standards::{concentration, standards_report, CityReport, CityStatus, GapKind, Standards};
+use mnwater::standards::{
+    concentration, standards_report, CityReport, CityStatus, GapKind, StPaulUpgradeModel, Standards,
+};
 use mnwater::{normalize_newlines, number, report, BubbleKind, Scorecard, Status};
 use std::path::PathBuf;
 use std::process::Command;
@@ -253,6 +255,11 @@ fn shipped_cities() -> Vec<CityReport> {
         .collect()
 }
 
+fn shipped_st_paul_upgrade_model() -> StPaulUpgradeModel {
+    let text = std::fs::read_to_string(repo_root().join("data").join("st_paul_upgrade_model.toml")).unwrap();
+    StPaulUpgradeModel::parse(&text).unwrap()
+}
+
 #[test]
 fn shipped_standards_and_cities_have_no_problems_and_match_doc() {
     let standards = shipped_standards();
@@ -264,7 +271,10 @@ fn shipped_standards_and_cities_have_no_problems_and_match_doc() {
         assert_eq!(c.check(&standards), Vec::<String>::new(), "problems in {}", c.id);
     }
 
-    let generated = standards_report(&standards, &cities);
+    let st_paul_upgrade = shipped_st_paul_upgrade_model();
+    assert_eq!(st_paul_upgrade.check(&cities), Vec::<String>::new());
+
+    let generated = standards_report(&standards, &cities, Some(&st_paul_upgrade));
     let committed = std::fs::read_to_string(repo_root().join("docs").join("STANDARDS.md")).unwrap();
     assert_eq!(
         normalize_newlines(&committed),
@@ -835,6 +845,7 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     let east_metro = shipped_east_metro_model();
     let northeast_metro = shipped_northeast_metro_model();
     let joint_powers = shipped_joint_powers_model();
+    let st_paul_upgrade = shipped_st_paul_upgrade_model();
 
     let bundle = build_site(
         &card,
@@ -847,6 +858,11 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
         Some(&east_metro),
         Some(&northeast_metro),
         Some(&joint_powers),
+        Some(&st_paul_upgrade),
+    );
+    assert!(
+        bundle.index_html.contains("cortenforge-st-paul-upgrade"),
+        "missing CortenForge Goodhart-gated St. Paul global best-in-class card in site/index.html"
     );
     assert!(
         bundle.index_html.contains("cortenforge-interconnect"),

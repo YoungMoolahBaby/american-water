@@ -20,7 +20,8 @@ use crate::regional::{
     EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional,
 };
 use crate::standards::{
-    city_reading_cell, concentration, CityReport, CityStatus, GapKind, Standard, Standards,
+    city_reading_cell, concentration, CityReport, CityStatus, GapKind, StPaulUpgradeModel,
+    Standard, Standards,
 };
 use crate::{number, with_unit, Better, Conf, Metric, Reading, Scorecard, Status};
 use std::collections::{HashMap, HashSet};
@@ -457,7 +458,248 @@ fn render_scorecard_section(
     out
 }
 
-fn render_tap_section(standards: &Standards, cities: &[CityReport], fixes: &Fixes) -> String {
+fn render_st_paul_upgrade_svg(model: &StPaulUpgradeModel) -> String {
+    let sq = model.scenario.iter().find(|s| s.id == "status_quo");
+    let gated = model.scenario.iter().find(|s| s.id == "gated_best_in_class");
+    let (Some(sq), Some(gated)) = (sq, gated) else {
+        return String::new();
+    };
+
+    let (w, h) = (740.0_f64, 270.0_f64);
+    let mut svg = String::new();
+    let _ = writeln!(
+        svg,
+        "<figure class=\"svg-chart-wrap\"><figcaption class=\"small muted\" style=\"margin-bottom:0.35rem\"><strong>Chart:</strong> Left: St. Paul water quality &amp; leak drop from EPA-legal status quo to Goodhart-gated global best-in-class (dashed green lines = Dutch/Danish benchmarks). Right: Honest net household monthly bill impact (after 50% LSLR grants) showing why DMA leak tech &amp; Phase-1 regional headroom sharing matter.</figcaption><svg viewBox=\"0 0 {w:.0} {h:.0}\" class=\"data-svg\" role=\"img\" aria-label=\"St. Paul global best-in-class upgrade performance and household bill impact\">"
+    );
+    svg.push_str("<rect x=\"0\" y=\"0\" width=\"740\" height=\"270\" fill=\"#faf9f7\" rx=\"6\"/>");
+
+    // Panel titles & divider
+    svg.push_str("<text x=\"16\" y=\"20\" font-size=\"11\" font-weight=\"700\" fill=\"#14191f\">Global Bars: Status Quo vs. Gated Plan</text>");
+    svg.push_str("<text x=\"392\" y=\"20\" font-size=\"11\" font-weight=\"700\" fill=\"#14191f\">Net Household Bill Impact ($/month)</text>");
+    svg.push_str("<line x1=\"376\" y1=\"30\" x2=\"376\" y2=\"254\" stroke=\"#d0cabd\" stroke-width=\"1\"/>");
+
+    // Left panel: 4 normalized metrics (x = 126..282, value label x = 288..370)
+    let (lx0, lpw) = (126.0_f64, 152.0_f64);
+    let metrics: [(&str, f64, f64, f64, &str); 4] = [
+        ("Lead 90th (ppb)", sq.lead_90th_ppb, gated.lead_90th_ppb, 5.0, "NL 5"),
+        ("Sum-4-PFAS (ppt)", sq.sum4_pfas_ppt, gated.sum4_pfas_ppt, 2.0, "DK 2"),
+        ("TTHM (ppb)", sq.tthm_ppb, gated.tthm_ppb, 25.0, "NL 25"),
+        ("Water Loss (%)", sq.water_loss_pct, gated.water_loss_pct, 6.5, "NL 6.5%"),
+    ];
+    let row_h = 52.0_f64;
+    for (idx, (name, now_v, new_v, target_v, t_lbl)) in metrics.iter().enumerate() {
+        let y0 = 38.0 + (idx as f64) * row_h;
+        let vmax = now_v.max(*target_v) * 1.05;
+        let sw = |v: f64| (v / vmax).clamp(0.0, 1.0) * lpw;
+        let xt = lx0 + sw(*target_v);
+
+        let _ = writeln!(
+            svg,
+            "<text x=\"118\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#14191f\">{}</text>",
+            y0 + 16.0,
+            esc(name)
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"118\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"8.8\" fill=\"#0d6832\" font-family=\"ui-monospace,monospace\">bar: {}</text>",
+            y0 + 28.0,
+            esc(t_lbl)
+        );
+
+        // Status quo bar (soft red) + Gated bar (deep green)
+        let _ = writeln!(
+            svg,
+            "<rect x=\"{lx0:.1}\" y=\"{:.1}\" width=\"{:.1}\" height=\"12\" fill=\"#dc2626\" opacity=\"0.38\" rx=\"2\"/>",
+            y0 + 4.0,
+            sw(*now_v)
+        );
+        let _ = writeln!(
+            svg,
+            "<rect x=\"{lx0:.1}\" y=\"{:.1}\" width=\"{:.1}\" height=\"13\" fill=\"#0d6832\" rx=\"2\"/>",
+            y0 + 19.0,
+            sw(*new_v)
+        );
+        // Dashed global benchmark marker
+        let _ = writeln!(
+            svg,
+            "<line x1=\"{xt:.1}\" y1=\"{:.1}\" x2=\"{xt:.1}\" y2=\"{:.1}\" stroke=\"#0d6832\" stroke-width=\"1.4\" stroke-dasharray=\"3,2\"/>",
+            y0 + 2.0,
+            y0 + 35.0
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0d6832\" font-family=\"ui-monospace,monospace\">{:.1}→{:.1}</text>",
+            lx0 + lpw + 6.0,
+            y0 + 28.0,
+            now_v,
+            new_v
+        );
+    }
+
+    // Right panel: Household monthly bill impact across key scenarios (x = 526..654)
+    let (rx0, rpw, rmax) = (526.0_f64, 128.0_f64, 20.0_f64);
+    let sw_b = |v: f64| (v / rmax).clamp(0.0, 1.0) * rpw;
+    for tick in [0.0, 5.0, 10.0, 15.0, 20.0] {
+        let x = rx0 + sw_b(tick);
+        let _ = writeln!(
+            svg,
+            "<line x1=\"{x:.1}\" y1=\"34\" x2=\"{x:.1}\" y2=\"240\" stroke=\"#e5e1d8\" stroke-width=\"1\"/>"
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"{x:.1}\" y=\"256\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">${:.0}</text>",
+            tick
+        );
+    }
+
+    let bill_ids = [
+        ("status_quo", "Status Quo", "FAIL 2/12", "#94a3b8"),
+        ("dig_only_no_dma", "Dig-Only (No DMA)", "FAIL 10/12", "#dc2626"),
+        ("gated_best_in_class", "Best-in-Class", "PASS 12/12", "#0f4c81"),
+        ("gated_with_regional_sharing", "+15 MGD Sharing", "PASS 12/12", "#0d6832"),
+    ];
+    for (idx, (id, lbl, tag, fill)) in bill_ids.iter().enumerate() {
+        let Some(s) = model.scenario.iter().find(|x| x.id == *id) else {
+            continue;
+        };
+        let y0 = 40.0 + (idx as f64) * 50.0;
+        let _ = writeln!(
+            svg,
+            "<text x=\"518\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#14191f\">{}</text>",
+            y0 + 13.0,
+            esc(lbl)
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"518\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"8.8\" fill=\"{fill}\" font-family=\"ui-monospace,monospace\">{}</text>",
+            y0 + 25.0,
+            esc(tag)
+        );
+        let wb = sw_b(s.monthly_bill_impact_usd);
+        let _ = writeln!(
+            svg,
+            "<rect x=\"{rx0:.1}\" y=\"{:.1}\" width=\"{wb:.1}\" height=\"16\" fill=\"{fill}\" rx=\"2\"/>",
+            y0 + 7.0
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10\" font-weight=\"700\" fill=\"{fill}\" font-family=\"ui-monospace,monospace\">${:.2}/mo</text>",
+            rx0 + wb + 5.0,
+            y0 + 19.0,
+            s.monthly_bill_impact_usd
+        );
+    }
+
+    svg.push_str("</svg></figure>\n");
+    svg
+}
+
+fn render_st_paul_upgrade_block(model: &StPaulUpgradeModel) -> String {
+    let checks_total = model
+        .scenario
+        .last()
+        .map_or(model.gate_check.len(), |s| s.checks_total);
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "<div class=\"card\" id=\"cortenforge-st-paul-upgrade\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">{}</h3><p class=\"card-desc\">Powered by <span class=\"mono\">{}</span> (<code>models/st_paul_upgrade</code>) — coupled lead-line pace, McCarrons post-filter GAC polishing under US EPA SWTR chloramine law, DMA acoustic leak detection, and Phase-1 regional headroom cost-sharing.</p></div><span class=\"pill pill-pass mono\">Goodhart-Gated · {}/{} Checks</span></div>",
+        esc(&model.meta.title),
+        esc(&model.meta.engine),
+        checks_total,
+        checks_total,
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"dossier-note\" style=\"margin-top:0;margin-bottom:0.6rem\">{}</p>",
+        esc(&model.meta.key_finding),
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"small muted\" style=\"margin:0 0 0.5rem\"><strong>US EPA SWTR legal boundary:</strong> {}</p>",
+        esc(&model.meta.swtr_note),
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"small muted\" style=\"margin:0 0 0.85rem\"><strong>Verified anchors vs. model assumptions:</strong> {}</p>",
+        esc(&model.meta.assumptions_note),
+    );
+
+    out.push_str(&render_st_paul_upgrade_svg(model));
+
+    out.push_str("<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Scenario</th><th class=\"num\">Lead / PoU</th><th class=\"num\">McCarrons GAC</th><th class=\"num\">DMA / Mains</th><th class=\"num\">Non-Lead Capex</th><th class=\"num\">Total Capex</th><th class=\"num\">Net Bill/Mo</th><th>Goodhart Gate</th></tr></thead><tbody>\n");
+    for s in &model.scenario {
+        let pill = if s.passed {
+            format!("<span class=\"pill pill-pass mono\">PASS {}/{}</span>", s.checks_passed, s.checks_total)
+        } else {
+            format!("<span class=\"pill pill-fail mono\">FAIL {}/{}</span>", s.checks_passed, s.checks_total)
+        };
+        let gac_cell = if s.gac_ebct_min < 0.1 {
+            "none".to_string()
+        } else {
+            format!("{:.1}m / {:.2}yr", s.gac_ebct_min, s.gac_regen_years)
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td><strong>{}</strong><div class=\"small muted\">Tap: {:.1} ppb lead · {:.2} ppt PFAS · {:.1} ppb TTHM · {:.2}% loss</div></td><td class=\"num mono\">{:.0}/yr ({:.0}%)</td><td class=\"num mono\">{}</td><td class=\"num mono\">{:.0}% / {:.1} mi</td><td class=\"num mono\"><strong>${:.1}M</strong><div class=\"small muted\">${}/p</div></td><td class=\"num mono\">${:.1}M</td><td class=\"num mono\"><strong>${:.2}</strong></td><td>{}</td></tr>",
+            esc(&s.label),
+            s.lead_90th_ppb,
+            s.sum4_pfas_ppt,
+            s.tthm_ppb,
+            s.water_loss_pct,
+            s.lsl_rate_per_yr,
+            s.interim_pou_pct,
+            gac_cell,
+            s.dma_coverage_pct,
+            s.main_renewal_mi_yr,
+            s.non_lead_capex_m,
+            esc(&number(s.non_lead_per_person)),
+            s.total_capex_m,
+            s.monthly_bill_impact_usd,
+            pill,
+        );
+    }
+    out.push_str("</tbody></table></div>\n");
+
+    let _ = writeln!(
+        out,
+        "<details class=\"ref-details\" style=\"margin-top:0.85rem;border-top:1px solid var(--border);padding-top:0.65rem\"><summary class=\"ref-summary\">Inspect all {} Goodhart Gate checks (St. Paul Global Best-in-Class Plan incl. unseen drought, Polar Vortex &amp; unknown-lead shocks)</summary>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Type</th><th>Check</th><th class=\"num\">Actual</th><th class=\"num\">Requirement</th><th>Result</th><th>Margin &amp; Rationale</th></tr></thead><tbody>",
+        model.gate_check.len(),
+    );
+    for c in &model.gate_check {
+        let kind = if c.is_holdout {
+            "<span class=\"pill pill-warn mono\">HOLDOUT</span>"
+        } else {
+            "<span class=\"pill pill-group mono\">CODE</span>"
+        };
+        let res = if c.passed {
+            "<span class=\"pill pill-pass mono\">PASS</span>"
+        } else {
+            "<span class=\"pill pill-fail mono\">FAIL</span>"
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td>{}</td><td><strong>{}</strong></td><td class=\"num mono\">{:.2} {}</td><td class=\"num mono\">{} {:.2} {}</td><td>{}</td><td class=\"small muted\">{}</td></tr>",
+            kind,
+            esc(&c.name),
+            c.actual,
+            esc(&c.unit),
+            esc(&c.op),
+            c.threshold,
+            esc(&c.unit),
+            res,
+            esc(&c.note),
+        );
+    }
+    out.push_str("</tbody></table></div></details>\n</div>\n");
+    out
+}
+
+fn render_tap_section(
+    standards: &Standards,
+    cities: &[CityReport],
+    fixes: &Fixes,
+    st_paul_upgrade: Option<&StPaulUpgradeModel>,
+) -> String {
     let ordered_cities = city_order(cities);
     let default_city_id = ordered_cities.first().map(|c| c.id.as_str()).unwrap_or("");
     let total_pop: u64 = ordered_cities.iter().map(|c| c.population).sum();
@@ -513,6 +755,10 @@ fn render_tap_section(standards: &Standards, cities: &[CityReport], fixes: &Fixe
             );
         }
         out.push_str("</tbody></table></div></div>\n");
+    }
+
+    if let Some(sp) = st_paul_upgrade {
+        out.push_str(&render_st_paul_upgrade_block(sp));
     }
 
     // Interactive Heatmap
@@ -2402,6 +2648,7 @@ pub fn build_site(
     east_metro_model: Option<&EastMetroModel>,
     northeast_metro_model: Option<&NortheastMetroModel>,
     joint_powers_model: Option<&JointPowersModel>,
+    st_paul_upgrade_model: Option<&StPaulUpgradeModel>,
 ) -> SiteBundle {
     let mut html = String::new();
     let _ = write!(
@@ -2455,7 +2702,7 @@ pub fn build_site(
     );
 
     html.push_str(&render_scorecard_section(scorecard, fixes, cities, governance));
-    html.push_str(&render_tap_section(standards, cities, fixes));
+    html.push_str(&render_tap_section(standards, cities, fixes, st_paul_upgrade_model));
     html.push_str(&render_fixes_section(
         fixes,
         standards,

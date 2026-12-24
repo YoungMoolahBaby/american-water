@@ -143,9 +143,9 @@ Global benchmarks tracked: Israel, Singapore, Netherlands, Denmark.
 
 ## Status
 
-Five-layer foundation + 4-view static website + all 4 Goodhart-gated CortenForge regional corridor models complete and verified (56 workspace tests passing: 33 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers):
+Five-layer foundation + 4-view static website + 5 Goodhart-gated CortenForge co-design models complete and verified (61 workspace tests passing: 33 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade):
 1. Statewide scorecard vs. Israel, Singapore, Netherlands, Denmark (`docs/SCORECARD.md`)
-2. Legal-bar vs. health-bar standards, St. Paul vs. global best-in-class, & 16-city Twin Cities tap checks (~1.46M people) (`docs/STANDARDS.md`)
+2. Legal-bar vs. health-bar standards, St. Paul vs. global best-in-class, St. Paul (SPRWS) Goodhart-gated global-best-in-class upgrade model (`models/st_paul_upgrade` -> `data/st_paul_upgrade_model.toml`, View 2 of `site/index.html`), & 16-city Twin Cities tap checks (~1.46M people) (`docs/STANDARDS.md`)
 3. Fixes, tradeoffs, and 20 real Minnesota project cost anchors (`docs/FIXES.md`)
 4. All 4 Twin Cities regionalization vs. standalone corridors modeled in CortenForge with independent Goodhart gates and inline SVG visuals: South St. Paul <-> SPRWS (`models/interconnect`), East Metro 3M 5-city backbone (`models/east_metro`), Northeast Metro / White Bear Lake aquifer recovery (`models/northeast_metro`), and Non-Settlement hybrid RO/GAC brine minimization & joint powers (`models/joint_powers`) (`docs/REGIONAL.md`, View 3 of `site/index.html`)
 5. Governance, honest funding math, and 7 structural seams (`docs/GOVERNANCE.md`)

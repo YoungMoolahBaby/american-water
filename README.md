@@ -13,8 +13,8 @@ Markdown reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 best-in-class tap comparison and 16-city Twin Cities metro tap checks covering
 ~1.46 million residents),
 [docs/FIXES.md](docs/FIXES.md), [docs/REGIONAL.md](docs/REGIONAL.md) (core
-river hubs vs. standalone suburban plants plus two Goodhart-gated CortenForge
-co-design models), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
+river hubs vs. standalone suburban plants plus four Goodhart-gated CortenForge
+regional corridor models), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
 ## How it works
 
@@ -29,12 +29,13 @@ co-design models), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 - `data/regional.toml` compares core Twin Cities river hubs (St. Paul McCarrons
   and Minneapolis Columbia Heights) against tracked standalone suburban plants
   and real Minnesota regionalization studies.
-- `models/interconnect`, `models/east_metro`, `models/northeast_metro`, and
-  `models/joint_powers` are isolated Cargo workspace members using
-  `cortenforge 0.10.0` (`sim` feature) for Goodhart-gated hydraulic,
-  aquifer-recovery, hybrid RO/GAC brine-minimization, and 20-year lifecycle
-  NPV co-design, exporting verified snapshots to `data/*_model.toml` so the
-  root `mnwater` crate stays lightweight (`serde` + `toml` only).
+- `models/interconnect`, `models/east_metro`, `models/northeast_metro`,
+  `models/joint_powers`, and `models/st_paul_upgrade` are isolated Cargo
+  workspace members using `cortenforge 0.10.0` (`sim` feature) for
+  Goodhart-gated hydraulic, aquifer-recovery, hybrid RO/GAC brine-minimization,
+  St. Paul global-best-in-class modernization, and 20-year lifecycle NPV
+  co-design, exporting verified snapshots to `data/*_model.toml` so the root
+  `mnwater` crate stays lightweight (`serde` + `toml` only).
 - `data/governance.toml` maps Minnesota's agencies vs. global benchmarks,
   separates grants from loans and watershed money from pipes/plants, and ties
   each structural seam to real cities and concrete Minnesota policy levers.
@@ -49,7 +50,7 @@ co-design models), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
   files are out of date.
 - `cargo run -- audit` lists remaining weak spots in the data (unmeasured rows,
   missing targets, low confidence, Wikipedia sources, missing benchmarks).
-- `cargo test --workspace` runs all 56 tests (33 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers).
+- `cargo test --workspace` runs all 61 tests (33 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade).
 
 To change any figure, edit the TOML file and run `report` and `site`. Never
 edit `docs/*.md` or `site/*` by hand.
@@ -87,7 +88,7 @@ edit `docs/*.md` or `site/*` by hand.
 
 ## Next
 
-1. Phase 2: Model St. Paul / SPRWS's own engineering pathway to global
-   best-in-class (remaining ~17,000 lead lines, Dutch-style low-DBP biofiltration
-   at McCarrons, <= 6.5% leaks), followed by Phase 3 (interactive client-side
-   WASM coalition explorer) and Phase 4 (Twin Cities Regional Water Blueprint).
+1. Phase 3 (interactive client-side WASM coalition & wholesale tariff explorer
+   over the five verified CortenForge models) and Phase 4 (actionable Twin
+   Cities Regional Water Blueprint tying verified data + models to policy
+   levers).
