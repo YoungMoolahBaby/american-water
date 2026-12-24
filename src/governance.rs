@@ -24,24 +24,6 @@ pub struct Governance {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum Jurisdiction {
-    Minnesota,
-    Israel,
-    Singapore,
-}
-
-impl Jurisdiction {
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::Minnesota => "Minnesota",
-            Self::Israel => "Israel",
-            Self::Singapore => "Singapore",
-        }
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "snake_case")]
 pub enum BodyRole {
     Regulator,
     Funder,
@@ -66,12 +48,18 @@ impl BodyRole {
 #[serde(deny_unknown_fields)]
 pub struct Body {
     pub id: String,
-    pub jurisdiction: Jurisdiction,
+    pub jurisdiction: String,
     pub name: String,
     pub role: BodyRole,
     pub owns: String,
     pub cannot_do: String,
     pub source: String,
+}
+
+impl Body {
+    pub fn is_minnesota(&self) -> bool {
+        self.jurisdiction == "minnesota"
+    }
 }
 
 /// Guardrail #1: keep municipal pipes/plants separate from watershed/source protection.
@@ -284,12 +272,28 @@ impl Governance {
         let city_ids: HashSet<&str> = cities.iter().map(|c| c.id.as_str()).collect();
         let fix_ids: HashSet<&str> = fixes.fix.iter().map(|f| f.id.as_str()).collect();
 
+        let benchmark_ids: HashSet<&str> = scorecard.benchmark.iter().map(|b| b.id.as_str()).collect();
+        let has_benchmark_registry = !scorecard.benchmark.is_empty();
         let mut body_ids = HashSet::new();
         for b in &self.body {
             if !is_valid_id(&b.id) {
                 problems.push(format!("body.{}: id must be lowercase letters, digits and underscores", b.id));
             } else if !body_ids.insert(b.id.as_str()) {
                 problems.push(format!("body.{}: id used twice", b.id));
+            }
+            if !is_valid_id(&b.jurisdiction) {
+                problems.push(format!(
+                    "body.{}: jurisdiction '{}' must be lowercase letters, digits and underscores",
+                    b.id, b.jurisdiction
+                ));
+            } else if b.jurisdiction != "minnesota"
+                && has_benchmark_registry
+                && !benchmark_ids.contains(b.jurisdiction.as_str())
+            {
+                problems.push(format!(
+                    "body.{}: jurisdiction '{}' is not 'minnesota' or a registered [[benchmark]] in data/scorecard.toml",
+                    b.id, b.jurisdiction
+                ));
             }
             if b.name.trim().is_empty() {
                 problems.push(format!("body.{}: name is blank", b.id));
@@ -454,7 +458,7 @@ impl Governance {
     }
 }
 
-fn format_millions_range(lo: f64, hi: f64, suffix: &str) -> String {
+pub(crate) fn format_millions_range(lo: f64, hi: f64, suffix: &str) -> String {
     if (lo - hi).abs() < f64::EPSILON {
         format!("${}M{suffix}", concentration(lo))
     } else {
@@ -462,7 +466,7 @@ fn format_millions_range(lo: f64, hi: f64, suffix: &str) -> String {
     }
 }
 
-fn format_stream_amount(s: &FundingStream) -> String {
+pub(crate) fn format_stream_amount(s: &FundingStream) -> String {
     match s.cadence {
         FundingCadence::Recurring => match (s.annual_million_low, s.annual_million_high) {
             (Some(lo), Some(hi)) => format_millions_range(lo, hi, "/yr"),
@@ -481,6 +485,15 @@ fn format_stream_amount(s: &FundingStream) -> String {
     }
 }
 
+fn join_list(items: &[String]) -> String {
+    match items.len() {
+        0 => "global benchmarks".into(),
+        1 => items[0].clone(),
+        2 => format!("{} and {}", items[0], items[1]),
+        _ => format!("{}, and {}", items[..items.len() - 1].join(", "), items[items.len() - 1]),
+    }
+}
+
 /// Write `docs/GOVERNANCE.md`: authority map, honest capital funding math, and structural seams.
 pub fn governance_report(
     gov: &Governance,
@@ -490,7 +503,17 @@ pub fn governance_report(
     fixes: &Fixes,
 ) -> String {
     let summary = gov.funding_summary(scorecard);
-    let mn_bodies = gov.body.iter().filter(|b| b.jurisdiction == Jurisdiction::Minnesota).count();
+    let mn_bodies = gov.body.iter().filter(|b| b.is_minnesota()).count();
+    let mut peer_names: Vec<String> = Vec::new();
+    for b in &gov.body {
+        if !b.is_minnesota() {
+            let name = scorecard.benchmark_name(&b.jurisdiction);
+            if !peer_names.contains(&name) {
+                peer_names.push(name);
+            }
+        }
+    }
+    let peers_label = join_list(&peer_names);
 
     let mut out = String::new();
     out.push_str("# Minnesota water: governance, funding and structural seams\n\n");
@@ -498,7 +521,7 @@ pub fn governance_report(
     out.push_str("Layer 3 showed that smaller Minnesota groundwater cities pay **$1,747–$4,840/person** for single-hazard treatment plants while St. Paul's regional plant runs **$556/person**. This page maps who legally owns each piece of the system, where the capital money actually comes from, and where water problems fall between agencies.\n\n");
     let _ = writeln!(
         out,
-        "**{} Minnesota bodies/actor groups mapped (vs. Israel and Singapore), {} funding streams tracked, {} structural seams identified.**\n",
+        "**{} Minnesota bodies/actor groups mapped (vs. {peers_label}), {} funding streams tracked, {} structural seams identified.**\n",
         mn_bodies,
         gov.funding_stream.len(),
         gov.seam.len(),
@@ -550,14 +573,14 @@ pub fn governance_report(
     );
 
     // Section 2: Who owns what
-    out.push_str("\n## Who owns what: Minnesota vs. Israel and Singapore\n\n");
+    let _ = writeln!(out, "\n## Who owns what: Minnesota vs. {peers_label}\n");
     out.push_str("| Jurisdiction | Body | Role | Legally owns | Cannot do / seam |\n");
     out.push_str("|---|---|---|---|---|\n");
     for b in &gov.body {
         let _ = writeln!(
             out,
             "| {} | {} | {} | {} | {} |",
-            b.jurisdiction.label(),
+            escape_cell(&scorecard.benchmark_name(&b.jurisdiction)),
             escape_cell(&b.name),
             b.role.label(),
             escape_cell(&b.owns),
@@ -624,14 +647,14 @@ pub fn governance_report(
         }
         let _ = writeln!(out, "- **What drops through the seam:** {}", sm.what_drops);
         let _ = writeln!(out, "- **Concrete Minnesota lever:** {}", sm.minnesota_lever);
-        let _ = writeln!(out, "- **Israel / Singapore contrast:** {}", sm.benchmark_contrast);
+        let _ = writeln!(out, "- **Global benchmark contrast:** {}", sm.benchmark_contrast);
         let _ = writeln!(out, "- [source]({})", sm.source);
     }
 
     // Section 5: Notes and sources
     out.push_str("\n## Notes and sources\n");
     for b in &gov.body {
-        let _ = writeln!(out, "\n**{}** (`{}`) — {}", b.name, b.id, b.jurisdiction.label());
+        let _ = writeln!(out, "\n**{}** (`{}`) — {}", b.name, b.id, scorecard.benchmark_name(&b.jurisdiction));
         let _ = writeln!(out, "  - Owns: {}", b.owns);
         let _ = writeln!(out, "  - Limit: {} [source]({})", b.cannot_do, b.source);
     }

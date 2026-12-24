@@ -352,7 +352,7 @@ fn short_status_badge(status: CityStatus) -> &'static str {
     }
 }
 
-fn city_reading_cell(r: &CityReading) -> String {
+pub(crate) fn city_reading_cell(r: &CityReading) -> String {
     let Some(v) = r.value else {
         return "not detected".into();
     };

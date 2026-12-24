@@ -2,21 +2,24 @@
 
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
+use mnwater::site::build_site;
 use mnwater::standards::{standards_report, CityReport, Standards};
 use mnwater::{normalize_newlines, report, Scorecard};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const USAGE: &str = "usage: mnwater <check | report | verify | audit> [--root <dir>]
+const USAGE: &str = "usage: mnwater <check | report | site | verify | audit> [--root <dir>]
   check   read data files and list any problems
   report  check, then write docs/SCORECARD.md (plus STANDARDS.md, FIXES.md and GOVERNANCE.md)
-  verify  check, and fail if generated docs are out of date
+  site    check, then write the static website to site/ (index.html, style.css, app.js)
+  verify  check, and fail if generated docs (or site/, if present) are out of date
   audit   check, then list remaining weak spots in the scorecard";
 
 enum Command {
     Check,
     Report,
+    Site,
     Verify,
     Audit,
 }
@@ -29,6 +32,7 @@ fn parse_args() -> Result<(Command, Option<PathBuf>), String> {
     let command = match cmd.as_str() {
         "check" => Command::Check,
         "report" => Command::Report,
+        "site" => Command::Site,
         "verify" => Command::Verify,
         "audit" => Command::Audit,
         "-h" | "--help" => return Err(USAGE.into()),
@@ -298,6 +302,35 @@ fn main() -> ExitCode {
                 }
             }
         }
+        Command::Site => {
+            let Some(ex) = &extra else {
+                eprintln!("site requires data/standards.toml, data/cities/*.toml, data/fixes.toml and data/governance.toml");
+                return ExitCode::FAILURE;
+            };
+            let (Some(fx), Some(gov)) = (&ex.fixes, &ex.governance) else {
+                eprintln!("site requires data/fixes.toml and data/governance.toml");
+                return ExitCode::FAILURE;
+            };
+            let bundle = build_site(&card, &ex.standards, &ex.cities, fx, gov);
+            let site_dir = root.join("site");
+            if let Err(e) = std::fs::create_dir_all(&site_dir) {
+                eprintln!("cannot create {}: {e}", site_dir.display());
+                return ExitCode::FAILURE;
+            }
+            for (name, content) in [
+                ("index.html", &bundle.index_html),
+                ("style.css", &bundle.style_css),
+                ("app.js", &bundle.app_js),
+            ] {
+                let path = site_dir.join(name);
+                if let Err(e) = std::fs::write(&path, content) {
+                    eprintln!("cannot write {}: {e}", path.display());
+                    return ExitCode::FAILURE;
+                }
+                println!("wrote {}", path.display());
+            }
+            println!("{}", summary_line(&card, &extra));
+        }
         Command::Verify => {
             let mut ok = check_doc_sync(&page, &report(&card), true);
             if let Some(ex) = &extra {
@@ -306,6 +339,28 @@ fn main() -> ExitCode {
                     ok &= check_doc_sync(&fix_page, &fixes_report(fx, &ex.standards, &ex.cities), true);
                     if let Some(gov) = &ex.governance {
                         ok &= check_doc_sync(&gov_page, &governance_report(gov, &card, &ex.standards, &ex.cities, fx), true);
+                        let site_dir = root.join("site");
+                        if site_dir.join("index.html").is_file() {
+                            let bundle = build_site(&card, &ex.standards, &ex.cities, fx, gov);
+                            for (name, expected) in [
+                                ("index.html", &bundle.index_html),
+                                ("style.css", &bundle.style_css),
+                                ("app.js", &bundle.app_js),
+                            ] {
+                                let p = site_dir.join(name);
+                                match report_is_current(&p, expected) {
+                                    Ok(true) => {}
+                                    Ok(false) => {
+                                        eprintln!("problem: {} is out of date; run `cargo run -- site`", p.display());
+                                        ok = false;
+                                    }
+                                    Err(e) => {
+                                        eprintln!("cannot read {}: {e}", p.display());
+                                        ok = false;
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

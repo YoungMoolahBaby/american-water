@@ -290,7 +290,7 @@ impl Fixes {
     }
 }
 
-fn format_range(lo: f64, hi: f64) -> String {
+pub(crate) fn format_range(lo: f64, hi: f64) -> String {
     if (lo - hi).abs() < f64::EPSILON {
         number(lo)
     } else {
@@ -298,7 +298,7 @@ fn format_range(lo: f64, hi: f64) -> String {
     }
 }
 
-fn format_dollars_range(lo: f64, hi: f64, unit: &str) -> String {
+pub(crate) fn format_dollars_range(lo: f64, hi: f64, unit: &str) -> String {
     if (lo - hi).abs() < f64::EPSILON {
         format!("${} {unit}", number(lo))
     } else {
@@ -306,7 +306,7 @@ fn format_dollars_range(lo: f64, hi: f64, unit: &str) -> String {
     }
 }
 
-fn format_millions(lo: f64, hi: f64) -> String {
+pub(crate) fn format_millions(lo: f64, hi: f64) -> String {
     use crate::standards::concentration;
     if (lo - hi).abs() < f64::EPSILON {
         format!("${}M", concentration(lo))
@@ -315,7 +315,7 @@ fn format_millions(lo: f64, hi: f64) -> String {
     }
 }
 
-fn format_years(lo: f64, hi: f64) -> String {
+pub(crate) fn format_years(lo: f64, hi: f64) -> String {
     if hi < 1.0 {
         return "<1 yr".into();
     }

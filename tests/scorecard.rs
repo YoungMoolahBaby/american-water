@@ -1,5 +1,6 @@
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
+use mnwater::site::build_site;
 use mnwater::standards::{concentration, standards_report, CityReport, CityStatus, GapKind, Standards};
 use mnwater::{normalize_newlines, number, report, BubbleKind, Scorecard, Status};
 use std::path::PathBuf;
@@ -79,7 +80,7 @@ fn value_without_a_source_is_a_problem() {
 #[test]
 fn benchmark_target_must_match_the_benchmark() {
     let card = one(&format!(
-        "better = \"lower\"\n[metric.target]\nvalue = 5\nfrom = \"singapore\"\nwhy = \"w\"\n[metric.minnesota]\nnote = \"none\"\n[metric.singapore]\nvalue = 6\n{SOURCED}"
+        "better = \"lower\"\n[metric.target]\nvalue = 5\nfrom = \"singapore\"\nwhy = \"w\"\n[metric.minnesota]\nnote = \"none\"\n[metric.benchmarks.singapore]\nvalue = 6\n{SOURCED}"
     ));
     assert_eq!(card.check().len(), 1);
 }
@@ -162,7 +163,7 @@ fn audit_finds_every_bubble_kind_and_shipped_data_has_no_soft_citations() {
     let clean = one("better = \"lower\"\n[metric.target]\nvalue = 0\nfrom = \"standard\"\nwhy = \"zero\"\n[metric.minnesota]\nvalue = 0\nlow = 0\nhigh = 0\nyear = 2026\nconf = \"high\"\nsource = \"https://example.gov/report\"");
     assert!(clean.audit().is_empty());
 
-    let bubbly = one("better = \"lower\"\n[metric.minnesota]\nnote = \"none\"\n[metric.israel]\nnote = \"not found\"\n[metric.singapore]\nvalue = 10\nlow = 10\nhigh = 10\nyear = 2025\nconf = \"low\"\nsource = \"https://en.wikipedia.org/wiki/Example\"");
+    let bubbly = one("better = \"lower\"\n[metric.minnesota]\nnote = \"none\"\n[metric.benchmarks.israel]\nnote = \"not found\"\n[metric.benchmarks.singapore]\nvalue = 10\nlow = 10\nhigh = 10\nyear = 2025\nconf = \"low\"\nsource = \"https://en.wikipedia.org/wiki/Example\"");
     let kinds: Vec<BubbleKind> = bubbly.audit().into_iter().map(|b| b.kind).collect();
     assert!(kinds.contains(&BubbleKind::NotMeasured));
     assert!(kinds.contains(&BubbleKind::NoTarget));
@@ -607,4 +608,113 @@ source = "https://example.gov/seam"
     assert!(problems.iter().any(|p| p.contains("unknown city id 'atlantis'")));
     assert!(problems.iter().any(|p| p.contains("minnesota_lever is blank")));
     assert!(problems.iter().any(|p| p.contains("not covered by any [[funding_stream]]")));
+}
+
+#[test]
+fn extensible_benchmarks_support_additional_countries_and_validate_registry() {
+    let custom = format!(
+        r#"
+[[benchmark]]
+id = "netherlands"
+name = "Netherlands"
+context = "Cold-climate groundwater & zero-chlorine distribution leader."
+
+[[benchmark]]
+id = "denmark"
+name = "Denmark"
+
+[[metric]]
+id = "water_loss"
+theme = "Using it well"
+name = "Distribution loss"
+unit = "%"
+better = "lower"
+[metric.target]
+value = 5.0
+from = "netherlands"
+why = "Netherlands level."
+[metric.minnesota]
+value = 6.6
+{SOURCED}
+[metric.benchmarks.netherlands]
+value = 5.0
+{SOURCED}
+[metric.benchmarks.denmark]
+value = 7.8
+{SOURCED}
+"#
+    );
+    let card = Scorecard::parse(&custom).unwrap();
+    assert_eq!(card.check(), Vec::<String>::new());
+    let md = report(&card);
+    assert!(md.contains("| Measure | Minnesota | Netherlands | Denmark | Target | Status |"));
+    assert!(md.contains("5% (2026)"));
+    assert!(md.contains("7.8% (2026)"));
+
+    let bad = format!(
+        r#"
+[[benchmark]]
+id = "netherlands"
+name = "Netherlands"
+
+[[metric]]
+id = "x"
+theme = "t"
+name = "n"
+unit = "%"
+better = "lower"
+[metric.minnesota]
+value = 5.0
+{SOURCED}
+[metric.benchmarks.unregistered_place]
+value = 3.0
+{SOURCED}
+"#
+    );
+    let bad_card = Scorecard::parse(&bad).unwrap();
+    assert!(bad_card
+        .check()
+        .iter()
+        .any(|p| p.contains("unknown benchmark id")));
+}
+
+#[test]
+fn shipped_site_renders_all_four_views_and_matches_generated_files() {
+    let card = shipped();
+    let standards = shipped_standards();
+    let cities = shipped_cities();
+    let fixes = shipped_fixes();
+    let gov = shipped_governance();
+
+    let bundle = build_site(&card, &standards, &cities, &fixes, &gov);
+    for view in ["view-scorecard", "view-tap", "view-fixes", "view-governance"] {
+        assert!(bundle.index_html.contains(view), "missing view {view}");
+    }
+    for m in &card.metric {
+        assert!(bundle.index_html.contains(&m.id), "missing metric {}", m.id);
+    }
+    for c in &cities {
+        assert!(bundle.index_html.contains(&c.name), "missing city {}", c.name);
+    }
+    for f in &fixes.fix {
+        assert!(bundle.index_html.contains(&f.id), "missing fix {}", f.id);
+    }
+    for sm in &gov.seam {
+        assert!(bundle.index_html.contains(&sm.title), "missing seam {}", sm.id);
+    }
+
+    let site_dir = repo_root().join("site");
+    for (name, expected) in [
+        ("index.html", &bundle.index_html),
+        ("style.css", &bundle.style_css),
+        ("app.js", &bundle.app_js),
+    ] {
+        let on_disk = std::fs::read_to_string(site_dir.join(name))
+            .unwrap_or_else(|e| panic!("missing site/{name} ({e}); run `cargo run -- site`"));
+        assert_eq!(
+            normalize_newlines(&on_disk),
+            normalize_newlines(expected),
+            "site/{name} is out of date; run `cargo run -- site`"
+        );
+    }
 }

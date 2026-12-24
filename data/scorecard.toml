@@ -1,18 +1,34 @@
 # Minnesota water scorecard: the numbers.
 #
+# [[benchmark]] defines each global benchmark jurisdiction shown in the scorecard
+# (add cold-climate or freshwater peers like Netherlands, Denmark, Switzerland or
+# Tokyo here and under [metric.benchmarks.<id>]).
+#
 # One [[metric]] per measure. Each reading has a value with a low/high range,
 # the year it describes, a confidence (high / medium / low) and a source link.
 # A reading with no `value` means "we looked and found no number"; its `note`
-# says what we did find. Leaving out [metric.israel] or [metric.singapore]
-# means the measure does not apply there or has not been looked up yet.
+# says what we did find. Leaving out a [metric.benchmarks.<id>] table means the
+# measure does not apply there or has not been looked up yet.
 #
 # `better` says which direction is good. A [metric.target] says what "same
 # level" means for this measure and where that target comes from:
-#   israel / singapore  the benchmark country's own number
-#   minnesota           a goal Minnesota has already set for itself
-#   standard            a legal or health standard
+#   <benchmark id>  a registered benchmark's own number (must match its value)
+#   minnesota       a goal Minnesota has already set for itself
+#   standard        a legal or health standard
 #
-# Run `cargo run -- check` after editing, then `cargo run -- report`.
+# Run `cargo run -- check` after editing, then `cargo run -- report` and `cargo run -- site`.
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[benchmark]]
+id = "israel"
+name = "Israel"
+context = "Arid national grid; benchmark for unified water authority, bulk carrier, low leaks, and wastewater reuse."
+
+[[benchmark]]
+id = "singapore"
+name = "Singapore"
+context = "Island city-state; benchmark for one full-loop agency (PUB), 100% WHO tap compliance, and low home water use."
 
 # ---------------------------------------------------------------- Safe to drink
 
@@ -35,7 +51,7 @@ year = 2025
 conf = "high"
 source = "https://www2cdn.web.health.state.mn.us/communities/environment/water/docs/report2025.pdf"
 note = "MDH's 2025 annual report says 'more than 99%' of all 6,582 public systems met federal health standards: 97.5% of the 965 community systems where people live (low end) and 99.4% of the 5,617 noncommunity systems (high end), or 99.1% combined. Among community systems, 17 exceeded radionuclide limits (98,251 people), 6 arsenic (711) and 4 disinfection byproducts (4,889), plus 23 copper (87,516) and 7 lead (28,277) action-level exceedances."
-[metric.israel]
+[metric.benchmarks.israel]
 value = 99.5
 low = 99.5
 high = 99.5
@@ -43,7 +59,7 @@ year = 2024
 conf = "high"
 source = "https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf"
 note = "A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard (0.5% exceeded), from Ministry of Health data via the Central Bureau of Statistics. Chemical tests are not in this table."
-[metric.singapore]
+[metric.benchmarks.singapore]
 value = 100
 low = 100
 high = 100
@@ -107,7 +123,7 @@ year = 2024
 conf = "medium"
 source = "https://www.health.mn.gov/communities/environment/water/cwf/wells.html"
 note = "About 21% of Minnesotans."
-[metric.singapore]
+[metric.benchmarks.singapore]
 value = 0
 low = 0
 high = 0
@@ -219,7 +235,7 @@ note = "This is the heart of what Israel and Singapore did: desalination and rec
 [metric.minnesota]
 note = "Not measured. In the DNR's 2025 assessment of 374 observation wells (2005 to 2024), 5.3% showed downward trends statewide — 16% in the Red River watershed and 15.4% in south-central Minnesota — while the metro province was stable or upward except one well."
 source = "https://www.eqb.state.mn.us/sites/eqb/files/appendix_c.pdf"
-[metric.israel]
+[metric.benchmarks.israel]
 value = 43.6
 low = 43.6
 high = 46.0
@@ -227,7 +243,7 @@ year = 2024
 conf = "high"
 source = "https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf"
 note = "Desalinated seawater (560 million m³, 21.1%) plus reclaimed effluents (596 million m³, 22.5%) out of 2,652 million m³ produced in 2024 (46.0% in 2023), from Water Authority data via the Central Bureau of Statistics. Desalination covers most drinking water; reclaimed effluents go mainly to farms."
-[metric.singapore]
+[metric.benchmarks.singapore]
 value = 65
 low = 65
 high = 65
@@ -257,7 +273,7 @@ year = 2020
 conf = "medium"
 source = "https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/statewide-report.pdf"
 note = "All the water of the 236 large utilities with believable data, taken together. It was 8.9% in 2017. Not the whole state: 106 other large utilities did not report believable data, and small utilities lose about 11%."
-[metric.israel]
+[metric.benchmarks.israel]
 value = 6
 low = 6
 high = 18
@@ -265,7 +281,7 @@ year = 2021
 conf = "medium"
 source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
 note = "State Comptroller: 6% on average in the ordinary water corporations, 18% in the 13 weak ones. No single national figure given."
-[metric.singapore]
+[metric.benchmarks.singapore]
 value = 7.2
 low = 7.1
 high = 7.2
@@ -307,7 +323,7 @@ why = "Israel's level, the highest in the world."
 [metric.minnesota]
 note = "No statewide number published. A few dozen cities reuse some: about 32 cities irrigated with it in 2009, and Mankato reused about 400 million gallons in 2013."
 source = "https://www.health.mn.gov/communities/environment/water/docs/cwf/2018report.pdf"
-[metric.israel]
+[metric.benchmarks.israel]
 value = 87
 low = 82
 high = 90
@@ -315,7 +331,7 @@ year = 2021
 conf = "medium"
 source = "https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html"
 note = "Mostly to farm irrigation. Three sources give 82%, 87% and nearly 90%."
-[metric.singapore]
+[metric.benchmarks.singapore]
 value = 40
 low = 23
 high = 40
@@ -343,14 +359,14 @@ year = 2018
 conf = "medium"
 source = "https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/2018-water-conservation-report.pdf"
 note = "52 gallons in 2017, measured over 3.4 million people (the low end), then 55 in 2018. It rose again in 2020 with people at home; the 2020 report shows only an unlabeled chart."
-[metric.singapore]
+[metric.benchmarks.singapore]
 value = 141
 low = 141
 high = 142
 year = 2025
 conf = "high"
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
-[metric.israel]
+[metric.benchmarks.israel]
 value = 152
 low = 152
 high = 152
@@ -380,7 +396,7 @@ year = 2026
 conf = "medium"
 source = "https://bwsr.state.mn.us/state-agencies"
 note = "The count depends on who you include."
-[metric.israel]
+[metric.benchmarks.israel]
 value = 1
 low = 1
 high = 1
@@ -388,7 +404,7 @@ year = 2007
 conf = "medium"
 source = "https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf"
 note = "One Water Authority since 2007."
-[metric.singapore]
+[metric.benchmarks.singapore]
 value = 1
 low = 1
 high = 1
@@ -411,7 +427,7 @@ high = 6582
 year = 2025
 conf = "high"
 source = "https://www2cdn.web.health.state.mn.us/communities/environment/water/docs/report2025.pdf"
-[metric.israel]
+[metric.benchmarks.israel]
 value = 56
 low = 56
 high = 56
@@ -419,7 +435,7 @@ year = 2021
 conf = "medium"
 source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
 note = "A different measure: city water and sewage corporations, all under one national regulator. The plan was to merge them down to 30."
-[metric.singapore]
+[metric.benchmarks.singapore]
 value = 1
 low = 1
 high = 1

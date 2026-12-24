@@ -64,7 +64,7 @@ Three accounting rules keep this table honest:
 - **Scorecard measures:** Separate public water systems; State and regional bodies that share responsibility for water; Drinking water and wastewater work needed over 20 years
 - **What drops through the seam:** Every suburb builds its own wells and single-contaminant plant even when neighbors sit across the street. Per-person capital cost explodes from $556/person in St. Paul to $1,747–$4,840/person in Lino Lakes, Hastings, and Woodbury, while South St. Paul now has to weigh building a standalone PFAS plant against simply piping in treated water from St. Paul Regional Water Services.
 - **Concrete Minnesota lever:** Fund regional wholesale interconnections and joint-powers water treatment plants through PFA priority-list bonus points and Met Council regional drinking-water authority (similar to how Met Council already regionalizes metro wastewater).
-- **Israel / Singapore contrast:** Israel's Mekorot runs a unified national bulk water grid and Singapore's PUB runs one system for the entire country—neither expects a 20,000-person suburb to finance its own advanced treatment plant from scratch.
+- **Global benchmark contrast:** Israel's Mekorot runs a unified national bulk water grid and Singapore's PUB runs one system for the entire country—neither expects a 20,000-person suburb to finance its own advanced treatment plant from scratch.
 - [source](https://www.southstpaulmn.gov/895/PFAS)
 
 ### MDH health guidance with zero legal enforcement power
@@ -75,7 +75,7 @@ Three accounting rules keep this table honest:
 - **Scorecard measures:** People on public water with manganese above the infant guidance (100 µg/L); Public water systems meeting every federal health standard
 - **What drops through the seam:** MDH publishes health limits (100 ppb infant manganese, 0.24 ppt PFOA, 0.1 ppb anatoxin-a) and EPA publishes 20 ppm low-sodium guidance, yet cities can exceed them while still reporting 100% legal compliance and zero violations—leaving 1 in 10 Minnesotans on public water above infant manganese guidance.
 - **Concrete Minnesota lever:** Authorize MDH by statute to adopt enforceable Minnesota Maximum Contaminant Levels (starting with manganese above 100/300 ppb) paired with dedicated PFA grant eligibility so small cities are not hit with an unfunded mandate.
-- **Israel / Singapore contrast:** PUB Singapore enforces strict WHO-aligned standards across every tap directly (100% compliance for 10 straight years), and Israel's single Ministry/Water Authority structure pairs health rules directly with national tariff funding.
+- **Global benchmark contrast:** PUB Singapore enforces strict WHO-aligned standards across every tap directly (100% compliance for 10 straight years), and Israel's single Ministry/Water Authority structure pairs health rules directly with national tariff funding.
 - [source](https://www.health.state.mn.us/communities/environment/water/contaminants/manganese.html)
 
 ### 2033 lead-free goal colliding with capped state grants
@@ -86,7 +86,7 @@ Three accounting rules keep this table honest:
 - **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
 - **What drops through the seam:** Minnesota targets zero lead lines by 2033 ($1.5B total), but only $527M is committed so far. In 2026 cities asked for $376M and PFA had to cap awards at $229M (Coon Rapids capped at $650k of $1.6M; St. Paul needs $250M more; Inver Grove Heights still has 1,757 unknown lines). Meanwhile split public/private pipe ownership slows excavation unless owners sign access agreements.
 - **Concrete Minnesota lever:** Enact multi-year predictable state LSLR funding (~$150M/yr through 2033) plus mandatory material verification at home sale and streamlined right-of-entry ordinances so cities replace full lines block-by-block.
-- **Israel / Singapore contrast:** Israel and Singapore do not split street-to-meter pipe governance across 965 separate city ordinances or rely on one-off legislative bonding sessions to finish basic pipe replacement.
+- **Global benchmark contrast:** Israel and Singapore do not split street-to-meter pipe governance across 965 separate city ordinances or rely on one-off legislative bonding sessions to finish basic pipe replacement.
 - [source](https://mn.gov/deed/assets/mpfa-2026-lead-service-line-replacement-report_tcm1045-768161.pdf)
 
 ### PFAS funding depends on zip code, not contamination
@@ -97,7 +97,7 @@ Three accounting rules keep this table honest:
 - **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Drinking water and wastewater work needed over 20 years
 - **What drops through the seam:** East Metro cities inside the 3M settlement area (Woodbury, Hastings) access hundreds of millions in settlement grants, while PFAS-affected systems elsewhere face a $5M state Emerging Contaminants grant cap and must either hike water bills or wait out federal 2029 deadline extensions.
 - **Concrete Minnesota lever:** Create a statewide polluter-pays / PFAS remediation pool outside the 3M settlement boundary and raise the MS 446A.082 Emerging Contaminants grant cap above $5M for multi-well or regional PFAS plants.
-- **Israel / Singapore contrast:** Israel's uniform national water tariff pools major treatment capital across all ratepayers nationwide instead of making a town's water bill depend on which company polluted its aquifer.
+- **Global benchmark contrast:** Israel's uniform national water tariff pools major treatment capital across all ratepayers nationwide instead of making a town's water bill depend on which company polluted its aquifer.
 - [source](https://3msettlement.state.mn.us/)
 
 ### Upstream polluters regulated by one agency; downstream cities pay to treat
@@ -108,7 +108,7 @@ Three accounting rules keep this table honest:
 - **Scorecard measures:** Assessed water bodies that fail at least one standard; Waters impaired by salt (chloride); Private wells above the nitrate limit (10 mg/L)
 - **What drops through the seam:** Farm fertilizer runoff (MDA/BWSR), road salt and home water-softener brine (MPCA/local), and lake nutrient loading (MPCA/DNR) contaminate aquifers and rivers—while city water utilities (MDH) and ratepayers absorb millions in nitrate ion-exchange plants, ozonation upgrades, and rising sodium/chloride with no ocean outfall for RO brine.
 - **Concrete Minnesota lever:** Tie Clean Water Fund watershed grants directly to drinking-water wellhead nitrate/chloride reduction targets, expand smart-salting liability reform and softener-efficiency rebates, and fund centralized lime softening where hard water (like IGH's 20–22 grains) drives household salt dumping.
-- **Israel / Singapore contrast:** PUB Singapore controls both the catchment and the treatment plant under one roof; Minnesota's inland geography also means salty RO/IX brine cannot be piped to an ocean like in Israel and Singapore, making upstream salt and nitrate prevention even more essential.
+- **Global benchmark contrast:** PUB Singapore controls both the catchment and the treatment plant under one roof; Minnesota's inland geography also means salty RO/IX brine cannot be piped to an ocean like in Israel and Singapore, making upstream salt and nitrate prevention even more essential.
 - [source](https://www.eqb.state.mn.us/sites/eqb/files/appendix_a_0.pdf)
 
 ### 1.2 million Minnesotans on private wells with no required re-testing
@@ -118,7 +118,7 @@ Three accounting rules keep this table honest:
 - **Scorecard measures:** People drinking from a private well; Private wells above the nitrate limit (10 mg/L); New private wells above the arsenic limit (10 µg/L)
 - **What drops through the seam:** About 21% of Minnesotans drink from private wells that fall completely outside the Safe Drinking Water Act. After a well is drilled, nobody is required to test it again—even though roughly 1 in 10 tested new wells fail arsenic and Southeast/Central Minnesota aquifers show widespread nitrate.
 - **Concrete Minnesota lever:** Require certified water-quality testing (nitrate, arsenic, manganese, coliform, and local PFAS where flagged) at property transfer and offer income-tiered state rebates for certified NSF 58/53 point-of-use treatment or rural water hookups.
-- **Israel / Singapore contrast:** Singapore serves 100% of residents on a single tested public network; Minnesota's rural geography means private wells will remain, so mandatory point-of-sale testing and subsidized home filtration are the realistic bridge.
+- **Global benchmark contrast:** Singapore serves 100% of residents on a single tested public network; Minnesota's rural geography means private wells will remain, so mandatory point-of-sale testing and subsidized home filtration are the realistic bridge.
 - [source](https://www.health.mn.gov/communities/environment/water/cwf/wells.html)
 
 ### Hundreds of tiny utilities exposed on leaks and cybersecurity
@@ -129,7 +129,7 @@ Three accounting rules keep this table honest:
 - **Scorecard measures:** Water systems hit in the July 2026 cyberattack; Large utilities that keep water loss under 10%; Separate public water systems
 - **What drops through the seam:** Thirty-six Minnesota water systems were hit in the July 2026 cyberattack (with attackers reaching cellular-connected pump controls), and 4 in 10 large utilities miss the state's 10% water-loss goal while a third submit unusable leak reports—because small city staffs handle water, streets, and parks at once.
 - **Concrete Minnesota lever:** Fund shared regional circuit-rider engineering, OT cybersecurity hardening (air-gapping/zero-trust SCADA), and standardized AWWA water-loss audits through MDH/DNR/PFA technical-assistance set-asides rather than leaving 729 municipalities to defend SCADA networks alone.
-- **Israel / Singapore contrast:** Israel consolidated municipal systems into 56 regulated water corporations (targeting 30) with national cyber and leak oversight; Singapore runs one national cyber-hardened SCADA network under PUB.
+- **Global benchmark contrast:** Israel consolidated municipal systems into 56 regulated water corporations (targeting 30) with national cyber and leak oversight; Singapore runs one national cyber-hardened SCADA network under PUB.
 - [source](https://www.mprnews.org/story/2026/07/28/30-minnesota-municipal-water-systems-targeted-cyberattack)
 
 ## Notes and sources

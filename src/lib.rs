@@ -4,16 +4,27 @@
 
 pub mod fixes;
 pub mod governance;
+pub mod site;
 pub mod standards;
 
 use serde::Deserialize;
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 use std::fmt::Write as _;
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Scorecard {
+    #[serde(default)]
+    pub benchmark: Vec<Benchmark>,
     pub metric: Vec<Metric>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Benchmark {
+    pub id: String,
+    pub name: String,
+    pub context: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -27,8 +38,8 @@ pub struct Metric {
     pub note: Option<String>,
     pub target: Option<Target>,
     pub minnesota: Reading,
-    pub israel: Option<Reading>,
-    pub singapore: Option<Reading>,
+    #[serde(default)]
+    pub benchmarks: BTreeMap<String, Reading>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
@@ -42,17 +53,8 @@ pub enum Better {
 #[serde(deny_unknown_fields)]
 pub struct Target {
     pub value: f64,
-    pub from: TargetFrom,
+    pub from: String,
     pub why: String,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum TargetFrom {
-    Israel,
-    Singapore,
-    Minnesota,
-    Standard,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
@@ -139,9 +141,57 @@ pub fn normalize_newlines(s: &str) -> String {
     s.replace("\r\n", "\n")
 }
 
+pub(crate) fn title_case_id(id: &str) -> String {
+    id.split('_')
+        .filter(|part| !part.is_empty())
+        .map(|part| {
+            let mut chars = part.chars();
+            match chars.next() {
+                None => String::new(),
+                Some(first) => first.to_uppercase().chain(chars).collect(),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
 impl Scorecard {
     pub fn parse(text: &str) -> Result<Self, toml::de::Error> {
         toml::from_str(text)
+    }
+
+    /// Benchmarks in display order: explicit `[[benchmark]]` entries when present,
+    /// otherwise any benchmark keys referenced across metrics in sorted order.
+    pub fn ordered_benchmarks(&self) -> Vec<Benchmark> {
+        if !self.benchmark.is_empty() {
+            return self.benchmark.clone();
+        }
+        let mut keys: Vec<String> = Vec::new();
+        for m in &self.metric {
+            for k in m.benchmarks.keys() {
+                if !keys.contains(k) {
+                    keys.push(k.clone());
+                }
+            }
+        }
+        keys.sort();
+        keys.into_iter()
+            .map(|id| Benchmark {
+                name: title_case_id(&id),
+                id,
+                context: None,
+            })
+            .collect()
+    }
+
+    pub fn benchmark_name(&self, id: &str) -> String {
+        if id == "minnesota" {
+            return "Minnesota".into();
+        }
+        if let Some(b) = self.benchmark.iter().find(|b| b.id == id) {
+            return b.name.clone();
+        }
+        title_case_id(id)
     }
 
     /// Every problem found in the data, as plain sentences. Empty means clean.
@@ -151,6 +201,28 @@ impl Scorecard {
             problems.push("scorecard has no measures".into());
             return problems;
         }
+
+        let mut benchmark_ids = HashSet::new();
+        for b in &self.benchmark {
+            let label = if b.id.trim().is_empty() { "<empty>" } else { b.id.as_str() };
+            if !is_valid_id(&b.id) {
+                problems.push(format!("benchmark.{label}: id must start with a lowercase letter and use only a-z, 0-9 and _"));
+            } else if matches!(b.id.as_str(), "minnesota" | "standard") {
+                problems.push(format!("benchmark.{}: id is reserved", b.id));
+            } else if !benchmark_ids.insert(b.id.as_str()) {
+                problems.push(format!("benchmark.{}: id used twice", b.id));
+            }
+            if !is_single_line_non_empty(&b.name) {
+                problems.push(format!("benchmark.{label}: name must be a non-empty single line"));
+            }
+            if let Some(ctx) = &b.context {
+                if ctx.trim().is_empty() {
+                    problems.push(format!("benchmark.{label}: context cannot be blank"));
+                }
+            }
+        }
+        let has_registry = !self.benchmark.is_empty();
+
         let mut seen = HashSet::new();
         for m in &self.metric {
             let label = if m.id.trim().is_empty() { "<empty>" } else { m.id.as_str() };
@@ -173,15 +245,19 @@ impl Scorecard {
                     problems.push(format!("{label}: note cannot be blank"));
                 }
             }
-            let readings = [
-                ("minnesota", Some(&m.minnesota)),
-                ("israel", m.israel.as_ref()),
-                ("singapore", m.singapore.as_ref()),
-            ];
-            for (place, reading) in readings {
-                if let Some(r) = reading {
-                    problems.extend(r.problems().into_iter().map(|p| format!("{label}.{place}: {p}")));
+            problems.extend(
+                m.minnesota
+                    .problems()
+                    .into_iter()
+                    .map(|p| format!("{label}.minnesota: {p}")),
+            );
+            for (place, r) in &m.benchmarks {
+                if !is_valid_id(place) || matches!(place.as_str(), "minnesota" | "standard") {
+                    problems.push(format!("{label}.benchmarks.{place}: invalid benchmark id"));
+                } else if has_registry && !benchmark_ids.contains(place.as_str()) {
+                    problems.push(format!("{label}.benchmarks.{place}: unknown benchmark id (add [[benchmark]])"));
                 }
+                problems.extend(r.problems().into_iter().map(|p| format!("{label}.{place}: {p}")));
             }
             if let Some(t) = &m.target {
                 if !t.value.is_finite() {
@@ -190,14 +266,17 @@ impl Scorecard {
                 if t.why.trim().is_empty() {
                     problems.push(format!("{label}: target needs a non-empty why"));
                 }
-                let benchmark = match t.from {
-                    TargetFrom::Israel => Some(("israel", m.israel.as_ref())),
-                    TargetFrom::Singapore => Some(("singapore", m.singapore.as_ref())),
-                    TargetFrom::Minnesota | TargetFrom::Standard => None,
-                };
-                if let Some((place, reading)) = benchmark {
-                    if reading.and_then(|r| r.value) != Some(t.value) {
-                        problems.push(format!("{label}: target says it comes from {place} but does not match {place}'s value"));
+                match t.from.as_str() {
+                    "minnesota" | "standard" => {}
+                    place => {
+                        if !is_valid_id(place) {
+                            problems.push(format!("{label}: target.from '{place}' is not a valid id"));
+                        } else if has_registry && !benchmark_ids.contains(place) {
+                            problems.push(format!("{label}: target.from '{place}' is not a registered benchmark"));
+                        }
+                        if m.benchmarks.get(place).and_then(|r| r.value) != Some(t.value) {
+                            problems.push(format!("{label}: target says it comes from {place} but does not match {place}'s value"));
+                        }
                     }
                 }
             }
@@ -209,6 +288,7 @@ impl Scorecard {
     /// low-confidence readings, secondary sources, unresolved benchmarks).
     pub fn audit(&self) -> Vec<Bubble> {
         let mut bubbles = Vec::new();
+        let ordered = self.ordered_benchmarks();
         for m in &self.metric {
             if m.minnesota.value.is_none() {
                 bubbles.push(Bubble {
@@ -224,13 +304,7 @@ impl Scorecard {
                     detail: "no target yet".into(),
                 });
             }
-            let readings = [
-                ("minnesota", Some(&m.minnesota)),
-                ("israel", m.israel.as_ref()),
-                ("singapore", m.singapore.as_ref()),
-            ];
-            for (place, reading) in readings {
-                let Some(r) = reading else { continue };
+            let check_reading = |bubbles: &mut Vec<Bubble>, place: &str, r: &Reading| {
                 if place != "minnesota" && r.value.is_none() {
                     bubbles.push(Bubble {
                         metric_id: m.id.clone(),
@@ -253,6 +327,17 @@ impl Scorecard {
                             detail: format!("{place} relies on Wikipedia"),
                         });
                     }
+                }
+            };
+            check_reading(&mut bubbles, "minnesota", &m.minnesota);
+            for b in &ordered {
+                if let Some(r) = m.benchmarks.get(&b.id) {
+                    check_reading(&mut bubbles, &b.id, r);
+                }
+            }
+            for (place, r) in &m.benchmarks {
+                if !ordered.iter().any(|b| b.id == *place) {
+                    check_reading(&mut bubbles, place, r);
                 }
             }
         }
@@ -368,7 +453,7 @@ fn singular_unit(unit: &str) -> String {
     }
 }
 
-fn with_unit(x: f64, unit: &str) -> String {
+pub(crate) fn with_unit(x: f64, unit: &str) -> String {
     let rounded = round_display(x);
     match unit {
         "%" => format!("{}%", number(rounded)),
@@ -431,6 +516,7 @@ fn source_line(place: &str, r: &Reading) -> String {
 /// The whole scorecard as a Markdown page.
 pub fn report(card: &Scorecard) -> String {
     let count = |want: fn(&Status) -> bool| card.metric.iter().filter(|m| want(&m.status())).count();
+    let benchmarks = card.ordered_benchmarks();
     let mut out = String::new();
     out.push_str("# Minnesota water scorecard\n\n");
     out.push_str("Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.\n\n");
@@ -453,17 +539,33 @@ pub fn report(card: &Scorecard) -> String {
     }
     for theme in &themes {
         let _ = writeln!(out, "\n## {theme}\n");
-        out.push_str("| Measure | Minnesota | Israel | Singapore | Target | Status |\n");
-        out.push_str("|---|---|---|---|---|---|\n");
+        out.push_str("| Measure | Minnesota |");
+        for b in &benchmarks {
+            let _ = write!(out, " {} |", escape_cell(&b.name));
+        }
+        out.push_str(" Target | Status |\n|---|---|");
+        for _ in &benchmarks {
+            out.push_str("---|");
+        }
+        out.push_str("---|---|\n");
         for m in card.metric.iter().filter(|m| m.theme == *theme) {
             let target = m.target.as_ref().map_or("none yet".into(), |t| with_unit(t.value, &m.unit));
-            let _ = writeln!(
+            let _ = write!(
                 out,
-                "| {} | {} | {} | {} | {} | {} |",
+                "| {} | {} |",
                 escape_cell(&m.name),
                 escape_cell(&reading_cell(Some(&m.minnesota), &m.unit)),
-                escape_cell(&reading_cell(m.israel.as_ref(), &m.unit)),
-                escape_cell(&reading_cell(m.singapore.as_ref(), &m.unit)),
+            );
+            for b in &benchmarks {
+                let _ = write!(
+                    out,
+                    " {} |",
+                    escape_cell(&reading_cell(m.benchmarks.get(&b.id), &m.unit)),
+                );
+            }
+            let _ = writeln!(
+                out,
+                " {} | {} |",
                 escape_cell(&target),
                 escape_cell(&status_cell(m)),
             );
@@ -480,11 +582,10 @@ pub fn report(card: &Scorecard) -> String {
             let _ = writeln!(out, "  - Target: {}", t.why);
         }
         let _ = writeln!(out, "{}", source_line("Minnesota", &m.minnesota));
-        if let Some(r) = &m.israel {
-            let _ = writeln!(out, "{}", source_line("Israel", r));
-        }
-        if let Some(r) = &m.singapore {
-            let _ = writeln!(out, "{}", source_line("Singapore", r));
+        for b in &benchmarks {
+            if let Some(r) = m.benchmarks.get(&b.id) {
+                let _ = writeln!(out, "{}", source_line(&b.name, r));
+            }
         }
     }
     out
