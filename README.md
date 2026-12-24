@@ -1,26 +1,28 @@
 # minnesota-water
 
-A scorecard of Minnesota's water, measured against Israel and Singapore, the two
-places that run water best. The goal is to find where Minnesota is actually
+A scorecard of Minnesota's water—focused on bringing the St. Paul metro area
+and Minnesota to global best-in-class—measured against Israel, Singapore, the
+Netherlands, and Denmark. The goal is to find where Minnesota is actually
 behind, then work on closing each gap.
 
-The scorecard is in [docs/SCORECARD.md](docs/SCORECARD.md). The legal-bar vs.
-health-bar comparison (and 7-city East/North Metro tap checks) is in
-[docs/STANDARDS.md](docs/STANDARDS.md). Fixes, real Minnesota project costs, and
-per-city gap plans are in [docs/FIXES.md](docs/FIXES.md). Governance, honest
-capital funding math, and structural seams are in
-[docs/GOVERNANCE.md](docs/GOVERNANCE.md).
+The interactive static website is generated directly from the TOML data into
+[site/index.html](site/index.html) (`cargo run -- site`). The generated
+Markdown reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
+[docs/STANDARDS.md](docs/STANDARDS.md) (including the St. Paul Metro vs. global
+best-in-class tap comparison and 7-city East/North Metro tap checks),
+[docs/FIXES.md](docs/FIXES.md), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
 ## How it works
 
-- `data/scorecard.toml` holds every statewide measure: a value, a low/high
-  range, the year, a confidence and a source link.
+- `data/scorecard.toml` holds the global `[[benchmark]]` registry and every
+  statewide measure: a value, a low/high range, the year, a confidence and a
+  source link.
 - `data/standards.toml` compares what Minnesota cities must meet legally against
-  health-based goals, and `data/cities/*.toml` checks individual city water
-  reports against both bars.
+  health-based goals plus global best-in-class tap standards, and
+  `data/cities/*.toml` checks individual city water reports against both bars.
 - `data/fixes.toml` catalogs treatment/pipe/home fixes and real Minnesota
   project costs, auto-matched to each city's open gaps.
-- `data/governance.toml` maps Minnesota's agencies vs. Israel/Singapore,
+- `data/governance.toml` maps Minnesota's agencies vs. global benchmarks,
   separates grants from loans and watershed money from pipes/plants, and ties
   each structural seam to real cities and concrete Minnesota policy levers.
 - `cargo run -- check` reads the data files and lists any problems (a number
@@ -28,30 +30,36 @@ capital funding math, and structural seams are in
   hazards, or a target that does not match the country it claims to come from).
 - `cargo run -- report` checks, then writes `docs/SCORECARD.md`,
   `docs/STANDARDS.md`, `docs/FIXES.md`, and `docs/GOVERNANCE.md`.
-- `cargo run -- verify` checks the data and fails if generated docs are out of
-  date.
+- `cargo run -- site` checks, then writes the 4-view static website to
+  `site/index.html`, `site/style.css`, and `site/app.js`.
+- `cargo run -- verify` checks the data and fails if generated docs or `site/`
+  files are out of date.
 - `cargo run -- audit` lists remaining weak spots in the data (unmeasured rows,
   missing targets, low confidence, Wikipedia sources, missing benchmarks).
 - `cargo test` runs the tests.
 
-To change the scorecard, edit the TOML file and run `report`. Never edit
-`docs/SCORECARD.md` by hand.
+To change any figure, edit the TOML file and run `report` and `site`. Never
+edit `docs/*.md` or `site/*` by hand.
 
 ## What it shows so far
 
-18 measures: 1 at level, 10 behind, 3 not measured, 4 with no target yet.
+18 measures: 0 at level, 11 behind, 3 not measured, 4 with no target yet.
 
-- **Leaks are not the gap.** Minnesota's large utilities lose 6.6% of their
-  water in total, against 7.2% in Singapore and about 6% in Israel's ordinary
-  utilities. The weak spot is the tail: 4 in 10 large utilities miss the
-  state's own 10% goal, and a third could not report believable numbers.
+- **Leaks look close on average, weak in the tail.** Minnesota's large utilities
+  lose 6.6% overall—just behind the Netherlands' cold-climate 6.5% (and
+  Denmark's 6.9%, enforced by a >10% leak tax)—but 4 in 10 large utilities miss
+  Minnesota's own 10% goal and a third could not report believable numbers.
 - **Safe drinking water is the gap.** About 100,000 lead lines, 265,000 people
   on systems that tested over the PFAS limits, 1 in 10 people on public water
   above the manganese guidance for infants, and 1.2 million people on private
-  wells that nobody is required to test.
-- **Seven bodies share the job.** Israel and Singapore each have one.
-- **Money.** Utilities report $16.9 billion of work needed over 20 years. Lead
-  line replacement is already capped by funding.
+  wells that nobody is required to test. Even St. Paul—passing every U.S.
+  federal limit—fails the Netherlands' 5 ppb statutory lead bar and Denmark's
+  2 ppt sum-of-4-PFAS legal limit.
+- **Seven bodies and 965 community systems share the job.** Israel and
+  Singapore have one national body each; the Netherlands consolidated >200
+  local utilities down to 10 publicly owned regional companies.
+- **Money.** Utilities report $16.9 billion of work needed over 20 years
+  ($845M/yr) against $50M–$100M/yr in recurring state infrastructure grants.
 
 ## Honest limits
 

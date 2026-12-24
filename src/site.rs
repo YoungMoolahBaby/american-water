@@ -485,6 +485,30 @@ fn render_tap_section(standards: &Standards, cities: &[CityReport], fixes: &Fixe
         looser
     );
 
+    if !standards.global_benchmark.is_empty() {
+        out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">St. Paul Metro vs. Global Best-in-Class</h3><p class=\"card-desc\">Passing U.S. federal drinking-water rules still leaves the St. Paul area behind cold-climate global leaders. Click any row for the exact gap and source.</p></div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Dimension</th><th>St. Paul now</th><th>Metro worst</th><th>Global best-in-class</th></tr></thead><tbody>\n");
+        for gb in &standards.global_benchmark {
+            let _ = writeln!(
+                out,
+                "<tr class=\"expand-row\" data-gb-row=\"{}\" tabindex=\"0\" aria-expanded=\"false\"><td><span class=\"chev\" aria-hidden=\"true\">&#9656;</span><strong>{}</strong></td><td class=\"mono small\">{}</td><td class=\"mono small txt-fail\">{}</td><td class=\"small\"><span class=\"pill pill-pass\">{}</span> <span class=\"mono\">{}</span></td></tr>",
+                esc(&gb.id),
+                esc(&gb.topic),
+                esc(&gb.st_paul_now),
+                esc(&gb.metro_worst),
+                esc(&gb.global_place),
+                esc(&gb.global_best),
+            );
+            let _ = writeln!(
+                out,
+                "<tr class=\"detail-row\" data-gb-detail=\"{}\" hidden><td colspan=\"4\"><div class=\"detail-box\"><p class=\"detail-lead\">{}</p><div class=\"proof-src\">{}</div></div></td></tr>",
+                esc(&gb.id),
+                esc(&gb.why_gap),
+                source_pill(&gb.source),
+            );
+        }
+        out.push_str("</tbody></table></div></div>\n");
+    }
+
     // 7x14 Interactive Heatmap
     out.push_str("<div class=\"card heatmap-card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Metro Tap-Water Matrix (7 Cities × 14 Hazards)</h3><p class=\"card-desc\">Click any cell to open that city's full tap ledger and jump straight to that contaminant.</p></div>\n<div class=\"legend\">\n");
     out.push_str("<span class=\"hm-badge hm-fail\">FAILS LEGAL</span>");

@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**18 measures: 1 at level, 10 behind, 3 not measured, 4 with no target yet.**
+**18 measures: 0 at level, 11 behind, 3 not measured, 4 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -30,10 +30,10 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | Minnesota | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| Treated water lost between the plant and the customer | 6.6% (2020) | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 7.2% | at level |
+| Treated water lost between the plant and the customer | 6.6% (2020) | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 6.5% | **behind** by 0.1% |
 | Large utilities that keep water loss under 10% | 61% (2020) | n/a | n/a | n/a | n/a | 100% | **behind** by 39% |
-| Treated wastewater that is used again | no number | 87% (2021) | 40% (2017) | n/a | n/a | 87% | **not measured** |
-| Water used at home, per person per day | 208 L (2018) | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 141 L | **behind** by 67 L |
+| Treated wastewater that is used again | no number | 87% (2021) | 40% (2017) | n/a | n/a | none yet | **not measured** |
+| Water used at home, per person per day | 208 L (2018) | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 97 L | **behind** by 111 L |
 
 ## Running the system
 
@@ -101,8 +101,8 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Singapore: 65, confidence medium. Capacity, not actual yearly share: PUB reported NEWater could meet up to 40% of demand and desalination up to 25% in 2017 (goal: 85% by 2060). Three more desalination plants opened by 2022, raising capacity further. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 
 **Treated water lost between the plant and the customer** (`water_loss`)
-  - Leaks, meter error and theft. Every lost gallon was pumped and treated for nothing. Singapore's famous 5% was an older, narrower measure; it switched in 2019 to one that counts every leak.
-  - Target: Singapore's level.
+  - Leaks, meter error and theft. Every lost gallon was pumped and treated for nothing. Singapore's famous 5% was an older, narrower measure; it switched in 2019 to one that counts every leak. Tightened to the Netherlands' cold-climate benchmark (6.5%).
+  - Target: Netherlands' cold-climate level (unbilled water across 121,565 km of pipes).
   - Minnesota: 6.6 (range 6.6 to 11), confidence medium. All the water of the 236 large utilities with believable data, taken together. It was 8.9% in 2017. Not the whole state: 106 other large utilities did not report believable data, and small utilities lose about 11%. [source](https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/statewide-report.pdf)
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% on average in the ordinary water corporations, 18% in the 13 weak ones. No single national figure given. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network: 7.2% in 2023, 7.1% in 2024, 7.2% in 2025. The older measure was 5.0% to 5.6% in 2016 to 2019. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
@@ -115,15 +115,14 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Minnesota: 61, confidence high. [source](https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/statewide-report.pdf)
 
 **Treated wastewater that is used again** (`wastewater_reuse`)
-  - Honest caveat: Minnesota puts treated wastewater back in rivers that carry it downstream, so reuse matters less here than in a desert. Its value here is pumping less groundwater. Israel's 87% may be the wrong target for Minnesota; it stays until we pick a better one.
-  - Target: Israel's level, the highest in the world.
+  - Honest caveat: Minnesota puts treated wastewater back in rivers that carry it downstream, so desert-scale farm reuse (Israel's 87%) is not the right formal target here. No target set until Minnesota picks a groundwater-recharge or industrial-reuse benchmark.
   - Minnesota: No statewide number published. A few dozen cities reuse some: about 32 cities irrigated with it in 2009, and Mankato reused about 400 million gallons in 2013. [source](https://www.health.mn.gov/communities/environment/water/docs/cwf/2018report.pdf)
   - Israel: 87 (range 82 to 90), confidence medium. Mostly to farm irrigation. Three sources give 82%, 87% and nearly 90%. [source](https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html)
   - Singapore: 40 (range 23 to 40), confidence medium. A different measure: NEWater capacity as a share of total water demand (up to 40%), not share of wastewater. Low end (23%) is direct NEWater sales in PUB's 2025/2026 report (153.8 of 669.3 million m³ sold), which leaves out NEWater blended into reservoirs. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 
 **Water used at home, per person per day** (`home_use`)
   - Minnesota's figure is 55 gallons. The state goal is 75 gallons; 88% of large utilities met it in 2020, dropping to 83% in the dry summer of 2023.
-  - Target: Singapore's level; its own goal is 130 L by 2030.
+  - Target: Denmark's global best-in-class cold-climate level (vs. 123 L in the Netherlands and 141 L in Singapore).
   - Minnesota: 208 (range 197 to 208), confidence medium. 52 gallons in 2017, measured over 3.4 million people (the low end), then 55 in 2018. It rose again in 2020 with people at home; the 2020 report shows only an unlabeled chart. [source](https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/2018-water-conservation-report.pdf)
   - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day), reported by the Jerusalem Institute for Policy Research from Israel Central Bureau of Statistics household data. Broader municipal use including public and commercial water was 79.9 m³ per person (218 L/day) in 2024. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)

@@ -9,6 +9,22 @@ use std::fmt::Write as _;
 #[serde(deny_unknown_fields)]
 pub struct Standards {
     pub standard: Vec<Standard>,
+    #[serde(default)]
+    pub global_benchmark: Vec<GlobalTapBenchmark>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct GlobalTapBenchmark {
+    pub id: String,
+    pub topic: String,
+    pub standard_ids: Vec<String>,
+    pub st_paul_now: String,
+    pub metro_worst: String,
+    pub global_best: String,
+    pub global_place: String,
+    pub why_gap: String,
+    pub source: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -131,6 +147,44 @@ impl Standards {
                 if legal.value.is_finite() && health.value.is_finite() && health.value > legal.value {
                     problems.push(format!("{label}: health bar ({}) cannot be looser than legal bar ({})", health.value, legal.value));
                 }
+            }
+        }
+        let mut seen_gb = HashSet::new();
+        for gb in &self.global_benchmark {
+            let label = if gb.id.trim().is_empty() { "<empty>" } else { gb.id.as_str() };
+            if !is_valid_id(&gb.id) {
+                problems.push(format!("global_benchmark.{label}: id must start with a lowercase letter and use only a-z, 0-9 and _"));
+            } else if !seen_gb.insert(gb.id.as_str()) {
+                problems.push(format!("global_benchmark.{}: id used twice", gb.id));
+            }
+            if !is_single_line_non_empty(&gb.topic) {
+                problems.push(format!("global_benchmark.{label}: topic must be a non-empty single line"));
+            }
+            if gb.standard_ids.is_empty() {
+                problems.push(format!("global_benchmark.{label}: standard_ids cannot be empty"));
+            }
+            for sid in &gb.standard_ids {
+                if !seen.contains(sid.as_str()) {
+                    problems.push(format!("global_benchmark.{label}: unknown standard id '{sid}'"));
+                }
+            }
+            if !is_single_line_non_empty(&gb.st_paul_now) {
+                problems.push(format!("global_benchmark.{label}: st_paul_now must be a non-empty single line"));
+            }
+            if !is_single_line_non_empty(&gb.metro_worst) {
+                problems.push(format!("global_benchmark.{label}: metro_worst must be a non-empty single line"));
+            }
+            if !is_single_line_non_empty(&gb.global_best) {
+                problems.push(format!("global_benchmark.{label}: global_best must be a non-empty single line"));
+            }
+            if !is_single_line_non_empty(&gb.global_place) {
+                problems.push(format!("global_benchmark.{label}: global_place must be a non-empty single line"));
+            }
+            if gb.why_gap.trim().is_empty() {
+                problems.push(format!("global_benchmark.{label}: why_gap cannot be blank"));
+            }
+            if !is_valid_url(&gb.source) {
+                problems.push(format!("global_benchmark.{label}: source must be an http:// or https:// link with no spaces"));
             }
         }
         problems
@@ -407,6 +461,25 @@ pub fn standards_report(standards: &Standards, cities: &[CityReport]) -> String 
             escape_cell(&health),
             escape_cell(&gap_cell(s)),
         );
+    }
+
+    if !standards.global_benchmark.is_empty() {
+        out.push_str("\n## St. Paul Metro vs. global best-in-class\n\n");
+        out.push_str("| Dimension | St. Paul now | Metro worst | Global best-in-class | Why it matters |\n");
+        out.push_str("|---|---|---|---|---|\n");
+        for gb in &standards.global_benchmark {
+            let _ = writeln!(
+                out,
+                "| {} | {} | {} | **{}** ({}) | {} [source]({}) |",
+                escape_cell(&gb.topic),
+                escape_cell(&gb.st_paul_now),
+                escape_cell(&gb.metro_worst),
+                escape_cell(&gb.global_best),
+                escape_cell(&gb.global_place),
+                escape_cell(&gb.why_gap),
+                gb.source,
+            );
+        }
     }
 
     if cities.len() > 1 {

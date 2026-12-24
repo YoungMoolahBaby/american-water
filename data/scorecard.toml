@@ -286,11 +286,11 @@ theme = "Using it well"
 name = "Treated water lost between the plant and the customer"
 unit = "%"
 better = "lower"
-note = "Leaks, meter error and theft. Every lost gallon was pumped and treated for nothing. Singapore's famous 5% was an older, narrower measure; it switched in 2019 to one that counts every leak."
+note = "Leaks, meter error and theft. Every lost gallon was pumped and treated for nothing. Singapore's famous 5% was an older, narrower measure; it switched in 2019 to one that counts every leak. Tightened to the Netherlands' cold-climate benchmark (6.5%)."
 [metric.target]
-value = 7.2
-from = "singapore"
-why = "Singapore's level."
+value = 6.5
+from = "netherlands"
+why = "Netherlands' cold-climate level (unbilled water across 121,565 km of pipes)."
 [metric.minnesota]
 value = 6.6
 low = 6.6
@@ -357,11 +357,7 @@ theme = "Using it well"
 name = "Treated wastewater that is used again"
 unit = "%"
 better = "higher"
-note = "Honest caveat: Minnesota puts treated wastewater back in rivers that carry it downstream, so reuse matters less here than in a desert. Its value here is pumping less groundwater. Israel's 87% may be the wrong target for Minnesota; it stays until we pick a better one."
-[metric.target]
-value = 87
-from = "israel"
-why = "Israel's level, the highest in the world."
+note = "Honest caveat: Minnesota puts treated wastewater back in rivers that carry it downstream, so desert-scale farm reuse (Israel's 87%) is not the right formal target here. No target set until Minnesota picks a groundwater-recharge or industrial-reuse benchmark."
 [metric.minnesota]
 note = "No statewide number published. A few dozen cities reuse some: about 32 cities irrigated with it in 2009, and Mankato reused about 400 million gallons in 2013."
 source = "https://www.health.mn.gov/communities/environment/water/docs/cwf/2018report.pdf"
@@ -390,9 +386,9 @@ unit = "L"
 better = "lower"
 note = "Minnesota's figure is 55 gallons. The state goal is 75 gallons; 88% of large utilities met it in 2020, dropping to 83% in the dry summer of 2023."
 [metric.target]
-value = 141
-from = "singapore"
-why = "Singapore's level; its own goal is 130 L by 2030."
+value = 97
+from = "denmark"
+why = "Denmark's global best-in-class cold-climate level (vs. 123 L in the Netherlands and 141 L in Singapore)."
 [metric.minnesota]
 value = 208
 low = 197

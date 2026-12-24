@@ -208,3 +208,60 @@ value = 20.0
 label = "EPA low-sodium guidance"
 source = "https://www.stpaul.gov/waterquality"
 note = "Comparison value for people on physician-prescribed sodium-restricted diets; home water softeners add further sodium."
+
+# -------------------------------------- St. Paul Metro vs. global best-in-class
+
+[[global_benchmark]]
+id = "lead_bar"
+topic = "Lead in tap water & service lines"
+standard_ids = ["lead"]
+st_paul_now = "8 ppb 90th pct (peak 63.6 ppb); 17,772 lead lines"
+metro_worst = "St. Paul (8 ppb, 17,772 lines) & South St. Paul (7.99 ppb)"
+global_best = "5 ppb statutory limit; ~0 utility lead service lines"
+global_place = "Netherlands"
+why_gap = "St. Paul passes EPA's 15 ppb action level today, yet exceeds the Dutch 5 µg/L statutory limit; Dutch utilities replaced public lead mains in 1995–2006."
+source = "https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025"
+
+[[global_benchmark]]
+id = "pfas_sum"
+topic = "PFAS ('forever chemicals')"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+st_paul_now = "3.38+ ppt sum (1.6 PFOA + 0.91 PFOS + 0.87 PFHxS)"
+metro_worst = "Woodbury (25.7+ ppt sum) & Hastings (24.6+ ppt sum)"
+global_best = "2 ppt legal max for sum of 4 PFAS (since 2021)"
+global_place = "Denmark"
+why_gap = "St. Paul passes EPA's pending 2029 rule (4 ppt each for PFOA/PFOS), yet already exceeds Denmark's legally binding 2 ng/L sum-of-4-PFAS standard (and is 6.7× over MDH's 0.24 ppt PFOA health value)."
+source = "https://www.retsinformation.dk/eli/lta/2025/1272"
+
+[[global_benchmark]]
+id = "chlorine_dbps"
+topic = "Chlorination & disinfection byproducts (TTHM / HAA5)"
+standard_ids = ["tthm", "haa5"]
+st_paul_now = "42 ppb TTHM, 29.4 ppb HAA5 (chloraminated)"
+metro_worst = "Coon Rapids (55.1 ppb TTHM) & Hastings (53 ppb TTHM)"
+global_best = "0 mg/L routine chlorine residual; 25 ppb 90th pct TTHM cap"
+global_place = "Netherlands"
+why_gap = "EPA allows 80 ppb TTHM / 60 ppb HAA5; Dutch utilities distribute biologically stable water through tight pipes with no routine chlorine residual, keeping byproducts near zero."
+source = "https://www.kwrwater.nl/en/"
+
+[[global_benchmark]]
+id = "manganese_limit"
+topic = "Manganese (infant neurodevelopmental hazard)"
+standard_ids = ["manganese"]
+st_paul_now = "Not detected (river supply)"
+metro_worst = "Lino Lakes (293 ppb avg, 479 ppb peak — legally compliant)"
+global_best = "50 ppb statutory EU/Danish parametric limit"
+global_place = "Denmark / EU"
+why_gap = "Minnesota has no enforceable manganese limit at all (only 100/300 ppb guidance), leaving 1 in 10 residents on public water above infant guidance; Denmark and the EU set a 50 µg/L statutory bar."
+source = "https://www.retsinformation.dk/eli/lta/2025/1272"
+
+[[global_benchmark]]
+id = "utility_scale"
+topic = "Regional treatment scale & per-resident cost"
+standard_ids = ["pfoa", "manganese", "radium"]
+st_paul_now = "$556/person (McCarrons plant, 450k people)"
+metro_worst = "$1,747–$4,840/person (Lino Lakes, Hastings, Woodbury)"
+global_best = "10 public regional utilities for 18.05M people (~1.8M avg)"
+global_place = "Netherlands"
+why_gap = "St. Paul achieves regional economies of scale, while neighboring metro suburbs build isolated single-hazard plants at 3×–8.7× the cost per resident; the Netherlands consolidated >200 utilities into 10 public regional companies."
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"

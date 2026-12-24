@@ -6,36 +6,40 @@ agent may have moved things since your last session.
 
 ## What this is
 
-Jon wants Minnesota's water brought to the level of
-Israel and Singapore. His words: "a scorecard of everything in minnesota so we
-can work towards getting to the same level as israel/singapore". He wants to
-fix everything, not one problem, so the scorecard comes first and decides
-where to dig.
+Jon wants Minnesota's water—starting with the St. Paul metro area—brought to
+global best-in-class (starting with Israel and Singapore, expanded with
+cold-climate peers like the Netherlands and Denmark, and extensible to more).
+He wants to fix everything, not one problem, so the scorecard and website come
+first and decide where to dig.
 
 All Rust. CortenForge is for later, when a gap needs a physical model
-(groundwater, pipes). The scorecard needs no physics, so it is not a
-dependency yet. Do not add it until something uses it.
+(groundwater, pipes, cost-cutting engineering). The scorecard and site need no
+physics, so it is not a dependency yet. Do not add it until something uses it.
 
 ## Layout
 
-- `data/scorecard.toml`: every number. The comment at the top explains the
-  format. One `[[metric]]` per measure; each reading has value, low, high,
-  year, conf, source. A reading with no value means "looked, found no number"
-  and its note says what was found.
+- `data/scorecard.toml`: `[[benchmark]]` global peer registry plus one
+  `[[metric]]` per measure, with `[metric.benchmarks.<id>]` tables. Each
+  reading has value, low, high, year, conf, source. A reading with no value
+  means "looked, found no number" and its note says what was found.
 - `data/standards.toml` and `data/cities/*.toml`: legal bar vs. health bar for
-  14 Minnesota drinking-water hazards, plus 7 East/North Metro city tap checks.
+  14 Minnesota drinking-water hazards, `[[global_benchmark]]` St. Paul Metro
+  vs. global best-in-class rows, plus 7 East/North Metro city tap checks.
 - `data/fixes.toml`: treatment/pipe/home fixes and real Minnesota project cost
   anchors, auto-matched against each city's open gaps.
-- `data/governance.toml`: Minnesota water bodies vs. Israel/Singapore, funding
+- `data/governance.toml`: Minnesota water bodies vs. global benchmarks, funding
   streams (separating grants, repayable loans, watershed funds, and one-time
   pots), and structural seams anchored to real cities and policy levers.
-- `src/lib.rs`, `src/standards.rs`, `src/fixes.rs`, and `src/governance.rs`:
-  parse, validate, evaluate, and render the Markdown pages. `src/main.rs`: the
-  CLI (`check`, `report`, `verify`, `audit`).
-- `docs/SCORECARD.md`, `docs/STANDARDS.md`, `docs/FIXES.md`, and
-  `docs/GOVERNANCE.md`: written by the program. Never edit by hand.
-- `tests/scorecard.rs`: 29 tests (scorecard, standards, 7-city bingo card,
-  fixes/project coverage, governance/funding math, report-sync, and CLI tests).
+- `src/lib.rs`, `src/standards.rs`, `src/fixes.rs`, `src/governance.rs`, and
+  `src/site.rs`: parse, validate, evaluate, and render both Markdown pages and
+  the 4-view static website. `src/main.rs`: the CLI (`check`, `report`, `site`,
+  `verify`, `audit`).
+- `docs/SCORECARD.md`, `docs/STANDARDS.md`, `docs/FIXES.md`, `docs/GOVERNANCE.md`,
+  and `site/{index.html,style.css,app.js}`: written by the program. Never edit
+  by hand.
+- `tests/scorecard.rs`: 31 tests (scorecard, extensible benchmarks, standards,
+  7-city bingo card, fixes/project coverage, governance/funding math,
+  report-sync, site-sync, and CLI tests).
 - `.cargo/config.toml` is gitignored and sends build output to
   `D:/cargo-target/minnesota-water` (C: is nearly full). Keep it that way.
 
@@ -43,15 +47,16 @@ dependency yet. Do not add it until something uses it.
 
 ```
 cargo run -- check     # list problems in the data
-cargo run -- report    # check, then rewrite docs/SCORECARD.md
-cargo run -- verify    # check, and fail if docs/SCORECARD.md is out of date
+cargo run -- report    # check, then rewrite docs/*.md
+cargo run -- site      # check, then rewrite site/{index.html,style.css,app.js}
+cargo run -- verify    # check, and fail if docs/ or site/ are out of date
 cargo run -- audit     # list remaining weak spots in the data
 cargo test
 cargo clippy --all-targets
 ```
 
-After any change to the TOML, run `report` and commit the new
-`docs/SCORECARD.md` with it.
+After any change to the TOML, run `report` and `site` and commit the updated
+`docs/` and `site/` files with it.
 
 ## Rules for the numbers
 
@@ -67,20 +72,25 @@ After any change to the TOML, run `report` and commit the new
   `check` enforces this.
 - Notes are for Jon: plain words, short sentences, no jargon.
 
-## Where things stand (2026-12-23)
+## Where things stand (2026-12-24)
 
-18 measures: 1 at level, 10 behind, 3 not measured, 4 with no target yet.
+18 measures: 0 at level, 11 behind, 3 not measured, 4 with no target yet.
+Global benchmarks tracked: Israel, Singapore, Netherlands, Denmark.
 
-- Leaks are not the gap. Minnesota's large utilities lose 6.6% in total;
-  Singapore 7.2%, Israel's ordinary utilities about 6%. The weak spot is the
-  tail: 4 in 10 large utilities miss the state's 10% goal.
+- Leaks are close on average (6.6% vs. Netherlands' cold-climate 6.5% and
+  Denmark's 6.9%), but the tail is weak: 4 in 10 large utilities miss the
+  state's 10% goal and a third did not report believable numbers.
+- Home water use is 208 L/day vs. Denmark's 97 L/day and Netherlands' 123 L/day.
 - Safe drinking water is the gap: about 100,000 lead lines, 265,000 people on
   systems that tested over the PFAS limits, 1 in 10 on public water above the
   manganese guidance for infants, 1.2 million on private wells nobody must
-  test.
-- Seven state and regional bodies share the job; Israel and Singapore have one
-  each.
-- $16.9 billion of work needed over 20 years (two EPA surveys).
+  test. Even St. Paul (passing EPA rules) fails the Dutch 5 ppb lead bar and
+  Denmark's 2 ppt sum-of-4-PFAS legal limit.
+- Seven state and regional bodies and 965 community systems share the job;
+  Israel and Singapore have one agency each; the Netherlands consolidated >200
+  local utilities down to 10 regional public companies.
+- $16.9 billion of work needed over 20 years ($845M/yr) vs. $50M–$100M/yr in
+  recurring state grants.
 
 ## Still weak, in order of use
 
@@ -93,8 +103,8 @@ After any change to the TOML, run `report` and commit the new
 3. `home_use`: Minnesota's 55 gallons is 2018 data (2020 report shows only an
    unlabeled chart; 2025 EQB Appendix C adds only the 83% share under 75 gal).
    Israel's 152 L is 2020 CBS household data via the Jerusalem Institute.
-4. Four measures (`private_well_people`, `wells_arsenic`, `water_systems`,
-   `funding_need`) plus `weather_proof_supply` have no target yet.
+4. Six rows have no target yet: `private_well_people`, `wells_arsenic`,
+   `weather_proof_supply`, `wastewater_reuse`, `water_systems`, `funding_need`.
 
 ## Getting at sources
 
@@ -127,8 +137,9 @@ After any change to the TOML, run `report` and commit the new
 
 ## Status
 
-Four-layer foundation complete and verified (29 tests passing):
-1. Statewide scorecard (`docs/SCORECARD.md`)
-2. Legal-bar vs. health-bar standards & 7-city East/North Metro tap checks (`docs/STANDARDS.md`)
+Four-layer foundation + 4-view static website complete and verified (31 tests passing):
+1. Statewide scorecard vs. Israel, Singapore, Netherlands, Denmark (`docs/SCORECARD.md`)
+2. Legal-bar vs. health-bar standards, St. Paul vs. global best-in-class, & 7-city tap checks (`docs/STANDARDS.md`)
 3. Fixes, tradeoffs, and 9 real Minnesota project cost anchors (`docs/FIXES.md`)
 4. Governance, honest funding math, and 7 structural seams (`docs/GOVERNANCE.md`)
+5. Interactive 4-view static website generated by `cargo run -- site` (`site/index.html`)

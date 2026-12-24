@@ -25,6 +25,16 @@ Passing every federal drinking water test does not mean water meets health-based
 | Anatoxin-a (algal toxin) | none (unregulated) | 0.1 ppb (MDH health guidance) | **no legal limit** |
 | Sodium | none (unregulated) | 20 ppm (EPA low-sodium guidance) | **no legal limit** |
 
+## St. Paul Metro vs. global best-in-class
+
+| Dimension | St. Paul now | Metro worst | Global best-in-class | Why it matters |
+|---|---|---|---|---|
+| Lead in tap water & service lines | 8 ppb 90th pct (peak 63.6 ppb); 17,772 lead lines | St. Paul (8 ppb, 17,772 lines) & South St. Paul (7.99 ppb) | **5 ppb statutory limit; ~0 utility lead service lines** (Netherlands) | St. Paul passes EPA's 15 ppb action level today, yet exceeds the Dutch 5 µg/L statutory limit; Dutch utilities replaced public lead mains in 1995–2006. [source](https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025) |
+| PFAS ('forever chemicals') | 3.38+ ppt sum (1.6 PFOA + 0.91 PFOS + 0.87 PFHxS) | Woodbury (25.7+ ppt sum) & Hastings (24.6+ ppt sum) | **2 ppt legal max for sum of 4 PFAS (since 2021)** (Denmark) | St. Paul passes EPA's pending 2029 rule (4 ppt each for PFOA/PFOS), yet already exceeds Denmark's legally binding 2 ng/L sum-of-4-PFAS standard (and is 6.7× over MDH's 0.24 ppt PFOA health value). [source](https://www.retsinformation.dk/eli/lta/2025/1272) |
+| Chlorination & disinfection byproducts (TTHM / HAA5) | 42 ppb TTHM, 29.4 ppb HAA5 (chloraminated) | Coon Rapids (55.1 ppb TTHM) & Hastings (53 ppb TTHM) | **0 mg/L routine chlorine residual; 25 ppb 90th pct TTHM cap** (Netherlands) | EPA allows 80 ppb TTHM / 60 ppb HAA5; Dutch utilities distribute biologically stable water through tight pipes with no routine chlorine residual, keeping byproducts near zero. [source](https://www.kwrwater.nl/en/) |
+| Manganese (infant neurodevelopmental hazard) | Not detected (river supply) | Lino Lakes (293 ppb avg, 479 ppb peak — legally compliant) | **50 ppb statutory EU/Danish parametric limit** (Denmark / EU) | Minnesota has no enforceable manganese limit at all (only 100/300 ppb guidance), leaving 1 in 10 residents on public water above infant guidance; Denmark and the EU set a 50 µg/L statutory bar. [source](https://www.retsinformation.dk/eli/lta/2025/1272) |
+| Regional treatment scale & per-resident cost | $556/person (McCarrons plant, 450k people) | $1,747–$4,840/person (Lino Lakes, Hastings, Woodbury) | **10 public regional utilities for 18.05M people (~1.8M avg)** (Netherlands) | St. Paul achieves regional economies of scale, while neighboring metro suburbs build isolated single-hazard plants at 3×–8.7× the cost per resident; the Netherlands consolidated >200 utilities into 10 public regional companies. [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf) |
+
 ## City comparison matrix
 
 `FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.

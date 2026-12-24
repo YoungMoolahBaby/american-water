@@ -702,6 +702,9 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     for sm in &gov.seam {
         assert!(bundle.index_html.contains(&sm.title), "missing seam {}", sm.id);
     }
+    for gb in &standards.global_benchmark {
+        assert!(bundle.index_html.contains(&gb.id), "missing global tap benchmark {}", gb.id);
+    }
 
     let site_dir = repo_root().join("site");
     for (name, expected) in [
