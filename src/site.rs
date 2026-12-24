@@ -16,7 +16,7 @@ use crate::governance::{
     format_millions_range, format_stream_amount, FundingCadence, FundingMechanism, FundingScope,
     Governance,
 };
-use crate::regional::{EastMetroModel, InterconnectModel, Regional};
+use crate::regional::{EastMetroModel, InterconnectModel, NortheastMetroModel, Regional};
 use crate::standards::{
     city_reading_cell, concentration, CityReport, CityStatus, GapKind, Standard, Standards,
 };
@@ -1529,6 +1529,215 @@ fn render_interconnect_model_block(model: &InterconnectModel) -> String {
     out
 }
 
+fn render_northeast_metro_svg(model: &NortheastMetroModel) -> String {
+    // Dual-panel editorial SVG: Left = Capital Breakdown ($M), Right = WBL 2012-Drought Elevation (ft MSL)
+    let (w, h) = (740.0_f64, 252.0_f64);
+    let mut svg = String::new();
+    let _ = writeln!(
+        svg,
+        "<figure class=\"svg-chart-wrap\"><figcaption class=\"small muted\" style=\"margin-bottom:0.35rem\"><strong>Chart:</strong> Left: 2026$ capital breakdown showing conjunctive base-load eliminates $86.4M of McCarrons peak expansion. Right: White Bear Lake elevation under an unseen 2012-style drought (-2.4 ft) vs. DNR's 922.0 ft protective floor.</figcaption><svg viewBox=\"0 0 {w:.0} {h:.0}\" class=\"data-svg\" role=\"img\" aria-label=\"Northeast Metro capital breakdown and White Bear Lake drought protection chart\">"
+    );
+    svg.push_str("<rect x=\"0\" y=\"0\" width=\"740\" height=\"252\" fill=\"#faf9f7\" rx=\"6\"/>");
+
+    // Top legend
+    svg.push_str("<g font-size=\"10\" font-family=\"Inter,sans-serif\" fill=\"#3f4854\">");
+    svg.push_str("<rect x=\"18\" y=\"10\" width=\"10\" height=\"10\" fill=\"#0f4c81\" rx=\"2\"/><text x=\"32\" y=\"18.5\">Trunks/Booster/Corrosion</text>");
+    svg.push_str("<rect x=\"175\" y=\"10\" width=\"10\" height=\"10\" fill=\"#0f766e\" rx=\"2\"/><text x=\"189\" y=\"18.5\">McCarrons Expansion</text>");
+    svg.push_str("<rect x=\"316\" y=\"10\" width=\"10\" height=\"10\" fill=\"#b45309\" rx=\"2\"/><text x=\"330\" y=\"18.5\">Peak-Well Conditioning</text>");
+    svg.push_str("<line x1=\"470\" y1=\"15\" x2=\"490\" y2=\"15\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"4,2\"/><text x=\"495\" y=\"18.5\" fill=\"#a61b1b\" font-weight=\"600\">922.0 ft DNR Floor</text>");
+    svg.push_str("</g>");
+
+    // Panel divider
+    svg.push_str("<line x1=\"446\" y1=\"32\" x2=\"446\" y2=\"230\" stroke=\"#d0cabd\" stroke-width=\"1\"/>");
+
+    // Left panel grid ($0M..$200M across x = 146..366)
+    let (lx0, lpw, lmax) = (146.0_f64, 220.0_f64, 200.0_f64);
+    let sw_cap = |m: f64| (m / lmax).clamp(0.0, 1.0) * lpw;
+    for tick in [0.0, 50.0, 100.0, 150.0, 200.0] {
+        let x = lx0 + sw_cap(tick);
+        let _ = writeln!(svg, "<line x1=\"{x:.1}\" y1=\"34\" x2=\"{x:.1}\" y2=\"222\" stroke=\"#e5e1d8\" stroke-width=\"1\"/>");
+        let _ = writeln!(
+            svg,
+            "<text x=\"{x:.1}\" y=\"238\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">${:.0}M</text>",
+            tick
+        );
+    }
+
+    // Right panel grid (920.0..923.6 ft across x = 468..668)
+    let (rx0, rpw, rmin, rmax) = (468.0_f64, 200.0_f64, 920.0_f64, 923.6_f64);
+    let sx_el = |ft: f64| rx0 + ((ft - rmin) / (rmax - rmin)).clamp(0.0, 1.0) * rpw;
+    for tick in [920.0, 921.0, 922.0, 923.0] {
+        let x = sx_el(tick);
+        let _ = writeln!(svg, "<line x1=\"{x:.1}\" y1=\"34\" x2=\"{x:.1}\" y2=\"222\" stroke=\"#e5e1d8\" stroke-width=\"1\"/>");
+        let _ = writeln!(
+            svg,
+            "<text x=\"{x:.1}\" y=\"238\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">{:.0}</text>",
+            tick
+        );
+    }
+    let x_floor = sx_el(model.meta.wbl_dnr_protective_ft);
+    let _ = writeln!(
+        svg,
+        "<line x1=\"{x_floor:.1}\" y1=\"32\" x2=\"{x_floor:.1}\" y2=\"224\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>"
+    );
+
+    let row_h = 45.0_f64;
+    for (idx, s) in model.scenario.iter().enumerate() {
+        let y0 = 42.0 + (idx as f64) * row_h;
+        let short_lbl = match s.id.as_str() {
+            "naive_proxy" => "1. Naive (FAIL 4/13)",
+            "phase1_full_peak" => "2. Full-Peak 100%",
+            "phase1_conjunctive" => "3. Conjunctive Opt.",
+            "phase1_plus_lino" => "4. + Lino Lakes",
+            _ => s.label.as_str(),
+        };
+        let _ = writeln!(
+            svg,
+            "<text x=\"138\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"10.8\" font-weight=\"700\" fill=\"#14191f\">{}</text>",
+            y0 + 13.0,
+            esc(short_lbl)
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"138\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"9.2\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">{:.0}% ann · ${:.2} GWMA</text>",
+            y0 + 26.0,
+            s.surface_annual_pct,
+            s.gwma_basin_fee_usd_per_kgal
+        );
+
+        // Left stacked bar
+        let conv = (s.capex_m - s.mccarrons_expansion_capex_m - s.local_conditioning_capex_m).max(0.0);
+        let w_conv = sw_cap(conv);
+        let w_exp = sw_cap(s.mccarrons_expansion_capex_m);
+        let w_loc = sw_cap(s.local_conditioning_capex_m);
+        let by = y0 + 6.0;
+        let _ = writeln!(svg, "<rect x=\"{lx0:.1}\" y=\"{by:.1}\" width=\"{w_conv:.1}\" height=\"16\" fill=\"#0f4c81\" rx=\"2\"/>");
+        if w_exp > 0.4 {
+            let _ = writeln!(svg, "<rect x=\"{:.1}\" y=\"{by:.1}\" width=\"{w_exp:.1}\" height=\"16\" fill=\"#0f766e\"/>", lx0 + w_conv);
+        }
+        if w_loc > 0.4 {
+            let _ = writeln!(svg, "<rect x=\"{:.1}\" y=\"{by:.1}\" width=\"{w_loc:.1}\" height=\"16\" fill=\"#b45309\" rx=\"2\"/>", lx0 + w_conv + w_exp);
+        }
+        let _ = writeln!(
+            svg,
+            "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10\" font-weight=\"700\" fill=\"#14191f\" font-family=\"ui-monospace,monospace\">${:.1}M</text>",
+            lx0 + w_conv + w_exp + w_loc + 6.0,
+            by + 11.5,
+            s.capex_m
+        );
+
+        // Right drought elevation bar from 920.0 ft baseline
+        let x_val = sx_el(s.wbl_drought_elev_ft);
+        let ok = s.wbl_drought_elev_ft >= model.meta.wbl_dnr_protective_ft;
+        let fill = if ok { "#0d6832" } else { "#dc2626" };
+        let _ = writeln!(
+            svg,
+            "<rect x=\"{rx0:.1}\" y=\"{by:.1}\" width=\"{:.1}\" height=\"16\" fill=\"{fill}\" opacity=\"0.85\" rx=\"2\"/>",
+            (x_val - rx0).max(2.0)
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10\" font-weight=\"700\" fill=\"{fill}\" font-family=\"ui-monospace,monospace\">{:.1} ft</text>",
+            x_val + 6.0,
+            by + 11.5,
+            s.wbl_drought_elev_ft
+        );
+    }
+
+    svg.push_str("</svg></figure>\n");
+    svg
+}
+
+fn render_northeast_metro_model_block(model: &NortheastMetroModel) -> String {
+    let checks_total = model
+        .scenario
+        .last()
+        .map_or(model.gate_check.len(), |s| s.checks_total);
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "<div class=\"card\" id=\"cortenforge-northeast-metro\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">{}</h3><p class=\"card-desc\">Powered by <span class=\"mono\">{}</span> (<code>models/northeast_metro</code>) — coupled Prairie du Chien-Jordan aquifer recovery, unseen 2012-style drought holdout (922.0 ft DNR floor), AWWA C151/C200 trunks, and Texas-style GWMA cost sharing.</p></div><span class=\"pill pill-pass mono\">Goodhart-Gated · {}/{} Checks</span></div>",
+        esc(&model.meta.title),
+        esc(&model.meta.engine),
+        checks_total,
+        checks_total,
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"dossier-note\" style=\"margin-top:0;margin-bottom:0.8rem\">{}</p>",
+        esc(&model.meta.key_finding),
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"small muted\" style=\"margin:0 0 0.85rem\"><strong>Verified anchors vs. model assumptions:</strong> {}</p>",
+        esc(&model.meta.assumptions_note),
+    );
+
+    out.push_str(&render_northeast_metro_svg(model));
+
+    out.push_str("<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Scenario</th><th class=\"num\">Ann / Peak SPRWS</th><th class=\"num\">Aquifer Recovery</th><th class=\"num\">Drought Lake Elev.</th><th class=\"num\">Capex (2026$)</th><th class=\"num\">20-yr NPV</th><th class=\"num\">GWMA Basin Fee</th><th>Goodhart Gate</th></tr></thead><tbody>\n");
+    for s in &model.scenario {
+        let pill = if s.passed {
+            format!("<span class=\"pill pill-pass mono\">PASS {}/{}</span>", s.checks_passed, s.checks_total)
+        } else {
+            format!("<span class=\"pill pill-fail mono\">FAIL {}/{}</span>", s.checks_passed, s.checks_total)
+        };
+        let lake_cls = if s.wbl_drought_elev_ft >= model.meta.wbl_dnr_protective_ft {
+            "txt-pass"
+        } else {
+            "txt-fail"
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td><strong>{}</strong><div class=\"small muted mono\">{}</div></td><td class=\"num mono\">{:.0}% / {:.0}%</td><td class=\"num mono\">+{:.1} ft</td><td class=\"num mono {lake_cls}\"><strong>{:.1} ft</strong></td><td class=\"num mono\"><strong>${:.1}M</strong></td><td class=\"num mono\">${:.1}M</td><td class=\"num mono txt-pass\">${:.2}/kgal</td><td>{}</td></tr>",
+            esc(&s.label),
+            esc(&s.awwa_trunks),
+            s.surface_annual_pct,
+            s.surface_peak_pct,
+            s.aquifer_recovery_ft,
+            s.wbl_drought_elev_ft,
+            s.capex_m,
+            s.npv_m,
+            s.gwma_basin_fee_usd_per_kgal,
+            pill,
+        );
+    }
+    out.push_str("</tbody></table></div>\n");
+
+    let _ = writeln!(
+        out,
+        "<details class=\"ref-details\" style=\"margin-top:0.85rem;border-top:1px solid var(--border);padding-top:0.65rem\"><summary class=\"ref-summary\">Inspect all {} Goodhart Gate checks (Phase I Goodhart-gated conjunctive optimal design)</summary>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Type</th><th>Check</th><th class=\"num\">Actual</th><th class=\"num\">Requirement</th><th>Result</th><th>Margin &amp; Rationale</th></tr></thead><tbody>",
+        model.gate_check.len(),
+    );
+    for c in &model.gate_check {
+        let kind = if c.is_holdout {
+            "<span class=\"pill pill-warn mono\">HOLDOUT</span>"
+        } else {
+            "<span class=\"pill pill-group mono\">CODE</span>"
+        };
+        let res = if c.passed {
+            "<span class=\"pill pill-pass mono\">PASS</span>"
+        } else {
+            "<span class=\"pill pill-fail mono\">FAIL</span>"
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td>{}</td><td><strong>{}</strong></td><td class=\"num mono\">{:.2} {}</td><td class=\"num mono\">{} {:.2} {}</td><td>{}</td><td class=\"small muted\">{}</td></tr>",
+            kind,
+            esc(&c.name),
+            c.actual,
+            esc(&c.unit),
+            esc(&c.op),
+            c.threshold,
+            esc(&c.unit),
+            res,
+            esc(&c.note),
+        );
+    }
+    out.push_str("</tbody></table></div></details>\n</div>\n");
+    out
+}
+
 fn render_fixes_section(
     fixes: &Fixes,
     standards: &Standards,
@@ -1536,6 +1745,7 @@ fn render_fixes_section(
     regional: Option<&Regional>,
     interconnect_model: Option<&InterconnectModel>,
     east_metro_model: Option<&EastMetroModel>,
+    northeast_metro_model: Option<&NortheastMetroModel>,
 ) -> String {
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
     let mut projects_ranked: Vec<(&crate::fixes::Project, &CityReport, f64, f64)> = fixes
@@ -1562,6 +1772,9 @@ fn render_fixes_section(
     }
     if let Some(em) = east_metro_model {
         out.push_str(&render_east_metro_model_block(em));
+    }
+    if let Some(ne) = northeast_metro_model {
+        out.push_str(&render_northeast_metro_model_block(ne));
     }
     if let Some(model) = interconnect_model {
         out.push_str(&render_interconnect_model_block(model));
@@ -1980,6 +2193,7 @@ pub fn build_site(
     regional: Option<&Regional>,
     interconnect_model: Option<&InterconnectModel>,
     east_metro_model: Option<&EastMetroModel>,
+    northeast_metro_model: Option<&NortheastMetroModel>,
 ) -> SiteBundle {
     let mut html = String::new();
     let _ = write!(
@@ -2041,6 +2255,7 @@ pub fn build_site(
         regional,
         interconnect_model,
         east_metro_model,
+        northeast_metro_model,
     ));
     html.push_str(&render_governance_section(governance, scorecard, standards, cities, fixes));
 

@@ -1,0 +1,9 @@
+[package]
+name = "mnwater-northeast-metro"
+version = "0.1.0"
+edition = "2021"
+description = "Goodhart-gated CortenForge coupled aquifer-drawdown & conjunctive SPRWS co-design model for the Northeast Metro / White Bear Lake corridor."
+publish = false
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }
