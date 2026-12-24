@@ -2,6 +2,7 @@
 
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
+use mnwater::regional::{regional_report, Regional};
 use mnwater::site::build_site;
 use mnwater::standards::{standards_report, CityReport, Standards};
 use mnwater::{normalize_newlines, report, Scorecard};
@@ -81,6 +82,7 @@ struct ExtraData {
     cities: Vec<CityReport>,
     fixes: Option<Fixes>,
     governance: Option<Governance>,
+    regional: Option<Regional>,
 }
 
 fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
@@ -129,7 +131,16 @@ fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
         None
     };
 
-    Ok(Some(ExtraData { standards, cities, fixes, governance }))
+    let reg_path = root.join("data").join("regional.toml");
+    let regional = if reg_path.is_file() {
+        let text = std::fs::read_to_string(&reg_path)
+            .map_err(|e| format!("cannot read {}: {e}", reg_path.display()))?;
+        Some(Regional::parse(&text).map_err(|e| format!("{}: {e}", reg_path.display()))?)
+    } else {
+        None
+    };
+
+    Ok(Some(ExtraData { standards, cities, fixes, governance, regional }))
 }
 
 fn check_doc_sync(page: &Path, expected: &str, fail_on_drift: bool) -> bool {
@@ -238,8 +249,16 @@ fn main() -> ExitCode {
             if let Some(gov) = &ex.governance {
                 problems.extend(gov.check(&card, &ex.standards, &ex.cities, fx));
             }
-        } else if ex.governance.is_some() {
-            problems.push("governance: data/governance.toml requires data/fixes.toml".into());
+            if let Some(reg) = &ex.regional {
+                problems.extend(reg.check(&ex.cities, fx));
+            }
+        } else {
+            if ex.governance.is_some() {
+                problems.push("governance: data/governance.toml requires data/fixes.toml".into());
+            }
+            if ex.regional.is_some() {
+                problems.push("regional: data/regional.toml requires data/fixes.toml".into());
+            }
         }
     }
 
@@ -255,6 +274,7 @@ fn main() -> ExitCode {
     let std_page = docs.join("STANDARDS.md");
     let fix_page = docs.join("FIXES.md");
     let gov_page = docs.join("GOVERNANCE.md");
+    let reg_page = docs.join("REGIONAL.md");
     match command {
         Command::Check => {
             println!("{}", summary_line(&card, &extra));
@@ -265,6 +285,9 @@ fn main() -> ExitCode {
                     check_doc_sync(&fix_page, &fixes_report(fx, &ex.standards, &ex.cities), false);
                     if let Some(gov) = &ex.governance {
                         check_doc_sync(&gov_page, &governance_report(gov, &card, &ex.standards, &ex.cities, fx), false);
+                    }
+                    if let Some(reg) = &ex.regional {
+                        check_doc_sync(&reg_page, &regional_report(reg, &ex.cities, fx), false);
                     }
                 }
             }
@@ -299,6 +322,13 @@ fn main() -> ExitCode {
                         }
                         println!("wrote {}", gov_page.display());
                     }
+                    if let Some(reg) = &ex.regional {
+                        if let Err(e) = std::fs::write(&reg_page, regional_report(reg, &ex.cities, fx)) {
+                            eprintln!("cannot write {}: {e}", reg_page.display());
+                            return ExitCode::FAILURE;
+                        }
+                        println!("wrote {}", reg_page.display());
+                    }
                 }
             }
         }
@@ -311,7 +341,7 @@ fn main() -> ExitCode {
                 eprintln!("site requires data/fixes.toml and data/governance.toml");
                 return ExitCode::FAILURE;
             };
-            let bundle = build_site(&card, &ex.standards, &ex.cities, fx, gov);
+            let bundle = build_site(&card, &ex.standards, &ex.cities, fx, gov, ex.regional.as_ref());
             let site_dir = root.join("site");
             if let Err(e) = std::fs::create_dir_all(&site_dir) {
                 eprintln!("cannot create {}: {e}", site_dir.display());
@@ -339,9 +369,12 @@ fn main() -> ExitCode {
                     ok &= check_doc_sync(&fix_page, &fixes_report(fx, &ex.standards, &ex.cities), true);
                     if let Some(gov) = &ex.governance {
                         ok &= check_doc_sync(&gov_page, &governance_report(gov, &card, &ex.standards, &ex.cities, fx), true);
+                        if let Some(reg) = &ex.regional {
+                            ok &= check_doc_sync(&reg_page, &regional_report(reg, &ex.cities, fx), true);
+                        }
                         let site_dir = root.join("site");
                         if site_dir.join("index.html").is_file() {
-                            let bundle = build_site(&card, &ex.standards, &ex.cities, fx, gov);
+                            let bundle = build_site(&card, &ex.standards, &ex.cities, fx, gov, ex.regional.as_ref());
                             for (name, expected) in [
                                 ("index.html", &bundle.index_html),
                                 ("style.css", &bundle.style_css),

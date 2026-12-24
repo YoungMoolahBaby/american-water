@@ -11,7 +11,9 @@ Markdown reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 [docs/STANDARDS.md](docs/STANDARDS.md) (including the St. Paul Metro vs. global
 best-in-class tap comparison and 16-city Twin Cities metro tap checks covering
 ~1.46 million residents),
-[docs/FIXES.md](docs/FIXES.md), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
+[docs/FIXES.md](docs/FIXES.md), [docs/REGIONAL.md](docs/REGIONAL.md) (core
+river hubs vs. standalone suburban plants and CortenForge modeling hooks), and
+[docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
 ## How it works
 
@@ -23,6 +25,9 @@ best-in-class tap comparison and 16-city Twin Cities metro tap checks covering
   `data/cities/*.toml` checks individual city water reports against both bars.
 - `data/fixes.toml` catalogs treatment/pipe/home fixes and real Minnesota
   project costs, auto-matched to each city's open gaps.
+- `data/regional.toml` compares core Twin Cities river hubs (St. Paul McCarrons
+  and Minneapolis Columbia Heights) against tracked standalone suburban plants
+  and real Minnesota regionalization studies.
 - `data/governance.toml` maps Minnesota's agencies vs. global benchmarks,
   separates grants from loans and watershed money from pipes/plants, and ties
   each structural seam to real cities and concrete Minnesota policy levers.

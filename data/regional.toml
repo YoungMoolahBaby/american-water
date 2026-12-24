@@ -1,0 +1,119 @@
+# Twin Cities / East Metro regionalization vs. standalone plant economics.
+#
+# [[hub]]         core regional surface-water treatment hubs with spare capacity
+#                 and proven large-scale per-resident economics.
+# [[case_study]]  real Minnesota standalone-vs-regional engineering comparisons,
+#                 anchored to verified cities, projects, and primary studies.
+#
+# Run `cargo run -- check` after editing, then `cargo run -- report` and `cargo run -- site`.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "sprws_mccarrons"
+city = "st_paul"
+name = "Saint Paul Regional Water Services — McCarrons Plant"
+source_water = "Mississippi River & Chain of Lakes"
+communities_served = 14
+avg_demand_mgd = 40.0
+peak_demand_mgd = 70.0
+design_capacity_mgd = 84.0
+max_capacity_mgd = 112.0
+anchor_project = "st_paul_mccarrons"
+source = "https://www.stpaul.gov/departments/saint-paul-regional-water-services"
+note = "Serves ~450,000 people across St. Paul and 13 surrounding communities (retail and wholesale). The new $250M McCarrons plant ($556/person) has 44 MGD of average-day headroom (84 MGD firm design capacity vs. ~40 MGD average demand; 112 MGD structural max) sitting directly beside East and South Metro groundwater suburbs."
+
+[[hub]]
+id = "mpls_columbia_heights"
+city = "minneapolis"
+name = "Minneapolis Water Works — Columbia Heights UF & Fridley"
+source_water = "Mississippi River (upstream of East Metro 3M plumes)"
+communities_served = 8
+avg_demand_mgd = 56.0
+peak_demand_mgd = 85.0
+design_capacity_mgd = 78.0
+max_capacity_mgd = 160.0
+anchor_project = "minneapolis_columbia_heights_uf"
+source = "https://www.minneapolismn.gov/resident-services/utility-services/water/water-quality/"
+note = "Serves ~425,300 direct residents plus wholesale suburban partners from the Mississippi River upstream of 3M East Metro plumes (zero regulated PFOA/PFOS/PFHxS detections in 2025). The 78 MGD Columbia Heights ultrafiltration plant cost $56M ($132/person across direct customers)."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "east_metro_3m_plume"
+title = "East Metro 3M PFAS Plume: Standalone City Plants vs. SPRWS Regional Option"
+corridor = "East Metro (Washington & Dakota Counties)"
+cities = ["woodbury", "cottage_grove", "hastings", "lake_elmo", "oakdale"]
+standalone_projects = [
+  "woodbury_pfas_plant",
+  "cottage_grove_low_zone_wtp",
+  "cottage_grove_intermediate_wtp",
+  "hastings_three_plants",
+  "lake_elmo_3m_capital_plan",
+  "oakdale_hadley_gac",
+]
+study_year = 2021
+standalone_label = "3M Plan Option 1: Individual city groundwater plants (chosen)"
+standalone_estimate_million_low = 302.5
+standalone_estimate_million_high = 302.5
+regional_label = "3M Plan Option 3: Pipe Mississippi River water via SPRWS to Oakdale/Lake Elmo + regional links"
+regional_estimate_million_low = 299.1
+regional_estimate_million_high = 299.1
+outcome = "Rejected regional Option 3; cities built standalone PFAS plants"
+why_outcome = "East Metro suburbs strongly preferred groundwater independence and feared losing rate control to St. Paul (SPRWS). Yet real 2025–2028 standalone bids in just these tracked cities have already surged to $546M–$647M (more than double the 2021 conceptual estimate) while still leaving Cottage Grove's 14.9 pCi/L gross alpha / 4.0 pCi/L radium and Woodbury's 8.8 pCi/L gross alpha untreated."
+cortenforge_hook = "Model transmission-main hydraulics, booster pumping energy, and lifecycle NPV of a shared East Metro regional backbone vs. six independent GAC/IX plants with multi-hazard polishing."
+source = "https://3msettlement.state.mn.us/projects/investing-east-metro-drinking-water"
+
+[[case_study]]
+id = "south_st_paul_sprws_decision"
+title = "South St. Paul: Standalone PFAS Plant vs. Wholesale SPRWS Interconnection"
+corridor = "Inner South Metro (directly bordering St. Paul & West St. Paul)"
+cities = ["south_st_paul", "inver_grove_heights"]
+standalone_projects = ["south_st_paul_well3_plant"]
+study_year = 2026
+standalone_label = "Build standalone PFAS treatment (~$6.6M est.) on top of $9.99M Well #3 radium plant"
+standalone_estimate_million_low = 16.59
+standalone_estimate_million_high = 16.59
+regional_label = "Wholesale interconnection to bordering St. Paul Regional Water Services (SPRWS)"
+outcome = "PFAS Feasibility Study accepted Feb 17, 2026; decision pending"
+why_outcome = "South St. Paul (~20,664 people) sits directly across the city line from SPRWS pipes (West St. Paul and St. Paul) and already carries a $9.99M PFA loan for Well #3 radium treatment plus $0.75/1,000 gal surcharges. The Feb 2026 consultant study explicitly weighed standalone GAC/RO treatment against connecting to SPRWS, though detailed interconnect cost figures are not yet posted in a public summary."
+cortenforge_hook = "Size a border-crossing SPRWS wholesale meter/booster station and blend-chemistry corrosion check (chloraminated river water into iron/lead mains) against standalone wellhead GAC + radium O&M."
+source = "https://www.southstpaulmn.gov/895/PFAS"
+
+[[case_study]]
+id = "northeast_metro_wbl_transition"
+title = "Northeast Metro / White Bear Lake: SPRWS Surface-Water Switch vs. Isolated Wells"
+corridor = "Northeast Metro (Ramsey, Washington & Anoka Counties)"
+cities = ["white_bear_lake", "lino_lakes"]
+standalone_projects = ["lino_lakes_manganese_plant"]
+study_year = 2014
+standalone_label = "Continue isolated deep groundwater pumping + per-city plants (e.g. Lino Lakes $32.5M–$34M for manganese alone)"
+standalone_estimate_million_low = 32.5
+standalone_estimate_million_high = 34.0
+regional_label = "Met Council Phase I Northeast Metro transition to SPRWS / Mississippi River surface water"
+regional_estimate_million_low = 155.0
+regional_estimate_million_high = 230.0
+outcome = "Multi-city surface-water conversion stalled; individual cities build single-hazard well plants"
+why_outcome = "Met Council's 2014 legislative feasibility study (Minn. Pub. 15-0029) evaluated shifting Northeast Metro suburbs (White Bear Lake, Vadnais Heights, Mahtomedi, Shoreview, North St. Paul, etc.) onto SPRWS/Mississippi River supply ($155M–$230M Phase I) to stop Prairie du Chien-Jordan aquifer drawdown under White Bear Lake. Without a regional drinking-water authority to pool capital, Lino Lakes alone is spending $32.5M–$34M ($1,747–$1,827/person) for manganese filtration while leaving radium and gross alpha open."
+cortenforge_hook = "Couple Prairie du Chien-Jordan aquifer drawdown constraints with trunk-pipeline sizing from SPRWS Vadnais/Sucker Lake chain to find the lowest-cost multi-city conjunctive-use split."
+source = "https://www.lrl.mn.gov/docs/2015/other/150029.pdf"
+
+[[case_study]]
+id = "non_settlement_pfas_suburbs"
+title = "Non-3M-Settlement Metro Suburbs: Joint-Powers Treatment vs. Going It Alone"
+corridor = "Outer South, East & Northwest Metro (outside 3M settlement priority grants)"
+cities = ["apple_valley", "brooklyn_park", "stillwater", "burnsville"]
+standalone_projects = [
+  "apple_valley_membrane_wtp",
+  "brooklyn_park_pfas_upgrade",
+  "stillwater_pfas_plants",
+]
+study_year = 2026
+standalone_label = "Three cities building separate PFAS/RO plants ($190M–$226M combined) under $5M state EC caps"
+standalone_estimate_million_low = 190.0
+standalone_estimate_million_high = 226.0
+regional_label = "Multi-city joint-powers plants (like Burnsville-Savage WTP) or Dutch-style regional utilities"
+outcome = "Cities pursuing standalone bonding requests (Apple Valley $9.1M of $40M ask; Stillwater $33M ask in SF 1010)"
+why_outcome = "Outside the East Metro 3M boundary, Stillwater ($40M, $1,942/person), Apple Valley ($100M–$106M, $1,810–$1,919/person), and Brooklyn Park ($50M–$80M) face $190M–$226M in combined capital with no regional wholesale utility to spread cost — whereas neighboring Burnsville and Savage already prove joint-city plant sharing works ($8.55M shared rehab)."
+cortenforge_hook = "Optimize joint-powers plant consolidation and concentrate-brine minimization (for landlocked RO/IX systems like Apple Valley) vs. separate municipal plants."
+source = "https://www.applevalleymn.gov/908/PFAS"

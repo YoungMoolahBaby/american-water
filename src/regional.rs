@@ -1,0 +1,451 @@
+//! East Metro & Twin Cities regionalization vs. standalone plant economics.
+//!
+//! Anchors core river-hub capacity (SPRWS McCarrons, Minneapolis Water Works)
+//! against real standalone suburban plant costs computed live from
+//! `data/fixes.toml` and `data/cities/*.toml`, plus verified Minnesota
+//! regionalization case studies that frame physical modeling in CortenForge.
+
+#![forbid(unsafe_code)]
+
+use crate::fixes::{format_millions, format_range, Fixes, Project};
+use crate::standards::{concentration, CityReport};
+use crate::{escape_cell, is_single_line_non_empty, is_valid_id, is_valid_url, number};
+use serde::Deserialize;
+use std::collections::{HashMap, HashSet};
+use std::fmt::Write as _;
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Regional {
+    #[serde(default)]
+    pub hub: Vec<RegionalHub>,
+    #[serde(default)]
+    pub case_study: Vec<RegionalCaseStudy>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RegionalHub {
+    pub id: String,
+    pub city: String,
+    pub name: String,
+    pub source_water: String,
+    pub communities_served: u32,
+    pub avg_demand_mgd: f64,
+    pub peak_demand_mgd: f64,
+    pub design_capacity_mgd: f64,
+    pub max_capacity_mgd: f64,
+    pub anchor_project: String,
+    pub source: String,
+    pub note: String,
+}
+
+impl RegionalHub {
+    /// Spare average-day capacity (MGD) available under firm design rating.
+    pub fn avg_headroom_mgd(&self) -> f64 {
+        (self.design_capacity_mgd - self.avg_demand_mgd).max(0.0)
+    }
+
+    /// Spare peak-day capacity (MGD) available up to structural maximum.
+    pub fn max_peak_headroom_mgd(&self) -> f64 {
+        (self.max_capacity_mgd - self.peak_demand_mgd).max(0.0)
+    }
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RegionalCaseStudy {
+    pub id: String,
+    pub title: String,
+    pub corridor: String,
+    pub cities: Vec<String>,
+    #[serde(default)]
+    pub standalone_projects: Vec<String>,
+    pub study_year: u16,
+    pub standalone_label: String,
+    pub standalone_estimate_million_low: Option<f64>,
+    pub standalone_estimate_million_high: Option<f64>,
+    pub regional_label: String,
+    pub regional_estimate_million_low: Option<f64>,
+    pub regional_estimate_million_high: Option<f64>,
+    pub outcome: String,
+    pub why_outcome: String,
+    pub cortenforge_hook: String,
+    pub source: String,
+}
+
+/// Live cost rollup comparing core regional hubs against tracked standalone suburban plants.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ScaleRollup {
+    pub hub_pop: u64,
+    pub hub_capex_low: f64,
+    pub hub_capex_high: f64,
+    pub suburb_pop: u64,
+    pub suburb_capex_low: f64,
+    pub suburb_capex_high: f64,
+    pub suburb_project_count: usize,
+    pub east_metro_3m_pop: u64,
+    pub east_metro_3m_capex_low: f64,
+    pub east_metro_3m_capex_high: f64,
+}
+
+impl ScaleRollup {
+    pub fn hub_per_resident(&self) -> (f64, f64) {
+        if self.hub_pop == 0 {
+            return (0.0, 0.0);
+        }
+        (
+            (self.hub_capex_low * 1_000_000.0 / self.hub_pop as f64).round(),
+            (self.hub_capex_high * 1_000_000.0 / self.hub_pop as f64).round(),
+        )
+    }
+
+    pub fn suburb_per_resident(&self) -> (f64, f64) {
+        if self.suburb_pop == 0 {
+            return (0.0, 0.0);
+        }
+        (
+            (self.suburb_capex_low * 1_000_000.0 / self.suburb_pop as f64).round(),
+            (self.suburb_capex_high * 1_000_000.0 / self.suburb_pop as f64).round(),
+        )
+    }
+
+    pub fn east_metro_3m_per_resident(&self) -> (f64, f64) {
+        if self.east_metro_3m_pop == 0 {
+            return (0.0, 0.0);
+        }
+        (
+            (self.east_metro_3m_capex_low * 1_000_000.0 / self.east_metro_3m_pop as f64).round(),
+            (self.east_metro_3m_capex_high * 1_000_000.0 / self.east_metro_3m_pop as f64).round(),
+        )
+    }
+}
+
+impl Regional {
+    pub fn parse(text: &str) -> Result<Self, toml::de::Error> {
+        toml::from_str(text)
+    }
+
+    /// Compute live tracked capital rollups directly from `cities` and `fixes` so no
+    /// comparison total can drift from `data/fixes.toml`.
+    pub fn scale_rollup(&self, cities: &[CityReport], fixes: &Fixes) -> ScaleRollup {
+        let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
+        let proj_map: HashMap<&str, &Project> = fixes.project.iter().map(|p| (p.id.as_str(), p)).collect();
+
+        let mut hub_city_ids = HashSet::new();
+        let mut hub_pop = 0u64;
+        let mut hub_capex_low = 0.0;
+        let mut hub_capex_high = 0.0;
+        for h in &self.hub {
+            if hub_city_ids.insert(h.city.as_str()) {
+                if let Some(c) = city_map.get(h.city.as_str()) {
+                    hub_pop += c.population;
+                }
+            }
+            if let Some(p) = proj_map.get(h.anchor_project.as_str()) {
+                hub_capex_low += p.cost_million_low;
+                hub_capex_high += p.cost_million_high;
+            }
+        }
+
+        let mut suburb_proj_ids = HashSet::new();
+        let mut suburb_city_ids = HashSet::new();
+        let mut suburb_capex_low = 0.0;
+        let mut suburb_capex_high = 0.0;
+        for cs in &self.case_study {
+            for pid in &cs.standalone_projects {
+                if suburb_proj_ids.insert(pid.as_str()) {
+                    if let Some(p) = proj_map.get(pid.as_str()) {
+                        suburb_capex_low += p.cost_million_low;
+                        suburb_capex_high += p.cost_million_high;
+                        suburb_city_ids.insert(p.city.as_str());
+                    }
+                }
+            }
+        }
+        let suburb_pop: u64 = suburb_city_ids
+            .iter()
+            .filter_map(|cid| city_map.get(cid).map(|c| c.population))
+            .sum();
+
+        let (mut em_pop, mut em_lo, mut em_hi) = (0u64, 0.0, 0.0);
+        if let Some(em) = self.case_study.iter().find(|cs| cs.id == "east_metro_3m_plume") {
+            let mut em_cities = HashSet::new();
+            for pid in &em.standalone_projects {
+                if let Some(p) = proj_map.get(pid.as_str()) {
+                    em_lo += p.cost_million_low;
+                    em_hi += p.cost_million_high;
+                    if em_cities.insert(p.city.as_str()) {
+                        if let Some(c) = city_map.get(p.city.as_str()) {
+                            em_pop += c.population;
+                        }
+                    }
+                }
+            }
+        }
+
+        ScaleRollup {
+            hub_pop,
+            hub_capex_low,
+            hub_capex_high,
+            suburb_pop,
+            suburb_capex_low,
+            suburb_capex_high,
+            suburb_project_count: suburb_proj_ids.len(),
+            east_metro_3m_pop: em_pop,
+            east_metro_3m_capex_low: em_lo,
+            east_metro_3m_capex_high: em_hi,
+        }
+    }
+
+    /// Compute the live tracked standalone project spend for a single case study.
+    pub fn tracked_standalone_millions(&self, cs: &RegionalCaseStudy, fixes: &Fixes) -> Option<(f64, f64)> {
+        if cs.standalone_projects.is_empty() {
+            return None;
+        }
+        let proj_map: HashMap<&str, &Project> = fixes.project.iter().map(|p| (p.id.as_str(), p)).collect();
+        let mut lo = 0.0;
+        let mut hi = 0.0;
+        let mut found = false;
+        for pid in &cs.standalone_projects {
+            if let Some(p) = proj_map.get(pid.as_str()) {
+                lo += p.cost_million_low;
+                hi += p.cost_million_high;
+                found = true;
+            }
+        }
+        found.then_some((lo, hi))
+    }
+
+    /// Validate `data/regional.toml` against `cities` and `fixes`. Empty means clean.
+    pub fn check(&self, cities: &[CityReport], fixes: &Fixes) -> Vec<String> {
+        let mut problems = Vec::new();
+        if self.hub.is_empty() {
+            problems.push("regional: no [[hub]] entries".into());
+        }
+        if self.case_study.is_empty() {
+            problems.push("regional: no [[case_study]] entries".into());
+        }
+
+        let city_ids: HashSet<&str> = cities.iter().map(|c| c.id.as_str()).collect();
+        let proj_ids: HashSet<&str> = fixes.project.iter().map(|p| p.id.as_str()).collect();
+
+        let mut seen_hubs = HashSet::new();
+        for h in &self.hub {
+            let label = if h.id.trim().is_empty() { "<empty>" } else { h.id.as_str() };
+            if !is_valid_id(&h.id) {
+                problems.push(format!("hub.{label}: id must be lowercase letters, digits and underscores"));
+            } else if !seen_hubs.insert(h.id.as_str()) {
+                problems.push(format!("hub.{}: id used twice", h.id));
+            }
+            if !city_ids.contains(h.city.as_str()) {
+                problems.push(format!("hub.{label}: unknown city id '{}'", h.city));
+            }
+            if !is_single_line_non_empty(&h.name) {
+                problems.push(format!("hub.{label}: name must be a non-empty single line"));
+            }
+            if !is_single_line_non_empty(&h.source_water) {
+                problems.push(format!("hub.{label}: source_water must be a non-empty single line"));
+            }
+            if h.communities_served == 0 {
+                problems.push(format!("hub.{label}: communities_served must be > 0"));
+            }
+            if !h.avg_demand_mgd.is_finite()
+                || !h.peak_demand_mgd.is_finite()
+                || !h.design_capacity_mgd.is_finite()
+                || !h.max_capacity_mgd.is_finite()
+                || h.avg_demand_mgd <= 0.0
+                || h.peak_demand_mgd < h.avg_demand_mgd
+                || h.design_capacity_mgd <= 0.0
+                || h.max_capacity_mgd < h.design_capacity_mgd
+            {
+                problems.push(format!("hub.{label}: MGD demand and capacity values must be positive and ordered"));
+            }
+            if !proj_ids.contains(h.anchor_project.as_str()) {
+                problems.push(format!("hub.{label}: unknown anchor_project '{}'", h.anchor_project));
+            }
+            if !is_valid_url(&h.source) {
+                problems.push(format!("hub.{label}: source must be an http:// or https:// link with no spaces"));
+            }
+            if h.note.trim().is_empty() {
+                problems.push(format!("hub.{label}: note cannot be blank"));
+            }
+        }
+
+        let mut seen_cs = HashSet::new();
+        for cs in &self.case_study {
+            let label = if cs.id.trim().is_empty() { "<empty>" } else { cs.id.as_str() };
+            if !is_valid_id(&cs.id) {
+                problems.push(format!("case_study.{label}: id must be lowercase letters, digits and underscores"));
+            } else if !seen_cs.insert(cs.id.as_str()) {
+                problems.push(format!("case_study.{}: id used twice", cs.id));
+            }
+            if !is_single_line_non_empty(&cs.title) {
+                problems.push(format!("case_study.{label}: title must be a non-empty single line"));
+            }
+            if !is_single_line_non_empty(&cs.corridor) {
+                problems.push(format!("case_study.{label}: corridor must be a non-empty single line"));
+            }
+            if cs.cities.is_empty() {
+                problems.push(format!("case_study.{label}: cities cannot be empty"));
+            }
+            for cid in &cs.cities {
+                if !city_ids.contains(cid.as_str()) {
+                    problems.push(format!("case_study.{label}: unknown city id '{cid}'"));
+                }
+            }
+            for pid in &cs.standalone_projects {
+                if !proj_ids.contains(pid.as_str()) {
+                    problems.push(format!("case_study.{label}: unknown standalone project id '{pid}'"));
+                }
+            }
+            if !(2000..=2100).contains(&cs.study_year) {
+                problems.push(format!("case_study.{label}: study_year {} looks wrong", cs.study_year));
+            }
+            if !is_single_line_non_empty(&cs.standalone_label) {
+                problems.push(format!("case_study.{label}: standalone_label must be a non-empty single line"));
+            }
+            if !is_single_line_non_empty(&cs.regional_label) {
+                problems.push(format!("case_study.{label}: regional_label must be a non-empty single line"));
+            }
+            check_opt_range(
+                &mut problems,
+                label,
+                "standalone_estimate_million",
+                cs.standalone_estimate_million_low,
+                cs.standalone_estimate_million_high,
+            );
+            check_opt_range(
+                &mut problems,
+                label,
+                "regional_estimate_million",
+                cs.regional_estimate_million_low,
+                cs.regional_estimate_million_high,
+            );
+            if !is_single_line_non_empty(&cs.outcome) {
+                problems.push(format!("case_study.{label}: outcome must be a non-empty single line"));
+            }
+            if cs.why_outcome.trim().is_empty() {
+                problems.push(format!("case_study.{label}: why_outcome cannot be blank"));
+            }
+            if cs.cortenforge_hook.trim().is_empty() {
+                problems.push(format!("case_study.{label}: cortenforge_hook cannot be blank"));
+            }
+            if !is_valid_url(&cs.source) {
+                problems.push(format!("case_study.{label}: source must be an http:// or https:// link with no spaces"));
+            }
+        }
+
+        problems
+    }
+}
+
+fn check_opt_range(problems: &mut Vec<String>, label: &str, field: &str, lo: Option<f64>, hi: Option<f64>) {
+    match (lo, hi) {
+        (None, None) => {}
+        (Some(a), Some(b)) if a.is_finite() && b.is_finite() && a > 0.0 && a <= b => {}
+        _ => problems.push(format!("case_study.{label}: {field}_low..high must both be set (positive, ordered) or both omitted")),
+    }
+}
+
+/// Write `docs/REGIONAL.md`: core hubs, standalone vs. regionalization economics, and CortenForge hooks.
+pub fn regional_report(regional: &Regional, cities: &[CityReport], fixes: &Fixes) -> String {
+    let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
+    let proj_map: HashMap<&str, &Project> = fixes.project.iter().map(|p| (p.id.as_str(), p)).collect();
+    let rollup = regional.scale_rollup(cities, fixes);
+    let (hub_lo, hub_hi) = rollup.hub_per_resident();
+    let (sub_lo, sub_hi) = rollup.suburb_per_resident();
+    let (em_lo, em_hi) = rollup.east_metro_3m_per_resident();
+
+    let mut out = String::new();
+    out.push_str("# Twin Cities & East Metro: regionalization vs. standalone plants\n\n");
+    out.push_str("Written by `cargo run -- report` from `data/regional.toml`, `data/fixes.toml` and `data/cities/*.toml`. Do not edit by hand.\n\n");
+    out.push_str("Twin Cities core river utilities (St. Paul Regional Water Services and Minneapolis Water Works) deliver large-scale plant economics while surrounding groundwater suburbs spend billions building isolated single-hazard plants. This page compiles real Minnesota regionalization vs. standalone engineering studies and sets up the physical modeling questions for CortenForge.\n\n");
+
+    let _ = writeln!(
+        out,
+        "**Scale reality check:** Core river hubs average **${}/person** ({} across ~{} residents) vs. **${}/person** across {} tracked standalone suburban treatment projects ({} across ~{} residents). In the East Metro 3M plume alone, tracked standalone bids now total **{}** (**${}/person** across ~{} residents) — roughly double the 2021 conceptual estimate.\n",
+        format_range(hub_lo, hub_hi),
+        format_millions(rollup.hub_capex_low, rollup.hub_capex_high),
+        number(rollup.hub_pop as f64),
+        format_range(sub_lo, sub_hi),
+        rollup.suburb_project_count,
+        format_millions(rollup.suburb_capex_low, rollup.suburb_capex_high),
+        number(rollup.suburb_pop as f64),
+        format_millions(rollup.east_metro_3m_capex_low, rollup.east_metro_3m_capex_high),
+        format_range(em_lo, em_hi),
+        number(rollup.east_metro_3m_pop as f64),
+    );
+
+    out.push_str("## Core regional surface-water hubs\n\n");
+    out.push_str("| Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |\n");
+    out.push_str("|---|---|---|---|---|---|\n");
+    for h in &regional.hub {
+        let anchor = proj_map
+            .get(h.anchor_project.as_str())
+            .and_then(|p| {
+                city_map.get(h.city.as_str()).map(|c| {
+                    let per = (p.cost_million_low * 1_000_000.0 / c.population as f64).round();
+                    format!(
+                        "{} (${}/person)",
+                        format_millions(p.cost_million_low, p.cost_million_high),
+                        number(per)
+                    )
+                })
+            })
+            .unwrap_or_else(|| "—".into());
+        let _ = writeln!(
+            out,
+            "| {} | {} | {} / {} MGD | {} / {} MGD | **{} MGD** | {} |",
+            escape_cell(&h.name),
+            h.communities_served,
+            concentration(h.avg_demand_mgd),
+            concentration(h.peak_demand_mgd),
+            concentration(h.design_capacity_mgd),
+            concentration(h.max_capacity_mgd),
+            concentration(h.avg_headroom_mgd()),
+            escape_cell(&anchor),
+        );
+    }
+
+    out.push_str("\n## Standalone vs. regional engineering comparisons\n");
+    for cs in &regional.case_study {
+        let _ = writeln!(out, "\n### {} ({})\n", cs.title, cs.study_year);
+        let city_names: Vec<&str> = cs
+            .cities
+            .iter()
+            .filter_map(|id| city_map.get(id.as_str()).map(|c| c.name.as_str()))
+            .collect();
+        let _ = writeln!(out, "- **Corridor:** {} · **Cities:** {}", cs.corridor, city_names.join(", "));
+        let standalone_est = match (cs.standalone_estimate_million_low, cs.standalone_estimate_million_high) {
+            (Some(lo), Some(hi)) => format!(" ({})", format_millions(lo, hi)),
+            _ => String::new(),
+        };
+        let _ = writeln!(out, "- **Standalone path:** {}{standalone_est}", cs.standalone_label);
+        if let Some((lo, hi)) = regional.tracked_standalone_millions(cs, fixes) {
+            let _ = writeln!(
+                out,
+                "- **Tracked standalone projects in `data/fixes.toml`:** {}",
+                format_millions(lo, hi)
+            );
+        }
+        let regional_est = match (cs.regional_estimate_million_low, cs.regional_estimate_million_high) {
+            (Some(lo), Some(hi)) => format!(" ({})", format_millions(lo, hi)),
+            _ => " (cost not publicly released yet)".into(),
+        };
+        let _ = writeln!(out, "- **Regional path:** {}{regional_est}", cs.regional_label);
+        let _ = writeln!(out, "- **Outcome:** {}", cs.outcome);
+        let _ = writeln!(out, "- **Why:** {}", cs.why_outcome);
+        let _ = writeln!(out, "- **Next engineering question (CortenForge):** {}", cs.cortenforge_hook);
+        let _ = writeln!(out, "- [source]({})", cs.source);
+    }
+
+    out.push_str("\n## Hub notes and sources\n");
+    for h in &regional.hub {
+        let _ = writeln!(out, "\n**{}** (`{}`)", h.name, h.id);
+        let _ = writeln!(out, "  - Source water: {}", h.source_water);
+        let _ = writeln!(out, "  - {} [source]({})", h.note, h.source);
+    }
+
+    out
+}

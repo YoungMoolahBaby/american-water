@@ -1,5 +1,6 @@
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
+use mnwater::regional::{regional_report, Regional};
 use mnwater::site::build_site;
 use mnwater::standards::{concentration, standards_report, CityReport, CityStatus, GapKind, Standards};
 use mnwater::{normalize_newlines, number, report, BubbleKind, Scorecard, Status};
@@ -701,6 +702,78 @@ value = 3.0
         .any(|p| p.contains("unknown benchmark id")));
 }
 
+fn shipped_regional() -> Regional {
+    let text = std::fs::read_to_string(repo_root().join("data").join("regional.toml")).unwrap();
+    Regional::parse(&text).unwrap()
+}
+
+#[test]
+fn shipped_regional_has_no_problems_and_matches_doc() {
+    let cities = shipped_cities();
+    let fixes = shipped_fixes();
+    let regional = shipped_regional();
+    assert_eq!(regional.check(&cities, &fixes), Vec::<String>::new());
+
+    let rollup = regional.scale_rollup(&cities, &fixes);
+    let (hub_lo, _) = rollup.hub_per_resident();
+    let (sub_lo, _) = rollup.suburb_per_resident();
+    assert!(hub_lo > 0.0 && hub_lo < 500.0, "expected core hub $/person < $500, got {hub_lo}");
+    assert!(sub_lo > hub_lo * 4.0, "expected standalone suburb $/person > 4x core hubs, got {sub_lo} vs {hub_lo}");
+    assert!(rollup.east_metro_3m_capex_low > 500.0, "expected East Metro 3M bids > $500M");
+
+    let generated = regional_report(&regional, &cities, &fixes);
+    let committed = std::fs::read_to_string(repo_root().join("docs").join("REGIONAL.md")).unwrap();
+    assert_eq!(
+        normalize_newlines(&committed),
+        normalize_newlines(&generated),
+        "docs/REGIONAL.md is out of date; run `cargo run -- report`"
+    );
+}
+
+#[test]
+fn regional_check_catches_unknown_city_and_project_refs() {
+    let cities = shipped_cities();
+    let fixes = shipped_fixes();
+    let bad = r#"
+[[hub]]
+id = "bad_hub"
+city = "atlantis"
+name = "Bad Hub"
+source_water = "Ocean"
+communities_served = 0
+avg_demand_mgd = 50.0
+peak_demand_mgd = 30.0
+design_capacity_mgd = 40.0
+max_capacity_mgd = 20.0
+anchor_project = "missing_proj"
+source = "not-a-url"
+note = ""
+
+[[case_study]]
+id = "bad_cs"
+title = "Bad"
+corridor = "Nowhere"
+cities = ["atlantis"]
+standalone_projects = ["missing_proj"]
+study_year = 2026
+standalone_label = "a"
+standalone_estimate_million_low = 20.0
+standalone_estimate_million_high = 10.0
+regional_label = "b"
+outcome = "c"
+why_outcome = ""
+cortenforge_hook = ""
+source = "bad-url"
+"#;
+    let parsed = Regional::parse(bad).unwrap();
+    let problems = parsed.check(&cities, &fixes);
+    assert!(problems.iter().any(|p| p.contains("unknown city id 'atlantis'")));
+    assert!(problems.iter().any(|p| p.contains("unknown anchor_project 'missing_proj'")));
+    assert!(problems.iter().any(|p| p.contains("unknown standalone project id 'missing_proj'")));
+    assert!(problems.iter().any(|p| p.contains("standalone_estimate_million_low..high")));
+    assert!(problems.iter().any(|p| p.contains("cortenforge_hook cannot be blank")));
+}
+
 #[test]
 fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     let card = shipped();
@@ -708,8 +781,9 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     let cities = shipped_cities();
     let fixes = shipped_fixes();
     let gov = shipped_governance();
+    let regional = shipped_regional();
 
-    let bundle = build_site(&card, &standards, &cities, &fixes, &gov);
+    let bundle = build_site(&card, &standards, &cities, &fixes, &gov, Some(&regional));
     for view in ["view-scorecard", "view-tap", "view-fixes", "view-governance"] {
         assert!(bundle.index_html.contains(view), "missing view {view}");
     }
@@ -727,6 +801,9 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     }
     for gb in &standards.global_benchmark {
         assert!(bundle.index_html.contains(&gb.id), "missing global tap benchmark {}", gb.id);
+    }
+    for cs in &regional.case_study {
+        assert!(bundle.index_html.contains(&cs.id), "missing regional case study {}", cs.id);
     }
 
     let site_dir = repo_root().join("site");

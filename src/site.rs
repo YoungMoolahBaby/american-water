@@ -16,6 +16,7 @@ use crate::governance::{
     format_millions_range, format_stream_amount, FundingCadence, FundingMechanism, FundingScope,
     Governance,
 };
+use crate::regional::Regional;
 use crate::standards::{
     city_reading_cell, concentration, CityReport, CityStatus, GapKind, Standard, Standards,
 };
@@ -851,7 +852,169 @@ fn render_tap_section(standards: &Standards, cities: &[CityReport], fixes: &Fixe
     out
 }
 
-fn render_fixes_section(fixes: &Fixes, standards: &Standards, cities: &[CityReport]) -> String {
+fn render_regional_block(regional: &Regional, cities: &[CityReport], fixes: &Fixes) -> String {
+    let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
+    let proj_map: HashMap<&str, &crate::fixes::Project> =
+        fixes.project.iter().map(|p| (p.id.as_str(), p)).collect();
+    let rollup = regional.scale_rollup(cities, fixes);
+    let (hub_lo, hub_hi) = rollup.hub_per_resident();
+    let (sub_lo, sub_hi) = rollup.suburb_per_resident();
+    let (em_lo, em_hi) = rollup.east_metro_3m_per_resident();
+    let total_headroom: f64 = regional.hub.iter().map(|h| h.avg_headroom_mgd()).sum();
+
+    let mut out = String::new();
+    out.push_str("<div class=\"section-head\"><h2 class=\"section-h2\">East Metro Regionalization vs. Standalone Plants</h2><p class=\"card-desc\">Real Minnesota feasibility studies and live project totals comparing St. Paul / Minneapolis core river hubs against isolated suburban groundwater plants — framing the physical modeling questions for CortenForge.</p></div>\n");
+
+    let _ = write!(
+        out,
+        r#"<div class="reg-kpi-grid">
+  <article class="kpi-card">
+    <div class="kpi-label">Core river hubs (St. Paul + Minneapolis)</div>
+    <div class="kpi-big mono txt-pass">${}/person</div>
+    <div class="kpi-foot">{} across ~{} residents · <strong>{} MGD</strong> combined average-day firm headroom</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">Tracked standalone suburb plants ({})</div>
+    <div class="kpi-big mono txt-fail">${}/person</div>
+    <div class="kpi-foot">{} across ~{} residents building isolated groundwater plants</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">East Metro 3M plume standalone surge</div>
+    <div class="kpi-big mono txt-fail">{}</div>
+    <div class="kpi-foot">${}/person across ~{} residents vs. $302.5M 2021 conceptual estimate ($299.1M rejected SPRWS Option 3)</div>
+  </article>
+</div>
+"#,
+        esc(&format_range(hub_lo, hub_hi)),
+        esc(&format_millions(rollup.hub_capex_low, rollup.hub_capex_high)),
+        esc(&number(rollup.hub_pop as f64)),
+        esc(&concentration(total_headroom)),
+        rollup.suburb_project_count,
+        esc(&format_range(sub_lo, sub_hi)),
+        esc(&format_millions(rollup.suburb_capex_low, rollup.suburb_capex_high)),
+        esc(&number(rollup.suburb_pop as f64)),
+        esc(&format_millions(
+            rollup.east_metro_3m_capex_low,
+            rollup.east_metro_3m_capex_high
+        )),
+        esc(&format_range(em_lo, em_hi)),
+        esc(&number(rollup.east_metro_3m_pop as f64)),
+    );
+
+    // Core Regional Hubs Table
+    out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Core Regional Surface-Water Hubs</h3><p class=\"card-desc\">Existing Mississippi River treatment capacity sitting directly beside suburban groundwater utilities.</p></div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Hub</th><th class=\"num\">Communities</th><th class=\"num\">Avg / Peak Demand</th><th class=\"num\">Firm / Max Capacity</th><th class=\"num\">Avg Headroom</th><th class=\"num\">Anchor Plant</th></tr></thead><tbody>\n");
+    for h in &regional.hub {
+        let anchor_html = proj_map
+            .get(h.anchor_project.as_str())
+            .and_then(|p| {
+                city_map.get(h.city.as_str()).map(|c| {
+                    let per = (p.cost_million_low * 1_000_000.0 / c.population as f64).round();
+                    format!(
+                        "{} (${}/person)",
+                        format_millions(p.cost_million_low, p.cost_million_high),
+                        number(per)
+                    )
+                })
+            })
+            .unwrap_or_else(|| "—".into());
+        let _ = writeln!(
+            out,
+            "<tr class=\"expand-row\" data-hub-row=\"{}\" tabindex=\"0\" aria-expanded=\"false\"><td><span class=\"chev\" aria-hidden=\"true\">&#9656;</span><strong>{}</strong><div class=\"small muted\" style=\"padding-left:1.1rem\">{}</div></td><td class=\"num mono\">{}</td><td class=\"num mono\">{} / {} MGD</td><td class=\"num mono\">{} / {} MGD</td><td class=\"num\"><span class=\"pill pill-pass mono\">+{} MGD</span></td><td class=\"num mono\">{}</td></tr>",
+            esc(&h.id),
+            esc(&h.name),
+            esc(&h.source_water),
+            h.communities_served,
+            esc(&concentration(h.avg_demand_mgd)),
+            esc(&concentration(h.peak_demand_mgd)),
+            esc(&concentration(h.design_capacity_mgd)),
+            esc(&concentration(h.max_capacity_mgd)),
+            esc(&concentration(h.avg_headroom_mgd())),
+            esc(&anchor_html),
+        );
+        let _ = writeln!(
+            out,
+            "<tr class=\"detail-row\" data-hub-detail=\"{}\" hidden><td colspan=\"6\"><div class=\"detail-box\"><p class=\"detail-lead\">{}</p><div class=\"proof-src\">{}</div></div></td></tr>",
+            esc(&h.id),
+            esc(&h.note),
+            source_pill(&h.source),
+        );
+    }
+    out.push_str("</tbody></table></div></div>\n");
+
+    // 4 Real Regionalization Case Studies
+    out.push_str("<div class=\"seam-grid\">\n");
+    for (idx, cs) in regional.case_study.iter().enumerate() {
+        let _ = writeln!(
+            out,
+            "<article class=\"card seam-card\" data-case-study=\"{}\"><div class=\"seam-top\"><span class=\"seam-num mono\">{:02}</span><div><h3 class=\"seam-title\">{}</h3><div class=\"small muted\">{} · Study year {}</div></div></div>",
+            esc(&cs.id),
+            idx + 1,
+            esc(&cs.title),
+            esc(&cs.corridor),
+            cs.study_year,
+        );
+        let st_est = match (cs.standalone_estimate_million_low, cs.standalone_estimate_million_high) {
+            (Some(lo), Some(hi)) => format!(" · <strong class=\"mono\">{}</strong>", esc(&format_millions(lo, hi))),
+            _ => String::new(),
+        };
+        let tracked = regional
+            .tracked_standalone_millions(cs, fixes)
+            .map(|(lo, hi)| {
+                format!(
+                    " <span class=\"src-tag mono\">tracked bids: {}</span>",
+                    esc(&format_millions(lo, hi))
+                )
+            })
+            .unwrap_or_default();
+        let reg_est = match (cs.regional_estimate_million_low, cs.regional_estimate_million_high) {
+            (Some(lo), Some(hi)) => format!(" · <strong class=\"mono\">{}</strong>", esc(&format_millions(lo, hi))),
+            _ => " <span class=\"muted\">(cost not public yet)</span>".into(),
+        };
+        let _ = writeln!(
+            out,
+            "<div class=\"seam-row seam-drop\"><strong>Standalone path:</strong> {}{st_est}{tracked}</div>",
+            esc(&cs.standalone_label),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"seam-row seam-bench\"><strong>Regional path:</strong> {}{reg_est}</div>",
+            esc(&cs.regional_label),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"small\"><strong>Outcome:</strong> {} — {}</div>",
+            esc(&cs.outcome),
+            esc(&cs.why_outcome),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"seam-row seam-lever\"><strong>CortenForge engineering question:</strong> {}</div>",
+            esc(&cs.cortenforge_hook),
+        );
+        out.push_str("<div class=\"seam-foot\"><div class=\"tag-list\"><span class=\"muted small\">Cities:</span>");
+        for cid in &cs.cities {
+            if let Some(c) = city_map.get(cid.as_str()) {
+                let _ = write!(
+                    out,
+                    "<a class=\"jump-chip\" href=\"#tap/{}\" data-jump-city=\"{}\">{}</a>",
+                    esc(&c.id),
+                    esc(&c.id),
+                    esc(&c.name)
+                );
+            }
+        }
+        let _ = writeln!(out, "</div>{}</div></article>", source_pill(&cs.source));
+    }
+    out.push_str("</div>\n");
+    out
+}
+
+fn render_fixes_section(
+    fixes: &Fixes,
+    standards: &Standards,
+    cities: &[CityReport],
+    regional: Option<&Regional>,
+) -> String {
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
     let mut projects_ranked: Vec<(&crate::fixes::Project, &CityReport, f64, f64)> = fixes
         .project
@@ -871,6 +1034,10 @@ fn render_fixes_section(fixes: &Fixes, standards: &Standards, cities: &[CityRepo
 
     let mut out = String::new();
     out.push_str("<section id=\"view-fixes\" class=\"view-panel\" data-view=\"fixes\" hidden>\n");
+
+    if let Some(reg) = regional {
+        out.push_str(&render_regional_block(reg, cities, fixes));
+    }
 
     // Visual Economies-of-Scale Cost-per-Resident Bar Chart
     out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h2 class=\"section-h2\" style=\"margin:0\">Real Minnesota Capital Costs per Resident</h2><p class=\"card-desc\">Small and mid-size groundwater cities pay far more per resident for single-hazard plants than St. Paul's regional system. Click any bar for funding and source details.</p></div></div>\n<div class=\"bar-chart\">\n");
@@ -1281,6 +1448,7 @@ pub fn build_site(
     cities: &[CityReport],
     fixes: &Fixes,
     governance: &Governance,
+    regional: Option<&Regional>,
 ) -> SiteBundle {
     let mut html = String::new();
     let _ = write!(
@@ -1314,7 +1482,7 @@ pub fn build_site(
       <div class="container nav-inner" role="tablist">
         <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-nav="scorecard">Scorecard <span class="tab-count mono">{}</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">{} cities</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Costs <span class="tab-count mono">{}</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">{}</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">{} seams</span></button>
       </div>
     </nav>
@@ -1335,7 +1503,7 @@ pub fn build_site(
 
     html.push_str(&render_scorecard_section(scorecard, fixes, cities, governance));
     html.push_str(&render_tap_section(standards, cities, fixes));
-    html.push_str(&render_fixes_section(fixes, standards, cities));
+    html.push_str(&render_fixes_section(fixes, standards, cities, regional));
     html.push_str(&render_governance_section(governance, scorecard, standards, cities, fixes));
 
     html.push_str(
@@ -1532,6 +1700,12 @@ code {
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+.reg-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.8rem;
   margin-bottom: 0.9rem;
 }
@@ -2152,7 +2326,7 @@ code {
 /* Responsive */
 @media (max-width: 960px) {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plan-grid, .fix-grid, .seam-grid, .quarantine-grid { grid-template-columns: 1fr; }
+  .reg-kpi-grid, .plan-grid, .fix-grid, .seam-grid, .quarantine-grid { grid-template-columns: 1fr; }
   .bar-summary { grid-template-columns: 1fr; gap: 0.35rem; }
   .bar-val { text-align: left; }
 }

@@ -4,6 +4,7 @@
 
 pub mod fixes;
 pub mod governance;
+pub mod regional;
 pub mod site;
 pub mod standards;
 
