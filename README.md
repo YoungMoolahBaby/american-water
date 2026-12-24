@@ -29,11 +29,12 @@ co-design models), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 - `data/regional.toml` compares core Twin Cities river hubs (St. Paul McCarrons
   and Minneapolis Columbia Heights) against tracked standalone suburban plants
   and real Minnesota regionalization studies.
-- `models/interconnect`, `models/east_metro`, and `models/northeast_metro` are
-  isolated Cargo workspace members using `cortenforge 0.10.0` (`sim` feature)
-  for Goodhart-gated hydraulic, aquifer-recovery, and 20-year lifecycle NPV
-  co-design, exporting verified snapshots to `data/*_model.toml` so the root
-  `mnwater` crate stays lightweight (`serde` + `toml` only).
+- `models/interconnect`, `models/east_metro`, `models/northeast_metro`, and
+  `models/joint_powers` are isolated Cargo workspace members using
+  `cortenforge 0.10.0` (`sim` feature) for Goodhart-gated hydraulic,
+  aquifer-recovery, hybrid RO/GAC brine-minimization, and 20-year lifecycle
+  NPV co-design, exporting verified snapshots to `data/*_model.toml` so the
+  root `mnwater` crate stays lightweight (`serde` + `toml` only).
 - `data/governance.toml` maps Minnesota's agencies vs. global benchmarks,
   separates grants from loans and watershed money from pipes/plants, and ties
   each structural seam to real cities and concrete Minnesota policy levers.
@@ -48,7 +49,7 @@ co-design models), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
   files are out of date.
 - `cargo run -- audit` lists remaining weak spots in the data (unmeasured rows,
   missing targets, low confidence, Wikipedia sources, missing benchmarks).
-- `cargo test --workspace` runs all 51 tests (33 root + 8 interconnect + 5 east_metro + 5 northeast_metro).
+- `cargo test --workspace` runs all 56 tests (33 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers).
 
 To change any figure, edit the TOML file and run `report` and `site`. Never
 edit `docs/*.md` or `site/*` by hand.
@@ -86,7 +87,7 @@ edit `docs/*.md` or `site/*` by hand.
 
 ## Next
 
-1. Extend the Goodhart-gated CortenForge models to the Northeast Metro / White
-   Bear Lake aquifer-drawdown corridor (Lino Lakes, White Bear Lake, SPRWS
-   Vadnais chain) and evaluate interactive client-side WASM once multi-city
-   coalition toggling warrants it.
+1. Phase 2: Model St. Paul / SPRWS's own engineering pathway to global
+   best-in-class (remaining ~17,000 lead lines, Dutch-style low-DBP biofiltration
+   at McCarrons, <= 6.5% leaks), followed by Phase 3 (interactive client-side
+   WASM coalition explorer) and Phase 4 (Twin Cities Regional Water Blueprint).

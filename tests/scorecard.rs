@@ -1,7 +1,8 @@
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
 use mnwater::regional::{
-    regional_report, EastMetroModel, InterconnectModel, NortheastMetroModel, Regional,
+    regional_report, EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel,
+    Regional,
 };
 use mnwater::site::build_site;
 use mnwater::standards::{concentration, standards_report, CityReport, CityStatus, GapKind, Standards};
@@ -729,6 +730,12 @@ fn shipped_northeast_metro_model() -> NortheastMetroModel {
     NortheastMetroModel::parse(&text).unwrap()
 }
 
+fn shipped_joint_powers_model() -> JointPowersModel {
+    let text =
+        std::fs::read_to_string(repo_root().join("data").join("joint_powers_model.toml")).unwrap();
+    JointPowersModel::parse(&text).unwrap()
+}
+
 #[test]
 fn shipped_regional_has_no_problems_and_matches_doc() {
     let cities = shipped_cities();
@@ -737,10 +744,12 @@ fn shipped_regional_has_no_problems_and_matches_doc() {
     let model = shipped_interconnect_model();
     let east_metro = shipped_east_metro_model();
     let northeast_metro = shipped_northeast_metro_model();
+    let joint_powers = shipped_joint_powers_model();
     assert_eq!(regional.check(&cities, &fixes), Vec::<String>::new());
     assert_eq!(model.check(&regional), Vec::<String>::new());
     assert_eq!(east_metro.check(&regional), Vec::<String>::new());
     assert_eq!(northeast_metro.check(&regional), Vec::<String>::new());
+    assert_eq!(joint_powers.check(&regional), Vec::<String>::new());
 
     let rollup = regional.scale_rollup(&cities, &fixes);
     let (hub_lo, _) = rollup.hub_per_resident();
@@ -756,10 +765,12 @@ fn shipped_regional_has_no_problems_and_matches_doc() {
         Some(&model),
         Some(&east_metro),
         Some(&northeast_metro),
+        Some(&joint_powers),
     );
     assert!(generated.contains("CortenForge Goodhart-gated physical model"));
     assert!(generated.contains("East Metro 3M Backbone"));
     assert!(generated.contains("Northeast Metro / White Bear Lake"));
+    assert!(generated.contains("Non-Settlement Joint-Powers & Brine Minimization"));
     let committed = std::fs::read_to_string(repo_root().join("docs").join("REGIONAL.md")).unwrap();
     assert_eq!(
         normalize_newlines(&committed),
@@ -823,6 +834,7 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     let model = shipped_interconnect_model();
     let east_metro = shipped_east_metro_model();
     let northeast_metro = shipped_northeast_metro_model();
+    let joint_powers = shipped_joint_powers_model();
 
     let bundle = build_site(
         &card,
@@ -834,6 +846,7 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
         Some(&model),
         Some(&east_metro),
         Some(&northeast_metro),
+        Some(&joint_powers),
     );
     assert!(
         bundle.index_html.contains("cortenforge-interconnect"),
@@ -846,6 +859,10 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     assert!(
         bundle.index_html.contains("cortenforge-northeast-metro"),
         "missing CortenForge Goodhart-gated Northeast Metro aquifer card in site/index.html"
+    );
+    assert!(
+        bundle.index_html.contains("cortenforge-joint-powers"),
+        "missing CortenForge Goodhart-gated Joint-Powers card in site/index.html"
     );
     assert!(
         bundle.index_html.contains("<svg viewBox="),

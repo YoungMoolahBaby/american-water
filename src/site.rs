@@ -16,7 +16,9 @@ use crate::governance::{
     format_millions_range, format_stream_amount, FundingCadence, FundingMechanism, FundingScope,
     Governance,
 };
-use crate::regional::{EastMetroModel, InterconnectModel, NortheastMetroModel, Regional};
+use crate::regional::{
+    EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional,
+};
 use crate::standards::{
     city_reading_cell, concentration, CityReport, CityStatus, GapKind, Standard, Standards,
 };
@@ -1738,6 +1740,207 @@ fn render_northeast_metro_model_block(model: &NortheastMetroModel) -> String {
     out
 }
 
+fn render_joint_powers_svg(model: &JointPowersModel) -> String {
+    // Dual-panel editorial SVG across the 5 Goodhart-certified non-settlement designs:
+    // Left = Capital Cost per Resident ($/person), Right = Radioactive/PFAS Brine Volume (MGD)
+    let certified: Vec<_> = model.scenario.iter().filter(|s| s.passed).collect();
+    let (w, h) = (740.0_f64, 278.0_f64);
+    let mut svg = String::new();
+    let _ = writeln!(
+        svg,
+        "<figure class=\"svg-chart-wrap\"><figcaption class=\"small muted\" style=\"margin-bottom:0.35rem\"><strong>Chart:</strong> Goodhart-certified non-settlement designs (9/9 checks). Left: capital cost per resident showing joint-powers scale ($1,378 vs $1,871/person). Right: average-day landlocked RO concentrate brine volume (MGD).</figcaption><svg viewBox=\"0 0 {w:.0} {h:.0}\" class=\"data-svg\" role=\"img\" aria-label=\"Non-settlement per-resident capital and RO brine minimization chart\">"
+    );
+    svg.push_str("<rect x=\"0\" y=\"0\" width=\"740\" height=\"278\" fill=\"#faf9f7\" rx=\"6\"/>");
+
+    svg.push_str("<g font-size=\"10\" font-family=\"Inter,sans-serif\" fill=\"#3f4854\">");
+    svg.push_str("<rect x=\"18\" y=\"10\" width=\"10\" height=\"10\" fill=\"#0f4c81\" rx=\"2\"/><text x=\"32\" y=\"18.5\">Capex / Resident ($/person)</text>");
+    svg.push_str("<rect x=\"210\" y=\"10\" width=\"10\" height=\"10\" fill=\"#0d6832\" rx=\"2\"/><text x=\"224\" y=\"18.5\">Joint-Powers / Consolidated</text>");
+    svg.push_str("<rect x=\"468\" y=\"10\" width=\"10\" height=\"10\" fill=\"#b45309\" rx=\"2\"/><text x=\"482\" y=\"18.5\">Avg RO Brine (MGD; 0 = GAC-only)</text>");
+    svg.push_str("</g>");
+    svg.push_str("<line x1=\"452\" y1=\"32\" x2=\"452\" y2=\"254\" stroke=\"#d0cabd\" stroke-width=\"1\"/>");
+
+    // Left panel grid ($0..$2,200/person across x = 166..386)
+    let (lx0, lpw, lmax) = (166.0_f64, 210.0_f64, 2_200.0_f64);
+    let sw_p = |v: f64| (v / lmax).clamp(0.0, 1.0) * lpw;
+    for tick in [0.0, 500.0, 1_000.0, 1_500.0, 2_000.0] {
+        let x = lx0 + sw_p(tick);
+        let _ = writeln!(svg, "<line x1=\"{x:.1}\" y1=\"34\" x2=\"{x:.1}\" y2=\"246\" stroke=\"#e5e1d8\" stroke-width=\"1\"/>");
+        let _ = writeln!(
+            svg,
+            "<text x=\"{x:.1}\" y=\"262\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">${:.0}</text>",
+            tick
+        );
+    }
+
+    // Right panel grid (0.0..2.0 MGD brine across x = 472..652)
+    let (rx0, rpw, rmax) = (472.0_f64, 180.0_f64, 2.0_f64);
+    let sw_b = |v: f64| (v / rmax).clamp(0.0, 1.0) * rpw;
+    for tick in [0.0, 0.5, 1.0, 1.5, 2.0] {
+        let x = rx0 + sw_b(tick);
+        let _ = writeln!(svg, "<line x1=\"{x:.1}\" y1=\"34\" x2=\"{x:.1}\" y2=\"246\" stroke=\"#e5e1d8\" stroke-width=\"1\"/>");
+        let _ = writeln!(
+            svg,
+            "<text x=\"{x:.1}\" y=\"262\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">{:.1}</text>",
+            tick
+        );
+    }
+
+    let row_h = 42.0_f64;
+    for (idx, s) in certified.iter().enumerate() {
+        let y0 = 40.0 + (idx as f64) * row_h;
+        let short_lbl = match s.id.as_str() {
+            "av_full_ro_gated" => "AV 100% RO (Baseline)",
+            "av_hybrid_gated" => "AV Hybrid RO/GAC",
+            "av_bv_joint_powers" => "AV + BV Joint-Powers",
+            "stillwater_central_gac" => "Stillwater 1-Plant GAC",
+            "brooklyn_park_hybrid" => "Brooklyn Park Hybrid",
+            _ => s.label.as_str(),
+        };
+        let is_pooled = matches!(s.id.as_str(), "av_bv_joint_powers" | "stillwater_central_gac");
+        let bar_fill = if is_pooled { "#0d6832" } else { "#0f4c81" };
+
+        let _ = writeln!(
+            svg,
+            "<text x=\"158\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#14191f\">{}</text>",
+            y0 + 13.0,
+            esc(short_lbl)
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"158\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"9.2\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">{:.0}% RO · EC cap {:.0}%</text>",
+            y0 + 25.0,
+            s.ro_split_pct,
+            s.ec_grant_coverage_pct
+        );
+
+        let by = y0 + 6.0;
+        let wp = sw_p(s.capex_per_person);
+        let _ = writeln!(svg, "<rect x=\"{lx0:.1}\" y=\"{by:.1}\" width=\"{wp:.1}\" height=\"15\" fill=\"{bar_fill}\" rx=\"2\"/>");
+        let _ = writeln!(
+            svg,
+            "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10\" font-weight=\"700\" fill=\"{bar_fill}\" font-family=\"ui-monospace,monospace\">${}/p</text>",
+            lx0 + wp + 5.0,
+            by + 11.0,
+            esc(&number(s.capex_per_person))
+        );
+
+        let wb = sw_b(s.avg_brine_mgd);
+        if wb > 0.5 {
+            let _ = writeln!(svg, "<rect x=\"{rx0:.1}\" y=\"{by:.1}\" width=\"{wb:.1}\" height=\"15\" fill=\"#b45309\" opacity=\"0.85\" rx=\"2\"/>");
+            let _ = writeln!(
+                svg,
+                "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10\" font-weight=\"700\" fill=\"#8a4b00\" font-family=\"ui-monospace,monospace\">{:.2} MGD</text>",
+                rx0 + wb + 5.0,
+                by + 11.0,
+                s.avg_brine_mgd
+            );
+        } else {
+            let _ = writeln!(
+                svg,
+                "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10\" font-weight=\"700\" fill=\"#0d6832\" font-family=\"ui-monospace,monospace\">0.00 (no RO)</text>",
+                rx0 + 4.0,
+                by + 11.0
+            );
+        }
+    }
+
+    svg.push_str("</svg></figure>\n");
+    svg
+}
+
+fn render_joint_powers_model_block(model: &JointPowersModel) -> String {
+    let checks_total = model
+        .scenario
+        .last()
+        .map_or(model.gate_check.len(), |s| s.checks_total);
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "<div class=\"card\" id=\"cortenforge-joint-powers\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">{}</h3><p class=\"card-desc\">Powered by <span class=\"mono\">{}</span> (<code>models/joint_powers</code>) — hybrid split-stream RO/GAC, landlocked silica &amp; sewer-radium brine limits, 4°C winter RO viscosity holdout, and Q<sup>{:.2}</sup> joint-powers scale.</p></div><span class=\"pill pill-pass mono\">Goodhart-Gated · {}/{} Checks</span></div>",
+        esc(&model.meta.title),
+        esc(&model.meta.engine),
+        model.meta.scale_exponent,
+        checks_total,
+        checks_total,
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"dossier-note\" style=\"margin-top:0;margin-bottom:0.8rem\">{}</p>",
+        esc(&model.meta.key_finding),
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"small muted\" style=\"margin:0 0 0.85rem\"><strong>Verified anchors vs. model assumptions:</strong> {}</p>",
+        esc(&model.meta.assumptions_note),
+    );
+
+    out.push_str(&render_joint_powers_svg(model));
+
+    out.push_str("<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Scenario</th><th class=\"num\">RO / Rec</th><th class=\"num\">Avg Brine</th><th class=\"num\">Capex</th><th class=\"num\">$/Person</th><th class=\"num\">20-yr NPV</th><th class=\"num\">$5M EC Cap</th><th>Goodhart Gate</th></tr></thead><tbody>\n");
+    for s in &model.scenario {
+        let pill = if s.passed {
+            format!("<span class=\"pill pill-pass mono\">PASS {}/{}</span>", s.checks_passed, s.checks_total)
+        } else {
+            format!("<span class=\"pill pill-fail mono\">FAIL {}/{}</span>", s.checks_passed, s.checks_total)
+        };
+        let ro_cell = if s.ro_split_pct <= 0.5 {
+            "0% / —".to_string()
+        } else {
+            format!("{:.0}% / {:.0}%", s.ro_split_pct, s.ro_recovery_pct)
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td><strong>{}</strong><div class=\"small muted\">Finished: {:.2} ppt PFAS · {:.2} pCi/L radium · Brine: ${:.2}M/yr</div></td><td class=\"num mono\">{}</td><td class=\"num mono\">{:.2} MGD</td><td class=\"num mono\"><strong>${:.1}M</strong></td><td class=\"num mono\">${}</td><td class=\"num mono\">${:.1}M</td><td class=\"num mono txt-fail\">{:.0}%</td><td>{}</td></tr>",
+            esc(&s.label),
+            s.finished_pfas_ppt,
+            s.finished_radium_pci_l,
+            s.annual_brine_cost_m,
+            ro_cell,
+            s.avg_brine_mgd,
+            s.capex_m,
+            esc(&number(s.capex_per_person)),
+            s.npv_m,
+            s.ec_grant_coverage_pct,
+            pill,
+        );
+    }
+    out.push_str("</tbody></table></div>\n");
+
+    let _ = writeln!(
+        out,
+        "<details class=\"ref-details\" style=\"margin-top:0.85rem;border-top:1px solid var(--border);padding-top:0.65rem\"><summary class=\"ref-summary\">Inspect all {} Goodhart Gate checks (Apple Valley Hybrid RO/GAC brine-minimized design)</summary>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Type</th><th>Check</th><th class=\"num\">Actual</th><th class=\"num\">Requirement</th><th>Result</th><th>Margin &amp; Rationale</th></tr></thead><tbody>",
+        model.gate_check.len(),
+    );
+    for c in &model.gate_check {
+        let kind = if c.is_holdout {
+            "<span class=\"pill pill-warn mono\">HOLDOUT</span>"
+        } else {
+            "<span class=\"pill pill-group mono\">CODE</span>"
+        };
+        let res = if c.passed {
+            "<span class=\"pill pill-pass mono\">PASS</span>"
+        } else {
+            "<span class=\"pill pill-fail mono\">FAIL</span>"
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td>{}</td><td><strong>{}</strong></td><td class=\"num mono\">{:.2} {}</td><td class=\"num mono\">{} {:.2} {}</td><td>{}</td><td class=\"small muted\">{}</td></tr>",
+            kind,
+            esc(&c.name),
+            c.actual,
+            esc(&c.unit),
+            esc(&c.op),
+            c.threshold,
+            esc(&c.unit),
+            res,
+            esc(&c.note),
+        );
+    }
+    out.push_str("</tbody></table></div></details>\n</div>\n");
+    out
+}
+
+#[allow(clippy::too_many_arguments)]
 fn render_fixes_section(
     fixes: &Fixes,
     standards: &Standards,
@@ -1746,6 +1949,7 @@ fn render_fixes_section(
     interconnect_model: Option<&InterconnectModel>,
     east_metro_model: Option<&EastMetroModel>,
     northeast_metro_model: Option<&NortheastMetroModel>,
+    joint_powers_model: Option<&JointPowersModel>,
 ) -> String {
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
     let mut projects_ranked: Vec<(&crate::fixes::Project, &CityReport, f64, f64)> = fixes
@@ -1775,6 +1979,9 @@ fn render_fixes_section(
     }
     if let Some(ne) = northeast_metro_model {
         out.push_str(&render_northeast_metro_model_block(ne));
+    }
+    if let Some(jp) = joint_powers_model {
+        out.push_str(&render_joint_powers_model_block(jp));
     }
     if let Some(model) = interconnect_model {
         out.push_str(&render_interconnect_model_block(model));
@@ -2194,6 +2401,7 @@ pub fn build_site(
     interconnect_model: Option<&InterconnectModel>,
     east_metro_model: Option<&EastMetroModel>,
     northeast_metro_model: Option<&NortheastMetroModel>,
+    joint_powers_model: Option<&JointPowersModel>,
 ) -> SiteBundle {
     let mut html = String::new();
     let _ = write!(
@@ -2256,6 +2464,7 @@ pub fn build_site(
         interconnect_model,
         east_metro_model,
         northeast_metro_model,
+        joint_powers_model,
     ));
     html.push_str(&render_governance_section(governance, scorecard, standards, cities, fixes));
 

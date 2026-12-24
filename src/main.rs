@@ -3,7 +3,8 @@
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
 use mnwater::regional::{
-    regional_report, EastMetroModel, InterconnectModel, NortheastMetroModel, Regional,
+    regional_report, EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel,
+    Regional,
 };
 use mnwater::site::build_site;
 use mnwater::standards::{standards_report, CityReport, Standards};
@@ -88,6 +89,7 @@ struct ExtraData {
     interconnect_model: Option<InterconnectModel>,
     east_metro_model: Option<EastMetroModel>,
     northeast_metro_model: Option<NortheastMetroModel>,
+    joint_powers_model: Option<JointPowersModel>,
 }
 
 fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
@@ -181,6 +183,18 @@ fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
         None
     };
 
+    let jp_path = root.join("data").join("joint_powers_model.toml");
+    let joint_powers_model = if jp_path.is_file() {
+        let text = std::fs::read_to_string(&jp_path)
+            .map_err(|e| format!("cannot read {}: {e}", jp_path.display()))?;
+        Some(
+            JointPowersModel::parse(&text)
+                .map_err(|e| format!("{}: {e}", jp_path.display()))?,
+        )
+    } else {
+        None
+    };
+
     Ok(Some(ExtraData {
         standards,
         cities,
@@ -190,6 +204,7 @@ fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
         interconnect_model,
         east_metro_model,
         northeast_metro_model,
+        joint_powers_model,
     }))
 }
 
@@ -310,6 +325,9 @@ fn main() -> ExitCode {
                 if let Some(ne) = &ex.northeast_metro_model {
                     problems.extend(ne.check(reg));
                 }
+                if let Some(jp) = &ex.joint_powers_model {
+                    problems.extend(jp.check(reg));
+                }
             } else {
                 if ex.interconnect_model.is_some() {
                     problems.push("interconnect_model: data/interconnect_model.toml requires data/regional.toml".into());
@@ -319,6 +337,9 @@ fn main() -> ExitCode {
                 }
                 if ex.northeast_metro_model.is_some() {
                     problems.push("northeast_metro_model: data/northeast_metro_model.toml requires data/regional.toml".into());
+                }
+                if ex.joint_powers_model.is_some() {
+                    problems.push("joint_powers_model: data/joint_powers_model.toml requires data/regional.toml".into());
                 }
             }
         } else {
@@ -365,6 +386,7 @@ fn main() -> ExitCode {
                                 ex.interconnect_model.as_ref(),
                                 ex.east_metro_model.as_ref(),
                                 ex.northeast_metro_model.as_ref(),
+                                ex.joint_powers_model.as_ref(),
                             ),
                             false,
                         );
@@ -412,6 +434,7 @@ fn main() -> ExitCode {
                                 ex.interconnect_model.as_ref(),
                                 ex.east_metro_model.as_ref(),
                                 ex.northeast_metro_model.as_ref(),
+                                ex.joint_powers_model.as_ref(),
                             ),
                         ) {
                             eprintln!("cannot write {}: {e}", reg_page.display());
@@ -441,6 +464,7 @@ fn main() -> ExitCode {
                 ex.interconnect_model.as_ref(),
                 ex.east_metro_model.as_ref(),
                 ex.northeast_metro_model.as_ref(),
+                ex.joint_powers_model.as_ref(),
             );
             let site_dir = root.join("site");
             if let Err(e) = std::fs::create_dir_all(&site_dir) {
@@ -479,6 +503,7 @@ fn main() -> ExitCode {
                                     ex.interconnect_model.as_ref(),
                                     ex.east_metro_model.as_ref(),
                                     ex.northeast_metro_model.as_ref(),
+                                    ex.joint_powers_model.as_ref(),
                                 ),
                                 true,
                             );
@@ -495,6 +520,7 @@ fn main() -> ExitCode {
                                 ex.interconnect_model.as_ref(),
                                 ex.east_metro_model.as_ref(),
                                 ex.northeast_metro_model.as_ref(),
+                                ex.joint_powers_model.as_ref(),
                             );
                             for (name, expected) in [
                                 ("index.html", &bundle.index_html),

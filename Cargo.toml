@@ -1,5 +1,11 @@
 [workspace]
-members = [".", "models/interconnect", "models/east_metro", "models/northeast_metro"]
+members = [
+  ".",
+  "models/interconnect",
+  "models/east_metro",
+  "models/northeast_metro",
+  "models/joint_powers",
+]
 default-members = ["."]
 resolver = "2"
 
