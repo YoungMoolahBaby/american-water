@@ -659,6 +659,44 @@ mod tests {
     }
 
     #[test]
+    fn every_ui_sandbox_preset_matches_expected_pass_or_fail_verdict() {
+        // St. Paul UI presets
+        for (name, json, expect_pass) in [
+            ("sp_sharing", eval_st_paul_json(2200.0, 95.0, 15.0, 0.95, 100.0, 14.0, 50.0, 15.0), true),
+            ("sp_standalone", eval_st_paul_json(2200.0, 95.0, 15.0, 0.95, 100.0, 14.0, 50.0, 0.0), true),
+            ("sp_0pct_grant", eval_st_paul_json(2200.0, 95.0, 15.0, 0.95, 100.0, 14.0, 0.0, 0.0), true),
+            ("sp_no_dma", eval_st_paul_json(2300.0, 100.0, 14.0, 0.90, 0.0, 24.0, 50.0, 0.0), false),
+            ("sp_status_quo", eval_st_paul_json(1400.0, 0.0, 0.0, 4.0, 0.0, 8.0, 50.0, 0.0), false),
+            // Interconnect UI presets
+            ("ic_marginal", eval_interconnect_json(1.25, 20.0, 110.0, 100.0, 1), true),
+            ("ic_retail", eval_interconnect_json(6.72, 20.0, 110.0, 100.0, 1), true),
+            ("ic_denmark_blend", eval_interconnect_json(0.90, 20.0, 105.0, 86.0, 1), true),
+            ("ic_naive", eval_interconnect_json(2.50, 8.0, 25.0, 25.0, 0), false),
+            // East Metro UI presets
+            ("em_washco_bulk", eval_east_metro_json(2, 2.50, 38.0, 155.0, 0.0), true),
+            ("em_washco_retail", eval_east_metro_json(2, 6.72, 38.0, 155.0, 0.0), true),
+            ("em_full5", eval_east_metro_json(3, 2.50, 39.0, 165.0, 0.0), true),
+            ("em_oversub", eval_east_metro_json(3, 2.50, 100.0, 165.0, 0.0), false),
+            ("em_undersized", eval_east_metro_json(2, 2.50, 38.0, 155.0, -12.0), false),
+            // Northeast Metro UI presets
+            ("ne_conj", eval_northeast_metro_json(0, 2.50, 74.0, 34.0, 155.0), true),
+            ("ne_full", eval_northeast_metro_json(0, 2.50, 100.0, 100.0, 135.0), true),
+            ("ne_lino", eval_northeast_metro_json(1, 2.50, 68.0, 32.0, 165.0), true),
+            ("ne_naive", eval_northeast_metro_json(0, 2.50, 25.0, 44.0, 110.0), false),
+            // Joint Powers UI presets
+            ("jp_av_hybrid", eval_joint_powers_json(0, 62.0, 82.0, 6.50), true),
+            ("jp_av_bv", eval_joint_powers_json(1, 50.0, 82.0, 6.50), true),
+            ("jp_stillwater", eval_joint_powers_json(2, 0.0, 80.0, 6.50), true),
+            ("jp_bp", eval_joint_powers_json(3, 65.0, 82.0, 6.50), true),
+            ("jp_naive_brine", eval_joint_powers_json(0, 100.0, 92.0, 6.50), false),
+            ("jp_naive_noro", eval_joint_powers_json(0, 0.0, 80.0, 6.50), false),
+        ] {
+            let needle = if expect_pass { "\"passed\":true" } else { "\"passed\":false" };
+            assert!(json.contains(needle), "Preset '{name}' failed expectation (expect_pass={expect_pass}):\n{json}");
+        }
+    }
+
+    #[test]
     fn shipped_explorer_wasm_has_zero_host_imports_and_all_required_exports() {
         let wasm_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../site/explorer.wasm");

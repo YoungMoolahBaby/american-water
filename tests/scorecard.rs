@@ -1,3 +1,4 @@
+use mnwater::blueprint::{blueprint_report, compute_rollup, Blueprint};
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
 use mnwater::regional::{
@@ -833,6 +834,57 @@ source = "bad-url"
     assert!(problems.iter().any(|p| p.contains("cortenforge_hook cannot be blank")));
 }
 
+fn shipped_blueprint() -> Blueprint {
+    let text = std::fs::read_to_string(repo_root().join("data").join("blueprint.toml")).unwrap();
+    Blueprint::parse(&text).unwrap()
+}
+
+#[test]
+fn shipped_blueprint_has_no_problems_fits_mccarrons_and_matches_doc() {
+    let cities = shipped_cities();
+    let gov = shipped_governance();
+    let regional = shipped_regional();
+    let model = shipped_interconnect_model();
+    let east_metro = shipped_east_metro_model();
+    let northeast_metro = shipped_northeast_metro_model();
+    let joint_powers = shipped_joint_powers_model();
+    let st_paul_upgrade = shipped_st_paul_upgrade_model();
+    let bp = shipped_blueprint();
+
+    assert_eq!(bp.check(&cities, &gov), Vec::<String>::new());
+
+    let rollup = compute_rollup(
+        Some(&regional),
+        Some(&model),
+        Some(&east_metro),
+        Some(&northeast_metro),
+        Some(&joint_powers),
+        Some(&st_paul_upgrade),
+    );
+    assert!(
+        rollup.triad_fits_mccarrons,
+        "Core Triad ({:.1} avg / {:.1} peak) must fit McCarrons headroom",
+        rollup.triad_avg_mgd,
+        rollup.triad_peak_mgd
+    );
+    assert!(
+        rollup.full_plus_outer_exceeds_ceiling,
+        "Adding Hastings + Lino Lakes ({:.1} peak) should exceed 42 MGD ceiling",
+        rollup.full_plus_outer_peak_mgd
+    );
+    assert!(rollup.net_capex_avoided_low_m > 210.0);
+    assert!(rollup.shared_mccarrons_expansion_adj_m > 70.0);
+    assert_eq!(rollup.total_metro_reach, 950_398);
+
+    let generated = blueprint_report(&bp, &rollup, &cities, &gov);
+    let committed = std::fs::read_to_string(repo_root().join("docs").join("BLUEPRINT.md")).unwrap();
+    assert_eq!(
+        normalize_newlines(&committed),
+        normalize_newlines(&generated),
+        "docs/BLUEPRINT.md is out of date; run `cargo run -- report`"
+    );
+}
+
 #[test]
 fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     let card = shipped();
@@ -846,6 +898,7 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     let northeast_metro = shipped_northeast_metro_model();
     let joint_powers = shipped_joint_powers_model();
     let st_paul_upgrade = shipped_st_paul_upgrade_model();
+    let blueprint = shipped_blueprint();
 
     let bundle = build_site(
         &card,
@@ -859,6 +912,7 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
         Some(&northeast_metro),
         Some(&joint_powers),
         Some(&st_paul_upgrade),
+        Some(&blueprint),
     );
     assert!(
         bundle.index_html.contains("cortenforge-st-paul-upgrade"),
@@ -884,8 +938,18 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
         bundle.index_html.contains("<svg viewBox="),
         "missing inline SVG charts in site/index.html"
     );
-    for view in ["view-scorecard", "view-tap", "view-fixes", "view-governance", "view-sandbox"] {
+    for view in [
+        "view-scorecard",
+        "view-tap",
+        "view-fixes",
+        "view-governance",
+        "view-blueprint",
+        "view-sandbox",
+    ] {
         assert!(bundle.index_html.contains(view), "missing view {view}");
+    }
+    for p in &blueprint.pillar {
+        assert!(bundle.index_html.contains(&p.id), "missing blueprint pillar {}", p.id);
     }
     assert!(
         bundle.app_js.contains("explorer.wasm"),

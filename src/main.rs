@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+use mnwater::blueprint::{blueprint_report, compute_rollup, Blueprint};
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
 use mnwater::regional::{
@@ -91,6 +92,7 @@ struct ExtraData {
     northeast_metro_model: Option<NortheastMetroModel>,
     joint_powers_model: Option<JointPowersModel>,
     st_paul_upgrade_model: Option<StPaulUpgradeModel>,
+    blueprint: Option<Blueprint>,
 }
 
 fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
@@ -208,6 +210,15 @@ fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
         None
     };
 
+    let bp_path = root.join("data").join("blueprint.toml");
+    let blueprint = if bp_path.is_file() {
+        let text = std::fs::read_to_string(&bp_path)
+            .map_err(|e| format!("cannot read {}: {e}", bp_path.display()))?;
+        Some(Blueprint::parse(&text).map_err(|e| format!("{}: {e}", bp_path.display()))?)
+    } else {
+        None
+    };
+
     Ok(Some(ExtraData {
         standards,
         cities,
@@ -219,6 +230,7 @@ fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
         northeast_metro_model,
         joint_powers_model,
         st_paul_upgrade_model,
+        blueprint,
     }))
 }
 
@@ -330,6 +342,11 @@ fn main() -> ExitCode {
             problems.extend(fx.check(&ex.standards, &ex.cities));
             if let Some(gov) = &ex.governance {
                 problems.extend(gov.check(&card, &ex.standards, &ex.cities, fx));
+                if let Some(bp) = &ex.blueprint {
+                    problems.extend(bp.check(&ex.cities, gov));
+                }
+            } else if ex.blueprint.is_some() {
+                problems.push("blueprint: data/blueprint.toml requires data/governance.toml".into());
             }
             if let Some(reg) = &ex.regional {
                 problems.extend(reg.check(&ex.cities, fx));
@@ -382,6 +399,7 @@ fn main() -> ExitCode {
     let fix_page = docs.join("FIXES.md");
     let gov_page = docs.join("GOVERNANCE.md");
     let reg_page = docs.join("REGIONAL.md");
+    let bp_page = docs.join("BLUEPRINT.md");
     match command {
         Command::Check => {
             println!("{}", summary_line(&card, &extra));
@@ -396,6 +414,17 @@ fn main() -> ExitCode {
                     check_doc_sync(&fix_page, &fixes_report(fx, &ex.standards, &ex.cities), false);
                     if let Some(gov) = &ex.governance {
                         check_doc_sync(&gov_page, &governance_report(gov, &card, &ex.standards, &ex.cities, fx), false);
+                        if let Some(bp) = &ex.blueprint {
+                            let rollup = compute_rollup(
+                                ex.regional.as_ref(),
+                                ex.interconnect_model.as_ref(),
+                                ex.east_metro_model.as_ref(),
+                                ex.northeast_metro_model.as_ref(),
+                                ex.joint_powers_model.as_ref(),
+                                ex.st_paul_upgrade_model.as_ref(),
+                            );
+                            check_doc_sync(&bp_page, &blueprint_report(bp, &rollup, &ex.cities, gov), false);
+                        }
                     }
                     if let Some(reg) = &ex.regional {
                         check_doc_sync(
@@ -447,6 +476,21 @@ fn main() -> ExitCode {
                             return ExitCode::FAILURE;
                         }
                         println!("wrote {}", gov_page.display());
+                        if let Some(bp) = &ex.blueprint {
+                            let rollup = compute_rollup(
+                                ex.regional.as_ref(),
+                                ex.interconnect_model.as_ref(),
+                                ex.east_metro_model.as_ref(),
+                                ex.northeast_metro_model.as_ref(),
+                                ex.joint_powers_model.as_ref(),
+                                ex.st_paul_upgrade_model.as_ref(),
+                            );
+                            if let Err(e) = std::fs::write(&bp_page, blueprint_report(bp, &rollup, &ex.cities, gov)) {
+                                eprintln!("cannot write {}: {e}", bp_page.display());
+                                return ExitCode::FAILURE;
+                            }
+                            println!("wrote {}", bp_page.display());
+                        }
                     }
                     if let Some(reg) = &ex.regional {
                         if let Err(e) = std::fs::write(
@@ -490,6 +534,7 @@ fn main() -> ExitCode {
                 ex.northeast_metro_model.as_ref(),
                 ex.joint_powers_model.as_ref(),
                 ex.st_paul_upgrade_model.as_ref(),
+                ex.blueprint.as_ref(),
             );
             let site_dir = root.join("site");
             if let Err(e) = std::fs::create_dir_all(&site_dir) {
@@ -522,6 +567,17 @@ fn main() -> ExitCode {
                     ok &= check_doc_sync(&fix_page, &fixes_report(fx, &ex.standards, &ex.cities), true);
                     if let Some(gov) = &ex.governance {
                         ok &= check_doc_sync(&gov_page, &governance_report(gov, &card, &ex.standards, &ex.cities, fx), true);
+                        if let Some(bp) = &ex.blueprint {
+                            let rollup = compute_rollup(
+                                ex.regional.as_ref(),
+                                ex.interconnect_model.as_ref(),
+                                ex.east_metro_model.as_ref(),
+                                ex.northeast_metro_model.as_ref(),
+                                ex.joint_powers_model.as_ref(),
+                                ex.st_paul_upgrade_model.as_ref(),
+                            );
+                            ok &= check_doc_sync(&bp_page, &blueprint_report(bp, &rollup, &ex.cities, gov), true);
+                        }
                         if let Some(reg) = &ex.regional {
                             ok &= check_doc_sync(
                                 &reg_page,
@@ -551,6 +607,7 @@ fn main() -> ExitCode {
                                 ex.northeast_metro_model.as_ref(),
                                 ex.joint_powers_model.as_ref(),
                                 ex.st_paul_upgrade_model.as_ref(),
+                                ex.blueprint.as_ref(),
                             );
                             for (name, expected) in [
                                 ("index.html", &bundle.index_html),

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const views = ["scorecard", "tap", "fixes", "governance", "sandbox"];
+  const views = ["scorecard", "tap", "fixes", "governance", "blueprint", "sandbox"];
   const navTabs = Array.from(document.querySelectorAll("[data-nav]"));
   const panels = Array.from(document.querySelectorAll("[data-view]"));
 

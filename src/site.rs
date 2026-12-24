@@ -9,6 +9,7 @@
 
 #![forbid(unsafe_code)]
 
+use crate::blueprint::{compute_rollup, Blueprint, BlueprintPillar, BlueprintRollup};
 use crate::fixes::{
     format_dollars_range, format_millions, format_range, format_years, FixScale, Fixes,
 };
@@ -2635,6 +2636,205 @@ fn render_governance_section(
     out
 }
 
+fn render_mccarrons_balance_svg(r: &BlueprintRollup) -> String {
+    let (w, h) = (740.0_f64, 196.0_f64);
+    let (x0, pw, max_mgd) = (158.0_f64, 460.0_f64, 48.0_f64);
+    let sx = |m: f64| x0 + (m / max_mgd).clamp(0.0, 1.0) * pw;
+    let sw = |m: f64| (m / max_mgd).clamp(0.0, 1.0) * pw;
+
+    let mut svg = String::new();
+    let _ = writeln!(
+        svg,
+        "<figure class=\"svg-chart-wrap\"><figcaption class=\"small muted\" style=\"margin-bottom:0.35rem\"><strong>Chart:</strong> Coupled McCarrons Regional Capacity Balance Sheet — simultaneously serving South St. Paul + NE Metro Phase I Conjunctive + WashCo 4-City (275,763 suburban residents + 450,000 SPRWS) fits inside McCarrons's +44 MGD average and +42 MGD structural peak ceilings, whereas adding Hastings + Lino Lakes crosses the 42 MGD peak ceiling.</figcaption><svg viewBox=\"0 0 {w:.0} {h:.0}\" class=\"data-svg\" role=\"img\" aria-label=\"McCarrons regional capacity balance sheet chart\">"
+    );
+    svg.push_str("<rect x=\"0\" y=\"0\" width=\"740\" height=\"196\" fill=\"#faf9f7\" rx=\"6\"/>");
+
+    // Top compact legend
+    svg.push_str("<g font-size=\"10\" font-family=\"Inter,sans-serif\" fill=\"#3f4854\">");
+    svg.push_str("<rect x=\"18\" y=\"10\" width=\"10\" height=\"10\" fill=\"#0f4c81\" rx=\"2\"/><text x=\"32\" y=\"18.5\">South St. Paul</text>");
+    svg.push_str("<rect x=\"122\" y=\"10\" width=\"10\" height=\"10\" fill=\"#0f766e\" rx=\"2\"/><text x=\"136\" y=\"18.5\">NE Metro Conjunctive</text>");
+    svg.push_str("<rect x=\"264\" y=\"10\" width=\"10\" height=\"10\" fill=\"#b45309\" rx=\"2\"/><text x=\"278\" y=\"18.5\">WashCo 4-City East Metro</text>");
+    svg.push_str("<rect x=\"428\" y=\"10\" width=\"10\" height=\"10\" fill=\"#dc2626\" opacity=\"0.42\" rx=\"2\"/><text x=\"442\" y=\"18.5\">+Hastings &amp; Lino (Exceeds Peak Cap)</text>");
+    svg.push_str("</g>");
+
+    // Vertical gridlines
+    for tick in [0.0, 10.0, 20.0, 30.0, 40.0, 44.0] {
+        let x = sx(tick);
+        let _ = writeln!(svg, "<line x1=\"{x:.1}\" y1=\"34\" x2=\"{x:.1}\" y2=\"164\" stroke=\"#e5e1d8\" stroke-width=\"1\"/>");
+        let _ = writeln!(
+            svg,
+            "<text x=\"{x:.1}\" y=\"180\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#66707d\" font-family=\"ui-monospace,monospace\">{:.0} MGD</text>",
+            tick
+        );
+    }
+
+    // Row 1: Average-Day Headroom (+44 MGD cap)
+    let y1 = 52.0_f64;
+    svg.push_str("<text x=\"150\" y=\"63\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#14191f\">Avg-Day Export</text>");
+    svg.push_str("<text x=\"150\" y=\"76\" text-anchor=\"end\" font-size=\"9\" fill=\"#0d6832\" font-family=\"ui-monospace,monospace\">cap: +44 MGD</text>");
+    let w_a1 = sw(r.ssp_avg_mgd);
+    let w_a2 = sw(r.ne_avg_mgd);
+    let w_a3 = sw(r.washco_avg_mgd);
+    let _ = writeln!(svg, "<rect x=\"{x0:.1}\" y=\"{y1:.1}\" width=\"{w_a1:.1}\" height=\"24\" fill=\"#0f4c81\" rx=\"2\"/>");
+    let _ = writeln!(svg, "<rect x=\"{:.1}\" y=\"{y1:.1}\" width=\"{w_a2:.1}\" height=\"24\" fill=\"#0f766e\"/>", x0 + w_a1);
+    let _ = writeln!(svg, "<rect x=\"{:.1}\" y=\"{y1:.1}\" width=\"{w_a3:.1}\" height=\"24\" fill=\"#b45309\" rx=\"2\"/>", x0 + w_a1 + w_a2);
+    let x_avg_cap = sx(r.mccarrons_avg_headroom_mgd);
+    let _ = writeln!(svg, "<line x1=\"{x_avg_cap:.1}\" y1=\"44\" x2=\"{x_avg_cap:.1}\" y2=\"84\" stroke=\"#0d6832\" stroke-width=\"2\" stroke-dasharray=\"4,2\"/>");
+    let _ = writeln!(
+        svg,
+        "<text x=\"626\" y=\"68\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0d6832\" font-family=\"ui-monospace,monospace\">{:.1} / {:.0} MGD</text>",
+        r.triad_avg_mgd, r.mccarrons_avg_headroom_mgd
+    );
+
+    // Row 2: Peak-Day Headroom (+14 free firm / +42 structural max cap)
+    let y2 = 114.0_f64;
+    svg.push_str("<text x=\"150\" y=\"125\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#14191f\">Peak-Day Export</text>");
+    svg.push_str("<text x=\"150\" y=\"138\" text-anchor=\"end\" font-size=\"9\" fill=\"#a61b1b\" font-family=\"ui-monospace,monospace\">max: +42 MGD</text>");
+    let w_p1 = sw(r.ssp_peak_mgd);
+    let w_p2 = sw(r.ne_peak_mgd);
+    let w_p3 = sw(r.washco_peak_mgd);
+    let w_p_out = sw((r.full_plus_outer_peak_mgd - r.triad_peak_mgd).max(0.0));
+    let _ = writeln!(svg, "<rect x=\"{x0:.1}\" y=\"{y2:.1}\" width=\"{w_p1:.1}\" height=\"24\" fill=\"#0f4c81\" rx=\"2\"/>");
+    let _ = writeln!(svg, "<rect x=\"{:.1}\" y=\"{y2:.1}\" width=\"{w_p2:.1}\" height=\"24\" fill=\"#0f766e\"/>", x0 + w_p1);
+    let _ = writeln!(svg, "<rect x=\"{:.1}\" y=\"{y2:.1}\" width=\"{w_p3:.1}\" height=\"24\" fill=\"#b45309\" rx=\"2\"/>", x0 + w_p1 + w_p2);
+    let _ = writeln!(svg, "<rect x=\"{:.1}\" y=\"{y2:.1}\" width=\"{w_p_out:.1}\" height=\"24\" fill=\"#dc2626\" opacity=\"0.42\" rx=\"2\"/>", x0 + w_p1 + w_p2 + w_p3);
+    let x_free = sx(r.mccarrons_firm_peak_headroom_mgd);
+    let x_max = sx(r.mccarrons_max_peak_headroom_mgd);
+    let _ = writeln!(svg, "<line x1=\"{x_free:.1}\" y1=\"104\" x2=\"{x_free:.1}\" y2=\"146\" stroke=\"#0f4c81\" stroke-width=\"1.4\" stroke-dasharray=\"3,2\"/>");
+    let _ = writeln!(svg, "<text x=\"{x_free:.1}\" y=\"101\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#0f4c81\" font-family=\"ui-monospace,monospace\">+14 free</text>");
+    let _ = writeln!(svg, "<line x1=\"{x_max:.1}\" y1=\"104\" x2=\"{x_max:.1}\" y2=\"146\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4,2\"/>");
+    let _ = writeln!(svg, "<text x=\"{x_max:.1}\" y=\"101\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#a61b1b\" font-weight=\"700\" font-family=\"ui-monospace,monospace\">+42 ceiling</text>");
+    let _ = writeln!(
+        svg,
+        "<text x=\"626\" y=\"130\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0d6832\" font-family=\"ui-monospace,monospace\">{:.1} / {:.0} MGD</text>",
+        r.triad_peak_mgd, r.mccarrons_max_peak_headroom_mgd
+    );
+
+    svg.push_str("</svg></figure>\n");
+    svg
+}
+
+fn render_blueprint_section(
+    bp: &Blueprint,
+    rollup: &BlueprintRollup,
+    cities: &[CityReport],
+    gov: &Governance,
+) -> String {
+    let mut out = String::new();
+    out.push_str("<section id=\"view-blueprint\" class=\"view-panel\" data-view=\"blueprint\" hidden>\n");
+
+    let _ = writeln!(
+        out,
+        "<div class=\"callout-bar\"><div><h2 class=\"callout-title\">{}</h2><p class=\"callout-sub\">{}</p></div><span class=\"pill pill-pass mono\">{}</span></div>",
+        esc(&bp.meta.title),
+        esc(&bp.meta.subtitle),
+        esc(&bp.meta.horizon),
+    );
+
+    // Executive KPI Strip
+    out.push_str("<div class=\"kpi-grid\">\n");
+    let _ = writeln!(
+        out,
+        "<div class=\"kpi-card\"><div class=\"kpi-label\">Net Capex Avoided</div><div class=\"kpi-value mono txt-pass\">${:.0}M–${:.0}M</div><div class=\"kpi-sub\">${:.0}M–${:.0}M gross savings minus ${:.1}M shared McCarrons peak expansion</div></div>",
+        rollup.net_capex_avoided_low_m,
+        rollup.net_capex_avoided_high_m,
+        rollup.gross_capex_avoided_low_m,
+        rollup.gross_capex_avoided_high_m,
+        rollup.shared_mccarrons_expansion_adj_m,
+    );
+    let _ = writeln!(
+        out,
+        "<div class=\"kpi-card\"><div class=\"kpi-label\">McCarrons Triad Fit</div><div class=\"kpi-value mono txt-pass\">{:.1} / {:.0} MGD</div><div class=\"kpi-sub\">Simultaneous peak ({:.1}/{:.0} avg) across {} residents</div></div>",
+        rollup.triad_peak_mgd,
+        rollup.mccarrons_max_peak_headroom_mgd,
+        rollup.triad_avg_mgd,
+        rollup.mccarrons_avg_headroom_mgd,
+        esc(&number(rollup.triad_total_pop as f64)),
+    );
+    let _ = writeln!(
+        out,
+        "<div class=\"kpi-card\"><div class=\"kpi-label\">St. Paul Bill Payback</div><div class=\"kpi-value mono\">${:.2} &rarr; ${:.2}/mo</div><div class=\"kpi-sub\">At 15 MGD wholesale sharing (down to ~${:.2}/mo at full {:.1} MGD triad)</div></div>",
+        rollup.st_paul_standalone_bill_usd,
+        rollup.st_paul_15mgd_bill_usd,
+        rollup.st_paul_full_triad_bill_usd,
+        rollup.triad_avg_mgd,
+    );
+    let _ = writeln!(
+        out,
+        "<div class=\"kpi-card\"><div class=\"kpi-label\">Total Metro Reach</div><div class=\"kpi-value mono\">{}</div><div class=\"kpi-sub\">St. Paul + Triad + Non-Settlement Joint-Powers upgraded to global bars</div></div>",
+        esc(&number(rollup.total_metro_reach as f64)),
+    );
+    out.push_str("</div>\n");
+
+    // Coupled McCarrons Balance Sheet Card
+    out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Coupled McCarrons Capacity &amp; Fiscal Balance Sheet</h3><p class=\"card-desc\">Cross-model check across all five Goodhart-gated CortenForge crates: can St. Paul's McCarrons hub physically carry South St. Paul + Northeast Metro + Washington County East Metro simultaneously?</p></div><span class=\"pill pill-pass mono\">Simultaneous Fit Verified</span></div>\n");
+    out.push_str(&render_mccarrons_balance_svg(rollup));
+    let _ = writeln!(
+        out,
+        "<p class=\"small muted\" style=\"margin:0.5rem 0 0\"><strong>Honest scope note:</strong> {}</p>\n</div>\n",
+        esc(&bp.meta.honest_caveat)
+    );
+
+    // Sequenced 6-Pillar Grid
+    let mut pillars: Vec<&BlueprintPillar> = bp.pillar.iter().collect();
+    pillars.sort_by_key(|p| p.order);
+    out.push_str("<div class=\"seam-grid\">\n");
+    for p in pillars {
+        let _ = writeln!(
+            out,
+            "<article class=\"card seam-card\" data-blueprint-pillar=\"{}\"><div class=\"seam-top\"><span class=\"seam-num mono\">{:02}</span><div><h3 class=\"seam-title\">{}</h3><div class=\"small muted\">{} · {}</div></div></div>",
+            esc(&p.id),
+            p.order,
+            esc(&p.title),
+            esc(&p.horizon_label),
+            esc(&p.tagline),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"seam-row seam-bench\"><strong>Capital &amp; Impact:</strong> <span class=\"mono\">{}</span> · {}</div>",
+            esc(&p.capex_label),
+            esc(&p.savings_label),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"seam-row seam-lever\"><strong>What the model proves:</strong> {}</div>",
+            esc(&p.what_model_proves),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"seam-row\" style=\"background:#f8f7f3;border-left-color:#0f4c81\"><strong>Concrete next action:</strong> {} <span class=\"muted\">(Lever: {})</span></div>",
+            esc(&p.concrete_action),
+            esc(&p.policy_lever),
+        );
+        out.push_str("<div class=\"seam-foot\"><div class=\"tag-list\">");
+        let _ = write!(
+            out,
+            "<a class=\"jump-chip\" href=\"#sandbox/{}\" data-jump-sandbox=\"{}\">Open Live WASM &rarr;</a>",
+            esc(&p.sandbox_model),
+            esc(&p.sandbox_model),
+        );
+        for cid in &p.cities {
+            if let Some(c) = cities.iter().find(|x| x.id == *cid) {
+                let _ = write!(
+                    out,
+                    "<a class=\"jump-chip\" href=\"#tap/{}\" data-jump-city=\"{}\">{}</a>",
+                    esc(&c.id),
+                    esc(&c.id),
+                    esc(&c.name),
+                );
+            }
+        }
+        for sid in &p.seams {
+            if let Some(sm) = gov.seam.iter().find(|x| x.id == *sid) {
+                let _ = write!(out, "<span class=\"hazard-tag\">{}</span>", esc(&sm.id));
+            }
+        }
+        let _ = writeln!(out, "</div>{}</div></article>", source_pill(&p.source));
+    }
+    out.push_str("</div>\n</section>\n");
+    out
+}
+
 fn render_sandbox_section() -> String {
     r##"<section id="view-sandbox" class="view-panel" data-view="sandbox" hidden>
 <div class="callout-bar">
@@ -2708,6 +2908,7 @@ pub fn build_site(
     northeast_metro_model: Option<&NortheastMetroModel>,
     joint_powers_model: Option<&JointPowersModel>,
     st_paul_upgrade_model: Option<&StPaulUpgradeModel>,
+    blueprint: Option<&Blueprint>,
 ) -> SiteBundle {
     let mut html = String::new();
     let _ = write!(
@@ -2743,6 +2944,7 @@ pub fn build_site(
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">{} cities</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">{}</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">{} seams</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="blueprint">Blueprint <span class="tab-count mono">10-yr</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="sandbox">Live Sandbox <span class="tab-count mono">WASM</span></button>
       </div>
     </nav>
@@ -2774,6 +2976,17 @@ pub fn build_site(
         joint_powers_model,
     ));
     html.push_str(&render_governance_section(governance, scorecard, standards, cities, fixes));
+    if let Some(bp) = blueprint {
+        let rollup = compute_rollup(
+            regional,
+            interconnect_model,
+            east_metro_model,
+            northeast_metro_model,
+            joint_powers_model,
+            st_paul_upgrade_model,
+        );
+        html.push_str(&render_blueprint_section(bp, &rollup, cities, governance));
+    }
     html.push_str(&render_sandbox_section());
 
     html.push_str(
@@ -2781,7 +2994,7 @@ pub fn build_site(
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Generated directly from validated TOML files (<code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/governance.toml</code>, plus verified CortenForge model snapshots) via <code>cargo run -- site</code>.</div>
+      <div>Generated directly from validated TOML files (<code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>, plus verified CortenForge model snapshots &amp; <code>site/explorer.wasm</code>) via <code>cargo run -- site</code>.</div>
       <div class="muted">Every number carries a range, year, confidence level, and primary source link. Gaps are left unmeasured rather than guessed.</div>
     </div>
   </footer>
@@ -3695,7 +3908,7 @@ code {
 const SITE_JS: &str = r##"(function () {
   "use strict";
 
-  const views = ["scorecard", "tap", "fixes", "governance", "sandbox"];
+  const views = ["scorecard", "tap", "fixes", "governance", "blueprint", "sandbox"];
   const navTabs = Array.from(document.querySelectorAll("[data-nav]"));
   const panels = Array.from(document.querySelectorAll("[data-view]"));
 

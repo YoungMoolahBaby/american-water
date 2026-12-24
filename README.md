@@ -14,7 +14,9 @@ best-in-class tap comparison and 16-city Twin Cities metro tap checks covering
 ~1.46 million residents),
 [docs/FIXES.md](docs/FIXES.md), [docs/REGIONAL.md](docs/REGIONAL.md) (core
 river hubs vs. standalone suburban plants plus four Goodhart-gated CortenForge
-regional corridor models), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
+regional corridor models), [docs/GOVERNANCE.md](docs/GOVERNANCE.md), and
+[docs/BLUEPRINT.md](docs/BLUEPRINT.md) (the 10-year Twin Cities Regional Water
+Blueprint and coupled McCarrons capacity balance sheet).
 
 ## How it works
 
@@ -42,10 +44,15 @@ regional corridor models), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 - `cargo run -- check` reads the data files and lists any problems (a number
   without a source, a value outside its range, mismatched units, uncovered
   hazards, or a target that does not match the country it claims to come from).
+- `data/blueprint.toml` ties the 16-city tap data, all five CortenForge models,
+  and direct Live WASM Sandbox scenarios into a validated 6-pillar, 10-year
+  Twin Cities action plan (`docs/BLUEPRINT.md` and the **Blueprint** tab).
 - `cargo run -- report` checks, then writes `docs/SCORECARD.md`,
-  `docs/STANDARDS.md`, `docs/FIXES.md`, `docs/REGIONAL.md`, and `docs/GOVERNANCE.md`.
-- `cargo run -- site` checks, then writes the 4-view static website (including
-  inline SVG model charts) to `site/index.html`, `site/style.css`, and `site/app.js`.
+  `docs/STANDARDS.md`, `docs/FIXES.md`, `docs/REGIONAL.md`,
+  `docs/GOVERNANCE.md`, and `docs/BLUEPRINT.md`.
+- `cargo run -- site` checks, then writes the 6-view static website (including
+  inline SVG model charts, Blueprint capacity balance sheet, and Live WASM
+  Sandbox) to `site/index.html`, `site/style.css`, and `site/app.js`.
 - `cargo run -- verify` checks the data and fails if generated docs or `site/`
   files are out of date.
 - `cargo run -- audit` lists remaining weak spots in the data (unmeasured rows,
@@ -54,7 +61,7 @@ regional corridor models), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
   Goodhart Gate auditors into a ~112 KB zero-JS-toolchain WebAssembly binary
   (`site/explorer.wasm`) powering the interactive **Live Sandbox** tab in
   `site/index.html` (`<1 ms` per slider change, zero Rust↔JS drift).
-- `cargo test --workspace` runs all 63 tests (33 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 2 explorer_wasm).
+- `cargo test --workspace` runs all 65 tests (34 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm).
 
 To change any figure, edit the TOML file and run `report` and `site`. Never
 edit `docs/*.md` or `site/*` by hand.
@@ -92,7 +99,7 @@ edit `docs/*.md` or `site/*` by hand.
 
 ## Next
 
-1. Phase 4: Actionable **Twin Cities Regional Water Blueprint** tying the
-   16-city tap data, all five Goodhart-gated CortenForge models, and direct
-   Live WASM Sandbox scenarios to concrete Minnesota utility and legislative
-   levers.
+All four foundation-up roadmap phases are complete. Future refreshes will
+incorporate SPRWS's 2026 full-year post-ozone Water Quality Report, new
+suburban PFAS/RO bid actuals, and additional Twin Cities utilities as data
+becomes public.
