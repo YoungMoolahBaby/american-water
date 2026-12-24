@@ -149,9 +149,12 @@ fn reading_detail_card(place: &str, r: &Reading, unit: &str) -> String {
 fn city_order(cities: &[CityReport]) -> Vec<&CityReport> {
     let mut ordered: Vec<&CityReport> = cities.iter().collect();
     ordered.sort_by(|a, b| {
-        let a_stp = a.id == "st_paul";
-        let b_stp = b.id == "st_paul";
-        b_stp.cmp(&a_stp).then_with(|| a.name.cmp(&b.name))
+        let rank = |id: &str| match id {
+            "st_paul" => 0u8,
+            "minneapolis" => 1u8,
+            _ => 2u8,
+        };
+        rank(&a.id).cmp(&rank(&b.id)).then_with(|| a.name.cmp(&b.name))
     });
     ordered
 }
@@ -509,8 +512,13 @@ fn render_tap_section(standards: &Standards, cities: &[CityReport], fixes: &Fixe
         out.push_str("</tbody></table></div></div>\n");
     }
 
-    // 7x14 Interactive Heatmap
-    out.push_str("<div class=\"card heatmap-card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Metro Tap-Water Matrix (7 Cities × 14 Hazards)</h3><p class=\"card-desc\">Click any cell to open that city's full tap ledger and jump straight to that contaminant.</p></div>\n<div class=\"legend\">\n");
+    // Interactive Heatmap
+    let _ = writeln!(
+        out,
+        "<div class=\"card heatmap-card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Metro Tap-Water Matrix ({} Cities × {} Hazards)</h3><p class=\"card-desc\">Click any cell to open that city's full tap ledger and jump straight to that contaminant.</p></div>\n<div class=\"legend\">",
+        ordered_cities.len(),
+        standards.standard.len(),
+    );
     out.push_str("<span class=\"hm-badge hm-fail\">FAILS LEGAL</span>");
     out.push_str("<span class=\"hm-badge hm-unreg\">unreg &gt; health</span>");
     out.push_str("<span class=\"hm-badge hm-warn\">fails health</span>");
@@ -1812,8 +1820,13 @@ code {
 }
 .heatmap-table th.hm-std-col, .heatmap-table td.hm-std-col {
   text-align: left;
-  padding-left: 0.4rem;
-  min-width: 215px;
+  padding-left: 0.45rem;
+  min-width: 205px;
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  z-index: 2;
+  border-right: 1px solid var(--border);
 }
 .hm-std-name { font-weight: 650; font-size: 0.84rem; }
 .hm-std-gap { margin-top: 0.12rem; }
@@ -1838,8 +1851,8 @@ code {
 .hm-cell {
   appearance: none;
   width: 100%;
-  min-width: 82px;
-  padding: 0.28rem 0.25rem;
+  min-width: 72px;
+  padding: 0.24rem 0.2rem;
   border-radius: 5px;
   border: 1px solid transparent;
   cursor: pointer;

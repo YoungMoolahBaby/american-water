@@ -1,0 +1,112 @@
+# City of Stillwater — 2025 monitoring data
+# From the Stillwater 2025 Drinking Water Report (Jan 1 – Dec 31, 2025).
+
+id = "stillwater"
+name = "Stillwater"
+utility = "City of Stillwater Public Works"
+pwsid = "MN1820024"
+population = 20600
+source_water = "Groundwater (8 wells in Prairie du Chien-Jordan and Jordan aquifers, 83–305 ft deep)"
+year = 2025
+source = "https://www.stillwatermn.gov/DocumentCenter/View/437"
+note = "Washington County city on the St. Croix River outside the core 3M settlement priority grants. Stillwater's 2025 report confirms PFOS averaged 11 ppt (2.75 times EPA's 4 ppt 2029 legal limit, peak 12 ppt), PFOA hit 4 ppt, PFHxS hit 7.77 ppt, and PFNA hit 1.5 ppt (24.27 ppt sum — 12 times Denmark's 2 ppt legal limit). With decentralized wells and no central treatment plant, Stillwater estimates $40 million (~$1,942/person) for up to three PFAS plants and requested $33M in state bonding (SF 1010), while replacing 691 galvanized-requiring-replacement service lines with a $1.26M PFA grant."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 0.0
+high = 2.6
+unit = "ppb"
+basis = "90th pct of 30 homes"
+note = "0 of 30 homes exceeded 15 ppb. As of November 7, 2025, inventory had 0 confirmed lead lines, 691 galvanized requiring replacement, 0 unknown, and 5,958 non-lead lines; Stillwater received a $1.26M PFA LSLR grant in August 2025."
+
+[[reading]]
+standard = "pfoa"
+value = 4.0
+low = 0.0
+high = 4.0
+unit = "ppt"
+basis = "highest average"
+note = "Right at EPA's 4 ppt 2029 legal limit (marked 'TBD in Future'), fails EPA's 0 ppt health goal, and is 16.7 times MDH's 0.24 ppt Health-Based Value."
+
+[[reading]]
+standard = "pfos"
+value = 11.0
+low = 0.0
+high = 12.0
+unit = "ppt"
+basis = "highest average"
+note = "2.75 times EPA's 4 ppt 2029 legal MCL (marked 'TBD in Future'); Stillwater proactively shut down impacted wells and is working with a consultant on up to three treatment plants ($40M est.)."
+
+[[reading]]
+standard = "pfhxs"
+value = 7.77
+low = 0.0
+high = 8.4
+unit = "ppt"
+basis = "highest average"
+note = "Passes EPA's 10 ppt MCL/MCLG individually, but contributes to a 24.27 ppt sum-of-4 PFAS (with 1.5 ppt PFNA) — 12 times Denmark's 2 ppt legal standard. Stillwater also detected 10+ other unregulated PFAS compounds, including PFBA up to 118 ppt, plus lithium at 10.9 ppb."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+note = "Not reported as detected in Stillwater's 2025 CCR tables."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in Stillwater's 2025 CCR tables."
+
+[[reading]]
+standard = "radium"
+unit = "pCi/L"
+note = "Not reported as detected in Stillwater's 2025 CCR tables."
+
+[[reading]]
+standard = "gross_alpha"
+unit = "pCi/L"
+note = "Not reported as detected in Stillwater's 2025 CCR tables."
+
+[[reading]]
+standard = "nitrate"
+value = 3.9
+low = 1.7
+high = 3.9
+unit = "ppm"
+basis = "highest result"
+note = "Passes EPA's 10 ppm limit, though elevated relative to St. Paul's river supply (0.15 ppm)."
+
+[[reading]]
+standard = "tthm"
+value = 2.4
+low = 1.1
+high = 2.4
+unit = "ppb"
+basis = "highest result"
+note = "Very low disinfection byproducts."
+
+[[reading]]
+standard = "haa5"
+unit = "ppb"
+note = "Not reported as detected in Stillwater's 2025 CCR tables."
+
+[[reading]]
+standard = "copper"
+value = 0.51
+low = 0.02
+high = 1.02
+unit = "ppm"
+basis = "90th pct of 30 homes"
+note = "0 of 30 homes exceeded 1.3 ppm."
+
+[[reading]]
+standard = "anatoxin_a"
+unit = "ppb"
+note = "Not detected (groundwater supply)."
+
+[[reading]]
+standard = "sodium"
+value = 6.5
+unit = "ppm"
+basis = "highest result"
+note = "Below EPA's 20 ppm guidance leaving the wells, though 13.2-grain hardness (225 ppm) leads many homes to run salt softeners."

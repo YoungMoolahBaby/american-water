@@ -1,0 +1,127 @@
+# City of Cottage Grove — 2024 monitoring data
+# From the 2025 Cottage Grove Water Quality Report (Jan 1 – Dec 31, 2024 monitoring).
+
+id = "cottage_grove"
+name = "Cottage Grove"
+utility = "City of Cottage Grove Public Works"
+pwsid = "MN1820004"
+population = 43690
+source_water = "Groundwater (12 wells in the Jordan aquifer, 284–475 ft deep)"
+year = 2024
+source = "https://www.cottagegrovemn.gov/DocumentCenter/View/6036"
+note = "Fast-growing East Metro 3M PFAS settlement hub running seven interim PFAS plants while building two permanent 3M-funded facilities (Low Zone GAC plant online June 2025 at ~$41M–$42M; Intermediate Zone Anion Exchange plant under construction for 2028 with $101.6M in settlement funding — roughly $3,280/person combined). Cottage Grove met every federal limit in its 2025 report (2024 monitoring), yet natural groundwater gross alpha hit 14.9 pCi/L (0.1 pCi/L under EPA's 15 pCi/L legal ceiling) and combined radium reached 4.0 pCi/L."
+
+[[reading]]
+standard = "lead"
+value = 2.1
+low = 0.0
+high = 18.1
+unit = "ppb"
+year = 2022
+basis = "90th pct of 30 homes, Aug 2022"
+note = "1 of 30 homes exceeded 15 ppb (peak 18.1 ppb). As of October 16, 2024, inventory listed 0 confirmed lead lines, 0 galvanized requiring replacement, 537 unknown, and 13,852 non-lead service lines."
+
+[[reading]]
+standard = "pfoa"
+value = 1.9
+low = 0.0
+high = 3.0
+unit = "ppt"
+basis = "highest average"
+note = "Passes EPA's 4 ppt 2029 limit (CCR notes table includes wells not currently supplying water directly while 7 interim PFAS plants operate), but fails EPA's 0 ppt health goal and exceeds MDH's 0.24 ppt Health-Based Value."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+note = "Not reported as detected in Cottage Grove's 2025 CCR monitoring tables (2024 data)."
+
+[[reading]]
+standard = "pfhxs"
+value = 0.66
+low = 0.0
+high = 0.91
+unit = "ppt"
+basis = "highest average"
+note = "Passes EPA's 10 ppt MCL/MCLG. Cottage Grove also detected 7 other unregulated PFAS compounds, including PFBA up to 370 ppt (avg 226 ppt)."
+
+[[reading]]
+standard = "manganese"
+value = 58.7
+low = 19.1
+high = 58.8
+unit = "ppb"
+year = 2020
+basis = "highest average (2020 UCMR4)"
+note = "Passes MDH's 100 ppb infant guidance, though above EPA's 50 ppb secondary taste/staining bar and the EU/Danish 50 µg/L statutory parametric limit."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in Cottage Grove's 2025 CCR tables."
+
+[[reading]]
+standard = "radium"
+value = 4.0
+low = 1.1
+high = 4.0
+unit = "pCi/L"
+basis = "highest result"
+note = "Passes EPA's 5 pCi/L legal limit (within 1 pCi/L), but fails EPA's 0 pCi/L cancer health goal; PFAS GAC/anion-exchange plants do not remove cation radium."
+
+[[reading]]
+standard = "gross_alpha"
+value = 14.9
+low = 6.8
+high = 14.9
+unit = "pCi/L"
+basis = "highest result"
+note = "Just 0.1 pCi/L below EPA's 15 pCi/L legal limit and fails EPA's 0 pCi/L health goal; uranium was also detected at 7.6 µg/L."
+
+[[reading]]
+standard = "nitrate"
+value = 1.2
+low = 0.08
+high = 1.2
+unit = "ppm"
+basis = "highest result"
+note = "Passes EPA's 10 ppm limit."
+
+[[reading]]
+standard = "tthm"
+value = 8.3
+low = 0.0
+high = 8.3
+unit = "ppb"
+basis = "highest result"
+
+[[reading]]
+standard = "haa5"
+value = 1.2
+low = 0.0
+high = 1.2
+unit = "ppb"
+basis = "highest result"
+
+[[reading]]
+standard = "copper"
+value = 0.09
+low = 0.01
+high = 0.16
+unit = "ppm"
+year = 2022
+basis = "90th pct of 30 homes, Aug 2022"
+note = "0 of 30 homes exceeded 1.3 ppm."
+
+[[reading]]
+standard = "anatoxin_a"
+unit = "ppb"
+note = "Not detected (groundwater supply)."
+
+[[reading]]
+standard = "sodium"
+value = 11.4
+low = 3.92
+high = 11.4
+unit = "ppm"
+basis = "highest result"
+note = "Below EPA's 20 ppm guidance leaving the plant, though 17-grain hardness (298 ppm) means most homes run salt water softeners."

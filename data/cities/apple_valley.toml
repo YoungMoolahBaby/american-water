@@ -1,0 +1,130 @@
+# City of Apple Valley — 2025 monitoring data
+# From the Apple Valley 2026 Water Quality Annual Report (Jan 1 – Dec 31, 2025 monitoring).
+
+id = "apple_valley"
+name = "Apple Valley"
+utility = "City of Apple Valley Public Works"
+pwsid = "MN1190001"
+population = 55248
+source_water = "Groundwater (15 wells in Prairie du Chien-Jordan, Mt. Simon, and Jordan aquifers, 493–1,127 ft deep)"
+year = 2025
+source = "https://www.applevalleymn.gov/307/Drinking-Water-System"
+note = "South Metro Dakota County groundwater utility outside the 3M East Metro settlement area. Apple Valley has 100% verified non-lead service lines (0 lead, 0 galvanized, 0 unknown out of 18,023 lines) and zero 2025 federal violations, yet faces both bedrock radioactivity (combined radium 4.6 pCi/L — 0.4 under EPA's 5 pCi/L limit — and gross alpha 12 pCi/L) and PFAS (PFOA peaking at 5.3 ppt, 7.03 ppt combined PFAS). To remove both simultaneously, Apple Valley is planning a $100M–$106M centralized membrane/RO plant overhaul (~$1,810–$1,919/person), having received only $9.1M of a $40M state bonding request in May 2026."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 2.3
+unit = "ppb"
+year = 2023
+basis = "90th pct (<2 ppb) of 30 homes, 2023"
+note = "90th percentile was below the 2 ppb reporting limit while peak tap sample reached 2.3 ppb (0 of 30 over 15 ppb). As of November 5, 2025, inventory had 0 lead, 0 galvanized requiring replacement, 0 unknown, and 18,023 non-lead service lines."
+
+[[reading]]
+standard = "pfoa"
+value = 2.9
+low = 0.0
+high = 5.3
+unit = "ppt"
+year = 2024
+basis = "highest average (2024)"
+note = "Average (2.9 ppt) sits below EPA's 4 ppt 2029 limit while peak samples reached 5.3 ppt; fails EPA's 0 ppt health goal and is 12 times MDH's 0.24 ppt Health-Based Value."
+
+[[reading]]
+standard = "pfos"
+value = 2.1
+low = 0.0
+high = 3.7
+unit = "ppt"
+year = 2024
+basis = "highest average (2024)"
+note = "Passes EPA's 4 ppt 2029 limit (peak 3.7 ppt), but fails EPA's 0 ppt health goal."
+
+[[reading]]
+standard = "pfhxs"
+value = 2.03
+low = 0.0
+high = 3.3
+unit = "ppt"
+year = 2024
+basis = "highest average (2024)"
+note = "Passes EPA's 10 ppt MCL/MCLG, though combined PFOA+PFOS+PFHxS (7.03 ppt) is 3.5 times Denmark's 2 ppt legal limit. Apple Valley also detected PFBA up to 21.7 ppt and lithium up to 19.7 ppb (avg 9.9 ppb)."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+note = "Not reported as detected in Apple Valley's 2025 CCR monitoring tables."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in Apple Valley's 2025 CCR monitoring tables."
+
+[[reading]]
+standard = "radium"
+value = 4.6
+low = 4.6
+high = 4.6
+unit = "pCi/L"
+basis = "highest result"
+note = "Just 0.4 pCi/L below EPA's 5 pCi/L legal limit and fails EPA's 0 pCi/L cancer health goal."
+
+[[reading]]
+standard = "gross_alpha"
+value = 12.0
+low = 12.0
+high = 12.0
+unit = "pCi/L"
+basis = "highest result"
+note = "Passes EPA's 15 pCi/L legal limit, fails EPA's 0 pCi/L cancer health goal."
+
+[[reading]]
+standard = "nitrate"
+value = 0.29
+low = 0.29
+high = 0.29
+unit = "ppm"
+basis = "highest result"
+note = "Passes EPA's 10 ppm limit."
+
+[[reading]]
+standard = "tthm"
+value = 29.5
+low = 9.0
+high = 29.5
+unit = "ppb"
+basis = "highest result"
+
+[[reading]]
+standard = "haa5"
+value = 4.6
+low = 2.1
+high = 4.6
+unit = "ppb"
+basis = "highest result"
+
+[[reading]]
+standard = "copper"
+value = 0.16
+low = 0.01
+high = 0.31
+unit = "ppm"
+year = 2023
+basis = "90th pct of 30 homes, 2023"
+note = "0 of 30 homes exceeded 1.3 ppm."
+
+[[reading]]
+standard = "anatoxin_a"
+unit = "ppb"
+note = "Not detected (groundwater supply)."
+
+[[reading]]
+standard = "sodium"
+value = 20.9
+low = 20.9
+high = 20.9
+unit = "ppm"
+year = 2023
+basis = "2023 sample"
+note = "Above EPA's 20 ppm guidance for people on severe low-sodium diets; home water softeners add further sodium."

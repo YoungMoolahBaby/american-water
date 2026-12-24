@@ -1,0 +1,109 @@
+# City of Lake Elmo — 2024 monitoring data
+# From the Lake Elmo 2024 Drinking Water Report (latest CCR posted on lakeelmo.gov).
+
+id = "lake_elmo"
+name = "Lake Elmo"
+utility = "City of Lake Elmo Public Works"
+pwsid = "MN1820009"
+population = 15280
+source_water = "Groundwater (4 wells in Jordan and Mt. Simon aquifers, 540–891 ft deep)"
+year = 2024
+source = "https://www.lakeelmo.gov/DocumentCenter/View/336/Consumer-Confidence-Reports-2024-PDF"
+note = "Fast-growing Washington County city sitting directly between Oakdale, Woodbury, and Stillwater on the 3M East Metro PFAS plume. Lake Elmo's latest published CCR (2024 monitoring) recorded PFOA averaging 10.2 ppt (peak 11.0 ppt — 2.55 times EPA's 4 ppt 2029 legal limit and 42.5 times MDH's 0.24 ppt health value), forcing Well #2 shutdown/treatment and a $31.85M 3M-settlement capital plan (~$2,084/person) covering filtration, water mains, and a regional Woodbury interconnection."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 5.2
+unit = "ppb"
+year = 2023
+basis = "90th pct (<5 ppb) of 20 homes, 2023"
+note = "90th percentile was below the 5 ppb reporting limit while peak tap sample reached 5.2 ppb (0 of 20 over 15 ppb). As of September 2024, inventory listed 0 confirmed lead lines, 2 galvanized requiring replacement, 911 unknown, and 1,781 non-lead service lines."
+
+[[reading]]
+standard = "pfoa"
+value = 10.2
+low = 1.3
+high = 11.0
+unit = "ppt"
+basis = "highest average"
+note = "2.55 times EPA's 4 ppt 2029 legal MCL (marked 'TBD in Future') and 42.5 times MDH's 0.24 ppt Health-Based Value; triggered 3M settlement Well #2 filtration and regional interconnect plans."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+note = "Not reported as detected in Lake Elmo's 2024 CCR tables."
+
+[[reading]]
+standard = "pfhxs"
+value = 0.87
+low = 0.0
+high = 1.3
+unit = "ppt"
+basis = "highest average"
+note = "Passes EPA's 10 ppt MCL/MCLG individually; combined PFOA+PFHxS (11.07 ppt) is 5.5 times Denmark's 2 ppt legal limit. Lake Elmo also detected PFBA up to 180 ppt (avg 150 ppt)."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+note = "Not reported as detected in Lake Elmo's 2024 CCR tables."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in Lake Elmo's 2024 CCR tables."
+
+[[reading]]
+standard = "radium"
+unit = "pCi/L"
+note = "Not reported as detected in Lake Elmo's 2024 CCR tables."
+
+[[reading]]
+standard = "gross_alpha"
+unit = "pCi/L"
+note = "Not reported as detected in Lake Elmo's 2024 CCR tables."
+
+[[reading]]
+standard = "nitrate"
+value = 4.1
+low = 3.0
+high = 4.1
+unit = "ppm"
+basis = "highest result"
+note = "Passes EPA's 10 ppm limit, though elevated relative to St. Paul's surface water (0.15 ppm)."
+
+[[reading]]
+standard = "tthm"
+unit = "ppb"
+note = "Not reported as detected in Lake Elmo's 2024 CCR tables."
+
+[[reading]]
+standard = "haa5"
+unit = "ppb"
+note = "Not reported as detected in Lake Elmo's 2024 CCR tables."
+
+[[reading]]
+standard = "copper"
+value = 0.16
+low = 0.0
+high = 0.19
+unit = "ppm"
+year = 2023
+basis = "90th pct of 20 homes, 2023"
+note = "0 of 20 homes exceeded 1.3 ppm."
+
+[[reading]]
+standard = "anatoxin_a"
+unit = "ppb"
+note = "Not detected (groundwater supply)."
+
+[[reading]]
+standard = "sodium"
+value = 7.69
+low = 7.69
+high = 7.69
+unit = "ppm"
+year = 2022
+basis = "2022 sample"
+note = "Below EPA's 20 ppm guidance before home water softening."

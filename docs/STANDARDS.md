@@ -30,7 +30,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Dimension | St. Paul now | Metro worst | Global best-in-class | Why it matters |
 |---|---|---|---|---|
 | Lead in tap water & service lines | 8 ppb 90th pct (peak 63.6 ppb); 17,772 lead lines | St. Paul (8 ppb, 17,772 lines) & South St. Paul (7.99 ppb) | **5 ppb statutory limit; ~0 utility lead service lines** (Netherlands) | St. Paul passes EPA's 15 ppb action level today, yet exceeds the Dutch 5 µg/L statutory limit; Dutch utilities replaced public lead mains in 1995–2006. [source](https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025) |
-| PFAS ('forever chemicals') | 3.38+ ppt sum (1.6 PFOA + 0.91 PFOS + 0.87 PFHxS) | Woodbury (25.7+ ppt sum) & Hastings (24.6+ ppt sum) | **2 ppt legal max for sum of 4 PFAS (since 2021)** (Denmark) | St. Paul passes EPA's pending 2029 rule (4 ppt each for PFOA/PFOS), yet already exceeds Denmark's legally binding 2 ng/L sum-of-4-PFAS standard (and is 6.7× over MDH's 0.24 ppt PFOA health value). [source](https://www.retsinformation.dk/eli/lta/2025/1272) |
+| PFAS ('forever chemicals') | 3.38+ ppt sum (1.6 PFOA + 0.91 PFOS + 0.87 PFHxS) | Woodbury (25.7+ ppt), Hastings (24.6+ ppt), Stillwater (24.3 ppt) & Brooklyn Park (23.5 ppt) | **2 ppt legal max for sum of 4 PFAS (since 2021)** (Denmark) | St. Paul passes EPA's pending 2029 rule (4 ppt each for PFOA/PFOS), yet already exceeds Denmark's legally binding 2 ng/L sum-of-4-PFAS standard (and is 6.7× over MDH's 0.24 ppt PFOA health value). [source](https://www.retsinformation.dk/eli/lta/2025/1272) |
 | Chlorination & disinfection byproducts (TTHM / HAA5) | 42 ppb TTHM, 29.4 ppb HAA5 (chloraminated) | Coon Rapids (55.1 ppb TTHM) & Hastings (53 ppb TTHM) | **0 mg/L routine chlorine residual; 25 ppb 90th pct TTHM cap** (Netherlands) | EPA allows 80 ppb TTHM / 60 ppb HAA5; Dutch utilities distribute biologically stable water through tight pipes with no routine chlorine residual, keeping byproducts near zero. [source](https://www.kwrwater.nl/en/) |
 | Manganese (infant neurodevelopmental hazard) | Not detected (river supply) | Lino Lakes (293 ppb avg, 479 ppb peak — legally compliant) | **50 ppb statutory EU/Danish parametric limit** (Denmark / EU) | Minnesota has no enforceable manganese limit at all (only 100/300 ppb guidance), leaving 1 in 10 residents on public water above infant guidance; Denmark and the EU set a 50 µg/L statutory bar. [source](https://www.retsinformation.dk/eli/lta/2025/1272) |
 | Regional treatment scale & per-resident cost | $556/person (McCarrons plant, 450k people) | $1,747–$4,840/person (Lino Lakes, Hastings, Woodbury) | **10 public regional utilities for 18.05M people (~1.8M avg)** (Netherlands) | St. Paul achieves regional economies of scale, while neighboring metro suburbs build isolated single-hazard plants at 3×–8.7× the cost per resident; the Netherlands consolidated >200 utilities into 10 public regional companies. [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf) |
@@ -39,22 +39,140 @@ Passing every federal drinking water test does not mean water meets health-based
 
 `FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
 
-| Contaminant | Coon Rapids | Hastings | Inver Grove Heights | Lino Lakes | South St. Paul | St. Paul | Woodbury |
-|---|---|---|---|---|---|---|---|
-| Lead | **peak > health** | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** |
-| PFOA (PFAS) | **fails health** | **FAILS LEGAL** | **fails health** | — | **FAILS LEGAL** | **fails health** | **FAILS LEGAL** |
-| PFOS (PFAS) | **fails health** | **fails health** | — | — | **fails health** | **fails health** | **fails health** |
-| PFHxS (PFAS) | ok | ok | ok | — | ok | ok | **peak > health** |
-| Manganese | — | — | — | **unreg > health** | — | — | — |
-| Arsenic | **fails health** | — | — | — | — | — | — |
-| Radium-226 & 228 (combined) | **fails health** | — | **fails health** | **fails health** | **fails health** | — | — |
-| Gross Alpha (radioactive) | **fails health** | — | **fails health** | **fails health** | **FAILS LEGAL** | — | **fails health** |
-| Nitrate (as nitrogen) | ok | ok | — | — | ok | ok | ok |
-| Total Trihalomethanes (TTHM) | legal (group) | legal (group) | legal (group) | legal (group) | — | legal (group) | legal (group) |
-| Haloacetic Acids (HAA5) | legal (group) | legal (group) | legal (group) | — | — | legal (group) | legal (group) |
-| Copper | **peak > health** | ok | ok | ok | ok | ok | ok |
-| Anatoxin-a (algal toxin) | — | — | — | — | — | **peak > health** | — |
-| Sodium | **unreg > health** | ok | ok | ok | ok | **unreg > health** | **unreg > health** |
+| Contaminant | Apple Valley | Brooklyn Park | Burnsville | Coon Rapids | Cottage Grove | Hastings | Inver Grove Heights | Lake Elmo | Lino Lakes | Minneapolis | Oakdale | South St. Paul | St. Paul | Stillwater | White Bear Lake | Woodbury |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Lead | **peak > health** | **fails health** | **peak > health** | **peak > health** | **fails health** | **fails health** | **fails health** | **peak > health** | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** |
+| PFOA (PFAS) | **fails health** | **FAILS LEGAL** | — | **fails health** | **fails health** | **FAILS LEGAL** | **fails health** | **FAILS LEGAL** | — | — | **fails health** | **FAILS LEGAL** | **fails health** | **fails health** | **fails health** | **FAILS LEGAL** |
+| PFOS (PFAS) | **fails health** | **FAILS LEGAL** | **fails health** | **fails health** | — | **fails health** | — | — | — | — | **fails health** | **fails health** | **fails health** | **FAILS LEGAL** | **fails health** | **fails health** |
+| PFHxS (PFAS) | ok | ok | ok | ok | ok | ok | ok | ok | — | — | ok | ok | ok | ok | ok | **peak > health** |
+| Manganese | — | — | — | — | ok | — | — | — | **unreg > health** | — | — | — | — | — | — | — |
+| Arsenic | — | — | — | **fails health** | — | — | — | — | — | — | — | — | — | — | — | — |
+| Radium-226 & 228 (combined) | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** | — | **fails health** | — | **fails health** | — | — | **fails health** | — | — | **fails health** | — |
+| Gross Alpha (radioactive) | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** | — | **fails health** | — | **fails health** | — | — | **FAILS LEGAL** | — | — | — | **fails health** |
+| Nitrate (as nitrogen) | ok | ok | ok | ok | ok | ok | — | ok | — | ok | ok | ok | ok | ok | ok | ok |
+| Total Trihalomethanes (TTHM) | legal (group) | legal (group) | legal (group) | legal (group) | legal (group) | legal (group) | legal (group) | — | legal (group) | legal (group) | legal (group) | — | legal (group) | legal (group) | legal (group) | legal (group) |
+| Haloacetic Acids (HAA5) | legal (group) | legal (group) | legal (group) | legal (group) | legal (group) | legal (group) | legal (group) | — | — | legal (group) | — | — | legal (group) | — | — | legal (group) |
+| Copper | ok | ok | ok | **peak > health** | ok | ok | ok | ok | ok | **peak > health** | ok | ok | ok | ok | ok | ok |
+| Anatoxin-a (algal toxin) | — | — | — | — | — | — | — | — | — | **unreg > health** | — | — | **peak > health** | — | — | — |
+| Sodium | **unreg > health** | **unreg > health** | **unreg > health** | **unreg > health** | ok | ok | ok | ok | ok | **peak > health** | **unreg > health** | ok | **unreg > health** | ok | ok | **unreg > health** |
+
+## Apple Valley (City of Apple Valley Public Works, 2025)
+
+PWSID `MN1190001` · ~55,248 people · Groundwater (15 wells in Prairie du Chien-Jordan, Mt. Simon, and Jordan aquifers, 493–1,127 ft deep). [Water quality report](https://www.applevalleymn.gov/307/Drinking-Water-System)
+
+South Metro Dakota County groundwater utility outside the 3M East Metro settlement area. Apple Valley has 100% verified non-lead service lines (0 lead, 0 galvanized, 0 unknown out of 18,023 lines) and zero 2025 federal violations, yet faces both bedrock radioactivity (combined radium 4.6 pCi/L — 0.4 under EPA's 5 pCi/L limit — and gross alpha 12 pCi/L) and PFAS (PFOA peaking at 5.3 ppt, 7.03 ppt combined PFAS). To remove both simultaneously, Apple Valley is planning a $100M–$106M centralized membrane/RO plant overhaul (~$1,810–$1,919/person), having received only $9.1M of a $40M state bonding request in May 2026.
+
+**Summary:** 0 legal failures, 4 pass legal but fail the health bar, 2 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb (range 0–2.3), 90th pct (<2 ppb) of 30 homes, 2023 | 15 ppb | 0 ppb | **peak above health bar** |
+| PFOA (PFAS) | 2.9 ppt (range 0–5.3), highest average (2024) | 4 ppt | 0 ppt | **passes legal, fails health** |
+| PFOS (PFAS) | 2.1 ppt (range 0–3.7), highest average (2024) | 4 ppt | 0 ppt | **passes legal, fails health** |
+| PFHxS (PFAS) | 2.03 ppt (range 0–3.3), highest average (2024) | 10 ppt | 10 ppt | passes both |
+| Manganese | not detected | unregulated | 100 ppb | not detected |
+| Arsenic | not detected | 10 ppb | 0 ppb | not detected |
+| Radium-226 & 228 (combined) | 4.6 pCi/L, highest result | 5 pCi/L | 0 pCi/L | **passes legal, fails health** |
+| Gross Alpha (radioactive) | 12 pCi/L, highest result | 15 pCi/L | 0 pCi/L | **passes legal, fails health** |
+| Nitrate (as nitrogen) | 0.29 ppm, highest result | 10 ppm | 10 ppm | passes both |
+| Total Trihalomethanes (TTHM) | 29.5 ppb (range 9–29.5), highest result | 80 ppb | group (down to 0) | passes legal (group limit) |
+| Haloacetic Acids (HAA5) | 4.6 ppb (range 2.1–4.6), highest result | 60 ppb | group (down to 0) | passes legal (group limit) |
+| Copper | 0.16 ppm (range 0.01–0.31), 90th pct of 30 homes, 2023 | 1.3 ppm | 1.3 ppm | passes both |
+| Anatoxin-a (algal toxin) | not detected | unregulated | 0.1 ppb | not detected |
+| Sodium | 20.9 ppm, 2023 sample | unregulated | 20 ppm | **unregulated; above health bar** |
+
+### City notes
+- **Lead**: 90th percentile was below the 2 ppb reporting limit while peak tap sample reached 2.3 ppb (0 of 30 over 15 ppb). As of November 5, 2025, inventory had 0 lead, 0 galvanized requiring replacement, 0 unknown, and 18,023 non-lead service lines.
+- **PFOA (PFAS)**: Average (2.9 ppt) sits below EPA's 4 ppt 2029 limit while peak samples reached 5.3 ppt; fails EPA's 0 ppt health goal and is 12 times MDH's 0.24 ppt Health-Based Value.
+- **PFOS (PFAS)**: Passes EPA's 4 ppt 2029 limit (peak 3.7 ppt), but fails EPA's 0 ppt health goal.
+- **PFHxS (PFAS)**: Passes EPA's 10 ppt MCL/MCLG, though combined PFOA+PFOS+PFHxS (7.03 ppt) is 3.5 times Denmark's 2 ppt legal limit. Apple Valley also detected PFBA up to 21.7 ppt and lithium up to 19.7 ppb (avg 9.9 ppb).
+- **Manganese**: Not reported as detected in Apple Valley's 2025 CCR monitoring tables.
+- **Arsenic**: Not reported as detected in Apple Valley's 2025 CCR monitoring tables.
+- **Radium-226 & 228 (combined)**: Just 0.4 pCi/L below EPA's 5 pCi/L legal limit and fails EPA's 0 pCi/L cancer health goal.
+- **Gross Alpha (radioactive)**: Passes EPA's 15 pCi/L legal limit, fails EPA's 0 pCi/L cancer health goal.
+- **Nitrate (as nitrogen)**: Passes EPA's 10 ppm limit.
+- **Copper**: 0 of 30 homes exceeded 1.3 ppm.
+- **Anatoxin-a (algal toxin)**: Not detected (groundwater supply).
+- **Sodium**: Above EPA's 20 ppm guidance for people on severe low-sodium diets; home water softeners add further sodium.
+
+## Brooklyn Park (City of Brooklyn Park Operations & Maintenance, 2025)
+
+PWSID `MN1270005` · ~83,543 people · Groundwater (16 wells in Prairie du Chien-Jordan, Jordan, St. Lawrence, and Tunnel City aquifers, 223–674 ft deep). [Water quality report](https://www.brooklynpark.org/wp-content/uploads/2026/06/CCR_Report_PWS_1270005_2025.pdf)
+
+The single largest public water system in Minnesota testing above EPA's 2029 PFAS legal limits — and completely outside the 3M East Metro settlement area. In 2025, Brooklyn Park failed BOTH EPA's 4 ppt PFOA limit (8.3 ppt avg, peak 9.6) AND EPA's 4 ppt PFOS limit (8.4 ppt avg, peak 9.5), totaling 23.47 ppt across the four regulated PFAS (nearly 12 times Denmark's 2 ppt legal limit). Brooklyn Park also detects bedrock gross alpha (13 pCi/L), radium (1.4 pCi/L), sodium (22.3 ppm), lithium (11.7 ppb), and trace TCE (0.16 ppb), while weighing $50M–$80M in centralized PFAS treatment upgrades.
+
+**Summary:** 2 legal failures, 3 pass legal but fail the health bar, 1 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1.2 ppb (range 0–4.5), 90th pct of 30 homes, 2023 | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | 8.3 ppt (range 0–9.6), highest average | 4 ppt | 0 ppt | **fails legal limit** |
+| PFOS (PFAS) | 8.4 ppt (range 0–9.5), highest average | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 5.25 ppt (range 0–6.7), highest average | 10 ppt | 10 ppt | passes both |
+| Manganese | not detected | unregulated | 100 ppb | not detected |
+| Arsenic | not detected | 10 ppb | 0 ppb | not detected |
+| Radium-226 & 228 (combined) | 1.4 pCi/L, 2021 sample | 5 pCi/L | 0 pCi/L | **passes legal, fails health** |
+| Gross Alpha (radioactive) | 13 pCi/L (range 0–13), highest result (2021) | 15 pCi/L | 0 pCi/L | **passes legal, fails health** |
+| Nitrate (as nitrogen) | 0.67 ppm, highest result | 10 ppm | 10 ppm | passes both |
+| Total Trihalomethanes (TTHM) | 30.3 ppb (range 15.8–31.1), highest average | 80 ppb | group (down to 0) | passes legal (group limit) |
+| Haloacetic Acids (HAA5) | 7.9 ppb (range 4.3–8.1), highest average | 60 ppb | group (down to 0) | passes legal (group limit) |
+| Copper | 0.25 ppm (range 0.04–0.42), 90th pct of 30 homes, 2023 | 1.3 ppm | 1.3 ppm | passes both |
+| Anatoxin-a (algal toxin) | not detected | unregulated | 0.1 ppb | not detected |
+| Sodium | 22.3 ppm (range 15.6–22.3), 2023 sample | unregulated | 20 ppm | **unregulated; above health bar** |
+
+### City notes
+- **Lead**: 0 of 30 homes exceeded 15 ppb. As of December 15, 2025, inventory had 0 confirmed lead lines, 0 galvanized requiring replacement, 65 unknown, and 23,612 non-lead service lines.
+- **PFOA (PFAS)**: More than double EPA's 4 ppt 2029 legal MCL (marked 'TBD in Future') and 34.6 times MDH's 0.24 ppt Health-Based Value; Brooklyn Park cannot use East Metro 3M settlement grants.
+- **PFOS (PFAS)**: More than double EPA's 4 ppt 2029 legal MCL (marked 'TBD in Future') and fails EPA's 0 ppt health goal.
+- **PFHxS (PFAS)**: Passes EPA's 10 ppt MCL/MCLG individually, but combines with PFOA (8.3), PFOS (8.4), and PFNA (1.52) to 23.47 ppt — nearly 12 times Denmark's 2 ppt legal standard. Also detected PFBA up to 28.4 ppt, lithium at 11.7 ppb, and TCE at 0.16 ppb.
+- **Manganese**: Not reported as detected in Brooklyn Park's 2025 CCR tables.
+- **Arsenic**: Not reported as detected in Brooklyn Park's 2025 CCR tables.
+- **Radium-226 & 228 (combined)**: Passes EPA's 5 pCi/L legal limit, fails EPA's 0 pCi/L cancer health goal.
+- **Gross Alpha (radioactive)**: Within 2 pCi/L of EPA's 15 pCi/L legal limit and fails EPA's 0 pCi/L cancer health goal.
+- **Nitrate (as nitrogen)**: Passes EPA's 10 ppm limit.
+- **Copper**: 0 of 30 homes exceeded 1.3 ppm.
+- **Anatoxin-a (algal toxin)**: Not detected (groundwater supply).
+- **Sodium**: Above EPA's 20 ppm guidance for people on severe low-sodium diets; home water softeners add further sodium.
+
+## Burnsville (City of Burnsville Public Works (Burnsville-Savage WTP), 2025)
+
+PWSID `MN1190002` · ~65,244 people · Hybrid surface water (Kraemer Quarry) and groundwater (14 wells in Prairie du Chien-Jordan, Mt. Simon, and Jordan aquifers, 298–1,030 ft deep). [Water quality report](https://www.burnsvillemn.gov/DocumentCenter/View/31490)
+
+Dakota County utility running a unique hybrid surface-water (Kraemer Quarry) and deep-well plant shared with neighboring Savage (built in 1976). Burnsville has 0 confirmed lead lines and only 14 unknown out of 17,018 lines (99.9% verified non-lead) and met every federal standard in 2025 — yet records the highest tap sodium in the 15-city metro dataset (41.1 ppm, over twice EPA's 20 ppm guidance), plus bedrock gross alpha (6.7 pCi/L), radium (2.3 pCi/L), low-level PFOS/PFHxS (2.65 ppt combined), lithium (10.2 ppb), and surface-water disinfection byproducts (TTHM up to 48.1 ppb).
+
+**Summary:** 0 legal failures, 3 pass legal but fail the health bar, 2 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb (range 0–3.7), 90th pct (<2 ppb) of 30 homes, 2024 | 15 ppb | 0 ppb | **peak above health bar** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | 1.2 ppt (range 0–1.2), 2023 sample | 4 ppt | 0 ppt | **passes legal, fails health** |
+| PFHxS (PFAS) | 1.45 ppt (range 0–1.45), 2023 sample | 10 ppt | 10 ppt | passes both |
+| Manganese | not detected | unregulated | 100 ppb | not detected |
+| Arsenic | not detected | 10 ppb | 0 ppb | not detected |
+| Radium-226 & 228 (combined) | 2.3 pCi/L, 2023 sample | 5 pCi/L | 0 pCi/L | **passes legal, fails health** |
+| Gross Alpha (radioactive) | 6.7 pCi/L, 2023 sample | 15 pCi/L | 0 pCi/L | **passes legal, fails health** |
+| Nitrate (as nitrogen) | 0.36 ppm (range 0.25–0.36), highest result | 10 ppm | 10 ppm | passes both |
+| Total Trihalomethanes (TTHM) | 29.3 ppb (range 6.8–48.1), highest average | 80 ppb | group (down to 0) | passes legal (group limit) |
+| Haloacetic Acids (HAA5) | 6.1 ppb (range 1.1–8.4), highest average | 60 ppb | group (down to 0) | passes legal (group limit) |
+| Copper | 0.56 ppm (range 0–0.72), 90th pct of 30 homes, 2024 | 1.3 ppm | 1.3 ppm | passes both |
+| Anatoxin-a (algal toxin) | not detected | unregulated | 0.1 ppb | not detected |
+| Sodium | 41.1 ppm, 2024 sample | unregulated | 20 ppm | **unregulated; above health bar** |
+
+### City notes
+- **Lead**: 90th percentile was below the 2 ppb reporting limit while peak tap sample reached 3.7 ppb (0 of 30 over 15 ppb). As of November 11, 2025, inventory had 0 lead, 0 galvanized requiring replacement, 14 unknown, and 17,004 non-lead service lines.
+- **PFOA (PFAS)**: Not reported as detected in Burnsville's 2025 CCR tables.
+- **PFOS (PFAS)**: Passes EPA's 4 ppt 2029 limit, but fails EPA's 0 ppt health goal.
+- **PFHxS (PFAS)**: Passes EPA's 10 ppt MCL/MCLG, though combined PFOS+PFHxS (2.65 ppt) exceeds Denmark's 2 ppt legal limit. Burnsville also detected PFBA at 19.6 ppt, lithium at 10.2 ppb (peak 11.7 ppb), and endothall herbicide at 5.5 ppb.
+- **Manganese**: Not reported as detected in Burnsville's 2025 CCR tables.
+- **Arsenic**: Not reported as detected in Burnsville's 2025 CCR tables.
+- **Radium-226 & 228 (combined)**: Passes EPA's 5 pCi/L legal limit, fails EPA's 0 pCi/L cancer health goal.
+- **Gross Alpha (radioactive)**: Passes EPA's 15 pCi/L legal limit, fails EPA's 0 pCi/L cancer health goal.
+- **Nitrate (as nitrogen)**: Passes EPA's 10 ppm limit.
+- **Total Trihalomethanes (TTHM)**: Higher than pure groundwater utilities because Kraemer Quarry surface water requires stronger chlorination.
+- **Copper**: 0 of 30 homes exceeded 1.3 ppm.
+- **Anatoxin-a (algal toxin)**: Not reported as detected in Burnsville's 2025 CCR tables.
+- **Sodium**: Highest tap sodium among all tracked metro cities — more than double EPA's 20 ppm low-sodium diet guidance before home softening.
 
 ## Coon Rapids (City of Coon Rapids Utilities, 2025)
 
@@ -92,6 +210,45 @@ North Metro groundwater system completing the Minnesota hazard profile with natu
 - **Copper**: 90th percentile (1.02 ppm) passed the 1.3 ppm action level, while 2 of 30 sampled homes exceeded 1.3 ppm (peak 1.53 ppm).
 - **Anatoxin-a (algal toxin)**: Not detected (groundwater supply).
 - **Sodium**: Above EPA's 20 ppm guidance for people on severe low-sodium diets; home water softening raises it further.
+
+## Cottage Grove (City of Cottage Grove Public Works, 2024)
+
+PWSID `MN1820004` · ~43,690 people · Groundwater (12 wells in the Jordan aquifer, 284–475 ft deep). [Water quality report](https://www.cottagegrovemn.gov/DocumentCenter/View/6036)
+
+Fast-growing East Metro 3M PFAS settlement hub running seven interim PFAS plants while building two permanent 3M-funded facilities (Low Zone GAC plant online June 2025 at ~$41M–$42M; Intermediate Zone Anion Exchange plant under construction for 2028 with $101.6M in settlement funding — roughly $3,280/person combined). Cottage Grove met every federal limit in its 2025 report (2024 monitoring), yet natural groundwater gross alpha hit 14.9 pCi/L (0.1 pCi/L under EPA's 15 pCi/L legal ceiling) and combined radium reached 4.0 pCi/L.
+
+**Summary:** 0 legal failures, 4 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 2.1 ppb (range 0–18.1), 90th pct of 30 homes, Aug 2022 | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | 1.9 ppt (range 0–3), highest average | 4 ppt | 0 ppt | **passes legal, fails health** |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | 0.66 ppt (range 0–0.91), highest average | 10 ppt | 10 ppt | passes both |
+| Manganese | 58.7 ppb (range 19.1–58.8), highest average (2020 UCMR4) | unregulated | 100 ppb | passes both |
+| Arsenic | not detected | 10 ppb | 0 ppb | not detected |
+| Radium-226 & 228 (combined) | 4 pCi/L (range 1.1–4), highest result | 5 pCi/L | 0 pCi/L | **passes legal, fails health** |
+| Gross Alpha (radioactive) | 14.9 pCi/L (range 6.8–14.9), highest result | 15 pCi/L | 0 pCi/L | **passes legal, fails health** |
+| Nitrate (as nitrogen) | 1.2 ppm (range 0.08–1.2), highest result | 10 ppm | 10 ppm | passes both |
+| Total Trihalomethanes (TTHM) | 8.3 ppb (range 0–8.3), highest result | 80 ppb | group (down to 0) | passes legal (group limit) |
+| Haloacetic Acids (HAA5) | 1.2 ppb (range 0–1.2), highest result | 60 ppb | group (down to 0) | passes legal (group limit) |
+| Copper | 0.09 ppm (range 0.01–0.16), 90th pct of 30 homes, Aug 2022 | 1.3 ppm | 1.3 ppm | passes both |
+| Anatoxin-a (algal toxin) | not detected | unregulated | 0.1 ppb | not detected |
+| Sodium | 11.4 ppm (range 3.92–11.4), highest result | unregulated | 20 ppm | passes both |
+
+### City notes
+- **Lead**: 1 of 30 homes exceeded 15 ppb (peak 18.1 ppb). As of October 16, 2024, inventory listed 0 confirmed lead lines, 0 galvanized requiring replacement, 537 unknown, and 13,852 non-lead service lines.
+- **PFOA (PFAS)**: Passes EPA's 4 ppt 2029 limit (CCR notes table includes wells not currently supplying water directly while 7 interim PFAS plants operate), but fails EPA's 0 ppt health goal and exceeds MDH's 0.24 ppt Health-Based Value.
+- **PFOS (PFAS)**: Not reported as detected in Cottage Grove's 2025 CCR monitoring tables (2024 data).
+- **PFHxS (PFAS)**: Passes EPA's 10 ppt MCL/MCLG. Cottage Grove also detected 7 other unregulated PFAS compounds, including PFBA up to 370 ppt (avg 226 ppt).
+- **Manganese**: Passes MDH's 100 ppb infant guidance, though above EPA's 50 ppb secondary taste/staining bar and the EU/Danish 50 µg/L statutory parametric limit.
+- **Arsenic**: Not reported as detected in Cottage Grove's 2025 CCR tables.
+- **Radium-226 & 228 (combined)**: Passes EPA's 5 pCi/L legal limit (within 1 pCi/L), but fails EPA's 0 pCi/L cancer health goal; PFAS GAC/anion-exchange plants do not remove cation radium.
+- **Gross Alpha (radioactive)**: Just 0.1 pCi/L below EPA's 15 pCi/L legal limit and fails EPA's 0 pCi/L health goal; uranium was also detected at 7.6 µg/L.
+- **Nitrate (as nitrogen)**: Passes EPA's 10 ppm limit.
+- **Copper**: 0 of 30 homes exceeded 1.3 ppm.
+- **Anatoxin-a (algal toxin)**: Not detected (groundwater supply).
+- **Sodium**: Below EPA's 20 ppm guidance leaving the plant, though 17-grain hardness (298 ppm) means most homes run salt water softeners.
 
 ## Hastings (City of Hastings Public Works, 2025)
 
@@ -171,6 +328,47 @@ Dakota County Jordan-aquifer groundwater system directly south of South St. Paul
 - **Anatoxin-a (algal toxin)**: Not detected (groundwater supply).
 - **Sodium**: Below EPA's 20 ppm low-sodium diet guidance leaving the plant, but the CCR notes 20–22 grain hardness means most homes run salt water softeners that raise tap sodium. Note: the printed 2025 CCR p. 7 misprints 'ppb' instead of 'ppm' for both Sodium (20 ppm guidance) and Sulfate (500 ppm guidance).
 
+## Lake Elmo (City of Lake Elmo Public Works, 2024)
+
+PWSID `MN1820009` · ~15,280 people · Groundwater (4 wells in Jordan and Mt. Simon aquifers, 540–891 ft deep). [Water quality report](https://www.lakeelmo.gov/DocumentCenter/View/336/Consumer-Confidence-Reports-2024-PDF)
+
+Fast-growing Washington County city sitting directly between Oakdale, Woodbury, and Stillwater on the 3M East Metro PFAS plume. Lake Elmo's latest published CCR (2024 monitoring) recorded PFOA averaging 10.2 ppt (peak 11.0 ppt — 2.55 times EPA's 4 ppt 2029 legal limit and 42.5 times MDH's 0.24 ppt health value), forcing Well #2 shutdown/treatment and a $31.85M 3M-settlement capital plan (~$2,084/person) covering filtration, water mains, and a regional Woodbury interconnection.
+
+**Summary:** 1 legal failure, 0 pass legal but fail the health bar, 1 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb (range 0–5.2), 90th pct (<5 ppb) of 20 homes, 2023 | 15 ppb | 0 ppb | **peak above health bar** |
+| PFOA (PFAS) | 10.2 ppt (range 1.3–11), highest average | 4 ppt | 0 ppt | **fails legal limit** |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | 0.87 ppt (range 0–1.3), highest average | 10 ppt | 10 ppt | passes both |
+| Manganese | not detected | unregulated | 100 ppb | not detected |
+| Arsenic | not detected | 10 ppb | 0 ppb | not detected |
+| Radium-226 & 228 (combined) | not detected | 5 pCi/L | 0 pCi/L | not detected |
+| Gross Alpha (radioactive) | not detected | 15 pCi/L | 0 pCi/L | not detected |
+| Nitrate (as nitrogen) | 4.1 ppm (range 3–4.1), highest result | 10 ppm | 10 ppm | passes both |
+| Total Trihalomethanes (TTHM) | not detected | 80 ppb | group (down to 0) | not detected |
+| Haloacetic Acids (HAA5) | not detected | 60 ppb | group (down to 0) | not detected |
+| Copper | 0.16 ppm (range 0–0.19), 90th pct of 20 homes, 2023 | 1.3 ppm | 1.3 ppm | passes both |
+| Anatoxin-a (algal toxin) | not detected | unregulated | 0.1 ppb | not detected |
+| Sodium | 7.69 ppm, 2022 sample | unregulated | 20 ppm | passes both |
+
+### City notes
+- **Lead**: 90th percentile was below the 5 ppb reporting limit while peak tap sample reached 5.2 ppb (0 of 20 over 15 ppb). As of September 2024, inventory listed 0 confirmed lead lines, 2 galvanized requiring replacement, 911 unknown, and 1,781 non-lead service lines.
+- **PFOA (PFAS)**: 2.55 times EPA's 4 ppt 2029 legal MCL (marked 'TBD in Future') and 42.5 times MDH's 0.24 ppt Health-Based Value; triggered 3M settlement Well #2 filtration and regional interconnect plans.
+- **PFOS (PFAS)**: Not reported as detected in Lake Elmo's 2024 CCR tables.
+- **PFHxS (PFAS)**: Passes EPA's 10 ppt MCL/MCLG individually; combined PFOA+PFHxS (11.07 ppt) is 5.5 times Denmark's 2 ppt legal limit. Lake Elmo also detected PFBA up to 180 ppt (avg 150 ppt).
+- **Manganese**: Not reported as detected in Lake Elmo's 2024 CCR tables.
+- **Arsenic**: Not reported as detected in Lake Elmo's 2024 CCR tables.
+- **Radium-226 & 228 (combined)**: Not reported as detected in Lake Elmo's 2024 CCR tables.
+- **Gross Alpha (radioactive)**: Not reported as detected in Lake Elmo's 2024 CCR tables.
+- **Nitrate (as nitrogen)**: Passes EPA's 10 ppm limit, though elevated relative to St. Paul's surface water (0.15 ppm).
+- **Total Trihalomethanes (TTHM)**: Not reported as detected in Lake Elmo's 2024 CCR tables.
+- **Haloacetic Acids (HAA5)**: Not reported as detected in Lake Elmo's 2024 CCR tables.
+- **Copper**: 0 of 20 homes exceeded 1.3 ppm.
+- **Anatoxin-a (algal toxin)**: Not detected (groundwater supply).
+- **Sodium**: Below EPA's 20 ppm guidance before home water softening.
+
 ## Lino Lakes (City of Lino Lakes Public Works, 2025)
 
 PWSID `MN1020023` · ~18,608 people · Groundwater (6 wells in Prairie du Chien-Jordan and Jordan-St. Lawrence aquifers, 258–338 ft deep). [Water quality report](https://www.linolakes.gov/327/Lino-Lakes-Water-Quality-Report-PDF)
@@ -209,6 +407,87 @@ Northeast Metro groundwater system illustrating Minnesota's unregulated-manganes
 - **Haloacetic Acids (HAA5)**: Not reported as detected in Lino Lakes's 2025 CCR tables.
 - **Copper**: 0 of 30 homes exceeded 1.3 ppm.
 - **Anatoxin-a (algal toxin)**: Not detected (groundwater supply).
+
+## Minneapolis (Minneapolis Water Treatment & Distribution Services, 2025)
+
+PWSID `MN1270024` · ~425,300 people · Surface water (Mississippi River; 78 MGD Columbia Heights ultrafiltration & Fridley softening plants). [Water quality report](https://www.minneapolismn.gov/media/-www-content-assets/documents/2025-CCR-Revised-(2).pdf)
+
+Twin Cities core surface-water peer directly across the Mississippi River from St. Paul (serving ~425,300 people directly plus wholesale suburbs). Drawing upstream of the East Metro 3M plumes, Minneapolis had zero regulated PFOA/PFOS/PFHxS detections in 2025 and holds lead's 90th percentile to 2 ppb via orthophosphate corrosion control and high pH (9.06) — despite having 38,473 known lead service lines (more than double St. Paul's 17,772, with 2026 PFA LSLR aid capped at $21.38M). Shares St. Paul's river challenges: unregulated algal toxin anatoxin-a hit 0.20 ppb (2× MDH's 0.1 ppb guidance), chloraminated TTHM averaged 36.8 ppb (peak 66.1 ppb), and seasonal river sodium peaked at 22.2 ppm.
+
+**Summary:** 0 legal failures, 1 pass legal but fail the health bar, 3 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 2 ppb (range 0–4), 90th pct of 67 homes, Aug 2024 | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Manganese | not detected | unregulated | 100 ppb | not detected |
+| Arsenic | not detected | 10 ppb | 0 ppb | not detected |
+| Radium-226 & 228 (combined) | not detected | 5 pCi/L | 0 pCi/L | not detected |
+| Gross Alpha (radioactive) | not detected | 15 pCi/L | 0 pCi/L | not detected |
+| Nitrate (as nitrogen) | 0.67 ppm (range 0.65–0.67), highest single result | 10 ppm | 10 ppm | passes both |
+| Total Trihalomethanes (TTHM) | 36.8 ppb (range 8.5–66.1), highest average | 80 ppb | group (down to 0) | passes legal (group limit) |
+| Haloacetic Acids (HAA5) | 23.6 ppb (range 2.2–40.9), highest average | 60 ppb | group (down to 0) | passes legal (group limit) |
+| Copper | 0.07 ppm (range 0–1.48), 90th pct of 67 homes, Aug 2024 | 1.3 ppm | 1.3 ppm | **peak above health bar** |
+| Anatoxin-a (algal toxin) | 0.2 ppb (range 0–0.2), highest result (1 of 14 events, May–Nov) | unregulated | 0.1 ppb | **unregulated; above health bar** |
+| Sodium | 18.7 ppm (range 14.6–22.2), 2025 CCR & Plant Effluent Record of Data | unregulated | 20 ppm | **peak above health bar** |
+
+### City notes
+- **Lead**: Passes EPA's 15 ppb action level (and even the Dutch 5 ppb tap bar) on 90th percentile via orthophosphate (0.84 ppm PO4) and pH 9.06, while 1 of 67 homes hit an outlier 133,000 ppb (follow-up <2 ppb). Minneapolis still has 38,473 known lead service lines (property owners own the entire line to the main); 2026 PFA LSLR funding was capped at $21.38M.
+- **PFOA (PFAS)**: Not detected in Minneapolis's 2025 CCR (Mississippi River intake is upstream of East Metro 3M plumes; only short-chain unregulated PFBA 10.12 ppt, PFPeA 1.9 ppt, PFHxA 1.28 ppt, and PFBS 1.16 ppt were detected).
+- **PFOS (PFAS)**: Not detected in Minneapolis's 2025 CCR tables.
+- **PFHxS (PFAS)**: Not detected in Minneapolis's 2025 CCR tables.
+- **Manganese**: Not detected (<10 ppb in 2025 Plant Effluent Record of Data; surface water supply).
+- **Arsenic**: Not detected in Minneapolis's 2025 CCR tables (surface water supply).
+- **Radium-226 & 228 (combined)**: Not detected in Minneapolis's 2025 CCR tables (surface water supply).
+- **Gross Alpha (radioactive)**: Not detected in Minneapolis's 2025 CCR tables (surface water supply).
+- **Nitrate (as nitrogen)**: Passes EPA's 10 ppm limit.
+- **Total Trihalomethanes (TTHM)**: Meets EPA's 80 ppb group limit and runs slightly below St. Paul (42 ppb), though peak samples hit 66.1 ppb — far above Dutch chlorine-free distribution.
+- **Copper**: 90th percentile (0.07 ppm) is well below 1.3 ppm, while 1 of 67 homes peaked at 1.48 ppm (follow-up <0.07 ppm).
+- **Anatoxin-a (algal toxin)**: Unregulated algal toxin from Mississippi River blue-green algae — reached 2 times MDH's 0.1 ppb health comparison value (detected once in 14 May–November events; cylindrospermopsin also peaked at 0.18 ppb).
+- **Sodium**: Average (18.6–18.7 ppm) sits just under EPA's 20 ppm low-sodium diet guidance, while seasonal Mississippi River peaks hit 22.2 ppm.
+
+## Oakdale (City of Oakdale Public Works, 2025)
+
+PWSID `MN1820016` · ~30,047 people · Groundwater (5 wells in the Jordan aquifer, 501–563 ft deep). [Water quality report](https://www.oakdalemn.gov/DocumentCenter/View/2041)
+
+East Metro city directly bordering St. Paul's eastern suburbs and home to the 3M Oakdale Disposal Superfund site. Oakdale built the first full-scale municipal PFAS GAC treatment plant (2,400 gpm on Hadley Ave) in 2006, so it passes every U.S. federal drinking-water limit in 2025 — yet still detects 1.2 ppt PFOA, 1.1 ppt PFOS, 2.29 ppt PFHxS (4.59 ppt combined — more than twice Denmark's 2 ppt legal sum-of-4 limit), PFBA up to 2,900 ppt, sodium at 36.4 ppm (highest among tracked metro cities), and 2,863 unknown service lines.
+
+**Summary:** 0 legal failures, 3 pass legal but fail the health bar, 1 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1.6 ppb (range 0–2), 90th pct of 30 homes | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | 1.2 ppt (range 0–1.5), highest average | 4 ppt | 0 ppt | **passes legal, fails health** |
+| PFOS (PFAS) | 1.1 ppt (range 0–1.5), highest average | 4 ppt | 0 ppt | **passes legal, fails health** |
+| PFHxS (PFAS) | 2.29 ppt (range 0–2.6), highest average | 10 ppt | 10 ppt | passes both |
+| Manganese | not detected | unregulated | 100 ppb | not detected |
+| Arsenic | not detected | 10 ppb | 0 ppb | not detected |
+| Radium-226 & 228 (combined) | not detected | 5 pCi/L | 0 pCi/L | not detected |
+| Gross Alpha (radioactive) | not detected | 15 pCi/L | 0 pCi/L | not detected |
+| Nitrate (as nitrogen) | 2.4 ppm (range 0–2.4), highest result | 10 ppm | 10 ppm | passes both |
+| Total Trihalomethanes (TTHM) | 3.4 ppb (range 0–3.4), highest result | 80 ppb | group (down to 0) | passes legal (group limit) |
+| Haloacetic Acids (HAA5) | not detected | 60 ppb | group (down to 0) | not detected |
+| Copper | 0.14 ppm (range 0.04–0.24), 90th pct of 30 homes | 1.3 ppm | 1.3 ppm | passes both |
+| Anatoxin-a (algal toxin) | not detected | unregulated | 0.1 ppb | not detected |
+| Sodium | 36.4 ppm (range 11.3–36.4), highest result | unregulated | 20 ppm | **unregulated; above health bar** |
+
+### City notes
+- **Lead**: 0 of 30 homes exceeded 15 ppb. As of November 17, 2025, inventory listed 24 lead lines, 11 galvanized requiring replacement, 2,863 unknown material, and 5,465 non-lead service lines.
+- **PFOA (PFAS)**: Passes EPA's 4 ppt 2029 limit thanks to Oakdale's Hadley Ave GAC filtration plant, but fails EPA's 0 ppt health goal and is 5 times MDH's 0.24 ppt Health-Based Value.
+- **PFOS (PFAS)**: Passes EPA's 4 ppt 2029 limit, but fails EPA's 0 ppt health goal.
+- **PFHxS (PFAS)**: Below EPA's 10 ppt MCL/MCLG, though combined PFOA+PFOS+PFHxS (4.59 ppt) exceeds Denmark's 2 ppt legal limit. Oakdale also detected 6 other unregulated PFAS compounds in 2025, including PFBA averaging 1,313.2 ppt (peak 2,900 ppt).
+- **Manganese**: Not reported as detected in Oakdale's 2025 CCR tables.
+- **Arsenic**: Not reported as detected in Oakdale's 2025 CCR tables.
+- **Radium-226 & 228 (combined)**: Not reported as detected in Oakdale's 2025 CCR tables.
+- **Gross Alpha (radioactive)**: Not reported as detected in Oakdale's 2025 CCR tables.
+- **Nitrate (as nitrogen)**: Passes EPA's 10 ppm limit and acute infant MCLG.
+- **Total Trihalomethanes (TTHM)**: Very low disinfection byproducts compared to surface-water systems like St. Paul (42 ppb).
+- **Haloacetic Acids (HAA5)**: Not reported as detected in Oakdale's 2025 CCR tables.
+- **Copper**: 0 of 30 homes exceeded 1.3 ppm.
+- **Anatoxin-a (algal toxin)**: Not detected (groundwater supply).
+- **Sodium**: Nearly double EPA's 20 ppm guidance for people on severe low-sodium diets; home water softeners add further sodium.
 
 ## South St. Paul (City of South St. Paul Public Works, 2025)
 
@@ -286,6 +565,87 @@ Serves ~450,000 people across St. Paul and 13 surrounding communities. SPRWS pas
 - **Copper**: 0 of 105 homes exceeded the 1.3 ppm action level.
 - **Anatoxin-a (algal toxin)**: Average (0.02 ppb) stayed below MDH's 0.1 ppb guidance, but peak sampling reached 0.27 ppb (2.7 times the health comparison value).
 - **Sodium**: Above EPA's 20 ppm guidance for people on severe low-sodium diets; home water softening raises it further.
+
+## Stillwater (City of Stillwater Public Works, 2025)
+
+PWSID `MN1820024` · ~20,600 people · Groundwater (8 wells in Prairie du Chien-Jordan and Jordan aquifers, 83–305 ft deep). [Water quality report](https://www.stillwatermn.gov/DocumentCenter/View/437)
+
+Washington County city on the St. Croix River outside the core 3M settlement priority grants. Stillwater's 2025 report confirms PFOS averaged 11 ppt (2.75 times EPA's 4 ppt 2029 legal limit, peak 12 ppt), PFOA hit 4 ppt, PFHxS hit 7.77 ppt, and PFNA hit 1.5 ppt (24.27 ppt sum — 12 times Denmark's 2 ppt legal limit). With decentralized wells and no central treatment plant, Stillwater estimates $40 million (~$1,942/person) for up to three PFAS plants and requested $33M in state bonding (SF 1010), while replacing 691 galvanized-requiring-replacement service lines with a $1.26M PFA grant.
+
+**Summary:** 1 legal failure, 2 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 2 ppb (range 0–2.6), 90th pct of 30 homes | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | 4 ppt (range 0–4), highest average | 4 ppt | 0 ppt | **passes legal, fails health** |
+| PFOS (PFAS) | 11 ppt (range 0–12), highest average | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 7.77 ppt (range 0–8.4), highest average | 10 ppt | 10 ppt | passes both |
+| Manganese | not detected | unregulated | 100 ppb | not detected |
+| Arsenic | not detected | 10 ppb | 0 ppb | not detected |
+| Radium-226 & 228 (combined) | not detected | 5 pCi/L | 0 pCi/L | not detected |
+| Gross Alpha (radioactive) | not detected | 15 pCi/L | 0 pCi/L | not detected |
+| Nitrate (as nitrogen) | 3.9 ppm (range 1.7–3.9), highest result | 10 ppm | 10 ppm | passes both |
+| Total Trihalomethanes (TTHM) | 2.4 ppb (range 1.1–2.4), highest result | 80 ppb | group (down to 0) | passes legal (group limit) |
+| Haloacetic Acids (HAA5) | not detected | 60 ppb | group (down to 0) | not detected |
+| Copper | 0.51 ppm (range 0.02–1.02), 90th pct of 30 homes | 1.3 ppm | 1.3 ppm | passes both |
+| Anatoxin-a (algal toxin) | not detected | unregulated | 0.1 ppb | not detected |
+| Sodium | 6.5 ppm, highest result | unregulated | 20 ppm | passes both |
+
+### City notes
+- **Lead**: 0 of 30 homes exceeded 15 ppb. As of November 7, 2025, inventory had 0 confirmed lead lines, 691 galvanized requiring replacement, 0 unknown, and 5,958 non-lead lines; Stillwater received a $1.26M PFA LSLR grant in August 2025.
+- **PFOA (PFAS)**: Right at EPA's 4 ppt 2029 legal limit (marked 'TBD in Future'), fails EPA's 0 ppt health goal, and is 16.7 times MDH's 0.24 ppt Health-Based Value.
+- **PFOS (PFAS)**: 2.75 times EPA's 4 ppt 2029 legal MCL (marked 'TBD in Future'); Stillwater proactively shut down impacted wells and is working with a consultant on up to three treatment plants ($40M est.).
+- **PFHxS (PFAS)**: Passes EPA's 10 ppt MCL/MCLG individually, but contributes to a 24.27 ppt sum-of-4 PFAS (with 1.5 ppt PFNA) — 12 times Denmark's 2 ppt legal standard. Stillwater also detected 10+ other unregulated PFAS compounds, including PFBA up to 118 ppt, plus lithium at 10.9 ppb.
+- **Manganese**: Not reported as detected in Stillwater's 2025 CCR tables.
+- **Arsenic**: Not reported as detected in Stillwater's 2025 CCR tables.
+- **Radium-226 & 228 (combined)**: Not reported as detected in Stillwater's 2025 CCR tables.
+- **Gross Alpha (radioactive)**: Not reported as detected in Stillwater's 2025 CCR tables.
+- **Nitrate (as nitrogen)**: Passes EPA's 10 ppm limit, though elevated relative to St. Paul's river supply (0.15 ppm).
+- **Total Trihalomethanes (TTHM)**: Very low disinfection byproducts.
+- **Haloacetic Acids (HAA5)**: Not reported as detected in Stillwater's 2025 CCR tables.
+- **Copper**: 0 of 30 homes exceeded 1.3 ppm.
+- **Anatoxin-a (algal toxin)**: Not detected (groundwater supply).
+- **Sodium**: Below EPA's 20 ppm guidance leaving the wells, though 13.2-grain hardness (225 ppm) leads many homes to run salt softeners.
+
+## White Bear Lake (City of White Bear Lake Public Works, 2025)
+
+PWSID `MN1620024` · ~24,339 people · Groundwater (3 wells in Prairie du Chien-Jordan and Jordan aquifers, 476–513 ft deep). [Water quality report](https://www.whitebearlakemn.gov/DocumentCenter/View/3086/2025-Consumer-Confidence-Report)
+
+Ramsey County suburb directly north of St. Paul Regional Water Services territory. White Bear Lake centrally softens its groundwater from 11 grains down to 5–7 grains (reducing household salt softeners) and passed every federal limit in 2025, yet detects low-level PFOA (0.81 ppt), PFOS (1.0 ppt), PFHxS (1.47 ppt — 3.28 ppt combined, above Denmark's 2 ppt legal limit) and combined radium (0.5 pCi/L), while 5,014 of 7,915 service lines (63%) remain of unknown material with no major PFAS or LSLR capital project currently funded.
+
+**Summary:** 0 legal failures, 4 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1.6 ppb (range 0–3), 90th pct of 30 homes | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | 0.81 ppt (range 0–1.2), highest average | 4 ppt | 0 ppt | **passes legal, fails health** |
+| PFOS (PFAS) | 1 ppt (range 0.8–1.1), highest average | 4 ppt | 0 ppt | **passes legal, fails health** |
+| PFHxS (PFAS) | 1.47 ppt (range 1.24–1.72), highest average | 10 ppt | 10 ppt | passes both |
+| Manganese | not detected | unregulated | 100 ppb | not detected |
+| Arsenic | not detected | 10 ppb | 0 ppb | not detected |
+| Radium-226 & 228 (combined) | 0.5 pCi/L, 2024 sample | 5 pCi/L | 0 pCi/L | **passes legal, fails health** |
+| Gross Alpha (radioactive) | not detected | 15 pCi/L | 0 pCi/L | not detected |
+| Nitrate (as nitrogen) | 0.39 ppm, highest result | 10 ppm | 10 ppm | passes both |
+| Total Trihalomethanes (TTHM) | 13.5 ppb (range 9.5–13.5), highest result | 80 ppb | group (down to 0) | passes legal (group limit) |
+| Haloacetic Acids (HAA5) | not detected | 60 ppb | group (down to 0) | not detected |
+| Copper | 0.05 ppm (range 0–0.13), 90th pct of 30 homes | 1.3 ppm | 1.3 ppm | passes both |
+| Anatoxin-a (algal toxin) | not detected | unregulated | 0.1 ppb | not detected |
+| Sodium | 14.1 ppm, 2023 sample | unregulated | 20 ppm | passes both |
+
+### City notes
+- **Lead**: 0 of 30 homes exceeded 15 ppb. As of October 17, 2025, inventory listed 1 confirmed lead line, 91 galvanized requiring replacement, 5,014 unknown material (63% of all lines), and 2,809 non-lead service lines.
+- **PFOA (PFAS)**: Passes EPA's 4 ppt 2029 limit, but fails EPA's 0 ppt health goal and is 3.4 times MDH's 0.24 ppt Health-Based Value.
+- **PFOS (PFAS)**: Passes EPA's 4 ppt 2029 limit, but fails EPA's 0 ppt health goal.
+- **PFHxS (PFAS)**: Passes EPA's 10 ppt MCL/MCLG, though combined PFOA+PFOS+PFHxS (3.28 ppt) exceeds Denmark's 2 ppt legal limit. White Bear Lake also detected PFBA up to 72 ppt (avg 64.45 ppt) and PFBS up to 1.35 ppt.
+- **Manganese**: Not reported as detected in White Bear Lake's 2025 CCR tables.
+- **Arsenic**: Not reported as detected in White Bear Lake's 2025 CCR tables.
+- **Radium-226 & 228 (combined)**: Well below EPA's 5 pCi/L legal limit, but above EPA's 0 pCi/L cancer health goal.
+- **Gross Alpha (radioactive)**: Not reported as detected in White Bear Lake's 2025 CCR tables.
+- **Nitrate (as nitrogen)**: Passes EPA's 10 ppm limit.
+- **Haloacetic Acids (HAA5)**: Not reported as detected in White Bear Lake's 2025 CCR tables.
+- **Copper**: 0 of 30 homes exceeded 1.3 ppm.
+- **Anatoxin-a (algal toxin)**: Not detected (groundwater supply).
+- **Sodium**: Below EPA's 20 ppm guidance; centralized softening at White Bear Lake's plant (11 grains down to 5–7 grains) reduces the need for household salt softeners.
 
 ## Woodbury (City of Woodbury Utility Division, 2025)
 

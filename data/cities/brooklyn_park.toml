@@ -1,0 +1,129 @@
+# City of Brooklyn Park — 2025 monitoring data
+# From the Brooklyn Park 2025 Drinking Water Report (Jan 1 – Dec 31, 2025).
+
+id = "brooklyn_park"
+name = "Brooklyn Park"
+utility = "City of Brooklyn Park Operations & Maintenance"
+pwsid = "MN1270005"
+population = 83543
+source_water = "Groundwater (16 wells in Prairie du Chien-Jordan, Jordan, St. Lawrence, and Tunnel City aquifers, 223–674 ft deep)"
+year = 2025
+source = "https://www.brooklynpark.org/wp-content/uploads/2026/06/CCR_Report_PWS_1270005_2025.pdf"
+note = "The single largest public water system in Minnesota testing above EPA's 2029 PFAS legal limits — and completely outside the 3M East Metro settlement area. In 2025, Brooklyn Park failed BOTH EPA's 4 ppt PFOA limit (8.3 ppt avg, peak 9.6) AND EPA's 4 ppt PFOS limit (8.4 ppt avg, peak 9.5), totaling 23.47 ppt across the four regulated PFAS (nearly 12 times Denmark's 2 ppt legal limit). Brooklyn Park also detects bedrock gross alpha (13 pCi/L), radium (1.4 pCi/L), sodium (22.3 ppm), lithium (11.7 ppb), and trace TCE (0.16 ppb), while weighing $50M–$80M in centralized PFAS treatment upgrades."
+
+[[reading]]
+standard = "lead"
+value = 1.2
+low = 0.0
+high = 4.5
+unit = "ppb"
+year = 2023
+basis = "90th pct of 30 homes, 2023"
+note = "0 of 30 homes exceeded 15 ppb. As of December 15, 2025, inventory had 0 confirmed lead lines, 0 galvanized requiring replacement, 65 unknown, and 23,612 non-lead service lines."
+
+[[reading]]
+standard = "pfoa"
+value = 8.3
+low = 0.0
+high = 9.6
+unit = "ppt"
+basis = "highest average"
+note = "More than double EPA's 4 ppt 2029 legal MCL (marked 'TBD in Future') and 34.6 times MDH's 0.24 ppt Health-Based Value; Brooklyn Park cannot use East Metro 3M settlement grants."
+
+[[reading]]
+standard = "pfos"
+value = 8.4
+low = 0.0
+high = 9.5
+unit = "ppt"
+basis = "highest average"
+note = "More than double EPA's 4 ppt 2029 legal MCL (marked 'TBD in Future') and fails EPA's 0 ppt health goal."
+
+[[reading]]
+standard = "pfhxs"
+value = 5.25
+low = 0.0
+high = 6.7
+unit = "ppt"
+basis = "highest average"
+note = "Passes EPA's 10 ppt MCL/MCLG individually, but combines with PFOA (8.3), PFOS (8.4), and PFNA (1.52) to 23.47 ppt — nearly 12 times Denmark's 2 ppt legal standard. Also detected PFBA up to 28.4 ppt, lithium at 11.7 ppb, and TCE at 0.16 ppb."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+note = "Not reported as detected in Brooklyn Park's 2025 CCR tables."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in Brooklyn Park's 2025 CCR tables."
+
+[[reading]]
+standard = "radium"
+value = 1.4
+low = 1.4
+high = 1.4
+unit = "pCi/L"
+year = 2021
+basis = "2021 sample"
+note = "Passes EPA's 5 pCi/L legal limit, fails EPA's 0 pCi/L cancer health goal."
+
+[[reading]]
+standard = "gross_alpha"
+value = 13.0
+low = 0.0
+high = 13.0
+unit = "pCi/L"
+year = 2021
+basis = "highest result (2021)"
+note = "Within 2 pCi/L of EPA's 15 pCi/L legal limit and fails EPA's 0 pCi/L cancer health goal."
+
+[[reading]]
+standard = "nitrate"
+value = 0.67
+low = 0.67
+high = 0.67
+unit = "ppm"
+basis = "highest result"
+note = "Passes EPA's 10 ppm limit."
+
+[[reading]]
+standard = "tthm"
+value = 30.3
+low = 15.8
+high = 31.1
+unit = "ppb"
+basis = "highest average"
+
+[[reading]]
+standard = "haa5"
+value = 7.9
+low = 4.3
+high = 8.1
+unit = "ppb"
+basis = "highest average"
+
+[[reading]]
+standard = "copper"
+value = 0.25
+low = 0.04
+high = 0.42
+unit = "ppm"
+year = 2023
+basis = "90th pct of 30 homes, 2023"
+note = "0 of 30 homes exceeded 1.3 ppm."
+
+[[reading]]
+standard = "anatoxin_a"
+unit = "ppb"
+note = "Not detected (groundwater supply)."
+
+[[reading]]
+standard = "sodium"
+value = 22.3
+low = 15.6
+high = 22.3
+unit = "ppm"
+year = 2023
+basis = "2023 sample"
+note = "Above EPA's 20 ppm guidance for people on severe low-sodium diets; home water softeners add further sodium."

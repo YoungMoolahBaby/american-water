@@ -403,6 +403,19 @@ fn metro_bingo_card_covers_every_standard_with_real_detections() {
     assert_eq!(check("lino_lakes", "manganese"), CityStatus::UnregulatedAboveHealth);
     assert_eq!(check("coon_rapids", "arsenic"), CityStatus::PassesLegalFailsHealth);
     assert_eq!(check("coon_rapids", "copper"), CityStatus::PeakAboveHealth);
+    assert_eq!(check("stillwater", "pfos"), CityStatus::FailsLegal);
+    assert_eq!(check("stillwater", "pfoa"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(check("oakdale", "sodium"), CityStatus::UnregulatedAboveHealth);
+    assert_eq!(check("cottage_grove", "gross_alpha"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(check("white_bear_lake", "radium"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(check("brooklyn_park", "pfoa"), CityStatus::FailsLegal);
+    assert_eq!(check("brooklyn_park", "pfos"), CityStatus::FailsLegal);
+    assert_eq!(check("lake_elmo", "pfoa"), CityStatus::FailsLegal);
+    assert_eq!(check("apple_valley", "radium"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(check("burnsville", "sodium"), CityStatus::UnregulatedAboveHealth);
+    assert_eq!(check("minneapolis", "anatoxin_a"), CityStatus::UnregulatedAboveHealth);
+    assert_eq!(check("minneapolis", "lead"), CityStatus::PassesLegalFailsHealth);
+    assert_eq!(check("minneapolis", "pfoa"), CityStatus::NotDetected);
 }
 
 fn shipped_fixes() -> Fixes {
@@ -501,13 +514,23 @@ fn city_plans_identify_what_planned_projects_close_and_leave_open() {
     assert!(igh_plan.still_open_after_projects.iter().any(|s| s.id == "pfoa"));
     assert!(igh_plan.still_open_after_projects.iter().any(|s| s.id == "lead"));
 
-    for city in &cities {
-        assert!(
-            !fixes.plan_for(city, &standards).projects.is_empty(),
-            "city '{}' has no anchored capital project yet",
-            city.id
-        );
-    }
+    let cg = cities.iter().find(|c| c.id == "cottage_grove").unwrap();
+    let cg_plan = fixes.plan_for(cg, &standards);
+    assert!(cg_plan.covered_by_projects.iter().any(|s| s.id == "pfoa"));
+    assert!(cg_plan.still_open_after_projects.iter().any(|s| s.id == "gross_alpha"));
+    assert!(cg_plan.still_open_after_projects.iter().any(|s| s.id == "radium"));
+
+    let stw = cities.iter().find(|c| c.id == "stillwater").unwrap();
+    let stw_plan = fixes.plan_for(stw, &standards);
+    assert!(stw_plan.covered_by_projects.iter().any(|s| s.id == "pfos"));
+    assert!(stw_plan.covered_by_projects.iter().any(|s| s.id == "lead"));
+
+    // At least 15 of 16 metro cities have anchored capital projects; cities without one (e.g. White Bear Lake) honestly show none yet.
+    let with_projects = cities
+        .iter()
+        .filter(|c| !fixes.plan_for(c, &standards).projects.is_empty())
+        .count();
+    assert!(with_projects >= 15, "expected >=15 cities with anchored capital projects, got {with_projects}");
 }
 
 fn shipped_governance() -> Governance {

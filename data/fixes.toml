@@ -282,3 +282,146 @@ status = "2026 PFA IUP approved ($650k cap of $1.6M request)"
 funding = "State/federal PFA Lead Service Line Replacement program (IUP Fundable-B)"
 source = "https://mn.gov/deed/assets/mpfa-2026-lead-service-line-replacement-report_tcm1045-768161.pdf"
 note = "2026 Intended Use Plan Project 1020017-05 (91 known lead lines; capped at $650k of $1.6M requested due to statewide LSLR funding cap). Leaves Coon Rapids's PFAS, arsenic, radium, gross alpha, copper and sodium gaps unaddressed."
+
+[[project]]
+id = "cottage_grove_low_zone_wtp"
+city = "cottage_grove"
+name = "Low Zone Permanent PFAS Water Treatment Plant (GAC & Well #13)"
+fixes = ["gac_filtration"]
+cost_million_low = 41.0
+cost_million_high = 42.0
+target_year = 2025
+status = "operational (June 2025)"
+funding = "100% State of Minnesota 3M PFAS settlement grant"
+source = "https://www.cottagegrovemn.gov/665/Low-Zone-Water-Treatment-Plant-Completed"
+note = "Permanent Granular Activated Carbon plant at Ideal Ave S & 110th St S serving Cottage Grove's low zone south and west of Highway 61. Leaves natural groundwater gross alpha (14.9 pCi/L) and radium (4.0 pCi/L) open."
+
+[[project]]
+id = "cottage_grove_intermediate_wtp"
+city = "cottage_grove"
+name = "Intermediate Zone Permanent PFAS Water Treatment Plant (Anion Exchange)"
+fixes = ["anion_ion_exchange"]
+cost_million_low = 101.61
+cost_million_high = 101.61
+target_year = 2028
+status = "under construction (operational 2028)"
+funding = "100% State of Minnesota 3M PFAS settlement grant ($101,610,295)"
+source = "https://www.cottagegrovemn.gov/666/Intermediate-Zone-Water-Treatment-Plant"
+note = "Permanent anion-exchange plant behind Central Fire Station on 80th St serving intermediate and high zones north and east of Highway 61. Combined with Low Zone WTP (~$143M total = ~$3,280/person), illustrating East Metro standalone plant costs."
+
+[[project]]
+id = "oakdale_hadley_gac"
+city = "oakdale"
+name = "Hadley Avenue PFAS Water Treatment Facility (2,400 gpm GAC)"
+fixes = ["gac_filtration"]
+cost_million_low = 2.5
+cost_million_high = 2.5
+target_year = 2006
+status = "operational (since 2006; ongoing 3M settlement upgrades)"
+funding = "3M initial construction funding (~$2.5M) plus State 3M settlement planning/upgrades"
+source = "https://www.oakdalemn.gov/340/Drinking-Water"
+note = "First full-scale municipal PFAS GAC treatment plant in the nation (7,000 sq ft at 1900 Hadley Ave), keeping Oakdale under EPA's 4 ppt limits while low-level PFOA/PFOS (1.2/1.1 ppt), high sodium (36.4 ppm), and 2,863 unknown service lines remain."
+
+[[project]]
+id = "stillwater_pfas_plants"
+city = "stillwater"
+name = "Proposed Decentralized PFAS Treatment Plants (up to 3 plants & mains)"
+fixes = ["gac_filtration"]
+cost_million_low = 40.0
+cost_million_high = 40.0
+target_year = 2029
+status = "proposed ($33M state bonding requested in SF 1010)"
+funding = "Requested $33M state bonding grant (SF 1010) plus local/federal funds (outside 3M priority grants)"
+source = "https://www.revisor.mn.gov/bills/94/2025/0/SF/1010/?body=senate"
+note = "Estimated $40M (~$1,942/person) to treat decentralized wells after PFOS hit 11 ppt (2.75× EPA's 2029 limit) and forced shutdown of Wells 6 and 10."
+
+[[project]]
+id = "stillwater_lslr"
+city = "stillwater"
+name = "Galvanized & Lead Service Line Replacement (Contract Stillwater_LSLR_01)"
+fixes = ["lead_line_replacement"]
+cost_million_low = 1.26
+cost_million_high = 1.26
+target_year = 2026
+status = "funded (PFA grant awarded Aug 12, 2025)"
+funding = "100% PFA Lead Service Line Replacement grant ($1,259,186)"
+source = "https://mn.gov/deed/assets/mpfa-2026-lead-service-line-replacement-report_tcm1045-768161.pdf"
+note = "PFA Contract Stillwater_LSLR_01 (Project 1820024-01) replacing galvanized-requiring-replacement service lines (691 on Nov 2025 inventory; 0 confirmed lead, 0 unknown)."
+
+[[project]]
+id = "apple_valley_membrane_wtp"
+city = "apple_valley"
+name = "Centralized Membrane / RO Water Treatment Plant Overhaul (20–24 MGD)"
+fixes = ["centralized_ro"]
+cost_million_low = 100.0
+cost_million_high = 106.0
+target_year = 2029
+status = "planned ($9.1M May 2026 state bonding vs. $40M requested)"
+funding = "$9.1M May 2026 state bonding grant, local water rates/debt, national PFAS settlements (outside East Metro 3M settlement)"
+source = "https://www.applevalleymn.gov/908/PFAS"
+note = "Comprehensive membrane/RO upgrade targeting both PFAS (PFOA peaking at 5.3 ppt) and deep-aquifer radioactivity (combined radium 4.6 pCi/L, gross alpha 12 pCi/L), costing ~$1,810–$1,919/person."
+
+[[project]]
+id = "brooklyn_park_pfas_upgrade"
+city = "brooklyn_park"
+name = "Centralized PFAS Treatment & Softening Plant Upgrade"
+fixes = ["gac_filtration"]
+cost_million_low = 50.0
+cost_million_high = 80.0
+target_year = 2029
+status = "pilot study & engineering underway"
+funding = "Local water rates/debt, national PFAS settlements, and state/federal grants (outside East Metro 3M settlement)"
+source = "https://www.brooklynpark.org/city-utilities/drinking-water-report/"
+note = "Addresses Minnesota's largest PFAS-exceeding utility (8.3 ppt PFOA, 8.4 ppt PFOS, 23.47 ppt sum-of-4) while leaving bedrock gross alpha (13 pCi/L) and radium (1.4 pCi/L) dependent on treatment selection."
+
+[[project]]
+id = "burnsville_savage_wtp_rehab"
+city = "burnsville"
+name = "Burnsville-Savage 1976 Water Treatment Plant Modernization"
+fixes = ["ozonation_plant_upgrade"]
+cost_million_low = 8.55
+cost_million_high = 8.55
+target_year = 2028
+status = "funded ($2.75M May 2026 state bonding approved)"
+funding = "$2.75M May 2026 state bonding grant plus joint Burnsville-Savage utility capital funds"
+source = "https://www.burnsvillemn.gov/2452/Drinking-Water-Quality-and-Long-Term-Pla"
+note = "Modernizes the 50-year-old shared Kraemer Quarry / groundwater plant serving Burnsville and Savage (~$131/person across Burnsville alone); does not strip sodium (41.1 ppm) or deep-well radium/PFAS."
+
+[[project]]
+id = "lake_elmo_3m_capital_plan"
+city = "lake_elmo"
+name = "3M Settlement Drinking Water Capital Plan (Well Filtration, Mains & Woodbury Interconnect)"
+fixes = ["gac_filtration"]
+cost_million_low = 31.85
+cost_million_high = 31.85
+target_year = 2028
+status = "underway (Well #2 filtration, mains & interconnect phased)"
+funding = "100% State of Minnesota 3M PFAS settlement grants ($31.85M capital out of $40.23M 20-yr plan)"
+source = "https://www.lakeelmo.gov/262/PFAS-Treatment"
+note = "Addresses Lake Elmo's 10.2 ppt PFOA exceedance (~$2,084/person in capital) via wellhead treatment, neighborhood main extensions, and a regional Woodbury interconnection."
+
+[[project]]
+id = "minneapolis_lslr_2026"
+city = "minneapolis"
+name = "2026 Lead Service Line Replacement (Green Zones & Streets Year 3)"
+fixes = ["lead_line_replacement"]
+cost_million_low = 21.38
+cost_million_high = 21.38
+target_year = 2026
+status = "2026 PFA IUP approved ($21.38M cap vs. 38,473 known lead lines)"
+funding = "100% PFA Lead Service Line Replacement grants (state/federal IIJA); hundreds of millions more needed by 2033"
+source = "https://mn.gov/deed/assets/mpfa-2026-lead-service-line-replacement-report_tcm1045-768161.pdf"
+note = "2026 IUP Projects 1270024-16/20/25 capped at $21,375,000 (~$50/person for the 2026 tranche); replacing all 38,473 known lead lines at Minnesota's ~$15,000/line benchmark implies ~$577M total."
+
+[[project]]
+id = "minneapolis_columbia_heights_uf"
+city = "minneapolis"
+name = "Columbia Heights Ultrafiltration Membrane Plant (78 MGD)"
+fixes = ["ozonation_plant_upgrade"]
+cost_million_low = 56.0
+cost_million_high = 56.0
+target_year = 2006
+status = "operational (core 78 MGD Mississippi River membrane plant)"
+funding = "Minneapolis Water Works capital financing and water rates"
+source = "https://www.minneapolismn.gov/resident-services/utility-services/water/water-quality/"
+note = "Large-scale 78 MGD membrane filtration plant costing $56M (~$132/person across ~425k direct residents) — demonstrating massive core-city economies of scale compared to $1,747–$4,840/person suburban groundwater plants."

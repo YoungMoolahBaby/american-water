@@ -62,7 +62,7 @@ Three accounting rules keep this table honest:
 ### 965 utilities building single-hazard plants one city at a time
 
 - **Bodies involved:** Minnesota Local Public Water Systems (965 community systems); Minnesota Public Facilities Authority (PFA); Metropolitan Council (Environmental Services); Minnesota Department of Health (MDH)
-- **Visible right now in:** South St. Paul, Inver Grove Heights, Woodbury, Hastings, Lino Lakes, St. Paul
+- **Visible right now in:** South St. Paul, Inver Grove Heights, Woodbury, Hastings, Cottage Grove, Stillwater, Oakdale, Lake Elmo, Apple Valley, Brooklyn Park, Lino Lakes, St. Paul
 - **Hazards affected:** PFOA (PFAS), PFOS (PFAS), Manganese, Radium-226 & 228 (combined), Gross Alpha (radioactive)
 - **Scorecard measures:** Separate public water systems; State and regional bodies that share responsibility for water; Drinking water and wastewater work needed over 20 years
 - **What drops through the seam:** Every suburb builds its own wells and single-contaminant plant even when neighbors sit across the street. Per-person capital cost explodes from $556/person in St. Paul to $1,747–$4,840/person in Lino Lakes, Hastings, and Woodbury, while South St. Paul now has to weigh building a standalone PFAS plant against simply piping in treated water from St. Paul Regional Water Services.
@@ -73,7 +73,7 @@ Three accounting rules keep this table honest:
 ### MDH health guidance with zero legal enforcement power
 
 - **Bodies involved:** Minnesota Department of Health (MDH); Minnesota Local Public Water Systems (965 community systems)
-- **Visible right now in:** Lino Lakes, Woodbury, St. Paul, Coon Rapids
+- **Visible right now in:** Lino Lakes, Woodbury, St. Paul, Minneapolis, Coon Rapids
 - **Hazards affected:** Manganese, Sodium, Anatoxin-a (algal toxin), PFOA (PFAS)
 - **Scorecard measures:** People on public water with manganese above the infant guidance (100 µg/L); Public water systems meeting every federal health standard
 - **What drops through the seam:** MDH publishes health limits (100 ppb infant manganese, 0.24 ppt PFOA, 0.1 ppb anatoxin-a) and EPA publishes 20 ppm low-sodium guidance, yet cities can exceed them while still reporting 100% legal compliance and zero violations—leaving 1 in 10 Minnesotans on public water above infant manganese guidance.
@@ -84,7 +84,7 @@ Three accounting rules keep this table honest:
 ### 2033 lead-free goal colliding with capped state grants
 
 - **Bodies involved:** Minnesota Public Facilities Authority (PFA); Minnesota Department of Health (MDH); Minnesota Local Public Water Systems (965 community systems)
-- **Visible right now in:** St. Paul, South St. Paul, Coon Rapids, Hastings, Inver Grove Heights
+- **Visible right now in:** St. Paul, Minneapolis, South St. Paul, Coon Rapids, Hastings, Inver Grove Heights, Stillwater, Oakdale, White Bear Lake
 - **Hazards affected:** Lead
 - **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
 - **What drops through the seam:** Minnesota targets zero lead lines by 2033 ($1.5B total), but only $527M is committed so far. In 2026 cities asked for $376M and PFA had to cap awards at $229M (Coon Rapids capped at $650k of $1.6M; St. Paul needs $250M more; Inver Grove Heights still has 1,757 unknown lines). Meanwhile split public/private pipe ownership slows excavation unless owners sign access agreements.
@@ -95,7 +95,7 @@ Three accounting rules keep this table honest:
 ### PFAS funding depends on zip code, not contamination
 
 - **Bodies involved:** Minnesota Pollution Control Agency (MPCA); Minnesota Department of Natural Resources (DNR); Minnesota Public Facilities Authority (PFA); Minnesota Department of Health (MDH); Minnesota Local Public Water Systems (965 community systems)
-- **Visible right now in:** Woodbury, Hastings, South St. Paul, St. Paul, Coon Rapids, Inver Grove Heights
+- **Visible right now in:** Woodbury, Hastings, Cottage Grove, Oakdale, Lake Elmo, Stillwater, Brooklyn Park, Apple Valley, South St. Paul, St. Paul, Coon Rapids, Inver Grove Heights, White Bear Lake
 - **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
 - **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Drinking water and wastewater work needed over 20 years
 - **What drops through the seam:** East Metro cities inside the 3M settlement area (Woodbury, Hastings) access hundreds of millions in settlement grants, while PFAS-affected systems elsewhere face a $5M state Emerging Contaminants grant cap and must either hike water bills or wait out federal 2029 deadline extensions.
@@ -106,7 +106,7 @@ Three accounting rules keep this table honest:
 ### Upstream polluters regulated by one agency; downstream cities pay to treat
 
 - **Bodies involved:** Minnesota Department of Agriculture (MDA); Minnesota Pollution Control Agency (MPCA); Board of Water and Soil Resources (BWSR); Minnesota Department of Health (MDH); Minnesota Local Public Water Systems (965 community systems)
-- **Visible right now in:** Hastings, St. Paul, Woodbury, Coon Rapids, Inver Grove Heights
+- **Visible right now in:** Hastings, St. Paul, Minneapolis, Woodbury, Oakdale, Burnsville, Apple Valley, Brooklyn Park, Coon Rapids, Inver Grove Heights
 - **Hazards affected:** Nitrate (as nitrogen), Sodium, Anatoxin-a (algal toxin)
 - **Scorecard measures:** Assessed water bodies that fail at least one standard; Waters impaired by salt (chloride); Private wells above the nitrate limit (10 mg/L)
 - **What drops through the seam:** Farm fertilizer runoff (MDA/BWSR), road salt and home water-softener brine (MPCA/local), and lake nutrient loading (MPCA/DNR) contaminate aquifers and rivers—while city water utilities (MDH) and ratepayers absorb millions in nitrate ion-exchange plants, ozonation upgrades, and rising sodium/chloride with no ocean outfall for RO brine.

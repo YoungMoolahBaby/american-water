@@ -1,0 +1,112 @@
+# City of Minneapolis — 2025 monitoring data
+# From the Minneapolis 2025 Water Quality Report (Revised, updated May 27, 2026)
+# and 2025 Plant Effluent Record of Data.
+
+id = "minneapolis"
+name = "Minneapolis"
+utility = "Minneapolis Water Treatment & Distribution Services"
+pwsid = "MN1270024"
+population = 425300
+source_water = "Surface water (Mississippi River; 78 MGD Columbia Heights ultrafiltration & Fridley softening plants)"
+year = 2025
+source = "https://www.minneapolismn.gov/media/-www-content-assets/documents/2025-CCR-Revised-(2).pdf"
+note = "Twin Cities core surface-water peer directly across the Mississippi River from St. Paul (serving ~425,300 people directly plus wholesale suburbs). Drawing upstream of the East Metro 3M plumes, Minneapolis had zero regulated PFOA/PFOS/PFHxS detections in 2025 and holds lead's 90th percentile to 2 ppb via orthophosphate corrosion control and high pH (9.06) — despite having 38,473 known lead service lines (more than double St. Paul's 17,772, with 2026 PFA LSLR aid capped at $21.38M). Shares St. Paul's river challenges: unregulated algal toxin anatoxin-a hit 0.20 ppb (2× MDH's 0.1 ppb guidance), chloraminated TTHM averaged 36.8 ppb (peak 66.1 ppb), and seasonal river sodium peaked at 22.2 ppm."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 0.0
+high = 4.0
+unit = "ppb"
+year = 2024
+basis = "90th pct of 67 homes, Aug 2024"
+note = "Passes EPA's 15 ppb action level (and even the Dutch 5 ppb tap bar) on 90th percentile via orthophosphate (0.84 ppm PO4) and pH 9.06, while 1 of 67 homes hit an outlier 133,000 ppb (follow-up <2 ppb). Minneapolis still has 38,473 known lead service lines (property owners own the entire line to the main); 2026 PFA LSLR funding was capped at $21.38M."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+note = "Not detected in Minneapolis's 2025 CCR (Mississippi River intake is upstream of East Metro 3M plumes; only short-chain unregulated PFBA 10.12 ppt, PFPeA 1.9 ppt, PFHxA 1.28 ppt, and PFBS 1.16 ppt were detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+note = "Not detected in Minneapolis's 2025 CCR tables."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+note = "Not detected in Minneapolis's 2025 CCR tables."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+note = "Not detected (<10 ppb in 2025 Plant Effluent Record of Data; surface water supply)."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not detected in Minneapolis's 2025 CCR tables (surface water supply)."
+
+[[reading]]
+standard = "radium"
+unit = "pCi/L"
+note = "Not detected in Minneapolis's 2025 CCR tables (surface water supply)."
+
+[[reading]]
+standard = "gross_alpha"
+unit = "pCi/L"
+note = "Not detected in Minneapolis's 2025 CCR tables (surface water supply)."
+
+[[reading]]
+standard = "nitrate"
+value = 0.67
+low = 0.65
+high = 0.67
+unit = "ppm"
+basis = "highest single result"
+note = "Passes EPA's 10 ppm limit."
+
+[[reading]]
+standard = "tthm"
+value = 36.8
+low = 8.5
+high = 66.1
+unit = "ppb"
+basis = "highest average"
+note = "Meets EPA's 80 ppb group limit and runs slightly below St. Paul (42 ppb), though peak samples hit 66.1 ppb — far above Dutch chlorine-free distribution."
+
+[[reading]]
+standard = "haa5"
+value = 23.6
+low = 2.2
+high = 40.9
+unit = "ppb"
+basis = "highest average"
+
+[[reading]]
+standard = "copper"
+value = 0.07
+low = 0.0
+high = 1.48
+unit = "ppm"
+year = 2024
+basis = "90th pct of 67 homes, Aug 2024"
+note = "90th percentile (0.07 ppm) is well below 1.3 ppm, while 1 of 67 homes peaked at 1.48 ppm (follow-up <0.07 ppm)."
+
+[[reading]]
+standard = "anatoxin_a"
+value = 0.2
+low = 0.0
+high = 0.2
+unit = "ppb"
+basis = "highest result (1 of 14 events, May–Nov)"
+note = "Unregulated algal toxin from Mississippi River blue-green algae — reached 2 times MDH's 0.1 ppb health comparison value (detected once in 14 May–November events; cylindrospermopsin also peaked at 0.18 ppb)."
+
+[[reading]]
+standard = "sodium"
+value = 18.7
+low = 14.6
+high = 22.2
+unit = "ppm"
+basis = "2025 CCR & Plant Effluent Record of Data"
+note = "Average (18.6–18.7 ppm) sits just under EPA's 20 ppm low-sodium diet guidance, while seasonal Mississippi River peaks hit 22.2 ppm."

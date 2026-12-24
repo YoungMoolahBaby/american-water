@@ -9,7 +9,8 @@ The interactive static website is generated directly from the TOML data into
 [site/index.html](site/index.html) (`cargo run -- site`). The generated
 Markdown reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 [docs/STANDARDS.md](docs/STANDARDS.md) (including the St. Paul Metro vs. global
-best-in-class tap comparison and 7-city East/North Metro tap checks),
+best-in-class tap comparison and 16-city Twin Cities metro tap checks covering
+~1.46 million residents),
 [docs/FIXES.md](docs/FIXES.md), and [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
 ## How it works

@@ -1,0 +1,114 @@
+# City of Oakdale — 2025 monitoring data
+# From the Oakdale 2025 Drinking Water Report (Jan 1 – Dec 31, 2025).
+
+id = "oakdale"
+name = "Oakdale"
+utility = "City of Oakdale Public Works"
+pwsid = "MN1820016"
+population = 30047
+source_water = "Groundwater (5 wells in the Jordan aquifer, 501–563 ft deep)"
+year = 2025
+source = "https://www.oakdalemn.gov/DocumentCenter/View/2041"
+note = "East Metro city directly bordering St. Paul's eastern suburbs and home to the 3M Oakdale Disposal Superfund site. Oakdale built the first full-scale municipal PFAS GAC treatment plant (2,400 gpm on Hadley Ave) in 2006, so it passes every U.S. federal drinking-water limit in 2025 — yet still detects 1.2 ppt PFOA, 1.1 ppt PFOS, 2.29 ppt PFHxS (4.59 ppt combined — more than twice Denmark's 2 ppt legal sum-of-4 limit), PFBA up to 2,900 ppt, sodium at 36.4 ppm (highest among tracked metro cities), and 2,863 unknown service lines."
+
+[[reading]]
+standard = "lead"
+value = 1.6
+low = 0.0
+high = 2.0
+unit = "ppb"
+basis = "90th pct of 30 homes"
+note = "0 of 30 homes exceeded 15 ppb. As of November 17, 2025, inventory listed 24 lead lines, 11 galvanized requiring replacement, 2,863 unknown material, and 5,465 non-lead service lines."
+
+[[reading]]
+standard = "pfoa"
+value = 1.2
+low = 0.0
+high = 1.5
+unit = "ppt"
+basis = "highest average"
+note = "Passes EPA's 4 ppt 2029 limit thanks to Oakdale's Hadley Ave GAC filtration plant, but fails EPA's 0 ppt health goal and is 5 times MDH's 0.24 ppt Health-Based Value."
+
+[[reading]]
+standard = "pfos"
+value = 1.1
+low = 0.0
+high = 1.5
+unit = "ppt"
+basis = "highest average"
+note = "Passes EPA's 4 ppt 2029 limit, but fails EPA's 0 ppt health goal."
+
+[[reading]]
+standard = "pfhxs"
+value = 2.29
+low = 0.0
+high = 2.6
+unit = "ppt"
+basis = "highest average"
+note = "Below EPA's 10 ppt MCL/MCLG, though combined PFOA+PFOS+PFHxS (4.59 ppt) exceeds Denmark's 2 ppt legal limit. Oakdale also detected 6 other unregulated PFAS compounds in 2025, including PFBA averaging 1,313.2 ppt (peak 2,900 ppt)."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+note = "Not reported as detected in Oakdale's 2025 CCR tables."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+note = "Not reported as detected in Oakdale's 2025 CCR tables."
+
+[[reading]]
+standard = "radium"
+unit = "pCi/L"
+note = "Not reported as detected in Oakdale's 2025 CCR tables."
+
+[[reading]]
+standard = "gross_alpha"
+unit = "pCi/L"
+note = "Not reported as detected in Oakdale's 2025 CCR tables."
+
+[[reading]]
+standard = "nitrate"
+value = 2.4
+low = 0.0
+high = 2.4
+unit = "ppm"
+basis = "highest result"
+note = "Passes EPA's 10 ppm limit and acute infant MCLG."
+
+[[reading]]
+standard = "tthm"
+value = 3.4
+low = 0.0
+high = 3.4
+unit = "ppb"
+basis = "highest result"
+note = "Very low disinfection byproducts compared to surface-water systems like St. Paul (42 ppb)."
+
+[[reading]]
+standard = "haa5"
+unit = "ppb"
+note = "Not reported as detected in Oakdale's 2025 CCR tables."
+
+[[reading]]
+standard = "copper"
+value = 0.14
+low = 0.04
+high = 0.24
+unit = "ppm"
+basis = "90th pct of 30 homes"
+note = "0 of 30 homes exceeded 1.3 ppm."
+
+[[reading]]
+standard = "anatoxin_a"
+unit = "ppb"
+note = "Not detected (groundwater supply)."
+
+[[reading]]
+standard = "sodium"
+value = 36.4
+low = 11.3
+high = 36.4
+unit = "ppm"
+basis = "highest result"
+note = "Nearly double EPA's 20 ppm guidance for people on severe low-sodium diets; home water softeners add further sodium."

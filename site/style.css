@@ -459,8 +459,13 @@ code {
 }
 .heatmap-table th.hm-std-col, .heatmap-table td.hm-std-col {
   text-align: left;
-  padding-left: 0.4rem;
-  min-width: 215px;
+  padding-left: 0.45rem;
+  min-width: 205px;
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  z-index: 2;
+  border-right: 1px solid var(--border);
 }
 .hm-std-name { font-weight: 650; font-size: 0.84rem; }
 .hm-std-gap { margin-top: 0.12rem; }
@@ -485,8 +490,8 @@ code {
 .hm-cell {
   appearance: none;
   width: 100%;
-  min-width: 82px;
-  padding: 0.28rem 0.25rem;
+  min-width: 72px;
+  padding: 0.24rem 0.2rem;
   border-radius: 5px;
   border: 1px solid transparent;
   cursor: pointer;
