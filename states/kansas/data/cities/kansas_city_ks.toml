@@ -1,0 +1,39 @@
+# Kansas City, KS (BPU) tap check from EPA SDWIS & UCMR 5 (2023-2024).
+
+id = "kansas_city_ks"
+name = "Kansas City, KS (BPU)"
+utility = "Kansas City Board of Public Utilities (BPU)"
+pwsid = "KS2020906"
+population = 152960
+source_water = "Groundwater under surface influence (Nearman Water Treatment Plant — Missouri River horizontal collector wells)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/KS2020906/JSON"
+note = "Wyandotte County's flagship utility (153k residents). EPA UCMR 5 through July 2024 recorded non-detect regulated PFAS and 0 health-based violations since 2020, yet 2023 90th-percentile tap lead hit 7.5 ppb (up from 4.4 ppb in 2020) — 1.5x the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "lead"
+value = 7.5
+low = 7.5
+high = 7.5
+unit = "ppb"
+year = 2023
+basis = "90th percentile (EPA SDWIS LCR, period ending 2023-12-31)"
+note = "0.0075 mg/L (7.5 ppb) 90th-percentile tap lead in EPA SDWIS (up from 4.4 ppb in 2020); passes EPA's 15 ppb Action Level but fails the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2024."

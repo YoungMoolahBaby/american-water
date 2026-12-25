@@ -1,0 +1,39 @@
+# Harford County tap check from EPA SDWIS & UCMR 5 (2023).
+
+id = "harford_county"
+name = "Harford County (Bel Air / Abingdon)"
+utility = "Harford County Department of Public Works"
+pwsid = "MD0120016"
+population = 104567
+source_water = "Surface water & groundwater (Susquehanna River / Conowingo Pond & county wellfields)"
+year = 2023
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MD0120016/JSON"
+note = "Serves 105k residents northeast of Baltimore using Susquehanna River surface water and county wellfields. EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb 90th-percentile tap lead (2023), while EPA UCMR 5 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2023
+basis = "90th percentile (EPA SDWIS LCR, period ending 2023-12-31)"
+note = "0.0 mg/L (non-detect 90th percentile) in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."

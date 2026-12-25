@@ -1,0 +1,39 @@
+# Johnson County (WaterOne) tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "johnson_county_waterone"
+name = "Johnson County (WaterOne)"
+utility = "Water District No. 1 of Johnson County (WaterOne)"
+pwsid = "KS2009110"
+population = 490000
+source_water = "Surface water & alluvial wells (Kansas River & Missouri River intakes + collector wells)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/KS2009110/JSON"
+note = "Kansas's largest water utility (490k residents across Overland Park, Shawnee, Lenexa & Johnson County). EPA UCMR 5 through Aug 2025 recorded non-detect regulated PFAS and 0 health-based violations since 2020, yet 90th-percentile tap lead rose from 4.66 ppb (2020) to 6.48 ppb (2023) — failing the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "lead"
+value = 6.48
+low = 6.48
+high = 6.48
+unit = "ppb"
+year = 2023
+basis = "90th percentile (EPA SDWIS LCR, period ending 2023-12-31)"
+note = "0.00648 mg/L (6.48 ppb) 90th-percentile tap lead in EPA SDWIS (up from 4.66 ppb in 2020 and 3.8 ppb in 2017); passes EPA's 15 ppb rule but fails the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."

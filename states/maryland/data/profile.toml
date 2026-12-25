@@ -4,10 +4,10 @@
 id = "maryland"
 name = "Maryland"
 short_name = "MD"
-metro_name = "Baltimore Metro"
+metro_name = "Baltimore, Suburban DC (WSSC), Anne Arundel, Howard & Harford"
 flagship_city = "Baltimore"
 flagship_city_id = "baltimore"
-secondary_city_ids = []
+secondary_city_ids = ["wssc_water", "anne_arundel", "howard_county", "harford_county"]
 climate = "water_rich"
 has_wasm_sandbox = false
 utilities_label = "463 community utilities"

@@ -1,29 +1,51 @@
 # Maryland water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Maryland's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "md_mde"
 jurisdiction = "maryland"
-name = "Maryland Drinking Water Primacy Agency"
+name = "Maryland Department of the Environment (MDE — Water Supply Program)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Maryland agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Maryland statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds SDWA primacy over 3,116 active public water systems (463 community systems), runs Maryland's statewide PFAS sampling and enforcement program, and oversees lead service line inventories and Chesapeake Bay wastewater permits."
+cannot_do = "Cannot mandate routine water-quality testing on the 1,423,948 Marylanders (22.7%) using private domestic wells and does not directly operate Baltimore City or county distribution pipes."
+source = "https://mde.maryland.gov/programs/water/water_supply/Pages/index.aspx"
+
+[[body]]
+id = "md_mwifa"
+jurisdiction = "maryland"
+name = "Maryland Water Infrastructure Financing Administration (MWIFA)"
+role = "funder"
+owns = "Administers the Maryland Drinking Water State Revolving Fund (DWSRF), Clean Water SRF, BIL Lead & Emerging Contaminants funding, and the Bay Restoration Fund for upgrades statewide."
+cannot_do = "Most SRF capital remains repayable debt; state grants alone cover only a fraction of Maryland's $25.3B 20-year drinking-water and clean-water backlog ($4,038/resident)."
+source = "https://mde.maryland.gov/programs/water/WQFA/Pages/index.aspx"
+
+[[body]]
+id = "md_mdh"
+jurisdiction = "maryland"
+name = "Maryland Department of Health (MDH — Environmental Health Bureau)"
+role = "planner"
+owns = "Issues public-health advisories for PFAS, nitrate, arsenic, and bacterial contamination and supports county health departments overseeing private-well permitting."
+cannot_do = "Does not hold SDWA enforcement authority over public utilities or statutory power to require private homeowners to test or treat domestic wells."
+source = "https://health.maryland.gov/phpa/OEHFP/EH/Pages/Home.aspx"
+
+[[body]]
+id = "md_psc"
+jurisdiction = "maryland"
+name = "Maryland Public Service Commission (PSC)"
+role = "regulator"
+owns = "Regulates rates and service standards for private investor-owned water utilities operating in Maryland."
+cannot_do = "Does not regulate major public utilities (Baltimore City DPW, WSSC Water, Anne Arundel, Howard, or Harford Counties), which serve over two-thirds of Marylanders."
+source = "https://www.psc.state.md.us/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "maryland"
-name = "Maryland Local Public Water Systems"
+name = "Maryland Regional & Municipal Water Utilities (463 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Two mega-regional utilities — WSSC Water (1.9M in Montgomery & Prince George's Counties) and Baltimore City DPW (1.6M regional customers) — plus major county DPWs (Anne Arundel 291k, Howard 286k, Harford 105k) and ~458 smaller towns operate reservoirs, plants, and mains."
+cannot_do = "Aging Baltimore distribution infrastructure and Chesapeake Bay stormwater/sewer mandates strain local ratepayers while small rural systems struggle to fund PFAS treatment."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MD&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +104,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Maryland Local Water Rates & Municipal Bonds (Placeholder)"
+id = "md_local_rates_and_mwifa_srf"
+name = "Maryland Utility Rates, MWIFA DWSRF/CWSRF & Bay Restoration Fund (Full Annual Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Maryland's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers carry most of Maryland's steep $25.3B 20-year water and wastewater backlog ($4,038/resident — $14.65B drinking water + $10.66B clean water), led by century-old Baltimore distribution mains and Chesapeake Bay upgrades."
+source = "https://mde.maryland.gov/programs/water/WQFA/Pages/index.aspx"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Maryland statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "md_baltimore_tthm_ecoli_and_aging_pipes"
+title = "Baltimore's 2022 E. coli MCL & two consecutive 2026 TTHM MCL violations expose aging metro mains"
+bodies = ["md_mde", "md_mwifa", "local_utilities"]
+metrics = ["meets_standards", "funding_need"]
+standards = ["tthm", "haa5"]
+fixes = ["gac_filtration", "source_protection"]
+cities = ["baltimore", "howard_county"]
+what_drops = "Baltimore City (1.6M regional customers, plus wholesale deliveries to Howard County) suffered a Sept 2022 RTCR E. coli MCL violation (West Baltimore boil-water advisory) followed by two consecutive Stage 2 TTHM MCL violations in Q1 and Q2 2026."
+state_lever = "Pair MDE/Baltimore regional governance reform with MWIFA grant-heavy financing for reservoir precursor removal (GAC/ozone), covered storage, and accelerated water-main renewal."
+benchmark_contrast = "The Netherlands achieves 99.83% tap compliance using biologically stable treatment and chlorine-free distribution pipes that eliminate TTHM formation."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[seam]]
+id = "md_1_4m_unregulated_private_wells"
+title = "1.42M Marylanders (22.7% of the state) drink from private wells outside SDWA testing"
+bodies = ["md_mde", "md_mdh"]
+metrics = ["private_well_people"]
+standards = ["nitrate", "arsenic", "pfoa"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["anne_arundel", "harford_county"]
+what_drops = "Nearly 1 in 4 Marylanders (1,423,948 residents across exurban Piedmont, Southern Maryland, and the Eastern Shore) draw private domestic well water with no mandatory recurring testing for nitrate, arsenic, or PFAS."
+state_lever = "Require certified water-quality testing (nitrate, arsenic, bacteria, PFAS) at residential property transfer statewide and expand MDE/county well-remediation grants."
+benchmark_contrast = "Denmark maps aquifers nationally and protects nearly 100% of groundwater supplies through enforceable wellhead protection zones."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[seam]]
+id = "md_168k_pfas_across_16_systems"
+title = "168,118 residents across 16 Maryland utilities tested above federal PFAS limits"
+bodies = ["md_mde", "md_mwifa", "local_utilities"]
+metrics = ["pfas"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["anne_arundel", "harford_county"]
+what_drops = "While Maryland's five largest regional utilities recorded non-detect PFAS in UCMR 5, 16 of 83 tested Maryland utilities (168,118 residents) exceeded 2024 EPA PFAS MCLs, concentrated in smaller municipal and military/industrial groundwater corridors."
+state_lever = "Direct MWIFA BIL Emerging Contaminants principal-forgiveness grants to the 16 affected systems and pursue polluter-pays cost recovery from military AFFF and industrial dischargers."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater supplies."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "md_25b_per_capita_backlog_and_regional_scale"
+title = "$25.3B 20-year backlog ($4,038/person) contrasts WSSC's regional scale with fragmented small utilities"
+bodies = ["md_mwifa", "md_mde", "md_psc", "local_utilities"]
+metrics = ["funding_need", "water_systems", "home_use"]
+standards = ["lead", "tthm"]
+fixes = ["lead_line_replacement", "corrosion_control", "centralized_ro"]
+cities = ["baltimore", "wssc_water", "howard_county"]
+what_drops = "Maryland carries a $25.3B 20-year infrastructure need ($4,038/resident, including 5,048 projected lead/GRR lines and $10.66B in Chesapeake Bay clean-water upgrades) alongside 264 L/day home use and 463 separate community systems."
+state_lever = "Extend WSSC-style bi-county regional governance and shared capital financing to Baltimore's regional water/sewer network and distressed Eastern Shore/Western MD towns."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies, while Denmark holds home use to 97 L/day."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"

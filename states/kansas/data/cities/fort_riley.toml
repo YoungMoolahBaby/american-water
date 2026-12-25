@@ -1,0 +1,51 @@
+# Fort Riley (FRUSI Water Treatment Plant) tap check from EPA SDWIS & UCMR 5 (2023-2024).
+
+id = "fort_riley"
+name = "Fort Riley (FRUSI WTP)"
+utility = "Fort Riley Utility Services, Inc. (FRUSI)"
+pwsid = "KS2006114"
+population = 35784
+source_water = "Groundwater (Kansas River alluvial aquifer wells)"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Major military-base community system serving 35.8k residents in Riley/Geary counties. EPA SDWIS records 0 health-based violations since 2020 and 1.2 ppb lead (2023), yet EPA UCMR 5 through Mar 2024 breached all three major federal PFAS MCLs: 21.1 ppt PFOA (5.3x EPA's 4 ppt MCL), 20.1 ppt PFHxS (2.0x EPA's 10 ppt MCL), and 8.8 ppt PFOS (plus 6.9 ppt PFBS)."
+
+[[reading]]
+standard = "lead"
+value = 1.2
+low = 1.2
+high = 1.2
+unit = "ppb"
+year = 2023
+basis = "90th percentile (EPA SDWIS LCR, period ending 2023-12-31)"
+note = "0.0012 mg/L (1.2 ppb) 90th-percentile tap lead in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+value = 21.1
+low = 0.0
+high = 21.1
+unit = "ppt"
+year = 2024
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOA of 21.1 ppt is 5.3x EPA's 4.0 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 8.8
+low = 0.0
+high = 8.8
+unit = "ppt"
+year = 2024
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 8.8 ppt is 2.2x EPA's 4.0 ppt MCL (plus 6.9 ppt PFBS detected in UCMR 5)."
+
+[[reading]]
+standard = "pfhxs"
+value = 20.1
+low = 0.0
+high = 20.1
+unit = "ppt"
+year = 2024
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFHxS of 20.1 ppt is 2.0x EPA's 10.0 ppt MCL."

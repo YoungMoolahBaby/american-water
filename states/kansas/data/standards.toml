@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ks_97k_lead_lines_waterone_kck_vs_netherlands"
+topic = "97,421 lead/GRR pipes (32.7 per 1,000) & KC-metro tap lead failing the Dutch 5 ppb cap"
+standard_ids = ["lead"]
+flagship_now = "Wichita: 1.42 ppb lead (2024); Topeka: 1.4 ppb (2026); statewide: 97,421 projected lead/GRR pipes (21,490 lead + 75,931 GRR)"
+metro_worst = "Kansas City, KS (BPU): 7.5 ppb lead (2023); Johnson County (WaterOne, 490k): 6.48 ppb lead (2023) — both fail Netherlands' 5 ppb cap"
+global_best = "5.0 ppb legal lead cap; near-zero buried lead lines"
+global_place = "Netherlands"
+why_gap = "Kansas carries one of the steepest per-capita lead/GRR pipe loads in the Plains (32.7 lines per 1,000 residents), pushing both WaterOne and KCK BPU over the Netherlands' 5 ppb cap."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+
+[[global_benchmark]]
+id = "ks_fort_riley_pfas_and_41_serious_violators_vs_denmark"
+topic = "Fort Riley military AFFF PFAS plume (21.1/20.1/8.8 ppt) & 41 EPA Serious Violator systems"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Wichita, WaterOne, KCK BPU & Topeka: non-detect PFAS; statewide: 104k residents across 6 utilities > EPA 4 ppt"
+metro_worst = "Fort Riley (FRUSI WTP): 21.1 ppt PFOA / 20.1 ppt PFHxS / 8.8 ppt PFOS; 41 EPA Serious Violators across 853 small utilities"
+global_best = "2.0 ppt legal PFAS limit & 97 L/day home water use"
+global_place = "Denmark"
+why_gap = "Military AFFF plumes breach all three federal PFAS MCLs at Fort Riley while 853 small Kansas utilities generate 41 Serious Violators alongside severe western Kansas Ogallala Aquifer depletion."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

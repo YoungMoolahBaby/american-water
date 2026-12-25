@@ -23,6 +23,137 @@ Passing every federal drinking water test does not mean water meets health-based
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
 
+## Baltimore, Suburban DC (WSSC), Anne Arundel, Howard & Harford vs. global best-in-class
+
+| Dimension | Baltimore now | Metro worst | Global best-in-class | Why it matters |
+|---|---|---|---|---|
+| Baltimore 2022 E. coli & two consecutive 2026 Stage 2 TTHM MCL violations plus a $25.3B ($4,038/person) backlog | Baltimore (1.6M): 2.74 ppb lead (2024), non-detect PFAS, but Sept 2022 RTCR E. coli MCL violation + Q1 & Q2 2026 Stage 2 TTHM MCL violations | Baltimore City distribution system: two consecutive 2026 TTHM MCL violations; statewide $25.3B 20-year backlog ($4,038/resident) | **99.83% compliance with chlorine-free distribution & near-zero THM disinfection byproducts** (Netherlands) | Aging reservoirs, cast-iron mains, and chlorination chemistry drive recurring TTHM violations and boil-water scares in Baltimore even while WSSC (1.9M), Anne Arundel, Howard, and Harford post clean lead and PFAS tests. [source](https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON) |
+| 1.42M Marylanders (22.7%) on unregulated private wells & 168k residents on 16 utilities over EPA PFAS limits | Top 5 regional hubs (4.18M residents, 67% of MD): non-detect regulated PFAS across EPA UCMR 5; statewide: 168,118 residents across 16 of 83 tested utilities > EPA 4 ppt | 1,423,948 Marylanders (22.7%) rely on unregulated private domestic wells; 16 smaller/coastal-plain & military-corridor systems exceeded federal PFAS MCLs | **2.0 ppt legal PFAS limit, national aquifer mapping & 97 L/day home water use** (Denmark) | While Maryland's five largest regional utilities protect two-thirds of the state with clean surface water, 1.42M rural/exurban private-well residents lack mandatory testing and 16 smaller community systems face PFAS plumes. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip) |
+
+## City comparison matrix
+
+`FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
+
+| Contaminant | Anne Arundel County (Glen Burnie / Broadneck) | Baltimore | Harford County (Bel Air / Abingdon) | Howard County (Columbia / Ellicott City) | Suburban DC (WSSC Water) |
+|---|---|---|---|---|---|
+| Lead | ok | **fails health** | ok | **fails health** | ok |
+| Copper | — | — | — | — | — |
+| PFOA (PFAS) | — | — | — | — | — |
+| PFOS (PFAS) | — | — | — | — | — |
+| PFHxS (PFAS) | — | — | — | — | — |
+| Arsenic | — | — | — | — | — |
+| Nitrate (as N) | — | — | — | — | — |
+| Manganese | — | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — | — |
+| Gross Alpha Particle Activity | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | — | — | — |
+| Haloacetic Acids (HAA5) | — | — | — | — | — |
+
+## Anne Arundel County (Glen Burnie / Broadneck) (Anne Arundel County Department of Public Works, 2025)
+
+PWSID `MD0020017` · ~290,606 people · Groundwater (Magothy & Patapsco coastal-plain aquifers). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MD0020017/JSON)
+
+Maryland's largest county groundwater utility (291k residents in Glen Burnie, Severna Park, and Broadneck). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb 90th-percentile tap lead (2018 latest SDWIS filing), while EPA UCMR 5 recorded non-detect regulated PFAS through May 2025.
+
+**Summary:** 0 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2018-12-31) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.0 mg/L (non-detect 90th percentile) in latest EPA SDWIS filing; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2025.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2025.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2025.
+
+## Baltimore (City of Baltimore Department of Public Works, 2026)
+
+PWSID `MD0300002` · ~1,600,000 people · Surface water (Loch Raven, Prettyboy & Liberty Reservoirs; Susquehanna backup). [Water quality report](https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON)
+
+Serves ~1.6M residents across Baltimore City and surrounding counties (plus wholesale deliveries to Howard County). Tap lead dropped to 2.74 ppb (2024, down from 3.53 ppb in 2021) and UCMR 5 PFAS was non-detect, but EPA SDWIS records three major health-based violations since 2020: a Sept 2022 RTCR E. coli MCL violation (West Baltimore boil-water advisory) and two consecutive Stage 2 TTHM MCL violations in Q1 and Q2 2026.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 2.74 ppb, 90th percentile (EPA SDWIS LCR, period ending 2024-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.00274 mg/L (2.74 ppb) 90th-percentile tap lead in EPA SDWIS (down from 3.53 ppb in 2021); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+
+## Harford County (Bel Air / Abingdon) (Harford County Department of Public Works, 2023)
+
+PWSID `MD0120016` · ~104,567 people · Surface water & groundwater (Susquehanna River / Conowingo Pond & county wellfields). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MD0120016/JSON)
+
+Serves 105k residents northeast of Baltimore using Susquehanna River surface water and county wellfields. EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb 90th-percentile tap lead (2023), while EPA UCMR 5 recorded non-detect regulated PFAS.
+
+**Summary:** 0 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2023-12-31) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.0 mg/L (non-detect 90th percentile) in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023.
+
+## Howard County (Columbia / Ellicott City) (Howard County Department of Public Works, 2023)
+
+PWSID `MD0130002` · ~286,158 people · Purchased surface water (Baltimore City reservoirs & WSSC Water). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MD0130002/JSON)
+
+Serves 286k residents in Columbia and Ellicott City using purchased surface water from Baltimore City and WSSC Water. EPA SDWIS records 0 health-based violations since 2020 and 3.0 ppb 90th-percentile tap lead (2020 latest SDWIS filing), while EPA UCMR 5 recorded non-detect regulated PFAS.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 3 ppb, 90th percentile (EPA SDWIS LCR, period ending 2020-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.003 mg/L (3.0 ppb) 90th-percentile tap lead in latest EPA SDWIS filing; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023.
+
+## Suburban DC (WSSC Water) (Washington Suburban Sanitary Commission (WSSC Water), 2023)
+
+PWSID `MD0150005` · ~1,900,000 people · Surface water (Potomac & Patuxent Rivers — Potomac & Patuxent Filtration Plants). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MD0150005/JSON)
+
+Maryland's largest water utility (~1.9M residents across Montgomery and Prince George's Counties — a bi-county regional governance model). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb 90th-percentile tap lead (2020 latest filing, down from 1.05 ppb in 2017), while EPA UCMR 5 recorded non-detect regulated PFAS.
+
+**Summary:** 0 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2020-12-31) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.0 mg/L (non-detect 90th percentile) in latest EPA SDWIS filing (down from 1.05 ppb in 2017); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023.
+
 ## Standards notes and sources
 
 **Lead** (`lead`)

@@ -1,0 +1,39 @@
+# Anne Arundel County (Glen Burnie-Broadneck) tap check from EPA SDWIS & UCMR 5 (2018-2025).
+
+id = "anne_arundel"
+name = "Anne Arundel County (Glen Burnie / Broadneck)"
+utility = "Anne Arundel County Department of Public Works"
+pwsid = "MD0020017"
+population = 290606
+source_water = "Groundwater (Magothy & Patapsco coastal-plain aquifers)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MD0020017/JSON"
+note = "Maryland's largest county groundwater utility (291k residents in Glen Burnie, Severna Park, and Broadneck). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb 90th-percentile tap lead (2018 latest SDWIS filing), while EPA UCMR 5 recorded non-detect regulated PFAS through May 2025."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2018
+basis = "90th percentile (EPA SDWIS LCR, period ending 2018-12-31)"
+note = "0.0 mg/L (non-detect 90th percentile) in latest EPA SDWIS filing; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2025."

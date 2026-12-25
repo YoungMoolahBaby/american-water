@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Maryland's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Maryland bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Maryland bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Maryland | Maryland Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Maryland agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Maryland statutory limits). |
-| Maryland | Maryland Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Maryland | Maryland Department of the Environment (MDE — Water Supply Program) | regulator | Holds SDWA primacy over 3,116 active public water systems (463 community systems), runs Maryland's statewide PFAS sampling and enforcement program, and oversees lead service line inventories and Chesapeake Bay wastewater permits. | Cannot mandate routine water-quality testing on the 1,423,948 Marylanders (22.7%) using private domestic wells and does not directly operate Baltimore City or county distribution pipes. |
+| Maryland | Maryland Water Infrastructure Financing Administration (MWIFA) | funder | Administers the Maryland Drinking Water State Revolving Fund (DWSRF), Clean Water SRF, BIL Lead & Emerging Contaminants funding, and the Bay Restoration Fund for upgrades statewide. | Most SRF capital remains repayable debt; state grants alone cover only a fraction of Maryland's $25.3B 20-year drinking-water and clean-water backlog ($4,038/resident). |
+| Maryland | Maryland Department of Health (MDH — Environmental Health Bureau) | planner | Issues public-health advisories for PFAS, nitrate, arsenic, and bacterial contamination and supports county health departments overseeing private-well permitting. | Does not hold SDWA enforcement authority over public utilities or statutory power to require private homeowners to test or treat domestic wells. |
+| Maryland | Maryland Public Service Commission (PSC) | regulator | Regulates rates and service standards for private investor-owned water utilities operating in Maryland. | Does not regulate major public utilities (Baltimore City DPW, WSSC Water, Anne Arundel, Howard, or Harford Counties), which serve over two-thirds of Marylanders. |
+| Maryland | Maryland Regional & Municipal Water Utilities (463 Community Systems) | operator | Two mega-regional utilities — WSSC Water (1.9M in Montgomery & Prince George's Counties) and Baltimore City DPW (1.6M regional customers) — plus major county DPWs (Anne Arundel 291k, Howard 286k, Harford 105k) and ~458 smaller towns operate reservoirs, plants, and mains. | Aging Baltimore distribution infrastructure and Chesapeake Bay stormwater/sewer mandates strain local ratepayers while small rural systems struggle to fund PFAS treatment. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Maryland Local Water Rates & Municipal Bonds (Placeholder) | Maryland Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Maryland's real DWSRF, CWSRF, and state grant annual capacities. |
+| Maryland Utility Rates, MWIFA DWSRF/CWSRF & Bay Restoration Fund (Full Annual Grants Not Yet Cataloged) | Maryland Regional & Municipal Water Utilities (463 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers carry most of Maryland's steep $25.3B 20-year water and wastewater backlog ($4,038/resident — $14.65B drinking water + $10.66B clean water), led by century-old Baltimore distribution mains and Chesapeake Bay upgrades. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### Baltimore's 2022 E. coli MCL & two consecutive 2026 TTHM MCL violations expose aging metro mains
 
-- **Bodies involved:** Maryland Drinking Water Primacy Agency; Maryland Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Maryland lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Maryland statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Maryland Department of the Environment (MDE — Water Supply Program); Maryland Water Infrastructure Financing Administration (MWIFA); Maryland Regional & Municipal Water Utilities (463 Community Systems)
+- **Visible right now in:** Baltimore, Howard County (Columbia / Ellicott City)
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Public water systems meeting every federal health standard; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Baltimore City (1.6M regional customers, plus wholesale deliveries to Howard County) suffered a Sept 2022 RTCR E. coli MCL violation (West Baltimore boil-water advisory) followed by two consecutive Stage 2 TTHM MCL violations in Q1 and Q2 2026.
+- **Concrete Maryland lever:** Pair MDE/Baltimore regional governance reform with MWIFA grant-heavy financing for reservoir precursor removal (GAC/ozone), covered storage, and accelerated water-main renewal.
+- **Global benchmark contrast:** The Netherlands achieves 99.83% tap compliance using biologically stable treatment and chlorine-free distribution pipes that eliminate TTHM formation.
+- [source](https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON)
+
+### 1.42M Marylanders (22.7% of the state) drink from private wells outside SDWA testing
+
+- **Bodies involved:** Maryland Department of the Environment (MDE — Water Supply Program); Maryland Department of Health (MDH — Environmental Health Bureau)
+- **Visible right now in:** Anne Arundel County (Glen Burnie / Broadneck), Harford County (Bel Air / Abingdon)
+- **Hazards affected:** Nitrate (as N), Arsenic, PFOA (PFAS)
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** Nearly 1 in 4 Marylanders (1,423,948 residents across exurban Piedmont, Southern Maryland, and the Eastern Shore) draw private domestic well water with no mandatory recurring testing for nitrate, arsenic, or PFAS.
+- **Concrete Maryland lever:** Require certified water-quality testing (nitrate, arsenic, bacteria, PFAS) at residential property transfer statewide and expand MDE/county well-remediation grants.
+- **Global benchmark contrast:** Denmark maps aquifers nationally and protects nearly 100% of groundwater supplies through enforceable wellhead protection zones.
+- [source](https://doi.org/10.5066/F7TB15V5)
+
+### 168,118 residents across 16 Maryland utilities tested above federal PFAS limits
+
+- **Bodies involved:** Maryland Department of the Environment (MDE — Water Supply Program); Maryland Water Infrastructure Financing Administration (MWIFA); Maryland Regional & Municipal Water Utilities (463 Community Systems)
+- **Visible right now in:** Anne Arundel County (Glen Burnie / Broadneck), Harford County (Bel Air / Abingdon)
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
+- **What drops through the seam:** While Maryland's five largest regional utilities recorded non-detect PFAS in UCMR 5, 16 of 83 tested Maryland utilities (168,118 residents) exceeded 2024 EPA PFAS MCLs, concentrated in smaller municipal and military/industrial groundwater corridors.
+- **Concrete Maryland lever:** Direct MWIFA BIL Emerging Contaminants principal-forgiveness grants to the 16 affected systems and pursue polluter-pays cost recovery from military AFFF and industrial dischargers.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater supplies.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### $25.3B 20-year backlog ($4,038/person) contrasts WSSC's regional scale with fragmented small utilities
+
+- **Bodies involved:** Maryland Water Infrastructure Financing Administration (MWIFA); Maryland Department of the Environment (MDE — Water Supply Program); Maryland Public Service Commission (PSC); Maryland Regional & Municipal Water Utilities (463 Community Systems)
+- **Visible right now in:** Baltimore, Suburban DC (WSSC Water), Howard County (Columbia / Ellicott City)
+- **Hazards affected:** Lead, Total Trihalomethanes (TTHM)
+- **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Separate public water systems; Water used at home, per person per day
+- **What drops through the seam:** Maryland carries a $25.3B 20-year infrastructure need ($4,038/resident, including 5,048 projected lead/GRR lines and $10.66B in Chesapeake Bay clean-water upgrades) alongside 264 L/day home use and 463 separate community systems.
+- **Concrete Maryland lever:** Extend WSSC-style bi-county regional governance and shared capital financing to Baltimore's regional water/sewer network and distressed Eastern Shore/Western MD towns.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies, while Denmark holds home use to 97 L/day.
+- [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
 
 ## Notes and sources
 
-**Maryland Drinking Water Primacy Agency** (`state_primacy_agency`) — Maryland
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Maryland agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Maryland statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Maryland Department of the Environment (MDE — Water Supply Program)** (`md_mde`) — Maryland
+  - Owns: Holds SDWA primacy over 3,116 active public water systems (463 community systems), runs Maryland's statewide PFAS sampling and enforcement program, and oversees lead service line inventories and Chesapeake Bay wastewater permits.
+  - Limit: Cannot mandate routine water-quality testing on the 1,423,948 Marylanders (22.7%) using private domestic wells and does not directly operate Baltimore City or county distribution pipes. [source](https://mde.maryland.gov/programs/water/water_supply/Pages/index.aspx)
 
-**Maryland Local Public Water Systems** (`local_utilities`) — Maryland
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Maryland Water Infrastructure Financing Administration (MWIFA)** (`md_mwifa`) — Maryland
+  - Owns: Administers the Maryland Drinking Water State Revolving Fund (DWSRF), Clean Water SRF, BIL Lead & Emerging Contaminants funding, and the Bay Restoration Fund for upgrades statewide.
+  - Limit: Most SRF capital remains repayable debt; state grants alone cover only a fraction of Maryland's $25.3B 20-year drinking-water and clean-water backlog ($4,038/resident). [source](https://mde.maryland.gov/programs/water/WQFA/Pages/index.aspx)
+
+**Maryland Department of Health (MDH — Environmental Health Bureau)** (`md_mdh`) — Maryland
+  - Owns: Issues public-health advisories for PFAS, nitrate, arsenic, and bacterial contamination and supports county health departments overseeing private-well permitting.
+  - Limit: Does not hold SDWA enforcement authority over public utilities or statutory power to require private homeowners to test or treat domestic wells. [source](https://health.maryland.gov/phpa/OEHFP/EH/Pages/Home.aspx)
+
+**Maryland Public Service Commission (PSC)** (`md_psc`) — Maryland
+  - Owns: Regulates rates and service standards for private investor-owned water utilities operating in Maryland.
+  - Limit: Does not regulate major public utilities (Baltimore City DPW, WSSC Water, Anne Arundel, Howard, or Harford Counties), which serve over two-thirds of Marylanders. [source](https://www.psc.state.md.us/)
+
+**Maryland Regional & Municipal Water Utilities (463 Community Systems)** (`local_utilities`) — Maryland
+  - Owns: Two mega-regional utilities — WSSC Water (1.9M in Montgomery & Prince George's Counties) and Baltimore City DPW (1.6M regional customers) — plus major county DPWs (Anne Arundel 291k, Howard 286k, Harford 105k) and ~458 smaller towns operate reservoirs, plants, and mains.
+  - Limit: Aging Baltimore distribution infrastructure and Chesapeake Bay stormwater/sewer mandates strain local ratepayers while small rural systems struggle to fund PFAS treatment. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MD&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Maryland Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Maryland Utility Rates, MWIFA DWSRF/CWSRF & Bay Restoration Fund (Full Annual Grants Not Yet Cataloged)** (`md_local_rates_and_mwifa_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Maryland's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers carry most of Maryland's steep $25.3B 20-year water and wastewater backlog ($4,038/resident — $14.65B drinking water + $10.66B clean water), led by century-old Baltimore distribution mains and Chesapeake Bay upgrades. [source](https://mde.maryland.gov/programs/water/WQFA/Pages/index.aspx)

@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "md_baltimore_tthm_ecoli_and_25b_backlog_vs_netherlands"
+topic = "Baltimore 2022 E. coli & two consecutive 2026 Stage 2 TTHM MCL violations plus a $25.3B ($4,038/person) backlog"
+standard_ids = ["tthm", "lead"]
+flagship_now = "Baltimore (1.6M): 2.74 ppb lead (2024), non-detect PFAS, but Sept 2022 RTCR E. coli MCL violation + Q1 & Q2 2026 Stage 2 TTHM MCL violations"
+metro_worst = "Baltimore City distribution system: two consecutive 2026 TTHM MCL violations; statewide $25.3B 20-year backlog ($4,038/resident)"
+global_best = "99.83% compliance with chlorine-free distribution & near-zero THM disinfection byproducts"
+global_place = "Netherlands"
+why_gap = "Aging reservoirs, cast-iron mains, and chlorination chemistry drive recurring TTHM violations and boil-water scares in Baltimore even while WSSC (1.9M), Anne Arundel, Howard, and Harford post clean lead and PFAS tests."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[global_benchmark]]
+id = "md_1_4m_private_wells_and_168k_pfas_vs_denmark"
+topic = "1.42M Marylanders (22.7%) on unregulated private wells & 168k residents on 16 utilities over EPA PFAS limits"
+standard_ids = ["pfoa", "pfos", "nitrate", "arsenic"]
+flagship_now = "Top 5 regional hubs (4.18M residents, 67% of MD): non-detect regulated PFAS across EPA UCMR 5; statewide: 168,118 residents across 16 of 83 tested utilities > EPA 4 ppt"
+metro_worst = "1,423,948 Marylanders (22.7%) rely on unregulated private domestic wells; 16 smaller/coastal-plain & military-corridor systems exceeded federal PFAS MCLs"
+global_best = "2.0 ppt legal PFAS limit, national aquifer mapping & 97 L/day home water use"
+global_place = "Denmark"
+why_gap = "While Maryland's five largest regional utilities protect two-thirds of the state with clean surface water, 1.42M rural/exurban private-well residents lack mandatory testing and 16 smaller community systems face PFAS plumes."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

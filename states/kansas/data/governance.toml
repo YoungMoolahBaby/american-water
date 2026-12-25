@@ -1,29 +1,51 @@
 # Kansas water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Kansas's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "ks_kdhe"
 jurisdiction = "kansas"
-name = "Kansas Drinking Water Primacy Agency"
+name = "Kansas Department of Health and Environment (KDHE — Bureau of Water)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Kansas agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Kansas statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds SDWA primacy over 1,032 active public water systems (853 community systems), administers the Kansas Public Water Supply Loan Fund (DWSRF) and Clean Water SRF, and oversees lead service line inventories and PFAS monitoring."
+cannot_do = "Cannot enforce SDWA limits on 149,282 Kansans on private domestic wells and does not allocate agricultural irrigation pumping from the Ogallala Aquifer."
+source = "https://www.kdhe.ks.gov/411/Public-Water-Supply"
+
+[[body]]
+id = "ks_kwo"
+jurisdiction = "kansas"
+name = "Kansas Water Office (KWO)"
+role = "funder"
+owns = "Coordinates the Kansas State Water Plan, reservoir sedimentation management, and state water-plan fund investments across river basins and drought-stressed regions."
+cannot_do = "Does not enforce drinking-water health standards (KDHE does) and relies on legislative State Water Plan appropriations."
+source = "https://kwo.ks.gov/"
+
+[[body]]
+id = "ks_dwr"
+jurisdiction = "kansas"
+name = "Kansas Dept. of Agriculture — Division of Water Resources (KDA-DWR)"
+role = "regulator"
+owns = "Administers water-right appropriations, interstate river compacts, and oversight of five regional Groundwater Management Districts (GMDs) over the depleting Ogallala / High Plains Aquifer."
+cannot_do = "Does not regulate public drinking-water treatment compliance or utility rate structures."
+source = "https://www.agriculture.ks.gov/divisions-programs/dwr"
+
+[[body]]
+id = "ks_kcc"
+jurisdiction = "kansas"
+name = "Kansas Corporation Commission (KCC)"
+role = "regulator"
+owns = "Regulates rates and service standards for investor-owned water utilities operating in Kansas."
+cannot_do = "Does not regulate municipal water systems or rural water districts (WaterOne, Wichita, KCK BPU, Topeka), which serve almost all Kansans."
+source = "https://kcc.ks.gov/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "kansas"
-name = "Kansas Local Public Water Systems"
+name = "Kansas Municipal Utilities & Rural Water Districts (853 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Major metro utilities (WaterOne 490k, Wichita 396k, KCK BPU 153k, Topeka 126k) and ~845 smaller towns and rural water districts operate river intakes, reservoirs, wells, and distribution mains."
+cannot_do = "Hundreds of tiny rural systems face nitrate, arsenic, radium, and lead-inventory compliance hurdles (41 EPA Serious Violators) without regional consolidation."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=KS&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +104,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Kansas Local Water Rates & Municipal Bonds (Placeholder)"
+id = "ks_local_rates_and_kpwslf_srf"
+name = "Kansas Utility Rates, KDHE KPWSLF/DWSRF & State Water Plan Fund (Full Annual Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Kansas's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers and repayable KDHE SRF loans carry most of Kansas's $11.3B 20-year water and wastewater backlog ($3,795/resident — $7.04B drinking water + $4.24B clean water), including replacing 97,421 lead/GRR pipes."
+source = "https://www.kdhe.ks.gov/411/Public-Water-Supply"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Kansas statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "ks_97k_lead_lines_waterone_and_kck"
+title = "97,421 lead/GRR pipes (32.7 per 1,000) push KC-metro utilities (KCK 7.5 ppb; WaterOne 6.48 ppb) over Dutch 5 ppb cap"
+bodies = ["ks_kdhe", "local_utilities"]
+metrics = ["lead_lines", "funding_need"]
+standards = ["lead"]
+fixes = ["lead_line_replacement", "corrosion_control"]
+cities = ["kansas_city_ks", "johnson_county_waterone", "wichita"]
+what_drops = "EPA's 2025 survey projects 21,490 lead + 75,931 GRR service lines across Kansas while KDHE inventories still hold large unknown-material gaps; KCK BPU (7.5 ppb) and Johnson County WaterOne (6.48 ppb) both exceed the Netherlands' 5 ppb cap."
+state_lever = "Accelerate KDHE BIL LSLR principal-forgiveness grants to close unknown service-line inventories and fund full public-plus-private lead/GRR removal ahead of 2037."
+benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+
+[[seam]]
+id = "ks_41_serious_violators_and_853_small_systems"
+title = "41 EPA Serious Violators & 14 health-violating CWS reflect rural scale gaps across 853 utilities"
+bodies = ["ks_kdhe", "ks_kwo", "local_utilities"]
+metrics = ["meets_standards", "water_systems", "funding_need"]
+standards = ["nitrate", "arsenic", "radium"]
+fixes = ["anion_ion_exchange", "centralized_ro"]
+cities = ["wichita", "topeka"]
+what_drops = "Kansas operates 1,032 active public water systems (853 community systems) for 2.98M residents, leaving 41 EPA Serious Violators and small agricultural towns struggling with nitrate, arsenic, and $3,795/person capital needs."
+state_lever = "Tie KDHE SRF principal forgiveness and State Water Plan grants to regional interconnections and shared certified-operator districts for distressed small rural towns."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=KS&p_systyp=CWS&p_act=Y"
+
+[[seam]]
+id = "ks_fort_riley_pfas_and_military_plumes"
+title = "Fort Riley (21.1 ppt PFOA / 20.1 ppt PFHxS / 8.8 ppt PFOS) highlights military AFFF groundwater plumes"
+bodies = ["ks_kdhe", "local_utilities"]
+metrics = ["pfas"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["fort_riley"]
+what_drops = "EPA UCMR 5 identified 6 of 103 tested Kansas utilities (104,473 residents) above federal PFAS limits, led by Fort Riley's FRUSI WTP breaching all three EPA MCLs alongside detections in Lawrence (4.2 ppt PFHxS) and Salina (30.1 ppt PFBS)."
+state_lever = "Enforce DoD/polluter-pays PFAS cleanup at military/airfield AFFF plumes and direct KDHE BIL Emerging Contaminants funds to affected community wells."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater systems."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "ks_ogallala_depletion_and_149k_private_wells"
+title = "Western Kansas Ogallala Aquifer overdraft, reservoir siltation & 149k unregulated private wells"
+bodies = ["ks_dwr", "ks_kwo", "ks_kdhe"]
+metrics = ["private_well_people", "home_use"]
+standards = ["nitrate", "arsenic"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["wichita", "topeka"]
+what_drops = "Unsustainable irrigation drawdown in western Kansas's Ogallala Aquifer, heavy sediment loss in eastern federal drinking-water reservoirs, and agricultural nitrate in 149,282 unregulated private wells threaten long-term supply."
+state_lever = "Expand enforceable Local Enhanced Management Area (LEMA) pumping reductions across all Ogallala GMDs, fund reservoir dredging/watershed buffers, and offer KDHE private-well nitrate testing."
+benchmark_contrast = "Israel pairs national aquifer metering with 87% wastewater reuse, while Denmark maps aquifers nationwide and holds home use to 97 L/day."
+source = "https://kwo.ks.gov/"

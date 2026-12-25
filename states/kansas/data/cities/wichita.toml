@@ -1,0 +1,39 @@
+# Wichita tap check from EPA SDWIS & UCMR 5 (2023-2024).
+
+id = "wichita"
+name = "Wichita"
+utility = "City of Wichita Public Works & Utilities"
+pwsid = "KS2017308"
+population = 395699
+source_water = "Surface water & groundwater (Cheney Reservoir & Equus Beds aquifer with ASR)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/KS2017308/JSON"
+note = "Kansas's largest city municipal utility (396k residents, operating the Equus Beds Aquifer Storage & Recovery project and new Northwest Water Facility). EPA SDWIS records 0 health-based violations since 2020 and 1.42 ppb lead (2024, down from 3.21 ppb in 2021 and 8.39 ppb in 2018), while EPA UCMR 5 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 1.42
+low = 1.42
+high = 1.42
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.00142 mg/L (1.42 ppb) 90th-percentile tap lead in EPA SDWIS (down from 3.21 ppb in 2021 and 8.39 ppb in 2018); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023."

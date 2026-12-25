@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Kansas."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://www.kdhe.ks.gov/411/Public-Water-Supply"
+note = "Four state bodies split Kansas water: KDHE Bureau of Water (SDWA primacy over 1,032 public systems, DWSRF/KPWSLF, and PFAS/lead tracking), the Kansas Water Office (State Water Plan & reservoir storage), KDA Division of Water Resources (water rights and Ogallala Groundwater Management Districts), and the Kansas Corporation Commission (investor-owned utility rates)."
 [metric.benchmarks.israel]
 value = 1
 low = 1
