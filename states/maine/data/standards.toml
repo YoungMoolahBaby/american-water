@@ -39,11 +39,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if Maine enforces a stricter or earlier state MCL."
+why_gap = "Maine CDC enforced an interim 20 ppt sum-of-6 PFAS standard (LD 129) before amending Chapter 231 to adopt EPA's stricter 4 ppt individual PFOA MCL (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA & Maine Ch. 231 MCL (4 ppt; interim 20 ppt Maine-6 now)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "Maine enforces a 20 ppt interim sum-of-6 PFAS standard (PFOA+PFOS+PFHxS+PFNA+PFHpA+PFDA) as a bridge to EPA's 4.0 ppt individual PFOA/PFOS MCLs."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,10 +54,10 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "Maine enforces an interim 20 ppt sum-of-6 PFAS bridge standard alongside Chapter 231 adoption of EPA's 4 ppt individual PFOS MCL (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA & Maine Ch. 231 MCL (4 ppt; interim 20 ppt Maine-6 now)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
 [standard.health]
 value = 0.0
@@ -165,3 +166,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "me_47pct_private_wells_arsenic_biosolids_vs_netherlands"
+topic = "#1 U.S. private-well share (46.7% / 660k Mainers) exposed to bedrock arsenic & biosolids PFAS"
+standard_ids = ["arsenic", "pfoa", "pfos"]
+flagship_now = "Portland (Sebago Lake): 1.5 ppb lead, non-detect PFAS; yet 660,497 rural Mainers (46.7% of state) sit completely outside SDWA oversight"
+metro_worst = "Sanford: 7.1 ppt PFOS / 6.8 ppt PFOA; Kennebec WD (Waterville): 6.4 ppt PFOA; >1,000 rural sludge/biosolids sites under Maine DEP PFAS investigation"
+global_best = "2.0 ppt legal PFAS limit (Denmark) & >99.9% audited public pipe coverage (Netherlands)"
+global_place = "Denmark & Netherlands"
+why_gap = "Nearly half of Maine drinks from unregulated private domestic wells vulnerable to naturally occurring granite-bedrock arsenic and legacy PFAS-tainted municipal biosolids spread on farmland."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[global_benchmark]]
+id = "me_bangor_745ppb_lead_and_4241_backlog_vs_netherlands"
+topic = "Bangor 7.45 ppb tap lead & $4,241/person infrastructure backlog across 360 small utilities"
+standard_ids = ["lead"]
+flagship_now = "Portland: 1.5 ppb lead (2026); Bangor: 7.45 ppb lead (2025, failing Netherlands' 5 ppb cap); Sanford: 4.0 ppb"
+metro_worst = "Bangor rose from 3.66 ppb (2022) to 7.45 ppb (2025); Maine faces $6.0B ($4,241/resident) in 20-yr water & sewer needs"
+global_best = "5.0 ppb legal lead cap; 99.83% compliance across 10 regional utilities"
+global_place = "Netherlands"
+why_gap = "Even with low statewide home use (201 L/day) and clean Sebago Lake source water, aging local plumbing pushed Bangor to 7.45 ppb lead while 360 small community systems carry a heavy per-capita capital load."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/ME0090110/JSON"

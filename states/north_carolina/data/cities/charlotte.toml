@@ -1,0 +1,39 @@
+# Charlotte (Charlotte Water) tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "charlotte"
+name = "Charlotte (Charlotte Water)"
+utility = "Charlotte Water (City of Charlotte / Mecklenburg County)"
+pwsid = "NC0160010"
+population = 1206285
+source_water = "Surface water (Catawba River — Mountain Island Lake & Lake Norman)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NC0160010/JSON"
+note = "North Carolina's largest water utility (1.21M residents across Mecklenburg County). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb 90th-percentile lead across 2019, 2022, and 2025, while Catawba River source water delivered non-detect regulated PFAS through EPA UCMR 5."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 compliance periods."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023."

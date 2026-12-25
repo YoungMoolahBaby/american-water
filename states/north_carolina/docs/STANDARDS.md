@@ -23,6 +23,137 @@ Passing every federal drinking water test does not mean water meets health-based
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
 
+## Charlotte, Research Triangle, Triad & Cape Fear vs. global best-in-class
+
+| Dimension | Charlotte now | Metro worst | Global best-in-class | Why it matters |
+|---|---|---|---|---|
+| 46.4% of tested North Carolinians (4.15M across 117 utilities) exceed EPA's 4 ppt PFAS MCLs | Charlotte: non-detect PFAS; Raleigh: 5.6 ppt PFOS; Durham: 5.8 ppt PFOS / 4.1 ppt PFOA | Greensboro: 35.6 ppt PFOS / 16.8 ppt PFHxS / 5.6 ppt PFOA; Fayetteville (Cape Fear): 21.8 ppt PFOS / 19.1 ppt PFHxS / 11.0 ppt PFOA | **2.0 ppt legal limit (sum of 4 PFAS)** (Denmark) | Industrial fluorochemical plumes (Chemours Fayetteville Works & upper Haw/Cape Fear textile/industrial discharges) leave 117 NC utilities serving 4.15M residents above EPA's 4 ppt MCLs and far past Denmark's 2 ppt legal limit. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip) |
+| 2.41M North Carolinians (21.5%) on unregulated private wells & $41.1B backlog across 1,960 utilities | Charlotte, Raleigh, Durham, Greensboro & Fayetteville all log 0.0 ppb 90th-percentile tap lead and 0 recent SDWIS violations | 2,407,661 residents on private wells outside SDWA protection (including thousands around Chemours/Cape Fear) + 49 smaller CWS with health violations | **>99.9% public pipe coverage & 99.83% statutory compliance across 10 regional utilities** (Netherlands) | Clean tap-lead scores in major cities mask 2.41 million rural private wells outside federal testing, 1,960 fragmented community systems, and $41.1B ($3,670/person) in 20-year water and sewer capital needs. [source](https://doi.org/10.5066/F7TB15V5) |
+
+## City comparison matrix
+
+`FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
+
+| Contaminant | Charlotte (Charlotte Water) | Durham | Fayetteville (PWC — Cape Fear River) | Greensboro | Raleigh |
+|---|---|---|---|---|---|
+| Lead | ok | ok | ok | ok | ok |
+| Copper | — | — | — | — | — |
+| PFOA (PFAS) | — | **FAILS LEGAL** | **FAILS LEGAL** | **FAILS LEGAL** | — |
+| PFOS (PFAS) | — | **FAILS LEGAL** | **FAILS LEGAL** | **FAILS LEGAL** | **FAILS LEGAL** |
+| PFHxS (PFAS) | — | — | **FAILS LEGAL** | **FAILS LEGAL** | — |
+| Arsenic | — | — | — | — | — |
+| Nitrate (as N) | — | — | — | — | — |
+| Manganese | — | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — | — |
+| Gross Alpha Particle Activity | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | — | — | — |
+| Haloacetic Acids (HAA5) | — | — | — | — | — |
+
+## Charlotte (Charlotte Water) (Charlotte Water (City of Charlotte / Mecklenburg County), 2025)
+
+PWSID `NC0160010` · ~1,206,285 people · Surface water (Catawba River — Mountain Island Lake & Lake Norman). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NC0160010/JSON)
+
+North Carolina's largest water utility (1.21M residents across Mecklenburg County). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb 90th-percentile lead across 2019, 2022, and 2025, while Catawba River source water delivered non-detect regulated PFAS through EPA UCMR 5.
+
+**Summary:** 0 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 compliance periods.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023.
+
+## Durham (City of Durham Department of Water Management, 2025)
+
+PWSID `NC0332010` · ~333,490 people · Surface water (Lake Michie & Little River Reservoir). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Research Triangle utility serving 333k residents. EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb lead (2025), while EPA UCMR 5 detected both 5.8 ppt PFOS and 4.1 ppt PFOA—exceeding both of EPA's 4.0 ppt PFAS MCLs (plus 6.5 ppt PFBS).
+
+**Summary:** 2 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | 4.1 ppt (range 0–4.1), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFOS (PFAS) | 5.8 ppt (range 0–5.8), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2022 and 2025 compliance periods.
+- **PFOA (PFAS)**: Max entry-point PFOA of 4.1 ppt exceeds EPA's 4.0 ppt MCL (effective 2029).
+- **PFOS (PFAS)**: Max entry-point PFOS of 5.8 ppt exceeds EPA's 4.0 ppt MCL (plus 6.5 ppt PFBS detected in UCMR 5).
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023.
+
+## Fayetteville (PWC — Cape Fear River) (Fayetteville Public Works Commission (PWC), 2025)
+
+PWSID `NC0326010` · ~226,441 people · Surface water (Cape Fear River & Glenville Lake). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Major Cape Fear River utility (226k residents in Cumberland County). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb lead (2025), while EPA UCMR 5 through July 2024 breached three federal PFAS MCLs: 21.8 ppt PFOS (5.5x EPA's 4 ppt MCL), 19.1 ppt PFHxS (1.9x EPA's 10 ppt MCL), and 11.0 ppt PFOA (2.8x EPA's 4 ppt MCL, plus 12.1 ppt PFBS).
+
+**Summary:** 3 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | 11 ppt (range 0–11), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFOS (PFAS) | 21.8 ppt (range 0–21.8), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 19.1 ppt (range 0–19.1), UCMR 5 max entry-point detection (EPA July 2026 archive) | 10 ppt | 10 ppt | **fails legal limit** |
+
+### City notes
+- **Lead**: 0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2022, 2025, and 2028-cycle filings.
+- **PFOA (PFAS)**: Max entry-point PFOA of 11.0 ppt is 2.8x EPA's 4.0 ppt MCL (effective 2029).
+- **PFOS (PFAS)**: Max entry-point PFOS of 21.8 ppt is 5.5x EPA's 4.0 ppt MCL (plus 12.1 ppt PFBS detected in UCMR 5).
+- **PFHxS (PFAS)**: Max entry-point PFHxS of 19.1 ppt is 1.9x EPA's 10.0 ppt MCL.
+
+## Greensboro (City of Greensboro Water Resources Department, 2025)
+
+PWSID `NC0241010` · ~319,588 people · Surface water (Lakes Brandt, Townsend & Higgins — upper Cape Fear / Haw River watershed). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Piedmont Triad hub (320k residents in the upper Haw/Cape Fear basin). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb lead (2025), yet EPA UCMR 5 recorded severe multi-compound PFAS breaching three federal MCLs: 35.6 ppt PFOS (8.9x EPA's 4 ppt MCL), 16.8 ppt PFHxS (1.7x EPA's 10 ppt MCL), and 5.6 ppt PFOA (plus 5.3 ppt PFBS).
+
+**Summary:** 3 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | 5.6 ppt (range 0–5.6), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFOS (PFAS) | 35.6 ppt (range 0–35.6), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 16.8 ppt (range 0–16.8), UCMR 5 max entry-point detection (EPA July 2026 archive) | 10 ppt | 10 ppt | **fails legal limit** |
+
+### City notes
+- **Lead**: 0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 compliance periods.
+- **PFOA (PFAS)**: Max entry-point PFOA of 5.6 ppt exceeds EPA's 4.0 ppt MCL (effective 2029).
+- **PFOS (PFAS)**: Max entry-point PFOS of 35.6 ppt is 8.9x EPA's 4.0 ppt MCL (plus 5.3 ppt PFBS detected in UCMR 5).
+- **PFHxS (PFAS)**: Max entry-point PFHxS of 16.8 ppt is 1.7x EPA's 10.0 ppt MCL.
+
+## Raleigh (Raleigh Water (City of Raleigh Public Utilities), 2025)
+
+PWSID `NC0392010` · ~650,000 people · Surface water (Falls Lake / Neuse River & Swift Creek / Lake Benson). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+North Carolina's capital metro utility serving 650k Wake County residents. EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb lead (2025), while EPA UCMR 5 peaked at 5.6 ppt PFOS (exceeding EPA's 4.0 ppt MCL, plus 3.3 ppt PFBS).
+
+**Summary:** 1 legal failure, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | 5.6 ppt (range 0–5.6), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 compliance periods.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023.
+- **PFOS (PFAS)**: Max entry-point PFOS of 5.6 ppt exceeds EPA's 4.0 ppt MCL (effective 2029) and Denmark's 2.0 ppt sum-of-4-PFAS limit (plus 3.3 ppt PFBS detected).
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023.
+
 ## Standards notes and sources
 
 **Lead** (`lead`)

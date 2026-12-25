@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "nc_46pct_pfas_cape_fear_piedmont_vs_denmark"
+topic = "46.4% of tested North Carolinians (4.15M across 117 utilities) exceed EPA's 4 ppt PFAS MCLs"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Charlotte: non-detect PFAS; Raleigh: 5.6 ppt PFOS; Durham: 5.8 ppt PFOS / 4.1 ppt PFOA"
+metro_worst = "Greensboro: 35.6 ppt PFOS / 16.8 ppt PFHxS / 5.6 ppt PFOA; Fayetteville (Cape Fear): 21.8 ppt PFOS / 19.1 ppt PFHxS / 11.0 ppt PFOA"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Industrial fluorochemical plumes (Chemours Fayetteville Works & upper Haw/Cape Fear textile/industrial discharges) leave 117 NC utilities serving 4.15M residents above EPA's 4 ppt MCLs and far past Denmark's 2 ppt legal limit."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "nc_24m_private_wells_and_41b_backlog_vs_netherlands"
+topic = "2.41M North Carolinians (21.5%) on unregulated private wells & $41.1B backlog across 1,960 utilities"
+standard_ids = ["nitrate", "arsenic", "pfoa"]
+flagship_now = "Charlotte, Raleigh, Durham, Greensboro & Fayetteville all log 0.0 ppb 90th-percentile tap lead and 0 recent SDWIS violations"
+metro_worst = "2,407,661 residents on private wells outside SDWA protection (including thousands around Chemours/Cape Fear) + 49 smaller CWS with health violations"
+global_best = ">99.9% public pipe coverage & 99.83% statutory compliance across 10 regional utilities"
+global_place = "Netherlands"
+why_gap = "Clean tap-lead scores in major cities mask 2.41 million rural private wells outside federal testing, 1,960 fragmented community systems, and $41.1B ($3,670/person) in 20-year water and sewer capital needs."
+source = "https://doi.org/10.5066/F7TB15V5"

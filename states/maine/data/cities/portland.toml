@@ -1,0 +1,39 @@
+# Portland, ME (Portland Water District) tap check from EPA SDWIS & UCMR 5 (2024-2026).
+
+id = "portland"
+name = "Portland, ME"
+utility = "Portland Water District (Greater Portland)"
+pwsid = "ME0091300"
+population = 135068
+source_water = "Surface water (Sebago Lake — EPA filtration-waiver protected watershed with ozone/UV disinfection)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/ME0091300/JSON"
+note = "Maine's largest water utility (135k residents across Greater Portland). Protected Sebago Lake source water delivers non-detect regulated PFAS through Sept 2024, 1.5 ppb 90th-percentile lead (2026, down from 3.3 ppb in 2020), and 0 health-based violations since 2020."
+
+[[reading]]
+standard = "lead"
+value = 1.5
+low = 1.5
+high = 1.5
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0.0015 mg/L (1.5 ppb) 90th-percentile tap lead in EPA SDWIS (down from 1.9 ppb in 2023 and 3.3 ppb in 2020); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."

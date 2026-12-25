@@ -1,0 +1,39 @@
+# Biddeford & Saco (Maine Water Co.) tap check from EPA SDWIS & UCMR 5 (2024).
+
+id = "biddeford_saco"
+name = "Biddeford & Saco (Maine Water Co.)"
+utility = "Maine Water Company — Biddeford & Saco Division (MPUC-regulated IOU)"
+pwsid = "ME0090170"
+population = 42508
+source_water = "Surface water (Saco River)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/ME0090170/JSON"
+note = "Maine's second-largest water system (42.5k residents in York County, operated by IOU Maine Water Co.). EPA UCMR 5 through Aug 2024 recorded non-detect regulated PFAS, and 2024 tap lead dropped to 0.0 ppb (down from 5.78 ppb in Jun 2021), following an Aug 2021 IESWTR turbidity treatment-technique violation prior to commissioning its new Saco River treatment facility."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 5.78 ppb in June 2021)."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."

@@ -1,0 +1,51 @@
+# Sanford tap check from EPA SDWIS & UCMR 5 (2024-2026).
+
+id = "sanford"
+name = "Sanford"
+utility = "Sanford Water District"
+pwsid = "ME0091410"
+population = 14328
+source_water = "Groundwater (sand-and-gravel municipal wellfields)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Southern Maine groundwater district serving 14.3k residents in York County. EPA SDWIS records 0 health-based violations since 2020 and 4.0 ppb lead (2026), while EPA UCMR 5 through Aug 2024 detected multi-compound PFAS breaching both federal 4 ppt limits: 7.1 ppt PFOS, 6.8 ppt PFOA, and 3.3 ppt PFHxS."
+
+[[reading]]
+standard = "lead"
+value = 4.0
+low = 4.0
+high = 4.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0.004 mg/L (4.0 ppb) 90th-percentile tap lead in EPA SDWIS (3.0 ppb in 2023, 4.0 ppb in 2020); sits just under the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "pfoa"
+value = 6.8
+low = 0.0
+high = 6.8
+unit = "ppt"
+year = 2024
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOA of 6.8 ppt exceeds EPA's and Maine Chapter 231's 4.0 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 7.1
+low = 0.0
+high = 7.1
+unit = "ppt"
+year = 2024
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 7.1 ppt exceeds EPA's and Maine Chapter 231's 4.0 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfhxs"
+value = 3.3
+low = 0.0
+high = 3.3
+unit = "ppt"
+year = 2024
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFHxS of 3.3 ppt sits below EPA's 10.0 ppt MCL while combining with PFOA and PFOS well past Denmark's 2.0 ppt sum-of-4-PFAS limit."

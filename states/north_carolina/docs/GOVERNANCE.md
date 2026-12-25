@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of North Carolina's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 North Carolina bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 North Carolina bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| North Carolina | North Carolina Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact North Carolina agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact North Carolina statutory limits). |
-| North Carolina | North Carolina Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| North Carolina | NC DEQ Division of Water Resources — Public Water Supply Section | regulator | Holds SDWA primacy over 5,104 active public water systems (1,960 community systems), enforces the 2019 Chemours Fayetteville Works Consent Order (underground barrier wall + private-well filtration), and administers NPDES industrial discharge permits. | Cannot enforce federal SDWA tap limits on private domestic wells serving 2.41 million North Carolinians and faces legislative hurdles setting binding state PFAS MCLs faster than EPA. |
+| North Carolina | NC State Water Infrastructure Authority (SWIA) & Division of Water Infrastructure | funder | Ranks and awards Drinking Water SRF, Clean Water SRF, Viable Utility Reserve consolidation grants, and EPA BIL Emerging Contaminants grants across North Carolina utilities. | Annual SRF and grant pots remain modest against North Carolina's $41.1B ($3,670/person) 20-year water and wastewater backlog. |
+| North Carolina | NC Department of Health and Human Services (NC DHHS — Division of Public Health) | regulator | Issues private-well health advisories, coordinates county health department well permitting, and tracks PFAS/GenX and arsenic health guidance. | Does not hold public water system primacy and lacks authority to mandate universal testing or treatment of existing private domestic wells. |
+| North Carolina | North Carolina Utilities Commission (NCUC) | regulator | Regulates rates, service quality, and capital recovery for investor-owned water and sewer utilities operating in North Carolina. | Does not regulate municipal utilities or regional authorities (Charlotte, Raleigh, Durham, Greensboro, Fayetteville PWC, CFPUA) and does not enforce environmental discharge permits. |
+| North Carolina | North Carolina Municipal Utilities & Regional Authorities (1,960 Community Systems) | operator | Major municipal systems (Charlotte Water 1.21M, Raleigh 650k, Durham 333k, Greensboro 320k, Fayetteville PWC 226k) and ~1,950 local towns/authorities treat Piedmont and Coastal Plain rivers and groundwater. | Downstream Cape Fear and Neuse/Haw utilities cannot directly halt upstream industrial PFAS, GenX, or 1,4-dioxane discharges without NC DEQ permit enforcement. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| North Carolina Local Water Rates & Municipal Bonds (Placeholder) | North Carolina Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with North Carolina's real DWSRF, CWSRF, and state grant annual capacities. |
+| North Carolina Utility Rates, SWIA DWSRF/CWSRF & Viable Utility Reserve (Full Annual Grants Not Yet Cataloged) | North Carolina Municipal Utilities & Regional Authorities (1,960 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers carry most of North Carolina's $41.1B 20-year water and wastewater backlog ($3,670/resident — $20.0B drinking water + $21.1B clean water) as utilities like Greensboro, Fayetteville, Raleigh, and Durham fund multi-hundred-million-dollar PFAS GAC/RO plants. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 4.15 million North Carolinians (46.4% tested across 117 utilities) exceed EPA's 4 ppt PFAS MCLs
 
-- **Bodies involved:** North Carolina Drinking Water Primacy Agency; North Carolina Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete North Carolina lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to North Carolina statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** NC DEQ Division of Water Resources — Public Water Supply Section; NC State Water Infrastructure Authority (SWIA) & Division of Water Infrastructure; North Carolina Municipal Utilities & Regional Authorities (1,960 Community Systems)
+- **Visible right now in:** Greensboro, Fayetteville (PWC — Cape Fear River), Durham, Raleigh
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** Industrial fluorochemical and textile discharges across the Cape Fear, Haw, and Neuse basins hit major Piedmont and coastal cities: Greensboro peaked at 35.6 ppt PFOS / 16.8 ppt PFHxS, Fayetteville PWC at 21.8 ppt PFOS / 19.1 ppt PFHxS / 11.0 ppt PFOA, Durham at 5.8/4.1 ppt, and Raleigh at 5.6 ppt PFOS (while downstream Wilmington CFPUA reached non-detect only after building its $43M Sweeney GAC plant and Brunswick County faced 5.8 ppt GenX).
+- **Concrete North Carolina lever:** Enforce industrial pretreatment PFAS/1,4-dioxane limits in NC DEQ NPDES permits, expand Chemours polluter-pays cost recovery, and direct SWIA BIL Emerging Contaminants grants to regional GAC/RO builds.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water systems.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 2.41 million North Carolinians (21.5% of state) drink from private wells outside SDWA protection
+
+- **Bodies involved:** NC Department of Health and Human Services (NC DHHS — Division of Public Health); NC DEQ Division of Water Resources — Public Water Supply Section
+- **Visible right now in:** Fayetteville (PWC — Cape Fear River), Greensboro
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), Arsenic, Nitrate (as N)
+- **Scorecard measures:** People drinking from private wells; People served by water systems that tested above the federal PFAS limits
+- **What drops through the seam:** North Carolina has one of the largest private-well populations in the U.S. (2.41M residents), exposing southeastern counties to Chemours air-deposited PFAS/GenX plumes and Piedmont/Coastal Plain wells to natural arsenic and agricultural nitrate without mandatory routine testing.
+- **Concrete North Carolina lever:** Mandate certified PFAS, arsenic, and nitrate testing at rural home sale and expand Chemours/state-funded POU-RO and public-water main extensions across contaminated rural corridors.
+- **Global benchmark contrast:** Singapore and the Netherlands connect >99.9% of households to continuously audited public water networks.
+- [source](https://doi.org/10.5066/F7TB15V5)
+
+### 1,960 separate community utilities split a $41.1B ($3,670/person) backlog with 49 health-violating CWS
+
+- **Bodies involved:** NC DEQ Division of Water Resources — Public Water Supply Section; NC State Water Infrastructure Authority (SWIA) & Division of Water Infrastructure; North Carolina Utilities Commission (NCUC); North Carolina Municipal Utilities & Regional Authorities (1,960 Community Systems)
+- **Visible right now in:** Charlotte (Charlotte Water), Raleigh, Durham, Greensboro, Fayetteville (PWC — Cape Fear River)
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5), PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** Separate public water systems; Drinking water and wastewater work needed over 20 years; Public water systems meeting every federal health standard
+- **What drops through the seam:** Nearly 2,000 community systems (5,104 total PWS) leave 49 mostly small rural utilities (127k residents) failing EPA health standards while fast-growing Piedmont metros and hurricane-prone coastal/mountain towns confront $41.1B in 20-year water and sewer needs.
+- **Concrete North Carolina lever:** Expand SWIA's Viable Utility Reserve (VUR) merger grants to consolidate financially distressed small systems into regional county and municipal hubs.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance.
+- [source](https://data.epa.gov/efservice/WATER_SYSTEM/STATE_CODE/NC/PWS_ACTIVITY_CODE/A/COUNT/JSON)
+
+### 265 L/person/day home water use (2.7x Denmark) & 15,260 projected lead/GRR lines amid rapid metro growth
+
+- **Bodies involved:** NC DEQ Division of Water Resources — Public Water Supply Section; North Carolina Municipal Utilities & Regional Authorities (1,960 Community Systems)
+- **Visible right now in:** Charlotte (Charlotte Water), Raleigh, Durham
+- **Hazards affected:** Lead
+- **Scorecard measures:** Water used at home, per person per day; Lead service lines still in the ground
+- **What drops through the seam:** Rapid population growth across the Charlotte and Research Triangle corridors stresses interbasin reservoir allocations (Catawba, Neuse, Haw) at 265 L/day domestic deliveries while 15,260 remaining lead/GRR service lines await replacement before EPA's 2037 deadline.
+- **Concrete North Carolina lever:** Pair NC DEQ interbasin-transfer permits with mandatory AWWA water-loss audits, tiered conservation pricing, and BIL LSLR funding for full GRR removal.
+- **Global benchmark contrast:** Denmark holds household water use to 97 L/person/day and water loss to 6.9% through universal volumetric pricing.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**North Carolina Drinking Water Primacy Agency** (`state_primacy_agency`) — North Carolina
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact North Carolina agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact North Carolina statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**NC DEQ Division of Water Resources — Public Water Supply Section** (`nc_deq_pws`) — North Carolina
+  - Owns: Holds SDWA primacy over 5,104 active public water systems (1,960 community systems), enforces the 2019 Chemours Fayetteville Works Consent Order (underground barrier wall + private-well filtration), and administers NPDES industrial discharge permits.
+  - Limit: Cannot enforce federal SDWA tap limits on private domestic wells serving 2.41 million North Carolinians and faces legislative hurdles setting binding state PFAS MCLs faster than EPA. [source](https://www.deq.nc.gov/about/divisions/water-resources/drinking-water)
 
-**North Carolina Local Public Water Systems** (`local_utilities`) — North Carolina
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**NC State Water Infrastructure Authority (SWIA) & Division of Water Infrastructure** (`nc_swia_dwi`) — North Carolina
+  - Owns: Ranks and awards Drinking Water SRF, Clean Water SRF, Viable Utility Reserve consolidation grants, and EPA BIL Emerging Contaminants grants across North Carolina utilities.
+  - Limit: Annual SRF and grant pots remain modest against North Carolina's $41.1B ($3,670/person) 20-year water and wastewater backlog. [source](https://www.deq.nc.gov/about/divisions/water-infrastructure)
+
+**NC Department of Health and Human Services (NC DHHS — Division of Public Health)** (`nc_dhhs`) — North Carolina
+  - Owns: Issues private-well health advisories, coordinates county health department well permitting, and tracks PFAS/GenX and arsenic health guidance.
+  - Limit: Does not hold public water system primacy and lacks authority to mandate universal testing or treatment of existing private domestic wells. [source](https://epi.dph.ncdhhs.gov/oee/programs/wellwater.html)
+
+**North Carolina Utilities Commission (NCUC)** (`nc_uc`) — North Carolina
+  - Owns: Regulates rates, service quality, and capital recovery for investor-owned water and sewer utilities operating in North Carolina.
+  - Limit: Does not regulate municipal utilities or regional authorities (Charlotte, Raleigh, Durham, Greensboro, Fayetteville PWC, CFPUA) and does not enforce environmental discharge permits. [source](https://www.ncuc.gov/)
+
+**North Carolina Municipal Utilities & Regional Authorities (1,960 Community Systems)** (`local_utilities`) — North Carolina
+  - Owns: Major municipal systems (Charlotte Water 1.21M, Raleigh 650k, Durham 333k, Greensboro 320k, Fayetteville PWC 226k) and ~1,950 local towns/authorities treat Piedmont and Coastal Plain rivers and groundwater.
+  - Limit: Downstream Cape Fear and Neuse/Haw utilities cannot directly halt upstream industrial PFAS, GenX, or 1,4-dioxane discharges without NC DEQ permit enforcement. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NC&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**North Carolina Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**North Carolina Utility Rates, SWIA DWSRF/CWSRF & Viable Utility Reserve (Full Annual Grants Not Yet Cataloged)** (`nc_local_rates_and_swia_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with North Carolina's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers carry most of North Carolina's $41.1B 20-year water and wastewater backlog ($3,670/resident — $20.0B drinking water + $21.1B clean water) as utilities like Greensboro, Fayetteville, Raleigh, and Durham fund multi-hundred-million-dollar PFAS GAC/RO plants. [source](https://www.deq.nc.gov/about/divisions/water-infrastructure)

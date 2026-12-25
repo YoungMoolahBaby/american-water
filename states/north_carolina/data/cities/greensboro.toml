@@ -1,0 +1,51 @@
+# Greensboro tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "greensboro"
+name = "Greensboro"
+utility = "City of Greensboro Water Resources Department"
+pwsid = "NC0241010"
+population = 319588
+source_water = "Surface water (Lakes Brandt, Townsend & Higgins — upper Cape Fear / Haw River watershed)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Piedmont Triad hub (320k residents in the upper Haw/Cape Fear basin). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb lead (2025), yet EPA UCMR 5 recorded severe multi-compound PFAS breaching three federal MCLs: 35.6 ppt PFOS (8.9x EPA's 4 ppt MCL), 16.8 ppt PFHxS (1.7x EPA's 10 ppt MCL), and 5.6 ppt PFOA (plus 5.3 ppt PFBS)."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 compliance periods."
+
+[[reading]]
+standard = "pfoa"
+value = 5.6
+low = 0.0
+high = 5.6
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOA of 5.6 ppt exceeds EPA's 4.0 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 35.6
+low = 0.0
+high = 35.6
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 35.6 ppt is 8.9x EPA's 4.0 ppt MCL (plus 5.3 ppt PFBS detected in UCMR 5)."
+
+[[reading]]
+standard = "pfhxs"
+value = 16.8
+low = 0.0
+high = 16.8
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFHxS of 16.8 ppt is 1.7x EPA's 10.0 ppt MCL."

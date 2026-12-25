@@ -1,0 +1,39 @@
+# Bangor tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "bangor"
+name = "Bangor"
+utility = "Bangor Water District"
+pwsid = "ME0090110"
+population = 27298
+source_water = "Surface water (Floods Pond — protected unfiltered surface watershed)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/ME0090110/JSON"
+note = "Eastern Maine's regional hub (27.3k residents). Protected Floods Pond water delivers non-detect regulated PFAS through Aug 2024 with 0 health-based violations since 2020, yet 2025 90th-percentile tap lead climbed to 7.45 ppb (up from 3.66 ppb in 2022) — passing EPA's 15 ppb Action Level but failing the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "lead"
+value = 7.45
+low = 7.45
+high = 7.45
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.00745 mg/L (7.45 ppb) 90th-percentile tap lead in EPA SDWIS (up from 3.66 ppb in 2022 and 2.21 ppb in 2019); passes EPA's 15 ppb rule but fails the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
