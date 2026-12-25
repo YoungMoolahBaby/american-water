@@ -1,0 +1,39 @@
+# Los Angeles (LADWP) tap check from EPA SDWIS & UCMR 5 (2023-2024).
+
+id = "los_angeles"
+name = "Los Angeles (LADWP)"
+utility = "Los Angeles Department of Water and Power"
+pwsid = "CA1910067"
+population = 3875566
+source_water = "Surface water & groundwater (LA Aqueduct, MWD State Water Project/Colorado River, San Fernando Valley wells)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/CA1910067/JSON"
+note = "Largest municipal water utility in the U.S. (3.88M residents). EPA SDWIS records 0 health-based violations since 2020, 3.9 ppb lead (90th percentile, Dec 2023 — down from 5.0 ppb in 2020 and below the Dutch 5 ppb cap), and non-detect regulated PFAS across EPA UCMR 5 sampling through Sept 2024."
+
+[[reading]]
+standard = "lead"
+value = 3.9
+low = 3.9
+high = 3.9
+unit = "ppb"
+year = 2023
+basis = "90th percentile (EPA SDWIS LCR, period ending 2023-12-31)"
+note = "0.0039 mg/L (3.9 ppb) 90th-percentile tap lead in EPA SDWIS (down from 5.0 ppb in 2020); meets EPA's 15 ppb Action Level and sits below the Netherlands' 5 ppb cap, though above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."

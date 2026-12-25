@@ -1,0 +1,51 @@
+# Sacramento tap check from EPA SDWIS & UCMR 5 (2023).
+
+id = "sacramento"
+name = "Sacramento"
+utility = "City of Sacramento Department of Utilities (Main)"
+pwsid = "CA3410020"
+population = 527979
+source_water = "Surface water & groundwater (Sacramento & American Rivers plus groundwater wells)"
+year = 2023
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "California's capital city system (528k residents). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb lead (2023), while EPA UCMR 5 recorded severe groundwater entry-point PFAS peaks of 41.4 ppt PFOS (over 10x EPA's 4 ppt MCL and above CA DDW's 40 ppt Response Level), 19.1 ppt PFHxS, and 17.3 ppt PFOA (plus 6.2 ppt PFBS)."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2023
+basis = "90th percentile (EPA SDWIS LCR, period ending 2023-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2017, 2020, and 2023 periods."
+
+[[reading]]
+standard = "pfoa"
+value = 17.3
+low = 0.0
+high = 17.3
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOA of 17.3 ppt is 4.3x EPA's 4.0 ppt MCL and exceeds California DDW's 10 ppt Response Level."
+
+[[reading]]
+standard = "pfos"
+value = 41.4
+low = 0.0
+high = 41.4
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 41.4 ppt is 10.4x EPA's 4.0 ppt MCL and exceeds California DDW's 40 ppt Response Level (plus 6.2 ppt PFBS detected)."
+
+[[reading]]
+standard = "pfhxs"
+value = 19.1
+low = 0.0
+high = 19.1
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFHxS of 19.1 ppt is nearly 2x EPA's 10.0 ppt MCL and California DDW's 10 ppt Response Level."

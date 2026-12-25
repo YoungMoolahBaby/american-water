@@ -1,0 +1,57 @@
+# Artesian Water Company (New Castle County) tap check from EPA SDWIS & UCMR 5 (2024-2026).
+
+id = "artesian_ncc"
+name = "Artesian Water (New Castle County)"
+utility = "Artesian Water Company (PSC-regulated IOU)"
+pwsid = "DE0000552"
+population = 231114
+source_water = "Purchased surface water & regional groundwater (New Castle County wellfields + interconnections)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Delaware's largest water utility (231k residents — over 21% of the state). EPA SDWIS records 0 active 3-yr primary health violations and 1.0 ppb lead (2026), while EPA UCMR 5 through Aug 2024 peaked at 23.1 ppt PFOA (5.8x EPA's 4 ppt MCL), 6.0 ppt PFOS, and 8.9 ppt PFHxS (plus 8.7 ppt PFBS)."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 1.0
+high = 1.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS (unchanged from 1.0 ppb in 2023); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+value = 23.1
+low = 0.0
+high = 23.1
+unit = "ppt"
+year = 2024
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOA of 23.1 ppt is 5.8x EPA's and Delaware SB 72's 4.0 ppt MCL."
+
+[[reading]]
+standard = "pfos"
+value = 6.0
+low = 0.0
+high = 6.0
+unit = "ppt"
+year = 2024
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 6.0 ppt exceeds EPA's and Delaware SB 72's 4.0 ppt MCL (plus 8.7 ppt PFBS detected in UCMR 5)."
+
+[[reading]]
+standard = "pfhxs"
+value = 8.9
+low = 0.0
+high = 8.9
+unit = "ppt"
+year = 2024
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFHxS of 8.9 ppt sits just under EPA's 10.0 ppt individual MCL while contributing to EPA's PFAS Hazard Index."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."

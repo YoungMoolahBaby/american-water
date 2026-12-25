@@ -39,11 +39,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if Delaware enforces a stricter or earlier state MCL."
+why_gap = "EPA's health goal is 0 ppt while the enforceable limit is 4 ppt; Delaware's 2025 Forever Chemicals Mandatory Reporting Act (SB 72, 16 Del. C. § 3002R) codified the 4 ppt limit and mandatory public reporting into state law."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA & Delaware SB 72 MCL (4.0 ppt)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "Delaware SB 72 (2025) codifies EPA's 4.0 ppt PFOA/PFOS limits and mandates public PFAS reporting via the DPH Office of Drinking Water."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,10 +54,10 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "EPA's health goal is 0 ppt while the federal and Delaware SB 72 enforceable limit is 4 ppt."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA & Delaware SB 72 MCL (4.0 ppt)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
 [standard.health]
 value = 0.0
@@ -67,10 +68,24 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfhxs"
 name = "PFHxS (PFAS)"
 unit = "ppt"
-why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025). Some states enforce stricter state PFHxS MCLs."
+why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025), and Delaware SB 72 (2025) codified the 10 ppt limit into state law."
 [standard.legal]
 value = 10.0
-label = "EPA MCL, effective 2029"
+label = "EPA & Delaware SB 72 MCL (10 ppt)"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfna"
+name = "PFNA (PFAS)"
+unit = "ppt"
+why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 and Delaware SB 72 (2025) codified 10 ppt into state law; Veolia Water Delaware peaked at 11.6 ppt PFNA in UCMR 5 prior to commissioning its June 2025 Stanton GAC facility."
+[standard.legal]
+value = 10.0
+label = "EPA & Delaware SB 72 MCL (10 ppt)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
 [standard.health]
 value = 10.0
@@ -165,3 +180,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "de_77pct_pfas_new_castle_vs_denmark"
+topic = "77.1% of tested Delawareans (724k people) exceed EPA's 4 ppt PFAS MCLs"
+standard_ids = ["pfoa", "pfos", "pfhxs", "pfna"]
+flagship_now = "Wilmington: 9.9 ppt PFOA; statewide: 724,041 Delawareans (77.1% tested across 14 of 36 systems) > EPA 4 ppt"
+metro_worst = "Newark: 25.3 ppt PFOA / 7.5 ppt PFOS; Veolia DE: 24.4 ppt PFOA / 11.6 ppt PFNA (pre-2025 GAC); Artesian: 23.1 ppt PFOA / 6.0 ppt PFOS / 8.9 ppt PFHxS"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Industrial fluorochemical plumes and military/airport AFFF across New Castle and Sussex counties push 77.1% of Delaware's tested public-water population above EPA's 4 ppt MCLs and far past Denmark's 2 ppt sum-of-4-PFAS legal cap."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "de_zero_sdwis_violations_vs_pfna_lead_reality"
+topic = "100% legacy SDWA compliance masks severe PFAS, 9,431 lead lines & 17.1% private wells"
+standard_ids = ["lead", "pfoa", "pfna"]
+flagship_now = "Wilmington: 0.0 ppb lead (2023); 0 active EPA SDWIS health violations statewide across 204 CWS"
+metro_worst = "9,431 projected lead/GRR lines (8.9 per 1,000 residents), 77.1% PFAS exceedance, and 181,640 residents on unregulated private wells"
+global_best = "5.0 ppb lead cap & >99.9% public hookup (Netherlands); 97 L/day home use (Denmark)"
+global_place = "Netherlands & Denmark"
+why_gap = "Delaware logs zero federal SDWIS health violations yet has one of the highest PFAS exceedance shares in the U.S. alongside 303 L/day home water use—showing why legacy federal compliance falls short of global best-in-class."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=DE&p_systyp=CWS&p_act=Y"

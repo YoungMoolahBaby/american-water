@@ -1,0 +1,49 @@
+# Wilmington tap check from EPA SDWIS & UCMR 5 (2023).
+
+id = "wilmington"
+name = "Wilmington"
+utility = "City of Wilmington Department of Public Works — Water Division"
+pwsid = "DE0000663"
+population = 107976
+source_water = "Surface water (Brandywine Creek & Hoopes Reservoir)"
+year = 2023
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Delaware's largest city municipal utility (108k residents across Wilmington and northern New Castle County). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb lead (2023, down from 2.2 ppb in 2020 and 5.6 ppb in 2017), while EPA UCMR 5 peaked at 9.9 ppt PFOA (2.5x EPA's 4 ppt MCL) plus 3.6 ppt PFBS."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2023
+basis = "90th percentile (EPA SDWIS LCR, period ending 2023-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 2.2 ppb in 2020 and 5.6 ppb in 2017)."
+
+[[reading]]
+standard = "pfoa"
+value = 9.9
+low = 0.0
+high = 9.9
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOA of 9.9 ppt is 2.5x EPA's and Delaware SB 72's 4.0 ppt MCL (plus 3.6 ppt PFBS detected in UCMR 5)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023."

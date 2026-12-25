@@ -1,29 +1,51 @@
 # Delaware water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Delaware's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "de_dhss_odw"
 jurisdiction = "delaware"
-name = "Delaware Drinking Water Primacy Agency"
+name = "Delaware DHSS Division of Public Health — Office of Drinking Water (ODW)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Delaware agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Delaware statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds SDWA primacy over 462 active public water systems (203 community systems), enforces Delaware's 2025 SB 72 PFAS MCLs and public reporting portal, and administers the Drinking Water State Revolving Fund (DWSRF)."
+cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 181,640 Delawareans (17.1%) and does not directly remediate industrial soil or groundwater plumes."
+source = "https://dhss.delaware.gov/dph/hsp/odw.html"
+
+[[body]]
+id = "de_dnrec"
+jurisdiction = "delaware"
+name = "Delaware Department of Natural Resources and Environmental Control (DNREC)"
+role = "regulator"
+owns = "Manages water allocation, Clean Water SRF (WPCRF) wastewater financing, Hazardous Substance Cleanup Act (HSCA) PFAS site remediation, biosolids PFAS tracking, and voluntary private-well testing."
+cannot_do = "Does not hold public tap-water primacy (DHSS ODW does) and does not set investor-owned utility customer water rates."
+source = "https://dnrec.delaware.gov/water/"
+
+[[body]]
+id = "de_wiac"
+jurisdiction = "delaware"
+name = "Delaware Water Infrastructure Advisory Council (WIAC)"
+role = "funder"
+owns = "Reviews and recommends drinking-water, wastewater, and stormwater infrastructure grants and low-interest SRF loans to the General Assembly, DHSS, and DNREC."
+cannot_do = "Advisory and financing review body only; relies on federal BIL/SRF allotments and legislative appropriations against Delaware's $3.1B 20-year backlog."
+source = "https://dnrec.delaware.gov/environmental-finance/wiac/"
+
+[[body]]
+id = "de_psc"
+jurisdiction = "delaware"
+name = "Delaware Public Service Commission (PSC)"
+role = "regulator"
+owns = "Regulates rates, service territories, and capital cost recovery for investor-owned water utilities (Artesian Water, Veolia Water Delaware, Tidewater Utilities) serving more than half of Delaware's public-water customers."
+cannot_do = "Does not regulate municipal utilities (Wilmington, Newark, Dover) and cannot enforce upstream polluter-pays liability against chemical manufacturers."
+source = "https://depsc.delaware.gov/water/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "delaware"
-name = "Delaware Local Public Water Systems"
+name = "Delaware Investor-Owned & Municipal Water Utilities (203 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Major New Castle County investor-owned utilities (Artesian 231k, Veolia DE 100k), municipal providers (Wilmington 108k, Newark 40k, Dover 39k), and coastal Sussex County systems operate treatment plants, GAC filters, and distribution pipes."
+cannot_do = "Municipal and IOU operators inherit upstream industrial and military AFFF PFAS plumes in Brandywine, Red Clay, White Clay, and coastal aquifers."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=DE&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +104,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Delaware Local Water Rates & Municipal Bonds (Placeholder)"
+id = "de_local_rates_and_srf"
+name = "Delaware Utility Rates, DHSS DWSRF & DNREC CWSRF (Annual State Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Delaware's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers and IOU PSC-approved water bills carry most of Delaware's $3.1B 20-year water and wastewater backlog ($2,925/resident), supplemented by base DHSS DWSRF (~$4.7M/yr) plus temporary EPA BIL emerging-contaminant and lead allotments."
+source = "https://dhss.delaware.gov/dph/hsp/odw.html"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Delaware statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "de_77pct_pfas_new_castle_sussex"
+title = "77.1% of tested Delawareans (724k across 14 of 36 systems) exceed EPA's 4 ppt PFAS MCLs"
+bodies = ["de_dhss_odw", "de_dnrec", "local_utilities"]
+metrics = ["pfas", "meets_standards"]
+standards = ["pfoa", "pfos", "pfhxs", "pfna"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["wilmington", "artesian_ncc", "veolia_delaware", "newark_de"]
+what_drops = "EPA UCMR 5 logged severe PFAS across New Castle County's four largest utilities—Newark (25.3 ppt PFOA / 7.5 ppt PFOS), Veolia DE (24.4 ppt PFOA / 11.6 ppt PFNA prior to its June 2025 Stanton GAC plant), Artesian (23.1 ppt PFOA / 6.0 ppt PFOS / 8.9 ppt PFHxS), and Wilmington (9.9 ppt PFOA)—plus coastal Sussex County wellfields."
+state_lever = "Enforce SB 72 (2025) quarterly public reporting, pair DNREC HSCA polluter-pays enforcement with BIL Emerging Contaminants grants, and verify post-GAC non-detect performance across every New Castle and Sussex entry point."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems backed by proactive aquifer protection."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "de_iou_psc_rate_burden_vs_polluter_pays"
+title = "Investor-owned utilities serve over half of Delawareans, shifting PFAS capital bills onto PSC water rates"
+bodies = ["de_psc", "de_dnrec", "local_utilities"]
+metrics = ["pfas", "funding_need"]
+standards = ["pfoa", "pfos", "pfna"]
+fixes = ["gac_filtration", "anion_ion_exchange"]
+cities = ["artesian_ncc", "veolia_delaware"]
+what_drops = "Artesian Water (231k) and Veolia DE (100k) face tens of millions in GAC treatment capex (such as Veolia's $35M June 2025 Stanton GAC plant); unless PSC requires manufacturer settlement offsets, households absorb industrial pollution costs on monthly bills."
+state_lever = "Require PSC rate cases to credit 100% of PFAS manufacturer settlement recoveries and BIL subsidies back to ratepayers before approving permanent tariff surcharges."
+benchmark_contrast = "The Netherlands operates 10 non-profit public regional utilities with transparent full-cost recovery and zero investor dividend markup."
+source = "https://depsc.delaware.gov/water/"
+
+[[seam]]
+id = "de_9431_lead_lines_and_31b_backlog"
+title = "9,431 projected lead/GRR service lines (8.9 per 1,000) and $3.1B backlog persist despite 0 SDWIS violations"
+bodies = ["de_dhss_odw", "de_wiac", "local_utilities"]
+metrics = ["lead_lines", "funding_need", "water_systems"]
+standards = ["lead"]
+fixes = ["lead_line_replacement", "corrosion_control"]
+cities = ["wilmington", "newark_de", "dover"]
+what_drops = "Although Wilmington, Newark, and Dover currently pass EPA's 15 ppb lead action level, EPA's 2025 survey still projects 4,038 lead + 5,393 GRR pipes across older Delaware neighborhoods alongside $1.81B in drinking-water and $1.27B in clean-water capital needs."
+state_lever = "Target WIAC and BIL LSLR principal-forgiveness grants to full utility-plus-private-side replacements in Wilmington and legacy New Castle County towns ahead of EPA's 2037 deadline."
+benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+
+[[seam]]
+id = "de_181k_private_wells_and_303l_home_use"
+title = "181,640 Delawareans (17.1%) rely on unregulated private wells alongside 303 L/day home water use"
+bodies = ["de_dnrec", "de_dhss_odw"]
+metrics = ["private_well_people", "home_use"]
+standards = ["nitrate", "pfoa", "pfos"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["dover", "artesian_ncc"]
+what_drops = "Over one in six Delaware residents—heavily concentrated in rural Kent and Sussex counties—drink from private wells outside SDWA rules amid agricultural nitrate, poultry/biosolids PFAS risks, and 303 L/day statewide home use (3.1x Denmark)."
+state_lever = "Mandate certified nitrate and PFAS testing at rural home sale, expand DNREC free private-well screening and POU-RO vouchers near AFFF/biosolids sites, and adopt tiered conservation tariffs."
+benchmark_contrast = "Denmark holds household water use to 97 L/person/day and the Netherlands connects >99.9% of households to audited public pipes."
+source = "https://doi.org/10.5066/F7TB15V5"

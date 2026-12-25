@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Delaware's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Delaware bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Delaware bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Delaware | Delaware Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Delaware agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Delaware statutory limits). |
-| Delaware | Delaware Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Delaware | Delaware DHSS Division of Public Health — Office of Drinking Water (ODW) | regulator | Holds SDWA primacy over 462 active public water systems (203 community systems), enforces Delaware's 2025 SB 72 PFAS MCLs and public reporting portal, and administers the Drinking Water State Revolving Fund (DWSRF). | Cannot enforce SDWA limits on private domestic wells serving 181,640 Delawareans (17.1%) and does not directly remediate industrial soil or groundwater plumes. |
+| Delaware | Delaware Department of Natural Resources and Environmental Control (DNREC) | regulator | Manages water allocation, Clean Water SRF (WPCRF) wastewater financing, Hazardous Substance Cleanup Act (HSCA) PFAS site remediation, biosolids PFAS tracking, and voluntary private-well testing. | Does not hold public tap-water primacy (DHSS ODW does) and does not set investor-owned utility customer water rates. |
+| Delaware | Delaware Water Infrastructure Advisory Council (WIAC) | funder | Reviews and recommends drinking-water, wastewater, and stormwater infrastructure grants and low-interest SRF loans to the General Assembly, DHSS, and DNREC. | Advisory and financing review body only; relies on federal BIL/SRF allotments and legislative appropriations against Delaware's $3.1B 20-year backlog. |
+| Delaware | Delaware Public Service Commission (PSC) | regulator | Regulates rates, service territories, and capital cost recovery for investor-owned water utilities (Artesian Water, Veolia Water Delaware, Tidewater Utilities) serving more than half of Delaware's public-water customers. | Does not regulate municipal utilities (Wilmington, Newark, Dover) and cannot enforce upstream polluter-pays liability against chemical manufacturers. |
+| Delaware | Delaware Investor-Owned & Municipal Water Utilities (203 Community Systems) | operator | Major New Castle County investor-owned utilities (Artesian 231k, Veolia DE 100k), municipal providers (Wilmington 108k, Newark 40k, Dover 39k), and coastal Sussex County systems operate treatment plants, GAC filters, and distribution pipes. | Municipal and IOU operators inherit upstream industrial and military AFFF PFAS plumes in Brandywine, Red Clay, White Clay, and coastal aquifers. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Delaware Local Water Rates & Municipal Bonds (Placeholder) | Delaware Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Delaware's real DWSRF, CWSRF, and state grant annual capacities. |
+| Delaware Utility Rates, DHSS DWSRF & DNREC CWSRF (Annual State Grants Not Yet Cataloged) | Delaware Investor-Owned & Municipal Water Utilities (203 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and IOU PSC-approved water bills carry most of Delaware's $3.1B 20-year water and wastewater backlog ($2,925/resident), supplemented by base DHSS DWSRF (~$4.7M/yr) plus temporary EPA BIL emerging-contaminant and lead allotments. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 77.1% of tested Delawareans (724k across 14 of 36 systems) exceed EPA's 4 ppt PFAS MCLs
 
-- **Bodies involved:** Delaware Drinking Water Primacy Agency; Delaware Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Delaware lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Delaware statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Delaware DHSS Division of Public Health — Office of Drinking Water (ODW); Delaware Department of Natural Resources and Environmental Control (DNREC); Delaware Investor-Owned & Municipal Water Utilities (203 Community Systems)
+- **Visible right now in:** Wilmington, Artesian Water (New Castle County), Veolia Water Delaware (New Castle County), Newark, DE
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), PFNA (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** EPA UCMR 5 logged severe PFAS across New Castle County's four largest utilities—Newark (25.3 ppt PFOA / 7.5 ppt PFOS), Veolia DE (24.4 ppt PFOA / 11.6 ppt PFNA prior to its June 2025 Stanton GAC plant), Artesian (23.1 ppt PFOA / 6.0 ppt PFOS / 8.9 ppt PFHxS), and Wilmington (9.9 ppt PFOA)—plus coastal Sussex County wellfields.
+- **Concrete Delaware lever:** Enforce SB 72 (2025) quarterly public reporting, pair DNREC HSCA polluter-pays enforcement with BIL Emerging Contaminants grants, and verify post-GAC non-detect performance across every New Castle and Sussex entry point.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems backed by proactive aquifer protection.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### Investor-owned utilities serve over half of Delawareans, shifting PFAS capital bills onto PSC water rates
+
+- **Bodies involved:** Delaware Public Service Commission (PSC); Delaware Department of Natural Resources and Environmental Control (DNREC); Delaware Investor-Owned & Municipal Water Utilities (203 Community Systems)
+- **Visible right now in:** Artesian Water (New Castle County), Veolia Water Delaware (New Castle County)
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFNA (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Artesian Water (231k) and Veolia DE (100k) face tens of millions in GAC treatment capex (such as Veolia's $35M June 2025 Stanton GAC plant); unless PSC requires manufacturer settlement offsets, households absorb industrial pollution costs on monthly bills.
+- **Concrete Delaware lever:** Require PSC rate cases to credit 100% of PFAS manufacturer settlement recoveries and BIL subsidies back to ratepayers before approving permanent tariff surcharges.
+- **Global benchmark contrast:** The Netherlands operates 10 non-profit public regional utilities with transparent full-cost recovery and zero investor dividend markup.
+- [source](https://depsc.delaware.gov/water/)
+
+### 9,431 projected lead/GRR service lines (8.9 per 1,000) and $3.1B backlog persist despite 0 SDWIS violations
+
+- **Bodies involved:** Delaware DHSS Division of Public Health — Office of Drinking Water (ODW); Delaware Water Infrastructure Advisory Council (WIAC); Delaware Investor-Owned & Municipal Water Utilities (203 Community Systems)
+- **Visible right now in:** Wilmington, Newark, DE, Dover
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years; Separate public water systems
+- **What drops through the seam:** Although Wilmington, Newark, and Dover currently pass EPA's 15 ppb lead action level, EPA's 2025 survey still projects 4,038 lead + 5,393 GRR pipes across older Delaware neighborhoods alongside $1.81B in drinking-water and $1.27B in clean-water capital needs.
+- **Concrete Delaware lever:** Target WIAC and BIL LSLR principal-forgiveness grants to full utility-plus-private-side replacements in Wilmington and legacy New Castle County towns ahead of EPA's 2037 deadline.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+
+### 181,640 Delawareans (17.1%) rely on unregulated private wells alongside 303 L/day home water use
+
+- **Bodies involved:** Delaware Department of Natural Resources and Environmental Control (DNREC); Delaware DHSS Division of Public Health — Office of Drinking Water (ODW)
+- **Visible right now in:** Dover, Artesian Water (New Castle County)
+- **Hazards affected:** Nitrate (as N), PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** People drinking from private wells; Water used at home, per person per day
+- **What drops through the seam:** Over one in six Delaware residents—heavily concentrated in rural Kent and Sussex counties—drink from private wells outside SDWA rules amid agricultural nitrate, poultry/biosolids PFAS risks, and 303 L/day statewide home use (3.1x Denmark).
+- **Concrete Delaware lever:** Mandate certified nitrate and PFAS testing at rural home sale, expand DNREC free private-well screening and POU-RO vouchers near AFFF/biosolids sites, and adopt tiered conservation tariffs.
+- **Global benchmark contrast:** Denmark holds household water use to 97 L/person/day and the Netherlands connects >99.9% of households to audited public pipes.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**Delaware Drinking Water Primacy Agency** (`state_primacy_agency`) — Delaware
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Delaware agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Delaware statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Delaware DHSS Division of Public Health — Office of Drinking Water (ODW)** (`de_dhss_odw`) — Delaware
+  - Owns: Holds SDWA primacy over 462 active public water systems (203 community systems), enforces Delaware's 2025 SB 72 PFAS MCLs and public reporting portal, and administers the Drinking Water State Revolving Fund (DWSRF).
+  - Limit: Cannot enforce SDWA limits on private domestic wells serving 181,640 Delawareans (17.1%) and does not directly remediate industrial soil or groundwater plumes. [source](https://dhss.delaware.gov/dph/hsp/odw.html)
 
-**Delaware Local Public Water Systems** (`local_utilities`) — Delaware
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Delaware Department of Natural Resources and Environmental Control (DNREC)** (`de_dnrec`) — Delaware
+  - Owns: Manages water allocation, Clean Water SRF (WPCRF) wastewater financing, Hazardous Substance Cleanup Act (HSCA) PFAS site remediation, biosolids PFAS tracking, and voluntary private-well testing.
+  - Limit: Does not hold public tap-water primacy (DHSS ODW does) and does not set investor-owned utility customer water rates. [source](https://dnrec.delaware.gov/water/)
+
+**Delaware Water Infrastructure Advisory Council (WIAC)** (`de_wiac`) — Delaware
+  - Owns: Reviews and recommends drinking-water, wastewater, and stormwater infrastructure grants and low-interest SRF loans to the General Assembly, DHSS, and DNREC.
+  - Limit: Advisory and financing review body only; relies on federal BIL/SRF allotments and legislative appropriations against Delaware's $3.1B 20-year backlog. [source](https://dnrec.delaware.gov/environmental-finance/wiac/)
+
+**Delaware Public Service Commission (PSC)** (`de_psc`) — Delaware
+  - Owns: Regulates rates, service territories, and capital cost recovery for investor-owned water utilities (Artesian Water, Veolia Water Delaware, Tidewater Utilities) serving more than half of Delaware's public-water customers.
+  - Limit: Does not regulate municipal utilities (Wilmington, Newark, Dover) and cannot enforce upstream polluter-pays liability against chemical manufacturers. [source](https://depsc.delaware.gov/water/)
+
+**Delaware Investor-Owned & Municipal Water Utilities (203 Community Systems)** (`local_utilities`) — Delaware
+  - Owns: Major New Castle County investor-owned utilities (Artesian 231k, Veolia DE 100k), municipal providers (Wilmington 108k, Newark 40k, Dover 39k), and coastal Sussex County systems operate treatment plants, GAC filters, and distribution pipes.
+  - Limit: Municipal and IOU operators inherit upstream industrial and military AFFF PFAS plumes in Brandywine, Red Clay, White Clay, and coastal aquifers. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=DE&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Delaware Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Delaware Utility Rates, DHSS DWSRF & DNREC CWSRF (Annual State Grants Not Yet Cataloged)** (`de_local_rates_and_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Delaware's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and IOU PSC-approved water bills carry most of Delaware's $3.1B 20-year water and wastewater backlog ($2,925/resident), supplemented by base DHSS DWSRF (~$4.7M/yr) plus temporary EPA BIL emerging-contaminant and lead allotments. [source](https://dhss.delaware.gov/dph/hsp/odw.html)

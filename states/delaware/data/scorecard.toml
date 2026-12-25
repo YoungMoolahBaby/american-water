@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Delaware."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://dhss.delaware.gov/dph/hsp/odw.html"
+note = "Four state bodies split Delaware water: DHSS Division of Public Health Office of Drinking Water (SDWA primacy, SB 72 PFAS reporting, and DWSRF), DNREC (Clean Water SRF, water allocation, source remediation, and private-well outreach), the Water Infrastructure Advisory Council (WIAC — infrastructure review and planning), and the Delaware Public Service Commission (PSC — rates for investor-owned utilities like Artesian and Veolia)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

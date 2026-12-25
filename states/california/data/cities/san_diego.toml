@@ -1,0 +1,39 @@
+# San Diego tap check from EPA SDWIS & UCMR 5 (2023-2026).
+
+id = "san_diego"
+name = "San Diego"
+utility = "City of San Diego Public Utilities Department"
+pwsid = "CA3710020"
+population = 1408937
+source_water = "Surface water (imported Colorado River & State Water Project via SDCWA/MWD, plus local reservoirs)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/CA3710020/JSON"
+note = "Serves 1.41M residents primarily from imported Colorado River and State Water Project surface water while scaling Pure Water San Diego potable reuse. EPA SDWIS records 0 health-based violations since 2020, 0.0 ppb 90th-percentile lead (2026), and non-detect regulated PFAS across EPA UCMR 5."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2020, 2023, and 2026 compliance periods."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."

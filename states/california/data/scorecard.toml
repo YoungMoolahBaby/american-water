@@ -324,7 +324,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for California."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://www.waterboards.ca.gov/drinking_water/programs/"
+note = "Four major state and regional bodies split California water: the State Water Resources Control Board (Division of Drinking Water primacy, 9 Regional Water Boards, SAFER, and SRF), the Department of Water Resources (DWR — State Water Project and SGMA groundwater), the California Public Utilities Commission (CPUC — investor-owned utility rates), and regional bulk wholesalers led by the Metropolitan Water District of Southern California (MWD, serving 19M residents)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

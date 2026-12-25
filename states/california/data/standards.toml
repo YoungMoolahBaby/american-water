@@ -39,11 +39,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if California enforces a stricter or earlier state MCL."
+why_gap = "EPA's health goal is 0 ppt while the federal legal limit is 4 ppt (effective 2029); California DDW already enforces a 4 ppt Notification Level and 10 ppt Response Level."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA MCL, effective 2029 (CA DDW NL 4 ppt / RL 10 ppt)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "California State Water Board DDW enforces a 4 ppt Notification Level and 10 ppt Response Level (running annual average) ahead of EPA's binding 4.0 ppt MCL."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,11 +54,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "EPA's health goal is 0 ppt while the federal legal limit is 4 ppt (effective 2029); California DDW enforces a 4 ppt Notification Level and 40 ppt Response Level."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA MCL, effective 2029 (CA DDW NL 4 ppt / RL 40 ppt)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "California DDW enforces a 4 ppt Notification Level and 40 ppt Response Level ahead of EPA's binding 4.0 ppt MCL."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -67,7 +69,21 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfhxs"
 name = "PFHxS (PFAS)"
 unit = "ppt"
-why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025). Some states enforce stricter state PFHxS MCLs."
+why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025); California DDW sets a 3 ppt Notification Level and 10 ppt Response Level."
+[standard.legal]
+value = 10.0
+label = "EPA MCL, effective 2029 (CA DDW NL 3 ppt / RL 10 ppt)"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfna"
+name = "PFNA (PFAS)"
+unit = "ppt"
+why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025) for long-chain PFNA detected in Central Valley urban groundwater."
 [standard.legal]
 value = 10.0
 label = "EPA MCL, effective 2029"
@@ -165,3 +181,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ca_pfas_11m_urban_groundwater_vs_denmark"
+topic = "PFAS in Central Valley, Sacramento & Bay Area groundwater vs. imported surface water"
+standard_ids = ["pfoa", "pfos", "pfhxs", "pfna"]
+flagship_now = "Los Angeles (LADWP) & San Diego: non-detect; statewide: 11.14M Californians (28.7% tested across 166 utilities) > EPA 4 ppt"
+metro_worst = "Sacramento: 41.4 ppt PFOS / 19.1 ppt PFHxS / 17.3 ppt PFOA; Fresno: 30.0 ppt PFOS / 30.0 ppt PFHxS / 16.0 ppt PFOA / 8.0 ppt PFNA"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Imported snowpack and Colorado River supplies keep LA and San Diego non-detect, yet 166 California utilities serving 11.14M residents—including Sacramento, Fresno, and San Jose—test well above EPA's 4 ppt limits and Denmark's 2 ppt sum-of-4-PFAS legal cap."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "ca_505_health_violators_vs_singapore"
+topic = "505 health-violating community systems (17.3% of CA CWS) despite reinstated 10 ppb Cr-6 & SAFER"
+standard_ids = ["arsenic", "nitrate", "lead"]
+flagship_now = "Los Angeles: 3.9 ppb lead (2023, down from 5.0 ppb in 2020); 0 active health violations across LA, San Diego, Fresno, Sacramento"
+metro_worst = "505 of 2,920 CA CWS (1.17M residents; 32 Serious Violators) failed federal health standards in EPA's 3-yr window—concentrated in Central Valley arsenic, nitrate & 1,2,3-TCP groundwater"
+global_best = "100% WHO tap compliance (Singapore) / 99.83% statutory compliance (Netherlands)"
+global_place = "Singapore & Netherlands"
+why_gap = "California leads U.S. states on proactive rules like its reinstated Oct 2024 10 ppb Chromium-6 MCL and SB 200 SAFER fund, yet 3,063 fragmented systems leave over 500 mostly small rural utilities failing basic federal limits."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CA&p_systyp=CWS&p_act=Y"

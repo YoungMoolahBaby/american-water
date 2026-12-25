@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of California's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 California bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 California bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| California | California Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact California agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact California statutory limits). |
-| California | California Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| California | California State Water Resources Control Board (Division of Drinking Water & 9 Regional Boards) | regulator | Holds SDWA primacy over 8,259 active public water systems (3,063 community systems), enforces California's Oct 2024 10 ppb Chromium-6 MCL and PFAS Notification/Response Levels, runs the SB 200 SAFER program (~$130M/yr continuous state fund for failing systems), and administers DWSRF/CWSRF financing. | Cannot enforce SDWA limits on 1.44 million residents on private domestic wells and faces decades-long backlogs consolidating hundreds of tiny, chronically failing rural systems. |
+| California | California Department of Water Resources (DWR) | operator | Operates the State Water Project conveyance network, oversees Sustainable Groundwater Management Act (SGMA) basin plans across overdrafted Central Valley aquifers, and conducts statewide drought and water-supply planning. | Does not enforce tap-water drinking quality standards (SWRCB DDW does) and does not operate local municipal retail treatment plants. |
+| California | California Public Utilities Commission (CPUC) | regulator | Regulates rates, service quality, and PFAS/Chromium-6 capital cost recovery for California's investor-owned water utilities (including San Jose Water serving 1.04M residents, Cal Water, and Golden State Water). | Does not regulate rates of municipal utilities or public water districts (LADWP, San Diego, Fresno, Sacramento) and does not set health MCLs. |
+| California | Metropolitan Water District of Southern California (MWD) & Regional Wholesalers | operator | Imports, treats, and delivers Colorado River and State Water Project wholesale water to 26 member agencies serving ~19 million Southern Californians (with SFPUC and Valley Water playing parallel regional wholesale roles in the Bay Area). | Does not control local retail service lines or groundwater contamination in municipal wellfields outside its wholesale deliveries. |
+| California | California Local Water Utilities & Districts (3,063 Community Systems) | operator | Mega-city utilities (LADWP 3.88M, East Bay MUD 1.47M, San Diego 1.41M, San Jose Water 1.04M, Fresno 546k, Sacramento 528k) and ~3,000 smaller municipal, mutual, and private water companies operate local wells, treatment plants, and distribution pipes. | Small rural systems lack technical and financial scale to build arsenic, nitrate, 1,2,3-TCP, Chromium-6, or PFAS plants without permanent state grants or regional consolidation. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| California Local Water Rates & Municipal Bonds (Placeholder) | California Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with California's real DWSRF, CWSRF, and state grant annual capacities. |
+| California Utility Rates, SWRCB DWSRF/CWSRF & SB 200 SAFER Fund (Full Annual Grant Ledger Not Yet Cataloged) | California Local Water Utilities & Districts (3,063 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | California's SB 200 SAFER fund (~$130M/yr continuous state appropriation) and EPA FY2024 BIL/DWSRF allotments ($50.3M base + $248.0M general supplemental + $82.4M emerging contaminants) still cover a fraction of the nation's largest 20-year water backlog ($149.0B = $7.45B/yr), leaving local ratepayers to finance most PFAS, Chromium-6, and pipe upgrades. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 11.14 million Californians (28.7% tested across 166 utilities) exceed EPA's 4 ppt PFAS MCLs
 
-- **Bodies involved:** California Drinking Water Primacy Agency; California Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete California lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to California statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** California State Water Resources Control Board (Division of Drinking Water & 9 Regional Boards); California Public Utilities Commission (CPUC); California Local Water Utilities & Districts (3,063 Community Systems)
+- **Visible right now in:** Sacramento, Fresno, San Jose (San Jose Water)
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), PFNA (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** While LA (LADWP) and San Diego test non-detect, EPA UCMR 5 logged severe PFAS in urban groundwater wellfields: Sacramento hit 41.4 ppt PFOS / 19.1 ppt PFHxS / 17.3 ppt PFOA, Fresno hit 30.0 ppt PFOS / 30.0 ppt PFHxS / 16.0 ppt PFOA / 8.0 ppt PFNA, and San Jose Water hit 6.2 ppt PFOS.
+- **Concrete California lever:** Convert DDW's 4 ppt PFOA/PFOS Notification Levels into binding state MCLs aligned with EPA, accelerate CPUC cost-recovery offset by manufacturer settlements, and direct BIL Emerging Contaminants grants to GAC/IX wellhead builds.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater systems backed by national aquifer mapping.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 505 community water systems (17.3% of CA CWS; 1.17M residents) violate federal health standards
+
+- **Bodies involved:** California State Water Resources Control Board (Division of Drinking Water & 9 Regional Boards); California Department of Water Resources (DWR); California Local Water Utilities & Districts (3,063 Community Systems)
+- **Visible right now in:** Fresno, Sacramento
+- **Hazards affected:** Arsenic, Nitrate (as N)
+- **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems
+- **What drops through the seam:** EPA ECHO records 505 health-violating CA CWS and 32 Serious Violators—concentrated in small, low-income Central Valley systems facing arsenic, agricultural nitrate, 1,2,3-TCP, and California's reinstated 10 ppb Chromium-6 MCL.
+- **Concrete California lever:** Use SB 200 SAFER authority and mandatory consolidation orders to fold chronically failing small systems into compliant regional municipal providers and expand CV-SALTS polluter-funded nitrate mitigation.
+- **Global benchmark contrast:** Singapore reaches 100% WHO tap compliance and the Netherlands reaches 99.83% across 10 consolidated regional public companies.
+- [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CA&p_systyp=CWS&p_act=Y)
+
+### $149.0B 20-year backlog (#1 in U.S.) split across 3,063 community utilities and 4 state/regional bodies
+
+- **Bodies involved:** California State Water Resources Control Board (Division of Drinking Water & 9 Regional Boards); California Department of Water Resources (DWR); California Public Utilities Commission (CPUC); Metropolitan Water District of Southern California (MWD) & Regional Wholesalers; California Local Water Utilities & Districts (3,063 Community Systems)
+- **Visible right now in:** Los Angeles (LADWP), San Diego, San Jose (San Jose Water), Fresno, Sacramento
+- **Hazards affected:** Lead, PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Separate public water systems; State and regional bodies that share responsibility for water
+- **What drops through the seam:** California faces $83.5B in drinking-water needs and $65.5B in clean-water needs ($3,786/resident) across 8,259 public systems while water rights/conveyance (DWR), quality (SWRCB), IOU rates (CPUC), and wholesale supply (MWD) remain institutionally split.
+- **Concrete California lever:** Expand regional joint-powers treatment hubs and tie state bond/SRF allocations to audited water-loss reductions and consolidation of distressed small systems.
+- **Global benchmark contrast:** Israel runs a unified Water Authority and national bulk carrier (Mekorot) across 56 municipal corporations.
+- [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
+
+### 324 L/person/day arid-state home use (2.3x Singapore) & 1.44M residents on unregulated private wells
+
+- **Bodies involved:** California Department of Water Resources (DWR); California State Water Resources Control Board (Division of Drinking Water & 9 Regional Boards); California Local Water Utilities & Districts (3,063 Community Systems)
+- **Visible right now in:** Los Angeles (LADWP), San Diego, Fresno
+- **Hazards affected:** Nitrate (as N), Arsenic
+- **Scorecard measures:** Water used at home, per person per day; People drinking from private wells
+- **What drops through the seam:** Despite urban drought cuts, statewide public-supply domestic deliveries still average 324 L/person/day while 1.44 million rural Californians rely on unregulated domestic wells vulnerable to SGMA aquifer overdraft, dry wells, nitrate, and arsenic.
+- **Concrete California lever:** Accelerate potable water reuse (Direct Potable Reuse rules), urban turf-replacement conservation, and SGMA domestic-well mitigation funds with certified point-of-use RO for rural households.
+- **Global benchmark contrast:** Israel reuses 87% of treated wastewater and Singapore holds home water use to 141 L/person/day with 100% piped coverage.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**California Drinking Water Primacy Agency** (`state_primacy_agency`) — California
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact California agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact California statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**California State Water Resources Control Board (Division of Drinking Water & 9 Regional Boards)** (`ca_swrcb_ddw`) — California
+  - Owns: Holds SDWA primacy over 8,259 active public water systems (3,063 community systems), enforces California's Oct 2024 10 ppb Chromium-6 MCL and PFAS Notification/Response Levels, runs the SB 200 SAFER program (~$130M/yr continuous state fund for failing systems), and administers DWSRF/CWSRF financing.
+  - Limit: Cannot enforce SDWA limits on 1.44 million residents on private domestic wells and faces decades-long backlogs consolidating hundreds of tiny, chronically failing rural systems. [source](https://www.waterboards.ca.gov/drinking_water/programs/)
 
-**California Local Public Water Systems** (`local_utilities`) — California
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**California Department of Water Resources (DWR)** (`ca_dwr`) — California
+  - Owns: Operates the State Water Project conveyance network, oversees Sustainable Groundwater Management Act (SGMA) basin plans across overdrafted Central Valley aquifers, and conducts statewide drought and water-supply planning.
+  - Limit: Does not enforce tap-water drinking quality standards (SWRCB DDW does) and does not operate local municipal retail treatment plants. [source](https://water.ca.gov/)
+
+**California Public Utilities Commission (CPUC)** (`ca_cpuc`) — California
+  - Owns: Regulates rates, service quality, and PFAS/Chromium-6 capital cost recovery for California's investor-owned water utilities (including San Jose Water serving 1.04M residents, Cal Water, and Golden State Water).
+  - Limit: Does not regulate rates of municipal utilities or public water districts (LADWP, San Diego, Fresno, Sacramento) and does not set health MCLs. [source](https://www.cpuc.ca.gov/industries-and-topics/water)
+
+**Metropolitan Water District of Southern California (MWD) & Regional Wholesalers** (`ca_mwd`) — California
+  - Owns: Imports, treats, and delivers Colorado River and State Water Project wholesale water to 26 member agencies serving ~19 million Southern Californians (with SFPUC and Valley Water playing parallel regional wholesale roles in the Bay Area).
+  - Limit: Does not control local retail service lines or groundwater contamination in municipal wellfields outside its wholesale deliveries. [source](https://www.mwdh2o.com/)
+
+**California Local Water Utilities & Districts (3,063 Community Systems)** (`local_utilities`) — California
+  - Owns: Mega-city utilities (LADWP 3.88M, East Bay MUD 1.47M, San Diego 1.41M, San Jose Water 1.04M, Fresno 546k, Sacramento 528k) and ~3,000 smaller municipal, mutual, and private water companies operate local wells, treatment plants, and distribution pipes.
+  - Limit: Small rural systems lack technical and financial scale to build arsenic, nitrate, 1,2,3-TCP, Chromium-6, or PFAS plants without permanent state grants or regional consolidation. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CA&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**California Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**California Utility Rates, SWRCB DWSRF/CWSRF & SB 200 SAFER Fund (Full Annual Grant Ledger Not Yet Cataloged)** (`ca_local_rates_srf_safer`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with California's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: California's SB 200 SAFER fund (~$130M/yr continuous state appropriation) and EPA FY2024 BIL/DWSRF allotments ($50.3M base + $248.0M general supplemental + $82.4M emerging contaminants) still cover a fraction of the nation's largest 20-year water backlog ($149.0B = $7.45B/yr), leaving local ratepayers to finance most PFAS, Chromium-6, and pipe upgrades. [source](https://www.waterboards.ca.gov/safer/)

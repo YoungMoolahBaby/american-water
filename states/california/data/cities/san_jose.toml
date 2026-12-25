@@ -1,0 +1,47 @@
+# San Jose (San Jose Water) tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "san_jose"
+name = "San Jose (San Jose Water)"
+utility = "San Jose Water Company (CPUC-regulated IOU)"
+pwsid = "CA4310011"
+population = 1039920
+source_water = "Surface water & groundwater (Santa Clara Valley aquifer, Valley Water imported supplies, and Santa Cruz Mountains watersheds)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Investor-owned utility regulated by CPUC serving 1.04M Silicon Valley residents. EPA SDWIS records 0.0 ppb 90th-percentile lead (2025) and one June 2023 Surface Water Treatment Rule (SWTR) treatment-technique violation; EPA UCMR 5 peaked at 6.2 ppt PFOS (above EPA's 4 ppt MCL) and 5.5 ppt PFHxS."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 monitoring periods."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 monitoring through Aug 2023."
+
+[[reading]]
+standard = "pfos"
+value = 6.2
+low = 0.0
+high = 6.2
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 6.2 ppt exceeds EPA's 4.0 ppt MCL (effective 2029) and California DDW's 4 ppt Notification Level."
+
+[[reading]]
+standard = "pfhxs"
+value = 5.5
+low = 0.0
+high = 5.5
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFHxS of 5.5 ppt exceeds California DDW's 3 ppt Notification Level while remaining below EPA's 10 ppt MCL."

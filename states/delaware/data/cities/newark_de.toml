@@ -1,0 +1,57 @@
+# Newark, DE tap check from EPA SDWIS & UCMR 5 (2023-2024).
+
+id = "newark_de"
+name = "Newark, DE"
+utility = "City of Newark Water & Wastewater Department"
+pwsid = "DE0000630"
+population = 40000
+source_water = "Surface water & groundwater (White Clay Creek + Newark South Well Field)"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Municipal system serving 40k residents including the University of Delaware. EPA SDWIS records 0 health-based violations since 2020 and 1.0 ppb lead (2024), while EPA UCMR 5 peaked at 25.3 ppt PFOA (6.3x EPA's 4 ppt MCL), 7.5 ppt PFOS, and 5.5 ppt PFHxS (plus 6.6 ppt PFBS) despite GAC installation at its South Well Field."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 1.0
+high = 1.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2021 and 2024 compliance periods."
+
+[[reading]]
+standard = "pfoa"
+value = 25.3
+low = 0.0
+high = 25.3
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOA of 25.3 ppt is 6.3x EPA's and Delaware SB 72's 4.0 ppt MCL."
+
+[[reading]]
+standard = "pfos"
+value = 7.5
+low = 0.0
+high = 7.5
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 7.5 ppt is nearly 2x EPA's 4.0 ppt MCL (plus 6.6 ppt PFBS detected in UCMR 5)."
+
+[[reading]]
+standard = "pfhxs"
+value = 5.5
+low = 0.0
+high = 5.5
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFHxS of 5.5 ppt sits below EPA's 10.0 ppt individual MCL while contributing to EPA's PFAS Hazard Index."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023."
