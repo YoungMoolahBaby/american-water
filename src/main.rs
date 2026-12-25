@@ -3,12 +3,15 @@
 use mnwater::blueprint::{blueprint_report, compute_rollup, Blueprint};
 use mnwater::fixes::{fixes_report_for, Fixes};
 use mnwater::governance::{governance_report_for, Governance};
-use mnwater::profile::{ClimateProfile, Profile};
+use mnwater::profile::{ClimateProfile, Profile, PyramidTier};
 use mnwater::regional::{
     regional_report, EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel,
     Regional,
 };
-use mnwater::site::{build_site_with_states, state_links_for, SiteStateLink};
+use mnwater::site::{
+    build_national_directory, build_site_with_states, compute_pyramid_tier, state_links_for,
+    SiteStateLink, StateDirectoryRow,
+};
 use mnwater::standards::{standards_report_for, CityReport, StPaulUpgradeModel, Standards};
 use mnwater::template::{init_state, slugify_id, InitSpec};
 use mnwater::{normalize_newlines, report_for, Scorecard};
@@ -628,7 +631,58 @@ impl StatePack {
         Ok(())
     }
 
-    fn build_site_bundle(&self, states: &[SiteStateLink]) -> Result<mnwater::site::SiteBundle, String> {
+    fn pyramid_tier(&self) -> PyramidTier {
+        match &self.extra {
+            Some(ex) => match &ex.governance {
+                Some(gov) => compute_pyramid_tier(
+                    &self.profile,
+                    &ex.cities,
+                    gov,
+                    ex.blueprint.as_ref(),
+                ),
+                None => PyramidTier::L1Baseline,
+            },
+            None => PyramidTier::L1Baseline,
+        }
+    }
+
+    fn directory_row(&self, href: String) -> StateDirectoryRow {
+        let metric_val = |id: &str| {
+            self.card
+                .metric
+                .iter()
+                .find(|m| m.id == id)
+                .and_then(|m| m.state.value)
+        };
+        StateDirectoryRow {
+            id: self.profile.id.clone(),
+            name: self.profile.name.clone(),
+            short_name: self.profile.short_name.clone(),
+            href,
+            tier: self.pyramid_tier(),
+            climate: self.profile.climate,
+            funding_need_bn: metric_val("funding_need"),
+            lead_lines: metric_val("lead_lines"),
+            water_systems: metric_val("water_systems"),
+            private_well_people: metric_val("private_well_people"),
+            home_use_l: metric_val("home_use"),
+            cities_count: self.extra.as_ref().map_or(0, |ex| ex.cities.len()),
+            measured_count: self
+                .card
+                .metric
+                .iter()
+                .filter(|m| m.state.value.is_some())
+                .count(),
+            total_metrics: self.card.metric.len(),
+        }
+    }
+
+    fn build_site_bundle(
+        &self,
+        states: &[SiteStateLink],
+        asset_prefix: &str,
+        directory_href: &str,
+    ) -> Result<mnwater::site::SiteBundle, String> {
         let Some(ex) = &self.extra else {
             return Err(format!(
                 "{}: site requires data/standards.toml, data/cities/*.toml, data/fixes.toml and data/governance.toml",
@@ -641,6 +695,7 @@ impl StatePack {
                 self.profile.id
             ));
         };
+        let tier = self.pyramid_tier();
         Ok(build_site_with_states(
             &self.card,
             &ex.standards,
@@ -656,39 +711,71 @@ impl StatePack {
             ex.blueprint.as_ref(),
             &self.profile,
             states,
+            tier,
+            asset_prefix,
+            directory_href,
         ))
     }
 
-    fn write_site(&self, site_dir: &Path, states: &[SiteStateLink]) -> Result<(), String> {
-        let bundle = self.build_site_bundle(states)?;
+    fn write_site(
+        &self,
+        site_dir: &Path,
+        states: &[SiteStateLink],
+        shared_assets: bool,
+    ) -> Result<(), String> {
+        let asset_prefix = if shared_assets { "../" } else { "" };
+        let directory_href = if shared_assets {
+            "../states.html"
+        } else {
+            "states.html"
+        };
+        let bundle = self.build_site_bundle(states, asset_prefix, directory_href)?;
         std::fs::create_dir_all(site_dir)
             .map_err(|e| format!("cannot create {}: {e}", site_dir.display()))?;
-        for (name, content) in [
-            ("index.html", &bundle.index_html),
-            ("style.css", &bundle.style_css),
-            ("app.js", &bundle.app_js),
-        ] {
-            let path = site_dir.join(name);
-            std::fs::write(&path, content)
-                .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
-            println!("wrote {}", path.display());
+        let index_path = site_dir.join("index.html");
+        std::fs::write(&index_path, &bundle.index_html)
+            .map_err(|e| format!("cannot write {}: {e}", index_path.display()))?;
+        println!("wrote {}", index_path.display());
+        if !shared_assets {
+            for (name, content) in [("style.css", &bundle.style_css), ("app.js", &bundle.app_js)] {
+                let path = site_dir.join(name);
+                std::fs::write(&path, content)
+                    .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+                println!("wrote {}", path.display());
+            }
         }
         Ok(())
     }
 
-    fn verify_site(&self, site_dir: &Path, states: &[SiteStateLink]) -> bool {
+    fn verify_site(
+        &self,
+        site_dir: &Path,
+        states: &[SiteStateLink],
+        shared_assets: bool,
+    ) -> bool {
         if !site_dir.join("index.html").is_file() {
             return true;
         }
-        let Ok(bundle) = self.build_site_bundle(states) else {
+        let asset_prefix = if shared_assets { "../" } else { "" };
+        let directory_href = if shared_assets {
+            "../states.html"
+        } else {
+            "states.html"
+        };
+        let Ok(bundle) = self.build_site_bundle(states, asset_prefix, directory_href) else {
             return true;
         };
         let mut ok = true;
-        for (name, expected) in [
-            ("index.html", &bundle.index_html),
-            ("style.css", &bundle.style_css),
-            ("app.js", &bundle.app_js),
-        ] {
+        let files: Vec<(&str, &str)> = if shared_assets {
+            vec![("index.html", &bundle.index_html)]
+        } else {
+            vec![
+                ("index.html", &bundle.index_html),
+                ("style.css", &bundle.style_css),
+                ("app.js", &bundle.app_js),
+            ]
+        };
+        for (name, expected) in files {
             let p = site_dir.join(name);
             match report_is_current(&p, expected) {
                 Ok(true) => {}
@@ -807,7 +894,20 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
 
-    let child_profiles: Vec<&Profile> = children.iter().map(|c| &c.profile).collect();
+    let root_tier = primary.pyramid_tier();
+    let child_meta: Vec<(&Profile, PyramidTier)> = children
+        .iter()
+        .map(|c| (&c.profile, c.pyramid_tier()))
+        .collect();
+    let build_dir_html = || -> String {
+        let mut rows = Vec::with_capacity(1 + children.len());
+        rows.push(primary.directory_row("index.html".into()));
+        for child in &children {
+            rows.push(child.directory_row(format!("{}/index.html", child.profile.id)));
+        }
+        let dir_links = state_links_for(&primary.profile, root_tier, &child_meta, "__directory__");
+        build_national_directory(&rows, &dir_links)
+    };
 
     match command {
         Command::Check(_) => {
@@ -833,16 +933,24 @@ fn main() -> ExitCode {
             }
         }
         Command::Site(_) => {
-            let root_links = state_links_for(&primary.profile, &child_profiles, &primary.profile.id);
-            if let Err(e) = primary.write_site(&root.join("site"), &root_links) {
+            let root_links = state_links_for(&primary.profile, root_tier, &child_meta, &primary.profile.id);
+            if let Err(e) = primary.write_site(&root.join("site"), &root_links, false) {
                 eprintln!("{e}");
                 return ExitCode::FAILURE;
             }
             println!("{}", summary_line(&primary.card, &primary.extra));
+            if !children.is_empty() {
+                let dir_path = root.join("site").join("states.html");
+                if let Err(e) = std::fs::write(&dir_path, build_dir_html()) {
+                    eprintln!("cannot write {}: {e}", dir_path.display());
+                    return ExitCode::FAILURE;
+                }
+                println!("wrote {}", dir_path.display());
+            }
             for child in &children {
-                let links = state_links_for(&primary.profile, &child_profiles, &child.profile.id);
+                let links = state_links_for(&primary.profile, root_tier, &child_meta, &child.profile.id);
                 let child_site_dir = root.join("site").join(&child.profile.id);
-                if let Err(e) = child.write_site(&child_site_dir, &links) {
+                if let Err(e) = child.write_site(&child_site_dir, &links, true) {
                     eprintln!("{e}");
                     return ExitCode::FAILURE;
                 }
@@ -851,11 +959,25 @@ fn main() -> ExitCode {
         }
         Command::Verify(_) => {
             let mut ok = primary.check_docs(true);
-            let root_links = state_links_for(&primary.profile, &child_profiles, &primary.profile.id);
-            ok &= primary.verify_site(&root.join("site"), &root_links);
+            let root_links = state_links_for(&primary.profile, root_tier, &child_meta, &primary.profile.id);
+            ok &= primary.verify_site(&root.join("site"), &root_links, false);
+            if !children.is_empty() && root.join("site").join("index.html").is_file() {
+                let dir_path = root.join("site").join("states.html");
+                match report_is_current(&dir_path, &build_dir_html()) {
+                    Ok(true) => {}
+                    Ok(false) => {
+                        eprintln!("problem: {} is out of date; run `cargo run -- site`", dir_path.display());
+                        ok = false;
+                    }
+                    Err(e) => {
+                        eprintln!("cannot read {}: {e}", dir_path.display());
+                        ok = false;
+                    }
+                }
+            }
             for child in &children {
                 ok &= child.check_docs(true);
-                let links = state_links_for(&primary.profile, &child_profiles, &child.profile.id);
+                let links = state_links_for(&primary.profile, root_tier, &child_meta, &child.profile.id);
                 let child_site_dir = root.join("site").join(&child.profile.id);
                 if root.join("site").join("index.html").is_file() {
                     if !child_site_dir.join("index.html").is_file() {
@@ -865,7 +987,7 @@ fn main() -> ExitCode {
                         );
                         ok = false;
                     } else {
-                        ok &= child.verify_site(&child_site_dir, &links);
+                        ok &= child.verify_site(&child_site_dir, &links, true);
                     }
                 }
             }

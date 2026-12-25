@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vermont Water — Burlington Metro &amp; Statewide Global Benchmark Scorecard</title>
+  <meta name="description" content="Sourced, zero-drift scorecard of Vermont and Burlington Metro drinking water against global best-in-class benchmarks, health standards, project costs, and governance.">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="state-bar">
+      <div class="container state-bar-inner">
+        <div class="state-bar-left">
+          <a class="dir-link" href="../states.html"><span class="pyr-tri" aria-hidden="true">&#9650;</span> All 48 States</a>
+          <label class="sr-only" for="state-jump">Jump to state</label>
+          <select id="state-jump" class="state-select" aria-label="Switch state">
+            <optgroup label="Deep Focus States (L3–L4)">
+              <option value="../index.html">MN · Minnesota [L4]</option>
+              <option value="../arizona/index.html">AZ · Arizona [L3]</option>
+              <option value="../michigan/index.html">MI · Michigan [L3]</option>
+            </optgroup>
+            <optgroup label="Federal Baseline States (L1–L2, 45 A–Z)">
+              <option value="../alabama/index.html">AL · Alabama [L1]</option>
+              <option value="../arkansas/index.html">AR · Arkansas [L1]</option>
+              <option value="../california/index.html">CA · California [L1]</option>
+              <option value="../colorado/index.html">CO · Colorado [L1]</option>
+              <option value="../connecticut/index.html">CT · Connecticut [L1]</option>
+              <option value="../delaware/index.html">DE · Delaware [L1]</option>
+              <option value="../florida/index.html">FL · Florida [L1]</option>
+              <option value="../georgia/index.html">GA · Georgia [L1]</option>
+              <option value="../idaho/index.html">ID · Idaho [L1]</option>
+              <option value="../illinois/index.html">IL · Illinois [L1]</option>
+              <option value="../indiana/index.html">IN · Indiana [L1]</option>
+              <option value="../iowa/index.html">IA · Iowa [L1]</option>
+              <option value="../kansas/index.html">KS · Kansas [L1]</option>
+              <option value="../kentucky/index.html">KY · Kentucky [L1]</option>
+              <option value="../louisiana/index.html">LA · Louisiana [L1]</option>
+              <option value="../maine/index.html">ME · Maine [L1]</option>
+              <option value="../maryland/index.html">MD · Maryland [L1]</option>
+              <option value="../massachusetts/index.html">MA · Massachusetts [L1]</option>
+              <option value="../mississippi/index.html">MS · Mississippi [L1]</option>
+              <option value="../missouri/index.html">MO · Missouri [L1]</option>
+              <option value="../montana/index.html">MT · Montana [L1]</option>
+              <option value="../nebraska/index.html">NE · Nebraska [L1]</option>
+              <option value="../nevada/index.html">NV · Nevada [L1]</option>
+              <option value="../new_hampshire/index.html">NH · New Hampshire [L1]</option>
+              <option value="../new_jersey/index.html">NJ · New Jersey [L1]</option>
+              <option value="../new_mexico/index.html">NM · New Mexico [L1]</option>
+              <option value="../new_york/index.html">NY · New York [L1]</option>
+              <option value="../north_carolina/index.html">NC · North Carolina [L1]</option>
+              <option value="../north_dakota/index.html">ND · North Dakota [L1]</option>
+              <option value="../ohio/index.html">OH · Ohio [L1]</option>
+              <option value="../oklahoma/index.html">OK · Oklahoma [L1]</option>
+              <option value="../oregon/index.html">OR · Oregon [L1]</option>
+              <option value="../pennsylvania/index.html">PA · Pennsylvania [L1]</option>
+              <option value="../rhode_island/index.html">RI · Rhode Island [L1]</option>
+              <option value="../south_carolina/index.html">SC · South Carolina [L1]</option>
+              <option value="../south_dakota/index.html">SD · South Dakota [L1]</option>
+              <option value="../tennessee/index.html">TN · Tennessee [L1]</option>
+              <option value="../texas/index.html">TX · Texas [L1]</option>
+              <option value="../utah/index.html">UT · Utah [L1]</option>
+              <option value="index.html" selected>VT · Vermont [L1]</option>
+              <option value="../virginia/index.html">VA · Virginia [L1]</option>
+              <option value="../washington/index.html">WA · Washington [L1]</option>
+              <option value="../west_virginia/index.html">WV · West Virginia [L1]</option>
+              <option value="../wisconsin/index.html">WI · Wisconsin [L1]</option>
+              <option value="../wyoming/index.html">WY · Wyoming [L1]</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="pyramid-steps" title="Pyramid depth: L1 · National Federal Baseline" aria-label="State pyramid depth: L1 · National Federal Baseline">
+          <span class="pstep current"><span class="mono">L1</span> Baseline</span>          <span class="pstep upcoming"><span class="mono">L2</span> State Rules</span>          <span class="pstep upcoming"><span class="mono">L3</span> City Taps</span>          <span class="pstep upcoming"><span class="mono">L4</span> Blueprint</span>
+        </div>
+      </div>
+    </div>
+    <div class="container header-inner">
+      <div>
+        <div class="brand">Vermont Water <span class="tier-badge tier-1 mono">L1</span></div>
+        <div class="tagline">Burlington Metro &amp; Statewide Scorecard — Measuring the Gap to Global Best-in-Class</div>
+      </div>
+      <div class="meta-pills mono">
+        <span>12 measures</span>
+        <span>0 cities</span>
+        <span>12 hazards</span>
+        <span>10 fixes</span>
+        <span>1 seam</span>
+      </div>
+    </div>
+    <nav class="nav-bar" aria-label="Main sections">
+      <div class="container nav-inner" role="tablist">
+        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-nav="scorecard">Scorecard <span class="tab-count mono">12</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">0 cities</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">10</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">1 seam</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+<section id="view-scorecard" class="view-panel" data-view="scorecard">
+<div class="kpi-grid">
+  <article class="kpi-card">
+    <div class="kpi-label">Scorecard tally</div>
+    <div class="kpi-big mono"><span class="txt-fail">2</span> <span class="kpi-sub">of 12 behind</span></div>
+    <div class="micro-bar" aria-label="Scorecard status breakdown">
+      <span class="mb-pass" style="width:0.0%" title="0 at level"></span>
+      <span class="mb-fail" style="width:16.7%" title="2 behind"></span>
+      <span class="mb-muted" style="width:58.3%" title="7 not measured"></span>
+      <span class="mb-neutral" style="width:25.0%" title="3 no target"></span>
+    </div>
+    <div class="kpi-foot">0 at level · 7 not measured · 3 no target</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">The real gap: safe tap water</div>
+    <div class="kpi-big mono">1,587 <span class="kpi-sub">lead lines</span></div>
+    <div class="kpi-foot">243,796 people on private wells</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">Fragmented governance</div>
+    <div class="kpi-big mono">1,253 <span class="kpi-sub">public systems</span></div>
+    <div class="kpi-foot">377 community utilities (EPA SDWIS) · state agency split mapped at L2</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">Pipe &amp; plant capital gap</div>
+    <div class="kpi-big mono">$195M/yr <span class="kpi-sub">20-yr need</span></div>
+    <div class="kpi-foot">Recurring state grant &amp; SRF capacities not yet cataloged — see Who Pays &amp; Runs It</div>
+  </article>
+</div>
+<div class="bench-strip"><div class="bench-strip-title">Global benchmarks tracked</div><div class="bench-items"><div class="bench-item"><strong>Israel</strong><span>Arid national grid; benchmark for unified water authority, bulk carrier, low leaks, and wastewater reuse.</span></div><div class="bench-item"><strong>Singapore</strong><span>Island city-state; benchmark for one full-loop agency (PUB), 100% WHO tap compliance, and low home water use.</span></div><div class="bench-item"><strong>Netherlands</strong><span>Cold-climate river and groundwater leader; 10 consolidated public regional utilities, chlorine-free distribution, 6.5% unbilled water, and 99.8% tap compliance.</span></div><div class="bench-item"><strong>Denmark</strong><span>Cold-climate ~99% groundwater leader; 97 L/day home use and 6.9% leaks enforced by a &gt;10% water-loss penalty tax.</span></div><div class="bench-item bench-future"><strong>Extensible</strong><span>Add more global leaders (e.g. Switzerland, Tokyo, Vienna) directly in <code>data/scorecard.toml</code> — tables and governance views update automatically.</span></div></div></div>
+<div class="toolbar" id="sc-toolbar">
+  <div class="filter-group" role="group" aria-label="Filter by status">
+    <button class="chip active" data-sc-status="all">All <span class="mono">12</span></button>
+    <button class="chip" data-sc-status="behind">Behind <span class="mono">2</span></button>
+    <button class="chip" data-sc-status="at_level">At level <span class="mono">0</span></button>
+    <button class="chip" data-sc-status="not_measured">Not measured <span class="mono">7</span></button>
+    <button class="chip" data-sc-status="no_target">No target <span class="mono">3</span></button>
+  </div>
+  <div class="filter-group" role="group" aria-label="Filter by theme">
+    <button class="chip active" data-sc-theme="all">All themes</button><button class="chip" data-sc-theme="Safe to drink">Safe to drink</button><button class="chip" data-sc-theme="Rivers, lakes and groundwater">Rivers, lakes and groundwater</button><button class="chip" data-sc-theme="Using it well">Using it well</button><button class="chip" data-sc-theme="Running the system">Running the system</button>  </div>
+  <div class="toolbar-right">
+    <input type="search" id="sc-search" class="search-input" placeholder="Search measures or notes..." aria-label="Search scorecard measures">
+    <button type="button" class="btn-subtle" id="sc-toggle-all">Expand all</button>
+  </div>
+</div>
+<div class="theme-block" data-theme-block="Safe to drink">
+<h2 class="section-h2">Safe to drink</h2>
+<div class="table-wrap"><table class="data-table sc-table">
+<thead><tr><th class="col-measure">Measure</th><th class="num">Vermont</th><th class="num">Israel</th><th class="num">Singapore</th><th class="num">Netherlands</th><th class="num">Denmark</th><th class="num">Target</th><th>Status</th></tr></thead>
+<tbody>
+<tr class="expand-row" data-sc-row="meets_standards" data-status="not_measured" data-theme="Safe to drink" data-search="meets_standards public water systems meeting every federal health standard safe to drink covers public systems only, not private wells. federal standards do not cover every contaminant. not yet researched for vermont. check the state&#39;s annual safe drinking water act compliance report." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">Public water systems meeting every federal health standard</span><span class="measure-dir">↑ higher is better</span></div></td><td class="num"><span class="val-unmeasured">no number</span></td><td class="num"><span class="val-num">99.5%</span> <span class="val-yr">'24</span></td><td class="num"><span class="val-num">100%</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-num">99.8%</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-num">99.5%</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-num">100%</span> <span class="src-tag">standard</span></td><td><span class="pill pill-muted">not measured</span></td></tr>
+<tr class="detail-row" data-sc-detail="meets_standards" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">Covers public systems only, not private wells. Federal standards do not cover every contaminant.</p><p class="detail-target"><strong>Target (standard):</strong> Every public system meets every federal health standard.</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong></div><div class="proof-val muted">No statewide number published</div><p class="proof-note">Not yet researched for Vermont. Check the state&#39;s annual Safe Drinking Water Act compliance report.</p></div><div class="proof-card"><div class="proof-head"><strong>Israel</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2024</span></div><div class="proof-val mono">99.5%</div><p class="proof-note">A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard.</p><div class="proof-src"><a class="src-link" href="https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf" target="_blank" rel="noopener noreferrer">cbs.gov.il &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Singapore</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">100%</div><p class="proof-note">A different measure: share of water tests meeting World Health Organization guidelines (100% for ten straight years).</p><div class="proof-src"><a class="src-link" href="https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf" target="_blank" rel="noopener noreferrer">pub.gov.sg &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Netherlands</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">99.8% <span class="proof-range">(range 99.8–99.9)</span></div><p class="proof-note">A different measure: share of statutory drinking-water measurements meeting Dutch Drinking Water Decree limits (99.83% in 2025).</p><div class="proof-src"><a class="src-link" href="https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025" target="_blank" rel="noopener noreferrer">ilent.nl &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Denmark</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">99.5%</div><p class="proof-note">A different measure: share of accredited microbiological samples meeting Danish quality requirements.</p><div class="proof-src"><a class="src-link" href="https://www.danva.dk/vandital" target="_blank" rel="noopener noreferrer">danva.dk &#8599;</a></div></div></div></div></td></tr>
+<tr class="expand-row" data-sc-row="lead_lines" data-status="behind" data-theme="Safe to drink" data-search="lead_lines lead service lines still in the ground safe to drink epa&#39;s lead and copper rule improvements set a national 2037 deadline for replacing lead service lines. epa september 2025 updated 7th dwinsa service line projections: 24 projected lead + 1,563 galvanized requiring replacement (grr) out of 144,285 total projected service lines." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">Lead service lines still in the ground</span><span class="measure-dir">↓ lower is better</span></div></td><td class="num"><span class="val-num val-primary">1,587 lines</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-num">0 lines</span> <span class="src-tag">standard</span></td><td><span class="pill pill-fail">behind 1,587 lines</span></td></tr>
+<tr class="detail-row" data-sc-detail="lead_lines" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">EPA&#39;s Lead and Copper Rule Improvements set a national 2037 deadline for replacing lead service lines.</p><p class="detail-target"><strong>Target (standard):</strong> Federal goal: zero lead service lines remaining.</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">1,587 lines</div><p class="proof-note">EPA September 2025 Updated 7th DWINSA Service Line Projections: 24 projected lead + 1,563 galvanized requiring replacement (GRR) out of 144,285 total projected service lines.</p><div class="proof-src"><a class="src-link" href="https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div></div></div></div></td></tr>
+<tr class="expand-row" data-sc-row="pfas" data-status="not_measured" data-theme="Safe to drink" data-search="pfas people served by water systems that tested above the federal pfas limits safe to drink tracks residents served by public water systems exceeding epa&#39;s 2024 pfas mcls (or stricter state pfas mcls where applicable). not yet researched for vermont. check epa ucmr 5 data and the state&#39;s pfas sampling dashboard." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">People served by water systems that tested above the federal PFAS limits</span><span class="measure-dir">↓ lower is better</span></div></td><td class="num"><span class="val-unmeasured">no number</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-num">0 people</span> <span class="src-tag">standard</span></td><td><span class="pill pill-muted">not measured</span></td></tr>
+<tr class="detail-row" data-sc-detail="pfas" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">Tracks residents served by public water systems exceeding EPA&#39;s 2024 PFAS MCLs (or stricter state PFAS MCLs where applicable).</p><p class="detail-target"><strong>Target (standard):</strong> Nobody drinks water above enforceable PFAS limits.</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong></div><div class="proof-val muted">No statewide number published</div><p class="proof-note">Not yet researched for Vermont. Check EPA UCMR 5 data and the state&#39;s PFAS sampling dashboard.</p></div></div></div></td></tr>
+<tr class="expand-row" data-sc-row="private_well_people" data-status="no_target" data-theme="Safe to drink" data-search="private_well_people people drinking from private wells safe to drink private domestic wells are exempt from the federal safe drinking water act. usgs 2015 county-level water use dataset (usco2015v2.0.csv, sum of county domestic self-supplied population do-sspop). private wells are exempt from the federal safe drinking water act." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">People drinking from private wells</span><span class="measure-dir">↓ lower is better</span></div></td><td class="num"><span class="val-num val-primary">243,796 people</span> <span class="val-yr">'15</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">none yet</span></td><td><span class="pill pill-neutral">no target</span></td></tr>
+<tr class="detail-row" data-sc-detail="private_well_people" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">Private domestic wells are exempt from the federal Safe Drinking Water Act.</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2015</span></div><div class="proof-val mono">243,796 people</div><p class="proof-note">USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv, sum of county domestic self-supplied population DO-SSPop). Private wells are exempt from the federal Safe Drinking Water Act.</p><div class="proof-src"><a class="src-link" href="https://doi.org/10.5066/F7TB15V5" target="_blank" rel="noopener noreferrer">doi.org &#8599;</a></div></div></div></div></td></tr>
+</tbody></table></div></div>
+<div class="theme-block" data-theme-block="Rivers, lakes and groundwater">
+<h2 class="section-h2">Rivers, lakes and groundwater</h2>
+<div class="table-wrap"><table class="data-table sc-table">
+<thead><tr><th class="col-measure">Measure</th><th class="num">Vermont</th><th class="num">Israel</th><th class="num">Singapore</th><th class="num">Netherlands</th><th class="num">Denmark</th><th class="num">Target</th><th>Status</th></tr></thead>
+<tbody>
+<tr class="expand-row" data-sc-row="impaired_waters" data-status="not_measured" data-theme="Rivers, lakes and groundwater" data-search="impaired_waters assessed water bodies that fail at least one standard rivers, lakes and groundwater clean water act section 305(b) / 303(d) integrated water quality assessment. not yet researched for vermont. check epa attains or the state&#39;s biennial integrated report." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">Assessed water bodies that fail at least one standard</span><span class="measure-dir">↓ lower is better</span></div></td><td class="num"><span class="val-unmeasured">no number</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-num">0%</span> <span class="src-tag">standard</span></td><td><span class="pill pill-muted">not measured</span></td></tr>
+<tr class="detail-row" data-sc-detail="impaired_waters" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">Clean Water Act Section 305(b) / 303(d) integrated water quality assessment.</p><p class="detail-target"><strong>Target (standard):</strong> Clean Water Act goal: every assessed water body meets its standards.</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong></div><div class="proof-val muted">No statewide number published</div><p class="proof-note">Not yet researched for Vermont. Check EPA ATTAINS or the state&#39;s biennial Integrated Report.</p></div></div></div></td></tr>
+<tr class="expand-row" data-sc-row="weather_proof_supply" data-status="not_measured" data-theme="Rivers, lakes and groundwater" data-search="weather_proof_supply supply that does not depend on the weather rivers, lakes and groundwater desalination and reclaimed water as a share of supply. directly relevant in arid states; in water-rich states track sustainable non-overdrafted supply instead. not yet researched for vermont." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">Supply that does not depend on the weather</span><span class="measure-dir">↑ higher is better</span></div></td><td class="num"><span class="val-unmeasured">no number</span></td><td class="num"><span class="val-num">43.6%</span> <span class="val-yr">'24</span></td><td class="num"><span class="val-num">65%</span> <span class="val-yr">'17</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">none yet</span></td><td><span class="pill pill-muted">not measured</span></td></tr>
+<tr class="detail-row" data-sc-detail="weather_proof_supply" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">Desalination and reclaimed water as a share of supply. Directly relevant in arid states; in water-rich states track sustainable non-overdrafted supply instead.</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong></div><div class="proof-val muted">No statewide number published</div><p class="proof-note">Not yet researched for Vermont.</p></div><div class="proof-card"><div class="proof-head"><strong>Israel</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2024</span></div><div class="proof-val mono">43.6% <span class="proof-range">(range 43.6–46)</span></div><p class="proof-note">Desalinated seawater (21.1%) plus reclaimed effluents (22.5%) out of total national production in 2024.</p><div class="proof-src"><a class="src-link" href="https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf" target="_blank" rel="noopener noreferrer">cbs.gov.il &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Singapore</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2017</span></div><div class="proof-val mono">65%</div><p class="proof-note">Capacity share: NEWater (up to 40%) plus desalination (up to 25%), targeting 85% by 2060.</p><div class="proof-src"><a class="src-link" href="https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf" target="_blank" rel="noopener noreferrer">pub.gov.sg &#8599;</a></div></div></div></div></td></tr>
+</tbody></table></div></div>
+<div class="theme-block" data-theme-block="Using it well">
+<h2 class="section-h2">Using it well</h2>
+<div class="table-wrap"><table class="data-table sc-table">
+<thead><tr><th class="col-measure">Measure</th><th class="num">Vermont</th><th class="num">Israel</th><th class="num">Singapore</th><th class="num">Netherlands</th><th class="num">Denmark</th><th class="num">Target</th><th>Status</th></tr></thead>
+<tbody>
+<tr class="expand-row" data-sc-row="water_loss" data-status="not_measured" data-theme="Using it well" data-search="water_loss treated water lost between the plant and the customer using it well real physical leaks plus meter error and unbilled consumption. not yet researched for vermont. check state awwa water-loss audit reports." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">Treated water lost between the plant and the customer</span><span class="measure-dir">↓ lower is better</span></div></td><td class="num"><span class="val-unmeasured">no number</span></td><td class="num"><span class="val-num">6%</span> <span class="val-yr">'21</span></td><td class="num"><span class="val-num">7.2%</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-num">6.5%</span> <span class="val-yr">'24</span></td><td class="num"><span class="val-num">6.9%</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-num">6.5%</span> <span class="src-tag">netherlands</span></td><td><span class="pill pill-muted">not measured</span></td></tr>
+<tr class="detail-row" data-sc-detail="water_loss" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">Real physical leaks plus meter error and unbilled consumption.</p><p class="detail-target"><strong>Target (netherlands):</strong> Netherlands&#39; 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes.</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong></div><div class="proof-val muted">No statewide number published</div><p class="proof-note">Not yet researched for Vermont. Check state AWWA water-loss audit reports.</p></div><div class="proof-card"><div class="proof-head"><strong>Israel</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2021</span></div><div class="proof-val mono">6% <span class="proof-range">(range 6–18)</span></div><p class="proof-note">State Comptroller: 6% average in ordinary corporations, 18% in weaker ones.</p><div class="proof-src"><a class="src-link" href="https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf" target="_blank" rel="noopener noreferrer">library.mevaker.gov.il &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Singapore</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">7.2% <span class="proof-range">(range 7.1–7.2)</span></div><p class="proof-note">Distribution loss in the drinking water network (7.2% in 2025).</p><div class="proof-src"><a class="src-link" href="https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf" target="_blank" rel="noopener noreferrer">pub.gov.sg &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Netherlands</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2024</span></div><div class="proof-val mono">6.5% <span class="proof-range">(range 6.5–6.7)</span></div><p class="proof-note">Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025).</p><div class="proof-src"><a class="src-link" href="https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf" target="_blank" rel="noopener noreferrer">vewin.nl &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Denmark</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">6.9% <span class="proof-range">(range 6.8–7.5)</span></div><p class="proof-note">6.85% average distribution water loss enforced by Denmark&#39;s &gt;10% water-loss penalty tax.</p><div class="proof-src"><a class="src-link" href="https://www.danva.dk/vandital" target="_blank" rel="noopener noreferrer">danva.dk &#8599;</a></div></div></div></div></td></tr>
+<tr class="expand-row" data-sc-row="wastewater_reuse" data-status="not_measured" data-theme="Using it well" data-search="wastewater_reuse treated wastewater that is used again using it well honest caveat: states that return treated wastewater to rivers do not automatically need desert-scale farm reuse (israel&#39;s 87%). leave without a target unless local groundwater depletion or drought risk makes reuse a priority. not yet researched for vermont." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">Treated wastewater that is used again</span><span class="measure-dir">↑ higher is better</span></div></td><td class="num"><span class="val-unmeasured">no number</span></td><td class="num"><span class="val-num">87%</span> <span class="val-yr">'21</span></td><td class="num"><span class="val-num">40%</span> <span class="val-yr">'17</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">none yet</span></td><td><span class="pill pill-muted">not measured</span></td></tr>
+<tr class="detail-row" data-sc-detail="wastewater_reuse" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">Honest caveat: states that return treated wastewater to rivers do not automatically need desert-scale farm reuse (Israel&#39;s 87%). Leave without a target unless local groundwater depletion or drought risk makes reuse a priority.</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong></div><div class="proof-val muted">No statewide number published</div><p class="proof-note">Not yet researched for Vermont.</p></div><div class="proof-card"><div class="proof-head"><strong>Israel</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2021</span></div><div class="proof-val mono">87% <span class="proof-range">(range 82–90)</span></div><p class="proof-note">Mostly reused for agriculture and recharge.</p><div class="proof-src"><a class="src-link" href="https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html" target="_blank" rel="noopener noreferrer">oecd.org &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Singapore</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2017</span></div><div class="proof-val mono">40% <span class="proof-range">(range 23–40)</span></div><p class="proof-note">A different measure: NEWater capacity as a share of total demand (up to 40%).</p><div class="proof-src"><a class="src-link" href="https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf" target="_blank" rel="noopener noreferrer">pub.gov.sg &#8599;</a></div></div></div></div></td></tr>
+<tr class="expand-row" data-sc-row="home_use" data-status="behind" data-theme="Using it well" data-search="home_use water used at home, per person per day using it well convert u.s. gallons per capita per day (gpcd) by multiplying by 3.785. usgs 2015 county-level water use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 43.4 gallons/person/day (164 l/day). marked medium confidence because 2015 is the latest uniform national usgs state series." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">Water used at home, per person per day</span><span class="measure-dir">↓ lower is better</span></div></td><td class="num"><span class="val-num val-primary">164 L</span> <span class="val-yr">'15</span></td><td class="num"><span class="val-num">152 L</span> <span class="val-yr">'20</span></td><td class="num"><span class="val-num">141 L</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-num">123 L</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-num">97 L</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-num">97 L</span> <span class="src-tag">denmark</span></td><td><span class="pill pill-fail">behind 67 L</span></td></tr>
+<tr class="detail-row" data-sc-detail="home_use" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785.</p><p class="detail-target"><strong>Target (denmark):</strong> Denmark&#39;s 97 L/person/day household benchmark (vs. 123 L in the Netherlands and 141 L in Singapore).</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2015</span></div><div class="proof-val mono">164 L</div><p class="proof-note">USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 43.4 gallons/person/day (164 L/day). Marked medium confidence because 2015 is the latest uniform national USGS state series.</p><div class="proof-src"><a class="src-link" href="https://doi.org/10.5066/F7TB15V5" target="_blank" rel="noopener noreferrer">doi.org &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Israel</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2020</span></div><div class="proof-val mono">152 L</div><p class="proof-note">55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data.</p><div class="proof-src"><a class="src-link" href="https://jerusaleminstitute.org.il/en/blog/water_consumption/" target="_blank" rel="noopener noreferrer">jerusaleminstitute.org.il &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Singapore</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">141 L <span class="proof-range">(range 141–142)</span></div><div class="proof-src"><a class="src-link" href="https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf" target="_blank" rel="noopener noreferrer">pub.gov.sg &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Netherlands</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">123 L <span class="proof-range">(range 117–123)</span></div><p class="proof-note">Vewin/CBS household survey (target: 100 L/day by 2035).</p><div class="proof-src"><a class="src-link" href="https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/" target="_blank" rel="noopener noreferrer">vewin.nl &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Denmark</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">97 L <span class="proof-range">(range 97–108)</span></div><p class="proof-note">DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs.</p><div class="proof-src"><a class="src-link" href="https://www.danva.dk/vandital" target="_blank" rel="noopener noreferrer">danva.dk &#8599;</a></div></div></div></div></td></tr>
+</tbody></table></div></div>
+<div class="theme-block" data-theme-block="Running the system">
+<h2 class="section-h2">Running the system</h2>
+<div class="table-wrap"><table class="data-table sc-table">
+<thead><tr><th class="col-measure">Measure</th><th class="num">Vermont</th><th class="num">Israel</th><th class="num">Singapore</th><th class="num">Netherlands</th><th class="num">Denmark</th><th class="num">Target</th><th>Status</th></tr></thead>
+<tbody>
+<tr class="expand-row" data-sc-row="state_agencies" data-status="not_measured" data-theme="Running the system" data-search="state_agencies state and regional bodies that share responsibility for water running the system count distinct state agencies and regional authorities splitting water quality, allocation, and financing. not yet researched for vermont." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">State and regional bodies that share responsibility for water</span><span class="measure-dir">↓ lower is better</span></div></td><td class="num"><span class="val-unmeasured">no number</span></td><td class="num"><span class="val-num">1 agency</span> <span class="val-yr">'07</span></td><td class="num"><span class="val-num">1 agency</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-num">1 agency</span> <span class="src-tag">singapore</span></td><td><span class="pill pill-muted">not measured</span></td></tr>
+<tr class="detail-row" data-sc-detail="state_agencies" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">Count distinct state agencies and regional authorities splitting water quality, allocation, and financing.</p><p class="detail-target"><strong>Target (singapore):</strong> Singapore&#39;s PUB runs the full water loop under one statutory agency.</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong></div><div class="proof-val muted">No statewide number published</div><p class="proof-note">Not yet researched for Vermont.</p></div><div class="proof-card"><div class="proof-head"><strong>Israel</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2007</span></div><div class="proof-val mono">1 agency</div><p class="proof-note">Single Israel Water Authority since 2007.</p><div class="proof-src"><a class="src-link" href="https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf" target="_blank" rel="noopener noreferrer">documents1.worldbank.org &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Singapore</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">1 agency</div><p class="proof-note">PUB runs catchments, treatment, taps, sewers, recycling, and desalination.</p><div class="proof-src"><a class="src-link" href="https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf" target="_blank" rel="noopener noreferrer">pub.gov.sg &#8599;</a></div></div></div></div></td></tr>
+<tr class="expand-row" data-sc-row="water_systems" data-status="no_target" data-theme="Running the system" data-search="water_systems separate public water systems running the system check epa sdwis for total active public water systems and community water systems. epa envirofacts sdwis live inventory: 1253 active public water systems, including 377 community water systems (low end) serving year-round residents." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">Separate public water systems</span><span class="measure-dir">↓ lower is better</span></div></td><td class="num"><span class="val-num val-primary">1,253 systems</span> <span class="val-yr">'26</span></td><td class="num"><span class="val-num">56 systems</span> <span class="val-yr">'21</span></td><td class="num"><span class="val-num">1 system</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-num">10 systems</span> <span class="val-yr">'24</span></td><td class="num"><span class="val-num">2,300 systems</span> <span class="val-yr">'25</span></td><td class="num"><span class="val-na">none yet</span></td><td><span class="pill pill-neutral">no target</span></td></tr>
+<tr class="detail-row" data-sc-detail="water_systems" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">Check EPA SDWIS for total active public water systems and community water systems.</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2026</span></div><div class="proof-val mono">1,253 systems <span class="proof-range">(range 377–1,253)</span></div><p class="proof-note">EPA Envirofacts SDWIS live inventory: 1253 active public water systems, including 377 community water systems (low end) serving year-round residents.</p><div class="proof-src"><a class="src-link" href="https://data.epa.gov/efservice/WATER_SYSTEM/STATE_CODE/VT/PWS_ACTIVITY_CODE/A/COUNT/JSON" target="_blank" rel="noopener noreferrer">data.epa.gov &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Israel</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2021</span></div><div class="proof-val mono">56 systems</div><p class="proof-note">Municipal water corporations under one national regulator.</p><div class="proof-src"><a class="src-link" href="https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf" target="_blank" rel="noopener noreferrer">library.mevaker.gov.il &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Singapore</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">1 system</div><p class="proof-note">Single national piped network serving 100% of residents.</p><div class="proof-src"><a class="src-link" href="https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf" target="_blank" rel="noopener noreferrer">pub.gov.sg &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Netherlands</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2024</span></div><div class="proof-val mono">10 systems</div><p class="proof-note">Consolidated from &gt;200 utilities down to 10 publicly owned regional companies.</p><div class="proof-src"><a class="src-link" href="https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf" target="_blank" rel="noopener noreferrer">vewin.nl &#8599;</a></div></div><div class="proof-card"><div class="proof-head"><strong>Denmark</strong> <span class="pill pill-warn">medium conf</span> <span class="mono muted">2025</span></div><div class="proof-val mono">2,300 systems <span class="proof-range">(range 2,300–2,600)</span></div><p class="proof-note">Decentralized waterworks paired with a &gt;10% water-loss penalty tax and national aquifer mapping.</p><div class="proof-src"><a class="src-link" href="https://www.danva.dk/vandital" target="_blank" rel="noopener noreferrer">danva.dk &#8599;</a></div></div></div></div></td></tr>
+<tr class="expand-row" data-sc-row="funding_need" data-status="no_target" data-theme="Running the system" data-search="funding_need drinking water and wastewater work needed over 20 years running the system sum of epa 7th drinking water infrastructure needs survey (dwinsa) and 2022 clean watersheds needs survey (cwns) 20-year state totals. sum of epa 7th dwinsa drinking-water need ($1,779 m, jan 2021 dollars) and epa 2022 cwns report to congress table 2 clean-water need ($2,104 m, jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf)." tabindex="0" aria-expanded="false"><td class="col-measure"><span class="chev" aria-hidden="true">&#9656;</span><div class="measure-cell"><span class="measure-name">Drinking water and wastewater work needed over 20 years</span><span class="measure-dir">↓ lower is better</span></div></td><td class="num"><span class="val-num val-primary">$3.9 bn</span> <span class="val-yr">'22</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">—</span></td><td class="num"><span class="val-na">none yet</span></td><td><span class="pill pill-neutral">no target</span></td></tr>
+<tr class="detail-row" data-sc-detail="funding_need" hidden><td colspan="8"><div class="detail-box"><p class="detail-lead">Sum of EPA 7th Drinking Water Infrastructure Needs Survey (DWINSA) and 2022 Clean Watersheds Needs Survey (CWNS) 20-year state totals.</p><div class="proof-grid"><div class="proof-card"><div class="proof-head"><strong>Vermont</strong> <span class="pill pill-pass">high conf</span> <span class="mono muted">2022</span></div><div class="proof-val mono">$3.9 bn</div><p class="proof-note">Sum of EPA 7th DWINSA drinking-water need ($1,779 M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($2,104 M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf).</p><div class="proof-src"><a class="src-link" href="https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div></div></div></div></td></tr>
+</tbody></table></div></div>
+<p class="empty-msg" id="sc-empty" hidden>No measures match that filter.</p>
+</section>
+<section id="view-tap" class="view-panel" data-view="tap" hidden>
+<div class="callout-bar">
+  <div>
+    <h2 class="callout-title">Legal compliance is not the same as health-based safety.</h2>
+    <p class="callout-sub"><strong>12</strong> hazards tracked across <strong>0</strong> Burlington Metro utilities (~0 people): <strong>1</strong> has no legal limit at all, and <strong>6</strong> have a legal limit looser than the health goal. Click any city or cell below to inspect tap readings and active fix plans.</p>
+  </div>
+</div>
+<div class="card"><div class="card-head"><div><h3 class="card-title">No city tap-water reports added yet</h3><p class="card-desc">Add Consumer Confidence Report (CCR) readings under <code>data/cities/&lt;city&gt;.toml</code> and re-run <code>cargo run -- site</code> to populate the metro tap-water heatmap and per-city gap plans for Vermont.</p></div></div></div>
+
+<details class="card ref-details"><summary class="ref-summary">Reference: All 12 Drinking-Water Standards (Legal Bar vs. Health Bar)</summary>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Contaminant</th><th>Legal Bar (VT city must meet)</th><th>Health Bar</th><th>Gap</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td><strong>Lead</strong></td><td><span class="mono">15 ppb</span> <span class="muted">(EPA Action Level, 90th pct)</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="mono">0 ppb</span> <span class="muted">(EPA health goal (MCLG))</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="pill pill-warn">legal 15 · goal 0</span></td><td class="small">Federal rules only trigger action when more than 10% of sampled homes exceed 15 ppb (dropping to 10 ppb in November 2027), even though EPA states there is no safe level of lead.</td></tr>
+<tr><td><strong>Copper</strong></td><td><span class="mono">1,300 ppb</span> <span class="muted">(EPA Action Level, 90th pct)</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="mono">1,300 ppb</span> <span class="muted">(EPA health goal (MCLG))</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="pill pill-pass">same bar</span></td><td class="small">EPA sets both the action level and health goal at 1,300 ppb (1.3 ppm) based on short-term gastrointestinal risk.</td></tr>
+<tr><td><strong>PFOA (PFAS)</strong></td><td><span class="mono">4 ppt</span> <span class="muted">(EPA MCL, effective 2029)</span> <a class="src-link" href="https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="mono">0 ppt</span> <span class="muted">(EPA health goal (MCLG))</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="pill pill-warn">legal 4 · goal 0</span></td><td class="small">EPA&#39;s health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if Vermont enforces a stricter or earlier state MCL.</td></tr>
+<tr><td><strong>PFOS (PFAS)</strong></td><td><span class="mono">4 ppt</span> <span class="muted">(EPA MCL, effective 2029)</span> <a class="src-link" href="https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="mono">0 ppt</span> <span class="muted">(EPA health goal (MCLG))</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="pill pill-warn">legal 4 · goal 0</span></td><td class="small">EPA&#39;s health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029).</td></tr>
+<tr><td><strong>PFHxS (PFAS)</strong></td><td><span class="mono">10 ppt</span> <span class="muted">(EPA MCL, effective 2029)</span> <a class="src-link" href="https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="mono">10 ppt</span> <span class="muted">(EPA health goal (MCLG))</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="pill pill-pass">same bar</span></td><td class="small">EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025). Some states enforce stricter state PFHxS MCLs.</td></tr>
+<tr><td><strong>Arsenic</strong></td><td><span class="mono">10 ppb</span> <span class="muted">(EPA MCL)</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="mono">0 ppb</span> <span class="muted">(EPA health goal (MCLG))</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="pill pill-warn">legal 10 · goal 0</span></td><td class="small">EPA&#39;s health goal is 0 ppb (cancer risk), but the federal legal limit is 10 ppb as a cost-and-feasibility compromise.</td></tr>
+<tr><td><strong>Nitrate (as N)</strong></td><td><span class="mono">10 ppm</span> <span class="muted">(EPA MCL)</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="mono">10 ppm</span> <span class="muted">(EPA health goal (MCLG))</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="pill pill-pass">same bar</span></td><td class="small">Federal legal limit and health goal are both 10 ppm to prevent infant methemoglobinemia (blue baby syndrome), though epidemiology flags lower chronic risks.</td></tr>
+<tr><td><strong>Manganese</strong></td><td><span class="muted">none (unregulated)</span></td><td><span class="mono">300 ppb</span> <span class="muted">(EPA lifetime health advisory)</span> <a class="src-link" href="https://www.epa.gov/sdwa/drinking-water-health-advisories-has" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="pill pill-unreg">no legal limit</span></td><td class="small">There is no enforceable federal health limit for manganese; EPA sets only an unenforceable 50 ppb Secondary MCL for taste and staining and a 300 ppb lifetime health advisory (100 ppb infant guidance in several states).</td></tr>
+<tr><td><strong>Combined Radium (226 + 228)</strong></td><td><span class="mono">5 pCi/L</span> <span class="muted">(EPA MCL)</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="mono">0 pCi/L</span> <span class="muted">(EPA health goal (MCLG))</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="pill pill-warn">legal 5 · goal 0</span></td><td class="small">EPA&#39;s health goal for radioactive radium is 0 pCi/L, while the legal limit allows up to 5 pCi/L.</td></tr>
+<tr><td><strong>Gross Alpha Particle Activity</strong></td><td><span class="mono">15 pCi/L</span> <span class="muted">(EPA MCL)</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="mono">0 pCi/L</span> <span class="muted">(EPA health goal (MCLG))</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td><span class="pill pill-warn">legal 15 · goal 0</span></td><td class="small">EPA&#39;s health goal is 0 pCi/L (cancer risk), while the legal limit is 15 pCi/L.</td></tr>
+<tr><td><strong>Total Trihalomethanes (TTHM)</strong></td><td><span class="mono">80 ppb</span> <span class="muted">(EPA MCL (LRAA))</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td>No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb.</td><td><span class="pill pill-group">group limit</span></td><td class="small">Regulated as a four-compound disinfection byproduct group at 80 ppb even though individual compounds (like bromodichloromethane and bromoform) carry an EPA health goal of 0 ppb.</td></tr>
+<tr><td><strong>Haloacetic Acids (HAA5)</strong></td><td><span class="mono">60 ppb</span> <span class="muted">(EPA MCL (LRAA))</span> <a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></td><td>No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb.</td><td><span class="pill pill-group">group limit</span></td><td class="small">Regulated as a five-compound disinfection byproduct group at 60 ppb even though dichloroacetic acid has an EPA health goal of 0 ppb.</td></tr>
+</tbody></table></div></details>
+</section>
+<section id="view-fixes" class="view-panel" data-view="fixes" hidden>
+<div class="toolbar" id="fx-toolbar">
+  <div class="filter-group" role="group" aria-label="Filter fixes by scale">
+    <button class="chip active" data-fx-scale="all">All fixes <span class="mono">10</span></button>
+    <button class="chip" data-fx-scale="plant">Plant <span class="mono">6</span></button>
+    <button class="chip" data-fx-scale="pipe">Pipe <span class="mono">1</span></button>
+    <button class="chip" data-fx-scale="source">Source <span class="mono">1</span></button>
+    <button class="chip" data-fx-scale="home">Home (POU) <span class="mono">2</span></button>
+  </div>
+  <div class="toolbar-right">
+    <label class="select-label" for="fx-hazard">Removes hazard:</label>
+    <select id="fx-hazard" class="select-input">
+      <option value="all">Any contaminant (all 14)</option>
+<option value="lead">Lead</option>
+<option value="copper">Copper</option>
+<option value="pfoa">PFOA (PFAS)</option>
+<option value="pfos">PFOS (PFAS)</option>
+<option value="pfhxs">PFHxS (PFAS)</option>
+<option value="arsenic">Arsenic</option>
+<option value="nitrate">Nitrate (as N)</option>
+<option value="manganese">Manganese</option>
+<option value="radium">Combined Radium (226 + 228)</option>
+<option value="gross_alpha">Gross Alpha Particle Activity</option>
+<option value="tthm">Total Trihalomethanes (TTHM)</option>
+<option value="haa5">Haloacetic Acids (HAA5)</option>
+    </select>
+  </div>
+</div>
+<div class="fix-grid" id="fx-grid">
+<article class="card fix-card" id="fix-lead_line_replacement" data-fix-id="lead_line_replacement" data-scale="pipe" data-hazards="lead">
+  <div class="fix-head">
+    <div>
+      <span class="pill pill-scale scale-pipe">pipe</span>
+      <h3 class="fix-name">Full lead service line replacement</h3>
+    </div>
+    <div class="fix-cost mono">
+      <strong>$10,000–$15,000 per service line</strong>
+      <span>5–10 yrs</span>
+    </div>
+  </div>
+  <div class="tag-list fix-tags">
+<span class="hazard-tag" data-htag="lead">Lead</span></div>
+  <p class="fix-tradeoffs"><strong>Tradeoffs:</strong> Permanently removes buried lead pipes, but does not remove indoor lead solder/brass fixtures and requires property-owner consent and street excavation.</p>
+  <div class="proof-src"><a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div>
+</article>
+<article class="card fix-card" id="fix-corrosion_control" data-fix-id="corrosion_control" data-scale="plant" data-hazards="lead,copper">
+  <div class="fix-head">
+    <div>
+      <span class="pill pill-scale scale-plant">plant</span>
+      <h3 class="fix-name">Corrosion control treatment (orthophosphate / pH)</h3>
+    </div>
+    <div class="fix-cost mono">
+      <strong>$1–$5 per person/yr (est.)</strong>
+      <span>1–2 yrs</span>
+    </div>
+  </div>
+  <div class="tag-list fix-tags">
+<span class="hazard-tag" data-htag="lead">Lead</span><span class="hazard-tag" data-htag="copper">Copper</span></div>
+  <p class="fix-tradeoffs"><strong>Tradeoffs:</strong> Coats pipes to reduce leaching quickly, but leaves lead pipes in the ground and adds phosphorus to wastewater.</p>
+  <div class="proof-src"><a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div>
+</article>
+<article class="card fix-card" id="fix-gac_filtration" data-fix-id="gac_filtration" data-scale="plant" data-hazards="pfoa,pfos,pfhxs,tthm,haa5">
+  <div class="fix-head">
+    <div>
+      <span class="pill pill-scale scale-plant">plant</span>
+      <h3 class="fix-name">Granular Activated Carbon (GAC) plant</h3>
+    </div>
+    <div class="fix-cost mono">
+      <strong>$1,000–$4,500 per person capex</strong>
+      <span>3–5 yrs</span>
+    </div>
+  </div>
+  <div class="tag-list fix-tags">
+<span class="hazard-tag" data-htag="pfoa">PFOA (PFAS)</span><span class="hazard-tag" data-htag="pfos">PFOS (PFAS)</span><span class="hazard-tag" data-htag="pfhxs">PFHxS (PFAS)</span><span class="hazard-tag" data-htag="tthm">Total Trihalomethanes (TTHM)</span><span class="hazard-tag" data-htag="haa5">Haloacetic Acids (HAA5)</span></div>
+  <p class="fix-tradeoffs"><strong>Tradeoffs:</strong> EPA Best Available Technology for PFAS and DBP precursors, but does not remove nitrate, arsenic, radium, or manganese; spent media requires reactivation or disposal.</p>
+  <div class="proof-src"><a class="src-link" href="https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div>
+</article>
+<article class="card fix-card" id="fix-anion_ion_exchange" data-fix-id="anion_ion_exchange" data-scale="plant" data-hazards="pfoa,pfos,pfhxs,nitrate,arsenic">
+  <div class="fix-head">
+    <div>
+      <span class="pill pill-scale scale-plant">plant</span>
+      <h3 class="fix-name">Anion exchange treatment</h3>
+    </div>
+    <div class="fix-cost mono">
+      <strong>$1,500–$3,500 per person capex</strong>
+      <span>3–5 yrs</span>
+    </div>
+  </div>
+  <div class="tag-list fix-tags">
+<span class="hazard-tag" data-htag="pfoa">PFOA (PFAS)</span><span class="hazard-tag" data-htag="pfos">PFOS (PFAS)</span><span class="hazard-tag" data-htag="pfhxs">PFHxS (PFAS)</span><span class="hazard-tag" data-htag="nitrate">Nitrate (as N)</span><span class="hazard-tag" data-htag="arsenic">Arsenic</span></div>
+  <p class="fix-tradeoffs"><strong>Tradeoffs:</strong> Removes PFAS, nitrate, and arsenic in a compact footprint, but generates concentrated brine/resin waste requiring regulated disposal.</p>
+  <div class="proof-src"><a class="src-link" href="https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div>
+</article>
+<article class="card fix-card" id="fix-radium_softening_hmo" data-fix-id="radium_softening_hmo" data-scale="plant" data-hazards="radium,gross_alpha,manganese">
+  <div class="fix-head">
+    <div>
+      <span class="pill pill-scale scale-plant">plant</span>
+      <h3 class="fix-name">Radium removal (HMO media or cation softening)</h3>
+    </div>
+    <div class="fix-cost mono">
+      <strong>$1,000–$3,000 per person capex</strong>
+      <span>2–4 yrs</span>
+    </div>
+  </div>
+  <div class="tag-list fix-tags">
+<span class="hazard-tag" data-htag="radium">Combined Radium (226 + 228)</span><span class="hazard-tag" data-htag="gross_alpha">Gross Alpha Particle Activity</span><span class="hazard-tag" data-htag="manganese">Manganese</span></div>
+  <p class="fix-tradeoffs"><strong>Tradeoffs:</strong> Removes natural radium and alpha emitters from groundwater wells, but generates radioactive backwash residuals and (for salt softening) adds sodium/chloride.</p>
+  <div class="proof-src"><a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div>
+</article>
+<article class="card fix-card" id="fix-iron_manganese_biofiltration" data-fix-id="iron_manganese_biofiltration" data-scale="plant" data-hazards="manganese,arsenic">
+  <div class="fix-head">
+    <div>
+      <span class="pill pill-scale scale-plant">plant</span>
+      <h3 class="fix-name">Oxidation and biological/gravity filtration</h3>
+    </div>
+    <div class="fix-cost mono">
+      <strong>$1,500–$2,500 per person capex</strong>
+      <span>2–4 yrs</span>
+    </div>
+  </div>
+  <div class="tag-list fix-tags">
+<span class="hazard-tag" data-htag="manganese">Manganese</span><span class="hazard-tag" data-htag="arsenic">Arsenic</span></div>
+  <p class="fix-tradeoffs"><strong>Tradeoffs:</strong> Removes iron, manganese, and co-precipitated arsenic without adding sodium, but does not remove PFAS, nitrate, or radium.</p>
+  <div class="proof-src"><a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div>
+</article>
+<article class="card fix-card" id="fix-centralized_ro" data-fix-id="centralized_ro" data-scale="plant" data-hazards="pfoa,pfos,pfhxs,nitrate,arsenic,radium,gross_alpha,manganese,tthm,haa5">
+  <div class="fix-head">
+    <div>
+      <span class="pill pill-scale scale-plant">plant</span>
+      <h3 class="fix-name">Centralized Reverse Osmosis (RO) plant</h3>
+    </div>
+    <div class="fix-cost mono">
+      <strong>$2,500–$5,000 per person capex (est.)</strong>
+      <span>4–7 yrs</span>
+    </div>
+  </div>
+  <div class="tag-list fix-tags">
+<span class="hazard-tag" data-htag="pfoa">PFOA (PFAS)</span><span class="hazard-tag" data-htag="pfos">PFOS (PFAS)</span><span class="hazard-tag" data-htag="pfhxs">PFHxS (PFAS)</span><span class="hazard-tag" data-htag="nitrate">Nitrate (as N)</span><span class="hazard-tag" data-htag="arsenic">Arsenic</span><span class="hazard-tag" data-htag="radium">Combined Radium (226 + 228)</span><span class="hazard-tag" data-htag="gross_alpha">Gross Alpha Particle Activity</span><span class="hazard-tag" data-htag="manganese">Manganese</span><span class="hazard-tag" data-htag="tthm">Total Trihalomethanes (TTHM)</span><span class="hazard-tag" data-htag="haa5">Haloacetic Acids (HAA5)</span></div>
+  <p class="fix-tradeoffs"><strong>Tradeoffs:</strong> Broad-spectrum removal of nearly all dissolved contaminants, but energy-intensive and rejects 15–25% of inflow as concentrated brine that inland utilities must dispose of carefully.</p>
+  <div class="proof-src"><a class="src-link" href="https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div>
+</article>
+<article class="card fix-card" id="fix-source_protection" data-fix-id="source_protection" data-scale="source" data-hazards="nitrate">
+  <div class="fix-head">
+    <div>
+      <span class="pill pill-scale scale-source">source</span>
+      <h3 class="fix-name">Watershed, recharge &amp; source protection</h3>
+    </div>
+    <div class="fix-cost mono">
+      <strong>$50–$300 per person over 10 yrs (est.)</strong>
+      <span>5–15 yrs</span>
+    </div>
+  </div>
+  <div class="tag-list fix-tags">
+<span class="hazard-tag" data-htag="nitrate">Nitrate (as N)</span></div>
+  <p class="fix-tradeoffs"><strong>Tradeoffs:</strong> Cuts upstream pollution before treatment is needed, but takes years to decades to improve deep aquifers and requires multi-agency coordination.</p>
+  <div class="proof-src"><a class="src-link" href="https://www.epa.gov/sourcewaterprotection" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div>
+</article>
+<article class="card fix-card" id="fix-pou_reverse_osmosis" data-fix-id="pou_reverse_osmosis" data-scale="home" data-hazards="lead,copper,pfoa,pfos,pfhxs,manganese,arsenic,radium,gross_alpha,nitrate,tthm,haa5">
+  <div class="fix-head">
+    <div>
+      <span class="pill pill-scale scale-home">home (POU)</span>
+      <h3 class="fix-name">Under-sink Reverse Osmosis (NSF/ANSI 58)</h3>
+    </div>
+    <div class="fix-cost mono">
+      <strong>$300–$800 per home upfront (+$100–$200/yr)</strong>
+      <span>&lt;1 yr</span>
+    </div>
+  </div>
+  <div class="tag-list fix-tags">
+<span class="hazard-tag" data-htag="lead">Lead</span><span class="hazard-tag" data-htag="copper">Copper</span><span class="hazard-tag" data-htag="pfoa">PFOA (PFAS)</span><span class="hazard-tag" data-htag="pfos">PFOS (PFAS)</span><span class="hazard-tag" data-htag="pfhxs">PFHxS (PFAS)</span><span class="hazard-tag" data-htag="manganese">Manganese</span><span class="hazard-tag" data-htag="arsenic">Arsenic</span><span class="hazard-tag" data-htag="radium">Combined Radium (226 + 228)</span><span class="hazard-tag" data-htag="gross_alpha">Gross Alpha Particle Activity</span><span class="hazard-tag" data-htag="nitrate">Nitrate (as N)</span><span class="hazard-tag" data-htag="tthm">Total Trihalomethanes (TTHM)</span><span class="hazard-tag" data-htag="haa5">Haloacetic Acids (HAA5)</span></div>
+  <p class="fix-tradeoffs"><strong>Tradeoffs:</strong> Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water.</p>
+  <div class="proof-src"><a class="src-link" href="https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div>
+</article>
+<article class="card fix-card" id="fix-pou_nsf53_carbon" data-fix-id="pou_nsf53_carbon" data-scale="home" data-hazards="lead,pfoa,pfos,pfhxs,tthm,haa5">
+  <div class="fix-head">
+    <div>
+      <span class="pill pill-scale scale-home">home (POU)</span>
+      <h3 class="fix-name">Certified carbon filter (NSF/ANSI 53)</h3>
+    </div>
+    <div class="fix-cost mono">
+      <strong>$50–$250 per home upfront (+$60–$150/yr)</strong>
+      <span>&lt;1 yr</span>
+    </div>
+  </div>
+  <div class="tag-list fix-tags">
+<span class="hazard-tag" data-htag="lead">Lead</span><span class="hazard-tag" data-htag="pfoa">PFOA (PFAS)</span><span class="hazard-tag" data-htag="pfos">PFOS (PFAS)</span><span class="hazard-tag" data-htag="pfhxs">PFHxS (PFAS)</span><span class="hazard-tag" data-htag="tthm">Total Trihalomethanes (TTHM)</span><span class="hazard-tag" data-htag="haa5">Haloacetic Acids (HAA5)</span></div>
+  <p class="fix-tradeoffs"><strong>Tradeoffs:</strong> Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.</p>
+  <div class="proof-src"><a class="src-link" href="https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div>
+</article>
+</div>
+<p class="empty-msg" id="fx-empty" hidden>No fixes match that scale and hazard combination.</p>
+</section>
+<section id="view-governance" class="view-panel" data-view="governance" hidden>
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2 class="section-h2" style="margin:0">Capital Funding Reality Check ($195M/yr Pipe &amp; Plant Need)</h2>
+      <p class="card-desc">Three guardrails keep the math honest: <strong>1)</strong> watershed money never hides pipe/plant gaps, <strong>2)</strong> repayable loans are not grants, <strong>3)</strong> finite one-time pots are not permanent annual capacity.</p>
+    </div>
+  </div>
+  <p class="small muted" style="margin:0 0 0.85rem">EPA 20-year pipe &amp; plant need averages <strong>$195M/yr</strong>. Recurring state grant and SRF loan capacities have not been cataloged yet in <code>data/governance.toml</code> — left blank rather than assumed $0.</p>
+  <div class="quarantine-grid">
+    <div class="quarantine-box">
+      <div class="q-tag">Kept separate · Does NOT count against $3.9B pipes/plants</div>
+      <div class="q-val mono">Not yet cataloged</div>
+      <div class="q-title">Recurring Watershed &amp; Source Protection</div>
+      <p class="small muted">Dedicated watershed, aquifer, and source-protection programs — kept separate from municipal treatment plants and distribution pipes.</p>
+    </div>
+    <div class="quarantine-box">
+      <div class="q-tag">Kept separate · Temporary or geography-restricted</div>
+      <div class="q-val mono">Not yet cataloged</div>
+      <div class="q-title">Finite One-Time Infrastructure Pots</div>
+      <p class="small muted">Temporary federal IIJA grants, one-time state appropriations, or legal settlements that cannot be counted as permanent annual funding.</p>
+    </div>
+  </div>
+</div>
+<div class="section-head"><h2 class="section-h2">Structural Seams (Where Water Problems Fall Through)</h2><p class="card-desc">Every seam is anchored to real Vermont cities, concrete statutory/funding levers, and global best-in-class comparisons.</p></div>
+<div class="seam-grid">
+<article class="card seam-card"><div class="seam-top"><span class="seam-num mono">01</span><h3 class="seam-title">Federal legal floor allows tap levels above EPA&#39;s own health goals</h3></div>
+<div class="tag-list seam-bodies"><span class="pill pill-neutral">Vermont Drinking Water Primacy Agency</span><span class="pill pill-neutral">Vermont Local Public Water Systems</span></div>
+<div class="seam-row seam-drop"><strong>What drops through:</strong> A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.</div>
+<div class="seam-row seam-lever"><strong>Concrete Vermont lever:</strong> Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Vermont statutes).</div>
+<div class="seam-row seam-bench"><strong>Global benchmark contrast:</strong> The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.</div>
+<div class="seam-foot"><div class="tag-list"><span class="hazard-tag">Lead</span><span class="hazard-tag">PFOA (PFAS)</span><span class="hazard-tag">Arsenic</span><span class="hazard-tag">Manganese</span></div><a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div></article>
+</div>
+<div class="card">
+<div class="card-head"><div><h2 class="section-h2" style="margin:0">Who Owns What: Vermont vs. Global Benchmarks</h2><p class="card-desc">Compare split authority across Vermont agencies and 377 community utilities against unified global water authorities.</p></div>
+<div class="jur-pills"><span class="pill pill-fail">Vermont: <span class="mono">2</span></span><span class="pill pill-pass">Israel: <span class="mono">2</span></span><span class="pill pill-pass">Singapore: <span class="mono">1</span></span><span class="pill pill-pass">Netherlands: <span class="mono">2</span></span><span class="pill pill-pass">Denmark: <span class="mono">1</span></span></div></div>
+<div class="toolbar" id="gov-body-toolbar"><div class="filter-group"><button class="chip active" data-gov-jur="all">All <span class="mono">8</span></button><button class="chip" data-gov-jur="vermont">Vermont <span class="mono">2</span></button><button class="chip" data-gov-jur="israel">Israel <span class="mono">2</span></button><button class="chip" data-gov-jur="singapore">Singapore <span class="mono">1</span></button><button class="chip" data-gov-jur="netherlands">Netherlands <span class="mono">2</span></button><button class="chip" data-gov-jur="denmark">Denmark <span class="mono">1</span></button></div></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Jurisdiction</th><th>Body</th><th>Role</th><th>Legally owns</th><th>Cannot do / seam</th></tr></thead><tbody>
+<tr data-gov-body-row data-jur="vermont"><td><span class="pill pill-neutral">Vermont</span></td><td><strong>Vermont Drinking Water Primacy Agency</strong><div class="small"><a class="src-link" href="https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div></td><td><span class="mono small">regulator</span></td><td class="small">Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Vermont agency scope).</td><td class="small">Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Vermont statutory limits).</td></tr>
+<tr data-gov-body-row data-jur="vermont"><td><span class="pill pill-neutral">Vermont</span></td><td><strong>Vermont Local Public Water Systems</strong><div class="small"><a class="src-link" href="https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div></td><td><span class="mono small">operator</span></td><td class="small">Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.</td><td class="small">Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping.</td></tr>
+<tr data-gov-body-row data-jur="israel"><td><span class="pill pill-pass">Israel</span></td><td><strong>Israel Water Authority</strong><div class="small"><a class="src-link" href="https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf" target="_blank" rel="noopener noreferrer">documents1.worldbank.org &#8599;</a></div></td><td><span class="mono small">regulator</span></td><td class="small">Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.</td><td class="small">Relies on coastal Mediterranean desalination access that landlocked states do not share.</td></tr>
+<tr data-gov-body-row data-jur="israel"><td><span class="pill pill-pass">Israel</span></td><td><strong>Mekorot (Israel National Water Company)</strong><div class="small"><a class="src-link" href="https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf" target="_blank" rel="noopener noreferrer">library.mevaker.gov.il &#8599;</a></div></td><td><span class="mono small">operator</span></td><td class="small">National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations.</td><td class="small">Operates bulk supply rather than local household service lines.</td></tr>
+<tr data-gov-body-row data-jur="singapore"><td><span class="pill pill-pass">Singapore</span></td><td><strong>PUB, Singapore&#39;s National Water Agency</strong><div class="small"><a class="src-link" href="https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf" target="_blank" rel="noopener noreferrer">pub.gov.sg &#8599;</a></div></td><td><span class="mono small">operator</span></td><td class="small">Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.</td><td class="small">Operates in a dense island city-state with sea outfall for brine.</td></tr>
+<tr data-gov-body-row data-jur="netherlands"><td><span class="pill pill-pass">Netherlands</span></td><td><strong>10 Dutch Public Regional Drinking Water Companies (Vewin)</strong><div class="small"><a class="src-link" href="https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf" target="_blank" rel="noopener noreferrer">vewin.nl &#8599;</a></div></td><td><span class="mono small">operator</span></td><td class="small">Ten publicly owned regional utilities (consolidated from &gt;200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs.</td><td class="small">Do not directly regulate upstream farm runoff or industrial PFAS discharges.</td></tr>
+<tr data-gov-body-row data-jur="netherlands"><td><span class="pill pill-pass">Netherlands</span></td><td><strong>Human Environment and Transport Inspectorate (ILT, Netherlands)</strong><div class="small"><a class="src-link" href="https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025" target="_blank" rel="noopener noreferrer">ilent.nl &#8599;</a></div></td><td><span class="mono small">regulator</span></td><td class="small">National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities.</td><td class="small">Cannot directly remediate indoor private plumbing or transboundary river inflows.</td></tr>
+<tr data-gov-body-row data-jur="denmark"><td><span class="pill pill-pass">Denmark</span></td><td><strong>Danish Waterworks &amp; National Groundwater Framework (DANVA / GEUS)</strong><div class="small"><a class="src-link" href="https://www.danva.dk/vandital" target="_blank" rel="noopener noreferrer">danva.dk &#8599;</a></div></td><td><span class="mono small">operator</span></td><td class="small">Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a &gt;10% water-loss penalty tax.</td><td class="small">Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate.</td></tr>
+</tbody></table></div></div>
+<div class="card">
+<div class="card-head"><div><h2 class="section-h2" style="margin:0">All Funding Streams (1)</h2><p class="card-desc">Filter by scope or click any row for eligible fixes, accounting notes, and primary reports.</p></div></div>
+<div class="toolbar" id="gov-stream-toolbar">
+  <div class="filter-group">
+    <button class="chip active" data-fs-scope="all">All scopes</button>
+    <button class="chip" data-fs-scope="infrastructure">Pipes &amp; plants</button>
+    <button class="chip" data-fs-scope="watershed">Watershed &amp; source</button>
+    <button class="chip" data-fs-scope="home_private">Home / private well</button>
+  </div>
+</div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Stream</th><th>Scope</th><th>Mechanism</th><th class="num">Scale</th><th>Key bottleneck</th></tr></thead><tbody>
+<tr class="expand-row" data-fs-row="local_utility_rates" data-scope="infrastructure" tabindex="0" aria-expanded="false"><td><span class="chev" aria-hidden="true">&#9656;</span><strong>Vermont Local Water Rates &amp; Municipal Bonds (Placeholder)</strong><div class="small muted" style="padding-left:1.1rem">Vermont Local Public Water Systems</div></td><td><span class="pill pill-neutral">pipes &amp; plants</span></td><td><span class="pill pill-neutral">local rates / out-of-pocket</span> <span class="src-tag">recurring</span></td><td class="num mono">residual (no statewide total)</td><td class="small">Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Vermont&#39;s real DWSRF, CWSRF, and state grant annual capacities.</td></tr>
+<tr class="detail-row" data-fs-detail="local_utility_rates" hidden><td colspan="5"><div class="detail-box"><div class="closure-row"><span class="closure-label">Eligible fixes</span><div class="tag-list"><span class="hazard-tag">Full lead service line replacement</span><span class="hazard-tag">Corrosion control treatment (orthophosphate / pH)</span><span class="hazard-tag">Granular Activated Carbon (GAC) plant</span><span class="hazard-tag">Anion exchange treatment</span><span class="hazard-tag">Radium removal (HMO media or cation softening)</span><span class="hazard-tag">Oxidation and biological/gravity filtration</span><span class="hazard-tag">Centralized Reverse Osmosis (RO) plant</span><span class="hazard-tag">Watershed, recharge &amp; source protection</span></div></div><div class="proof-src"><a class="src-link" href="https://www.epa.gov/dwsrf" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div></div></td></tr>
+</tbody></table></div></div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/governance.toml</code>) via <code>cargo run -- site</code>.</div>
+      <div class="muted">Every number carries a range, year, confidence level, and primary source link. Gaps are left unmeasured rather than guessed.</div>
+    </div>
+  </footer>
+</body>
+</html>

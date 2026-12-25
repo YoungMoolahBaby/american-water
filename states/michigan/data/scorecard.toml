@@ -87,13 +87,13 @@ value = 0
 from = "michigan"
 why = "Michigan Lead and Copper Rule mandates 100% replacement of all lead and galvanized-requiring-replacement service lines."
 [metric.state]
-value = 294000
-low = 294000
-high = 294000
-year = 2024
-conf = "medium"
-source = "https://www.epa.gov/ground-water-and-drinking-water/seventh-drinking-water-infrastructure-needs-survey-and-assessment"
-note = "EPA's updated 7th DWINSA projection estimates ~294,000 lead and galvanized service lines requiring replacement in Michigan (utilities are still resolving unknown-material lines from October 2024 LCRR inventories)."
+value = 294388
+low = 294388
+high = 294388
+year = 2025
+conf = "high"
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+note = "EPA September 2025 Updated 7th DWINSA Service Line Projections: 230,346 projected lead + 64,042 galvanized requiring replacement (GRR) = 294,388 lines out of 2,641,715 total projected service lines."
 
 [[metric]]
 id = "pfas"
@@ -258,8 +258,13 @@ value = 97
 from = "denmark"
 why = "Denmark's 97 L/person/day cold-climate household benchmark (vs. 123 L in the Netherlands and 141 L in Singapore)."
 [metric.state]
-note = "Not yet verified from a recent statewide residential GPCD report (USGS / EGLE)."
-source = "https://www.michigan.gov/egle"
+value = 248
+low = 248
+high = 248
+year = 2015
+conf = "medium"
+source = "https://doi.org/10.5066/F7TB15V5"
+note = "USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 65.6 gallons/person/day (248 L/day). Marked medium confidence because 2015 is the latest uniform national USGS state series."
 [metric.benchmarks.singapore]
 value = 141
 low = 141
@@ -384,12 +389,12 @@ theme = "Running the system"
 name = "Drinking water and wastewater work needed over 20 years"
 unit = "$ bn"
 better = "lower"
-note = "Sum of EPA's 7th Drinking Water Infrastructure Needs Survey ($16.25B drinking water, including ~$11.7B pipes and >$2.2B treatment) and 2022 Clean Watersheds Needs Survey ($6.0B clean water) = ~$22.25B (~$1.11B/yr). Left without a target because it is an infrastructure inventory."
+note = "Sum of EPA's 7th Drinking Water Infrastructure Needs Survey ($16.258B drinking water, Jan 2021 dollars) and EPA's 2022 Clean Watersheds Needs Survey Report to Congress Table 2 ($15.072B clean water, Jan 2022 dollars) = $31.330B (~$1.57B/yr). Left without a target because it is an infrastructure inventory."
 [metric.state]
-value = 22.3
-low = 22.2
-high = 22.3
+value = 31.3
+low = 31.3
+high = 31.3
 year = 2022
-conf = "medium"
-source = "https://www.epa.gov/system/files/documents/2023-09/Seventh%20DWINSA_September2023_Final.pdf"
-note = "EPA 7th DWINSA drinking-water need for Michigan is $16.25B ($5.36B large CWS, $6.57B medium CWS, $2.81B small CWS, $1.51B NPNCWS in Jan 2021 dollars) plus $6.0B in EPA's 2022 CWNS (https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf)."
+conf = "high"
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"
+note = "Exact sum of EPA 7th DWINSA drinking-water need ($16,258M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($15,072M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf)."

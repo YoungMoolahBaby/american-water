@@ -14,7 +14,7 @@ use crate::governance::{
     format_millions_range, format_stream_amount, FundingCadence, FundingMechanism, FundingScope,
     Governance,
 };
-use crate::profile::{ClimateProfile, Profile};
+use crate::profile::{ClimateProfile, Profile, PyramidTier};
 use crate::regional::{
     EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional,
 };
@@ -34,7 +34,7 @@ pub struct SiteBundle {
     pub app_js: String,
 }
 
-/// Entry in the multi-state switcher bar rendered when sibling state packs exist.
+/// Entry in the multi-state switcher rendered when sibling state packs exist.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SiteStateLink {
     pub id: String,
@@ -42,20 +42,69 @@ pub struct SiteStateLink {
     pub short_name: String,
     pub href: String,
     pub active: bool,
+    pub tier: PyramidTier,
+}
+
+/// Summary row for the 48-state National Pyramid Directory (`site/states.html`).
+#[derive(Debug, Clone)]
+pub struct StateDirectoryRow {
+    pub id: String,
+    pub name: String,
+    pub short_name: String,
+    pub href: String,
+    pub tier: PyramidTier,
+    pub climate: ClimateProfile,
+    pub funding_need_bn: Option<f64>,
+    pub lead_lines: Option<f64>,
+    pub water_systems: Option<f64>,
+    pub private_well_people: Option<f64>,
+    pub home_use_l: Option<f64>,
+    pub cities_count: usize,
+    pub measured_count: usize,
+    pub total_metrics: usize,
+}
+
+/// Compute a state's live Pyramid Tier directly from its validated data layers.
+pub fn compute_pyramid_tier(
+    profile: &Profile,
+    cities: &[CityReport],
+    governance: &Governance,
+    blueprint: Option<&Blueprint>,
+) -> PyramidTier {
+    if blueprint.is_some() || profile.has_wasm_sandbox {
+        return PyramidTier::L4Blueprint;
+    }
+    if !cities.is_empty() {
+        return PyramidTier::L3MetroTaps;
+    }
+    let has_custom_agency = governance
+        .body
+        .iter()
+        .any(|b| b.is_state(profile) && b.id != "state_primacy_agency" && b.id != "local_utilities");
+    let has_grant_or_loan = governance
+        .funding_stream
+        .iter()
+        .any(|s| s.mechanism != FundingMechanism::Rates);
+    if has_custom_agency || has_grant_or_loan || governance.seam.len() > 1 {
+        return PyramidTier::L2StateRules;
+    }
+    PyramidTier::L1Baseline
 }
 
 /// Build relative state-switcher links for a unified multi-state site where the
-/// root state lives at `site/index.html` and each child state lives at `site/<id>/index.html`.
+/// root state lives at `site/index.html`, the directory at `site/states.html`,
+/// and each child state at `site/<id>/index.html`.
 pub fn state_links_for(
     root_profile: &Profile,
-    child_profiles: &[&Profile],
+    root_tier: PyramidTier,
+    child_states: &[(&Profile, PyramidTier)],
     active_id: &str,
 ) -> Vec<SiteStateLink> {
-    if child_profiles.is_empty() {
+    if child_states.is_empty() {
         return Vec::new();
     }
-    let at_root = active_id == root_profile.id;
-    let mut links = Vec::with_capacity(1 + child_profiles.len());
+    let at_root = active_id == root_profile.id || active_id == "__directory__";
+    let mut links = Vec::with_capacity(1 + child_states.len());
     links.push(SiteStateLink {
         id: root_profile.id.clone(),
         name: root_profile.name.clone(),
@@ -65,9 +114,10 @@ pub fn state_links_for(
         } else {
             "../index.html".into()
         },
-        active: at_root,
+        active: active_id == root_profile.id,
+        tier: root_tier,
     });
-    for child in child_profiles {
+    for (child, tier) in child_states {
         let is_active = active_id == child.id;
         let href = if is_active {
             "index.html".into()
@@ -82,9 +132,120 @@ pub fn state_links_for(
             short_name: child.short_name.clone(),
             href,
             active: is_active,
+            tier: *tier,
         });
     }
     links
+}
+
+fn render_pyramid_topbar(
+    states: &[SiteStateLink],
+    directory_href: &str,
+    directory_active: bool,
+    current_tier: Option<PyramidTier>,
+) -> String {
+    if states.len() <= 1 {
+        return String::new();
+    }
+    let mut deep: Vec<&SiteStateLink> = states
+        .iter()
+        .filter(|s| s.tier.level() >= PyramidTier::L3MetroTaps.level())
+        .collect();
+    deep.sort_by(|a, b| b.tier.cmp(&a.tier).then_with(|| a.name.cmp(&b.name)));
+
+    let mut baseline: Vec<&SiteStateLink> = states
+        .iter()
+        .filter(|s| s.tier.level() < PyramidTier::L3MetroTaps.level())
+        .collect();
+    baseline.sort_by(|a, b| a.name.cmp(&b.name));
+
+    let dir_active_cls = if directory_active { " active" } else { "" };
+    let dir_aria = if directory_active {
+        " aria-current=\"page\""
+    } else {
+        ""
+    };
+
+    let mut out = String::new();
+    let _ = write!(
+        out,
+        "    <div class=\"state-bar\">\n      <div class=\"container state-bar-inner\">\n        <div class=\"state-bar-left\">\n          <a class=\"dir-link{dir_active_cls}\" href=\"{}\"{dir_aria}><span class=\"pyr-tri\" aria-hidden=\"true\">&#9650;</span> All {} States</a>\n          <label class=\"sr-only\" for=\"state-jump\">Jump to state</label>\n          <select id=\"state-jump\" class=\"state-select\" aria-label=\"Switch state\">\n",
+        esc(directory_href),
+        states.len(),
+    );
+    if directory_active {
+        out.push_str("            <option value=\"\" selected>Jump to a state&hellip;</option>\n");
+    }
+    if !deep.is_empty() {
+        out.push_str("            <optgroup label=\"Deep Focus States (L3–L4)\">\n");
+        for st in &deep {
+            let sel = if st.active { " selected" } else { "" };
+            let _ = writeln!(
+                out,
+                "              <option value=\"{}\"{sel}>{} · {} [{}]</option>",
+                esc(&st.href),
+                esc(&st.short_name),
+                esc(&st.name),
+                st.tier.code(),
+            );
+        }
+        out.push_str("            </optgroup>\n");
+    }
+    if !baseline.is_empty() {
+        let label = if deep.is_empty() {
+            format!("All {} States (A–Z)", baseline.len())
+        } else {
+            format!("Federal Baseline States (L1–L2, {} A–Z)", baseline.len())
+        };
+        let _ = writeln!(out, "            <optgroup label=\"{}\">", esc(&label));
+        for st in &baseline {
+            let sel = if st.active { " selected" } else { "" };
+            let _ = writeln!(
+                out,
+                "              <option value=\"{}\"{sel}>{} · {} [{}]</option>",
+                esc(&st.href),
+                esc(&st.short_name),
+                esc(&st.name),
+                st.tier.code(),
+            );
+        }
+        out.push_str("            </optgroup>\n");
+    }
+    out.push_str("          </select>\n        </div>\n");
+
+    if let Some(tier) = current_tier {
+        let _ = writeln!(
+            out,
+            "        <div class=\"pyramid-steps\" title=\"Pyramid depth: {}\" aria-label=\"State pyramid depth: {}\">",
+            esc(tier.title()),
+            esc(tier.title()),
+        );
+        for step in [
+            PyramidTier::L1Baseline,
+            PyramidTier::L2StateRules,
+            PyramidTier::L3MetroTaps,
+            PyramidTier::L4Blueprint,
+        ] {
+            let cls = if step == tier {
+                "pstep current"
+            } else if step.level() < tier.level() {
+                "pstep done"
+            } else {
+                "pstep upcoming"
+            };
+            let _ = write!(
+                out,
+                "          <span class=\"{cls}\"><span class=\"mono\">{}</span> {}</span>",
+                step.code(),
+                step.short_label(),
+            );
+        }
+        out.push_str("\n        </div>\n");
+    } else {
+        out.push_str("        <div class=\"pyramid-steps\" aria-label=\"Pyramid build order\"><span class=\"pstep done\"><span class=\"mono\">L1</span> Baseline</span><span class=\"pstep done\"><span class=\"mono\">L2</span> State Rules</span><span class=\"pstep done\"><span class=\"mono\">L3</span> City Taps</span><span class=\"pstep current\"><span class=\"mono\">L4</span> Blueprint</span></div>\n");
+    }
+    out.push_str("      </div>\n    </div>\n");
+    out
 }
 
 fn esc(s: &str) -> String {
@@ -269,7 +430,6 @@ fn render_scorecard_section(
             .find(|m| m.id == id)
             .and_then(|m| m.state.value.map(|v| with_unit(v, &m.unit)))
     };
-    let metric_val = |id: &str| -> String { metric_opt(id).unwrap_or_else(|| "—".into()) };
 
     let funding = governance.funding_summary(scorecard);
     let annual_need = funding
@@ -321,7 +481,42 @@ fn render_scorecard_section(
 
     // Executive strip: 4 dense reality cards (adapting honestly to measured metrics & climate)
     let pct = |n: usize| -> f64 { (n as f64) * 100.0 / (n_total.max(1) as f64) };
-    let (gap_label, gap_big, gap_sub, gap_foot) = if let Some(lead) = metric_opt("lead_lines") {
+    let (gap_label, gap_big, gap_sub, gap_foot) = if profile.climate == ClimateProfile::Arid {
+        if let Some(home) = metric_opt("home_use") {
+            let mut parts = Vec::new();
+            if let Some(t) = scorecard
+                .metric
+                .iter()
+                .find(|m| m.id == "home_use")
+                .and_then(|m| m.target.as_ref())
+            {
+                parts.push(format!(
+                    "vs. {} ({})",
+                    esc(&with_unit(t.value, "L")),
+                    esc(&scorecard.benchmark_name_for(&t.from, profile))
+                ));
+            }
+            if let Some(lead) = metric_opt("lead_lines") {
+                parts.push(format!("{} lead/GRR lines", esc(&lead.replace(" lines", ""))));
+            }
+            if let Some(wells) = metric_opt("private_well_people") {
+                parts.push(format!("{} on private wells", esc(&wells)));
+            }
+            (
+                "The real gap: arid demand &amp; supply",
+                esc(&home.replace(" L", "")),
+                "L/day at home",
+                parts.join(" · "),
+            )
+        } else {
+            (
+                "The real gap: arid demand &amp; supply",
+                "—".into(),
+                "not yet measured",
+                "Add sourced statewide readings in data/scorecard.toml".into(),
+            )
+        }
+    } else if let Some(lead) = metric_opt("lead_lines") {
         let mut parts = Vec::new();
         if let Some(pfas) = metric_opt("pfas") {
             parts.push(format!("{} on PFAS-exceeding systems", esc(&pfas)));
@@ -332,43 +527,15 @@ fn render_scorecard_section(
         if let Some(wells) = metric_opt("private_well_people") {
             parts.push(format!("{} on private wells", esc(&wells)));
         }
-        let foot = if parts.is_empty() {
-            "Statewide PFAS and private-well counts not yet entered".into()
-        } else {
-            parts.join(" · ")
-        };
+        if parts.is_empty() {
+            parts.push("Statewide PFAS and private-well counts not yet entered".into());
+        }
         (
             "The real gap: safe tap water",
             esc(&lead.replace(" lines", "")),
             "lead lines",
-            foot,
+            parts.join(" · "),
         )
-    } else if profile.climate == ClimateProfile::Arid {
-        if let Some(home) = metric_opt("home_use") {
-            let home_target = scorecard
-                .metric
-                .iter()
-                .find(|m| m.id == "home_use")
-                .and_then(|m| m.target.as_ref())
-                .map(|t| format!("vs. {} ({})", with_unit(t.value, "L"), scorecard.benchmark_name_for(&t.from, profile)))
-                .unwrap_or_else(|| "per person per day".into());
-            (
-                "The real gap: arid demand &amp; supply",
-                esc(&home.replace(" L", "")),
-                "L/day at home",
-                format!(
-                    "{} · Colorado River &amp; groundwater pressure",
-                    esc(&home_target)
-                ),
-            )
-        } else {
-            (
-                "The real gap: safe tap & supply",
-                "—".into(),
-                "not yet measured",
-                "Add sourced statewide readings in data/scorecard.toml".into(),
-            )
-        }
     } else {
         (
             "The real gap: safe tap water",
@@ -381,23 +548,36 @@ fn render_scorecard_section(
     let systems_count = metric_opt("water_systems")
         .map(|s| s.replace(" systems", "").replace(" system", ""))
         .unwrap_or_else(|| "—".into());
-    let gov_foot = match &scale_ratio {
-        Some(ratio) => format!(
-            "{} separate public systems — small metro cities pay up to <strong>{}</strong> more/resident",
-            esc(&systems_count),
-            esc(ratio)
-        ),
-        None => {
-            if let Some(ul) = &profile.utilities_label {
-                format!(
-                    "{} separate public systems (including {})",
-                    esc(&systems_count),
-                    esc(ul)
-                )
-            } else {
-                format!("{} separate public systems", esc(&systems_count))
+    let (gov_big, gov_sub, gov_foot) = if let Some(agencies) = metric_opt("state_agencies") {
+        let foot = match &scale_ratio {
+            Some(ratio) => format!(
+                "{} separate public systems — small metro cities pay up to <strong>{}</strong> more/resident",
+                esc(&systems_count),
+                esc(ratio)
+            ),
+            None => {
+                if let Some(ul) = &profile.utilities_label {
+                    format!(
+                        "{} separate public systems (including {})",
+                        esc(&systems_count),
+                        esc(ul)
+                    )
+                } else {
+                    format!("{} separate public systems", esc(&systems_count))
+                }
             }
-        }
+        };
+        (esc(&agencies), "vs. 1 globally", foot)
+    } else {
+        let foot = if let Some(ul) = &profile.utilities_label {
+            format!(
+                "{} (EPA SDWIS) · state agency split mapped at L2",
+                esc(ul)
+            )
+        } else {
+            "Active systems (EPA SDWIS) · state agency split mapped at L2".into()
+        };
+        (esc(&systems_count), "public systems", foot)
     };
 
     let cap_foot = if funding.has_recurring_infra_grants {
@@ -433,7 +613,7 @@ fn render_scorecard_section(
   </article>
   <article class="kpi-card">
     <div class="kpi-label">Fragmented governance</div>
-    <div class="kpi-big mono">{} <span class="kpi-sub">vs. 1 globally</span></div>
+    <div class="kpi-big mono">{gov_big} <span class="kpi-sub">{gov_sub}</span></div>
     <div class="kpi-foot">{gov_foot}</div>
   </article>
   <article class="kpi-card">
@@ -447,7 +627,6 @@ fn render_scorecard_section(
         pct(n_behind),
         pct(n_unmeas),
         pct(n_notarget),
-        esc(&metric_val("state_agencies")),
         esc(&annual_need),
     );
 
@@ -3197,6 +3376,7 @@ pub fn build_site_for(
     blueprint: Option<&Blueprint>,
     profile: &Profile,
 ) -> SiteBundle {
+    let tier = compute_pyramid_tier(profile, cities, governance, blueprint);
     build_site_with_states(
         scorecard,
         standards,
@@ -3212,6 +3392,9 @@ pub fn build_site_for(
         blueprint,
         profile,
         &[],
+        tier,
+        "",
+        "states.html",
     )
 }
 
@@ -3231,6 +3414,9 @@ pub fn build_site_with_states(
     blueprint: Option<&Blueprint>,
     profile: &Profile,
     states: &[SiteStateLink],
+    tier: PyramidTier,
+    asset_prefix: &str,
+    directory_href: &str,
 ) -> SiteBundle {
     let mut html = String::new();
     let _ = write!(
@@ -3242,8 +3428,8 @@ pub fn build_site_with_states(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{}</title>
   <meta name="description" content="{}">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="{asset_prefix}style.css">
+  <script src="{asset_prefix}app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -3251,46 +3437,39 @@ pub fn build_site_with_states(
         esc(&profile.site_title()),
         esc(&profile.site_description()),
     );
-    if states.len() > 1 {
-        html.push_str(
-            "    <div class=\"state-bar\">\n      <div class=\"container state-bar-inner\">\n        <span class=\"state-bar-label\">States</span>\n        <nav class=\"state-switcher\" aria-label=\"Switch state\">\n",
-        );
-        for st in states {
-            let active_cls = if st.active { " active" } else { "" };
-            let aria_cur = if st.active { " aria-current=\"page\"" } else { "" };
-            let _ = writeln!(
-                html,
-                "          <a class=\"state-pill{active_cls}\" href=\"{}\"{aria_cur}><span class=\"mono state-code\">{}</span> {}</a>",
-                esc(&st.href),
-                esc(&st.short_name),
-                esc(&st.name),
-            );
-        }
-        html.push_str("        </nav>\n      </div>\n    </div>\n");
-    }
+    html.push_str(&render_pyramid_topbar(
+        states,
+        directory_href,
+        false,
+        Some(tier),
+    ));
+    let city_word = if cities.len() == 1 { "city" } else { "cities" };
+    let seam_word = if governance.seam.len() == 1 { "seam" } else { "seams" };
     let _ = write!(
         html,
         r#"    <div class="container header-inner">
       <div>
-        <div class="brand">{} Water</div>
+        <div class="brand">{} Water <span class="tier-badge tier-{} mono">{}</span></div>
         <div class="tagline">{}</div>
       </div>
       <div class="meta-pills mono">
         <span>{} measures</span>
-        <span>{} cities</span>
+        <span>{} {city_word}</span>
         <span>{} hazards</span>
         <span>{} fixes</span>
-        <span>{} seams</span>
+        <span>{} {seam_word}</span>
       </div>
     </div>
     <nav class="nav-bar" aria-label="Main sections">
       <div class="container nav-inner" role="tablist">
         <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-nav="scorecard">Scorecard <span class="tab-count mono">{}</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">{} cities</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">{} {city_word}</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">{}</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">{} seams</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">{} {seam_word}</span></button>
 "#,
         esc(&profile.name),
+        tier.level(),
+        tier.code(),
         esc(&profile.tagline()),
         scorecard.metric.len(),
         cities.len(),
@@ -3377,6 +3556,221 @@ pub fn build_site_with_states(
     }
 }
 
+/// Build the unified National Pyramid Directory (`site/states.html`) ranking
+/// and comparing every tracked U.S. state from L4 Blueprint apex down to L1 federal baseline.
+pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateLink]) -> String {
+    let n_total = rows.len();
+    let count_tier = |t: PyramidTier| rows.iter().filter(|r| r.tier == t).count();
+    let n_l4 = count_tier(PyramidTier::L4Blueprint);
+    let n_l3 = count_tier(PyramidTier::L3MetroTaps);
+    let n_l2 = count_tier(PyramidTier::L2StateRules);
+    let n_l1 = count_tier(PyramidTier::L1Baseline);
+    let sw = |n: usize| if n == 1 { "state" } else { "states" };
+    let l4_word = sw(n_l4);
+    let l3_word = sw(n_l3);
+    let l2_word = sw(n_l2);
+
+    let total_need_bn: f64 = rows.iter().filter_map(|r| r.funding_need_bn).sum();
+    let total_lead: f64 = rows.iter().filter_map(|r| r.lead_lines).sum();
+    let total_systems: f64 = rows.iter().filter_map(|r| r.water_systems).sum();
+    let total_wells: f64 = rows.iter().filter_map(|r| r.private_well_people).sum();
+    let total_cities: usize = rows.iter().map(|r| r.cities_count).sum();
+
+    let mut sorted: Vec<&StateDirectoryRow> = rows.iter().collect();
+    sorted.sort_by(|a, b| b.tier.cmp(&a.tier).then_with(|| a.name.cmp(&b.name)));
+
+    let mut html = String::new();
+    let _ = write!(
+        html,
+        r#"<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U.S. Water Pyramid Directory — All {n_total} States</title>
+  <meta name="description" content="Pyramid-structured U.S. state water scorecard comparing {n_total} states from uniform EPA/USGS federal baselines (L1) up to full regional engineering blueprints (L4).">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+"#
+    );
+    html.push_str(&render_pyramid_topbar(states, "states.html", true, None));
+    let _ = write!(
+        html,
+        r#"    <div class="container header-inner">
+      <div>
+        <div class="brand">U.S. Water Scorecard Pyramid</div>
+        <div class="tagline">Diamonding the foundation from the top up — uniform federal baseline across {n_total} states, deep engineering blueprints where it counts most</div>
+      </div>
+      <div class="meta-pills mono">
+        <span>{n_total} states</span>
+        <span>{n_l4} L4 blueprint</span>
+        <span>{n_l3} L3 metro taps</span>
+        <span>{total_cities} cities checked</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" id="national-directory">
+    <div class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-label">Combined 20-yr EPA need</div>
+        <div class="kpi-big mono">${}B</div>
+        <div class="kpi-foot">Sum of EPA 7th DWINSA + 2022 CWNS across {n_total} states</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Projected lead service lines</div>
+        <div class="kpi-big mono">{}</div>
+        <div class="kpi-foot">From EPA 7th DWINSA &amp; state inventories</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Active public water systems</div>
+        <div class="kpi-big mono">{}</div>
+        <div class="kpi-foot">Fragmented utilities tracked via EPA SDWIS / state reports</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Private domestic well residents</div>
+        <div class="kpi-big mono">{}</div>
+        <div class="kpi-foot">Outside the federal Safe Drinking Water Act (USGS / state)</div>
+      </article>
+    </div>
+
+    <div class="card pyramid-card">
+      <div class="card-head">
+        <div>
+          <h2 class="section-h2" style="margin:0">The 4-Layer Pyramid Architecture</h2>
+          <p class="card-desc">Every state starts on an honest, zero-guess federal baseline (L1) and advances upward as state rules (L2), city CCR tap checks (L3), and Goodhart-gated CortenForge blueprints (L4) are diamonded. Click any pyramid tier to filter the table.</p>
+        </div>
+      </div>
+      <div class="pyramid-stack" role="group" aria-label="Filter states by pyramid tier">
+        <button type="button" class="pyr-band pyr-l4" data-dir-tier="4">
+          <span class="pyr-code mono">L4 · APEX</span>
+          <strong>Regional Blueprint &amp; Live WASM Sandbox</strong>
+          <span class="pyr-meta mono">{n_l4} {l4_word} · 10-yr capacity balance + CortenForge physics</span>
+        </button>
+        <button type="button" class="pyr-band pyr-l3" data-dir-tier="3">
+          <span class="pyr-code mono">L3 · METROS</span>
+          <strong>City CCR Tap Checks &amp; State Policy Seams</strong>
+          <span class="pyr-meta mono">{n_l3} {l3_word} · utility tap verdicts + auto-matched fix plans</span>
+        </button>
+        <button type="button" class="pyr-band pyr-l2" data-dir-tier="2">
+          <span class="pyr-code mono">L2 · STATE RULES</span>
+          <strong>State Stricter MCLs, Agencies &amp; SRF Capacity</strong>
+          <span class="pyr-meta mono">{n_l2} {l2_word} · state regulatory overrides &amp; funding stack</span>
+        </button>
+        <button type="button" class="pyr-band pyr-l1" data-dir-tier="1">
+          <span class="pyr-code mono">L1 · FOUNDATION</span>
+          <strong>National Federal Baseline (EPA DWINSA · CWNS · SDWIS · USGS)</strong>
+          <span class="pyr-meta mono">{n_l1} baseline-only ({n_total} total covered) · uniform federal tables</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar" id="dir-toolbar">
+      <div class="filter-group" role="group" aria-label="Filter by pyramid tier">
+        <button class="chip active" data-dir-tier-chip="all">All <span class="mono">{n_total}</span></button>
+        <button class="chip" data-dir-tier-chip="4">L4 Blueprint <span class="mono">{n_l4}</span></button>
+        <button class="chip" data-dir-tier-chip="3">L3 Metro Taps <span class="mono">{n_l3}</span></button>
+        <button class="chip" data-dir-tier-chip="2">L2 State Rules <span class="mono">{n_l2}</span></button>
+        <button class="chip" data-dir-tier-chip="1">L1 Baseline <span class="mono">{n_l1}</span></button>
+      </div>
+      <div class="filter-group" role="group" aria-label="Filter by climate">
+        <button class="chip active" data-dir-climate="all">All climates</button>
+        <button class="chip" data-dir-climate="arid">Arid</button>
+        <button class="chip" data-dir-climate="mixed">Mixed</button>
+        <button class="chip" data-dir-climate="water_rich">Water-rich</button>
+      </div>
+      <div class="toolbar-right">
+        <input type="search" id="dir-search" class="search-input" placeholder="Search state or code..." aria-label="Search states">
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table dir-table" id="dir-table">
+        <thead>
+          <tr>
+            <th><button type="button" class="sort-btn" data-dir-sort="name">State <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+            <th aria-sort="descending"><button type="button" class="sort-btn sort-active" data-dir-sort="tier">Pyramid Tier <span class="sort-arrow" aria-hidden="true">&#8595;</span></button></th>
+            <th>Climate</th>
+            <th class="num"><button type="button" class="sort-btn" data-dir-sort="need">20-Yr EPA Need <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+            <th class="num"><button type="button" class="sort-btn" data-dir-sort="lead">Lead Lines <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+            <th class="num"><button type="button" class="sort-btn" data-dir-sort="systems">Public Systems <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+            <th class="num"><button type="button" class="sort-btn" data-dir-sort="wells">Private Wells <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+            <th class="num"><button type="button" class="sort-btn" data-dir-sort="home">Home Use <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+            <th class="num"><button type="button" class="sort-btn" data-dir-sort="cities">Cities <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+          </tr>
+        </thead>
+        <tbody id="dir-tbody">
+"#,
+        esc(&number(total_need_bn.round())),
+        esc(&number(total_lead.round())),
+        esc(&number(total_systems.round())),
+        esc(&number(total_wells.round())),
+    );
+
+    for r in sorted {
+        let climate_key = match r.climate {
+            ClimateProfile::Arid => "arid",
+            ClimateProfile::Mixed => "mixed",
+            ClimateProfile::WaterRich => "water_rich",
+        };
+        let climate_short = match r.climate {
+            ClimateProfile::Arid => "arid",
+            ClimateProfile::Mixed => "mixed",
+            ClimateProfile::WaterRich => "water-rich",
+        };
+        let fmt_opt = |v: Option<f64>, f: fn(f64) -> String| -> (String, String) {
+            match v {
+                Some(x) => (format!("{x:.3}"), f(x)),
+                None => ("-1".into(), "<span class=\"val-na\">—</span>".into()),
+            }
+        };
+        let (need_sort, need_cell) = fmt_opt(r.funding_need_bn, |x| format!("${x:.1}B"));
+        let (lead_sort, lead_cell) = fmt_opt(r.lead_lines, |x| esc(&number(x)));
+        let (sys_sort, sys_cell) = fmt_opt(r.water_systems, |x| esc(&number(x)));
+        let (wells_sort, wells_cell) = fmt_opt(r.private_well_people, |x| esc(&number(x)));
+        let (home_sort, home_cell) = fmt_opt(r.home_use_l, |x| format!("{} L/d", esc(&number(x))));
+
+        let _ = writeln!(
+            html,
+            "          <tr data-dir-row data-tier=\"{}\" data-climate=\"{climate_key}\" data-search=\"{}\" data-sort-name=\"{}\" data-sort-tier=\"{}\" data-sort-need=\"{need_sort}\" data-sort-lead=\"{lead_sort}\" data-sort-systems=\"{sys_sort}\" data-sort-wells=\"{wells_sort}\" data-sort-home=\"{home_sort}\" data-sort-cities=\"{}\"><td><a class=\"state-row-link\" href=\"{}\"><span class=\"mono state-code-box\">{}</span> <strong>{}</strong></a></td><td><span class=\"tier-badge tier-{} mono\">{}</span> <span class=\"small muted\">{}</span></td><td><span class=\"pill pill-neutral\">{climate_short}</span></td><td class=\"num mono\">{need_cell}</td><td class=\"num mono\">{lead_cell}</td><td class=\"num mono\">{sys_cell}</td><td class=\"num mono\">{wells_cell}</td><td class=\"num mono\">{home_cell}</td><td class=\"num mono\">{}</td></tr>",
+            r.tier.level(),
+            esc(&format!("{} {} {}", r.name, r.short_name, r.id).to_lowercase()),
+            esc(&r.name.to_lowercase()),
+            r.tier.level(),
+            r.cities_count,
+            esc(&r.href),
+            esc(&r.short_name),
+            esc(&r.name),
+            r.tier.level(),
+            r.tier.code(),
+            r.tier.short_label(),
+            r.cities_count,
+        );
+    }
+
+    html.push_str(
+        r#"        </tbody>
+      </table>
+    </div>
+    <p class="empty-msg" id="dir-empty" hidden>No states match that filter.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Generated directly from validated per-state TOML packs (<code>data/</code> + <code>states/*/data/</code>) via <code>cargo run -- site</code>.</div>
+      <div class="muted">Layer 1 numbers are drawn directly from primary U.S. EPA (7th DWINSA, 2022 CWNS, SDWIS) and USGS datasets. Unverified state figures are left blank rather than guessed.</div>
+    </div>
+  </footer>
+</body>
+</html>
+"#,
+    );
+    html
+}
+
 const SITE_CSS: &str = r##"/* Minnesota Water — Editorial Data Palette */
 :root {
   --bg: #faf9f7;
@@ -3451,50 +3845,156 @@ code {
 .state-bar-inner {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding-top: 0.38rem;
-  padding-bottom: 0.38rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.42rem;
+  padding-bottom: 0.42rem;
   flex-wrap: wrap;
 }
-.state-bar-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.state-switcher {
+.state-bar-left {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.55rem;
   flex-wrap: wrap;
 }
-.state-pill {
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.dir-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  padding: 0.24rem 0.65rem;
+  border-radius: 6px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
-  color: var(--ink-2);
+  color: var(--ink);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 650;
   text-decoration: none;
   transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
-.state-pill:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.dir-link:hover { border-color: var(--accent); color: var(--accent); }
+.dir-link.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.pyr-tri { font-size: 0.68rem; color: var(--accent); }
+.dir-link.active .pyr-tri { color: #ffffff; }
+.state-select {
+  padding: 0.24rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 550;
+  cursor: pointer;
+  max-width: 250px;
 }
-.state-pill.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+.state-select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pyramid-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
 }
-.state-code {
+.pstep {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
   font-size: 0.72rem;
-  opacity: 0.8;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.pstep.done { background: var(--pass-bg); border-color: var(--pass-bd); color: var(--pass-ink); }
+.pstep.current { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.pstep.upcoming { background: transparent; border-style: dashed; color: var(--muted); opacity: 0.75; }
+.tier-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.42rem;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+.tier-4 { background: var(--accent); color: #ffffff; }
+.tier-3 { background: var(--pass-bg); color: var(--pass-ink); border: 1px solid var(--pass-bd); }
+.tier-2 { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-bd); }
+.tier-1 { background: var(--group-bg); color: var(--group-ink); border: 1px solid var(--group-bd); }
+
+/* National Pyramid Directory */
+.pyramid-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+.pyr-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0.95rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.pyr-band:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(15, 76, 129, 0.1); }
+.pyr-band.active { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pyr-l4 { width: 58%; background: #e8f1f8; border-color: #9dc0df; }
+.pyr-l3 { width: 72%; background: var(--pass-bg); border-color: var(--pass-bd); }
+.pyr-l2 { width: 86%; background: var(--warn-bg); border-color: var(--warn-bd); }
+.pyr-l1 { width: 100%; background: var(--surface-alt); border-color: var(--border-strong); }
+.pyr-code { font-size: 0.74rem; font-weight: 750; letter-spacing: 0.03em; color: var(--accent); }
+.pyr-meta { font-size: 0.76rem; color: var(--ink-2); }
+.sort-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+.sort-btn:hover, .sort-btn.sort-active { color: var(--accent); }
+.sort-arrow { margin-left: 0.15rem; opacity: 0.55; font-size: 0.78em; }
+.sort-btn.sort-active .sort-arrow { opacity: 1; }
+.state-row-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.state-row-link:hover strong { color: var(--accent); text-decoration: underline; }
+.state-code-box {
+  display: inline-block;
+  min-width: 2rem;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+}
+@media (max-width: 760px) {
+  .pyr-l4, .pyr-l3, .pyr-l2, .pyr-l1 { width: 100%; }
 }
 .header-inner {
   display: flex;
@@ -4903,9 +5403,118 @@ const SITE_JS: &str = r##"(function () {
     }
   }
 
+  const stateJump = document.getElementById("state-jump");
+  if (stateJump) {
+    stateJump.addEventListener("change", () => {
+      if (stateJump.value) {
+        window.location.href = stateJump.value;
+      }
+    });
+  }
+
+  // National Pyramid Directory (states.html) filtering & sorting
+  const dirTable = document.getElementById("dir-table");
+  if (dirTable) {
+    let dirTier = "all";
+    let dirClimate = "all";
+    const dirSearch = document.getElementById("dir-search");
+    const dirTbody = document.getElementById("dir-tbody");
+    const dirEmpty = document.getElementById("dir-empty");
+    let sortKey = "tier";
+    let sortAsc = false;
+
+    function applyDirFilter() {
+      const q = (dirSearch ? dirSearch.value : "").trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll("[data-dir-row]").forEach((row) => {
+        const okTier = dirTier === "all" || row.dataset.tier === dirTier;
+        const okClim = dirClimate === "all" || row.dataset.climate === dirClimate;
+        const okQ = !q || (row.dataset.search || "").includes(q);
+        const vis = okTier && okClim && okQ;
+        row.hidden = !vis;
+        if (vis) shown++;
+      });
+      if (dirEmpty) dirEmpty.hidden = shown > 0;
+    }
+
+    function setDirTier(t) {
+      dirTier = t;
+      document.querySelectorAll("[data-dir-tier-chip]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.dirTierChip === t);
+      });
+      document.querySelectorAll("[data-dir-tier]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.dirTier === t);
+      });
+      applyDirFilter();
+    }
+
+    document.querySelectorAll("[data-dir-tier-chip]").forEach((btn) => {
+      btn.addEventListener("click", () => setDirTier(btn.dataset.dirTierChip));
+    });
+    document.querySelectorAll("[data-dir-tier]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.dirTier;
+        setDirTier(dirTier === t ? "all" : t);
+      });
+    });
+    document.querySelectorAll("[data-dir-climate]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        dirClimate = btn.dataset.dirClimate;
+        document.querySelectorAll("[data-dir-climate]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.dirClimate === dirClimate);
+        });
+        applyDirFilter();
+      });
+    });
+    if (dirSearch) dirSearch.addEventListener("input", applyDirFilter);
+
+    const sortBtns = Array.from(document.querySelectorAll("[data-dir-sort]"));
+    sortBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.dirSort;
+        if (sortKey === key) {
+          sortAsc = !sortAsc;
+        } else {
+          sortKey = key;
+          sortAsc = key === "name";
+        }
+        sortBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("sort-active", active);
+          const th = b.closest("th");
+          if (th) {
+            if (active) th.setAttribute("aria-sort", sortAsc ? "ascending" : "descending");
+            else th.removeAttribute("aria-sort");
+          }
+          const arrow = b.querySelector(".sort-arrow");
+          if (arrow) arrow.textContent = active ? (sortAsc ? "\u2191" : "\u2193") : "\u2195";
+        });
+        const rows = Array.from(dirTbody.querySelectorAll("[data-dir-row]"));
+        rows.sort((a, b) => {
+          if (key === "name") {
+            const va = a.dataset.sortName || "";
+            const vb = b.dataset.sortName || "";
+            return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+          }
+          const attr = "sort" + key.charAt(0).toUpperCase() + key.slice(1);
+          const na = parseFloat(a.dataset[attr] || "-1");
+          const nb = parseFloat(b.dataset[attr] || "-1");
+          if (na < 0 && nb < 0) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
+          if (na < 0) return 1;
+          if (nb < 0) return -1;
+          if (na === nb) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
+          return sortAsc ? na - nb : nb - na;
+        });
+        rows.forEach((r) => dirTbody.appendChild(r));
+      });
+    });
+  }
+
   if (document.getElementById("view-sandbox")) {
     initWasmSandbox();
   }
-  routeFromHash();
+  if (panels.length > 0) {
+    routeFromHash();
+  }
 })();
 "##;

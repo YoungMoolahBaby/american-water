@@ -9,13 +9,13 @@ This page maps who legally owns each piece of Michigan's water system, where cap
 ## Capital funding reality check
 
 Three accounting rules keep this table honest:
-1. **Pipes and plants stay separate from watershed money.** Michigan's EPA-surveyed infrastructure need ($22.3B over 20 years) is strictly municipal pipes, treatment plants, and sewers; watershed and source-protection spending is listed separately so it never hides the pipe-and-plant shortfall.
+1. **Pipes and plants stay separate from watershed money.** Michigan's EPA-surveyed infrastructure need ($31.3B over 20 years) is strictly municipal pipes, treatment plants, and sewers; watershed and source-protection spending is listed separately so it never hides the pipe-and-plant shortfall.
 2. **Grants stay separate from loans.** Low-interest SRF loans save interest, but local water bills still repay 100% of the principal.
 3. **One-time pots stay separate from recurring capacity.** Finite money (temporary federal IIJA grants, one-time state appropriations, or settlements) helps today's projects but cannot be counted as permanent annual funding.
 
-| Bucket | Amount | Counts against $22.3B pipe/plant need? | Who actually pays |
+| Bucket | Amount | Counts against $31.3B pipe/plant need? | Who actually pays |
 |---|---|---|---|
-| **EPA 20-year pipe & plant need (annualized)** | **$1,115M/yr** ($22.3B / 20 yrs) | **Baseline need** | Utilities, state, federal |
+| **EPA 20-year pipe & plant need (annualized)** | **$1,565M/yr** ($31.3B / 20 yrs) | **Baseline need** | Utilities, state, federal |
 | Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
 | Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |
@@ -41,7 +41,7 @@ Three accounting rules keep this table honest:
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
 | Federal IIJA Lead Service Line Replacement Allotment (Michigan) | Michigan Department of Environment, Great Lakes, and Energy (EGLE) | pipes & plants | grant / settlement | $143.5M total (Recent single-year federal IIJA LSLR allotment cycle (excludes other FY2022–2026 cycles)) | Full lead service line replacement | Replacing ~294,000 lead and galvanized service lines at ~$10,000–$15,000/line requires roughly $3B–$4.4B — far exceeding temporary federal IIJA allotments. |
-| Michigan Local Water Rates, Municipal Bonds & EGLE SRF Loans | Michigan Local Community Water Systems (~1,385 systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Against $22.3B in 20-year EPA-surveyed infrastructure need (~$1.11B/yr), local water bills and repayable SRF loans carry most capital costs—driving severe affordability stress in older cities; exact recurring EGLE DWSRF/CWSRF annual figures will be added from EGLE's annual SRF report. |
+| Michigan Local Water Rates, Municipal Bonds & EGLE SRF Loans | Michigan Local Community Water Systems (~1,385 systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Against $31.3B in 20-year EPA-surveyed infrastructure need (~$1.57B/yr), local water bills and repayable SRF loans carry most capital costs—driving severe affordability stress in older cities; exact recurring EGLE DWSRF/CWSRF annual figures will be added from EGLE's annual SRF report. |
 
 ## Structural seams (where problems fall through)
 
@@ -124,4 +124,4 @@ Three accounting rules keep this table honest:
 
 **Michigan Local Water Rates, Municipal Bonds & EGLE SRF Loans** (`local_utility_rates`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Against $22.3B in 20-year EPA-surveyed infrastructure need (~$1.11B/yr), local water bills and repayable SRF loans carry most capital costs—driving severe affordability stress in older cities; exact recurring EGLE DWSRF/CWSRF annual figures will be added from EGLE's annual SRF report. [source](https://www.michigan.gov/egle/about/organization/finance/state-revolving-fund)
+  - Bottleneck: Against $31.3B in 20-year EPA-surveyed infrastructure need (~$1.57B/yr), local water bills and repayable SRF loans carry most capital costs—driving severe affordability stress in older cities; exact recurring EGLE DWSRF/CWSRF annual figures will be added from EGLE's annual SRF report. [source](https://www.michigan.gov/egle/about/organization/finance/state-revolving-fund)

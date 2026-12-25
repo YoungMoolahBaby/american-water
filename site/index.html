@@ -12,17 +12,72 @@
   <header class="site-header">
     <div class="state-bar">
       <div class="container state-bar-inner">
-        <span class="state-bar-label">States</span>
-        <nav class="state-switcher" aria-label="Switch state">
-          <a class="state-pill active" href="index.html" aria-current="page"><span class="mono state-code">MN</span> Minnesota</a>
-          <a class="state-pill" href="arizona/index.html"><span class="mono state-code">AZ</span> Arizona</a>
-          <a class="state-pill" href="michigan/index.html"><span class="mono state-code">MI</span> Michigan</a>
-        </nav>
+        <div class="state-bar-left">
+          <a class="dir-link" href="states.html"><span class="pyr-tri" aria-hidden="true">&#9650;</span> All 48 States</a>
+          <label class="sr-only" for="state-jump">Jump to state</label>
+          <select id="state-jump" class="state-select" aria-label="Switch state">
+            <optgroup label="Deep Focus States (L3–L4)">
+              <option value="index.html" selected>MN · Minnesota [L4]</option>
+              <option value="arizona/index.html">AZ · Arizona [L3]</option>
+              <option value="michigan/index.html">MI · Michigan [L3]</option>
+            </optgroup>
+            <optgroup label="Federal Baseline States (L1–L2, 45 A–Z)">
+              <option value="alabama/index.html">AL · Alabama [L1]</option>
+              <option value="arkansas/index.html">AR · Arkansas [L1]</option>
+              <option value="california/index.html">CA · California [L1]</option>
+              <option value="colorado/index.html">CO · Colorado [L1]</option>
+              <option value="connecticut/index.html">CT · Connecticut [L1]</option>
+              <option value="delaware/index.html">DE · Delaware [L1]</option>
+              <option value="florida/index.html">FL · Florida [L1]</option>
+              <option value="georgia/index.html">GA · Georgia [L1]</option>
+              <option value="idaho/index.html">ID · Idaho [L1]</option>
+              <option value="illinois/index.html">IL · Illinois [L1]</option>
+              <option value="indiana/index.html">IN · Indiana [L1]</option>
+              <option value="iowa/index.html">IA · Iowa [L1]</option>
+              <option value="kansas/index.html">KS · Kansas [L1]</option>
+              <option value="kentucky/index.html">KY · Kentucky [L1]</option>
+              <option value="louisiana/index.html">LA · Louisiana [L1]</option>
+              <option value="maine/index.html">ME · Maine [L1]</option>
+              <option value="maryland/index.html">MD · Maryland [L1]</option>
+              <option value="massachusetts/index.html">MA · Massachusetts [L1]</option>
+              <option value="mississippi/index.html">MS · Mississippi [L1]</option>
+              <option value="missouri/index.html">MO · Missouri [L1]</option>
+              <option value="montana/index.html">MT · Montana [L1]</option>
+              <option value="nebraska/index.html">NE · Nebraska [L1]</option>
+              <option value="nevada/index.html">NV · Nevada [L1]</option>
+              <option value="new_hampshire/index.html">NH · New Hampshire [L1]</option>
+              <option value="new_jersey/index.html">NJ · New Jersey [L1]</option>
+              <option value="new_mexico/index.html">NM · New Mexico [L1]</option>
+              <option value="new_york/index.html">NY · New York [L1]</option>
+              <option value="north_carolina/index.html">NC · North Carolina [L1]</option>
+              <option value="north_dakota/index.html">ND · North Dakota [L1]</option>
+              <option value="ohio/index.html">OH · Ohio [L1]</option>
+              <option value="oklahoma/index.html">OK · Oklahoma [L1]</option>
+              <option value="oregon/index.html">OR · Oregon [L1]</option>
+              <option value="pennsylvania/index.html">PA · Pennsylvania [L1]</option>
+              <option value="rhode_island/index.html">RI · Rhode Island [L1]</option>
+              <option value="south_carolina/index.html">SC · South Carolina [L1]</option>
+              <option value="south_dakota/index.html">SD · South Dakota [L1]</option>
+              <option value="tennessee/index.html">TN · Tennessee [L1]</option>
+              <option value="texas/index.html">TX · Texas [L1]</option>
+              <option value="utah/index.html">UT · Utah [L1]</option>
+              <option value="vermont/index.html">VT · Vermont [L1]</option>
+              <option value="virginia/index.html">VA · Virginia [L1]</option>
+              <option value="washington/index.html">WA · Washington [L1]</option>
+              <option value="west_virginia/index.html">WV · West Virginia [L1]</option>
+              <option value="wisconsin/index.html">WI · Wisconsin [L1]</option>
+              <option value="wyoming/index.html">WY · Wyoming [L1]</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="pyramid-steps" title="Pyramid depth: L4 · Blueprint &amp; Live WASM" aria-label="State pyramid depth: L4 · Blueprint &amp; Live WASM">
+          <span class="pstep done"><span class="mono">L1</span> Baseline</span>          <span class="pstep done"><span class="mono">L2</span> State Rules</span>          <span class="pstep done"><span class="mono">L3</span> City Taps</span>          <span class="pstep current"><span class="mono">L4</span> Blueprint</span>
+        </div>
       </div>
     </div>
     <div class="container header-inner">
       <div>
-        <div class="brand">Minnesota Water</div>
+        <div class="brand">Minnesota Water <span class="tier-badge tier-4 mono">L4</span></div>
         <div class="tagline">St. Paul Metro &amp; Statewide Scorecard — Measuring the Gap to Global Best-in-Class</div>
       </div>
       <div class="meta-pills mono">

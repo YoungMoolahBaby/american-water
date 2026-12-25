@@ -88,8 +88,13 @@ value = 0
 from = "standard"
 why = "Federal goal: zero lead service lines remaining by 2037."
 [metric.state]
-note = "Not yet verified from ADEQ's compiled October 2024 statewide Lead Service Line Inventory."
-source = "https://www.azdeq.gov/drinking-water-compliance"
+value = 3048
+low = 3048
+high = 3048
+year = 2025
+conf = "high"
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+note = "EPA September 2025 Updated 7th DWINSA Service Line Projections: 0 projected lead + 3,048 galvanized requiring replacement (GRR) out of 2,586,124 projected service lines — confirming Arizona's post-lead growth era keeps lead-pipe exposure far below older Midwest states."
 
 [[metric]]
 id = "pfas"
@@ -114,8 +119,13 @@ unit = "people"
 better = "lower"
 note = "Private domestic wells are exempt from the Safe Drinking Water Act and, outside Arizona's Active Management Areas, face minimal groundwater pumping limits."
 [metric.state]
-note = "Not yet verified from a current USGS/ADWR headcount."
-source = "https://www.azwater.gov/"
+value = 218170
+low = 218170
+high = 218170
+year = 2015
+conf = "high"
+source = "https://doi.org/10.5066/F7TB15V5"
+note = "USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv, sum of county domestic self-supplied population DO-SSPop). Outside Arizona's Active Management Areas, rural domestic wells face minimal pumping protection."
 
 # ------------------------------------------------- Rivers, lakes and groundwater
 
@@ -384,12 +394,12 @@ theme = "Running the system"
 name = "Drinking water and wastewater work needed over 20 years"
 unit = "$ bn"
 better = "lower"
-note = "Anchored by EPA's 7th Drinking Water Infrastructure Needs Survey ($12.05B drinking water over 20 years, including ~$7B distribution pipes and >$1.3B treatment) plus documented 2022 Clean Watersheds treatment plant needs (~$1.6B). Left without a target because it is an infrastructure inventory."
+note = "Sum of EPA's 7th Drinking Water Infrastructure Needs Survey ($12.049B drinking water, Jan 2021 dollars) and EPA's 2022 Clean Watersheds Needs Survey Report to Congress Table 2 ($4.784B clean water, Jan 2022 dollars) = $16.833B (~$842M/yr). Left without a target because it is an infrastructure inventory."
 [metric.state]
-value = 13.7
-low = 12.1
-high = 13.7
+value = 16.8
+low = 16.8
+high = 16.8
 year = 2022
-conf = "medium"
-source = "https://www.epa.gov/system/files/documents/2023-09/Seventh%20DWINSA_September2023_Final.pdf"
-note = "Low end ($12.05B) is EPA's 7th DWINSA drinking-water-only 20-year total for Arizona ($3.62B large CWS, $6.97B medium CWS, $1.33B small CWS, $0.13B NPNCWS in Jan 2021 dollars); $13.7B adds $1.6B documented 2022 CWNS wastewater treatment plant needs (real total is likely higher once full stormwater/nonpoint CWNS categories are summed)."
+conf = "high"
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"
+note = "Exact sum of EPA 7th DWINSA drinking-water need ($12,049M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($4,784M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf)."

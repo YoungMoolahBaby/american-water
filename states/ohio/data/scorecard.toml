@@ -1,0 +1,391 @@
+# Ohio water scorecard: the numbers.
+#
+# Pre-populated with verified global benchmarks (Israel, Singapore, Netherlands,
+# Denmark). Replace each `[metric.state]` note with sourced statewide readings
+# (`value`, `low`, `high`, `year`, `conf`, `source`). Never guess: leave `value`
+# out when no statewide figure exists.
+#
+# Run `cargo run -- check --root <dir>`, `report`, `site`, and `audit`.
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[benchmark]]
+id = "israel"
+name = "Israel"
+context = "Arid national grid; benchmark for unified water authority, bulk carrier, low leaks, and wastewater reuse."
+
+[[benchmark]]
+id = "singapore"
+name = "Singapore"
+context = "Island city-state; benchmark for one full-loop agency (PUB), 100% WHO tap compliance, and low home water use."
+
+[[benchmark]]
+id = "netherlands"
+name = "Netherlands"
+context = "Cold-climate river and groundwater leader; 10 consolidated public regional utilities, chlorine-free distribution, 6.5% unbilled water, and 99.8% tap compliance."
+
+[[benchmark]]
+id = "denmark"
+name = "Denmark"
+context = "Cold-climate ~99% groundwater leader; 97 L/day home use and 6.9% leaks enforced by a >10% water-loss penalty tax."
+
+# ---------------------------------------------------------------- Safe to drink
+
+[[metric]]
+id = "meets_standards"
+theme = "Safe to drink"
+name = "Public water systems meeting every federal health standard"
+unit = "%"
+better = "higher"
+note = "Covers public systems only, not private wells. Federal standards do not cover every contaminant."
+[metric.target]
+value = 100
+from = "standard"
+why = "Every public system meets every federal health standard."
+[metric.state]
+note = "Not yet researched for Ohio. Check the state's annual Safe Drinking Water Act compliance report."
+[metric.benchmarks.israel]
+value = 99.5
+low = 99.5
+high = 99.5
+year = 2024
+conf = "high"
+source = "https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf"
+note = "A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard."
+[metric.benchmarks.singapore]
+value = 100
+low = 100
+high = 100
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "A different measure: share of water tests meeting World Health Organization guidelines (100% for ten straight years)."
+[metric.benchmarks.netherlands]
+value = 99.8
+low = 99.8
+high = 99.9
+year = 2025
+conf = "high"
+source = "https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025"
+note = "A different measure: share of statutory drinking-water measurements meeting Dutch Drinking Water Decree limits (99.83% in 2025)."
+[metric.benchmarks.denmark]
+value = 99.5
+low = 99.5
+high = 99.5
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "A different measure: share of accredited microbiological samples meeting Danish quality requirements."
+
+[[metric]]
+id = "lead_lines"
+theme = "Safe to drink"
+name = "Lead service lines still in the ground"
+unit = "lines"
+better = "lower"
+note = "EPA's Lead and Copper Rule Improvements set a national 2037 deadline for replacing lead service lines."
+[metric.target]
+value = 0
+from = "standard"
+why = "Federal goal: zero lead service lines remaining."
+[metric.state]
+value = 406565
+low = 406565
+high = 406565
+year = 2025
+conf = "high"
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+note = "EPA September 2025 Updated 7th DWINSA Service Line Projections: 337,371 projected lead + 69,194 galvanized requiring replacement (GRR) out of 3,670,033 total projected service lines."
+
+[[metric]]
+id = "pfas"
+theme = "Safe to drink"
+name = "People served by water systems that tested above the federal PFAS limits"
+unit = "people"
+better = "lower"
+note = "Tracks residents served by public water systems exceeding EPA's 2024 PFAS MCLs (or stricter state PFAS MCLs where applicable)."
+[metric.target]
+value = 0
+from = "standard"
+why = "Nobody drinks water above enforceable PFAS limits."
+[metric.state]
+note = "Not yet researched for Ohio. Check EPA UCMR 5 data and the state's PFAS sampling dashboard."
+
+[[metric]]
+id = "private_well_people"
+theme = "Safe to drink"
+name = "People drinking from private wells"
+unit = "people"
+better = "lower"
+note = "Private domestic wells are exempt from the federal Safe Drinking Water Act."
+[metric.state]
+value = 1861023
+low = 1861023
+high = 1861023
+year = 2015
+conf = "high"
+source = "https://doi.org/10.5066/F7TB15V5"
+note = "USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv, sum of county domestic self-supplied population DO-SSPop). Private wells are exempt from the federal Safe Drinking Water Act."
+
+# ------------------------------------------------- Rivers, lakes and groundwater
+
+[[metric]]
+id = "impaired_waters"
+theme = "Rivers, lakes and groundwater"
+name = "Assessed water bodies that fail at least one standard"
+unit = "%"
+better = "lower"
+note = "Clean Water Act Section 305(b) / 303(d) integrated water quality assessment."
+[metric.target]
+value = 0
+from = "standard"
+why = "Clean Water Act goal: every assessed water body meets its standards."
+[metric.state]
+note = "Not yet researched for Ohio. Check EPA ATTAINS or the state's biennial Integrated Report."
+
+[[metric]]
+id = "weather_proof_supply"
+theme = "Rivers, lakes and groundwater"
+name = "Supply that does not depend on the weather"
+unit = "%"
+better = "higher"
+note = "Desalination and reclaimed water as a share of supply. Directly relevant in arid states; in water-rich states track sustainable non-overdrafted supply instead."
+[metric.state]
+note = "Not yet researched for Ohio."
+[metric.benchmarks.israel]
+value = 43.6
+low = 43.6
+high = 46.0
+year = 2024
+conf = "high"
+source = "https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf"
+note = "Desalinated seawater (21.1%) plus reclaimed effluents (22.5%) out of total national production in 2024."
+[metric.benchmarks.singapore]
+value = 65
+low = 65
+high = 65
+year = 2017
+conf = "medium"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf"
+note = "Capacity share: NEWater (up to 40%) plus desalination (up to 25%), targeting 85% by 2060."
+
+# --------------------------------------------------------------- Using it well
+
+[[metric]]
+id = "water_loss"
+theme = "Using it well"
+name = "Treated water lost between the plant and the customer"
+unit = "%"
+better = "lower"
+note = "Real physical leaks plus meter error and unbilled consumption."
+[metric.target]
+value = 6.5
+from = "netherlands"
+why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
+[metric.state]
+note = "Not yet researched for Ohio. Check state AWWA water-loss audit reports."
+[metric.benchmarks.israel]
+value = 6
+low = 6
+high = 18
+year = 2021
+conf = "medium"
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+note = "State Comptroller: 6% average in ordinary corporations, 18% in weaker ones."
+[metric.benchmarks.singapore]
+value = 7.2
+low = 7.1
+high = 7.2
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "Distribution loss in the drinking water network (7.2% in 2025)."
+[metric.benchmarks.netherlands]
+value = 6.5
+low = 6.5
+high = 6.7
+year = 2024
+conf = "high"
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+note = "Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025)."
+[metric.benchmarks.denmark]
+value = 6.9
+low = 6.8
+high = 7.5
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "6.85% average distribution water loss enforced by Denmark's >10% water-loss penalty tax."
+
+[[metric]]
+id = "wastewater_reuse"
+theme = "Using it well"
+name = "Treated wastewater that is used again"
+unit = "%"
+better = "higher"
+note = "Honest caveat: states that return treated wastewater to rivers do not automatically need desert-scale farm reuse (Israel's 87%). Leave without a target unless local groundwater depletion or drought risk makes reuse a priority."
+[metric.state]
+note = "Not yet researched for Ohio."
+[metric.benchmarks.israel]
+value = 87
+low = 82
+high = 90
+year = 2021
+conf = "medium"
+source = "https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html"
+note = "Mostly reused for agriculture and recharge."
+[metric.benchmarks.singapore]
+value = 40
+low = 23
+high = 40
+year = 2017
+conf = "medium"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf"
+note = "A different measure: NEWater capacity as a share of total demand (up to 40%)."
+
+[[metric]]
+id = "home_use"
+theme = "Using it well"
+name = "Water used at home, per person per day"
+unit = "L"
+better = "lower"
+note = "Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785."
+[metric.target]
+value = 97
+from = "denmark"
+why = "Denmark's 97 L/person/day household benchmark (vs. 123 L in the Netherlands and 141 L in Singapore)."
+[metric.state]
+value = 229
+low = 229
+high = 229
+year = 2015
+conf = "medium"
+source = "https://doi.org/10.5066/F7TB15V5"
+note = "USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 60.4 gallons/person/day (229 L/day). Marked medium confidence because 2015 is the latest uniform national USGS state series."
+[metric.benchmarks.singapore]
+value = 141
+low = 141
+high = 142
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+[metric.benchmarks.israel]
+value = 152
+low = 152
+high = 152
+year = 2020
+conf = "medium"
+source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
+note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+[metric.benchmarks.netherlands]
+value = 123
+low = 117
+high = 123
+year = 2025
+conf = "high"
+source = "https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/"
+note = "Vewin/CBS household survey (target: 100 L/day by 2035)."
+[metric.benchmarks.denmark]
+value = 97
+low = 97
+high = 108
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs."
+
+# ----------------------------------------------------------- Running the system
+
+[[metric]]
+id = "state_agencies"
+theme = "Running the system"
+name = "State and regional bodies that share responsibility for water"
+unit = "agencies"
+better = "lower"
+note = "Count distinct state agencies and regional authorities splitting water quality, allocation, and financing."
+[metric.target]
+value = 1
+from = "singapore"
+why = "Singapore's PUB runs the full water loop under one statutory agency."
+[metric.state]
+note = "Not yet researched for Ohio."
+[metric.benchmarks.israel]
+value = 1
+low = 1
+high = 1
+year = 2007
+conf = "medium"
+source = "https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf"
+note = "Single Israel Water Authority since 2007."
+[metric.benchmarks.singapore]
+value = 1
+low = 1
+high = 1
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "PUB runs catchments, treatment, taps, sewers, recycling, and desalination."
+
+[[metric]]
+id = "water_systems"
+theme = "Running the system"
+name = "Separate public water systems"
+unit = "systems"
+better = "lower"
+note = "Check EPA SDWIS for total active public water systems and community water systems."
+[metric.state]
+value = 4143
+low = 1085
+high = 4143
+year = 2026
+conf = "high"
+source = "https://data.epa.gov/efservice/WATER_SYSTEM/STATE_CODE/OH/PWS_ACTIVITY_CODE/A/COUNT/JSON"
+note = "EPA Envirofacts SDWIS live inventory: 4143 active public water systems, including 1085 community water systems (low end) serving year-round residents."
+[metric.benchmarks.israel]
+value = 56
+low = 56
+high = 56
+year = 2021
+conf = "medium"
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+note = "Municipal water corporations under one national regulator."
+[metric.benchmarks.singapore]
+value = 1
+low = 1
+high = 1
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "Single national piped network serving 100% of residents."
+[metric.benchmarks.netherlands]
+value = 10
+low = 10
+high = 10
+year = 2024
+conf = "high"
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+note = "Consolidated from >200 utilities down to 10 publicly owned regional companies."
+[metric.benchmarks.denmark]
+value = 2300
+low = 2300
+high = 2600
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "Decentralized waterworks paired with a >10% water-loss penalty tax and national aquifer mapping."
+
+[[metric]]
+id = "funding_need"
+theme = "Running the system"
+name = "Drinking water and wastewater work needed over 20 years"
+unit = "$ bn"
+better = "lower"
+note = "Sum of EPA 7th Drinking Water Infrastructure Needs Survey (DWINSA) and 2022 Clean Watersheds Needs Survey (CWNS) 20-year state totals."
+[metric.state]
+value = 36.6
+low = 36.6
+high = 36.6
+year = 2022
+conf = "high"
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"
+note = "Sum of EPA 7th DWINSA drinking-water need ($16,072 M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($20,555 M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf)."

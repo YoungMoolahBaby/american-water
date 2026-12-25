@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 2 behind, 7 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 3 behind, 6 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -11,7 +11,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 | Measure | Michigan | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
 | Public water systems meeting every federal health standard | no number | 99.5% (2024) | 100% (2025) | 99.8% (2025) | 99.5% (2025) | 100% | **not measured** |
-| Lead service lines still in the ground | 294,000 lines (2024) | n/a | n/a | n/a | n/a | 0 lines | **behind** by 294,000 lines |
+| Lead service lines still in the ground | 294,388 lines (2025) | n/a | n/a | n/a | n/a | 0 lines | **behind** by 294,388 lines |
 | People served by water systems that tested above enforceable PFAS limits | no number | n/a | n/a | n/a | n/a | 0 people | **not measured** |
 | People drinking from private wells | 2,600,000 people (2024) | n/a | n/a | n/a | n/a | none yet | no target yet |
 
@@ -28,7 +28,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 |---|---|---|---|---|---|---|---|
 | Treated water lost between the plant and the customer | no number | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 6.5% | **not measured** |
 | Treated wastewater that is used again | no number | 87% (2021) | 40% (2017) | n/a | n/a | none yet | **not measured** |
-| Water used at home, per person per day | no number | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 97 L | **not measured** |
+| Water used at home, per person per day | 248 L (2015) | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 97 L | **behind** by 151 L |
 
 ## Running the system
 
@@ -36,7 +36,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 |---|---|---|---|---|---|---|---|
 | State and regional bodies that share responsibility for water | 4 agencies (2025) | 1 agency (2007) | 1 agency (2025) | n/a | n/a | 1 agency | **behind** by 3 agencies |
 | Separate public water systems | 11,385 systems (2025) | 56 systems (2021) | 1 system (2025) | 10 systems (2024) | 2,300 systems (2025) | none yet | no target yet |
-| Drinking water and wastewater work needed over 20 years | $22.3 bn (2022) | n/a | n/a | n/a | n/a | none yet | no target yet |
+| Drinking water and wastewater work needed over 20 years | $31.3 bn (2022) | n/a | n/a | n/a | n/a | none yet | no target yet |
 
 ## Notes and sources
 
@@ -52,7 +52,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Lead service lines still in the ground** (`lead_lines`)
   - Michigan carries one of the heaviest legacy lead-pipe burdens in the United States. State law mandates full lead and galvanized-requiring-replacement removal (at least 5%/yr) and tightened the state Action Level to 12 ppb in January 2025.
   - Target: Michigan Lead and Copper Rule mandates 100% replacement of all lead and galvanized-requiring-replacement service lines.
-  - Michigan: 294,000, confidence medium. EPA's updated 7th DWINSA projection estimates ~294,000 lead and galvanized service lines requiring replacement in Michigan (utilities are still resolving unknown-material lines from October 2024 LCRR inventories). [source](https://www.epa.gov/ground-water-and-drinking-water/seventh-drinking-water-infrastructure-needs-survey-and-assessment)
+  - Michigan: 294,388, confidence high. EPA September 2025 Updated 7th DWINSA Service Line Projections: 230,346 projected lead + 64,042 galvanized requiring replacement (GRR) = 294,388 lines out of 2,641,715 total projected service lines. [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
 
 **People served by water systems that tested above enforceable PFAS limits** (`pfas`)
   - Michigan led the nation by enacting 7 enforceable state PFAS MCLs in August 2020 (including PFNA 6 ppt, PFOA 8 ppt, PFOS 16 ppt) ahead of EPA's 2024 federal 4 ppt PFOA/PFOS rule.
@@ -92,7 +92,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Water used at home, per person per day** (`home_use`)
   - Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785.
   - Target: Denmark's 97 L/person/day cold-climate household benchmark (vs. 123 L in the Netherlands and 141 L in Singapore).
-  - Michigan: Not yet verified from a recent statewide residential GPCD report (USGS / EGLE). [source](https://www.michigan.gov/egle)
+  - Michigan: 248, confidence medium. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 65.6 gallons/person/day (248 L/day). Marked medium confidence because 2015 is the latest uniform national USGS state series. [source](https://doi.org/10.5066/F7TB15V5)
   - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS household survey (target: 100 L/day by 2035). [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
@@ -114,5 +114,5 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Denmark: 2,300 (range 2,300 to 2,600), confidence medium. Decentralized waterworks paired with a >10% water-loss penalty tax and national aquifer mapping. [source](https://www.danva.dk/vandital)
 
 **Drinking water and wastewater work needed over 20 years** (`funding_need`)
-  - Sum of EPA's 7th Drinking Water Infrastructure Needs Survey ($16.25B drinking water, including ~$11.7B pipes and >$2.2B treatment) and 2022 Clean Watersheds Needs Survey ($6.0B clean water) = ~$22.25B (~$1.11B/yr). Left without a target because it is an infrastructure inventory.
-  - Michigan: 22.3 (range 22.2 to 22.3), confidence medium. EPA 7th DWINSA drinking-water need for Michigan is $16.25B ($5.36B large CWS, $6.57B medium CWS, $2.81B small CWS, $1.51B NPNCWS in Jan 2021 dollars) plus $6.0B in EPA's 2022 CWNS (https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf). [source](https://www.epa.gov/system/files/documents/2023-09/Seventh%20DWINSA_September2023_Final.pdf)
+  - Sum of EPA's 7th Drinking Water Infrastructure Needs Survey ($16.258B drinking water, Jan 2021 dollars) and EPA's 2022 Clean Watersheds Needs Survey Report to Congress Table 2 ($15.072B clean water, Jan 2022 dollars) = $31.330B (~$1.57B/yr). Left without a target because it is an infrastructure inventory.
+  - Michigan: 31.3, confidence high. Exact sum of EPA 7th DWINSA drinking-water need ($16,258M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($15,072M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf). [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)

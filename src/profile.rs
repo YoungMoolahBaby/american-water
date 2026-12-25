@@ -5,6 +5,51 @@
 use crate::{is_single_line_non_empty, is_valid_id};
 use serde::Deserialize;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum PyramidTier {
+    /// L1: National federal baseline (EPA DWINSA, CWNS, SDWIS, USGS).
+    L1Baseline = 1,
+    /// L2: State regulatory overrides, agencies & funding streams.
+    L2StateRules = 2,
+    /// L3: Metro CCR city tap checks + auto-matched fix plans & state seams.
+    L3MetroTaps = 3,
+    /// L4: CortenForge physical models + 10-year Regional Blueprint + Live WASM Sandbox.
+    L4Blueprint = 4,
+}
+
+impl PyramidTier {
+    pub fn level(self) -> u8 {
+        self as u8
+    }
+
+    pub fn code(self) -> &'static str {
+        match self {
+            Self::L1Baseline => "L1",
+            Self::L2StateRules => "L2",
+            Self::L3MetroTaps => "L3",
+            Self::L4Blueprint => "L4",
+        }
+    }
+
+    pub fn short_label(self) -> &'static str {
+        match self {
+            Self::L1Baseline => "Baseline",
+            Self::L2StateRules => "State Rules",
+            Self::L3MetroTaps => "City Taps",
+            Self::L4Blueprint => "Blueprint",
+        }
+    }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Self::L1Baseline => "L1 · National Federal Baseline",
+            Self::L2StateRules => "L2 · State Rules & Agencies",
+            Self::L3MetroTaps => "L3 · Metro Tap Checks",
+            Self::L4Blueprint => "L4 · Blueprint & Live WASM",
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ClimateProfile {

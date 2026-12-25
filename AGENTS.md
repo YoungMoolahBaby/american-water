@@ -21,10 +21,12 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
 ## Layout
 
 - `data/profile.toml` + `src/profile.rs` + `src/template.rs`: state profile
-  schema and starter template generator (`mnwater init`) so Minnesota stays the
-  flagship root while sibling U.S. state packs live under `states/<id>/`
-  (`states/arizona/`, `states/michigan/`) and build into one unified site
-  (`site/` + `site/<id>/` with a state switcher).
+  schema, dynamic 4-layer `PyramidTier` (`L1Baseline`..`L4Blueprint`), and
+  starter template generator (`mnwater init`). Minnesota stays the flagship L4
+  root while the other 47 contiguous U.S. states live under `states/<id>/`
+  (L3: Arizona, Michigan; L1: 45-state EPA/USGS federal baseline) and build into
+  one unified pyramid site (`site/index.html`, `site/states.html`, and
+  `site/<id>/index.html` sharing root `style.css`/`app.js`).
 - `data/scorecard.toml`: `[[benchmark]]` global peer registry plus one
   `[[metric]]` per measure, with `[metric.benchmarks.<id>]` tables. Each
   reading has value, low, high, year, conf, source. A reading with no value

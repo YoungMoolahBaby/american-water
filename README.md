@@ -22,8 +22,12 @@ Blueprint and coupled McCarrons capacity balance sheet).
 
 - `data/profile.toml` defines jurisdiction metadata (state name, metro, flagship
   city, climate profile, and funding labels) so the same Rust engine powers
-  Minnesota at the root and any additional U.S. state pack under `states/<id>/`
-  (currently **Arizona** and **Michigan**, bootstrapped via `cargo run -- init`).
+  Minnesota at the root (**L4 · Blueprint & WASM**) plus all 47 other
+  contiguous U.S. states under `states/<id>/` (**L3**: Arizona, Michigan;
+  **L1**: 45-state federal baseline populated from EPA 7th DWINSA, 2022 CWNS,
+  live SDWIS, Sept 2025 EPA lead-line projections, and USGS water use), all
+  linked through the 4-layer Pyramid Directory (`site/states.html`) and shared
+  `site/{style.css,app.js}`.
 - `data/scorecard.toml` holds the global `[[benchmark]]` registry and every
   statewide measure: a value, a low/high range, the year, a confidence and a
   source link.
@@ -56,10 +60,11 @@ Blueprint and coupled McCarrons capacity balance sheet).
   standards, global benchmarks, treatment technologies, and global governance peers.
 - `cargo run -- report` checks all states (root + `states/*/`), then writes
   `docs/*.md` and `states/<id>/docs/*.md`.
-- `cargo run -- site` checks all states, then writes the unified multi-state
-  static website (Minnesota at `site/index.html`, plus `site/<id>/index.html`
-  with a top-bar state switcher, inline SVG model charts, Blueprint balance
-  sheet, and Live WASM Sandbox).
+- `cargo run -- site` checks all 48 states, then writes the unified pyramid
+  static website (Minnesota at `site/index.html`, the sortable 48-State Pyramid
+  Directory at `site/states.html`, plus `site/<id>/index.html` sharing root
+  `style.css`/`app.js`, with a compact dropdown state switcher and live L1–L4
+  pyramid depth indicator on every page).
 - `cargo run -- verify` checks all states and fails if any generated docs or
   `site/` files are out of date.
 - `cargo run -- audit` lists remaining weak spots across every state pack

@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 2 behind, 8 not measured, 2 with no target yet.**
+**12 measures: 0 at level, 3 behind, 6 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -11,9 +11,9 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 | Measure | Arizona | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
 | Public water systems meeting every federal health standard | no number | 99.5% (2024) | 100% (2025) | 99.8% (2025) | 99.5% (2025) | 100% | **not measured** |
-| Lead service lines still in the ground | no number | n/a | n/a | n/a | n/a | 0 lines | **not measured** |
+| Lead service lines still in the ground | 3,048 lines (2025) | n/a | n/a | n/a | n/a | 0 lines | **behind** by 3,048 lines |
 | People served by water systems that tested above the federal PFAS limits | no number | n/a | n/a | n/a | n/a | 0 people | **not measured** |
-| People drinking from private wells | no number | n/a | n/a | n/a | n/a | none yet | **not measured** |
+| People drinking from private wells | 218,170 people (2015) | n/a | n/a | n/a | n/a | none yet | no target yet |
 
 ## Rivers, lakes and groundwater
 
@@ -36,7 +36,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 |---|---|---|---|---|---|---|---|
 | State and regional bodies that share responsibility for water | 4 agencies (2025) | 1 agency (2007) | 1 agency (2025) | n/a | n/a | 1 agency | **behind** by 3 agencies |
 | Separate public water systems | 1,508 systems (2024) | 56 systems (2021) | 1 system (2025) | 10 systems (2024) | 2,300 systems (2025) | none yet | no target yet |
-| Drinking water and wastewater work needed over 20 years | $13.7 bn (2022) | n/a | n/a | n/a | n/a | none yet | no target yet |
+| Drinking water and wastewater work needed over 20 years | $16.8 bn (2022) | n/a | n/a | n/a | n/a | none yet | no target yet |
 
 ## Notes and sources
 
@@ -52,7 +52,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Lead service lines still in the ground** (`lead_lines`)
   - Most Arizona cities grew rapidly after lead pipes were phased out, so Arizona's lead-line count is far smaller than older Midwest states, though EPA LCRR inventories are still resolving unknown-material lines.
   - Target: Federal goal: zero lead service lines remaining by 2037.
-  - Arizona: Not yet verified from ADEQ's compiled October 2024 statewide Lead Service Line Inventory. [source](https://www.azdeq.gov/drinking-water-compliance)
+  - Arizona: 3,048, confidence high. EPA September 2025 Updated 7th DWINSA Service Line Projections: 0 projected lead + 3,048 galvanized requiring replacement (GRR) out of 2,586,124 projected service lines — confirming Arizona's post-lead growth era keeps lead-pipe exposure far below older Midwest states. [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
 
 **People served by water systems that tested above the federal PFAS limits** (`pfas`)
   - Tracks residents served by public water systems exceeding EPA's 2024 PFAS MCLs (PFOA/PFOS 4 ppt, PFHxS 10 ppt); military and industrial plumes affect parts of Tucson and Phoenix.
@@ -61,7 +61,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **People drinking from private wells** (`private_well_people`)
   - Private domestic wells are exempt from the Safe Drinking Water Act and, outside Arizona's Active Management Areas, face minimal groundwater pumping limits.
-  - Arizona: Not yet verified from a current USGS/ADWR headcount. [source](https://www.azwater.gov/)
+  - Arizona: 218,170, confidence high. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv, sum of county domestic self-supplied population DO-SSPop). Outside Arizona's Active Management Areas, rural domestic wells face minimal pumping protection. [source](https://doi.org/10.5066/F7TB15V5)
 
 **Assessed water bodies that fail at least one standard** (`impaired_waters`)
   - Clean Water Act Section 305(b) / 303(d) integrated water quality assessment.
@@ -115,5 +115,5 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Denmark: 2,300 (range 2,300 to 2,600), confidence medium. Decentralized waterworks paired with a >10% water-loss penalty tax and national aquifer mapping. [source](https://www.danva.dk/vandital)
 
 **Drinking water and wastewater work needed over 20 years** (`funding_need`)
-  - Anchored by EPA's 7th Drinking Water Infrastructure Needs Survey ($12.05B drinking water over 20 years, including ~$7B distribution pipes and >$1.3B treatment) plus documented 2022 Clean Watersheds treatment plant needs (~$1.6B). Left without a target because it is an infrastructure inventory.
-  - Arizona: 13.7 (range 12.1 to 13.7), confidence medium. Low end ($12.05B) is EPA's 7th DWINSA drinking-water-only 20-year total for Arizona ($3.62B large CWS, $6.97B medium CWS, $1.33B small CWS, $0.13B NPNCWS in Jan 2021 dollars); $13.7B adds $1.6B documented 2022 CWNS wastewater treatment plant needs (real total is likely higher once full stormwater/nonpoint CWNS categories are summed). [source](https://www.epa.gov/system/files/documents/2023-09/Seventh%20DWINSA_September2023_Final.pdf)
+  - Sum of EPA's 7th Drinking Water Infrastructure Needs Survey ($12.049B drinking water, Jan 2021 dollars) and EPA's 2022 Clean Watersheds Needs Survey Report to Congress Table 2 ($4.784B clean water, Jan 2022 dollars) = $16.833B (~$842M/yr). Left without a target because it is an infrastructure inventory.
+  - Arizona: 16.8, confidence high. Exact sum of EPA 7th DWINSA drinking-water need ($12,049M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($4,784M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf). [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)

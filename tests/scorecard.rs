@@ -1,12 +1,12 @@
 use mnwater::blueprint::{blueprint_report, compute_rollup, Blueprint};
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
-use mnwater::profile::Profile;
+use mnwater::profile::{Profile, PyramidTier};
 use mnwater::regional::{
     regional_report, EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel,
     Regional,
 };
-use mnwater::site::{build_site_with_states, state_links_for};
+use mnwater::site::{build_site_with_states, compute_pyramid_tier, state_links_for};
 use mnwater::standards::{
     concentration, standards_report, CityReport, CityStatus, GapKind, StPaulUpgradeModel, Standards,
 };
@@ -905,19 +905,42 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
         &std::fs::read_to_string(repo_root().join("data").join("profile.toml")).unwrap(),
     )
     .unwrap();
-    let mut child_profiles: Vec<Profile> = Vec::new();
+    let root_tier = compute_pyramid_tier(&root_profile, &cities, &gov, Some(&blueprint));
+    let mut child_meta_owned: Vec<(Profile, PyramidTier)> = Vec::new();
     let states_dir = repo_root().join("states");
     if states_dir.is_dir() {
         for entry in std::fs::read_dir(&states_dir).unwrap() {
-            let p = entry.unwrap().path().join("data").join("profile.toml");
+            let dir = entry.unwrap().path();
+            let p = dir.join("data").join("profile.toml");
             if p.is_file() {
-                child_profiles.push(Profile::parse(&std::fs::read_to_string(p).unwrap()).unwrap());
+                let prof = Profile::parse(&std::fs::read_to_string(p).unwrap()).unwrap();
+                let c_gov = Governance::parse(
+                    &std::fs::read_to_string(dir.join("data").join("governance.toml")).unwrap(),
+                )
+                .unwrap();
+                let mut c_cities = Vec::new();
+                let cdir = dir.join("data").join("cities");
+                if cdir.is_dir() {
+                    for ce in std::fs::read_dir(cdir).unwrap() {
+                        let cp = ce.unwrap().path();
+                        if cp.extension().and_then(|s| s.to_str()) == Some("toml") {
+                            c_cities.push(
+                                CityReport::parse(&std::fs::read_to_string(cp).unwrap()).unwrap(),
+                            );
+                        }
+                    }
+                }
+                let tier = compute_pyramid_tier(&prof, &c_cities, &c_gov, None);
+                child_meta_owned.push((prof, tier));
             }
         }
-        child_profiles.sort_by(|a, b| a.name.cmp(&b.name));
+        child_meta_owned.sort_by(|a, b| a.0.name.cmp(&b.0.name));
     }
-    let child_refs: Vec<&Profile> = child_profiles.iter().collect();
-    let links = state_links_for(&root_profile, &child_refs, &root_profile.id);
+    let child_refs: Vec<(&Profile, PyramidTier)> = child_meta_owned
+        .iter()
+        .map(|(p, t)| (p, *t))
+        .collect();
+    let links = state_links_for(&root_profile, root_tier, &child_refs, &root_profile.id);
 
     let bundle = build_site_with_states(
         &card,
@@ -934,6 +957,9 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
         Some(&blueprint),
         &root_profile,
         &links,
+        root_tier,
+        "",
+        "states.html",
     );
     assert!(
         bundle.index_html.contains("cortenforge-st-paul-upgrade"),
@@ -1208,7 +1234,7 @@ basis = "system average"
         assert!(std_md.contains(&format!("Legal bar ({short_name} city must meet)")));
         assert!(fix_md.contains(&format!("# {state_name} drinking water: fixes, tradeoffs and costs")));
         assert!(gov_md.contains(&format!("# {state_name} water: governance, funding and structural seams")));
-        assert!(html.contains(&format!("<div class=\"brand\">{state_name} Water</div>")));
+        assert!(html.contains(&format!("<div class=\"brand\">{state_name} Water <span class=\"tier-badge")));
         assert!(html.contains(city_name) || label == "michigan");
         assert!(!html.contains("view-blueprint"), "{label} should omit blueprint tab when absent");
         assert!(!html.contains("view-sandbox"), "{label} should omit WASM sandbox tab when disabled");
@@ -1240,18 +1266,43 @@ basis = "system average"
 #[test]
 fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     let mn_html = std::fs::read_to_string(repo_root().join("site").join("index.html")).unwrap();
+    let dir_html = std::fs::read_to_string(repo_root().join("site").join("states.html")).unwrap();
     let az_html = std::fs::read_to_string(repo_root().join("site").join("arizona").join("index.html")).unwrap();
     let mi_html = std::fs::read_to_string(repo_root().join("site").join("michigan").join("index.html")).unwrap();
+    let ca_html = std::fs::read_to_string(repo_root().join("site").join("california").join("index.html")).unwrap();
 
-    // State switcher links resolve cleanly from root and from state subdirs
-    assert!(mn_html.contains("href=\"arizona/index.html\""));
-    assert!(mn_html.contains("href=\"michigan/index.html\""));
-    assert!(az_html.contains("href=\"../index.html\""));
-    assert!(az_html.contains("href=\"../michigan/index.html\""));
-    assert!(mi_html.contains("href=\"../index.html\""));
-    assert!(mi_html.contains("href=\"../arizona/index.html\""));
+    // All 48 contiguous U.S. states present in the National Pyramid Directory
+    let dir_row_count = dir_html.matches("data-dir-row").count();
+    assert_eq!(dir_row_count, 48, "expected all 48 lower states in site/states.html");
+    assert!(dir_html.contains("All 48 States"));
+    assert!(dir_html.contains("1 L4 blueprint"));
+    assert!(dir_html.contains("2 L3 metro taps"));
+    assert!(dir_html.contains("$149.0B"), "EPA need column should align to one decimal place");
+    assert!(dir_html.contains("sort-btn sort-active"), "default tier sort should be highlighted");
 
-    // State-specific facts rendered cleanly
+    // State switcher dropdown lists each of the 48 states exactly once (zero duplicates)
+    let select_start = mn_html.find("id=\"state-jump\"").unwrap();
+    let select_end = mn_html[select_start..].find("</select>").unwrap() + select_start;
+    let select_block = &mn_html[select_start..select_end];
+    assert_eq!(
+        select_block.matches("<option ").count(),
+        48,
+        "state switcher dropdown should list each of the 48 states exactly once"
+    );
+
+    // State switcher dropdown & directory links resolve cleanly from root and child subdirs
+    assert!(mn_html.contains("href=\"states.html\""));
+    assert!(mn_html.contains("value=\"arizona/index.html\""));
+    assert!(mn_html.contains("value=\"michigan/index.html\""));
+    assert!(az_html.contains("href=\"../states.html\""));
+    assert!(az_html.contains("href=\"../style.css\""));
+    assert!(az_html.contains("value=\"../index.html\""));
+    assert!(az_html.contains("value=\"../michigan/index.html\""));
+    assert!(mi_html.contains("href=\"../states.html\""));
+    assert!(mi_html.contains("value=\"../index.html\""));
+    assert!(mi_html.contains("value=\"../arizona/index.html\""));
+
+    // State-specific facts rendered cleanly with zero misleading $0M/yr or grammar glitches
     assert!(mn_html.contains("6,582 separate public systems"));
     assert!(!mn_html.contains("systems separate public systems"));
     assert!(az_html.contains("Arizona Water"));
@@ -1268,8 +1319,11 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(mi_html.contains("PFNA (PFAS)"));
     assert!(!mi_html.contains("$0M/yr"), "Michigan should say 'not yet cataloged', never $0M/yr");
     assert!(!mi_html.contains("systems separate public systems"));
+    assert!(ca_html.contains("California Water"));
+    assert!(!ca_html.contains("1 seams"), "singular '1 seam' required on L1 states");
+    assert!(!ca_html.contains("$0M/yr"), "L1 states must never fabricate $0M/yr");
 
-    // CLI `verify` passes across root + all shipped states
+    // CLI `verify` passes across root + all 47 child states
     let bin = env!("CARGO_BIN_EXE_mnwater");
     let out = Command::new(bin).arg("verify").output().unwrap();
     assert!(

@@ -9,13 +9,13 @@ This page maps who legally owns each piece of Arizona's water system, where capi
 ## Capital funding reality check
 
 Three accounting rules keep this table honest:
-1. **Pipes and plants stay separate from watershed money.** Arizona's EPA-surveyed infrastructure need ($13.7B over 20 years) is strictly municipal pipes, treatment plants, and sewers; watershed and source-protection spending is listed separately so it never hides the pipe-and-plant shortfall.
+1. **Pipes and plants stay separate from watershed money.** Arizona's EPA-surveyed infrastructure need ($16.8B over 20 years) is strictly municipal pipes, treatment plants, and sewers; watershed and source-protection spending is listed separately so it never hides the pipe-and-plant shortfall.
 2. **Grants stay separate from loans.** Low-interest SRF loans save interest, but local water bills still repay 100% of the principal.
 3. **One-time pots stay separate from recurring capacity.** Finite money (temporary federal IIJA grants, one-time state appropriations, or settlements) helps today's projects but cannot be counted as permanent annual funding.
 
-| Bucket | Amount | Counts against $13.7B pipe/plant need? | Who actually pays |
+| Bucket | Amount | Counts against $16.8B pipe/plant need? | Who actually pays |
 |---|---|---|---|
-| **EPA 20-year pipe & plant need (annualized)** | **$685M/yr** ($13.7B / 20 yrs) | **Baseline need** | Utilities, state, federal |
+| **EPA 20-year pipe & plant need (annualized)** | **$840M/yr** ($16.8B / 20 yrs) | **Baseline need** | Utilities, state, federal |
 | Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
 | Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |

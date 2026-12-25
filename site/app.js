@@ -577,8 +577,117 @@
     }
   }
 
+  const stateJump = document.getElementById("state-jump");
+  if (stateJump) {
+    stateJump.addEventListener("change", () => {
+      if (stateJump.value) {
+        window.location.href = stateJump.value;
+      }
+    });
+  }
+
+  // National Pyramid Directory (states.html) filtering & sorting
+  const dirTable = document.getElementById("dir-table");
+  if (dirTable) {
+    let dirTier = "all";
+    let dirClimate = "all";
+    const dirSearch = document.getElementById("dir-search");
+    const dirTbody = document.getElementById("dir-tbody");
+    const dirEmpty = document.getElementById("dir-empty");
+    let sortKey = "tier";
+    let sortAsc = false;
+
+    function applyDirFilter() {
+      const q = (dirSearch ? dirSearch.value : "").trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll("[data-dir-row]").forEach((row) => {
+        const okTier = dirTier === "all" || row.dataset.tier === dirTier;
+        const okClim = dirClimate === "all" || row.dataset.climate === dirClimate;
+        const okQ = !q || (row.dataset.search || "").includes(q);
+        const vis = okTier && okClim && okQ;
+        row.hidden = !vis;
+        if (vis) shown++;
+      });
+      if (dirEmpty) dirEmpty.hidden = shown > 0;
+    }
+
+    function setDirTier(t) {
+      dirTier = t;
+      document.querySelectorAll("[data-dir-tier-chip]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.dirTierChip === t);
+      });
+      document.querySelectorAll("[data-dir-tier]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.dirTier === t);
+      });
+      applyDirFilter();
+    }
+
+    document.querySelectorAll("[data-dir-tier-chip]").forEach((btn) => {
+      btn.addEventListener("click", () => setDirTier(btn.dataset.dirTierChip));
+    });
+    document.querySelectorAll("[data-dir-tier]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.dirTier;
+        setDirTier(dirTier === t ? "all" : t);
+      });
+    });
+    document.querySelectorAll("[data-dir-climate]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        dirClimate = btn.dataset.dirClimate;
+        document.querySelectorAll("[data-dir-climate]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.dirClimate === dirClimate);
+        });
+        applyDirFilter();
+      });
+    });
+    if (dirSearch) dirSearch.addEventListener("input", applyDirFilter);
+
+    const sortBtns = Array.from(document.querySelectorAll("[data-dir-sort]"));
+    sortBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.dirSort;
+        if (sortKey === key) {
+          sortAsc = !sortAsc;
+        } else {
+          sortKey = key;
+          sortAsc = key === "name";
+        }
+        sortBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("sort-active", active);
+          const th = b.closest("th");
+          if (th) {
+            if (active) th.setAttribute("aria-sort", sortAsc ? "ascending" : "descending");
+            else th.removeAttribute("aria-sort");
+          }
+          const arrow = b.querySelector(".sort-arrow");
+          if (arrow) arrow.textContent = active ? (sortAsc ? "\u2191" : "\u2193") : "\u2195";
+        });
+        const rows = Array.from(dirTbody.querySelectorAll("[data-dir-row]"));
+        rows.sort((a, b) => {
+          if (key === "name") {
+            const va = a.dataset.sortName || "";
+            const vb = b.dataset.sortName || "";
+            return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+          }
+          const attr = "sort" + key.charAt(0).toUpperCase() + key.slice(1);
+          const na = parseFloat(a.dataset[attr] || "-1");
+          const nb = parseFloat(b.dataset[attr] || "-1");
+          if (na < 0 && nb < 0) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
+          if (na < 0) return 1;
+          if (nb < 0) return -1;
+          if (na === nb) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
+          return sortAsc ? na - nb : nb - na;
+        });
+        rows.forEach((r) => dirTbody.appendChild(r));
+      });
+    });
+  }
+
   if (document.getElementById("view-sandbox")) {
     initWasmSandbox();
   }
-  routeFromHash();
+  if (panels.length > 0) {
+    routeFromHash();
+  }
 })();
