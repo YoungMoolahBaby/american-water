@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Pennsylvania's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Pennsylvania bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**4 Pennsylvania bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,10 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Pennsylvania | Pennsylvania Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Pennsylvania agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Pennsylvania statutory limits). |
-| Pennsylvania | Pennsylvania Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Pennsylvania | Pennsylvania Department of Environmental Protection (PA DEP) | regulator | Holds Safe Drinking Water Act primacy over 7,318 active public water systems (1,849 community systems) and enforces Pennsylvania's Jan 2023 state PFAS MCLs (14 ppt PFOA, 18 ppt PFOS) ahead of EPA's 2029 federal limits. | Has no statutory authority to regulate private domestic well construction or water quality for 3.47 million rural Pennsylvanians and does not set utility water rates. |
+| Pennsylvania | Pennsylvania Infrastructure Investment Authority (PENNVEST) | funder | Administers Pennsylvania's Drinking Water and Clean Water State Revolving Funds, awarding low-interest loans and targeted principal-forgiveness grants for PFAS filtration, lead-line replacement, and pipe upgrades. | Cannot cover Pennsylvania's $37.1B 20-year water and wastewater backlog through grants alone; most projects still rely on repayable debt financed through local water bills. |
+| Pennsylvania | Pennsylvania Public Utility Commission (PAPUC) | regulator | Regulates rates, service territories, acquisitions, and Distribution System Improvement Charges for investor-owned utilities (including Aqua Pennsylvania and Pennsylvania American Water) plus the Pittsburgh Water & Sewer Authority. | Does not regulate rates for most municipal water authorities (such as Philadelphia Water Department) and does not set drinking-water health MCLs. |
+| Pennsylvania | Pennsylvania Public Water Utilities (1,849 Community Systems) | operator | Major municipal systems (Philadelphia 1.60M, PWSA 520k, Erie 220k), large investor-owned systems (Aqua PA Main 823k, PA American Pittsburgh 686k), and over 1,800 smaller authorities operate treatment plants and mains. | Hundreds of tiny rural authorities lack treatment scale (69 health-based violators and 53 EPA Serious Violators) and cannot regulate upstream industrial PFAS discharges or legacy military AFFF plumes. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +40,71 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Pennsylvania Local Water Rates & Municipal Bonds (Placeholder) | Pennsylvania Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Pennsylvania's real DWSRF, CWSRF, and state grant annual capacities. |
+| Pennsylvania Utility Rates & PENNVEST SRF Loans (Annual State Grants Not Yet Cataloged) | Pennsylvania Public Water Utilities (1,849 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable PENNVEST loans shoulder most of Pennsylvania's $37.1B 20-year backlog ($2,838/resident), while investor-owned PFAS and lead investments flow through PAPUC rate cases. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 4.79 million Pennsylvanians (45.2% tested) face the cliff from PA's 14/18 ppt state PFAS rule to EPA's 4 ppt limits
 
-- **Bodies involved:** Pennsylvania Drinking Water Primacy Agency; Pennsylvania Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Pennsylvania lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Pennsylvania statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Pennsylvania Department of Environmental Protection (PA DEP); Pennsylvania Infrastructure Investment Authority (PENNVEST); Pennsylvania Public Utility Commission (PAPUC); Pennsylvania Public Water Utilities (1,849 Community Systems)
+- **Visible right now in:** Philadelphia, SE PA Suburbs (Aqua PA Main)
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), PFNA (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** EPA UCMR 5 found 119 of 390 tested PA systems (4.79M residents) above EPA's 4 ppt / 10 ppt PFAS limits, including Philadelphia (8.1 ppt PFOA / 6.0 ppt PFOS) and Aqua PA Main (12.6 ppt PFOA / 12.0 ppt PFNA / 9.2 ppt PFOS) — both legally compliant under PA DEP's 2023 14 ppt PFOA / 18 ppt PFOS rule.
+- **Concrete Pennsylvania lever:** Align PA DEP's Safe Drinking Water PFAS rule with federal 4 ppt / 10 ppt MCLs, prioritize PENNVEST principal forgiveness for municipal GAC/IX upgrades, and curb industrial PFAS discharges in the Delaware and Schuylkill basins.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public water systems.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 3.47 million Pennsylvanians (26.6% — #1 in the U.S.) drink from private wells with no statewide well code
+
+- **Bodies involved:** Pennsylvania Department of Environmental Protection (PA DEP)
+- **Visible right now in:** SE PA Suburbs (Aqua PA Main), Greater Pittsburgh (PA American)
+- **Hazards affected:** Arsenic, Nitrate (as N), PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** Pennsylvania has more private-well residents than any other U.S. state and remains one of the only states lacking statewide private-well construction or testing rules, leaving 3.47M residents unprotected from coal/shale impacts, agricultural nitrate, arsenic, and AFFF PFAS plumes.
+- **Concrete Pennsylvania lever:** Enact statewide private-well construction standards, require certified contaminant testing at rural property transfer, and fund point-of-use reverse osmosis for contaminated low-income households.
+- **Global benchmark contrast:** Singapore and the Netherlands connect >99.9% of households to regulated, continuously audited public water networks.
+- [source](https://doi.org/10.5066/F7TB15V5)
+
+### 264,961 buried lead/GRR service lines (20.3 per 1,000 residents) persist despite low major-city 90th-pct lead
+
+- **Bodies involved:** Pennsylvania Department of Environmental Protection (PA DEP); Pennsylvania Infrastructure Investment Authority (PENNVEST); Pennsylvania Public Utility Commission (PAPUC); Pennsylvania Public Water Utilities (1,849 Community Systems)
+- **Visible right now in:** Philadelphia, Pittsburgh (PWSA), Greater Pittsburgh (PA American), Erie
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Pittsburgh's post-2016 orthophosphate and lead-line overhaul cut PWSA tap lead to 2.0 ppb (matching Philadelphia), yet 167,306 projected lead and 97,655 GRR lines remain buried across Pennsylvania's aging cities and boroughs.
+- **Concrete Pennsylvania lever:** Pair PENNVEST lead-replacement grants with mandatory full curb-to-tap replacement ordinances and PAPUC rate-recovery rules that prevent partial lead-pipe replacements.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all lead service lines across 10 consolidated regional utilities.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+
+### 1,849 community utilities produce 69 health violators and 53 EPA Serious Violators across a $37.1B backlog
+
+- **Bodies involved:** Pennsylvania Department of Environmental Protection (PA DEP); Pennsylvania Infrastructure Investment Authority (PENNVEST); Pennsylvania Public Utility Commission (PAPUC); Pennsylvania Public Water Utilities (1,849 Community Systems)
+- **Visible right now in:** Pittsburgh (PWSA), Erie
+- **Hazards affected:** Lead, PFOA (PFAS), PFOS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Separate public water systems; Public water systems meeting every federal health standard; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Extreme municipal fragmentation across Pennsylvania's boroughs and townships leaves 1,849 community systems (7,318 total active PWS) struggling with compliance — 69 recorded health-based violations (72,119 residents) and 53 are EPA Serious Violators.
+- **Concrete Pennsylvania lever:** Condition PENNVEST grants on regional joint-authority consolidation or bulk interconnection so distressed small utilities gain modern treatment and operator coverage without excessive privatization markups.
+- **Global benchmark contrast:** The Netherlands consolidated more than 200 local waterworks into 10 publicly owned regional companies reaching 99.83% statutory compliance.
+- [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PA&p_systyp=CWS&p_act=Y)
 
 ## Notes and sources
 
-**Pennsylvania Drinking Water Primacy Agency** (`state_primacy_agency`) — Pennsylvania
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Pennsylvania agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Pennsylvania statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Pennsylvania Department of Environmental Protection (PA DEP)** (`pa_dep`) — Pennsylvania
+  - Owns: Holds Safe Drinking Water Act primacy over 7,318 active public water systems (1,849 community systems) and enforces Pennsylvania's Jan 2023 state PFAS MCLs (14 ppt PFOA, 18 ppt PFOS) ahead of EPA's 2029 federal limits.
+  - Limit: Has no statutory authority to regulate private domestic well construction or water quality for 3.47 million rural Pennsylvanians and does not set utility water rates. [source](https://www.pa.gov/agencies/dep/programs-and-services/water/bureau-of-safe-drinking-water.html)
 
-**Pennsylvania Local Public Water Systems** (`local_utilities`) — Pennsylvania
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Pennsylvania Infrastructure Investment Authority (PENNVEST)** (`pennvest`) — Pennsylvania
+  - Owns: Administers Pennsylvania's Drinking Water and Clean Water State Revolving Funds, awarding low-interest loans and targeted principal-forgiveness grants for PFAS filtration, lead-line replacement, and pipe upgrades.
+  - Limit: Cannot cover Pennsylvania's $37.1B 20-year water and wastewater backlog through grants alone; most projects still rely on repayable debt financed through local water bills. [source](https://www.pennvest.pa.gov/)
+
+**Pennsylvania Public Utility Commission (PAPUC)** (`papuc`) — Pennsylvania
+  - Owns: Regulates rates, service territories, acquisitions, and Distribution System Improvement Charges for investor-owned utilities (including Aqua Pennsylvania and Pennsylvania American Water) plus the Pittsburgh Water & Sewer Authority.
+  - Limit: Does not regulate rates for most municipal water authorities (such as Philadelphia Water Department) and does not set drinking-water health MCLs. [source](https://www.puc.pa.gov/water-wastewater/)
+
+**Pennsylvania Public Water Utilities (1,849 Community Systems)** (`local_utilities`) — Pennsylvania
+  - Owns: Major municipal systems (Philadelphia 1.60M, PWSA 520k, Erie 220k), large investor-owned systems (Aqua PA Main 823k, PA American Pittsburgh 686k), and over 1,800 smaller authorities operate treatment plants and mains.
+  - Limit: Hundreds of tiny rural authorities lack treatment scale (69 health-based violators and 53 EPA Serious Violators) and cannot regulate upstream industrial PFAS discharges or legacy military AFFF plumes. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PA&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +130,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Pennsylvania Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Pennsylvania Utility Rates & PENNVEST SRF Loans (Annual State Grants Not Yet Cataloged)** (`pa_local_rates_and_pennvest`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Pennsylvania's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable PENNVEST loans shoulder most of Pennsylvania's $37.1B 20-year backlog ($2,838/resident), while investor-owned PFAS and lead investments flow through PAPUC rate cases. [source](https://www.pennvest.pa.gov/)

@@ -78,6 +78,20 @@ label = "EPA health goal (MCLG)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
 
 [[standard]]
+id = "pfna"
+name = "PFNA (PFAS)"
+unit = "ppt"
+why_gap = "EPA finalized a 10 ppt PFNA MCL and MCLG in 2024 (reconsideration announced May 2025); Miami-Dade detected 6.5 ppt PFNA in UCMR 5."
+[standard.legal]
+value = 10.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
 id = "arsenic"
 name = "Arsenic"
 unit = "ppb"
@@ -165,3 +179,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "fl_pfas_vs_denmark"
+topic = "PFAS in shallow coastal aquifers vs. deep Floridan wells"
+standard_ids = ["pfoa", "pfos", "pfhxs", "pfna"]
+flagship_now = "Miami-Dade (Biscayne Aquifer): 33.0 ppt PFOS / 14.0 ppt PFOA; 11.1M Floridians (52.1% tested) > EPA 4 ppt"
+metro_worst = "Miami-Dade: 33.0 ppt PFOS / 14.0 ppt PFOA / 9.4 ppt PFHxS; Palm Beach: 20.0 ppt PFOS / 9.0 ppt PFOA"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Florida has more residents on PFAS-exceeding public systems (11.1 million) than any other state: shallow unconfined coastal aquifers (Miami-Dade, Palm Beach) and urban rivers (Tampa) run up to 31x Denmark's 2 ppt sum-of-4-PFAS cap, whereas deep confined Floridan Aquifer utilities (Jacksonville, Orlando) test non-detect."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "fl_lead_and_use_vs_netherlands"
+topic = "Tap lead & residential water demand"
+standard_ids = ["lead"]
+flagship_now = "Miami-Dade: 3.1 ppb 90th pct; FL home use: 319 L/person/day (3.3x Denmark)"
+metro_worst = "Miami-Dade: 3.1 ppb (51,707 FL lead/GRR lines; 164 EPA Serious Violators statewide)"
+global_best = "5.0 ppb legal lead cap; 97 L/person/day home use"
+global_place = "Denmark & Netherlands"
+why_gap = "Florida's five largest metro utilities keep 90th-percentile lead low (1.4–3.1 ppb), but high outdoor water use (319 L/day) stresses coastal aquifers while 164 mostly small systems sit on EPA's Serious Violator list."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/FL4130871/JSON"

@@ -1,0 +1,59 @@
+id = "miami"
+name = "Miami-Dade (MDWASA)"
+utility = "Miami-Dade Water and Sewer Department (Main System)"
+pwsid = "FL4130871"
+population = 2377460
+source_water = "Shallow unconfined groundwater (Biscayne Aquifer — Hialeah, Preston & Orr Plants)"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Serving 2.38 million residents from the shallow, highly permeable Biscayne Aquifer, Miami-Dade holds tap lead at 3.1 ppb (2023) but recorded 33.0 ppt PFOS (8.25x EPA's 4 ppt MCL), 14.0 ppt PFOA, 9.4 ppt PFHxS, 6.5 ppt PFNA, and 190 ppt 6:2 FTS in EPA UCMR 5."
+
+[[reading]]
+standard = "lead"
+value = 3.1
+low = 2.5
+high = 3.5
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (3.1 ppb in Dec 2023; 3.5 ppb in 2020; 2.5 ppb in 2019)"
+note = "Passes EPA's 15 ppb action level and Dutch 5 ppb cap; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+value = 14.0
+low = 0.0
+high = 14.0
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Dec 2023; 240 records through May 2024)"
+note = "3.5x EPA's 4.0 ppt federal PFOA MCL (effective 2029) and 7x Denmark's 2 ppt sum-of-4-PFAS legal limit."
+
+[[reading]]
+standard = "pfos"
+value = 33.0
+low = 0.0
+high = 33.0
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Dec 2023; alongside 190 ppt 6:2 FTS, 58 ppt PFHxA, 56 ppt PFPeA, 22 ppt PFBA, 20 ppt PFHpA)"
+note = "8.25x EPA's 4.0 ppt federal PFOS MCL (effective 2029), reflecting extreme vulnerability of the shallow unconfined Biscayne Aquifer to urban and airport AFFF plumes."
+
+[[reading]]
+standard = "pfhxs"
+value = 9.4
+low = 0.0
+high = 9.4
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Dec 2023)"
+note = "Just under EPA's 10.0 ppt PFHxS MCL while pushing total regulated PFAS mixture far above federal Hazard Index and Danish thresholds."
+
+[[reading]]
+standard = "pfna"
+value = 6.5
+low = 0.0
+high = 6.5
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Dec 2023)"
+note = "Below EPA's 10.0 ppt PFNA MCL individually, contributing to a 62.9 ppt combined sum-of-4-PFAS peak across PFOA, PFOS, PFHxS, and PFNA (31x Denmark's 2 ppt cap)."

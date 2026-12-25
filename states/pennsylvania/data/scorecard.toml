@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Pennsylvania."
+value = 3
+low = 3
+high = 5
+year = 2026
+conf = "high"
+source = "https://www.pa.gov/agencies/dep/programs-and-services/water/bureau-of-safe-drinking-water.html"
+note = "Three core state bodies split drinking-water primacy, capital financing, and private-utility rate oversight: PA DEP (SDWA primacy and 2023 state PFOA/PFOS MCLs), PENNVEST (DWSRF/CWSRF loans and grants), and PAPUC (rates for investor-owned utilities like Aqua PA and PA American Water), alongside two interstate river basin commissions (DRBC and SRBC, high end 5)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

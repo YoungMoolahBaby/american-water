@@ -1,0 +1,55 @@
+id = "philadelphia"
+name = "Philadelphia"
+utility = "Philadelphia Water Department"
+pwsid = "PA1510001"
+population = 1600000
+source_water = "Surface water (Delaware River — Baxter Plant; Schuylkill River — Queen Lane & Belmont Plants)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Serving 1.60 million residents with zero recent EPA health violations and 2.0 ppb tap lead (2025), Philadelphia recorded 8.1 ppt PFOA and 6.0 ppt PFOS in EPA UCMR 5 — passing PA DEP's 2023 state limits (14/18 ppt) while exceeding EPA's 4 ppt federal MCLs."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 2.0
+high = 3.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (2.0 ppb in Sep 2025 and Sep 2022; down from 3.0 ppb in 2019)"
+note = "Passes EPA's 15 ppb action level and Dutch 5 ppb cap via corrosion control; legacy lead service lines remain under replacement ahead of 2037."
+
+[[reading]]
+standard = "pfoa"
+value = 8.1
+low = 0.0
+high = 8.1
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Aug 2024; 360 records, alongside 10.0 ppt PFBS, 9.9 ppt PFPeA, 9.1 ppt PFHxA)"
+note = "More than 2x EPA's 4.0 ppt federal PFOA MCL (effective 2029) and 4x Denmark's 2 ppt sum-of-4-PFAS cap, while staying under PA DEP's 14 ppt state MCL."
+
+[[reading]]
+standard = "pfos"
+value = 6.0
+low = 0.0
+high = 6.0
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Aug 2024)"
+note = "Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029), while staying under PA DEP's 18 ppt state MCL."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (360 records through Oct 2024; all below 3.0 ppt MRL)."
+
+[[reading]]
+standard = "pfna"
+value = 4.5
+low = 0.0
+high = 4.5
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Aug 2024)"
+note = "Below EPA's 10.0 ppt federal PFNA MCL, but adds to total long-chain PFAS load above Denmark's 2 ppt sum-of-4-PFAS standard."

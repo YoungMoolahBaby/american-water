@@ -1,0 +1,43 @@
+id = "orlando_ouc"
+name = "Orlando (OUC)"
+utility = "Orlando Utilities Commission (OUC)"
+pwsid = "FL3480962"
+population = 536466
+source_water = "Deep confined groundwater (Lower Floridan Aquifer — 7 water treatment plants)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/FL3480962/JSON"
+note = "Protected deep Lower Floridan Aquifer wells keep Orlando completely non-detect across 360 EPA UCMR 5 PFAS records (through Apr 2025) with 2.0 ppb tap lead and zero recent EPA health violations."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 2.0
+high = 3.0
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (2.0 ppb in Dec 2023 and Dec 2020; down from 3.0 ppb in 2017)"
+note = "Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (360 records through Apr 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (360 records through Apr 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (360 records through Apr 2025; all below 3.0 ppt MRL)."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (360 records through Apr 2025; all below 4.0 ppt MRL)."

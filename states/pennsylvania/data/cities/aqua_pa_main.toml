@@ -1,0 +1,59 @@
+id = "aqua_pa_main"
+name = "SE PA Suburbs (Aqua PA Main)"
+utility = "Aqua Pennsylvania — Main System"
+pwsid = "PA1460073"
+population = 822600
+source_water = "Surface water (Schuylkill River, Neshaminy/Perkiomen/Crum/Ridley/Chester Creeks) & suburban wells"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Serving 823k suburban Philadelphia residents across Montgomery, Chester, Delaware, and Bucks counties, Aqua PA Main held tap lead to 0.0 ppb (2025) but posted 12.6 ppt PFOA, 12.0 ppt PFNA, 9.2 ppt PFOS, and 7.7 ppt PFHxS in EPA UCMR 5."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 3.91
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb in Sep 2025; down from 3.4 ppb in 2022 and 3.91 ppb in 2019)"
+note = "Passes EPA and Dutch tap-lead limits; EPA SDWIS logged one Nov 2024 treatment-technique violation (code 0700 / 41)."
+
+[[reading]]
+standard = "pfoa"
+value = 12.6
+low = 0.0
+high = 12.6
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Aug 2024; 1,500 records)"
+note = "Over 3x EPA's 4.0 ppt federal PFOA MCL (effective 2029), yet legally below PA DEP's 14 ppt state MCL."
+
+[[reading]]
+standard = "pfos"
+value = 9.2
+low = 0.0
+high = 9.2
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Aug 2024)"
+note = "Over 2x EPA's 4.0 ppt federal PFOS MCL (effective 2029), yet legally below PA DEP's 18 ppt state MCL."
+
+[[reading]]
+standard = "pfhxs"
+value = 7.7
+low = 0.0
+high = 7.7
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Sep 2024; alongside 21.8 ppt PFPeA and 17.2 ppt PFHxA)"
+note = "Below EPA's 10.0 ppt PFHxS MCL, contributing to elevated multi-compound PFAS exposure across suburban Philadelphia."
+
+[[reading]]
+standard = "pfna"
+value = 12.0
+low = 0.0
+high = 12.0
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Nov 2024)"
+note = "Exceeds EPA's 10.0 ppt federal PFNA MCL (effective 2029) and is 6x Denmark's 2 ppt sum-of-4-PFAS cap."

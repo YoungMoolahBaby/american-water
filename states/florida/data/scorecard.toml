@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Florida."
+value = 8
+low = 4
+high = 8
+year = 2026
+conf = "high"
+source = "https://floridadep.gov/water/source-drinking-water"
+note = "Eight distinct state and regional water bodies split Florida oversight: FDEP (SDWA primacy and DWSRF), FDOH (health advisories and private wells via county health departments), FPSC (investor-owned utility rates), plus five statutory regional Water Management Districts (SFWMD, SWFWMD, SJRWMD, SRWMD, NWFWMD) permitting aquifer withdrawals and well construction."
 [metric.benchmarks.israel]
 value = 1
 low = 1

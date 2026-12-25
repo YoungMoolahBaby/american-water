@@ -1,0 +1,43 @@
+id = "jacksonville_jea"
+name = "Jacksonville (JEA Major Grid)"
+utility = "JEA (Major Grid Water System)"
+pwsid = "FL2161328"
+population = 826664
+source_water = "Deep confined groundwater (Floridan Aquifer — 137 production wells)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/FL2161328/JSON"
+note = "Deep confined Floridan Aquifer wells keep Jacksonville non-detect for all regulated PFAS across 1,860 UCMR 5 records (only 6.8 ppt PFPeA, 5.2 ppt PFPeS, and 14 ug/L lithium) and hold tap lead to 1.5 ppb with zero recent EPA health violations."
+
+[[reading]]
+standard = "lead"
+value = 1.5
+low = 1.1
+high = 1.5
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (1.5 ppb in Dec 2023; 1.3 ppb in 2020; 1.1 ppb in 2017)"
+note = "Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (1,860 records through Sep 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (1,860 records through Sep 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (1,860 records through Sep 2024; all below 3.0 ppt MRL)."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (1,860 records through Sep 2024; all below 4.0 ppt MRL)."

@@ -39,11 +39,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if Pennsylvania enforces a stricter or earlier state MCL."
+why_gap = "PA DEP enacted an enforceable 14 ppt state PFOA MCL in January 2023, while EPA finalized a stricter 4 ppt federal MCL (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA MCL, effective 2029 (PA DEP enforces 14 ppt now)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "PA DEP's binding 14 ppt state PFOA MCL took effect Jan 14, 2023; systems must meet EPA's 4.0 ppt limit by 2029."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,11 +54,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "PA DEP enacted an enforceable 18 ppt state PFOS MCL in January 2023, while EPA finalized a stricter 4 ppt federal MCL (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA MCL, effective 2029 (PA DEP enforces 18 ppt now)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "PA DEP's binding 18 ppt state PFOS MCL took effect Jan 14, 2023; systems must meet EPA's 4.0 ppt limit by 2029."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -68,6 +70,20 @@ id = "pfhxs"
 name = "PFHxS (PFAS)"
 unit = "ppt"
 why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025). Some states enforce stricter state PFHxS MCLs."
+[standard.legal]
+value = 10.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfna"
+name = "PFNA (PFAS)"
+unit = "ppt"
+why_gap = "EPA finalized a 10 ppt PFNA MCL and MCLG in 2024 (reconsideration announced May 2025); Aqua PA Main detected 12.0 ppt PFNA in UCMR 5."
 [standard.legal]
 value = 10.0
 label = "EPA MCL, effective 2029"
@@ -165,3 +181,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "pa_pfas_vs_denmark"
+topic = "PFAS in southeastern PA surface & mixed water"
+standard_ids = ["pfoa", "pfos", "pfhxs", "pfna"]
+flagship_now = "Philadelphia: 8.1 ppt PFOA / 6.0 ppt PFOS; 4.79M PA residents (45.2% tested) > EPA 4 ppt"
+metro_worst = "Aqua PA Main: 12.6 ppt PFOA / 12.0 ppt PFNA / 9.2 ppt PFOS (passes PA's 14/18 ppt rule)"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Both Philadelphia and Aqua PA Main legally passed Pennsylvania's 2023 state PFAS rule (14 ppt PFOA / 18 ppt PFOS) while exceeding EPA's 2024 federal 4 ppt limits and running 7x–20x above Denmark's 2 ppt sum-of-4-PFAS cap."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "pa_lead_and_wells_vs_netherlands"
+topic = "Legacy lead pipes & unregulated private wells"
+standard_ids = ["lead"]
+flagship_now = "Philadelphia & PWSA: 2.0 ppb 90th pct; 264,961 PA lead/GRR lines; 3.47M on private wells"
+metro_worst = "PA American Pittsburgh: 4.0 ppb lead; 3.47M rural residents (#1 in U.S.) have zero well code"
+global_best = "5.0 ppb legal cap; >99.9% on regulated public networks"
+global_place = "Netherlands"
+why_gap = "Orthophosphate and Pittsburgh's post-2016 replacement surge cut major-city tap lead below 5 ppb, yet 264,961 lead/GRR lines remain buried and Pennsylvania has the largest unregulated private-well population in America."
+source = "https://doi.org/10.5066/F7TB15V5"

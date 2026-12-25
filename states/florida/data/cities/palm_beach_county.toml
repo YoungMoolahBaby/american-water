@@ -1,0 +1,55 @@
+id = "palm_beach_county"
+name = "Palm Beach County"
+utility = "Palm Beach County Water Utilities Department"
+pwsid = "FL4504393"
+population = 671114
+source_water = "Shallow surficial aquifer & brackish Floridan Aquifer groundwater (membrane softening & RO plants)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Tap lead sits at 1.4 ppb (2023), but EPA UCMR 5 detected 20.0 ppt PFOS (5x EPA's 4 ppt MCL), 9.0 ppt PFOA, and 6.4 ppt PFHxS in May 2025 sampling across Palm Beach County's surficial groundwater supply."
+
+[[reading]]
+standard = "lead"
+value = 1.4
+low = 1.4
+high = 2.0
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (1.4 ppb in Dec 2023; 2.0 ppb in Dec 2020; 1.8 ppb in Jun 2020)"
+note = "Passes EPA and Dutch tap-lead caps; EPA SDWIS logged one Dec 2023 Revised Total Coliform Rule violation (code 8000 / 1A)."
+
+[[reading]]
+standard = "pfoa"
+value = 9.0
+low = 0.0
+high = 9.0
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (May 2025; 240 records)"
+note = "More than 2x EPA's 4.0 ppt federal PFOA MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 20.0
+low = 0.0
+high = 20.0
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (May 2025; alongside 13.0 ppt 6:2 FTS, 7.7 ppt PFPeA, 6.5 ppt PFHxA, 6.1 ppt PFBS)"
+note = "5x EPA's 4.0 ppt federal PFOS MCL (effective 2029) and drives a 35.4 ppt combined sum-of-4-PFAS peak (17.7x Denmark's 2 ppt cap)."
+
+[[reading]]
+standard = "pfhxs"
+value = 6.4
+low = 0.0
+high = 6.4
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (May 2025)"
+note = "Below EPA's 10.0 ppt PFHxS MCL, adding to total regulated PFAS exposure."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (240 records through May 2025; all below 4.0 ppt MRL)."

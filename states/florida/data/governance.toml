@@ -1,29 +1,51 @@
 # Florida water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Florida's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "fl_dep"
 jurisdiction = "florida"
-name = "Florida Drinking Water Primacy Agency"
+name = "Florida Department of Environmental Protection (FDEP)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Florida agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Florida statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds federal Safe Drinking Water Act primacy over 4,843 active public water systems (1,598 community systems), administers Chapter 62-550 drinking-water rules and Florida's DWSRF/CWSRF loan programs, and tracks PFAS contamination plumes."
+cannot_do = "Cannot enforce federal SDWA rules on private residential wells serving 2.46 million Floridians and splits groundwater permitting with five independent regional Water Management Districts."
+source = "https://floridadep.gov/water/source-drinking-water"
+
+[[body]]
+id = "fl_wmds"
+jurisdiction = "florida"
+name = "Five Florida Regional Water Management Districts (SFWMD, SWFWMD, SJRWMD, SRWMD, NWFWMD)"
+role = "regulator"
+owns = "Issue consumptive-use aquifer withdrawal permits, regulate well construction, protect springs/wetlands, and manage regional water-supply planning and flood control across Florida's five hydrologic basins."
+cannot_do = "Do not hold SDWA tap-water enforcement primacy and do not operate municipal drinking-water treatment plants."
+source = "https://floridadep.gov/owper/water-policy/content/water-management-districts"
+
+[[body]]
+id = "fl_doh"
+jurisdiction = "florida"
+name = "Florida Department of Health (FDOH & County Health Departments)"
+role = "regulator"
+owns = "Assists FDEP on drinking-water health risk evaluations, issues health advisories, operates delegated drinking-water programs in select counties, and oversees private domestic well construction and safety guidance."
+cannot_do = "Cannot mandate recurring routine PFAS, nitrate, or arsenic testing for existing private wells and does not finance municipal PFAS treatment plants."
+source = "https://www.floridahealth.gov/environmental-health/drinking-water/"
+
+[[body]]
+id = "fl_psc"
+jurisdiction = "florida"
+name = "Florida Public Service Commission (FPSC)"
+role = "regulator"
+owns = "Regulates rates, service territories, and capital cost recovery for investor-owned water and wastewater utilities operating across jurisdictional Florida counties."
+cannot_do = "Does not regulate rates or budgets of municipal and county water giants (Miami-Dade, JEA, Tampa, Palm Beach County, OUC) and does not set water-quality standards."
+source = "https://www.floridapsc.com/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "florida"
-name = "Florida Local Public Water Systems"
+name = "Florida Public Water Utilities (1,598 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Large county/municipal systems (Miami-Dade 2.38M, JEA 827k, Tampa 734k, Palm Beach County 671k, Orlando OUC 536k) plus over 1,500 smaller systems operate wellfields, reverse-osmosis/lime-softening plants, and distribution mains."
+cannot_do = "Small systems struggle with sustained compliance (164 EPA Serious Violators statewide), and even major utilities tapping unconfined coastal aquifers cannot prevent upstream AFFF, landfill, or septic PFAS plumes."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=FL&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +104,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Florida Local Water Rates & Municipal Bonds (Placeholder)"
+id = "fl_local_rates_and_dwsrf"
+name = "Florida Utility Rates & FDEP DWSRF Loans (Annual State Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Florida's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers and repayable FDEP DWSRF/CWSRF loans carry most of Florida's $73.3B 20-year backlog ($3,125/resident — #3 largest in the U.S.), while federal BIL Emerging Contaminants funds only partially offset PFAS plant retrofits across 160 affected utilities."
+source = "https://floridadep.gov/wra/srf"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Florida statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "fl_pfas_11m_shallow_aquifers"
+title = "11.10 million Floridians (52.1% tested — #1 in the U.S.) drink from systems above EPA's 4 ppt PFAS MCLs"
+bodies = ["fl_dep", "fl_wmds", "local_utilities"]
+metrics = ["pfas", "meets_standards"]
+standards = ["pfoa", "pfos", "pfhxs", "pfna"]
+fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro", "source_protection"]
+cities = ["miami", "palm_beach_county", "tampa"]
+what_drops = "EPA UCMR 5 found 160 of 408 tested Florida systems above federal 4 ppt / 10 ppt PFAS limits, driven by shallow unconfined coastal aquifers and urban rivers: Miami-Dade hit 33.0 ppt PFOS / 14.0 ppt PFOA / 9.4 ppt PFHxS, Palm Beach County hit 20.0 ppt PFOS / 9.0 ppt PFOA, and Tampa hit 6.9 ppt PFOS / 4.6 ppt PFOA (while deep Floridan Aquifer systems in Jacksonville and Orlando tested non-detect)."
+state_lever = "Accelerate FDEP DWSRF Emerging Contaminants financing for GAC, ion-exchange, and membrane upgrades at Biscayne/surficial wellfields, and pair WMD wellfield protection zones with enforceable industrial/AFFF PFAS cleanup orders."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater utilities backed by national aquifer mapping."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "fl_serious_violators_164"
+title = "164 EPA Serious Violators (10.3% of Florida's 1,598 community systems) sit in chronic SDWA non-compliance"
+bodies = ["fl_dep", "fl_doh", "fl_psc", "local_utilities"]
+metrics = ["meets_standards", "water_systems"]
+standards = ["lead", "tthm", "haa5"]
+fixes = ["gac_filtration", "corrosion_control"]
+cities = ["palm_beach_county"]
+what_drops = "Even though Florida's five largest metro systems stay largely violation-free, 164 mostly small and private community systems across Florida are flagged as EPA Serious Violators (10.3% of active CWS — top 3 worst rate in the U.S.), exposing gaps in small-system monitoring, reporting, and enforcement."
+state_lever = "Use FDEP receivership and FPSC regional acquisition/interconnection authority to fold chronically failing small systems into financially capable county or regional utilities."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=FL&p_systyp=CWS&p_act=Y"
+
+[[seam]]
+id = "fl_73b_backlog_and_home_use"
+title = "$73.3B 20-year backlog (#3 in the U.S.) collides with 319 L/day home water use and coastal saltwater intrusion"
+bodies = ["fl_dep", "fl_wmds", "local_utilities"]
+metrics = ["funding_need", "home_use"]
+standards = ["nitrate", "pfoa", "pfos"]
+fixes = ["centralized_ro", "source_protection"]
+cities = ["miami", "tampa", "orlando_ouc", "jacksonville_jea"]
+what_drops = "Florida carries $26.8B in drinking-water need plus $46.6B in clean-water/septic-to-sewer need while household water deliveries average 319 L/person/day (3.3x Denmark's 97 L/day), driving groundwater drawdown, spring nitrate loading, and coastal saltwater intrusion."
+state_lever = "Pair WMD inclining-block conservation tariffs and mandatory reclaimed-water irrigation standards with sustained state grant matches for septic-to-sewer and membrane/reuse capacity."
+benchmark_contrast = "Singapore recycles up to 40% via NEWater at 141 L/person/day, while Denmark holds home use to 97 L/person/day through universal metering and volumetric pricing."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"
+
+[[seam]]
+id = "fl_private_wells_246m"
+title = "2.46 million Floridians (10.5%) drink from private wells over permeable karst and surficial aquifers"
+bodies = ["fl_doh", "fl_dep", "fl_wmds"]
+metrics = ["private_well_people"]
+standards = ["nitrate", "arsenic", "pfoa", "pfos"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["jacksonville_jea", "orlando_ouc"]
+what_drops = "Florida's porous limestone geology transmits surface septic nitrate, agricultural runoff, and AFFF PFAS rapidly into shallow private wells serving 2.46M residents who have no mandatory ongoing SDWA water-quality monitoring."
+state_lever = "Expand FDOH private-well PFAS and nitrate testing subsidies in high-vulnerability karst basins and mandate certified testing at property sale."
+benchmark_contrast = "Singapore and the Netherlands connect >99.9% of households to continuously audited public networks."
+source = "https://doi.org/10.5066/F7TB15V5"
