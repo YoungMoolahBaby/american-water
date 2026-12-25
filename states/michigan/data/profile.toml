@@ -20,3 +20,18 @@ watershed_title = "Great Lakes & Watershed Source Protection"
 watershed_note = "Great Lakes watershed, nonpoint agricultural runoff, and PFAS site remediation (MPART) — kept separate from municipal pipe and lead-line capital gaps."
 one_time_title = "Finite One-Time Infrastructure Pots (IIJA LSLR & EC)"
 one_time_note = "Federal IIJA lead service line replacement allotments (~$143.5M in recent Michigan cycles) and emerging-contaminant grants — substantial but far below statewide replacement needs."
+
+[federal_triage]
+population = 10127884
+population_year = 2025
+population_source = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv"
+cws_count = 1391
+cws_health_vio_count = 34
+cws_health_vio_pop = 87060
+cws_serious_vio_count = 12
+echo_source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MI&p_systyp=CWS&p_act=Y"
+ucmr5_pfas_tested_pws = 319
+ucmr5_pfas_exceed_pws = 7
+ucmr5_pfas_tested_pop = 6781950
+ucmr5_pfas_exceed_pop = 239135
+ucmr5_source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

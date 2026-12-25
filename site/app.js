@@ -594,7 +594,7 @@
     const dirSearch = document.getElementById("dir-search");
     const dirTbody = document.getElementById("dir-tbody");
     const dirEmpty = document.getElementById("dir-empty");
-    let sortKey = "tier";
+    let sortKey = "severity";
     let sortAsc = false;
 
     function applyDirFilter() {
@@ -611,6 +611,40 @@
       if (dirEmpty) dirEmpty.hidden = shown > 0;
     }
 
+    const sortBtns = Array.from(document.querySelectorAll("[data-dir-sort]"));
+    function runDirSort(key, asc) {
+      sortKey = key;
+      sortAsc = asc;
+      sortBtns.forEach((b) => {
+        const active = b.dataset.dirSort === key;
+        b.classList.toggle("sort-active", active);
+        const th = b.closest("th");
+        if (th) {
+          if (active) th.setAttribute("aria-sort", sortAsc ? "ascending" : "descending");
+          else th.removeAttribute("aria-sort");
+        }
+        const arrow = b.querySelector(".sort-arrow");
+        if (arrow) arrow.textContent = active ? (sortAsc ? "\u2191" : "\u2193") : "\u2195";
+      });
+      const rows = Array.from(dirTbody.querySelectorAll("[data-dir-row]"));
+      rows.sort((a, b) => {
+        if (key === "name") {
+          const va = a.dataset.sortName || "";
+          const vb = b.dataset.sortName || "";
+          return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        }
+        const attr = "sort" + key.charAt(0).toUpperCase() + key.slice(1);
+        const na = parseFloat(a.dataset[attr] || "-1");
+        const nb = parseFloat(b.dataset[attr] || "-1");
+        if (na < 0 && nb < 0) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
+        if (na < 0) return 1;
+        if (nb < 0) return -1;
+        if (na === nb) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
+        return sortAsc ? na - nb : nb - na;
+      });
+      rows.forEach((r) => dirTbody.appendChild(r));
+    }
+
     function setDirTier(t) {
       dirTier = t;
       document.querySelectorAll("[data-dir-tier-chip]").forEach((b) => {
@@ -621,6 +655,16 @@
       });
       applyDirFilter();
     }
+
+    document.querySelectorAll("[data-dir-lens]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lens = btn.dataset.dirLens;
+        document.querySelectorAll("[data-dir-lens]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        runDirSort(lens, false);
+      });
+    });
 
     document.querySelectorAll("[data-dir-tier-chip]").forEach((btn) => {
       btn.addEventListener("click", () => setDirTier(btn.dataset.dirTierChip));
@@ -642,44 +686,14 @@
     });
     if (dirSearch) dirSearch.addEventListener("input", applyDirFilter);
 
-    const sortBtns = Array.from(document.querySelectorAll("[data-dir-sort]"));
     sortBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.dirSort;
-        if (sortKey === key) {
-          sortAsc = !sortAsc;
-        } else {
-          sortKey = key;
-          sortAsc = key === "name";
-        }
-        sortBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("sort-active", active);
-          const th = b.closest("th");
-          if (th) {
-            if (active) th.setAttribute("aria-sort", sortAsc ? "ascending" : "descending");
-            else th.removeAttribute("aria-sort");
-          }
-          const arrow = b.querySelector(".sort-arrow");
-          if (arrow) arrow.textContent = active ? (sortAsc ? "\u2191" : "\u2193") : "\u2195";
+        const nextAsc = sortKey === key ? !sortAsc : key === "name";
+        document.querySelectorAll("[data-dir-lens]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.dirLens === key && !nextAsc);
         });
-        const rows = Array.from(dirTbody.querySelectorAll("[data-dir-row]"));
-        rows.sort((a, b) => {
-          if (key === "name") {
-            const va = a.dataset.sortName || "";
-            const vb = b.dataset.sortName || "";
-            return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
-          }
-          const attr = "sort" + key.charAt(0).toUpperCase() + key.slice(1);
-          const na = parseFloat(a.dataset[attr] || "-1");
-          const nb = parseFloat(b.dataset[attr] || "-1");
-          if (na < 0 && nb < 0) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
-          if (na < 0) return 1;
-          if (nb < 0) return -1;
-          if (na === nb) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
-          return sortAsc ? na - nb : nb - na;
-        });
-        rows.forEach((r) => dirTbody.appendChild(r));
+        runDirSort(key, nextAsc);
       });
     });
   }

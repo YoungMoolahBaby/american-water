@@ -11,3 +11,18 @@ secondary_city_ids = []
 climate = "arid"
 has_wasm_sandbox = false
 utilities_label = "316 community utilities"
+
+[federal_triage]
+population = 588753
+population_year = 2025
+population_source = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv"
+cws_count = 327
+cws_health_vio_count = 20
+cws_health_vio_pop = 9711
+cws_serious_vio_count = 7
+echo_source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=WY&p_systyp=CWS&p_act=Y"
+ucmr5_pfas_tested_pws = 33
+ucmr5_pfas_exceed_pws = 1
+ucmr5_pfas_tested_pop = 404170
+ucmr5_pfas_exceed_pop = 10330
+ucmr5_source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

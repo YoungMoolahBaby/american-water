@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 2 behind, 7 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 4 behind, 5 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -10,9 +10,9 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | New York | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| Public water systems meeting every federal health standard | no number | 99.5% (2024) | 100% (2025) | 99.8% (2025) | 99.5% (2025) | 100% | **not measured** |
+| Public water systems meeting every federal health standard | 97.6% (2026) | 99.5% (2024) | 100% (2025) | 99.8% (2025) | 99.5% (2025) | 100% | **behind** by 2.4% |
 | Lead service lines still in the ground | 383,390 lines (2025) | n/a | n/a | n/a | n/a | 0 lines | **behind** by 383,390 lines |
-| People served by water systems that tested above the federal PFAS limits | no number | n/a | n/a | n/a | n/a | 0 people | **not measured** |
+| People served by water systems that tested above the federal PFAS limits | 2,458,110 people (2026) | n/a | n/a | n/a | n/a | 0 people | **behind** by 2,458,110 people |
 | People drinking from private wells | 2,499,435 people (2015) | n/a | n/a | n/a | n/a | none yet | no target yet |
 
 ## Rivers, lakes and groundwater
@@ -43,7 +43,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Public water systems meeting every federal health standard** (`meets_standards`)
   - Covers public systems only, not private wells. Federal standards do not cover every contaminant.
   - Target: Every public system meets every federal health standard.
-  - New York: Not yet researched for New York. Check the state's annual Safe Drinking Water Act compliance report.
+  - New York: 97.6, confidence high. EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 53 of 2,253 active CWS (9,327,141 residents served) recorded at least one health-based MCL, MRDL, or Treatment Technique violation, with 18 EPA Serious Violators. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NY&p_systyp=CWS&p_act=Y)
   - Israel: 99.5, confidence high. A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf)
   - Singapore: 100, confidence high. A different measure: share of water tests meeting World Health Organization guidelines (100% for ten straight years). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 99.8 (range 99.8 to 99.9), confidence high. A different measure: share of statutory drinking-water measurements meeting Dutch Drinking Water Decree limits (99.83% in 2025). [source](https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025)
@@ -57,7 +57,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **People served by water systems that tested above the federal PFAS limits** (`pfas`)
   - Tracks residents served by public water systems exceeding EPA's 2024 PFAS MCLs (or stricter state PFAS MCLs where applicable).
   - Target: Nobody drinks water above enforceable PFAS limits.
-  - New York: Not yet researched for New York. Check EPA UCMR 5 data and the state's PFAS sampling dashboard.
+  - New York: 2,458,110, confidence high. EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 52 of 334 tested utilities (2,458,110 residents, 14.4% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs (PFOA/PFOS > 4 ppt or PFHxS/PFNA/HFPO-DA > 10 ppt). Single-sample peaks can exceed running-annual-average compliance totals. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
 **People drinking from private wells** (`private_well_people`)
   - Private domestic wells are exempt from the federal Safe Drinking Water Act.

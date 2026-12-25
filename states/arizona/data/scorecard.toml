@@ -41,8 +41,13 @@ value = 100
 from = "standard"
 why = "Every public system meets every federal health standard."
 [metric.state]
-note = "Not yet verified from a single published statewide annual percentage. ADEQ tracks live MCL and treatment-technique exceedances across 1,508 systems on AZSDWIS (azsdwis.azdeq.gov)."
-source = "https://www.azdeq.gov/drinking-water-compliance"
+value = 92.4
+low = 92.4
+high = 92.4
+year = 2026
+conf = "high"
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AZ&p_systyp=CWS&p_act=Y"
+note = "EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 70 of 920 active CWS (173,276 residents served) recorded at least one health-based MCL, MRDL, or Treatment Technique violation, with 48 EPA Serious Violators."
 [metric.benchmarks.israel]
 value = 99.5
 low = 99.5
@@ -108,8 +113,13 @@ value = 0
 from = "standard"
 why = "Nobody drinks water above enforceable PFAS limits."
 [metric.state]
-note = "Not yet verified as a single statewide population headcount from ADEQ/EPA UCMR 5 data. Tucson Water actively shuts down wells approaching PFAS limits."
-source = "https://www.azdeq.gov/pfas"
+value = 1041906
+low = 1041906
+high = 1041906
+year = 2026
+conf = "high"
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 25 of 152 tested utilities (1,041,906 residents, 15.4% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs (PFOA/PFOS > 4 ppt or PFHxS/PFNA/HFPO-DA > 10 ppt). Single-sample peaks can exceed running-annual-average compliance totals."
 
 [[metric]]
 id = "private_well_people"

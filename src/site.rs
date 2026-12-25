@@ -14,7 +14,7 @@ use crate::governance::{
     format_millions_range, format_stream_amount, FundingCadence, FundingMechanism, FundingScope,
     Governance,
 };
-use crate::profile::{ClimateProfile, Profile, PyramidTier};
+use crate::profile::{ClimateProfile, FederalTriage, Profile, PyramidTier};
 use crate::regional::{
     EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional,
 };
@@ -62,6 +62,7 @@ pub struct StateDirectoryRow {
     pub cities_count: usize,
     pub measured_count: usize,
     pub total_metrics: usize,
+    pub federal_triage: Option<FederalTriage>,
 }
 
 /// Compute a state's live Pyramid Tier directly from its validated data layers.
@@ -3556,8 +3557,210 @@ pub fn build_site_with_states(
     }
 }
 
+/// Computed 6-pillar federal triage metrics & ranks for one state row.
+struct ComputedTriage {
+    idx: usize,
+    population: Option<u64>,
+    health_vio_sys_pct: Option<f64>,
+    health_vio_cws: u32,
+    serious_vio_cws: u32,
+    health_vio_pop: u64,
+    pfas_exceed_pop_pct: Option<f64>,
+    pfas_exceed_pop: u64,
+    lead_per_1k: Option<f64>,
+    need_per_cap: Option<f64>,
+    well_pct: Option<f64>,
+    home_use_l: Option<f64>,
+    /// Equal-weighted 6-pillar per-resident severity score (0–100, higher = worse).
+    severity_score: f64,
+    /// Equal-weighted 5-pillar total people/dollars scale score (0–100, higher = larger).
+    scale_score: f64,
+    /// 1-based rank by `severity_score` descending (1 = highest priority).
+    severity_rank: usize,
+    /// Top single risk pillar name for quick triage scanning.
+    top_driver: &'static str,
+}
+
+fn mid_percentiles(vals: &[Option<f64>]) -> Vec<Option<f64>> {
+    let valid: Vec<f64> = vals.iter().copied().flatten().collect();
+    let n = valid.len();
+    vals.iter()
+        .map(|opt| {
+            let v = (*opt)?;
+            if n <= 1 {
+                return Some(50.0);
+            }
+            let less = valid.iter().filter(|&&x| x < v).count() as f64;
+            let eq = valid.iter().filter(|&&x| (x - v).abs() <= 1e-12).count() as f64;
+            Some(100.0 * (less + 0.5 * (eq - 1.0)) / ((n - 1) as f64))
+        })
+        .collect()
+}
+
+fn compute_triage(rows: &[StateDirectoryRow]) -> Vec<ComputedTriage> {
+    let n = rows.len();
+    let mut health_raw = Vec::with_capacity(n);
+    let mut pfas_raw = Vec::with_capacity(n);
+    let mut lead_1k_raw = Vec::with_capacity(n);
+    let mut need_pc_raw = Vec::with_capacity(n);
+    let mut well_pct_raw = Vec::with_capacity(n);
+    let mut home_raw = Vec::with_capacity(n);
+
+    // Total-scale pillars (people / dollars hit)
+    let mut scale_need = Vec::with_capacity(n);
+    let mut scale_lead = Vec::with_capacity(n);
+    let mut scale_hb_pop = Vec::with_capacity(n);
+    let mut scale_pfas_pop = Vec::with_capacity(n);
+    let mut scale_wells = Vec::with_capacity(n);
+
+    let mut out = Vec::with_capacity(n);
+    for (idx, r) in rows.iter().enumerate() {
+        let ft = r.federal_triage.as_ref();
+        let pop = ft.map(|f| f.population).filter(|&p| p > 0);
+        let pop_f = pop.map(|p| p as f64);
+
+        let hb_sys = ft.map(FederalTriage::health_vio_sys_pct);
+        let sv_sys = ft.map(FederalTriage::serious_vio_sys_pct);
+        let health_idx = match (hb_sys, sv_sys) {
+            (Some(h), Some(s)) => Some(h + 1.5 * s),
+            _ => None,
+        };
+        let pfas_pop_pct = ft.map(FederalTriage::pfas_exceed_pop_pct);
+        let pfas_sys_pct = ft.map(FederalTriage::pfas_exceed_sys_pct);
+        let pfas_idx = match (pfas_sys_pct, pfas_pop_pct) {
+            (Some(s), Some(p)) => Some(0.5 * s + 0.5 * p),
+            _ => None,
+        };
+        let lead_1k = match (r.lead_lines, pop_f) {
+            (Some(l), Some(p)) => Some(1000.0 * l / p),
+            _ => None,
+        };
+        let need_pc = match (r.funding_need_bn, pop_f) {
+            (Some(b), Some(p)) => Some((b * 1_000_000_000.0) / p),
+            _ => None,
+        };
+        let well_pct = match (r.private_well_people, pop_f) {
+            (Some(w), Some(p)) => Some((100.0 * w / p).min(100.0)),
+            _ => None,
+        };
+
+        health_raw.push(health_idx);
+        pfas_raw.push(pfas_idx);
+        lead_1k_raw.push(lead_1k);
+        need_pc_raw.push(need_pc);
+        well_pct_raw.push(well_pct);
+        home_raw.push(r.home_use_l);
+
+        scale_need.push(r.funding_need_bn);
+        scale_lead.push(r.lead_lines);
+        scale_hb_pop.push(ft.map(|f| f.cws_health_vio_pop as f64));
+        scale_pfas_pop.push(ft.map(|f| f.ucmr5_pfas_exceed_pop as f64));
+        scale_wells.push(r.private_well_people);
+
+        out.push(ComputedTriage {
+            idx,
+            population: pop,
+            health_vio_sys_pct: hb_sys,
+            health_vio_cws: ft.map_or(0, |f| f.cws_health_vio_count),
+            serious_vio_cws: ft.map_or(0, |f| f.cws_serious_vio_count),
+            health_vio_pop: ft.map_or(0, |f| f.cws_health_vio_pop),
+            pfas_exceed_pop_pct: pfas_pop_pct,
+            pfas_exceed_pop: ft.map_or(0, |f| f.ucmr5_pfas_exceed_pop),
+            lead_per_1k: lead_1k,
+            need_per_cap: need_pc,
+            well_pct,
+            home_use_l: r.home_use_l,
+            severity_score: 0.0,
+            scale_score: 0.0,
+            severity_rank: 0,
+            top_driver: "Balanced",
+        });
+    }
+
+    let p_health = mid_percentiles(&health_raw);
+    let p_pfas = mid_percentiles(&pfas_raw);
+    let p_lead = mid_percentiles(&lead_1k_raw);
+    let p_need = mid_percentiles(&need_pc_raw);
+    let p_well = mid_percentiles(&well_pct_raw);
+    let p_home = mid_percentiles(&home_raw);
+
+    let s_need = mid_percentiles(&scale_need);
+    let s_lead = mid_percentiles(&scale_lead);
+    let s_hb = mid_percentiles(&scale_hb_pop);
+    let s_pfas = mid_percentiles(&scale_pfas_pop);
+    let s_wells = mid_percentiles(&scale_wells);
+
+    for i in 0..n {
+        let sev_pillars: [(&str, Option<f64>); 6] = [
+            ("Health Vio", p_health[i]),
+            ("PFAS", p_pfas[i]),
+            ("Lead/1k", p_lead[i]),
+            ("Backlog/p", p_need[i]),
+            ("Wells %", p_well[i]),
+            ("Home Use", p_home[i]),
+        ];
+        let mut sev_sum = 0.0;
+        let mut sev_cnt = 0usize;
+        let mut best_driver = "Baseline";
+        let mut best_val = -1.0_f64;
+        for (lbl, opt) in sev_pillars {
+            if let Some(v) = opt {
+                sev_sum += v;
+                sev_cnt += 1;
+                if v > best_val {
+                    best_val = v;
+                    best_driver = lbl;
+                }
+            }
+        }
+        out[i].severity_score = if sev_cnt > 0 {
+            sev_sum / (sev_cnt as f64)
+        } else {
+            0.0
+        };
+        out[i].top_driver = best_driver;
+
+        let sc_vals = [s_need[i], s_lead[i], s_hb[i], s_pfas[i], s_wells[i]];
+        let mut sc_sum = 0.0;
+        let mut sc_cnt = 0usize;
+        for v in sc_vals.into_iter().flatten() {
+            sc_sum += v;
+            sc_cnt += 1;
+        }
+        out[i].scale_score = if sc_cnt > 0 {
+            sc_sum / (sc_cnt as f64)
+        } else {
+            0.0
+        };
+    }
+
+    let mut order: Vec<usize> = (0..n).collect();
+    order.sort_by(|&a, &b| {
+        out[b]
+            .severity_score
+            .partial_cmp(&out[a].severity_score)
+            .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| rows[a].name.cmp(&rows[b].name))
+    });
+    for (rank0, idx) in order.into_iter().enumerate() {
+        out[idx].severity_rank = rank0 + 1;
+    }
+    out
+}
+
+fn fmt_millions_people(n: u64) -> String {
+    if n >= 1_000_000 {
+        format!("{:.1}M", (n as f64) / 1_000_000.0)
+    } else if n >= 1_000 {
+        format!("{}k", number(((n as f64) / 1_000.0).round()))
+    } else {
+        number(n as f64)
+    }
+}
+
 /// Build the unified National Pyramid Directory (`site/states.html`) ranking
-/// and comparing every tracked U.S. state from L4 Blueprint apex down to L1 federal baseline.
+/// and comparing every tracked U.S. state from L4 Blueprint apex down to L1 federal baseline,
+/// paired with a transparent 6-pillar federal Priority Triage Ranking.
 pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateLink]) -> String {
     let n_total = rows.len();
     let count_tier = |t: PyramidTier| rows.iter().filter(|r| r.tier == t).count();
@@ -3570,14 +3773,63 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
     let l3_word = sw(n_l3);
     let l2_word = sw(n_l2);
 
+    let triage = compute_triage(rows);
+
     let total_need_bn: f64 = rows.iter().filter_map(|r| r.funding_need_bn).sum();
     let total_lead: f64 = rows.iter().filter_map(|r| r.lead_lines).sum();
-    let total_systems: f64 = rows.iter().filter_map(|r| r.water_systems).sum();
     let total_wells: f64 = rows.iter().filter_map(|r| r.private_well_people).sum();
     let total_cities: usize = rows.iter().map(|r| r.cities_count).sum();
+    let total_pop: u64 = triage.iter().filter_map(|t| t.population).sum();
+    let total_hb_pop: u64 = triage.iter().map(|t| t.health_vio_pop).sum();
+    let total_hb_cws: u32 = triage.iter().map(|t| t.health_vio_cws).sum();
+    let total_pfas_pop: u64 = triage.iter().map(|t| t.pfas_exceed_pop).sum();
+    let total_pfas_tested_pop: u64 = rows
+        .iter()
+        .filter_map(|r| r.federal_triage.as_ref().map(|f| f.ucmr5_pfas_tested_pop))
+        .sum();
+    let avg_need_per_cap = if total_pop > 0 {
+        (total_need_bn * 1_000_000_000.0) / (total_pop as f64)
+    } else {
+        0.0
+    };
+    let pfas_tested_pct = if total_pfas_tested_pop > 0 {
+        100.0 * (total_pfas_pop as f64) / (total_pfas_tested_pop as f64)
+    } else {
+        0.0
+    };
 
-    let mut sorted: Vec<&StateDirectoryRow> = rows.iter().collect();
-    sorted.sort_by(|a, b| b.tier.cmp(&a.tier).then_with(|| a.name.cmp(&b.name)));
+    // Default directory order: Severity Rank (#1 worst first)
+    let mut sorted_idx: Vec<usize> = (0..n_total).collect();
+    sorted_idx.sort_by_key(|&i| triage[i].severity_rank);
+
+    // Top 6 L1 baseline states next in queue to diamond upward
+    let top_l1_queue: Vec<usize> = sorted_idx
+        .iter()
+        .copied()
+        .filter(|&i| rows[i].tier == PyramidTier::L1Baseline)
+        .take(6)
+        .collect();
+
+    // Helper for 6 pillar mini-leaderboards (top 3 worst per individual federal metric)
+    let top3 = |extract: fn(&ComputedTriage) -> Option<f64>| -> Vec<(usize, f64)> {
+        let mut pairs: Vec<(usize, f64)> = triage
+            .iter()
+            .filter_map(|t| extract(t).map(|v| (t.idx, v)))
+            .collect();
+        pairs.sort_by(|a, b| {
+            b.1.partial_cmp(&a.1)
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then_with(|| rows[a.0].name.cmp(&rows[b.0].name))
+        });
+        pairs.truncate(3);
+        pairs
+    };
+    let top_health = top3(|t| t.health_vio_sys_pct);
+    let top_pfas = top3(|t| t.pfas_exceed_pop_pct);
+    let top_lead = top3(|t| t.lead_per_1k);
+    let top_need = top3(|t| t.need_per_cap);
+    let top_wells = top3(|t| t.well_pct);
+    let top_home = top3(|t| t.home_use_l);
 
     let mut html = String::new();
     let _ = write!(
@@ -3587,8 +3839,8 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>U.S. Water Pyramid Directory — All {n_total} States</title>
-  <meta name="description" content="Pyramid-structured U.S. state water scorecard comparing {n_total} states from uniform EPA/USGS federal baselines (L1) up to full regional engineering blueprints (L4).">
+  <title>U.S. Water Priority Triage &amp; Pyramid — All {n_total} States</title>
+  <meta name="description" content="Ranks all {n_total} contiguous U.S. states on uniform federal drinking-water risk (EPA ECHO health violations, UCMR 5 PFAS, lead density, capital backlog, private wells, home use) to find where help is needed most.">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -3601,8 +3853,8 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
         html,
         r#"    <div class="container header-inner">
       <div>
-        <div class="brand">U.S. Water Scorecard Pyramid</div>
-        <div class="tagline">Diamonding the foundation from the top up — uniform federal baseline across {n_total} states, deep engineering blueprints where it counts most</div>
+        <div class="brand">U.S. Water Priority Triage &amp; Pyramid</div>
+        <div class="tagline">Ranking all {n_total} lower states on uniform federal water risk — finding where help is needed most, then diamonding upward</div>
       </div>
       <div class="meta-pills mono">
         <span>{n_total} states</span>
@@ -3618,23 +3870,125 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
       <article class="kpi-card">
         <div class="kpi-label">Combined 20-yr EPA need</div>
         <div class="kpi-big mono">${}B</div>
-        <div class="kpi-foot">Sum of EPA 7th DWINSA + 2022 CWNS across {n_total} states</div>
+        <div class="kpi-foot">${}/resident avg across {n_total} states (7th DWINSA + 2022 CWNS)</div>
       </article>
       <article class="kpi-card">
-        <div class="kpi-label">Projected lead service lines</div>
-        <div class="kpi-big mono">{}</div>
-        <div class="kpi-foot">From EPA 7th DWINSA &amp; state inventories</div>
+        <div class="kpi-label">UCMR 5 PFAS &gt; EPA limits</div>
+        <div class="kpi-big mono txt-fail">{}</div>
+        <div class="kpi-foot">{:.1}% of tested residents on utilities with a sample over 2024 EPA PFAS MCLs</div>
       </article>
       <article class="kpi-card">
-        <div class="kpi-label">Active public water systems</div>
-        <div class="kpi-big mono">{}</div>
-        <div class="kpi-foot">Fragmented utilities tracked via EPA SDWIS / state reports</div>
+        <div class="kpi-label">3-yr tap health violations</div>
+        <div class="kpi-big mono txt-warn">{}</div>
+        <div class="kpi-foot">Residents across {} active community utilities (EPA ECHO/SDWIS)</div>
       </article>
       <article class="kpi-card">
-        <div class="kpi-label">Private domestic well residents</div>
+        <div class="kpi-label">Lead lines &amp; private wells</div>
         <div class="kpi-big mono">{}</div>
-        <div class="kpi-foot">Outside the federal Safe Drinking Water Act (USGS / state)</div>
+        <div class="kpi-foot">Projected lead/GRR lines · {} people on unregulated private wells</div>
       </article>
+    </div>
+
+    <div class="card triage-card-wrap">
+      <div class="card-head">
+        <div>
+          <h2 class="section-h2" style="margin:0">Priority Triage: Worst L1 States Next in Queue</h2>
+          <p class="card-desc">Highest-severity states still at L1 Federal Baseline — ranked by equal-weighted percentiles across 6 uniform federal risk pillars (tap health violations, UCMR 5 PFAS, lead density, capital backlog per person, private-well blind spot, and home water stress). Click any state to inspect its scorecard.</p>
+        </div>
+      </div>
+      <div class="triage-queue-grid">
+"#,
+        esc(&number(total_need_bn.round())),
+        esc(&number(avg_need_per_cap.round())),
+        esc(&fmt_millions_people(total_pfas_pop)),
+        pfas_tested_pct,
+        esc(&fmt_millions_people(total_hb_pop)),
+        esc(&number(total_hb_cws as f64)),
+        esc(&fmt_millions_people(total_lead.round() as u64)),
+        esc(&fmt_millions_people(total_wells.round() as u64)),
+    );
+
+    for idx in top_l1_queue {
+        let r = &rows[idx];
+        let t = &triage[idx];
+        let hb_txt = t
+            .health_vio_sys_pct
+            .map(|v| format!("{v:.1}% CWS vio"))
+            .unwrap_or_else(|| "—".into());
+        let pfas_txt = t
+            .pfas_exceed_pop_pct
+            .map(|v| format!("{v:.1}% PFAS"))
+            .unwrap_or_else(|| "—".into());
+        let need_txt = t
+            .need_per_cap
+            .map(|v| format!("${}/p backlog", number(v.round())))
+            .unwrap_or_else(|| "—".into());
+        let lead_txt = t
+            .lead_per_1k
+            .map(|v| format!("{v:.1} lead/1k"))
+            .unwrap_or_else(|| "—".into());
+        let _ = write!(
+            html,
+            r#"        <a class="triage-queue-item" href="{}">
+          <div class="tq-top">
+            <span class="tq-rank mono">#{}</span>
+            <strong>{}</strong>
+            <span class="score-pill score-high mono">{:.1}</span>
+          </div>
+          <div class="tq-driver"><span class="pill pill-fail">Top driver: {}</span> <span class="tier-badge tier-1 mono">L1 &rarr; next</span></div>
+          <div class="tq-facts mono">{hb_txt} · {pfas_txt}<br>{need_txt} · {lead_txt}</div>
+        </a>
+"#,
+            esc(&r.href),
+            t.severity_rank,
+            esc(&r.name),
+            t.severity_score,
+            esc(t.top_driver),
+        );
+    }
+
+    html.push_str("      </div>\n      <div class=\"pillar-strip\">\n");
+    let render_pillar_box = |out: &mut String,
+                             title: &str,
+                             entries: &[(usize, f64)],
+                             fmt: fn(f64) -> String| {
+        let _ = writeln!(out, "        <div class=\"pillar-box\"><div class=\"pillar-title\">{}</div><ol class=\"pillar-list\">", esc(title));
+        for &(i, v) in entries {
+            let _ = writeln!(
+                out,
+                "          <li><a href=\"{}\">{}</a> <span class=\"mono\">{}</span></li>",
+                esc(&rows[i].href),
+                esc(&rows[i].name),
+                esc(&fmt(v)),
+            );
+        }
+        out.push_str("        </ol></div>\n");
+    };
+    render_pillar_box(&mut html, "Worst CWS Health Violations", &top_health, |v| {
+        format!("{v:.1}%")
+    });
+    render_pillar_box(&mut html, "Worst UCMR 5 PFAS > MCL", &top_pfas, |v| {
+        format!("{v:.1}%")
+    });
+    render_pillar_box(&mut html, "Highest Lead Lines / 1k", &top_lead, |v| {
+        format!("{v:.1}")
+    });
+    render_pillar_box(&mut html, "Worst 20-Yr Backlog / Person", &top_need, |v| {
+        format!("${}", number(v.round()))
+    });
+    render_pillar_box(&mut html, "Most Unregulated Private Wells", &top_wells, |v| {
+        format!("{v:.1}%")
+    });
+    render_pillar_box(&mut html, "Highest Home Water Use", &top_home, |v| {
+        format!("{} L/d", number(v.round()))
+    });
+
+    html.push_str(
+        r#"      </div>
+      <details class="ref-details" style="margin-top:0.75rem">
+        <summary class="ref-summary">How the 6-pillar Priority Triage Score works (zero hidden weights)</summary>
+        <p class="small muted" style="margin:0.45rem 0 0">Every state is scored on the exact same 6 uniform federal datasets using equal-weighted mid-rank percentiles (0 = best in the Lower 48, 100 = worst): (1) <strong>Tap Health Violations</strong> — EPA ECHO/SDWIS 2026 active CWS 3-year health-violation rate + 1.5&times; EPA Serious Violator rate (using system failure rates rather than raw city headcount so one large-city flag like New York City does not obscure chronic statewide breakdowns in West Virginia, Louisiana, and New Mexico); (2) <strong>PFAS Exceedance</strong> — EPA UCMR 5 July 2026 average of % tested utilities and % tested population with a sample above 2024 federal PFAS MCLs; (3) <strong>Lead Density</strong> — EPA Sept 2025 updated lead + GRR lines per 1,000 Census 2025 residents; (4) <strong>Capital Backlog / Person</strong> — EPA 7th DWINSA + 2022 CWNS 20-year need divided by Census 2025 population; (5) <strong>Private-Well Blind Spot</strong> — USGS 2015 self-supplied domestic residents as % of population; (6) <strong>Home Water Use</strong> — USGS 2015 public-supply L/day. Switch to <strong>Total Scale</strong> in the toolbar below to rank by raw total people &amp; dollars hit instead of per-person severity.</p>
+      </details>
     </div>
 
     <div class="card pyramid-card">
@@ -3645,7 +3999,11 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
         </div>
       </div>
       <div class="pyramid-stack" role="group" aria-label="Filter states by pyramid tier">
-        <button type="button" class="pyr-band pyr-l4" data-dir-tier="4">
+"#,
+    );
+    let _ = write!(
+        html,
+        r#"        <button type="button" class="pyr-band pyr-l4" data-dir-tier="4">
           <span class="pyr-code mono">L4 · APEX</span>
           <strong>Regional Blueprint &amp; Live WASM Sandbox</strong>
           <span class="pyr-meta mono">{n_l4} {l4_word} · 10-yr capacity balance + CortenForge physics</span>
@@ -3662,19 +4020,24 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
         </button>
         <button type="button" class="pyr-band pyr-l1" data-dir-tier="1">
           <span class="pyr-code mono">L1 · FOUNDATION</span>
-          <strong>National Federal Baseline (EPA DWINSA · CWNS · SDWIS · USGS)</strong>
+          <strong>National Federal Baseline (EPA DWINSA · CWNS · ECHO · UCMR 5 · USGS)</strong>
           <span class="pyr-meta mono">{n_l1} baseline-only ({n_total} total covered) · uniform federal tables</span>
         </button>
       </div>
     </div>
 
     <div class="toolbar" id="dir-toolbar">
+      <div class="filter-group" role="group" aria-label="Ranking lens">
+        <button class="chip active" data-dir-lens="severity">Rank: Per-Person Severity</button>
+        <button class="chip" data-dir-lens="scale">Rank: Total Scale (People/$)</button>
+        <button class="chip" data-dir-lens="tier">Group: Pyramid Tier</button>
+      </div>
       <div class="filter-group" role="group" aria-label="Filter by pyramid tier">
         <button class="chip active" data-dir-tier-chip="all">All <span class="mono">{n_total}</span></button>
-        <button class="chip" data-dir-tier-chip="4">L4 Blueprint <span class="mono">{n_l4}</span></button>
-        <button class="chip" data-dir-tier-chip="3">L3 Metro Taps <span class="mono">{n_l3}</span></button>
-        <button class="chip" data-dir-tier-chip="2">L2 State Rules <span class="mono">{n_l2}</span></button>
-        <button class="chip" data-dir-tier-chip="1">L1 Baseline <span class="mono">{n_l1}</span></button>
+        <button class="chip" data-dir-tier-chip="4">L4 <span class="mono">{n_l4}</span></button>
+        <button class="chip" data-dir-tier-chip="3">L3 <span class="mono">{n_l3}</span></button>
+        <button class="chip" data-dir-tier-chip="2">L2 <span class="mono">{n_l2}</span></button>
+        <button class="chip" data-dir-tier-chip="1">L1 <span class="mono">{n_l1}</span></button>
       </div>
       <div class="filter-group" role="group" aria-label="Filter by climate">
         <button class="chip active" data-dir-climate="all">All climates</button>
@@ -3691,63 +4054,117 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
       <table class="data-table dir-table" id="dir-table">
         <thead>
           <tr>
-            <th><button type="button" class="sort-btn" data-dir-sort="name">State <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
-            <th aria-sort="descending"><button type="button" class="sort-btn sort-active" data-dir-sort="tier">Pyramid Tier <span class="sort-arrow" aria-hidden="true">&#8595;</span></button></th>
-            <th>Climate</th>
-            <th class="num"><button type="button" class="sort-btn" data-dir-sort="need">20-Yr EPA Need <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
-            <th class="num"><button type="button" class="sort-btn" data-dir-sort="lead">Lead Lines <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
-            <th class="num"><button type="button" class="sort-btn" data-dir-sort="systems">Public Systems <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+            <th aria-sort="descending"><button type="button" class="sort-btn sort-active" data-dir-sort="severity">Priority <span class="sort-arrow" aria-hidden="true">&#8595;</span></button></th>
+            <th><button type="button" class="sort-btn" data-dir-sort="name">State &amp; Tier <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+            <th class="num"><button type="button" class="sort-btn" data-dir-sort="health">Health Vio <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+            <th class="num"><button type="button" class="sort-btn" data-dir-sort="pfas">PFAS &gt; MCL <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+            <th class="num"><button type="button" class="sort-btn" data-dir-sort="lead">Lead / 1k <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
+            <th class="num"><button type="button" class="sort-btn" data-dir-sort="need">Need / Person <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
             <th class="num"><button type="button" class="sort-btn" data-dir-sort="wells">Private Wells <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
             <th class="num"><button type="button" class="sort-btn" data-dir-sort="home">Home Use <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
-            <th class="num"><button type="button" class="sort-btn" data-dir-sort="cities">Cities <span class="sort-arrow" aria-hidden="true">&#8597;</span></button></th>
           </tr>
         </thead>
         <tbody id="dir-tbody">
-"#,
-        esc(&number(total_need_bn.round())),
-        esc(&number(total_lead.round())),
-        esc(&number(total_systems.round())),
-        esc(&number(total_wells.round())),
+"#
     );
 
-    for r in sorted {
+    for idx in sorted_idx {
+        let r = &rows[idx];
+        let t = &triage[idx];
         let climate_key = match r.climate {
             ClimateProfile::Arid => "arid",
             ClimateProfile::Mixed => "mixed",
             ClimateProfile::WaterRich => "water_rich",
         };
-        let climate_short = match r.climate {
-            ClimateProfile::Arid => "arid",
-            ClimateProfile::Mixed => "mixed",
-            ClimateProfile::WaterRich => "water-rich",
+        let score_cls = if t.severity_score >= 60.0 {
+            "score-high"
+        } else if t.severity_score >= 45.0 {
+            "score-mid"
+        } else {
+            "score-low"
         };
-        let fmt_opt = |v: Option<f64>, f: fn(f64) -> String| -> (String, String) {
-            match v {
-                Some(x) => (format!("{x:.3}"), f(x)),
-                None => ("-1".into(), "<span class=\"val-na\">—</span>".into()),
-            }
+
+        let health_sort = t
+            .health_vio_sys_pct
+            .map_or_else(|| "-1".into(), |v| format!("{v:.3}"));
+        let health_cell = match t.health_vio_sys_pct {
+            Some(v) => format!(
+                "<div>{v:.1}%</div><div class=\"cell-sub\">{} CWS · {} SV</div>",
+                t.health_vio_cws, t.serious_vio_cws
+            ),
+            None => "<span class=\"val-na\">—</span>".into(),
         };
-        let (need_sort, need_cell) = fmt_opt(r.funding_need_bn, |x| format!("${x:.1}B"));
-        let (lead_sort, lead_cell) = fmt_opt(r.lead_lines, |x| esc(&number(x)));
-        let (sys_sort, sys_cell) = fmt_opt(r.water_systems, |x| esc(&number(x)));
-        let (wells_sort, wells_cell) = fmt_opt(r.private_well_people, |x| esc(&number(x)));
-        let (home_sort, home_cell) = fmt_opt(r.home_use_l, |x| format!("{} L/d", esc(&number(x))));
+
+        let pfas_sort = t
+            .pfas_exceed_pop_pct
+            .map_or_else(|| "-1".into(), |v| format!("{v:.3}"));
+        let pfas_cell = match t.pfas_exceed_pop_pct {
+            Some(v) => format!(
+                "<div>{v:.1}%</div><div class=\"cell-sub\">{} ppl</div>",
+                esc(&fmt_millions_people(t.pfas_exceed_pop))
+            ),
+            None => "<span class=\"val-na\">—</span>".into(),
+        };
+
+        let lead_sort = t
+            .lead_per_1k
+            .map_or_else(|| "-1".into(), |v| format!("{v:.3}"));
+        let lead_cell = match (t.lead_per_1k, r.lead_lines) {
+            (Some(l1k), Some(raw)) => format!(
+                "<div>{l1k:.1}</div><div class=\"cell-sub\">{} lines</div>",
+                esc(&fmt_millions_people(raw.round() as u64))
+            ),
+            _ => "<span class=\"val-na\">—</span>".into(),
+        };
+
+        let need_sort = t
+            .need_per_cap
+            .map_or_else(|| "-1".into(), |v| format!("{v:.2}"));
+        let need_cell = match (t.need_per_cap, r.funding_need_bn) {
+            (Some(pc), Some(bn)) => format!(
+                "<div>${}</div><div class=\"cell-sub\">${bn:.1}B total</div>",
+                esc(&number(pc.round()))
+            ),
+            (None, Some(bn)) => format!("<div>${bn:.1}B</div>"),
+            _ => "<span class=\"val-na\">—</span>".into(),
+        };
+
+        let wells_sort = t
+            .well_pct
+            .map_or_else(|| "-1".into(), |v| format!("{v:.3}"));
+        let wells_cell = match (t.well_pct, r.private_well_people) {
+            (Some(pct), Some(raw)) => format!(
+                "<div>{pct:.1}%</div><div class=\"cell-sub\">{} ppl</div>",
+                esc(&fmt_millions_people(raw.round() as u64))
+            ),
+            _ => "<span class=\"val-na\">—</span>".into(),
+        };
+
+        let home_sort = r
+            .home_use_l
+            .map_or_else(|| "-1".into(), |v| format!("{v:.2}"));
+        let home_cell = match r.home_use_l {
+            Some(v) => format!("{} L/d", esc(&number(v))),
+            None => "<span class=\"val-na\">—</span>".into(),
+        };
 
         let _ = writeln!(
             html,
-            "          <tr data-dir-row data-tier=\"{}\" data-climate=\"{climate_key}\" data-search=\"{}\" data-sort-name=\"{}\" data-sort-tier=\"{}\" data-sort-need=\"{need_sort}\" data-sort-lead=\"{lead_sort}\" data-sort-systems=\"{sys_sort}\" data-sort-wells=\"{wells_sort}\" data-sort-home=\"{home_sort}\" data-sort-cities=\"{}\"><td><a class=\"state-row-link\" href=\"{}\"><span class=\"mono state-code-box\">{}</span> <strong>{}</strong></a></td><td><span class=\"tier-badge tier-{} mono\">{}</span> <span class=\"small muted\">{}</span></td><td><span class=\"pill pill-neutral\">{climate_short}</span></td><td class=\"num mono\">{need_cell}</td><td class=\"num mono\">{lead_cell}</td><td class=\"num mono\">{sys_cell}</td><td class=\"num mono\">{wells_cell}</td><td class=\"num mono\">{home_cell}</td><td class=\"num mono\">{}</td></tr>",
+            "          <tr data-dir-row data-tier=\"{}\" data-climate=\"{climate_key}\" data-search=\"{}\" data-sort-severity=\"{:.3}\" data-sort-scale=\"{:.3}\" data-sort-tier=\"{}\" data-sort-name=\"{}\" data-sort-health=\"{health_sort}\" data-sort-pfas=\"{pfas_sort}\" data-sort-lead=\"{lead_sort}\" data-sort-need=\"{need_sort}\" data-sort-wells=\"{wells_sort}\" data-sort-home=\"{home_sort}\"><td class=\"mono\"><span class=\"rank-num\">#{}</span> <span class=\"score-pill {score_cls}\">{:.1}</span></td><td><a class=\"state-row-link\" href=\"{}\"><span class=\"mono state-code-box\">{}</span> <strong>{}</strong></a><div class=\"state-sub-tags\"><span class=\"tier-badge tier-{} mono\">{}</span> <span class=\"driver-tag\">{}</span></div></td><td class=\"num mono\">{health_cell}</td><td class=\"num mono\">{pfas_cell}</td><td class=\"num mono\">{lead_cell}</td><td class=\"num mono\">{need_cell}</td><td class=\"num mono\">{wells_cell}</td><td class=\"num mono\">{home_cell}</td></tr>",
             r.tier.level(),
-            esc(&format!("{} {} {}", r.name, r.short_name, r.id).to_lowercase()),
+            esc(&format!("{} {} {} {}", r.name, r.short_name, r.id, t.top_driver).to_lowercase()),
+            t.severity_score,
+            t.scale_score,
+            r.tier.level(),
             esc(&r.name.to_lowercase()),
-            r.tier.level(),
-            r.cities_count,
+            t.severity_rank,
+            t.severity_score,
             esc(&r.href),
             esc(&r.short_name),
             esc(&r.name),
             r.tier.level(),
             r.tier.code(),
-            r.tier.short_label(),
-            r.cities_count,
+            esc(t.top_driver),
         );
     }
 
@@ -3761,7 +4178,7 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>Generated directly from validated per-state TOML packs (<code>data/</code> + <code>states/*/data/</code>) via <code>cargo run -- site</code>.</div>
-      <div class="muted">Layer 1 numbers are drawn directly from primary U.S. EPA (7th DWINSA, 2022 CWNS, SDWIS) and USGS datasets. Unverified state figures are left blank rather than guessed.</div>
+      <div class="muted">Priority Triage uses uniform primary federal datasets across all 48 lower states: U.S. Census Vintage 2025, EPA ECHO/SDWIS (2026), EPA UCMR 5 (July 2026), EPA 7th DWINSA + Sept 2025 Service Line Projections, EPA 2022 CWNS, and USGS 2015.</div>
     </div>
   </footer>
 </body>
@@ -3992,6 +4409,137 @@ code {
   background: var(--surface-alt);
   border: 1px solid var(--border);
   color: var(--ink-2);
+}
+.triage-queue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.45rem;
+}
+.triage-queue-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  border-left: 3.5px solid var(--fail-ink);
+  background: var(--surface-alt);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.1s ease;
+}
+.triage-queue-item:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(15, 76, 129, 0.1);
+  transform: translateY(-1px);
+}
+.tq-top {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+}
+.tq-top strong { flex: 1; }
+.tq-rank {
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: var(--fail-ink);
+}
+.tq-driver {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.tq-facts {
+  font-size: 0.74rem;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.pillar-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.pillar-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.68rem;
+}
+.pillar-title {
+  font-size: 0.71rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+.pillar-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.79rem;
+}
+.pillar-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.08rem 0;
+}
+.pillar-list a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 550;
+}
+.pillar-list a:hover { color: var(--accent); text-decoration: underline; }
+.rank-num {
+  display: inline-block;
+  min-width: 1.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.score-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 750;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.score-high { background: var(--fail-bg); color: var(--fail-ink); border-color: var(--fail-bd); }
+.score-mid { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd); }
+.score-low { background: var(--pass-bg); color: var(--pass-ink); border-color: var(--pass-bd); }
+.state-sub-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+  flex-wrap: wrap;
+}
+.driver-tag {
+  font-size: 0.69rem;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.04rem 0.35rem;
+}
+.cell-sub {
+  font-size: 0.71rem;
+  color: var(--muted);
+  margin-top: 0.06rem;
+}
+@media (max-width: 900px) {
+  .triage-queue-grid, .pillar-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .triage-queue-grid, .pillar-strip { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .pyr-l4, .pyr-l3, .pyr-l2, .pyr-l1 { width: 100%; }
@@ -5420,7 +5968,7 @@ const SITE_JS: &str = r##"(function () {
     const dirSearch = document.getElementById("dir-search");
     const dirTbody = document.getElementById("dir-tbody");
     const dirEmpty = document.getElementById("dir-empty");
-    let sortKey = "tier";
+    let sortKey = "severity";
     let sortAsc = false;
 
     function applyDirFilter() {
@@ -5437,6 +5985,40 @@ const SITE_JS: &str = r##"(function () {
       if (dirEmpty) dirEmpty.hidden = shown > 0;
     }
 
+    const sortBtns = Array.from(document.querySelectorAll("[data-dir-sort]"));
+    function runDirSort(key, asc) {
+      sortKey = key;
+      sortAsc = asc;
+      sortBtns.forEach((b) => {
+        const active = b.dataset.dirSort === key;
+        b.classList.toggle("sort-active", active);
+        const th = b.closest("th");
+        if (th) {
+          if (active) th.setAttribute("aria-sort", sortAsc ? "ascending" : "descending");
+          else th.removeAttribute("aria-sort");
+        }
+        const arrow = b.querySelector(".sort-arrow");
+        if (arrow) arrow.textContent = active ? (sortAsc ? "\u2191" : "\u2193") : "\u2195";
+      });
+      const rows = Array.from(dirTbody.querySelectorAll("[data-dir-row]"));
+      rows.sort((a, b) => {
+        if (key === "name") {
+          const va = a.dataset.sortName || "";
+          const vb = b.dataset.sortName || "";
+          return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        }
+        const attr = "sort" + key.charAt(0).toUpperCase() + key.slice(1);
+        const na = parseFloat(a.dataset[attr] || "-1");
+        const nb = parseFloat(b.dataset[attr] || "-1");
+        if (na < 0 && nb < 0) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
+        if (na < 0) return 1;
+        if (nb < 0) return -1;
+        if (na === nb) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
+        return sortAsc ? na - nb : nb - na;
+      });
+      rows.forEach((r) => dirTbody.appendChild(r));
+    }
+
     function setDirTier(t) {
       dirTier = t;
       document.querySelectorAll("[data-dir-tier-chip]").forEach((b) => {
@@ -5447,6 +6029,16 @@ const SITE_JS: &str = r##"(function () {
       });
       applyDirFilter();
     }
+
+    document.querySelectorAll("[data-dir-lens]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lens = btn.dataset.dirLens;
+        document.querySelectorAll("[data-dir-lens]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        runDirSort(lens, false);
+      });
+    });
 
     document.querySelectorAll("[data-dir-tier-chip]").forEach((btn) => {
       btn.addEventListener("click", () => setDirTier(btn.dataset.dirTierChip));
@@ -5468,44 +6060,14 @@ const SITE_JS: &str = r##"(function () {
     });
     if (dirSearch) dirSearch.addEventListener("input", applyDirFilter);
 
-    const sortBtns = Array.from(document.querySelectorAll("[data-dir-sort]"));
     sortBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.dirSort;
-        if (sortKey === key) {
-          sortAsc = !sortAsc;
-        } else {
-          sortKey = key;
-          sortAsc = key === "name";
-        }
-        sortBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("sort-active", active);
-          const th = b.closest("th");
-          if (th) {
-            if (active) th.setAttribute("aria-sort", sortAsc ? "ascending" : "descending");
-            else th.removeAttribute("aria-sort");
-          }
-          const arrow = b.querySelector(".sort-arrow");
-          if (arrow) arrow.textContent = active ? (sortAsc ? "\u2191" : "\u2193") : "\u2195";
+        const nextAsc = sortKey === key ? !sortAsc : key === "name";
+        document.querySelectorAll("[data-dir-lens]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.dirLens === key && !nextAsc);
         });
-        const rows = Array.from(dirTbody.querySelectorAll("[data-dir-row]"));
-        rows.sort((a, b) => {
-          if (key === "name") {
-            const va = a.dataset.sortName || "";
-            const vb = b.dataset.sortName || "";
-            return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
-          }
-          const attr = "sort" + key.charAt(0).toUpperCase() + key.slice(1);
-          const na = parseFloat(a.dataset[attr] || "-1");
-          const nb = parseFloat(b.dataset[attr] || "-1");
-          if (na < 0 && nb < 0) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
-          if (na < 0) return 1;
-          if (nb < 0) return -1;
-          if (na === nb) return (a.dataset.sortName || "").localeCompare(b.dataset.sortName || "");
-          return sortAsc ? na - nb : nb - na;
-        });
-        rows.forEach((r) => dirTbody.appendChild(r));
+        runDirSort(key, nextAsc);
       });
     });
   }

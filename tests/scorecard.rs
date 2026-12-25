@@ -1271,14 +1271,18 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     let mi_html = std::fs::read_to_string(repo_root().join("site").join("michigan").join("index.html")).unwrap();
     let ca_html = std::fs::read_to_string(repo_root().join("site").join("california").join("index.html")).unwrap();
 
-    // All 48 contiguous U.S. states present in the National Pyramid Directory
+    // All 48 contiguous U.S. states present in the National Pyramid Directory & Priority Triage
     let dir_row_count = dir_html.matches("data-dir-row").count();
     assert_eq!(dir_row_count, 48, "expected all 48 lower states in site/states.html");
     assert!(dir_html.contains("All 48 States"));
     assert!(dir_html.contains("1 L4 blueprint"));
     assert!(dir_html.contains("2 L3 metro taps"));
-    assert!(dir_html.contains("$149.0B"), "EPA need column should align to one decimal place");
-    assert!(dir_html.contains("sort-btn sort-active"), "default tier sort should be highlighted");
+    assert!(dir_html.contains("Priority Triage: Worst L1 States Next in Queue"));
+    assert!(dir_html.contains("data-dir-lens=\"scale\""));
+    assert!(dir_html.contains("$149.0B total"), "EPA need total should align to one decimal place");
+    assert!(dir_html.contains("sort-btn sort-active"), "default priority sort should be highlighted");
+    assert!(dir_html.contains("West Virginia"), "West Virginia should appear in Priority Triage");
+    assert!(dir_html.contains("78.5%"), "New Jersey UCMR 5 PFAS exceedance should render");
 
     // State switcher dropdown lists each of the 48 states exactly once (zero duplicates)
     let select_start = mn_html.find("id=\"state-jump\"").unwrap();

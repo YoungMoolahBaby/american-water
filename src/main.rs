@@ -674,6 +674,7 @@ impl StatePack {
                 .filter(|m| m.state.value.is_some())
                 .count(),
             total_metrics: self.card.metric.len(),
+            federal_triage: self.profile.federal_triage.clone(),
         }
     }
 

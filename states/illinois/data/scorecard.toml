@@ -43,7 +43,13 @@ value = 100
 from = "standard"
 why = "Every public system meets every federal health standard."
 [metric.state]
-note = "Not yet researched for Illinois. Check the state's annual Safe Drinking Water Act compliance report."
+value = 95.9
+low = 95.9
+high = 95.9
+year = 2026
+conf = "high"
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=IL&p_systyp=CWS&p_act=Y"
+note = "EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 73 of 1,788 active CWS (149,307 residents served) recorded at least one health-based MCL, MRDL, or Treatment Technique violation, with 38 EPA Serious Violators."
 [metric.benchmarks.israel]
 value = 99.5
 low = 99.5
@@ -109,7 +115,13 @@ value = 0
 from = "standard"
 why = "Nobody drinks water above enforceable PFAS limits."
 [metric.state]
-note = "Not yet researched for Illinois. Check EPA UCMR 5 data and the state's PFAS sampling dashboard."
+value = 516644
+low = 516644
+high = 516644
+year = 2026
+conf = "high"
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 29 of 487 tested utilities (516,644 residents, 4.7% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs (PFOA/PFOS > 4 ppt or PFHxS/PFNA/HFPO-DA > 10 ppt). Single-sample peaks can exceed running-annual-average compliance totals."
 
 [[metric]]
 id = "private_well_people"

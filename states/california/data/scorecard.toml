@@ -43,7 +43,13 @@ value = 100
 from = "standard"
 why = "Every public system meets every federal health standard."
 [metric.state]
-note = "Not yet researched for California. Check the state's annual Safe Drinking Water Act compliance report."
+value = 82.7
+low = 82.7
+high = 82.7
+year = 2026
+conf = "high"
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CA&p_systyp=CWS&p_act=Y"
+note = "EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 505 of 2,920 active CWS (1,172,304 residents served) recorded at least one health-based MCL, MRDL, or Treatment Technique violation, with 32 EPA Serious Violators."
 [metric.benchmarks.israel]
 value = 99.5
 low = 99.5
@@ -109,7 +115,13 @@ value = 0
 from = "standard"
 why = "Nobody drinks water above enforceable PFAS limits."
 [metric.state]
-note = "Not yet researched for California. Check EPA UCMR 5 data and the state's PFAS sampling dashboard."
+value = 11135550
+low = 11135550
+high = 11135550
+year = 2026
+conf = "high"
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 166 of 705 tested utilities (11,135,550 residents, 28.7% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs (PFOA/PFOS > 4 ppt or PFHxS/PFNA/HFPO-DA > 10 ppt). Single-sample peaks can exceed running-annual-average compliance totals."
 
 [[metric]]
 id = "private_well_people"

@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 3 behind, 6 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 5 behind, 4 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -10,9 +10,9 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | Michigan | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| Public water systems meeting every federal health standard | no number | 99.5% (2024) | 100% (2025) | 99.8% (2025) | 99.5% (2025) | 100% | **not measured** |
+| Public water systems meeting every federal health standard | 97.6% (2026) | 99.5% (2024) | 100% (2025) | 99.8% (2025) | 99.5% (2025) | 100% | **behind** by 2.4% |
 | Lead service lines still in the ground | 294,388 lines (2025) | n/a | n/a | n/a | n/a | 0 lines | **behind** by 294,388 lines |
-| People served by water systems that tested above enforceable PFAS limits | no number | n/a | n/a | n/a | n/a | 0 people | **not measured** |
+| People served by water systems that tested above enforceable PFAS limits | 239,135 people (2026) | n/a | n/a | n/a | n/a | 0 people | **behind** by 239,135 people |
 | People drinking from private wells | 2,600,000 people (2024) | n/a | n/a | n/a | n/a | none yet | no target yet |
 
 ## Rivers, lakes and groundwater
@@ -43,7 +43,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Public water systems meeting every federal health standard** (`meets_standards`)
   - Covers public systems regulated under Act 399 only; excludes ~2.6 million residents on private domestic wells.
   - Target: Every public system meets every enforceable federal and Michigan health standard.
-  - Michigan: Not yet extracted as a single statewide percentage from EGLE's latest Annual Compliance Report across ~1,385 community and ~10,000 non-community systems. [source](https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/community-water-supply)
+  - Michigan: 97.6, confidence high. EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 34 of 1,391 active CWS (87,060 residents served) recorded at least one health-based MCL, MRDL, or Treatment Technique violation, with 12 EPA Serious Violators. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MI&p_systyp=CWS&p_act=Y)
   - Israel: 99.5, confidence high. A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf)
   - Singapore: 100, confidence high. A different measure: share of water tests meeting World Health Organization guidelines (100% for ten straight years). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 99.8 (range 99.8 to 99.9), confidence high. A different measure: share of statutory drinking-water measurements meeting Dutch Drinking Water Decree limits (99.83% in 2025). [source](https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025)
@@ -57,7 +57,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **People served by water systems that tested above enforceable PFAS limits** (`pfas`)
   - Michigan led the nation by enacting 7 enforceable state PFAS MCLs in August 2020 (including PFNA 6 ppt, PFOA 8 ppt, PFOS 16 ppt) ahead of EPA's 2024 federal 4 ppt PFOA/PFOS rule.
   - Target: Nobody drinks water above enforceable state or federal PFAS limits.
-  - Michigan: Not yet summed as a single current statewide headcount against EPA's stricter 4 ppt PFOA/PFOS rule from EGLE/MPART sampling dashboards. [source](https://www.michigan.gov/pfasresponse)
+  - Michigan: 239,135, confidence high. EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 7 of 319 tested utilities (239,135 residents, 3.5% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs (PFOA/PFOS > 4 ppt or PFHxS/PFNA/HFPO-DA > 10 ppt). Single-sample peaks can exceed running-annual-average compliance totals. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
 **People drinking from private wells** (`private_well_people`)
   - Roughly 30% of Michigan residents (~1.12 million households) rely on private domestic wells exempt from the Safe Drinking Water Act, with ~15,000 new wells drilled annually.

@@ -40,8 +40,13 @@ value = 100
 from = "standard"
 why = "Every public system meets every enforceable federal and Michigan health standard."
 [metric.state]
-note = "Not yet extracted as a single statewide percentage from EGLE's latest Annual Compliance Report across ~1,385 community and ~10,000 non-community systems."
-source = "https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/community-water-supply"
+value = 97.6
+low = 97.6
+high = 97.6
+year = 2026
+conf = "high"
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MI&p_systyp=CWS&p_act=Y"
+note = "EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 34 of 1,391 active CWS (87,060 residents served) recorded at least one health-based MCL, MRDL, or Treatment Technique violation, with 12 EPA Serious Violators."
 [metric.benchmarks.israel]
 value = 99.5
 low = 99.5
@@ -107,8 +112,13 @@ value = 0
 from = "standard"
 why = "Nobody drinks water above enforceable state or federal PFAS limits."
 [metric.state]
-note = "Not yet summed as a single current statewide headcount against EPA's stricter 4 ppt PFOA/PFOS rule from EGLE/MPART sampling dashboards."
-source = "https://www.michigan.gov/pfasresponse"
+value = 239135
+low = 239135
+high = 239135
+year = 2026
+conf = "high"
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 7 of 319 tested utilities (239,135 residents, 3.5% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs (PFOA/PFOS > 4 ppt or PFHxS/PFNA/HFPO-DA > 10 ppt). Single-sample peaks can exceed running-annual-average compliance totals."
 
 [[metric]]
 id = "private_well_people"

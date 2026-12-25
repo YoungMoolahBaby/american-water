@@ -31,3 +31,18 @@ one_time_title = "Finite One-Time Infrastructure Pots"
 one_time_report_label = "*Separate:* Finite one-time infrastructure pots (LSLR, 3M settlement, IIJA EC)"
 one_time_note = "Lead Service Line Replacement ($527M committed vs. $1.5B need), 3M East Metro PFAS Settlement ($720M–$820M, East Metro only), and IIJA Emerging Contaminants ($40.4M–$65M)."
 one_time_payer = "State GF/bonds, federal IIJA, 3M settlement"
+
+[federal_triage]
+population = 5830405
+population_year = 2025
+population_source = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv"
+cws_count = 998
+cws_health_vio_count = 18
+cws_health_vio_pop = 6170
+cws_serious_vio_count = 12
+echo_source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MN&p_systyp=CWS&p_act=Y"
+ucmr5_pfas_tested_pws = 196
+ucmr5_pfas_exceed_pws = 17
+ucmr5_pfas_tested_pop = 4198300
+ucmr5_pfas_exceed_pop = 387885
+ucmr5_source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

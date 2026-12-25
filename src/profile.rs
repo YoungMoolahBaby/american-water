@@ -77,6 +77,73 @@ impl ClimateProfile {
     }
 }
 
+/// Uniform federal baseline indicators used for apples-to-apples 48-state
+/// priority triage ranking (Census Vintage 2025 + EPA ECHO/SDWIS + EPA UCMR 5).
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FederalTriage {
+    /// U.S. Census Bureau Vintage 2025 resident population estimate (July 1, 2025).
+    pub population: u64,
+    pub population_year: u16,
+    pub population_source: String,
+    /// Active Community Water Systems (EPA ECHO/SDWIS).
+    pub cws_count: u32,
+    /// Active CWS with at least one 3-year health-based SDWA violation (MCL, MRDL, TT).
+    pub cws_health_vio_count: u32,
+    /// Residents served by active CWS with 3-year health-based SDWA violations.
+    pub cws_health_vio_pop: u64,
+    /// Active CWS designated EPA Serious Violators (Enforcement Targeting Tool >= 11).
+    pub cws_serious_vio_count: u32,
+    pub echo_source: String,
+    /// Utilities tested for PFAS in EPA UCMR 5 (July 2026 release).
+    pub ucmr5_pfas_tested_pws: u32,
+    /// Utilities with >=1 UCMR 5 entry-point sample above 2024 EPA PFAS MCLs.
+    pub ucmr5_pfas_exceed_pws: u32,
+    /// Residents served by UCMR 5 PFAS-tested CWS (joined to EPA ECHO).
+    pub ucmr5_pfas_tested_pop: u64,
+    /// Residents served by UCMR 5 utilities exceeding 2024 EPA PFAS MCLs.
+    pub ucmr5_pfas_exceed_pop: u64,
+    pub ucmr5_source: String,
+}
+
+impl FederalTriage {
+    /// Share (%) of active community water systems with 3-year health violations.
+    pub fn health_vio_sys_pct(&self) -> f64 {
+        if self.cws_count == 0 {
+            0.0
+        } else {
+            100.0 * (self.cws_health_vio_count as f64) / (self.cws_count as f64)
+        }
+    }
+
+    /// Share (%) of active community water systems flagged as EPA Serious Violators.
+    pub fn serious_vio_sys_pct(&self) -> f64 {
+        if self.cws_count == 0 {
+            0.0
+        } else {
+            100.0 * (self.cws_serious_vio_count as f64) / (self.cws_count as f64)
+        }
+    }
+
+    /// Share (%) of UCMR 5 tested utilities exceeding 2024 EPA PFAS MCLs.
+    pub fn pfas_exceed_sys_pct(&self) -> f64 {
+        if self.ucmr5_pfas_tested_pws == 0 {
+            0.0
+        } else {
+            100.0 * (self.ucmr5_pfas_exceed_pws as f64) / (self.ucmr5_pfas_tested_pws as f64)
+        }
+    }
+
+    /// Share (%) of UCMR 5 tested population served by utilities exceeding 2024 EPA PFAS MCLs.
+    pub fn pfas_exceed_pop_pct(&self) -> f64 {
+        if self.ucmr5_pfas_tested_pop == 0 {
+            0.0
+        } else {
+            100.0 * (self.ucmr5_pfas_exceed_pop as f64) / (self.ucmr5_pfas_tested_pop as f64)
+        }
+    }
+}
+
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Profile {
@@ -111,6 +178,8 @@ pub struct Profile {
     pub one_time_report_label: Option<String>,
     pub one_time_note: Option<String>,
     pub one_time_payer: Option<String>,
+    #[serde(default)]
+    pub federal_triage: Option<FederalTriage>,
 }
 
 impl Profile {
@@ -172,6 +241,7 @@ impl Profile {
                     .into(),
             ),
             one_time_payer: Some("State GF/bonds, federal IIJA, 3M settlement".into()),
+            federal_triage: None,
         }
     }
 
@@ -234,6 +304,44 @@ impl Profile {
             if let Some(s) = val {
                 if s.trim().is_empty() {
                     problems.push(format!("profile.{field}: cannot be blank"));
+                }
+            }
+        }
+        if let Some(ft) = &self.federal_triage {
+            if ft.population == 0 {
+                problems.push("profile.federal_triage.population: must be > 0".into());
+            }
+            if ft.cws_health_vio_count > ft.cws_count {
+                problems.push(
+                    "profile.federal_triage.cws_health_vio_count: exceeds cws_count".into(),
+                );
+            }
+            if ft.cws_serious_vio_count > ft.cws_count {
+                problems.push(
+                    "profile.federal_triage.cws_serious_vio_count: exceeds cws_count".into(),
+                );
+            }
+            if ft.ucmr5_pfas_exceed_pws > ft.ucmr5_pfas_tested_pws {
+                problems.push(
+                    "profile.federal_triage.ucmr5_pfas_exceed_pws: exceeds ucmr5_pfas_tested_pws"
+                        .into(),
+                );
+            }
+            if ft.ucmr5_pfas_exceed_pop > ft.ucmr5_pfas_tested_pop {
+                problems.push(
+                    "profile.federal_triage.ucmr5_pfas_exceed_pop: exceeds ucmr5_pfas_tested_pop"
+                        .into(),
+                );
+            }
+            for (field, url) in [
+                ("population_source", &ft.population_source),
+                ("echo_source", &ft.echo_source),
+                ("ucmr5_source", &ft.ucmr5_source),
+            ] {
+                if !url.starts_with("https://") && !url.starts_with("http://") {
+                    problems.push(format!(
+                        "profile.federal_triage.{field}: must be an http(s) URL"
+                    ));
                 }
             }
         }
