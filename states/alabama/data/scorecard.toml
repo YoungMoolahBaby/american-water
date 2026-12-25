@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Alabama."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://adem.alabama.gov/programs/water/drinkingwater.cnt"
+note = "Four state agencies split Alabama water: ADEM (SDWA primacy, DWSRF/CWSRF financing, and Clean Water Act permitting), ADECA Office of Water Resources (water-use reporting, drought management, and river-basin planning), the Alabama Department of Public Health (private-well guidance and onsite septic), and the Alabama Public Service Commission (investor-owned utility rates)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "mo_117k_lead_lines_springfield_vs_netherlands"
+topic = "117,273 buried lead/GRR service lines (18.7 per 1,000) & Springfield's 5.1 ppb tap lead"
+standard_ids = ["lead"]
+flagship_now = "Kansas City: 2.08 ppb lead (2025); St. Louis City: 1.8 ppb; statewide: 117,273 projected lead/GRR lines (53,871 lead + 63,402 GRR)"
+metro_worst = "Springfield (City Utilities): 5.1 ppb lead (2025, above the Netherlands' 5 ppb cap); St. Louis City ordinance barriers stall private-side pipe replacement"
+global_best = "5.0 ppb legal lead cap; near-zero buried lead lines"
+global_place = "Netherlands"
+why_gap = "Missouri carries one of the heaviest per-capita lead/GRR pipe burdens in the Midwest (18.7 lines per 1,000 residents), while Springfield's 5.1 ppb 90th-percentile reading already crosses the Netherlands' 5 ppb legal limit."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+
+[[global_benchmark]]
+id = "mo_pfas_springfield_and_347l_use_vs_denmark"
+topic = "Localized urban PFAS (Springfield 4.3 ppt PFOS) & 347 L/day home use across 1,693 systems"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Kansas City, St. Louis City & St. Louis County (MO American): non-detect PFAS; statewide: 305k residents (6.2% tested across 9 utilities) > EPA 4 ppt"
+metro_worst = "Springfield: 4.3 ppt PFOS (exceeds EPA 4 ppt MCL) alongside 24 EPA Serious Violator systems statewide and 347 L/day home water use"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS) & 97 L/day home use"
+global_place = "Denmark"
+why_gap = "Big Missouri/Mississippi river plants keep Kansas City and St. Louis non-detect for PFAS, yet Springfield sits over EPA's 4 ppt PFOS limit, 1,693 fragmented systems generate 24 Serious Violators, and home water use runs 3.6x Denmark."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

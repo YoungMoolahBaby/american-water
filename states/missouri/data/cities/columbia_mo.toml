@@ -1,0 +1,39 @@
+# Columbia, MO tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "columbia_mo"
+name = "Columbia, MO"
+utility = "City of Columbia Utilities (Water & Light)"
+pwsid = "MO3010181"
+population = 126254
+source_water = "Groundwater (McBaine Missouri River alluvial aquifer wellfield)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MO3010181/JSON"
+note = "Central Missouri university hub serving 126k residents from Missouri River alluvial groundwater. EPA SDWIS records 0 health-based violations since 2020 and 2.1 ppb 90th-percentile lead (2025, down from 3.25 ppb in 2023), while EPA UCMR 5 through June 2024 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 2.1
+low = 2.1
+high = 2.1
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.0021 mg/L (2.1 ppb) 90th-percentile tap lead in EPA SDWIS (down from 3.25 ppb in 2023); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through June 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through June 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through June 2024."

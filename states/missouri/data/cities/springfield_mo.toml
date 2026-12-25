@@ -1,0 +1,43 @@
+# Springfield, MO (City Utilities) tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "springfield_mo"
+name = "Springfield, MO"
+utility = "City Utilities of Springfield"
+pwsid = "MO5010754"
+population = 210898
+source_water = "Surface water & karst springs (Fellows Lake, McDaniel Lake, James River & Fulbright Spring)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Southwest Missouri's largest utility (211k residents in the Ozarks karst watershed). EPA SDWIS records 0 health-based violations since 2020, yet 2025 tap lead reached 5.1 ppb (crossing the Netherlands' 5 ppb cap) and EPA UCMR 5 peaked at 4.3 ppt PFOS (exceeding EPA's 4.0 ppt MCL, plus 3.0 ppt PFBS)."
+
+[[reading]]
+standard = "lead"
+value = 5.1
+low = 5.1
+high = 5.1
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.0051 mg/L (5.1 ppb) 90th-percentile tap lead in EPA SDWIS (up from 4.9 ppb in 2022); passes EPA's 15 ppb Action Level but fails the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."
+
+[[reading]]
+standard = "pfos"
+value = 4.3
+low = 0.0
+high = 4.3
+unit = "ppt"
+year = 2024
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 4.3 ppt exceeds EPA's 4.0 ppt MCL (effective 2029) and Denmark's 2.0 ppt sum-of-4-PFAS limit (plus 3.0 ppt PFBS detected)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."

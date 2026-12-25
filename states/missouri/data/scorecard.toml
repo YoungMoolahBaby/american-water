@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Missouri."
+value = 3
+low = 3
+high = 3
+year = 2026
+conf = "high"
+source = "https://dnr.mo.gov/water/business-industry-other-entities/technical-assistance-guidance/public-drinking-water"
+note = "Three state agencies split Missouri water oversight: the Missouri Department of Natural Resources (MoDNR — SDWA primacy, Clean Water Act permits, well-driller rules, and DWSRF/CWSRF financing), the Missouri Public Service Commission (MoPSC — rates for investor-owned utilities like Missouri American Water serving 1.11M St. Louis County residents), and the Missouri Department of Health and Senior Services (DHSS — private-well advisories and childhood lead screening)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

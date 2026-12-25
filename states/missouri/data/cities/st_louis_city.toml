@@ -1,0 +1,39 @@
+# St. Louis City tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "st_louis_city"
+name = "St. Louis City"
+utility = "City of St. Louis Water Division"
+pwsid = "MO6010715"
+population = 304709
+source_water = "Surface water (Mississippi & Missouri Rivers — Chain of Rocks & Howard Bend plants)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MO6010715/JSON"
+note = "Historic municipal system serving 305k St. Louis City residents. EPA SDWIS records 0 health-based violations since 2020 and 1.8 ppb 90th-percentile lead (2025), and EPA UCMR 5 through Sept 2024 recorded non-detect regulated PFAS, yet tens of thousands of legacy private-side lead service lines remain buried under city-rate spending restrictions."
+
+[[reading]]
+standard = "lead"
+value = 1.8
+low = 1.8
+high = 1.8
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.0018 mg/L (1.8 ppb) 90th-percentile tap lead in EPA SDWIS (vs. 2.12 ppb in 2022); corrosion control keeps 90th-percentile low even while thousands of legacy lead service lines remain in the ground."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."

@@ -1,0 +1,39 @@
+# Montgomery tap check from EPA SDWIS & UCMR 5 (2023-2026).
+
+id = "montgomery"
+name = "Montgomery"
+utility = "Montgomery Water Works & Sanitary Sewer Board"
+pwsid = "AL0001070"
+population = 276000
+source_water = "Surface water & groundwater (Tallapoosa & Alabama Rivers plus wellfields)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AL0001070/JSON"
+note = "Alabama's state capital system serving 276k residents. EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb 90th-percentile lead across 2023 and 2026 (down from 5.31 ppb in 2020), while EPA UCMR 5 through Sept 2023 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across 2023 and 2026 (down from 5.31 ppb in 2020)."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023."

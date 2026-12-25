@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "al_pfas_tennessee_coosa_vs_denmark"
+topic = "Industrial PFAS along the Tennessee & Coosa Rivers (32.3% of tested Alabamians > EPA 4 ppt)"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Birmingham (Central AL Water): non-detect regulated PFAS (7.9 ppt PFBS); statewide: 1.97M Alabamians (32.3% tested across 81 utilities) > EPA 4 ppt"
+metro_worst = "Florence (Tennessee River): 17.0 ppt PFOS / 9.7 ppt PFOA; Huntsville: 9.0 ppt PFOS / 4.7 ppt PFOA (downstream of industrial fluoropolymer & textile corridors)"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Alabama enforces no state PFAS MCL stricter than EPA's 2029 rule, leaving 81 utilities serving 1.97M residents across the Tennessee and Coosa basins above EPA's 4 ppt limits and Denmark's 2 ppt sum-of-4-PFAS legal cap."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "al_68k_lead_lines_mobile_spike_vs_netherlands"
+topic = "67,963 projected lead/GRR pipes (13.1 per 1,000) & Mobile's 2024 6.5 ppb lead spike"
+standard_ids = ["lead", "tthm"]
+flagship_now = "Birmingham: 1.2 ppb lead (2026); Mobile dropped from 6.5 ppb (2024) to 1.5 ppb (2025) after a Jul 2023 TTHM MCL violation"
+metro_worst = "67,963 projected lead/GRR service lines statewide (5,138 lead + 62,825 GRR) alongside 281 L/day home use and a $16.2B backlog"
+global_best = "5.0 ppb legal lead cap & 6.5% distribution water loss"
+global_place = "Netherlands"
+why_gap = "Legacy galvanized/lead pipes and aging municipal mains (including high audited water loss in Birmingham's newly restructured Central Alabama Water) leave Alabama behind Dutch 5 ppb lead and 6.5% leak standards."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"

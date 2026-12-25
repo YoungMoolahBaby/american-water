@@ -1,0 +1,47 @@
+# Huntsville tap check from EPA SDWIS & UCMR 5 (2023-2026).
+
+id = "huntsville"
+name = "Huntsville"
+utility = "Huntsville Utilities Water Department"
+pwsid = "AL0000882"
+population = 310107
+source_water = "Surface water & groundwater (Tennessee River intakes plus limestone wells/springs)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Alabama's #2 city system (310k residents). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb lead (2026), while EPA UCMR 5 detected 9.0 ppt PFOS (2.3x EPA's 4 ppt MCL) and 4.7 ppt PFOA (above EPA's 4 ppt MCL, plus 6.2 ppt PFBS)."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 1.0 ppb in 2023)."
+
+[[reading]]
+standard = "pfoa"
+value = 4.7
+low = 0.0
+high = 4.7
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOA of 4.7 ppt exceeds EPA's 4.0 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 9.0
+low = 0.0
+high = 9.0
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 9.0 ppt is 2.3x EPA's 4.0 ppt MCL (plus 6.2 ppt PFBS detected in UCMR 5)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."

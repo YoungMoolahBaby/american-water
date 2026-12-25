@@ -1,29 +1,42 @@
 # Missouri water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Missouri's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "mo_dnr"
 jurisdiction = "missouri"
-name = "Missouri Drinking Water Primacy Agency"
+name = "Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Missouri agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Missouri statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds SDWA primacy over 3,035 active public water systems (1,693 community systems), enforces Lead Service Line Inventories, tracks public PFAS sampling, and administers DWSRF and CWSRF infrastructure financing."
+cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 821,343 Missourians and does not set municipal or investor-owned utility rates."
+source = "https://dnr.mo.gov/water/business-industry-other-entities/technical-assistance-guidance/public-drinking-water"
+
+[[body]]
+id = "mo_psc"
+jurisdiction = "missouri"
+name = "Missouri Public Service Commission (MoPSC)"
+role = "regulator"
+owns = "Regulates rates, service territories, and lead/infrastructure surcharges for investor-owned utilities—led by Missouri American Water serving 1.11M St. Louis/St. Charles County residents plus St. Joseph and Joplin."
+cannot_do = "Does not regulate municipal utilities or public water supply districts (Kansas City, St. Louis City, Springfield, Columbia)."
+source = "https://psc.mo.gov/Water/"
+
+[[body]]
+id = "mo_dhss"
+jurisdiction = "missouri"
+name = "Missouri Department of Health and Senior Services (DHSS)"
+role = "regulator"
+owns = "Provides private domestic well water-testing guidance, childhood blood-lead surveillance, and public-health advisories for rural households outside SDWA coverage."
+cannot_do = "Does not hold SDWA enforcement primacy and lacks mandatory point-of-sale testing authority for private wells."
+source = "https://health.mo.gov/living/environment/water/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "missouri"
-name = "Missouri Local Public Water Systems"
+name = "Missouri Utilities & Public Water Supply Districts (1,693 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Large municipal systems (Kansas City 553k, St. Louis City 305k, Springfield 211k, Columbia 126k), Missouri American Water (1.11M St. Louis/St. Charles), and over 1,680 smaller towns and rural PWSDs run river plants, wells, and mains."
+cannot_do = "Older urban municipal systems face legal restrictions on spending ratepayer funds on private-side lead service lines, while hundreds of small PWSDs lack capital scale."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MO&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +95,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Missouri Local Water Rates & Municipal Bonds (Placeholder)"
+id = "mo_local_rates_and_srf"
+name = "Missouri Utility Rates, MoPSC Tariffs & MoDNR DWSRF/CWSRF Loans (Annual State Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Missouri's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers and repayable MoDNR SRF loans carry most of Missouri's $20.2B 20-year water and wastewater backlog ($3,221/resident), with federal BIL lead-line principal forgiveness covering only a slice of 117,273 buried lead/GRR pipes."
+source = "https://dnr.mo.gov/water/business-industry-other-entities/financial-opportunities/financial-assistance-center"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Missouri statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "mo_117k_lead_lines_and_private_side_barriers"
+title = "117,273 projected lead/GRR lines (18.7 per 1,000) & private-side funding barriers in older cities"
+bodies = ["mo_dnr", "mo_psc", "local_utilities"]
+metrics = ["lead_lines", "funding_need"]
+standards = ["lead"]
+fixes = ["lead_line_replacement", "corrosion_control"]
+cities = ["kansas_city", "st_louis_city", "st_louis_county_moam", "springfield_mo"]
+what_drops = "EPA's 2025 survey projects 53,871 lead + 63,402 GRR pipes across Missouri; Springfield already sits at 5.1 ppb lead (above the Netherlands' 5 ppb cap), while St. Louis City ordinances restrict spending standard water rates on private-side lead pipes."
+state_lever = "Authorize municipal water utilities to fund full public-plus-private lead service line replacements directly through rates and MoDNR BIL LSLR principal forgiveness ahead of EPA's 2037 deadline."
+benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+
+[[seam]]
+id = "mo_1693_fragmented_cws_and_24_serious_violators"
+title = "1,693 separate community water systems generate 24 EPA Serious Violators & $20.2B backlog"
+bodies = ["mo_dnr", "mo_psc", "local_utilities"]
+metrics = ["water_systems", "meets_standards", "funding_need"]
+standards = ["arsenic", "radium", "tthm", "haa5"]
+fixes = ["gac_filtration", "radium_softening_hmo"]
+cities = ["kansas_city", "st_louis_city", "columbia_mo"]
+what_drops = "Missouri operates 3,035 active public water systems (1,693 community systems); 20 CWS failed federal health standards in EPA's 3-yr window and 24 are EPA Serious Violators alongside $11.09B drinking-water and $9.10B clean-water capital needs."
+state_lever = "Tie MoDNR SRF principal forgiveness to regional consolidation and shared certified-operator districts for distressed small rural towns and PWSDs."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance."
+source = "https://data.epa.gov/efservice/WATER_SYSTEM/STATE_CODE/MO/PWS_ACTIVITY_CODE/A/COUNT/JSON"
+
+[[seam]]
+id = "mo_springfield_pfas_and_karst_vulnerability"
+title = "Localized PFAS exceedances (305k residents across 9 utilities) in karst & industrial watersheds"
+bodies = ["mo_dnr", "local_utilities"]
+metrics = ["pfas"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["springfield_mo"]
+what_drops = "While Missouri and Mississippi river plants test non-detect in Kansas City and St. Louis, Springfield (City Utilities) hit 4.3 ppt PFOS in UCMR 5—part of 9 Missouri utilities serving 305k residents over EPA's 4 ppt limits."
+state_lever = "Expand MoDNR public PFAS source-tracking in vulnerable Ozarks karst watersheds and prioritize BIL Emerging Contaminants grants for early GAC/IX upgrades."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water systems."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "mo_821k_private_wells_and_347l_home_use"
+title = "821,343 Missourians (13.1%) rely on unregulated private wells alongside 347 L/day home water use"
+bodies = ["mo_dhss", "mo_dnr"]
+metrics = ["private_well_people", "home_use"]
+standards = ["nitrate", "arsenic", "lead"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["springfield_mo", "columbia_mo"]
+what_drops = "Over 820,000 rural Missourians drink from private wells exempt from SDWA rules across karst aquifers and legacy mining belts (lead/zinc/nitrate), while statewide domestic water use averages 347 L/day (3.6x Denmark)."
+state_lever = "Require certified nitrate, bacteria, and lead/metals testing at rural property sale, fund DHSS POU-RO vouchers in contaminated rural zones, and require AWWA water-loss audits."
+benchmark_contrast = "Denmark holds home water use to 97 L/person/day and water loss to 6.9%, while the Netherlands connects >99.9% of homes to audited public pipes."
+source = "https://doi.org/10.5066/F7TB15V5"

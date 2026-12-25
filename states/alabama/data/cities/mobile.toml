@@ -1,0 +1,39 @@
+# Mobile (MAWSS) tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "mobile"
+name = "Mobile (MAWSS)"
+utility = "Mobile Area Water and Sewer System"
+pwsid = "AL0001005"
+population = 279000
+source_water = "Surface water (Big Creek Lake / J.B. Converse Reservoir)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AL0001005/JSON"
+note = "Gulf Coast municipal system serving 279k residents from Big Creek Lake. EPA UCMR 5 through Aug 2025 recorded non-detect regulated PFAS; EPA SDWIS shows 1.5 ppb lead in 2025 (down from a 6.5 ppb spike in 2024 that exceeded the Dutch 5 ppb cap) and one July 2023 Stage 2 TTHM MCL violation."
+
+[[reading]]
+standard = "lead"
+value = 1.5
+low = 1.5
+high = 6.5
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31; high = 2024 peak)"
+note = "0.0015 mg/L (1.5 ppb) 90th-percentile tap lead in 2025 after spiking to 6.5 ppb in 2024 (above the Netherlands' 5 ppb cap) and 3.8 ppb in 2023."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."

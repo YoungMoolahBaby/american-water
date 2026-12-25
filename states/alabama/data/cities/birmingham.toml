@@ -1,0 +1,39 @@
+# Birmingham (Central Alabama Water) tap check from EPA SDWIS & UCMR 5 (2024-2026).
+
+id = "birmingham"
+name = "Birmingham (Central Alabama Water)"
+utility = "Central Alabama Water (formerly Birmingham Water Works Board)"
+pwsid = "AL0000738"
+population = 653322
+source_water = "Surface water (Cahaba River, Lake Purdy, Mulberry Fork & Inland Lake)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AL0000738/JSON"
+note = "Alabama's largest water utility (653k residents across metro Birmingham; reconstituted from BWWB under Act No. 2025-297). EPA SDWIS records 0 health-based violations since 2020 and 1.2 ppb 90th-percentile lead (2026); EPA UCMR 5 through Sept 2024 recorded non-detect PFOA/PFOS/PFHxS with 7.9 ppt PFBS."
+
+[[reading]]
+standard = "lead"
+value = 1.2
+low = 1.2
+high = 1.2
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0.0012 mg/L (1.2 ppb) 90th-percentile tap lead in EPA SDWIS (down from 1.76 ppb in 2023); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024 (7.9 ppt PFBS detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."
