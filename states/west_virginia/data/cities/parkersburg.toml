@@ -1,0 +1,31 @@
+id = "parkersburg"
+name = "Parkersburg"
+utility = "Parkersburg Utility Board (PUB)"
+pwsid = "WV3305407"
+population = 34251
+source_water = "Ohio River alluvial aquifer wellfield (groundwater under industrial C8/PFOA legacy corridor)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Ohio River Valley city near the historic Washington Works C8/PFOA fluoropolymer facility. EPA UCMR 5 July 2026 primary lab data show PFOA averaging 29.1 ppt (peak 46.5 ppt — 11.6x EPA's 4.0 ppt federal legal limit). EPA SDWIS also logged 2 health-based violations in Oct 2023. Full CCR disinfection-byproduct and lead tables will be added once extracted directly from PUB's latest PDF."
+
+[[reading]]
+standard = "pfoa"
+value = 29.1
+low = 11.7
+high = 46.5
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (2/2 detections: 11.7 and 46.5 ppt)"
+note = "Fails EPA's 4.0 ppt federal MCL by more than 7x on average and 11.6x on peak; requires full-scale GAC or anion-exchange PFAS remediation ahead of 2029."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 sampling (0/2 samples)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 sampling (0/2 samples)."

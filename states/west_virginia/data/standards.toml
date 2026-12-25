@@ -165,3 +165,48 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "sodium"
+name = "Sodium"
+unit = "ppm"
+why_gap = "Unregulated under federal drinking-water law; EPA issues a 20 ppm guidance value for people on physician-prescribed low-sodium diets."
+[standard.health]
+value = 20.0
+label = "EPA low-sodium diet advisory"
+source = "https://www.epa.gov/sdwa/drinking-water-health-advisories-has"
+
+# ---------------------------------------------- Global best-in-class comparison
+
+[[global_benchmark]]
+id = "wv_pfas_vs_denmark"
+topic = "PFAS (Forever Chemicals)"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Charleston ND; Huntington 2.3 ppt (4.3 ppt peak)"
+metro_worst = "Parkersburg 29.1 ppt avg / 46.5 ppt peak PFOA (11.6x EPA MCL)"
+global_best = "Denmark 2 ppt legal limit (sum of 4 PFAS); Netherlands 4.4 ppt PEQ advisory"
+global_place = "Denmark & Netherlands"
+why_gap = "West Virginia has no state PFAS MCL ahead of EPA's 2029 federal deadline; Ohio River corridor systems like Parkersburg and Huntington already exceed both EPA and Danish limits."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "wv_dbp_vs_netherlands"
+topic = "Disinfection Byproducts (TTHM)"
+standard_ids = ["tthm", "haa5"]
+flagship_now = "Charleston 58.0 ppb LRAA (101.2 ppb peak)"
+metro_worst = "Huntington 73.0 ppb LRAA (103.1 ppb peak — 91% of EPA limit)"
+global_best = "Netherlands distributes chlorine-free drinking water (~0 ppb TTHM)"
+global_place = "Netherlands"
+why_gap = "Heavy surface-water chlorination across long Appalachian distribution mains pushes TTHM peaks over 100 ppb even in WV's largest utilities."
+source = "https://www.amwater.com/ccr/huntington.pdf"
+
+[[global_benchmark]]
+id = "wv_lead_vs_netherlands"
+topic = "Lead at the Tap"
+standard_ids = ["lead"]
+flagship_now = "Charleston ND 90th pct (max 1.0 ppb)"
+metro_worst = "Huntington 1.0 ppb 90th pct, but 1 of 32 homes hit 59.0 ppb"
+global_best = "Netherlands 5 ppb legal limit (nearly 0 lead pipes remaining)"
+global_place = "Netherlands"
+why_gap = "EPA's 90th-percentile action level lets individual homes test nearly 4x over 15 ppb while the utility remains legally compliant, and 13,792 lead/GRR lines remain statewide."
+source = "https://www.amwater.com/ccr/huntington.pdf"

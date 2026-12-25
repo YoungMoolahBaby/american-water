@@ -1,0 +1,115 @@
+id = "charleston"
+name = "Charleston (Kanawha Valley)"
+utility = "West Virginia American Water — Kanawha Valley District"
+pwsid = "WV3302016"
+population = 209283
+source_water = "Elk River (surface water)"
+year = 2025
+source = "https://www.amwater.com/ccr/kanawhavalley.pdf"
+note = "West Virginia's largest water system (site of the 2014 Elk River MCHM spill; absorbed distressed Armstrong PSD & Montgomery Heights in Sept 2025). Met all federal legal limits in 2025 with non-detect PFAS and lead, but outer distribution sites still saw TTHM peaks hit 100.5–101.2 ppb (single samples above the 80 ppb LRAA limit) and Gross Alpha at 1.3 pCi/L."
+
+[[reading]]
+standard = "tthm"
+value = 58.0
+low = 7.0
+high = 101.2
+unit = "ppb"
+year = 2025
+basis = "highest LRAA across 8 sites (Sissonville 58.0 ppb; single samples hit 101.2 ppb)"
+note = "Passes EPA's 80 ppb LRAA legal limit, though summer single-sample peaks exceeded 100 ppb at Sissonville and Pocatalico."
+
+[[reading]]
+standard = "haa5"
+value = 32.4
+low = 7.8
+high = 59.1
+unit = "ppb"
+year = 2025
+basis = "highest LRAA across 8 sites (Julian 32.4 ppb; peak 59.1 ppb at Pocatalico)"
+note = "Passes EPA's 60 ppb LRAA legal limit; individual peak samples approached 60 ppb."
+
+[[reading]]
+standard = "gross_alpha"
+value = 1.3
+low = 1.3
+high = 1.3
+unit = "pCi/L"
+year = 2020
+basis = "treatment plant compliance sample"
+note = "Well below EPA's 15 pCi/L legal limit, above EPA's 0 pCi/L cancer health goal."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 1.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile ND (range ND–1.0 ppb across 50 tap sites; 0 above 15 ppb AL)"
+note = "Not detected at the 90th percentile in 2025 tap sampling (max individual sample 1.0 ppb)."
+
+[[reading]]
+standard = "copper"
+value = 148.0
+low = 0.0
+high = 253.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (0.148 ppm across 50 sites; range ND–0.253 ppm)"
+note = "Well below EPA's 1,300 ppb Action Level and health goal."
+
+[[reading]]
+standard = "nitrate"
+value = 0.19
+low = 0.19
+high = 0.19
+unit = "ppm"
+year = 2025
+basis = "treatment plant compliance sample"
+note = "Very low — well below the 10 ppm legal and health bar."
+
+[[reading]]
+standard = "sodium"
+value = 10.6
+low = 10.6
+high = 10.6
+unit = "ppm"
+year = 2025
+basis = "water leaving treatment facility"
+note = "Below EPA's 20 ppm low-sodium diet advisory."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected in UCMR 5 / treatment plant monitoring."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected in UCMR 5 / treatment plant monitoring."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected in UCMR 5 monitoring."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+year = 2025
+note = "Tested for, not detected."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+year = 2025
+note = "Tested for, not detected leaving the treatment plant."
+
+[[reading]]
+standard = "radium"
+unit = "pCi/L"
+year = 2020
+note = "Radium-228 not detected in radiological compliance monitoring."

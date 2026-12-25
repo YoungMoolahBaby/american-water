@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of West Virginia's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 West Virginia bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 West Virginia bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 3 funding streams tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -17,7 +17,7 @@ Three accounting rules keep this table honest:
 |---|---|---|---|
 | **EPA 20-year pipe & plant need (annualized)** | **$785M/yr** ($15.7B / 20 yrs) | **Baseline need** | Utilities, state, federal |
 | Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
-| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
+| Recurring SRF baseline loan repayments (CWSRF + DWTRF) | $48M/yr | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |
 | *Separate:* Finite one-time infrastructure pots | not yet cataloged | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| West Virginia | West Virginia Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact West Virginia agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact West Virginia statutory limits). |
-| West Virginia | West Virginia Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| West Virginia | WV Bureau for Public Health — Office of Environmental Health Services (OEHS) | regulator | Holds federal Safe Drinking Water Act primacy for 413 active community systems and non-community systems; reviews water-plant design, sanitary surveys, source-water protection plans, and Drinking Water Treatment Revolving Fund (DWTRF) project rankings. | Cannot enforce drinking-water MCLs on West Virginia's ~391,591 private domestic well residents and cannot directly order utility consolidations or set customer rates. |
+| West Virginia | West Virginia Department of Environmental Protection (WVDEP) | regulator | Administers the Clean Water Act (NPDES industrial and coal-mine permits), the Clean Water State Revolving Fund (CWSRF), the Aboveground Storage Tank Act (enacted after the 2014 Elk River MCHM spill), and West Virginia's PFAS Action Plan. | Does not regulate finished tap water at the meter (handled by BPH/OEHS) and has not enacted state drinking-water PFAS MCLs ahead of EPA's 2029 federal deadline. |
+| West Virginia | Public Service Commission of West Virginia (WVPSC) | regulator | Regulates rates, service reliability, and the 15% unaccounted-for water loss rule (150CSR7) for Public Service Districts, investor-owned utilities (WVAWC), and smaller municipal boards; exercises statutory authority under Senate Bill 739 to order takeover of distressed/failing utilities by capable proximate utilities. | Does not issue grant money to buy down capital costs; rate-funded repairs alone can make bills unaffordable in shrinking Appalachian coalfield communities. |
+| West Virginia | WV Infrastructure & Jobs Development Council (IJDC) & Water Development Authority (WDA) | funder | Acts as the state's project clearinghouse and bond fiduciary, coordinating WV Infrastructure Fund grants, severance-tax bond debt service, and the 20% state match required to draw federal EPA CWSRF and DWTRF capitalization grants. | Cannot cover West Virginia's $15.7B 20-year pipe and plant backlog ($785M/yr, $8,889/resident — highest per capita in the Lower 48) from baseline state appropriations alone. |
+| West Virginia | 413 Community Utilities (Public Service Districts, Municipal Boards, & WVAWC) | operator | Operate treatment plants, mountain booster stations, storage tanks, and distribution pipes. Investor-owned WV American Water serves Charleston (~209k) and Huntington (~99k) with >$130M/yr statewide capital investment, while hundreds of small rural PSDs and town boards run aging systems across rugged terrain. | Small rural PSDs with declining populations lack the rate base, operator bench, and borrowing capacity to fix 30–50% water loss or comply with new PFAS and DBP rules without consolidation and heavy grant subsidy. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,76 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| West Virginia Local Water Rates & Municipal Bonds (Placeholder) | West Virginia Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with West Virginia's real DWSRF, CWSRF, and state grant annual capacities. |
+| WV Clean Water State Revolving Fund (CWSRF — Baseline Repayments) | West Virginia Department of Environmental Protection (WVDEP) | pipes & plants | revolving loan (repaid) | $40M/yr | Watershed, recharge & source protection | Repayable loans (~$40M/yr baseline internal repayment capacity before annual federal EPA grants and state IJDC match); small distressed PSDs often cannot afford even low-interest debt without principal forgiveness. |
+| WV Drinking Water Treatment Revolving Fund (DWTRF — Baseline Repayments) | WV Bureau for Public Health — Office of Environmental Health Services (OEHS) | pipes & plants | revolving loan (repaid) | $8M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant | Baseline internal loan repayments (~$8M/yr before annual EPA capitalization grants and IJDC match) are dwarfed by West Virginia's $785M/yr 20-year pipe and plant need; recurring state grant totals (IJDC / EEGF) vary by legislative session and are not yet fixed as a permanent baseline. |
+| West Virginia Local Utility Water Rates & Revenue Bonds | 413 Community Utilities (Public Service Districts, Municipal Boards, & WVAWC) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers carry nearly all capital costs not covered by grants — creating acute rate-shock in rural counties with shrinking populations and $8,889/resident in 20-year infrastructure backlog. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 103 failing utilities and 152 EPA Serious Violators across shrinking rural PSDs
 
-- **Bodies involved:** West Virginia Drinking Water Primacy Agency; West Virginia Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete West Virginia lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to West Virginia statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** WV Bureau for Public Health — Office of Environmental Health Services (OEHS); Public Service Commission of West Virginia (WVPSC); WV Infrastructure & Jobs Development Council (IJDC) & Water Development Authority (WDA); 413 Community Utilities (Public Service Districts, Municipal Boards, & WVAWC)
+- **Visible right now in:** Charleston (Kanawha Valley)
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5), Lead
+- **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Nearly 1 in 4 active WV community systems (103 of 413, serving 205,917 people) recorded 3-year federal health violations and 152 are EPA Serious Violators — the worst systemic failure rate in the Lower 48. Shrinking coalfield PSDs cannot afford operators, debt service, or compliance upgrades on their own.
+- **Concrete West Virginia lever:** Accelerate WVPSC Senate Bill 739 distressed-utility regional consolidation (following WVAWC's Sept 2025 absorption of Armstrong PSD & Montgomery Heights) paired with permanent IJDC principal-forgiveness grants so receiving systems do not push rate shock onto low-income households.
+- **Global benchmark contrast:** The Netherlands consolidated over 200 local utilities into 10 regional public water companies achieving 99.83% statutory compliance without rural insolvency.
+- [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=WV&p_systyp=CWS&p_act=Y)
+
+### Legacy Ohio River industrial PFOA (C8) & PFAS exceed federal limits with no state MCL
+
+- **Bodies involved:** West Virginia Department of Environmental Protection (WVDEP); WV Bureau for Public Health — Office of Environmental Health Services (OEHS); 413 Community Utilities (Public Service Districts, Municipal Boards, & WVAWC)
+- **Visible right now in:** Parkersburg, Huntington
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** EPA UCMR 5 July 2026 testing shows 21 of 103 tested WV utilities (155,628 residents, 13.0% of tested population) exceeded 2024 federal PFAS MCLs — led by Parkersburg Utility Board at 29.1 ppt average / 46.5 ppt peak PFOA (11.6x the 4 ppt legal limit) and Huntington hitting a 4.3 ppt peak in 2025. West Virginia still has no state drinking-water PFAS MCL ahead of EPA's 2029 deadline.
+- **Concrete West Virginia lever:** Pair WVDEP industrial NPDES pretreatment limits along the Ohio River corridor with dedicated DWTRF/IJDC emerging-contaminant grants for GAC and anion-exchange upgrades well before April 2029.
+- **Global benchmark contrast:** Denmark already enforces a binding 2 ppt legal limit for the sum of 4 PFAS nationwide; Michigan enacted 7 state PFAS MCLs in 2020 and cut its UCMR 5 exceedance population share to 3.5%.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### High surface-water disinfection byproduct peaks and mountain distribution water loss
+
+- **Bodies involved:** Public Service Commission of West Virginia (WVPSC); WV Bureau for Public Health — Office of Environmental Health Services (OEHS); 413 Community Utilities (Public Service Districts, Municipal Boards, & WVAWC)
+- **Visible right now in:** Charleston (Kanawha Valley), Huntington
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5), Lead, Sodium
+- **Scorecard measures:** Treated water lost between the plant and the customer; Drinking water and wastewater work needed over 20 years; Public water systems meeting every federal health standard
+- **What drops through the seam:** Long Appalachian distribution mains and heavy river-water chlorination drive summer TTHM spikes over 100 ppb even in WV's flagship systems (Charleston 101.2 ppb peak; Huntington 73.0 ppb LRAA / 103.1 ppb peak — 91% of the 80 ppb federal limit), while many smaller PSDs lose 30–50% of treated water despite WVPSC's 15% water-loss rule (150CSR7).
+- **Concrete West Virginia lever:** Enforce mandatory DMA acoustic leak detection and precursor-removal GAC polishing tied to WVPSC 150CSR7 15% water-loss compliance plans, and require published annual statewide water-loss totals.
+- **Global benchmark contrast:** Denmark enforces a financial penalty tax above 10% water loss (holding national leaks to 6.9%), and the Netherlands runs chlorine-free distribution pipes at 6.5% loss.
+- [source](https://www.amwater.com/ccr/huntington.pdf)
+
+### 391,591 West Virginians (22.2%) drink from unregulated private domestic wells
+
+- **Bodies involved:** WV Bureau for Public Health — Office of Environmental Health Services (OEHS); West Virginia Department of Environmental Protection (WVDEP)
+- **Hazards affected:** Arsenic, Nitrate (as N), Manganese, Lead
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** More than 1 in 5 West Virginians rely on private domestic wells outside the federal Safe Drinking Water Act — exposed to legacy coal-mine drainage, oil and gas brine, bacteria, and heavy metals with no required state testing or treatment subsidy.
+- **Concrete West Virginia lever:** Fund free WV BPH private-well testing clinics in coalfield and rural counties alongside point-of-sale well disclosure and low-income NSF-58/53 filter vouchers.
+- **Global benchmark contrast:** Denmark and the Netherlands bring nearly 100% of rural residents onto inspected regional systems or strictly monitored groundwater protection zones.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**West Virginia Drinking Water Primacy Agency** (`state_primacy_agency`) — West Virginia
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact West Virginia agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact West Virginia statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**WV Bureau for Public Health — Office of Environmental Health Services (OEHS)** (`wv_bph_oehs`) — West Virginia
+  - Owns: Holds federal Safe Drinking Water Act primacy for 413 active community systems and non-community systems; reviews water-plant design, sanitary surveys, source-water protection plans, and Drinking Water Treatment Revolving Fund (DWTRF) project rankings.
+  - Limit: Cannot enforce drinking-water MCLs on West Virginia's ~391,591 private domestic well residents and cannot directly order utility consolidations or set customer rates. [source](https://oehs.wvdhhr.org/eed/)
 
-**West Virginia Local Public Water Systems** (`local_utilities`) — West Virginia
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**West Virginia Department of Environmental Protection (WVDEP)** (`wv_dep`) — West Virginia
+  - Owns: Administers the Clean Water Act (NPDES industrial and coal-mine permits), the Clean Water State Revolving Fund (CWSRF), the Aboveground Storage Tank Act (enacted after the 2014 Elk River MCHM spill), and West Virginia's PFAS Action Plan.
+  - Limit: Does not regulate finished tap water at the meter (handled by BPH/OEHS) and has not enacted state drinking-water PFAS MCLs ahead of EPA's 2029 federal deadline. [source](https://dep.wv.gov/WWE/Pages/default.aspx)
+
+**Public Service Commission of West Virginia (WVPSC)** (`wv_psc`) — West Virginia
+  - Owns: Regulates rates, service reliability, and the 15% unaccounted-for water loss rule (150CSR7) for Public Service Districts, investor-owned utilities (WVAWC), and smaller municipal boards; exercises statutory authority under Senate Bill 739 to order takeover of distressed/failing utilities by capable proximate utilities.
+  - Limit: Does not issue grant money to buy down capital costs; rate-funded repairs alone can make bills unaffordable in shrinking Appalachian coalfield communities. [source](https://www.psc.state.wv.us/)
+
+**WV Infrastructure & Jobs Development Council (IJDC) & Water Development Authority (WDA)** (`wv_ijdc_wda`) — West Virginia
+  - Owns: Acts as the state's project clearinghouse and bond fiduciary, coordinating WV Infrastructure Fund grants, severance-tax bond debt service, and the 20% state match required to draw federal EPA CWSRF and DWTRF capitalization grants.
+  - Limit: Cannot cover West Virginia's $15.7B 20-year pipe and plant backlog ($785M/yr, $8,889/resident — highest per capita in the Lower 48) from baseline state appropriations alone. [source](https://www.wvinfrastructure.com/)
+
+**413 Community Utilities (Public Service Districts, Municipal Boards, & WVAWC)** (`local_utilities`) — West Virginia
+  - Owns: Operate treatment plants, mountain booster stations, storage tanks, and distribution pipes. Investor-owned WV American Water serves Charleston (~209k) and Huntington (~99k) with >$130M/yr statewide capital investment, while hundreds of small rural PSDs and town boards run aging systems across rugged terrain.
+  - Limit: Small rural PSDs with declining populations lack the rate base, operator bench, and borrowing capacity to fix 30–50% water loss or comply with new PFAS and DBP rules without consolidation and heavy grant subsidy. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=WV&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +136,14 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**West Virginia Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**WV Clean Water State Revolving Fund (CWSRF — Baseline Repayments)** (`wv_cwsrf_revolving`)
+  - pipes & plants · revolving loan (repaid) · recurring / yr · $40M/yr
+  - Bottleneck: Repayable loans (~$40M/yr baseline internal repayment capacity before annual federal EPA grants and state IJDC match); small distressed PSDs often cannot afford even low-interest debt without principal forgiveness. [source](https://www.wvinfrastructure.com/)
+
+**WV Drinking Water Treatment Revolving Fund (DWTRF — Baseline Repayments)** (`wv_dwtrf_revolving`)
+  - pipes & plants · revolving loan (repaid) · recurring / yr · $8M/yr
+  - Bottleneck: Baseline internal loan repayments (~$8M/yr before annual EPA capitalization grants and IJDC match) are dwarfed by West Virginia's $785M/yr 20-year pipe and plant need; recurring state grant totals (IJDC / EEGF) vary by legislative session and are not yet fixed as a permanent baseline. [source](https://www.wvinfrastructure.com/)
+
+**West Virginia Local Utility Water Rates & Revenue Bonds** (`local_utility_rates`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with West Virginia's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers carry nearly all capital costs not covered by grants — creating acute rate-shock in rural counties with shrinking populations and $8,889/resident in 20-year infrastructure backlog. [source](https://www.psc.state.wv.us/)

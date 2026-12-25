@@ -1,0 +1,115 @@
+id = "huntington"
+name = "Huntington"
+utility = "West Virginia American Water — Huntington District"
+pwsid = "WV3300608"
+population = 98647
+source_water = "Ohio River (surface water)"
+year = 2025
+source = "https://www.amwater.com/ccr/huntington.pdf"
+note = "West Virginia's second-largest water system, drawing directly from the Ohio River downstream of industrial chemical corridors. Passed 2025 legal limits, but sits at 91% of the TTHM limit (73.0 ppb LRAA; 103.1 ppb peak), detected PFOA up to 4.3 ppt (over the 2029 4.0 ppt EPA MCL), logged one home lead sample at 59.0 ppb, and exceeded EPA's 20 ppm low-sodium advisory."
+
+[[reading]]
+standard = "pfoa"
+value = 2.3
+low = 0.0
+high = 4.3
+unit = "ppt"
+year = 2025
+basis = "highest running annual average at treatment plant (range <2.0–4.3 ppt)"
+note = "2025 plant sampling averaged 2.3 ppt (above EPA's 0 ppt health goal and Denmark's 2 ppt legal bar) with a peak of 4.3 ppt exceeding EPA's 4.0 ppt 2029 MCL."
+
+[[reading]]
+standard = "tthm"
+value = 73.0
+low = 13.6
+high = 103.1
+unit = "ppb"
+year = 2025
+basis = "highest LRAA across 8 sites (7933 Ohio River Rd 73.0 ppb; peaks hit 103.1 ppb)"
+note = "Passes EPA's 80 ppb legal limit by just 7 ppb on LRAA, with multiple individual samples reaching 87–103.1 ppb."
+
+[[reading]]
+standard = "haa5"
+value = 37.2
+low = 11.7
+high = 51.8
+unit = "ppb"
+year = 2025
+basis = "highest LRAA across 8 sites (7933 Ohio River Rd 37.2 ppb)"
+note = "Passes EPA's 60 ppb group legal limit."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 0.0
+high = 59.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile across 32 tap sites (1 home hit 59.0 ppb, above 15 ppb AL)"
+note = "90th percentile (1.0 ppb) passes EPA's 15 ppb Action Level, but 1 of 32 tested homes reached 59.0 ppb (nearly 4x the federal action level) and exceeds EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "copper"
+value = 398.0
+low = 0.0
+high = 602.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile (0.398 ppm across 32 sites; range ND–0.602 ppm)"
+note = "Well below EPA's 1,300 ppb Action Level and health goal."
+
+[[reading]]
+standard = "sodium"
+value = 23.9
+low = 23.9
+high = 23.9
+unit = "ppm"
+year = 2025
+basis = "water leaving treatment facility"
+note = "Unregulated legally, but exceeds EPA's 20 ppm guidance for people on low-sodium diets."
+
+[[reading]]
+standard = "nitrate"
+value = 0.53
+low = 0.53
+high = 0.53
+unit = "ppm"
+year = 2025
+basis = "treatment plant compliance sample"
+note = "Well below the 10 ppm legal and health bar."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected in 2025 treatment plant monitoring or UCMR 5."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in UCMR 5 monitoring."
+
+[[reading]]
+standard = "arsenic"
+unit = "ppb"
+year = 2025
+note = "Tested for, not detected."
+
+[[reading]]
+standard = "manganese"
+unit = "ppb"
+year = 2025
+note = "Tested for, not detected leaving the treatment plant."
+
+[[reading]]
+standard = "radium"
+unit = "pCi/L"
+year = 2025
+note = "Radium-228 not detected in 2025 compliance monitoring."
+
+[[reading]]
+standard = "gross_alpha"
+unit = "pCi/L"
+year = 2025
+note = "Not detected in 2025 radiological compliance monitoring."

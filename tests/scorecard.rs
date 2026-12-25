@@ -1269,6 +1269,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     let dir_html = std::fs::read_to_string(repo_root().join("site").join("states.html")).unwrap();
     let az_html = std::fs::read_to_string(repo_root().join("site").join("arizona").join("index.html")).unwrap();
     let mi_html = std::fs::read_to_string(repo_root().join("site").join("michigan").join("index.html")).unwrap();
+    let wv_html = std::fs::read_to_string(repo_root().join("site").join("west_virginia").join("index.html")).unwrap();
     let ca_html = std::fs::read_to_string(repo_root().join("site").join("california").join("index.html")).unwrap();
 
     // All 48 contiguous U.S. states present in the National Pyramid Directory & Priority Triage
@@ -1276,7 +1277,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert_eq!(dir_row_count, 48, "expected all 48 lower states in site/states.html");
     assert!(dir_html.contains("All 48 States"));
     assert!(dir_html.contains("1 L4 blueprint"));
-    assert!(dir_html.contains("2 L3 metro taps"));
+    assert!(dir_html.contains("3 L3 metro taps"));
     assert!(dir_html.contains("Priority Triage: Worst L1 States Next in Queue"));
     assert!(dir_html.contains("data-dir-lens=\"scale\""));
     assert!(dir_html.contains("$149.0B total"), "EPA need total should align to one decimal place");
@@ -1326,6 +1327,13 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(ca_html.contains("California Water"));
     assert!(!ca_html.contains("1 seams"), "singular '1 seam' required on L1 states");
     assert!(!ca_html.contains("$0M/yr"), "L1 states must never fabricate $0M/yr");
+    assert!(wv_html.contains("West Virginia Water"));
+    assert!(wv_html.contains("Charleston (Kanawha Valley)"));
+    assert!(wv_html.contains("Huntington"));
+    assert!(wv_html.contains("Parkersburg"));
+    assert!(wv_html.contains("29.1 ppt"));
+    assert!(wv_html.contains("WV Bureau for Public Health"));
+    assert!(!wv_html.contains("$0M/yr"), "West Virginia must never fabricate $0M/yr");
 
     // CLI `verify` passes across root + all 47 child states
     let bin = env!("CARGO_BIN_EXE_mnwater");

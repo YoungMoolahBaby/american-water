@@ -587,6 +587,16 @@ fn render_scorecard_section(
             esc(&grants_range),
             esc(&ratepayer_range)
         )
+    } else if funding.has_recurring_infra_loans {
+        let loans_range = format_millions_range(
+            funding.recurring_infra_loans_low,
+            funding.recurring_infra_loans_high,
+            "/yr",
+        );
+        format!(
+            "{} revolving SRF loans cataloged · recurring state grants not yet cataloged",
+            esc(&loans_range)
+        )
     } else if funding.annual_need_million.is_some() {
         "Recurring state grant &amp; SRF capacities not yet cataloged — see Who Pays &amp; Runs It".into()
     } else {
@@ -2758,8 +2768,16 @@ fn render_governance_section(
     let rem_outside_srf_lo = (need - summary.recurring_infra_grants_high - summary.recurring_infra_loans_high).max(0.0);
     let rem_outside_srf_hi = (need - summary.recurring_infra_grants_low - summary.recurring_infra_loans_low).max(0.0);
 
-    let grant_pct = (grants_mid / need * 100.0).clamp(2.0, 100.0);
-    let loan_pct = (loans_mid / need * 100.0).clamp(2.0, 100.0 - grant_pct);
+    let grant_pct = if summary.has_recurring_infra_grants {
+        (grants_mid / need * 100.0).clamp(2.0, 100.0)
+    } else {
+        0.0
+    };
+    let loan_pct = if summary.has_recurring_infra_loans {
+        (loans_mid / need * 100.0).clamp(2.0, 100.0 - grant_pct)
+    } else {
+        0.0
+    };
     let gap_pct = (100.0 - grant_pct - loan_pct).max(0.0);
 
     let ratepayer_str = summary
@@ -2792,31 +2810,52 @@ fn render_governance_section(
 "#
     );
     if need_opt.is_some() && (summary.has_recurring_infra_grants || summary.has_recurring_infra_loans) {
+        let grants_disp = if summary.has_recurring_infra_grants {
+            esc(&format_millions_range(
+                summary.recurring_infra_grants_low,
+                summary.recurring_infra_grants_high,
+                "/yr",
+            ))
+        } else {
+            "not yet cataloged".into()
+        };
+        let loans_disp = if summary.has_recurring_infra_loans {
+            esc(&format_millions_range(
+                summary.recurring_infra_loans_low,
+                summary.recurring_infra_loans_high,
+                "/yr",
+            ))
+        } else {
+            "not yet cataloged".into()
+        };
+        let grant_bar = if summary.has_recurring_infra_grants {
+            format!("      <div class=\"sb-grant\" style=\"width:{grant_pct:.1}%\"><span>Grants {grants_disp}</span></div>\n")
+        } else {
+            String::new()
+        };
+        let loan_bar = if summary.has_recurring_infra_loans {
+            format!("      <div class=\"sb-loan\" style=\"width:{loan_pct:.1}%\"><span>SRF Loans {loans_disp} (repaid)</span></div>\n")
+        } else {
+            String::new()
+        };
         let _ = write!(
             out,
             r#"  <div class="stack-wrap">
     <div class="stack-bar" role="img" aria-label="Annual pipe and plant funding breakdown out of ${}M per year">
-      <div class="sb-grant" style="width:{grant_pct:.1}%"><span>Grants {}</span></div>
-      <div class="sb-loan" style="width:{loan_pct:.1}%"><span>SRF Loans {} (repaid)</span></div>
-      <div class="sb-gap" style="width:{gap_pct:.1}%"><span>Unfunded by state grants/SRF: {}</span></div>
+{grant_bar}{loan_bar}      <div class="sb-gap" style="width:{gap_pct:.1}%"><span>Unfunded by cataloged grants/SRF: {}</span></div>
     </div>
     <div class="stack-legend">
-      <div><span class="dot dot-grant"></span><strong>{}:</strong> {} — directly lowers local bills</div>
-      <div><span class="dot dot-loan"></span><strong>{}:</strong> {} — saves interest, but 100% repaid on water bills</div>
-      <div><span class="dot dot-gap"></span><strong>Total local ratepayer &amp; municipal debt burden:</strong> <strong>{}</strong> (only {} fits in {})</div>
+      <div><span class="dot dot-grant"></span><strong>{}:</strong> {grants_disp} — directly lowers local bills</div>
+      <div><span class="dot dot-loan"></span><strong>{}:</strong> {loans_disp} — saves interest, but 100% repaid on water bills</div>
+      <div><span class="dot dot-gap"></span><strong>Total local ratepayer &amp; municipal debt burden:</strong> <strong>{}</strong> (only {loans_disp} fits in {})</div>
     </div>
   </div>
 "#,
             esc(&number(need.round())),
-            esc(&format_millions_range(summary.recurring_infra_grants_low, summary.recurring_infra_grants_high, "/yr")),
-            esc(&format_millions_range(summary.recurring_infra_loans_low, summary.recurring_infra_loans_high, "/yr")),
             esc(&format_millions_range(rem_outside_srf_lo.round(), rem_outside_srf_hi.round(), "/yr")),
             esc(profile.grants_label()),
-            esc(&format_millions_range(summary.recurring_infra_grants_low, summary.recurring_infra_grants_high, "/yr")),
             esc(profile.loans_label()),
-            esc(&format_millions_range(summary.recurring_infra_loans_low, summary.recurring_infra_loans_high, "/yr")),
             esc(&ratepayer_str),
-            esc(&format_millions_range(summary.recurring_infra_loans_low, summary.recurring_infra_loans_high, "/yr")),
             esc(profile.loans_short_label()),
         );
     } else if let Some(n) = need_opt {

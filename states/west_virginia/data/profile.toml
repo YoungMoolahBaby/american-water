@@ -4,13 +4,18 @@
 id = "west_virginia"
 name = "West Virginia"
 short_name = "WV"
-metro_name = "Charleston Metro"
+metro_name = "Charleston & Ohio Valley"
+metro_tap_label = "Charleston · Huntington · Parkersburg"
 flagship_city = "Charleston"
 flagship_city_id = "charleston"
-secondary_city_ids = []
+secondary_city_ids = ["huntington", "parkersburg"]
 climate = "water_rich"
+health_agency = "West Virginia Bureau for Public Health (OEHS)"
 has_wasm_sandbox = false
-utilities_label = "424 community utilities"
+utilities_label = "413 community utilities"
+loans_label = "Revolving SRF loans (CWSRF + DWTRF)"
+loans_report_label = "Recurring SRF baseline loan repayments (CWSRF + DWTRF)"
+loans_short_label = "revolving SRF loans"
 
 [federal_triage]
 population = 1766147
