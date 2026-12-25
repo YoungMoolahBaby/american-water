@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Illinois."
+value = 5
+low = 5
+high = 5
+year = 2026
+conf = "high"
+source = "https://epa.illinois.gov/topics/drinking-water.html"
+note = "Five state bodies split Illinois water: Illinois EPA (SDWA primacy, Lead Service Line Replacement Act oversight, and DWSRF/CWSRF financing), the Illinois Pollution Control Board (rulemaking & Part 620 groundwater PFAS standards), the Illinois Department of Public Health (Illinois Plumbing Code & 1.15M private-well oversight), Illinois DNR (Lake Michigan diversion allocations), and the Illinois Commerce Commission (investor-owned utility rates like Illinois American Water)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

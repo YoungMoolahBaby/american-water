@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "il_632k_lead_pipes_aurora_chicago_vs_netherlands"
+topic = "#1 U.S. lead-pipe state (631,642 lines) — all 5 major IL metros fail the Dutch 5 ppb cap"
+standard_ids = ["lead"]
+flagship_now = "Chicago: 6.4 ppb lead (Jun 2026, down from 8.8 ppb Dec 2025) across ~400,000 buried lead pipes; Joliet: 6.53 ppb"
+metro_worst = "Aurora: 25.7 ppb lead (Jun 2026 — breaches EPA's 15 ppb Action Level!); Peoria: 11.0 ppb; Rockford: 10.0 ppb — all 5 top IL metros fail Dutch 5 ppb cap"
+global_best = "5.0 ppb legal lead cap; near-zero buried lead lines"
+global_place = "Netherlands"
+why_gap = "Chicago mandated lead service lines until 1986, leaving Illinois with 631,642 projected lead/GRR pipes (49.7 per 1,000 residents — #1 in U.S.) and pushing Aurora (25.7 ppb), Peoria (11.0 ppb), Rockford (10.0 ppb), Joliet (6.53 ppb), and Chicago (6.4 ppb) above the Netherlands' 5 ppb legal limit."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/IL0894070/JSON"
+
+[[global_benchmark]]
+id = "il_pfas_peoria_rockford_and_73_violators_vs_denmark"
+topic = "River & groundwater PFAS (Peoria 6.5 ppt PFOS; Rockford 6.6 ppt PFHxS) & 73 CWS health violators"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Chicago & Joliet: non-detect PFAS; statewide: 517k residents across 29 utilities > EPA 4 ppt"
+metro_worst = "Peoria (IL American): 6.5 ppt PFOS; Rockford: 6.6 ppt PFHxS; 73 IL CWS with health violations (38 Serious Violators) & 303 L/day home use"
+global_best = "2.0 ppt legal PFAS limit & 97 L/day home water use"
+global_place = "Denmark"
+why_gap = "Lake Michigan keeps Chicago non-detect for PFAS, yet downstate Illinois River and industrial groundwater cities exceed EPA/Danish PFAS limits while 1,784 fragmented utilities generate 73 health violators."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

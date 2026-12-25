@@ -1,0 +1,39 @@
+# Missoula tap check from EPA SDWIS & UCMR 5 (2024-2026).
+
+id = "missoula"
+name = "Missoula"
+utility = "City of Missoula — Missoula Water"
+pwsid = "MT0000294"
+population = 68200
+source_water = "Groundwater (Missoula Valley sole-source alluvial aquifer)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MT0000294/JSON"
+note = "Western Montana's largest city system (68.2k residents on the Missoula Valley sole-source aquifer, municipalized in 2017). EPA SDWIS records 0 health-based violations since 2020 and 2.0 ppb 90th-percentile lead (2026), while EPA UCMR 5 through June 2024 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 2.0
+high = 2.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0.002 mg/L (2.0 ppb) 90th-percentile tap lead in EPA SDWIS (matching revised 2.0 ppb 2023 filing); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through June 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through June 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through June 2024."

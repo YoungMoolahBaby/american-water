@@ -1,0 +1,39 @@
+# Great Falls tap check from EPA SDWIS & UCMR 5 (2023-2026).
+
+id = "great_falls"
+name = "Great Falls"
+utility = "City of Great Falls Public Works — Water Plant"
+pwsid = "MT0000525"
+population = 60000
+source_water = "Surface water (Missouri River)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MT0000525/JSON"
+note = "Central Montana's Missouri River city (60k residents). While EPA UCMR 5 recorded non-detect regulated PFAS and 0 health-based violations since 2020, 90th-percentile tap lead climbed steadily from 7.0 ppb (Jun 2025) to 8.0 ppb (Dec 2025) to 12.0 ppb (Jun 2026) — more than 2x the Netherlands' 5 ppb cap and above EPA's Nov 2027 10.0 ppb LCRI Action Level."
+
+[[reading]]
+standard = "lead"
+value = 12.0
+low = 7.0
+high = 12.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-06-30; low = Jun 2025)"
+note = "0.012 mg/L (12.0 ppb) 90th-percentile tap lead in Jun 2026 (up from 8.0 ppb Dec 2025 and 7.0 ppb Jun 2025); passes EPA's current 15 ppb rule but breaches both the Netherlands' 5.0 ppb cap and EPA's Nov 2027 10.0 ppb LCRI Action Level."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023."

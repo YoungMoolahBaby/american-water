@@ -1,29 +1,60 @@
 # Illinois water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Illinois's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "il_epa"
 jurisdiction = "illinois"
-name = "Illinois Drinking Water Primacy Agency"
+name = "Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Illinois agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Illinois statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds SDWA primacy over 4,733 active public water systems (1,784 community systems), enforces the 2021 Lead Service Line Replacement and Notification Act (P.A. 102-0613 banning partial replacements), and administers DWSRF and CWSRF financing."
+cannot_do = "Cannot enforce SDWA limits on 1.15 million Illinoisans on private domestic wells and cannot independently finance Chicago's ~400,000-pipe replacement cost without billions in federal/state capital."
+source = "https://epa.illinois.gov/topics/drinking-water.html"
+
+[[body]]
+id = "il_pcb"
+jurisdiction = "illinois"
+name = "Illinois Pollution Control Board (IPCB)"
+role = "regulator"
+owns = "Adopts binding Illinois drinking-water regulations and Part 620 groundwater quality standards (including expanded groundwater PFAS limits)."
+cannot_do = "Quasi-legislative/judicial rulemaking board; does not operate water plants, inspect utilities, or distribute infrastructure grants."
+source = "https://pcb.illinois.gov/"
+
+[[body]]
+id = "il_dph"
+jurisdiction = "illinois"
+name = "Illinois Department of Public Health (IDPH)"
+role = "regulator"
+owns = "Administers the Illinois Plumbing Code governing private-side lead service line replacements and oversees permitting and guidance for private domestic wells."
+cannot_do = "Does not hold SDWA public-water primacy and lacks mandatory periodic testing rules for existing private wells."
+source = "https://dph.illinois.gov/topics-services/environmental-health-protection/private-water.html"
+
+[[body]]
+id = "il_dnr"
+jurisdiction = "illinois"
+name = "Illinois Department of Natural Resources (IDNR — Office of Water Resources)"
+role = "regulator"
+owns = "Allocates Illinois's U.S. Supreme Court-capped Lake Michigan diversion share—critical as overdrafted sandstone-aquifer suburbs like Joliet switch to Lake Michigan water."
+cannot_do = "Does not regulate drinking-water treatment compliance or local utility tariffs."
+source = "https://dnr.illinois.gov/waterresources.html"
+
+[[body]]
+id = "il_cc"
+jurisdiction = "illinois"
+name = "Illinois Commerce Commission (ICC)"
+role = "regulator"
+owns = "Regulates rates, acquisitions, and capital cost recovery for investor-owned water utilities (led by Illinois American Water serving Peoria, Champaign, and East St. Louis)."
+cannot_do = "Does not regulate municipal utilities (Chicago, Aurora, Joliet, Rockford) and does not set drinking-water health MCLs."
+source = "https://www.icc.illinois.gov/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "illinois"
-name = "Illinois Local Public Water Systems"
+name = "Illinois Municipal Utilities & Investor-Owned Companies (1,784 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Chicago (2.72M plus Lake Michigan wholesale suburbs), Aurora (183k), Joliet (160k), Rockford (147k), Illinois American Water (Peoria 138k, Champaign 150k, East St. Louis 131k), and ~1,775 local utilities run Lake Michigan intakes, river plants, and wells."
+cannot_do = "Legacy cities like Chicago (~400k lead lines) and Aurora (25.7 ppb lead) face multi-billion-dollar full-replacement bills that overwhelm municipal rate bases without dedicated state/federal grants."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=IL&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +113,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Illinois Local Water Rates & Municipal Bonds (Placeholder)"
+id = "il_local_rates_srf_and_wifia"
+name = "Illinois Utility Rates, IEPA DWSRF/CWSRF & WIFIA Loans (Full Annual State Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Illinois's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Even with federal WIFIA loans (such as Chicago's $336M loan) and BIL lead allotments, local ratepayers face a $33.6B 20-year water and sewer backlog ($22.2B drinking water + $11.4B clean water) dominated by replacing 631,642 lead/GRR pipes."
+source = "https://epa.illinois.gov/topics/grants-loans/state-revolving-fund.html"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Illinois statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "il_632k_lead_pipes_all_five_metros_fail_dutch_cap"
+title = "631,642 buried lead/GRR pipes (#1 in U.S.) — all 5 major IL metros fail the Dutch 5 ppb lead cap"
+bodies = ["il_epa", "il_dph", "il_cc", "local_utilities"]
+metrics = ["lead_lines", "funding_need"]
+standards = ["lead"]
+fixes = ["lead_line_replacement", "corrosion_control"]
+cities = ["chicago", "aurora_il", "joliet", "rockford", "peoria"]
+what_drops = "In June 2026 EPA SDWIS filings, every single top Illinois metro exceeded the Netherlands' 5 ppb legal cap: Aurora breached EPA's 15 ppb Action Level at 25.7 ppb, Peoria hit 11.0 ppb, Rockford hit 10.0 ppb, Joliet hit 6.53 ppb, and Chicago hit 6.4 ppb across ~400,000 buried lead pipes."
+state_lever = "Pair Illinois's P.A. 102-0613 ban on partial replacements with a dedicated state lead-pipe grant fund (modeled on Newark's zero-cost full-replacement blitz) so Chicago and downstate cities do not take 20-50 years to remove lead."
+benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/IL0894070/JSON"
+
+[[seam]]
+id = "il_overdrafted_deep_sandstone_aquifer_and_regionalization"
+title = "Overdrafted deep sandstone aquifers force multi-billion-dollar Lake Michigan regional pipelines (Joliet)"
+bodies = ["il_dnr", "il_epa", "local_utilities"]
+metrics = ["funding_need", "water_systems", "home_use"]
+standards = ["radium", "lead"]
+fixes = ["radium_softening_hmo", "source_protection"]
+cities = ["joliet", "chicago", "aurora_il"]
+what_drops = "Decades of heavy pumping have severely depleted northeastern Illinois's deep Cambrian-Ordovician sandstone aquifer (forcing Joliet and Grand Prairie Water Commission suburbs to build a regional Lake Michigan pipeline) while statewide home water use averages 303 L/day."
+state_lever = "Coordinate IDNR Lake Michigan diversion permits with mandatory AWWA water-loss caps (<10%) across Chicago and suburban wholesale customers to free up regional capacity."
+benchmark_contrast = "Israel's Mekorot runs a unified bulk transmission grid while Singapore holds distribution water loss to 7.2%."
+source = "https://dnr.illinois.gov/waterresources.html"
+
+[[seam]]
+id = "il_pfas_downstate_and_73_health_violators"
+title = "73 health-violating CWS (38 Serious Violators) & localized river/groundwater PFAS (517k residents)"
+bodies = ["il_epa", "il_pcb", "il_cc", "local_utilities"]
+metrics = ["meets_standards", "pfas", "water_systems"]
+standards = ["pfoa", "pfos", "pfhxs", "radium", "arsenic"]
+fixes = ["gac_filtration", "anion_ion_exchange", "radium_softening_hmo"]
+cities = ["peoria", "rockford"]
+what_drops = "EPA ECHO records 73 health-violating IL CWS (149k residents, 38 Serious Violators) across 1,784 community systems, while UCMR 5 logged 6.5 ppt PFOS in Peoria (IL American Water) and 6.6 ppt PFHxS in Rockford."
+state_lever = "Enforce IPCB Part 620 groundwater PFAS limits, tie IEPA SRF principal forgiveness to distressed small-system consolidation, and require ICC rate cases to offset PFAS capex with manufacturer settlements."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit and the Netherlands consolidated >200 utilities into 10 regional companies."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "il_115m_private_wells_and_ag_nitrate"
+title = "1.15 million Illinoisans (9.1%) drink from unregulated private wells amid Corn Belt nitrate & natural arsenic"
+bodies = ["il_dph", "il_epa"]
+metrics = ["private_well_people"]
+standards = ["nitrate", "arsenic", "manganese"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["rockford", "peoria"]
+what_drops = "Over 1.15 million rural and exurban Illinois residents rely on private domestic wells exempt from SDWA testing across glacial aquifers vulnerable to agricultural nitrate, natural arsenic (Mahomet Aquifer), and industrial PFAS."
+state_lever = "Mandate certified nitrate, arsenic, and PFAS testing at rural home sale and expand IDPH private-well testing and POU-RO subsidies in high-risk groundwater counties."
+benchmark_contrast = "Singapore and the Netherlands connect >99.9% of households to continuously audited public water networks."
+source = "https://doi.org/10.5066/F7TB15V5"

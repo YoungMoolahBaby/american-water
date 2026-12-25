@@ -1,0 +1,39 @@
+# Aurora, IL tap check from EPA SDWIS & UCMR 5 (2024-2026).
+
+id = "aurora_il"
+name = "Aurora, IL"
+utility = "City of Aurora Water Production Division"
+pwsid = "IL0894070"
+population = 183000
+source_water = "Surface water & groundwater (Fox River plus deep sandstone & shallow wells)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/IL0894070/JSON"
+note = "Illinois's second-largest city (183k residents). While EPA UCMR 5 recorded non-detect PFOA/PFOS/PFHxS (3.7 ppt PFBS), EPA SDWIS shows consecutive federal Lead Action Level breaches: 24.0 ppb in Dec 2025 and 25.7 ppb in Jun 2026 — 1.7x EPA's current 15 ppb Action Level and 5.1x the Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "lead"
+value = 25.7
+low = 24.0
+high = 25.7
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-06-30; low = Dec 2025 peak)"
+note = "0.0257 mg/L (25.7 ppb) 90th-percentile tap lead in Jun 2026 (following 24.0 ppb in Dec 2025); breaches EPA's current 15.0 ppb federal Action Level and is 5.1x the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024 (3.7 ppt PFBS detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."

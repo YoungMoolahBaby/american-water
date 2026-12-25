@@ -1,0 +1,39 @@
+# Chicago tap check from EPA SDWIS & UCMR 5 (2024-2026).
+
+id = "chicago"
+name = "Chicago"
+utility = "City of Chicago Department of Water Management"
+pwsid = "IL0316000"
+population = 2721308
+source_water = "Surface water (Lake Michigan — Jardine & Sawyer purification plants)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/IL0316000/JSON"
+note = "Serves 2.72M city residents (plus >2M wholesale suburban customers) from Lake Michigan, which tests non-detect for regulated PFAS through July 2024 with 0 recent health-based SDWIS violations. However, Chicago mandated lead service lines until 1986 (~400,000 buried lead pipes — #1 in U.S.), and June 2026 90th-percentile tap lead sits at 6.4 ppb (down from 8.8 ppb in Dec 2025) — still failing the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "lead"
+value = 6.4
+low = 6.4
+high = 8.8
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-06-30; high = Dec 2025)"
+note = "0.0064 mg/L (6.4 ppb) 90th-percentile tap lead in Jun 2026 (8.8 ppb Dec 2025, 7.3 ppb Jun 2025); passes EPA's 15 ppb Action Level but fails the Netherlands' 5.0 ppb legal cap across ~400,000 buried lead pipes."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2024."

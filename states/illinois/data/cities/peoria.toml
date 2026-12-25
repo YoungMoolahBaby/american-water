@@ -1,0 +1,43 @@
+# Peoria (Illinois American Water) tap check from EPA SDWIS & UCMR 5 (2024-2026).
+
+id = "peoria"
+name = "Peoria (Illinois American Water)"
+utility = "Illinois American Water — Peoria District (ICC-regulated IOU)"
+pwsid = "IL1435030"
+population = 137575
+source_water = "Surface water & groundwater (Illinois River plus Sankoty & alluvial wells)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/IL1435030/JSON"
+note = "Central Illinois's largest system (138k residents, operated by ICC-regulated IOU Illinois American Water). EPA SDWIS records 0 health-based violations since 2020, yet Jun 2026 tap lead sits at 11.0 ppb (after spiking up to 21.0 ppb / 13.0 ppb in Dec 2025 — above both the Dutch 5 ppb cap and EPA's Nov 2027 10 ppb LCRI threshold) and EPA UCMR 5 peaked at 6.5 ppt PFOS (exceeding EPA's 4 ppt MCL, plus 4.8 ppt PFBS)."
+
+[[reading]]
+standard = "lead"
+value = 11.0
+low = 11.0
+high = 21.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-06-30; high = Dec 2025 peak)"
+note = "0.011 mg/L (11.0 ppb) 90th-percentile tap lead in Jun 2026 (after Dec 2025 readings of 13.0–21.0 ppb); breaches both the Netherlands' 5.0 ppb cap and EPA's Nov 2027 10.0 ppb LCRI Action Level."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
+
+[[reading]]
+standard = "pfos"
+value = 6.5
+low = 0.0
+high = 6.5
+unit = "ppt"
+year = 2024
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 6.5 ppt exceeds EPA's 4.0 ppt MCL (effective 2029) and Denmark's 2.0 ppt sum-of-4-PFAS limit (plus 4.8 ppt PFBS detected)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."

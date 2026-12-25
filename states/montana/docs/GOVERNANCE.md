@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Montana's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Montana bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Montana bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Montana | Montana Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Montana agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Montana statutory limits). |
-| Montana | Montana Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Montana | Montana Department of Environmental Quality (MT DEQ — Public Water Supply) | regulator | Holds SDWA primacy over 2,216 active public water systems (816 community systems), coordinates the Montana PFAS Action Plan, and conducts technical review for DWSRF and CWSRF projects. | Cannot enforce federal SDWA limits on 304,630 Montanans (26.6%) drinking from private domestic wells and does not issue water-rights appropriations. |
+| Montana | Montana Department of Natural Resources and Conservation (MT DNRC) | funder | Administers Montana water rights, drought/river-basin planning, and state financing for DWSRF, CWSRF, Renewable Resource Grant and Loan (RRGL), and regional rural water systems. | Does not enforce drinking-water tap health rules (DEQ does) and operates with limited grant dollars against rural small-system needs. |
+| Montana | Montana Department of Public Health and Human Services (DPHHS) | regulator | Issues private-well health advisories, fish-consumption PFAS advisories alongside DEQ/FWP, and rural environmental health guidance. | Does not hold public water primacy and lacks mandatory testing authority over existing private domestic wells. |
+| Montana | Montana Public Service Commission (MT PSC) | regulator | Regulates rates and service terms for investor-owned water and sewer utilities operating in Montana. | Does not regulate municipal water systems (Billings, Missoula, Great Falls, Bozeman, Kalispell) after Missoula's 2017 municipalization. |
+| Montana | Montana Municipal Utilities & Rural Water Districts (816 Community Systems) | operator | Major city utilities (Billings 114k, Missoula 68k, Great Falls 60k, Bozeman 56k, Kalispell 25k) and over 800 tiny town/subdivision systems manage snowpack rivers, valley aquifers, and aging mains. | Hundreds of tiny rural systems serving <500 residents lack certified operators and capital scale to remove natural arsenic or replace aging pipes. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Montana Local Water Rates & Municipal Bonds (Placeholder) | Montana Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Montana's real DWSRF, CWSRF, and state grant annual capacities. |
+| Montana Utility Rates, DEQ/DNRC DWSRF/CWSRF & RRGL Grants (Full Annual Grants Not Yet Cataloged) | Montana Municipal Utilities & Rural Water Districts (816 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable DEQ/DNRC SRF loans carry most of Montana's $2.7B 20-year water and wastewater need ($2,359/resident — $2.33B drinking water + $0.35B clean water) across 816 small, geographically dispersed community systems. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### Great Falls rose to 12.0 ppb tap lead (Jun 2026 — over 2027 EPA 10 ppb limit) alongside 4,037 lead/GRR pipes
 
-- **Bodies involved:** Montana Drinking Water Primacy Agency; Montana Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Montana lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Montana statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Montana Department of Environmental Quality (MT DEQ — Public Water Supply); Montana Department of Natural Resources and Conservation (MT DNRC); Montana Municipal Utilities & Rural Water Districts (816 Community Systems)
+- **Visible right now in:** Great Falls, Billings
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground
+- **What drops through the seam:** Great Falls' 90th-percentile tap lead climbed from 7.0 ppb (Jun 2025) to 8.0 ppb (Dec 2025) to 12.0 ppb (Jun 2026)—breaching both the Netherlands' 5 ppb cap and EPA's Nov 2027 10 ppb LCRI threshold—while 4,037 projected lead/GRR service lines remain statewide.
+- **Concrete Montana lever:** Deploy DEQ/DNRC BIL LSLR principal-forgiveness grants to accelerate full lead/GRR replacements and corrosion-control optimization in Great Falls and legacy mining/rail towns.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide.
+- [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MT0000525/JSON)
+
+### 26.6% of Montanans (305k) drink from unregulated private wells while home use averages 448 L/day (4.6x Denmark)
+
+- **Bodies involved:** Montana Department of Natural Resources and Conservation (MT DNRC); Montana Department of Public Health and Human Services (DPHHS); Montana Department of Environmental Quality (MT DEQ — Public Water Supply)
+- **Visible right now in:** Bozeman, Missoula, Kalispell
+- **Hazards affected:** Arsenic, Nitrate (as N), Combined Radium (226 + 228)
+- **Scorecard measures:** People drinking from private wells; Water used at home, per person per day
+- **What drops through the seam:** Over one in four Montanans rely on private wells outside SDWA testing in valleys with natural arsenic, nitrate, and rapid exurban septic growth, while municipal domestic deliveries run 448 L/person/day amid declining mountain snowpack.
+- **Concrete Montana lever:** Require certified arsenic, nitrate, and uranium testing at rural home sale, tighten DNRC exempt-well subdivision loopholes, and expand tiered summer conservation pricing in Gallatin and Flathead valleys.
+- **Global benchmark contrast:** Denmark holds household water use to 97 L/person/day and the Netherlands connects >99.9% of homes to audited public pipes.
+- [source](https://doi.org/10.5066/F7TB15V5)
+
+### 816 tiny community water systems (24 health violators; 8 Serious Violators) struggle with natural arsenic & scale
+
+- **Bodies involved:** Montana Department of Environmental Quality (MT DEQ — Public Water Supply); Montana Department of Natural Resources and Conservation (MT DNRC); Montana Municipal Utilities & Rural Water Districts (816 Community Systems)
+- **Visible right now in:** Billings, Great Falls
+- **Hazards affected:** Arsenic, Nitrate (as N), Combined Radium (226 + 228)
+- **Scorecard measures:** Separate public water systems; Public water systems meeting every federal health standard; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Montana has 2,216 active public water systems (816 community systems) for just 1.14M residents; 24 CWS failed federal health standards in EPA's 3-yr window and 8 are Serious Violators.
+- **Concrete Montana lever:** Prioritize DNRC regional water system hookups (Dry-Redwater, North Central, Musselshell-Judith) and shared circuit-rider certified operators for distressed small towns.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance.
+- [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MT&p_systyp=CWS&p_act=Y)
+
+### Kalispell hit 6.6 ppt PFOS / 5.0 ppt PFHxS as localized groundwater & AFFF plumes emerge
+
+- **Bodies involved:** Montana Department of Environmental Quality (MT DEQ — Public Water Supply); Montana Municipal Utilities & Rural Water Districts (816 Community Systems)
+- **Visible right now in:** Kalispell
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
+- **What drops through the seam:** While Montana's major river systems test non-detect, Kalispell's Flathead Valley groundwater exceeded EPA's 4 ppt PFOS MCL at 6.6 ppt PFOS / 5.0 ppt PFHxS—accounting for nearly all of Montana's 25k residents over federal PFAS limits.
+- **Concrete Montana lever:** Direct DEQ BIL Emerging Contaminants grants to wellhead GAC/IX treatment in Kalispell and expand source remediation around military/airport AFFF sites.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater supplies.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
 ## Notes and sources
 
-**Montana Drinking Water Primacy Agency** (`state_primacy_agency`) — Montana
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Montana agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Montana statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Montana Department of Environmental Quality (MT DEQ — Public Water Supply)** (`mt_deq`) — Montana
+  - Owns: Holds SDWA primacy over 2,216 active public water systems (816 community systems), coordinates the Montana PFAS Action Plan, and conducts technical review for DWSRF and CWSRF projects.
+  - Limit: Cannot enforce federal SDWA limits on 304,630 Montanans (26.6%) drinking from private domestic wells and does not issue water-rights appropriations. [source](https://deq.mt.gov/water/Programs/dw)
 
-**Montana Local Public Water Systems** (`local_utilities`) — Montana
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Montana Department of Natural Resources and Conservation (MT DNRC)** (`mt_dnrc`) — Montana
+  - Owns: Administers Montana water rights, drought/river-basin planning, and state financing for DWSRF, CWSRF, Renewable Resource Grant and Loan (RRGL), and regional rural water systems.
+  - Limit: Does not enforce drinking-water tap health rules (DEQ does) and operates with limited grant dollars against rural small-system needs. [source](https://dnrc.mt.gov/Water-Resources/)
+
+**Montana Department of Public Health and Human Services (DPHHS)** (`mt_dphhs`) — Montana
+  - Owns: Issues private-well health advisories, fish-consumption PFAS advisories alongside DEQ/FWP, and rural environmental health guidance.
+  - Limit: Does not hold public water primacy and lacks mandatory testing authority over existing private domestic wells. [source](https://dphhs.mt.gov/publichealth/)
+
+**Montana Public Service Commission (MT PSC)** (`mt_psc`) — Montana
+  - Owns: Regulates rates and service terms for investor-owned water and sewer utilities operating in Montana.
+  - Limit: Does not regulate municipal water systems (Billings, Missoula, Great Falls, Bozeman, Kalispell) after Missoula's 2017 municipalization. [source](https://psc.mt.gov/)
+
+**Montana Municipal Utilities & Rural Water Districts (816 Community Systems)** (`local_utilities`) — Montana
+  - Owns: Major city utilities (Billings 114k, Missoula 68k, Great Falls 60k, Bozeman 56k, Kalispell 25k) and over 800 tiny town/subdivision systems manage snowpack rivers, valley aquifers, and aging mains.
+  - Limit: Hundreds of tiny rural systems serving <500 residents lack certified operators and capital scale to remove natural arsenic or replace aging pipes. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MT&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Montana Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Montana Utility Rates, DEQ/DNRC DWSRF/CWSRF & RRGL Grants (Full Annual Grants Not Yet Cataloged)** (`mt_local_rates_and_dnrc_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Montana's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable DEQ/DNRC SRF loans carry most of Montana's $2.7B 20-year water and wastewater need ($2,359/resident — $2.33B drinking water + $0.35B clean water) across 816 small, geographically dispersed community systems. [source](https://dnrc.mt.gov/Water-Resources/)

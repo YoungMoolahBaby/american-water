@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "mt_great_falls_12ppb_lead_vs_netherlands"
+topic = "Great Falls rising tap lead (12.0 ppb Jun 2026) & 24 health-violating small systems"
+standard_ids = ["lead", "arsenic"]
+flagship_now = "Billings: 3.0 ppb lead (2026, down from 5.0 ppb in 2023); Missoula: 2.0 ppb; Bozeman: 1.6 ppb"
+metro_worst = "Great Falls: 12.0 ppb lead (Jun 2026, rising from 7.0 ppb Jun 2025 — breaches Netherlands' 5 ppb cap & EPA's Nov 2027 10 ppb rule); 24 MT CWS health violators & 8 Serious Violators"
+global_best = "5.0 ppb legal lead cap & 99.83% compliance across 10 regional utilities"
+global_place = "Netherlands"
+why_gap = "Great Falls' 12.0 ppb lead spike and 816 fragmented small rural systems facing natural bedrock arsenic and operator shortages leave Montana behind Dutch tap-lead and reliability standards."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MT0000525/JSON"
+
+[[global_benchmark]]
+id = "mt_448l_home_use_27pct_wells_kalispell_pfas_vs_denmark"
+topic = "448 L/day home water use (4.6x Denmark), 26.6% private wells & Kalispell 6.6 ppt PFOS"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Billings, Missoula, Great Falls & Bozeman: non-detect PFAS; statewide: 305k residents (26.6%) on private wells"
+metro_worst = "Kalispell: 6.6 ppt PFOS / 5.0 ppt PFHxS (exceeds EPA 4 ppt MCL); statewide domestic deliveries average 448 L/person/day"
+global_best = "2.0 ppt legal PFAS limit & 97 L/day home water use"
+global_place = "Denmark"
+why_gap = "High summer lawn irrigation in semi-arid valleys drives 448 L/day household water use (4.6x Denmark), while 26.6% of Montanans drink from unregulated private wells and Kalispell groundwater exceeds EPA's 4 ppt PFOS limit."
+source = "https://doi.org/10.5066/F7TB15V5"

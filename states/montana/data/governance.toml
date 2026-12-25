@@ -1,29 +1,51 @@
 # Montana water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Montana's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "mt_deq"
 jurisdiction = "montana"
-name = "Montana Drinking Water Primacy Agency"
+name = "Montana Department of Environmental Quality (MT DEQ — Public Water Supply)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Montana agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Montana statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds SDWA primacy over 2,216 active public water systems (816 community systems), coordinates the Montana PFAS Action Plan, and conducts technical review for DWSRF and CWSRF projects."
+cannot_do = "Cannot enforce federal SDWA limits on 304,630 Montanans (26.6%) drinking from private domestic wells and does not issue water-rights appropriations."
+source = "https://deq.mt.gov/water/Programs/dw"
+
+[[body]]
+id = "mt_dnrc"
+jurisdiction = "montana"
+name = "Montana Department of Natural Resources and Conservation (MT DNRC)"
+role = "funder"
+owns = "Administers Montana water rights, drought/river-basin planning, and state financing for DWSRF, CWSRF, Renewable Resource Grant and Loan (RRGL), and regional rural water systems."
+cannot_do = "Does not enforce drinking-water tap health rules (DEQ does) and operates with limited grant dollars against rural small-system needs."
+source = "https://dnrc.mt.gov/Water-Resources/"
+
+[[body]]
+id = "mt_dphhs"
+jurisdiction = "montana"
+name = "Montana Department of Public Health and Human Services (DPHHS)"
+role = "regulator"
+owns = "Issues private-well health advisories, fish-consumption PFAS advisories alongside DEQ/FWP, and rural environmental health guidance."
+cannot_do = "Does not hold public water primacy and lacks mandatory testing authority over existing private domestic wells."
+source = "https://dphhs.mt.gov/publichealth/"
+
+[[body]]
+id = "mt_psc"
+jurisdiction = "montana"
+name = "Montana Public Service Commission (MT PSC)"
+role = "regulator"
+owns = "Regulates rates and service terms for investor-owned water and sewer utilities operating in Montana."
+cannot_do = "Does not regulate municipal water systems (Billings, Missoula, Great Falls, Bozeman, Kalispell) after Missoula's 2017 municipalization."
+source = "https://psc.mt.gov/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "montana"
-name = "Montana Local Public Water Systems"
+name = "Montana Municipal Utilities & Rural Water Districts (816 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Major city utilities (Billings 114k, Missoula 68k, Great Falls 60k, Bozeman 56k, Kalispell 25k) and over 800 tiny town/subdivision systems manage snowpack rivers, valley aquifers, and aging mains."
+cannot_do = "Hundreds of tiny rural systems serving <500 residents lack certified operators and capital scale to remove natural arsenic or replace aging pipes."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MT&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +104,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Montana Local Water Rates & Municipal Bonds (Placeholder)"
+id = "mt_local_rates_and_dnrc_srf"
+name = "Montana Utility Rates, DEQ/DNRC DWSRF/CWSRF & RRGL Grants (Full Annual Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Montana's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers and repayable DEQ/DNRC SRF loans carry most of Montana's $2.7B 20-year water and wastewater need ($2,359/resident — $2.33B drinking water + $0.35B clean water) across 816 small, geographically dispersed community systems."
+source = "https://dnrc.mt.gov/Water-Resources/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Montana statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "mt_great_falls_12ppb_lead_and_4k_lines"
+title = "Great Falls rose to 12.0 ppb tap lead (Jun 2026 — over 2027 EPA 10 ppb limit) alongside 4,037 lead/GRR pipes"
+bodies = ["mt_deq", "mt_dnrc", "local_utilities"]
+metrics = ["lead_lines"]
+standards = ["lead"]
+fixes = ["lead_line_replacement", "corrosion_control"]
+cities = ["great_falls", "billings"]
+what_drops = "Great Falls' 90th-percentile tap lead climbed from 7.0 ppb (Jun 2025) to 8.0 ppb (Dec 2025) to 12.0 ppb (Jun 2026)—breaching both the Netherlands' 5 ppb cap and EPA's Nov 2027 10 ppb LCRI threshold—while 4,037 projected lead/GRR service lines remain statewide."
+state_lever = "Deploy DEQ/DNRC BIL LSLR principal-forgiveness grants to accelerate full lead/GRR replacements and corrosion-control optimization in Great Falls and legacy mining/rail towns."
+benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MT0000525/JSON"
+
+[[seam]]
+id = "mt_27pct_private_wells_and_448l_home_use"
+title = "26.6% of Montanans (305k) drink from unregulated private wells while home use averages 448 L/day (4.6x Denmark)"
+bodies = ["mt_dnrc", "mt_dphhs", "mt_deq"]
+metrics = ["private_well_people", "home_use"]
+standards = ["arsenic", "nitrate", "radium"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["bozeman", "missoula", "kalispell"]
+what_drops = "Over one in four Montanans rely on private wells outside SDWA testing in valleys with natural arsenic, nitrate, and rapid exurban septic growth, while municipal domestic deliveries run 448 L/person/day amid declining mountain snowpack."
+state_lever = "Require certified arsenic, nitrate, and uranium testing at rural home sale, tighten DNRC exempt-well subdivision loopholes, and expand tiered summer conservation pricing in Gallatin and Flathead valleys."
+benchmark_contrast = "Denmark holds household water use to 97 L/person/day and the Netherlands connects >99.9% of homes to audited public pipes."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[seam]]
+id = "mt_816_fragmented_cws_and_24_violators"
+title = "816 tiny community water systems (24 health violators; 8 Serious Violators) struggle with natural arsenic & scale"
+bodies = ["mt_deq", "mt_dnrc", "local_utilities"]
+metrics = ["water_systems", "meets_standards", "funding_need"]
+standards = ["arsenic", "nitrate", "radium"]
+fixes = ["anion_ion_exchange", "iron_manganese_biofiltration", "centralized_ro"]
+cities = ["billings", "great_falls"]
+what_drops = "Montana has 2,216 active public water systems (816 community systems) for just 1.14M residents; 24 CWS failed federal health standards in EPA's 3-yr window and 8 are Serious Violators."
+state_lever = "Prioritize DNRC regional water system hookups (Dry-Redwater, North Central, Musselshell-Judith) and shared circuit-rider certified operators for distressed small towns."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MT&p_systyp=CWS&p_act=Y"
+
+[[seam]]
+id = "mt_kalispell_pfas_and_afff_plumes"
+title = "Kalispell hit 6.6 ppt PFOS / 5.0 ppt PFHxS as localized groundwater & AFFF plumes emerge"
+bodies = ["mt_deq", "local_utilities"]
+metrics = ["pfas"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["kalispell"]
+what_drops = "While Montana's major river systems test non-detect, Kalispell's Flathead Valley groundwater exceeded EPA's 4 ppt PFOS MCL at 6.6 ppt PFOS / 5.0 ppt PFHxS—accounting for nearly all of Montana's 25k residents over federal PFAS limits."
+state_lever = "Direct DEQ BIL Emerging Contaminants grants to wellhead GAC/IX treatment in Kalispell and expand source remediation around military/airport AFFF sites."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater supplies."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

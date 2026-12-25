@@ -1,0 +1,39 @@
+# Joliet tap check from EPA SDWIS & UCMR 5 (2025-2026).
+
+id = "joliet"
+name = "Joliet"
+utility = "City of Joliet Public Utilities (transitioning to Lake Michigan via Grand Prairie Water Commission)"
+pwsid = "IL1970450"
+population = 160000
+source_water = "Groundwater (overdrafted deep Cambrian-Ordovician sandstone aquifer; transitioning to Lake Michigan)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/IL1970450/JSON"
+note = "Illinois's third-largest city (160k residents), building a regional Lake Michigan pipeline as its deep sandstone aquifer depletes. EPA UCMR 5 through Aug 2025 recorded non-detect regulated PFAS, while Jun 2026 tap lead sits at 6.53 ppb (down from 9.03 ppb in Dec 2025 — still failing the Dutch 5 ppb cap) alongside an Oct 2024 LCRR initial inventory violation."
+
+[[reading]]
+standard = "lead"
+value = 6.53
+low = 6.53
+high = 9.03
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-06-30; high = Dec 2025)"
+note = "0.00653 mg/L (6.53 ppb) 90th-percentile tap lead in Jun 2026 (down from 9.03 ppb in Dec 2025); passes EPA's 15 ppb Action Level but fails the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."
