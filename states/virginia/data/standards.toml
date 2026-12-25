@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "va_pfas_four_hubs_vs_denmark"
+topic = "PFAS across Northern VA, Hampton Roads & Roanoke"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Richmond (James River): non-detect PFAS; statewide: 2.46M Virginians (35.3% tested) > EPA 4 ppt MCLs"
+metro_worst = "Roanoke (WVWA): 8.9 ppt PFOA / 6.3 ppt PFOS; Fairfax Water: 7.4 ppt PFOA / 5.7 ppt PFOS; Newport News: 6.1 ppt PFOS; Norfolk: 5.8 ppt PFOS"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Four of Virginia's five major regional water hubs exceed EPA's 2024 4 ppt federal PFAS limits (up to 7.6x Denmark's 2 ppt sum-of-4-PFAS cap), putting over a third of tested Virginians in line for major GAC or ion-exchange treatment upgrades before 2029."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "va_backlog_and_wells_vs_netherlands"
+topic = "$55.2B capital backlog & 1.56M private wells"
+standard_ids = ["lead", "nitrate", "arsenic"]
+flagship_now = "Richmond: 3.59 ppb lead; VA 20-yr backlog: $55.2B ($6,216/person — #7 highest per capita in U.S.)"
+metro_worst = "Richmond: 3.59 ppb lead; 1.56M Virginians (17.5%) on unregulated private wells; 303 L/day home use"
+global_best = "5.0 ppb lead cap; >99.9% on public networks; 97–123 L/day home use"
+global_place = "Netherlands & Denmark"
+why_gap = "Virginia keeps major-city tap lead low (0.0–3.59 ppb) and has relatively few lead service lines (18,404), but faces a massive $45.8B clean-water/Chesapeake Bay backlog plus $9.4B in drinking-water upgrades alongside 1.56M unregulated private wells."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"

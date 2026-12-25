@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "id_arid_use_and_pfas_vs_israel_denmark"
+topic = "Arid household water use (#1 highest in U.S.) & Treasure Valley PFAS"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Boise: non-detect PFAS; ID home use: 704 L/person/day (5.0x Singapore, 4.6x Israel)"
+metro_worst = "Meridian: 4.9 ppt PFOS / 3.8 ppt PFHxS (exceeds EPA 4 ppt MCL & 4.3x Denmark 2 ppt cap)"
+global_best = "2.0 ppt PFAS cap (Denmark); 141–152 L/day & 87% reuse (Singapore/Israel)"
+global_place = "Israel & Denmark"
+why_gap = "Idaho averages 704 L/person/day in domestic public-supply deliveries (highest of all 48 lower states) amid rapid Treasure Valley growth and Snake River Plain aquifer stress, while Meridian's Mar 2025 4.9 ppt PFOS detection drives nearly all of Idaho's 173,570 PFAS exceedance population."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[global_benchmark]]
+id = "id_small_systems_and_wells_vs_netherlands"
+topic = "Rural compliance tail & unregulated private wells"
+standard_ids = ["lead", "arsenic", "nitrate"]
+flagship_now = "Boise: 2.0 ppb lead, 0 health violations; statewide: 42 EPA Serious Violators (5.4% CWS) & 396k on private wells"
+metro_worst = "Meridian: 3.9 ppb lead; 30 rural CWS with recent health-based violations (19.5% of Idahoans on private wells)"
+global_best = "99.83% compliance across 10 regional public utilities; >99.9% on public networks"
+global_place = "Netherlands"
+why_gap = "Idaho's five largest cities stay well below 5 ppb tap lead with zero recent health violations, yet 42 mostly small rural systems sit on EPA's Serious Violator list and 396k private-well residents lack SDWA protection against volcanic arsenic and Canyon County farm nitrate."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=ID&p_systyp=CWS&p_act=Y"

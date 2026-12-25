@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Virginia capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Virginia projects anchored, 0 cities analyzed.**
+**10 fixes cataloged, 0 real Virginia projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -24,6 +24,41 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
+
+### Fairfax County / Northern VA (Fairfax Water) (1,121,613 people)
+
+- **Open health/legal gaps (3):** Lead, PFOA (PFAS), PFOS (PFAS)
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Newport News (Peninsula) (407,300 people)
+
+- **Open health/legal gaps (1):** PFOS (PFAS)
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Norfolk (also supplying Virginia Beach) (234,220 people)
+
+- **Open health/legal gaps (1):** PFOS (PFAS)
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Richmond (233,655 people)
+
+- **Open health/legal gaps (1):** Lead
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Roanoke (Western VA Water Authority) (182,700 people)
+
+- **Open health/legal gaps (2):** PFOA (PFAS), PFOS (PFAS)
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ## Notes and sources
 

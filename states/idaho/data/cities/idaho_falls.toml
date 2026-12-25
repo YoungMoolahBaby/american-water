@@ -1,0 +1,37 @@
+id = "idaho_falls"
+name = "Idaho Falls"
+utility = "City of Idaho Falls Water Division"
+pwsid = "ID7100039"
+population = 69450
+source_water = "Municipal groundwater wells (Eastern Snake River Plain basalt aquifer)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/ID7100039/JSON"
+note = "Drawing from the vast Eastern Snake River Plain Aquifer, Idaho Falls tests non-detect for PFAS across 900 UCMR 5 records (57.4 ug/L lithium) and lowered 90th-percentile tap lead from 5.0 ppb (2019) to 3.0 ppb (Dec 2025), while working to meter legacy unmetered residential connections."
+
+[[reading]]
+standard = "lead"
+value = 3.0
+low = 3.0
+high = 5.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (3.0 ppb in Dec 2025; down from 4.0 ppb in 2022 and 5.0 ppb in 2019)"
+note = "Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (900 records through Apr 2024; all below 4.0 ppt MRL; 57.4 ug/L natural lithium detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (900 records through Apr 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (900 records through Apr 2024; all below 3.0 ppt MRL)."

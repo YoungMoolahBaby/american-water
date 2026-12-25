@@ -1,0 +1,37 @@
+id = "nampa"
+name = "Nampa"
+utility = "City of Nampa Waterworks Division"
+pwsid = "ID3140080"
+population = 100200
+source_water = "Deep municipal groundwater wells (Canyon County / Treasure Valley aquifer)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/ID3140080/JSON"
+note = "Deep municipal wells keep Nampa non-detect for PFAS across 780 EPA UCMR 5 records (42.1 ug/L lithium) and hold tap lead at 1.0 ppb with zero recent EPA health violations, contrasting with high nitrate risk in surrounding shallow Canyon County private wells."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 0.0
+high = 2.0
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (1.0 ppb in 2025–2027 cycle; 2.0 ppb in 2024; 0.0 ppb in 2021)"
+note = "Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (780 records through Jan 2025; all below 4.0 ppt MRL; 42.1 ug/L natural lithium detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (780 records through Jan 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (780 records through Jan 2025; all below 3.0 ppt MRL)."

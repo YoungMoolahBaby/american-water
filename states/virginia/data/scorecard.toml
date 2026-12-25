@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Virginia."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://www.vdh.virginia.gov/drinking-water/"
+note = "Four distinct state bodies split Virginia water oversight: VDH Office of Drinking Water (SDWA primacy and DWSRF administration), Virginia DEQ (source-water PFAS tracing, withdrawal permits, and Chesapeake Bay clean-water compliance), the Virginia Resources Authority (VRA, financial administration of SRF/infrastructure bonds), and the State Corporation Commission (SCC, investor-owned utility rates)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/standards.toml` and `data/cities/*.toml`. Do not edit by hand.
 
-Passing every federal drinking water test does not mean water meets health-based goals. Federal limits (MCLs and action levels) balance health against cost and lab detection limits; health goals (EPA MCLGs and Virginia state health/environmental agency guidance values) are based on health alone.
+Passing every federal drinking water test does not mean water meets health-based goals. Federal limits (MCLs and action levels) balance health against cost and lab detection limits; health goals (EPA MCLGs and Virginia Department of Health (VDH Office of Drinking Water) guidance values) are based on health alone.
 
 **12 hazards tracked: 1 has no legal limit at all, 6 have a legal limit looser than the health bar.**
 
@@ -22,6 +22,137 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | 15 pCi/L (EPA MCL) | 0 pCi/L (EPA health goal (MCLG)) | **legal allows 15 pCi/L**, health goal is 0 |
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
+
+## Northern Virginia & Richmond vs. global best-in-class
+
+| Dimension | Richmond now | Metro worst | Global best-in-class | Why it matters |
+|---|---|---|---|---|
+| PFAS across Northern VA, Hampton Roads & Roanoke | Richmond (James River): non-detect PFAS; statewide: 2.46M Virginians (35.3% tested) > EPA 4 ppt MCLs | Roanoke (WVWA): 8.9 ppt PFOA / 6.3 ppt PFOS; Fairfax Water: 7.4 ppt PFOA / 5.7 ppt PFOS; Newport News: 6.1 ppt PFOS; Norfolk: 5.8 ppt PFOS | **2.0 ppt legal limit (sum of 4 PFAS)** (Denmark) | Four of Virginia's five major regional water hubs exceed EPA's 2024 4 ppt federal PFAS limits (up to 7.6x Denmark's 2 ppt sum-of-4-PFAS cap), putting over a third of tested Virginians in line for major GAC or ion-exchange treatment upgrades before 2029. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip) |
+| $55.2B capital backlog & 1.56M private wells | Richmond: 3.59 ppb lead; VA 20-yr backlog: $55.2B ($6,216/person — #7 highest per capita in U.S.) | Richmond: 3.59 ppb lead; 1.56M Virginians (17.5%) on unregulated private wells; 303 L/day home use | **5.0 ppb lead cap; >99.9% on public networks; 97–123 L/day home use** (Netherlands & Denmark) | Virginia keeps major-city tap lead low (0.0–3.59 ppb) and has relatively few lead service lines (18,404), but faces a massive $45.8B clean-water/Chesapeake Bay backlog plus $9.4B in drinking-water upgrades alongside 1.56M unregulated private wells. [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx) |
+
+## City comparison matrix
+
+`FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
+
+| Contaminant | Fairfax County / Northern VA (Fairfax Water) | Newport News (Peninsula) | Norfolk (also supplying Virginia Beach) | Richmond | Roanoke (Western VA Water Authority) |
+|---|---|---|---|---|---|
+| Lead | **fails health** | ok | ok | **fails health** | ok |
+| Copper | — | — | — | — | — |
+| PFOA (PFAS) | **FAILS LEGAL** | — | — | — | **FAILS LEGAL** |
+| PFOS (PFAS) | **FAILS LEGAL** | **FAILS LEGAL** | **FAILS LEGAL** | — | **FAILS LEGAL** |
+| PFHxS (PFAS) | — | ok | — | — | — |
+| Arsenic | — | — | — | — | — |
+| Nitrate (as N) | — | — | — | — | — |
+| Manganese | — | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — | — |
+| Gross Alpha Particle Activity | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | — | — | — |
+| Haloacetic Acids (HAA5) | — | — | — | — | — |
+
+## Fairfax County / Northern VA (Fairfax Water) (Fairfax County Water Authority (Fairfax Water), 2024)
+
+PWSID `VA6059501` · ~1,121,613 people · Surface water (Potomac River — Corbalis Plant; Occoquan Reservoir — Griffith Plant). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Virginia's largest water utility (1.12M direct customers, ~2M including wholesale) holds tap lead very low at 1.2 ppb (2023) with zero recent SDWA health violations, but EPA UCMR 5 detected 7.4 ppt PFOA and 5.7 ppt PFOS (both above EPA's 4 ppt MCLs) plus 21.5 ppt PFPeA and 17.6 ppt PFBA.
+
+**Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1.2 ppb (range 0.63–1.2), EPA SDWIS LCR 90th percentile (1.2 ppb in Dec 2023; 1.0 ppb in 2020; 0.63 ppb in 2017) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | 7.4 ppt (range 0–7.4), EPA UCMR 5 July 2026 archive entry-point peak (Sep 2024; 720 records through Dec 2024) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFOS (PFAS) | 5.7 ppt (range 0–5.7), EPA UCMR 5 July 2026 archive entry-point peak (Sep 2024; alongside 21.5 ppt PFPeA, 17.6 ppt PFBA, 17.1 ppt PFHxA, 10.1 ppt 6:2 FTS, 8.1 ppt PFBS) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020.
+- **PFOA (PFAS)**: Nearly 2x EPA's 4.0 ppt federal PFOA MCL (effective 2029).
+- **PFOS (PFAS)**: Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029) and drives a 13.1 ppt combined PFOA+PFOS peak (6.5x Denmark's 2 ppt sum-of-4-PFAS cap).
+- **PFHxS (PFAS)**: Not detected in EPA UCMR 5 sampling (720 records through Dec 2024; all below 3.0 ppt MRL).
+
+## Newport News (Peninsula) (Newport News Waterworks, 2025)
+
+PWSID `VA3700500` · ~407,300 people · Surface water (Chickahominy River & coastal reservoirs) + brackish groundwater RO plant. [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Serving 407k Virginia Peninsula residents with 0.0 ppb 90th-percentile tap lead (2019–2025) and zero recent EPA health violations, Newport News recorded 6.1 ppt PFOS (exceeding EPA's 4 ppt federal MCL) and 5.0 ppt PFHxS in EPA UCMR 5.
+
+**Summary:** 1 legal failure, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, EPA SDWIS LCR 90th percentile (0.0 ppb across 2019, 2022, and 2025 compliance cycles) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | 6.1 ppt (range 0–6.1), EPA UCMR 5 July 2026 archive entry-point peak (Jun 2023; 240 records through Jan 2024) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 5 ppt (range 0–5), EPA UCMR 5 July 2026 archive entry-point peak (Apr 2023; alongside 6.2 ppt PFBA, 5.0 ppt PFPeA, 4.9 ppt PFHxA) | 10 ppt | 10 ppt | passes both |
+
+### City notes
+- **Lead**: Meets EPA's 0 ppb health goal at the 90th percentile; zero health-based SDWA violations since 2020.
+- **PFOA (PFAS)**: Not detected in EPA UCMR 5 sampling (240 records through Jan 2024; all below 4.0 ppt MRL).
+- **PFOS (PFAS)**: Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029).
+- **PFHxS (PFAS)**: Below EPA's 10.0 ppt PFHxS MCL, pushing combined regulated PFAS to 11.1 ppt (5.5x Denmark's 2 ppt sum-of-4-PFAS cap).
+
+## Norfolk (also supplying Virginia Beach) (City of Norfolk Department of Utilities, 2023)
+
+PWSID `VA3710100` · ~234,220 people · Surface water (Lake Gaston pipeline, Western Tidewater reservoirs & Nottoway/Blackwater Rivers). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Treating water for 234k Norfolk residents plus 438k wholesale Virginia Beach customers, Norfolk holds tap lead at 0.0 ppb (2017–2023) with zero recent SDWA health violations, but EPA UCMR 5 detected 5.8 ppt PFOS — exceeding EPA's 4 ppt federal MCL.
+
+**Summary:** 1 legal failure, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, EPA SDWIS LCR 90th percentile (0.0 ppb across 2017, 2020, and 2023 compliance cycles) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | 5.8 ppt (range 0–5.8), EPA UCMR 5 July 2026 archive entry-point peak (Feb 2023; 240 records through Nov 2023) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: Meets EPA's 0 ppb health goal at the 90th percentile; zero health-based SDWA violations since 2020.
+- **PFOA (PFAS)**: Not detected in EPA UCMR 5 sampling (240 records through Nov 2023; all below 4.0 ppt MRL).
+- **PFOS (PFAS)**: Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029) and is 2.9x Denmark's 2 ppt sum-of-4-PFAS cap.
+- **PFHxS (PFAS)**: Not detected in EPA UCMR 5 sampling (240 records through Nov 2023; all below 3.0 ppt MRL).
+
+## Richmond (City of Richmond Department of Public Utilities, 2025)
+
+PWSID `VA4760100` · ~233,655 people · Surface water (James River — Richmond Water Treatment Plant). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/VA4760100/JSON)
+
+Virginia's capital tests non-detect for PFAS across 120 EPA UCMR 5 records (through Aug 2024) and holds 90th-percentile tap lead at 3.59 ppb (Dec 2025), while prioritizing aging James River plant resilience and backup power after a 2020 TOC treatment-technique notice.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 3.59 ppb (range 2.5–3.7), EPA SDWIS LCR 90th percentile (3.59 ppb in Dec 2025; 3.7 ppb in 2022; 2.5 ppb in 2019) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: Passes EPA's 15 ppb action level and Dutch 5 ppb cap; EPA SDWIS logged one Jul 2020 total organic carbon treatment-technique notice (code 2920 / 46).
+- **PFOA (PFAS)**: Not detected in EPA UCMR 5 sampling (120 records through Aug 2024; all below 4.0 ppt MRL).
+- **PFOS (PFAS)**: Not detected in EPA UCMR 5 sampling (120 records through Aug 2024; all below 4.0 ppt MRL).
+- **PFHxS (PFAS)**: Not detected in EPA UCMR 5 sampling (120 records through Aug 2024; all below 3.0 ppt MRL).
+
+## Roanoke (Western VA Water Authority) (Western Virginia Water Authority (WVWA), 2025)
+
+PWSID `VA2770900` · ~182,700 people · Surface water (Carvins Cove, Spring Hollow & Smith Mountain Lake reservoirs) & karst springs/wells. [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Serving 183k Roanoke Valley residents with 0.0 ppb tap lead (2022–2025), WVWA logged Virginia's highest major-hub PFAS detections in EPA UCMR 5: 8.9 ppt PFOA, 6.3 ppt PFOS (both above EPA's 4 ppt MCLs), and 6.0 ppt HFPO-DA (GenX).
+
+**Summary:** 2 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, EPA SDWIS LCR 90th percentile (0.0 ppb across 2022 and 2025 compliance cycles) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | 8.9 ppt (range 0–8.9), EPA UCMR 5 July 2026 archive entry-point peak (Sep 2023; 1,140 records through Mar 2024; alongside 6.0 ppt HFPO-DA/GenX and 22.8 ug/L lithium) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFOS (PFAS) | 6.3 ppt (range 0–6.3), EPA UCMR 5 July 2026 archive entry-point peak (Mar 2024) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: Meets EPA's 0 ppb health goal at the 90th percentile; note EPA SDWIS logged one Jan 2020 TTHM MCL violation (81 ppb, code 2950).
+- **PFOA (PFAS)**: More than 2x EPA's 4.0 ppt federal PFOA MCL (effective 2029) and triggered upstream industrial PFAS tracing.
+- **PFOS (PFAS)**: Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029), driving a 15.2 ppt combined PFOA+PFOS peak (7.6x Denmark's 2 ppt cap).
+- **PFHxS (PFAS)**: Not detected in EPA UCMR 5 sampling (1,140 records through Mar 2024; all below 3.0 ppt MRL).
 
 ## Standards notes and sources
 

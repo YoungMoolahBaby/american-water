@@ -324,7 +324,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Idaho."
+value = 3
+low = 3
+high = 3
+year = 2026
+conf = "high"
+source = "https://www.deq.idaho.gov/water-quality/drinking-water/"
+note = "Three distinct state agencies split Idaho drinking-water oversight: Idaho DEQ (SDWA primacy, PFAS monitoring, and DWSRF financing), Idaho Department of Water Resources (IDWR, prior-appropriation water rights and Eastern Snake River Plain conjunctive management), and the Idaho Public Utilities Commission (IPUC, rates for investor-owned utilities like Veolia Water Idaho)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

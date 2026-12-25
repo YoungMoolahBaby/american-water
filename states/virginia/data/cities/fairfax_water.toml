@@ -1,0 +1,45 @@
+id = "fairfax_water"
+name = "Fairfax County / Northern VA (Fairfax Water)"
+utility = "Fairfax County Water Authority (Fairfax Water)"
+pwsid = "VA6059501"
+population = 1121613
+source_water = "Surface water (Potomac River — Corbalis Plant; Occoquan Reservoir — Griffith Plant)"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Virginia's largest water utility (1.12M direct customers, ~2M including wholesale) holds tap lead very low at 1.2 ppb (2023) with zero recent SDWA health violations, but EPA UCMR 5 detected 7.4 ppt PFOA and 5.7 ppt PFOS (both above EPA's 4 ppt MCLs) plus 21.5 ppt PFPeA and 17.6 ppt PFBA."
+
+[[reading]]
+standard = "lead"
+value = 1.2
+low = 0.63
+high = 1.2
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (1.2 ppb in Dec 2023; 1.0 ppb in 2020; 0.63 ppb in 2017)"
+note = "Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+value = 7.4
+low = 0.0
+high = 7.4
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Sep 2024; 720 records through Dec 2024)"
+note = "Nearly 2x EPA's 4.0 ppt federal PFOA MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 5.7
+low = 0.0
+high = 5.7
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Sep 2024; alongside 21.5 ppt PFPeA, 17.6 ppt PFBA, 17.1 ppt PFHxA, 10.1 ppt 6:2 FTS, 8.1 ppt PFBS)"
+note = "Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029) and drives a 13.1 ppt combined PFOA+PFOS peak (6.5x Denmark's 2 ppt sum-of-4-PFAS cap)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (720 records through Dec 2024; all below 3.0 ppt MRL)."

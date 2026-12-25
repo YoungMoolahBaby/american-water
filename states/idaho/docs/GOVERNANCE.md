@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Idaho's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Idaho bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**4 Idaho bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,10 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Idaho | Idaho Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Idaho agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Idaho statutory limits). |
-| Idaho | Idaho Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Idaho | Idaho Department of Environmental Quality (Idaho DEQ) | regulator | Holds federal Safe Drinking Water Act primacy over 1,981 active public water systems (771 community systems), administers Idaho's Drinking Water State Revolving Fund (DWSRF), and leads state PFAS monitoring. | Cannot enforce SDWA drinking-water limits on private domestic wells serving 396k Idahoans and does not allocate surface-water or groundwater pumping rights. |
+| Idaho | Idaho Department of Water Resources (IDWR) | regulator | Administers prior-appropriation water rights, well-drilling permits, aquifer recharge programs, and conjunctive surface/groundwater curtailment across the Eastern Snake River Plain and Treasure Valley. | Regulates water quantity and legal priority rather than municipal drinking-water treatment standards or utility financing. |
+| Idaho | Idaho Public Utilities Commission (IPUC) | regulator | Regulates rates, service rules, and capital cost recovery for investor-owned water utilities in Idaho, including Boise's primary supplier Veolia Water Idaho. | Does not regulate rates of municipal utilities (Meridian, Nampa, Caldwell, Idaho Falls) and does not set drinking-water health standards. |
+| Idaho | Idaho Public Water Utilities (771 Community Systems) | operator | Investor-owned Veolia Water Idaho (265k), fast-growing Treasure Valley cities (Meridian 152k, Nampa 100k, Caldwell 79k), Eastern Idaho cities (Idaho Falls 69k), and hundreds of rural water districts pump volcanic aquifers and run treatment plants. | Tiny rural systems lack certified operator and treatment capacity (42 EPA Serious Violators and 30 health-violating CWS statewide), while urban utilities struggle to curb outdoor irrigation demand. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +40,71 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Idaho Local Water Rates & Municipal Bonds (Placeholder) | Idaho Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Idaho's real DWSRF, CWSRF, and state grant annual capacities. |
+| Idaho Utility Rates & DEQ DWSRF Loans (Annual State Grants Not Yet Cataloged) | Idaho Public Water Utilities (771 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and DEQ DWSRF debt finance Idaho's $5.7B 20-year backlog ($2,808/resident), while rapid Treasure Valley growth and small rural systems stretch engineering and treatment budgets. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### Idaho averages 704 L/person/day home water use (#1 highest in the U.S.) in an arid high-desert climate
 
-- **Bodies involved:** Idaho Drinking Water Primacy Agency; Idaho Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Idaho lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Idaho statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Idaho Department of Water Resources (IDWR); Idaho Public Utilities Commission (IPUC); Idaho Public Water Utilities (771 Community Systems)
+- **Visible right now in:** Boise (Veolia Water Idaho), Meridian, Nampa, Caldwell, Idaho Falls
+- **Hazards affected:** Nitrate (as N), Arsenic
+- **Scorecard measures:** Water used at home, per person per day; Treated wastewater that is used again
+- **What drops through the seam:** Public-supply domestic water deliveries average 186 GPCD (704 L/day — 5x Singapore and 4.6x Israel) driven by flat-rate or low-tiered lawn irrigation across fast-growing Treasure Valley and Eastern Snake River Plain subdivisions.
+- **Concrete Idaho lever:** Require universal residential metering (especially in legacy unmetered eastern Idaho towns), inclining-block outdoor water rates approved by IPUC and city councils, and municipal purple-pipe reclaimed irrigation.
+- **Global benchmark contrast:** Israel holds arid home use to 152 L/person/day while reusing ~87% of treated wastewater; Singapore reaches 141 L/day.
+- [source](https://doi.org/10.5066/F7TB15V5)
+
+### 42 EPA Serious Violators (5.4% of CWS) and 30 health-violating rural systems lag far behind metro cities
+
+- **Bodies involved:** Idaho Department of Environmental Quality (Idaho DEQ); Idaho Public Water Utilities (771 Community Systems)
+- **Visible right now in:** Nampa, Caldwell, Idaho Falls
+- **Hazards affected:** Arsenic, Nitrate (as N), Lead
+- **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems
+- **What drops through the seam:** While Boise, Meridian, Nampa, Caldwell, and Idaho Falls maintain zero recent health violations, 30 of Idaho's 771 active CWS (3.9%) recorded health-based SDWA violations and 42 are EPA Serious Violators — mostly small rural groundwater districts facing naturally occurring volcanic arsenic and septic/farm nitrate.
+- **Concrete Idaho lever:** Expand Idaho DEQ DWSRF principal forgiveness and regional operator-sharing agreements so small rural water districts can install and maintain arsenic and nitrate treatment.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance.
+- [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=ID&p_systyp=CWS&p_act=Y)
+
+### Meridian (4.9 ppt PFOS) drives 173,570 Idahoans (13.0% tested) over EPA's 4 ppt federal PFAS limit
+
+- **Bodies involved:** Idaho Department of Environmental Quality (Idaho DEQ); Idaho Public Water Utilities (771 Community Systems)
+- **Visible right now in:** Meridian, Boise (Veolia Water Idaho)
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** EPA UCMR 5 recorded 4.9 ppt PFOS and 3.8 ppt PFHxS in Meridian's Treasure Valley wells (Mar 2025), placing 152k suburban residents above EPA's 4 ppt PFOS MCL ahead of 2029 enforcement alongside localized military AFFF plumes near Gowen Field and Mountain Home AFB.
+- **Concrete Idaho lever:** Direct BIL Emerging Contaminants DWSRF funds to GAC/ion-exchange wellhead retrofits in Meridian and enforce source-zone cleanup of military and industrial AFFF sites.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater utilities backed by national aquifer mapping.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 396,215 Idahoans (19.5%) drink from private domestic wells over shallow nitrate and volcanic arsenic aquifers
+
+- **Bodies involved:** Idaho Department of Environmental Quality (Idaho DEQ); Idaho Department of Water Resources (IDWR)
+- **Visible right now in:** Nampa, Caldwell
+- **Hazards affected:** Nitrate (as N), Arsenic, PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** Nearly one in five Idaho residents drinks from a private well outside SDWA testing — particularly vulnerable in Canyon County and the Magic Valley where intensive dairy/row-crop nitrate and natural volcanic arsenic contaminate shallow groundwater.
+- **Concrete Idaho lever:** Mandate certified nitrate and arsenic testing at rural home sale and fund point-of-use reverse osmosis grants in DEQ-designated Nitrate Priority Areas.
+- **Global benchmark contrast:** Singapore and the Netherlands connect >99.9% of households to continuously audited public networks.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**Idaho Drinking Water Primacy Agency** (`state_primacy_agency`) — Idaho
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Idaho agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Idaho statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Idaho Department of Environmental Quality (Idaho DEQ)** (`idaho_deq`) — Idaho
+  - Owns: Holds federal Safe Drinking Water Act primacy over 1,981 active public water systems (771 community systems), administers Idaho's Drinking Water State Revolving Fund (DWSRF), and leads state PFAS monitoring.
+  - Limit: Cannot enforce SDWA drinking-water limits on private domestic wells serving 396k Idahoans and does not allocate surface-water or groundwater pumping rights. [source](https://www.deq.idaho.gov/water-quality/drinking-water/)
 
-**Idaho Local Public Water Systems** (`local_utilities`) — Idaho
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Idaho Department of Water Resources (IDWR)** (`idaho_idwr`) — Idaho
+  - Owns: Administers prior-appropriation water rights, well-drilling permits, aquifer recharge programs, and conjunctive surface/groundwater curtailment across the Eastern Snake River Plain and Treasure Valley.
+  - Limit: Regulates water quantity and legal priority rather than municipal drinking-water treatment standards or utility financing. [source](https://idwr.idaho.gov/)
+
+**Idaho Public Utilities Commission (IPUC)** (`idaho_ipuc`) — Idaho
+  - Owns: Regulates rates, service rules, and capital cost recovery for investor-owned water utilities in Idaho, including Boise's primary supplier Veolia Water Idaho.
+  - Limit: Does not regulate rates of municipal utilities (Meridian, Nampa, Caldwell, Idaho Falls) and does not set drinking-water health standards. [source](https://puc.idaho.gov/)
+
+**Idaho Public Water Utilities (771 Community Systems)** (`local_utilities`) — Idaho
+  - Owns: Investor-owned Veolia Water Idaho (265k), fast-growing Treasure Valley cities (Meridian 152k, Nampa 100k, Caldwell 79k), Eastern Idaho cities (Idaho Falls 69k), and hundreds of rural water districts pump volcanic aquifers and run treatment plants.
+  - Limit: Tiny rural systems lack certified operator and treatment capacity (42 EPA Serious Violators and 30 health-violating CWS statewide), while urban utilities struggle to curb outdoor irrigation demand. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=ID&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +130,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Idaho Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Idaho Utility Rates & DEQ DWSRF Loans (Annual State Grants Not Yet Cataloged)** (`id_local_rates_and_dwsrf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Idaho's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and DEQ DWSRF debt finance Idaho's $5.7B 20-year backlog ($2,808/resident), while rapid Treasure Valley growth and small rural systems stretch engineering and treatment budgets. [source](https://www.deq.idaho.gov/water-quality/grants-and-loans/)
