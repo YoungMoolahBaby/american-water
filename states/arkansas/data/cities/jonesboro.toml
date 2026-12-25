@@ -1,0 +1,39 @@
+# Jonesboro (City Water & Light) tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "jonesboro"
+name = "Jonesboro"
+utility = "City Water and Light of the City of Jonesboro (CWL)"
+pwsid = "AR0000124"
+population = 81888
+source_water = "Groundwater (Mississippi River Valley Alluvial & Memphis Sand aquifers)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AR0000124/JSON"
+note = "Northeast Arkansas Delta regional hub (82k residents). EPA SDWIS records 0 health-based violations since 2020 and 1.0 ppb lead (2025), and EPA UCMR 5 recorded non-detect regulated PFAS — though long-term eastern Arkansas groundwater overdraft remains a key regional water-supply challenge."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 1.0
+high = 1.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 periods."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."

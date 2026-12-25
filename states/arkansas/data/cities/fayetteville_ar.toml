@@ -1,0 +1,39 @@
+# Fayetteville, AR tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "fayetteville_ar"
+name = "Fayetteville, AR"
+utility = "City of Fayetteville Water & Sewer (wholesale from Beaver Water District)"
+pwsid = "AR0000569"
+population = 116398
+source_water = "Purchased surface water (Beaver Lake via Beaver Water District)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AR0000569/JSON"
+note = "Northwest Arkansas's largest city system (116k residents supplied via regional wholesaler Beaver Water District). EPA SDWIS records 0 health-based violations since 2020 and 1.0 ppb lead (2025), while EPA UCMR 5 through Aug 2024 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 1.0
+high = 1.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS across 2022 and 2025 (down from 3.0 ppb in 2019)."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."

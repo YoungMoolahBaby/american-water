@@ -1,0 +1,39 @@
+# Little Rock (Central Arkansas Water) tap check from EPA SDWIS & UCMR 5 (2025).
+
+id = "little_rock"
+name = "Little Rock (Central Arkansas Water)"
+utility = "Central Arkansas Water (CAW)"
+pwsid = "AR0000465"
+population = 368455
+source_water = "Surface water (Lake Maumelle & Lake Winona protected watersheds)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AR0000465/JSON"
+note = "Arkansas's largest regional water utility (368k direct residents; ~450k including wholesale). Protected forested watersheds deliver 1.0 ppb 90th-percentile lead (2025), non-detect regulated PFAS through Sept 2025, and 0 health-based violations since 2020 — a strong regional anchor contrasting with 54 failing rural AR utilities."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 1.0
+high = 1.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 compliance periods."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025."

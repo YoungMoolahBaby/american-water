@@ -1,0 +1,39 @@
+# Houston tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "houston"
+name = "Houston"
+utility = "Houston Public Works (City of Houston)"
+pwsid = "TX1010013"
+population = 2970543
+source_water = "Surface water & groundwater (Lake Houston, Lake Conroe, Lake Livingston / Trinity & San Jacinto Rivers + wells)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/TX1010013/JSON"
+note = "Texas's largest water utility (2.97M residents). EPA UCMR 5 through Sept 2024 recorded non-detect regulated PFAS, yet EPA SDWIS logged 5.0 ppb 90th-percentile lead (Jun 2024, rising from 3.0 ppb in Dec 2023 — right at the Netherlands' 5 ppb cap) and a May 2025 IESWTR turbidity treatment-technique violation."
+
+[[reading]]
+standard = "lead"
+value = 5.0
+low = 3.0
+high = 5.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-06-30; low = Dec 2023)"
+note = "0.005 mg/L (5.0 ppb) 90th-percentile tap lead in Jun 2024 (up from 3.0 ppb Dec 2023); passes EPA's 15 ppb Action Level but sits right on the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024."

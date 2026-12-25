@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ar_54_rural_health_violators_vs_singapore"
+topic = "54 failing rural utilities (8.2% of AR CWS) despite clean urban lake hubs"
+standard_ids = ["tthm", "haa5", "lead"]
+flagship_now = "Little Rock (CAW), Fayetteville, Springdale, Fort Smith & Jonesboro: all 1.0 ppb lead, non-detect PFAS & 0 recent violations"
+metro_worst = "54 of 658 active AR CWS (74,899 residents; 8 Serious Violators) failed federal health standards—heavily rural DBP/treatment failures"
+global_best = "100% WHO tap compliance (Singapore) / 99.83% across 10 regional utilities (Netherlands)"
+global_place = "Singapore & Netherlands"
+why_gap = "Protected Ouachita and Ozark reservoirs (Lake Maumelle, Beaver Lake) keep big cities pristine, yet 661 fragmented systems leave 8.2% of Arkansas utilities failing basic federal limits."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AR&p_systyp=CWS&p_act=Y"
+
+[[global_benchmark]]
+id = "ar_4206_backlog_and_337l_home_use_vs_denmark"
+topic = "$4,206/person water & sewer backlog ($13.1B) & 337 L/day home water use (3.5x Denmark)"
+standard_ids = ["lead"]
+flagship_now = "Statewide home use: 337 L/day (89 GPCD); 19,233 projected lead/GRR service lines (19,221 GRR)"
+metro_worst = "$13.1B 20-year capital need ($7.68B drinking water + $5.45B clean water) across a 3.11M population and 661 small utilities"
+global_best = "97 L/day home water use & 6.9% water loss"
+global_place = "Denmark"
+why_gap = "Aging rural distribution pipes, Delta groundwater overdraft, and un-consolidated small systems leave Arkansas with one of the highest per-capita infrastructure backlogs in the South alongside 3.5x Danish home water use."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"

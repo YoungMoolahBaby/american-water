@@ -1,29 +1,51 @@
 # Texas water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Texas's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "tx_tceq"
 jurisdiction = "texas"
-name = "Texas Drinking Water Primacy Agency"
+name = "Texas Commission on Environmental Quality (TCEQ)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Texas agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Texas statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds SDWA primacy over 7,190 active public water systems (4,631 community systems — #1 in U.S.), allocates surface-water rights, enforces drinking-water MCLs/boil-water notices, and tracks PFAS and arsenic compliance."
+cannot_do = "Cannot enforce SDWA limits on 1.32 million Texans on private domestic wells and does not control local groundwater pumping under Texas rule-of-capture law."
+source = "https://www.tceq.texas.gov/drinkingwater"
+
+[[body]]
+id = "tx_twdb"
+jurisdiction = "texas"
+name = "Texas Water Development Board (TWDB)"
+role = "funder"
+owns = "Authors the 50-year Texas State Water Plan and administers DWSRF, CWSRF, SWIFT, and the voter-approved Texas Water Fund (backed by Nov 2025 Proposition 4 dedicating up to $1B/yr in sales tax revenue for 20 years starting Sept 2027)."
+cannot_do = "Does not enforce drinking-water safety violations (TCEQ does) and cannot unilaterally consolidate insolvent small rural water utilities."
+source = "https://www.twdb.texas.gov/financial/programs/TWF/"
+
+[[body]]
+id = "tx_puct"
+jurisdiction = "texas"
+name = "Public Utility Commission of Texas (PUCT)"
+role = "regulator"
+owns = "Regulates rates, service territories (CCNs), and acquisitions for investor-owned water and sewer utilities operating across Texas."
+cannot_do = "Does not regulate rates of municipal water utilities (Houston, SAWS, Dallas, Austin, Fort Worth) and does not set drinking-water health standards."
+source = "https://www.puc.texas.gov/industry/water/"
+
+[[body]]
+id = "tx_gcds"
+jurisdiction = "texas"
+name = "Texas Groundwater Conservation Districts (~100 Local Districts)"
+role = "regulator"
+owns = "Locally elected districts manage groundwater pumping rules, spacing, and aquifer depletion plans across regional basins under Texas's statutory rule-of-capture framework."
+cannot_do = "Fragmented county-level boundaries leave major shared aquifers unevenly regulated and do not enforce drinking-water tap quality."
+source = "https://www.twdb.texas.gov/groundwater/conservation_districts/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "texas"
-name = "Texas Local Public Water Systems"
+name = "Texas Municipal Utilities, Water Supply Corps & MUDs (4,631 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Mega-city utilities (Houston 2.97M, SAWS 2.64M, Dallas 1.36M, Austin 1.12M, Fort Worth 956k) plus >4,600 Municipal Utility Districts (MUDs), water supply corporations, and small towns operate reservoirs, wells, and pipes."
+cannot_do = "Hundreds of tiny rural systems and under-capitalized private utilities lack scale to fix chronic arsenic, radium, DBP, and aging-main failures."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=TX&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +104,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Texas Local Water Rates & Municipal Bonds (Placeholder)"
+id = "tx_local_rates_twdb_srf_prop4"
+name = "Texas Utility Rates, TWDB SRF & Voter-Approved Prop 4 Texas Water Fund (Full Annual Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Texas's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Voters approved Prop 4 (Nov 2025) dedicating up to $1B/yr in sales tax revenue to TWDB's Texas Water Fund starting Sept 2027 (funding active projects from SFY 2029), yet local ratepayers still confront an $80.1B 20-year backlog ($61.3B drinking water + $18.9B clean water) across 4,631 utilities."
+source = "https://www.twdb.texas.gov/financial/programs/TWF/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Texas statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "tx_84m_pfas_dfw_austin_corridors"
+title = "8.42 million Texans (28.2% tested across 103 utilities) exceed EPA's 4 ppt PFAS MCLs"
+bodies = ["tx_tceq", "tx_twdb", "local_utilities"]
+metrics = ["pfas", "meets_standards"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+cities = ["fort_worth", "dallas", "austin"]
+what_drops = "EPA UCMR 5 logged PFAS above federal MCLs in three of Texas's five largest cities: Fort Worth peaked at 25.8 ppt PFHxS / 8.3 ppt PFOA / 7.3 ppt PFOS, Dallas hit 6.3 ppt PFOA / 5.1 ppt PFOS, and Austin hit 4.8 ppt PFOS / 6.2 ppt PFHxS (plus El Paso at 8.5 ppt PFOS)."
+state_lever = "Direct TWDB DWSRF Emerging Contaminants and Prop 4 Texas Water Fund dollars into regional GAC/IX builds (such as Fort Worth's South Holly WTP upgrade) and enforce industrial pretreatment PFAS limits."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water systems."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "tx_4631_fragmented_cws_and_282_serious_violators"
+title = "4,631 community systems (#1 most fragmented in U.S.) produce 315 health violators & 282 Serious Violators"
+bodies = ["tx_tceq", "tx_twdb", "tx_puct", "local_utilities"]
+metrics = ["water_systems", "meets_standards", "funding_need"]
+standards = ["arsenic", "radium", "tthm", "haa5"]
+fixes = ["centralized_ro", "anion_ion_exchange", "radium_softening_hmo"]
+cities = ["houston", "austin", "fort_worth"]
+what_drops = "Texas leads the nation in both separate community water systems (4,631) and EPA Serious Violators (282), with 315 CWS (416k residents) failing health standards—heavily driven by rural arsenic, radium, and DBP violations plus extreme-weather plant outages (Houston May 2025 turbidity vio, Austin Feb 2022, Fort Worth Mar 2021)."
+state_lever = "Tie Prop 4 Texas Water Fund grants to permanent consolidation of chronically failing small MUDs/WSCs and winterization/backup-power resilience standards."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=TX&p_systyp=CWS&p_act=Y"
+
+[[seam]]
+id = "tx_144k_lead_grr_lines_and_houston_5ppb"
+title = "143,988 projected lead/GRR service lines remain buried as Houston sits at 5.0 ppb lead"
+bodies = ["tx_tceq", "tx_twdb", "local_utilities"]
+metrics = ["lead_lines"]
+standards = ["lead"]
+fixes = ["lead_line_replacement", "corrosion_control"]
+cities = ["houston", "fort_worth", "san_antonio"]
+what_drops = "EPA's 2025 survey projects 6,116 lead + 137,872 GRR service lines across Texas, while Houston's 90th-percentile tap lead reached 5.0 ppb in Jun 2024 (at the Netherlands' 5 ppb cap) and Fort Worth peaked at 7.0 ppb in 2021."
+state_lever = "Target TWDB BIL LSLR principal forgiveness to full replacement of legacy GRR/lead lines in older Houston, DFW, and San Antonio neighborhoods ahead of EPA's 2037 deadline."
+benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+
+[[seam]]
+id = "tx_308l_home_use_aquifer_stress_and_13m_private_wells"
+title = "308 L/day home use (3.2x Denmark), rule-of-capture aquifer depletion & 1.32M private-well residents"
+bodies = ["tx_twdb", "tx_gcds", "tx_tceq"]
+metrics = ["home_use", "private_well_people", "water_loss"]
+standards = ["arsenic", "nitrate"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["san_antonio", "austin", "dallas"]
+what_drops = "Rapid population growth collides with severe drought, Ogallala/Edwards/Trinity aquifer depletion, high distribution water losses, and 1.32M rural Texans on unregulated private wells."
+state_lever = "Pair Prop 4 New Water Supply funding with enforceable TWDB water-loss caps (<10%), expanded brackish desalination/potable reuse (building on SAWS and El Paso), and mandatory well testing at rural home sale."
+benchmark_contrast = "Israel reuses 87% of treated wastewater and Singapore holds home use to 141 L/day with 7.2% water loss."
+source = "https://doi.org/10.5066/F7TB15V5"

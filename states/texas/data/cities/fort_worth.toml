@@ -1,0 +1,51 @@
+# Fort Worth tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "fort_worth"
+name = "Fort Worth"
+utility = "City of Fort Worth Water Department"
+pwsid = "TX2200012"
+population = 955900
+source_water = "Surface water (Tarrant Regional Water District reservoirs — Lake Worth, Eagle Mountain, Bridgeport, Cedar Creek & Richland-Chambers)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Serves 956k direct residents (plus >30 wholesale Tarrant County suburbs). EPA SDWIS records 3.0 ppb lead (2025, down from 7.0 ppb in 2021) and a Mar 2021 LT2ESWTR violation during Winter Storm Uri, while EPA UCMR 5 breached all three major federal PFAS MCLs: 25.8 ppt PFHxS (2.6x EPA's 10 ppt MCL), 8.3 ppt PFOA, and 7.3 ppt PFOS (prompting TWDB DWSRF-EC PFAS treatment upgrades at South Holly WTP)."
+
+[[reading]]
+standard = "lead"
+value = 3.0
+low = 3.0
+high = 7.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31; high = 2021 peak)"
+note = "0.003 mg/L (3.0 ppb) 90th-percentile tap lead in 2025 (down from 3.3 ppb in 2022 and 7.0 ppb in 2021)."
+
+[[reading]]
+standard = "pfoa"
+value = 8.3
+low = 0.0
+high = 8.3
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOA of 8.3 ppt is 2.1x EPA's 4.0 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 7.3
+low = 0.0
+high = 7.3
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 7.3 ppt is 1.8x EPA's 4.0 ppt MCL (plus 4.9 ppt PFBS detected in UCMR 5)."
+
+[[reading]]
+standard = "pfhxs"
+value = 25.8
+low = 0.0
+high = 25.8
+unit = "ppt"
+year = 2023
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFHxS of 25.8 ppt is 2.6x EPA's 10.0 ppt MCL."

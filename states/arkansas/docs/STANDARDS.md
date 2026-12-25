@@ -23,6 +23,137 @@ Passing every federal drinking water test does not mean water meets health-based
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
 
+## Little Rock, Northwest AR, Fort Smith & Jonesboro vs. global best-in-class
+
+| Dimension | Little Rock now | Metro worst | Global best-in-class | Why it matters |
+|---|---|---|---|---|
+| 54 failing rural utilities (8.2% of AR CWS) despite clean urban lake hubs | Little Rock (CAW), Fayetteville, Springdale, Fort Smith & Jonesboro: all 1.0 ppb lead, non-detect PFAS & 0 recent violations | 54 of 658 active AR CWS (74,899 residents; 8 Serious Violators) failed federal health standards—heavily rural DBP/treatment failures | **100% WHO tap compliance (Singapore) / 99.83% across 10 regional utilities (Netherlands)** (Singapore & Netherlands) | Protected Ouachita and Ozark reservoirs (Lake Maumelle, Beaver Lake) keep big cities pristine, yet 661 fragmented systems leave 8.2% of Arkansas utilities failing basic federal limits. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AR&p_systyp=CWS&p_act=Y) |
+| $4,206/person water & sewer backlog ($13.1B) & 337 L/day home water use (3.5x Denmark) | Statewide home use: 337 L/day (89 GPCD); 19,233 projected lead/GRR service lines (19,221 GRR) | $13.1B 20-year capital need ($7.68B drinking water + $5.45B clean water) across a 3.11M population and 661 small utilities | **97 L/day home water use & 6.9% water loss** (Denmark) | Aging rural distribution pipes, Delta groundwater overdraft, and un-consolidated small systems leave Arkansas with one of the highest per-capita infrastructure backlogs in the South alongside 3.5x Danish home water use. [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx) |
+
+## City comparison matrix
+
+`FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
+
+| Contaminant | Fayetteville, AR | Fort Smith | Jonesboro | Little Rock (Central Arkansas Water) | Springdale |
+|---|---|---|---|---|---|
+| Lead | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** |
+| Copper | — | — | — | — | — |
+| PFOA (PFAS) | — | — | — | — | — |
+| PFOS (PFAS) | — | — | — | — | — |
+| PFHxS (PFAS) | — | — | — | — | — |
+| Arsenic | — | — | — | — | — |
+| Nitrate (as N) | — | — | — | — | — |
+| Manganese | — | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — | — |
+| Gross Alpha Particle Activity | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | — | — | — |
+| Haloacetic Acids (HAA5) | — | — | — | — | — |
+
+## Fayetteville, AR (City of Fayetteville Water & Sewer (wholesale from Beaver Water District), 2025)
+
+PWSID `AR0000569` · ~116,398 people · Purchased surface water (Beaver Lake via Beaver Water District). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AR0000569/JSON)
+
+Northwest Arkansas's largest city system (116k residents supplied via regional wholesaler Beaver Water District). EPA SDWIS records 0 health-based violations since 2020 and 1.0 ppb lead (2025), while EPA UCMR 5 through Aug 2024 recorded non-detect regulated PFAS.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS across 2022 and 2025 (down from 3.0 ppb in 2019).
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+
+## Fort Smith (City of Fort Smith Water Utilities, 2025)
+
+PWSID `AR0000507` · ~86,209 people · Surface water (Lake Fort Smith & Lee Creek Reservoir). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AR0000507/JSON)
+
+Western Arkansas regional hub (86k direct residents plus wholesale river-valley towns). EPA SDWIS records 0 health-based violations since 2020 and 1.0 ppb lead (2025), and EPA UCMR 5 through Sept 2025 recorded non-detect regulated PFAS (while city carries a major federal wet-weather sewer consent decree driving capital bills).
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS across 2022 and 2025 (down from 3.0 ppb in 2019).
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025.
+
+## Jonesboro (City Water and Light of the City of Jonesboro (CWL), 2025)
+
+PWSID `AR0000124` · ~81,888 people · Groundwater (Mississippi River Valley Alluvial & Memphis Sand aquifers). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AR0000124/JSON)
+
+Northeast Arkansas Delta regional hub (82k residents). EPA SDWIS records 0 health-based violations since 2020 and 1.0 ppb lead (2025), and EPA UCMR 5 recorded non-detect regulated PFAS — though long-term eastern Arkansas groundwater overdraft remains a key regional water-supply challenge.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 periods.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023.
+
+## Little Rock (Central Arkansas Water) (Central Arkansas Water (CAW), 2025)
+
+PWSID `AR0000465` · ~368,455 people · Surface water (Lake Maumelle & Lake Winona protected watersheds). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AR0000465/JSON)
+
+Arkansas's largest regional water utility (368k direct residents; ~450k including wholesale). Protected forested watersheds deliver 1.0 ppb 90th-percentile lead (2025), non-detect regulated PFAS through Sept 2025, and 0 health-based violations since 2020 — a strong regional anchor contrasting with 54 failing rural AR utilities.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 compliance periods.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025.
+
+## Springdale (Springdale Water Utilities (wholesale from Beaver Water District), 2025)
+
+PWSID `AR0000575` · ~100,795 people · Purchased surface water (Beaver Lake via Beaver Water District). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AR0000575/JSON)
+
+Fast-growing Northwest Arkansas city (101k residents supplied via regional Beaver Water District). EPA SDWIS records 0 health-based violations since 2020 and 1.0 ppb lead (2025), and EPA UCMR 5 through Aug 2024 recorded non-detect regulated PFAS.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 periods.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+
 ## Standards notes and sources
 
 **Lead** (`lead`)

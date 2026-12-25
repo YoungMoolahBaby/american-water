@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Arkansas."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://www.healthy.arkansas.gov/programs-services/topics/engineering"
+note = "Four state bodies split Arkansas water: Arkansas Department of Health Engineering Section (SDWA primacy over 859 public systems and DWSRF priority ranking), Arkansas Dept. of Agriculture Natural Resources Division (water-plan allocation, DWSRF/CWSRF loan administration, and state water grants), Arkansas DEQ / Energy & Environment (Clean Water Act permits), and the Arkansas Public Service Commission (investor-owned utility rates)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "tx_84m_pfas_dfw_austin_vs_denmark"
+topic = "8.42 million Texans (28.2% tested across 103 utilities) exceed EPA's 4 ppt PFAS MCLs"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Houston & San Antonio: non-detect regulated PFAS; Dallas: 6.3 ppt PFOA / 5.1 ppt PFOS; Austin: 4.8 ppt PFOS / 6.2 ppt PFHxS"
+metro_worst = "Fort Worth: 25.8 ppt PFHxS (2.6x EPA 10 ppt MCL) / 8.3 ppt PFOA / 7.3 ppt PFOS; 103 Texas utilities exceed EPA 4 ppt"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Dallas, Fort Worth, and Austin—serving 3.4M+ Texans directly—all exceed EPA's 4 ppt PFAS MCLs across Trinity and Colorado River reservoirs, far past Denmark's 2 ppt sum-of-4-PFAS legal cap."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "tx_315_health_violators_282_sv_vs_singapore"
+topic = "#1 U.S. Serious Violator count (282 SV; 315 failing CWS) & $80.1B backlog across 4,631 utilities"
+standard_ids = ["lead", "arsenic", "radium"]
+flagship_now = "Houston: 5.0 ppb lead (Jun 2024) + May 2025 turbidity violation; 143,988 projected lead/GRR lines statewide"
+metro_worst = "315 of 4,760 TX CWS (416k residents) failed federal health standards with 282 EPA Serious Violators—concentrated in small rural arsenic/radium/DBP systems"
+global_best = "100% WHO tap compliance (Singapore) / 99.83% across 10 regional utilities (Netherlands)"
+global_place = "Singapore & Netherlands"
+why_gap = "Texas operates 4,631 community systems (7,190 total PWS)—the most fragmented state network in America—leaving 282 Serious Violators and an $80.1B backlog that voters began addressing via Prop 4's $1B/yr Texas Water Fund."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=TX&p_systyp=CWS&p_act=Y"

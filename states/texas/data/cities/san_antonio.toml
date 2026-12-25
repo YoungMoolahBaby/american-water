@@ -1,0 +1,39 @@
+# San Antonio (SAWS) tap check from EPA SDWIS & UCMR 5 (2023-2024).
+
+id = "san_antonio"
+name = "San Antonio (SAWS)"
+utility = "San Antonio Water System (SAWS)"
+pwsid = "TX0150018"
+population = 2643729
+source_water = "Groundwater & surface water (Edwards Aquifer, Carrizo/Vista Ridge pipeline, brackish desal & ASR)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/TX0150018/JSON"
+note = "Texas's #2 water utility (2.64M residents), a national leader in drought supply diversification (brackish desalination, aquifer storage & recovery, and recycled-water loops). EPA SDWIS records 0 health-based violations since 2020 and 1.6 ppb lead (2024); EPA UCMR 5 recorded non-detect PFOA/PFOS/PFHxS (3.8 ppt PFBS)."
+
+[[reading]]
+standard = "lead"
+value = 1.6
+low = 1.6
+high = 1.6
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.0016 mg/L (1.6 ppb) 90th-percentile tap lead in EPA SDWIS (down from 2.25 ppb in 2021); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023 (3.8 ppt PFBS detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2023."

@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Texas."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://www.tceq.texas.gov/drinkingwater"
+note = "Four state and regional layers split Texas water: TCEQ (SDWA primacy over 7,190 public systems and surface-water rights), the Texas Water Development Board (TWDB — State Water Plan, DWSRF/CWSRF, and the Prop 4 $1B/yr Texas Water Fund), the Public Utility Commission of Texas (PUCT — investor-owned water rates and CCN service areas), and ~100 local Groundwater Conservation Districts under rule-of-capture law."
 [metric.benchmarks.israel]
 value = 1
 low = 1

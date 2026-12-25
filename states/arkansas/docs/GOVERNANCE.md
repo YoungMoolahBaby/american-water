@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Arkansas's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Arkansas bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Arkansas bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Arkansas | Arkansas Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Arkansas agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Arkansas statutory limits). |
-| Arkansas | Arkansas Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Arkansas | Arkansas Department of Health (ADH — Engineering Section) | regulator | Holds SDWA primacy over 859 active public water systems (661 community systems), conducts sanitary surveys and source-water vulnerability assessments, licenses operators, and ranks DWSRF public-health priorities. | Cannot enforce SDWA limits on 144,444 Arkansans on private domestic wells and does not directly administer SRF loan disbursements. |
+| Arkansas | Arkansas Dept. of Agriculture — Natural Resources Division (NRD) | funder | Administers the Arkansas Water Plan, Drinking Water SRF and Clean Water SRF loans/grants, and state water development funds for rural and Delta irrigation/supply projects. | Does not hold SDWA enforcement primacy (ADH does) and faces $13.1B ($4,206/person) in statewide capital needs. |
+| Arkansas | Arkansas Division of Environmental Quality (DEQ — Dept. of Energy & Environment) | regulator | Enforces Clean Water Act wastewater/stormwater discharge permits and ambient river/lake water-quality standards across Arkansas. | Does not regulate public drinking-water treatment plants (ADH does) or municipal water tariffs. |
+| Arkansas | Arkansas Public Service Commission (APSC) | regulator | Regulates rates and service terms for investor-owned water utilities (such as Liberty Utilities in Pine Bluff) operating in Arkansas. | Does not regulate municipal utilities or regional authorities (Central Arkansas Water, Beaver Water District, Fayetteville, Springdale, Fort Smith, Jonesboro). |
+| Arkansas | Arkansas Regional Water Authorities & Municipal Systems (661 Community Systems) | operator | Regional lake utilities (Central Arkansas Water 368k, Beaver Water District supplying Fayetteville 116k & Springdale 101k, Fort Smith 86k), Jonesboro CWL (82k), and ~650 smaller rural associations operate plants and pipes. | Hundreds of tiny Delta and rural public water authorities struggle with TTHM/HAA5 disinfection byproducts, leaks, and operator retention without consolidation. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Arkansas Local Water Rates & Municipal Bonds (Placeholder) | Arkansas Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Arkansas's real DWSRF, CWSRF, and state grant annual capacities. |
+| Arkansas Utility Rates & ADH/NRD DWSRF/CWSRF Loans (Annual State Grants Not Yet Cataloged) | Arkansas Regional Water Authorities & Municipal Systems (661 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable ADH/NRD SRF loans carry most of Arkansas's $13.1B 20-year water and wastewater backlog ($4,206/resident — $7.68B drinking water + $5.45B clean water) across 661 community systems. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 54 of 658 Arkansas CWS (8.2%; 74.9k residents; 8 Serious Violators) violate federal health standards
 
-- **Bodies involved:** Arkansas Drinking Water Primacy Agency; Arkansas Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Arkansas lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Arkansas statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Arkansas Department of Health (ADH — Engineering Section); Arkansas Dept. of Agriculture — Natural Resources Division (NRD); Arkansas Regional Water Authorities & Municipal Systems (661 Community Systems)
+- **Visible right now in:** Little Rock (Central Arkansas Water), Fort Smith, Jonesboro
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems
+- **What drops through the seam:** While regional hubs like Central Arkansas Water and Northwest Arkansas's Beaver Water District deliver clean lake water, 54 smaller Arkansas systems—mostly rural towns and water associations—recorded EPA 3-yr health violations (heavily Stage 2 DBP/TTHM/HAA5 and treatment failures).
+- **Concrete Arkansas lever:** Tie ADH/NRD DWSRF principal forgiveness to permanent consolidation of chronically failing rural water systems into regional authorities like CAW and Beaver Water District.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance.
+- [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AR&p_systyp=CWS&p_act=Y)
+
+### $13.1B ($4,206/person) capital backlog collides with Mississippi Delta alluvial aquifer depletion
+
+- **Bodies involved:** Arkansas Dept. of Agriculture — Natural Resources Division (NRD); Arkansas Division of Environmental Quality (DEQ — Dept. of Energy & Environment); Arkansas Regional Water Authorities & Municipal Systems (661 Community Systems)
+- **Visible right now in:** Jonesboro, Little Rock (Central Arkansas Water)
+- **Hazards affected:** Nitrate (as N), Arsenic
+- **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Water used at home, per person per day
+- **What drops through the seam:** Arkansas carries $7.68B in drinking-water and $5.45B in clean-water 20-year needs ($4,206/resident) alongside severe groundwater overdraft in the Mississippi River Valley Alluvial and Sparta aquifers and 337 L/day domestic water use (3.5x Denmark).
+- **Concrete Arkansas lever:** Expand NRD conjunctive-use surface-water projects in eastern Arkansas, enforce AWWA water-loss audits (<10% target), and incentivize tiered conservation tariffs.
+- **Global benchmark contrast:** Denmark holds household water use to 97 L/person/day and water loss to 6.9% via universal volumetric pricing.
+- [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
+
+### 19,233 projected lead/GRR service lines remain buried across legacy Arkansas towns
+
+- **Bodies involved:** Arkansas Department of Health (ADH — Engineering Section); Arkansas Dept. of Agriculture — Natural Resources Division (NRD); Arkansas Regional Water Authorities & Municipal Systems (661 Community Systems)
+- **Visible right now in:** Little Rock (Central Arkansas Water), Fort Smith, Fayetteville, AR
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground
+- **What drops through the seam:** Although top Arkansas cities report 1.0 ppb tap lead, EPA's 2025 survey still projects 19,221 galvanized-requiring-replacement (GRR) + 12 lead service lines statewide requiring full removal by 2037.
+- **Concrete Arkansas lever:** Direct ADH/NRD BIL LSLR principal-forgiveness funds to complete inventory verification and full GRR removal in older Delta and river towns.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+
+### 144,444 Arkansans (4.6%) drink from unregulated private wells across Ozark karst & Delta basins
+
+- **Bodies involved:** Arkansas Department of Health (ADH — Engineering Section); Arkansas Division of Environmental Quality (DEQ — Dept. of Energy & Environment)
+- **Visible right now in:** Fayetteville, AR, Springdale, Jonesboro
+- **Hazards affected:** Nitrate (as N), Arsenic, PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** People drinking from private wells; People served by water systems that tested above the federal PFAS limits
+- **What drops through the seam:** Rural private wells across Ozark karst watersheds (sensitive to poultry/livestock nutrient runoff) and Delta alluvial aquifers fall outside federal SDWA testing, while 1 small public system exceeded EPA PFAS limits in UCMR 5.
+- **Concrete Arkansas lever:** Offer ADH/NRD free private-well nitrate/bacteria/PFAS testing vouchers and strengthen watershed nutrient protection around Beaver Lake and Lake Maumelle.
+- **Global benchmark contrast:** Singapore and the Netherlands connect >99.9% of households to continuously audited public water networks.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**Arkansas Drinking Water Primacy Agency** (`state_primacy_agency`) — Arkansas
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Arkansas agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Arkansas statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Arkansas Department of Health (ADH — Engineering Section)** (`ar_adh_eng`) — Arkansas
+  - Owns: Holds SDWA primacy over 859 active public water systems (661 community systems), conducts sanitary surveys and source-water vulnerability assessments, licenses operators, and ranks DWSRF public-health priorities.
+  - Limit: Cannot enforce SDWA limits on 144,444 Arkansans on private domestic wells and does not directly administer SRF loan disbursements. [source](https://www.healthy.arkansas.gov/programs-services/topics/engineering)
 
-**Arkansas Local Public Water Systems** (`local_utilities`) — Arkansas
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Arkansas Dept. of Agriculture — Natural Resources Division (NRD)** (`ar_nrd`) — Arkansas
+  - Owns: Administers the Arkansas Water Plan, Drinking Water SRF and Clean Water SRF loans/grants, and state water development funds for rural and Delta irrigation/supply projects.
+  - Limit: Does not hold SDWA enforcement primacy (ADH does) and faces $13.1B ($4,206/person) in statewide capital needs. [source](https://www.agriculture.arkansas.gov/natural-resources/)
+
+**Arkansas Division of Environmental Quality (DEQ — Dept. of Energy & Environment)** (`ar_deq`) — Arkansas
+  - Owns: Enforces Clean Water Act wastewater/stormwater discharge permits and ambient river/lake water-quality standards across Arkansas.
+  - Limit: Does not regulate public drinking-water treatment plants (ADH does) or municipal water tariffs. [source](https://www.adeq.state.ar.us/water/)
+
+**Arkansas Public Service Commission (APSC)** (`ar_psc`) — Arkansas
+  - Owns: Regulates rates and service terms for investor-owned water utilities (such as Liberty Utilities in Pine Bluff) operating in Arkansas.
+  - Limit: Does not regulate municipal utilities or regional authorities (Central Arkansas Water, Beaver Water District, Fayetteville, Springdale, Fort Smith, Jonesboro). [source](https://www.apscservices.info/)
+
+**Arkansas Regional Water Authorities & Municipal Systems (661 Community Systems)** (`local_utilities`) — Arkansas
+  - Owns: Regional lake utilities (Central Arkansas Water 368k, Beaver Water District supplying Fayetteville 116k & Springdale 101k, Fort Smith 86k), Jonesboro CWL (82k), and ~650 smaller rural associations operate plants and pipes.
+  - Limit: Hundreds of tiny Delta and rural public water authorities struggle with TTHM/HAA5 disinfection byproducts, leaks, and operator retention without consolidation. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AR&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Arkansas Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Arkansas Utility Rates & ADH/NRD DWSRF/CWSRF Loans (Annual State Grants Not Yet Cataloged)** (`ar_local_rates_and_nrd_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Arkansas's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable ADH/NRD SRF loans carry most of Arkansas's $13.1B 20-year water and wastewater backlog ($4,206/resident — $7.68B drinking water + $5.45B clean water) across 661 community systems. [source](https://www.agriculture.arkansas.gov/natural-resources/)
