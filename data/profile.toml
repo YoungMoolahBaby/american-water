@@ -1,0 +1,33 @@
+# Jurisdiction profile for Minnesota.
+# Any other U.S. state pack uses this exact schema under `<state-root>/data/profile.toml`
+# (bootstrap one with `cargo run -- init <dir> --id <id> --name "<Name>"`).
+
+id = "minnesota"
+name = "Minnesota"
+short_name = "MN"
+metro_name = "St. Paul Metro"
+metro_tap_label = "St. Paul / East & North Metro"
+flagship_city = "St. Paul"
+flagship_city_id = "st_paul"
+secondary_city_ids = ["minneapolis"]
+climate = "water_rich"
+health_agency = "Minnesota Department of Health"
+utilities_label = "965 community utilities"
+site_title = "Minnesota Water — St. Paul Metro & Statewide Global Benchmark Scorecard"
+site_description = "Sourced, zero-drift scorecard of Minnesota and St. Paul metro drinking water against global best-in-class benchmarks, health standards, project costs, and governance."
+tagline = "St. Paul Metro & Statewide Scorecard — Measuring the Gap to Global Best-in-Class"
+has_wasm_sandbox = true
+
+grants_label = "Recurring grants (WIF + PSIG)"
+grants_report_label = "Recurring state infrastructure grants (WIF + PSIG)"
+loans_label = "Sustainable PFA loans (DWSRF + CWSRF)"
+loans_report_label = "Recurring low-interest loans (DWSRF + CWSRF sustainable capacity)"
+loans_short_label = "sustainable PFA loans"
+watershed_title = "Recurring Watershed & Source Protection (Legacy Clean Water Fund)"
+watershed_report_label = "*Separate:* Recurring watershed & source protection (Clean Water Fund)"
+watershed_note = "Dedicated 3/8% sales tax split across 7 agencies for lakes, rivers, farm buffers & monitoring — not municipal drinking-water treatment plants or lead lines."
+watershed_payer = "State Legacy 3/8% sales tax"
+one_time_title = "Finite One-Time Infrastructure Pots"
+one_time_report_label = "*Separate:* Finite one-time infrastructure pots (LSLR, 3M settlement, IIJA EC)"
+one_time_note = "Lead Service Line Replacement ($527M committed vs. $1.5B need), 3M East Metro PFAS Settlement ($720M–$820M, East Metro only), and IIJA Emerging Contaminants ($40.4M–$65M)."
+one_time_payer = "State GF/bonds, federal IIJA, 3M settlement"

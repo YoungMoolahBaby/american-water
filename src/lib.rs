@@ -1,13 +1,17 @@
-//! Minnesota water scorecard: read the numbers, check them, write the table.
+//! Water scorecard engine: read the numbers, check them, write the reports and site.
 
 #![forbid(unsafe_code)]
 
 pub mod blueprint;
 pub mod fixes;
 pub mod governance;
+pub mod profile;
 pub mod regional;
 pub mod site;
 pub mod standards;
+pub mod template;
+
+use crate::profile::Profile;
 
 use serde::Deserialize;
 use std::collections::{BTreeMap, HashSet};
@@ -39,7 +43,8 @@ pub struct Metric {
     pub better: Better,
     pub note: Option<String>,
     pub target: Option<Target>,
-    pub minnesota: Reading,
+    #[serde(alias = "minnesota", alias = "local")]
+    pub state: Reading,
     #[serde(default)]
     pub benchmarks: BTreeMap<String, Reading>,
 }
@@ -187,8 +192,12 @@ impl Scorecard {
     }
 
     pub fn benchmark_name(&self, id: &str) -> String {
-        if id == "minnesota" {
-            return "Minnesota".into();
+        self.benchmark_name_for(id, &Profile::minnesota_default())
+    }
+
+    pub fn benchmark_name_for(&self, id: &str, profile: &Profile) -> String {
+        if id == profile.id || id == "state" || id == "local" {
+            return profile.name.clone();
         }
         if let Some(b) = self.benchmark.iter().find(|b| b.id == id) {
             return b.name.clone();
@@ -198,18 +207,24 @@ impl Scorecard {
 
     /// Every problem found in the data, as plain sentences. Empty means clean.
     pub fn check(&self) -> Vec<String> {
+        self.check_for(&Profile::minnesota_default())
+    }
+
+    /// Validate the scorecard against a specific jurisdiction profile.
+    pub fn check_for(&self, profile: &Profile) -> Vec<String> {
         let mut problems = Vec::new();
         if self.metric.is_empty() {
             problems.push("scorecard has no measures".into());
             return problems;
         }
 
+        let state_id = profile.id.as_str();
         let mut benchmark_ids = HashSet::new();
         for b in &self.benchmark {
             let label = if b.id.trim().is_empty() { "<empty>" } else { b.id.as_str() };
             if !is_valid_id(&b.id) {
                 problems.push(format!("benchmark.{label}: id must start with a lowercase letter and use only a-z, 0-9 and _"));
-            } else if matches!(b.id.as_str(), "minnesota" | "standard") {
+            } else if b.id == state_id || matches!(b.id.as_str(), "standard" | "state" | "local") {
                 problems.push(format!("benchmark.{}: id is reserved", b.id));
             } else if !benchmark_ids.insert(b.id.as_str()) {
                 problems.push(format!("benchmark.{}: id used twice", b.id));
@@ -248,13 +263,16 @@ impl Scorecard {
                 }
             }
             problems.extend(
-                m.minnesota
+                m.state
                     .problems()
                     .into_iter()
-                    .map(|p| format!("{label}.minnesota: {p}")),
+                    .map(|p| format!("{label}.{state_id}: {p}")),
             );
             for (place, r) in &m.benchmarks {
-                if !is_valid_id(place) || matches!(place.as_str(), "minnesota" | "standard") {
+                if !is_valid_id(place)
+                    || place == state_id
+                    || matches!(place.as_str(), "standard" | "state" | "local")
+                {
                     problems.push(format!("{label}.benchmarks.{place}: invalid benchmark id"));
                 } else if has_registry && !benchmark_ids.contains(place.as_str()) {
                     problems.push(format!("{label}.benchmarks.{place}: unknown benchmark id (add [[benchmark]])"));
@@ -268,17 +286,17 @@ impl Scorecard {
                 if t.why.trim().is_empty() {
                     problems.push(format!("{label}: target needs a non-empty why"));
                 }
-                match t.from.as_str() {
-                    "minnesota" | "standard" => {}
-                    place => {
-                        if !is_valid_id(place) {
-                            problems.push(format!("{label}: target.from '{place}' is not a valid id"));
-                        } else if has_registry && !benchmark_ids.contains(place) {
-                            problems.push(format!("{label}: target.from '{place}' is not a registered benchmark"));
-                        }
-                        if m.benchmarks.get(place).and_then(|r| r.value) != Some(t.value) {
-                            problems.push(format!("{label}: target says it comes from {place} but does not match {place}'s value"));
-                        }
+                if t.from == state_id || matches!(t.from.as_str(), "standard" | "state" | "local") {
+                    // Self-set or legal/health standard target.
+                } else {
+                    let place = t.from.as_str();
+                    if !is_valid_id(place) {
+                        problems.push(format!("{label}: target.from '{place}' is not a valid id"));
+                    } else if has_registry && !benchmark_ids.contains(place) {
+                        problems.push(format!("{label}: target.from '{place}' is not a registered benchmark"));
+                    }
+                    if m.benchmarks.get(place).and_then(|r| r.value) != Some(t.value) {
+                        problems.push(format!("{label}: target says it comes from {place} but does not match {place}'s value"));
                     }
                 }
             }
@@ -289,14 +307,20 @@ impl Scorecard {
     /// Remaining soft spots in the data (unmeasured rows, missing targets,
     /// low-confidence readings, secondary sources, unresolved benchmarks).
     pub fn audit(&self) -> Vec<Bubble> {
+        self.audit_for(&Profile::minnesota_default())
+    }
+
+    /// Audit soft spots for a specific jurisdiction profile.
+    pub fn audit_for(&self, profile: &Profile) -> Vec<Bubble> {
         let mut bubbles = Vec::new();
         let ordered = self.ordered_benchmarks();
+        let state_id = profile.id.as_str();
         for m in &self.metric {
-            if m.minnesota.value.is_none() {
+            if m.state.value.is_none() {
                 bubbles.push(Bubble {
                     metric_id: m.id.clone(),
                     kind: BubbleKind::NotMeasured,
-                    detail: "no Minnesota number".into(),
+                    detail: format!("no {} number", profile.name),
                 });
             }
             if m.target.is_none() {
@@ -307,7 +331,7 @@ impl Scorecard {
                 });
             }
             let check_reading = |bubbles: &mut Vec<Bubble>, place: &str, r: &Reading| {
-                if place != "minnesota" && r.value.is_none() {
+                if place != state_id && r.value.is_none() {
                     bubbles.push(Bubble {
                         metric_id: m.id.clone(),
                         kind: BubbleKind::UnresolvedBenchmark,
@@ -331,7 +355,7 @@ impl Scorecard {
                     }
                 }
             };
-            check_reading(&mut bubbles, "minnesota", &m.minnesota);
+            check_reading(&mut bubbles, state_id, &m.state);
             for b in &ordered {
                 if let Some(r) = m.benchmarks.get(&b.id) {
                     check_reading(&mut bubbles, &b.id, r);
@@ -402,15 +426,15 @@ impl Reading {
 
 impl Metric {
     pub fn status(&self) -> Status {
-        let Some(mn) = self.minnesota.value else {
+        let Some(val) = self.state.value else {
             return Status::NotMeasured;
         };
         let Some(target) = &self.target else {
             return Status::NoTarget;
         };
         let behind = match self.better {
-            Better::Lower => mn - target.value,
-            Better::Higher => target.value - mn,
+            Better::Lower => val - target.value,
+            Better::Higher => target.value - val,
         };
         if behind > 0.0 {
             Status::Behind(behind)
@@ -515,12 +539,17 @@ fn source_line(place: &str, r: &Reading) -> String {
     line
 }
 
-/// The whole scorecard as a Markdown page.
+/// The whole scorecard as a Markdown page (defaults to Minnesota profile).
 pub fn report(card: &Scorecard) -> String {
+    report_for(card, &Profile::minnesota_default())
+}
+
+/// The whole scorecard as a Markdown page for any jurisdiction profile.
+pub fn report_for(card: &Scorecard, profile: &Profile) -> String {
     let count = |want: fn(&Status) -> bool| card.metric.iter().filter(|m| want(&m.status())).count();
     let benchmarks = card.ordered_benchmarks();
     let mut out = String::new();
-    out.push_str("# Minnesota water scorecard\n\n");
+    let _ = writeln!(out, "# {} water scorecard\n", profile.name);
     out.push_str("Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.\n\n");
     let _ = writeln!(
         out,
@@ -541,7 +570,7 @@ pub fn report(card: &Scorecard) -> String {
     }
     for theme in &themes {
         let _ = writeln!(out, "\n## {theme}\n");
-        out.push_str("| Measure | Minnesota |");
+        let _ = write!(out, "| Measure | {} |", escape_cell(&profile.name));
         for b in &benchmarks {
             let _ = write!(out, " {} |", escape_cell(&b.name));
         }
@@ -556,7 +585,7 @@ pub fn report(card: &Scorecard) -> String {
                 out,
                 "| {} | {} |",
                 escape_cell(&m.name),
-                escape_cell(&reading_cell(Some(&m.minnesota), &m.unit)),
+                escape_cell(&reading_cell(Some(&m.state), &m.unit)),
             );
             for b in &benchmarks {
                 let _ = write!(
@@ -583,7 +612,7 @@ pub fn report(card: &Scorecard) -> String {
         if let Some(t) = &m.target {
             let _ = writeln!(out, "  - Target: {}", t.why);
         }
-        let _ = writeln!(out, "{}", source_line("Minnesota", &m.minnesota));
+        let _ = writeln!(out, "{}", source_line(&profile.name, &m.state));
         for b in &benchmarks {
             if let Some(r) = m.benchmarks.get(&b.id) {
                 let _ = writeln!(out, "{}", source_line(&b.name, r));

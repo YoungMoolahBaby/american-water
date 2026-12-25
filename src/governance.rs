@@ -5,6 +5,7 @@
 #![forbid(unsafe_code)]
 
 use crate::fixes::{FixScale, Fixes};
+use crate::profile::Profile;
 use crate::standards::{concentration, CityReport, Standards};
 use crate::{escape_cell, is_valid_id, is_valid_url, number, Scorecard};
 use serde::Deserialize;
@@ -59,6 +60,10 @@ pub struct Body {
 impl Body {
     pub fn is_minnesota(&self) -> bool {
         self.jurisdiction == "minnesota"
+    }
+
+    pub fn is_state(&self, profile: &Profile) -> bool {
+        self.jurisdiction == profile.id || self.jurisdiction == "state"
     }
 }
 
@@ -137,7 +142,7 @@ pub struct FundingStream {
     pub note: Option<String>,
 }
 
-/// Guardrail #3: anchor every structural seam to real Minnesota cities and a concrete policy lever.
+/// Guardrail #3: anchor every structural seam to real cities and a concrete policy lever.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Seam {
@@ -154,7 +159,8 @@ pub struct Seam {
     #[serde(default)]
     pub cities: Vec<String>,
     pub what_drops: String,
-    pub minnesota_lever: String,
+    #[serde(alias = "minnesota_lever")]
+    pub state_lever: String,
     pub benchmark_contrast: String,
     pub source: String,
 }
@@ -164,20 +170,28 @@ pub struct Seam {
 pub struct FundingSummary {
     /// Implied annual capital need ($M/yr) from `funding_need` ($B over 20 years) in scorecard.toml.
     pub annual_need_million: Option<f64>,
+    pub has_recurring_infra_grants: bool,
     pub recurring_infra_grants_low: f64,
     pub recurring_infra_grants_high: f64,
+    pub has_recurring_infra_loans: bool,
     pub recurring_infra_loans_low: f64,
     pub recurring_infra_loans_high: f64,
+    pub has_recurring_watershed: bool,
     pub recurring_watershed_low: f64,
     pub recurring_watershed_high: f64,
+    pub has_one_time_infra: bool,
     pub one_time_infra_low: f64,
     pub one_time_infra_high: f64,
 }
 
 impl FundingSummary {
     /// Capital burden still carried by local ratepayers/bonds (because loans must be repaid).
+    /// Returns `None` if either annual need or recurring grants have not been cataloged yet.
     /// Low end assumes high recurring grants; high end assumes low recurring grants.
     pub fn ratepayer_burden_million(&self) -> Option<(f64, f64)> {
+        if !self.has_recurring_infra_grants {
+            return None;
+        }
         let need = self.annual_need_million?;
         let lo = (need - self.recurring_infra_grants_high).max(0.0);
         let hi = (need - self.recurring_infra_grants_low).max(0.0);
@@ -201,17 +215,21 @@ impl Governance {
             .metric
             .iter()
             .find(|m| m.id == "funding_need")
-            .and_then(|m| m.minnesota.value)
+            .and_then(|m| m.state.value)
             .map(|billions| billions * 1000.0 / 20.0);
 
         let mut summary = FundingSummary {
             annual_need_million,
+            has_recurring_infra_grants: false,
             recurring_infra_grants_low: 0.0,
             recurring_infra_grants_high: 0.0,
+            has_recurring_infra_loans: false,
             recurring_infra_loans_low: 0.0,
             recurring_infra_loans_high: 0.0,
+            has_recurring_watershed: false,
             recurring_watershed_low: 0.0,
             recurring_watershed_high: 0.0,
+            has_one_time_infra: false,
             one_time_infra_low: 0.0,
             one_time_infra_high: 0.0,
         };
@@ -220,24 +238,28 @@ impl Governance {
             match (s.scope, s.mechanism, s.cadence) {
                 (FundingScope::Infrastructure, FundingMechanism::Grant, FundingCadence::Recurring) => {
                     if let (Some(lo), Some(hi)) = (s.annual_million_low, s.annual_million_high) {
+                        summary.has_recurring_infra_grants = true;
                         summary.recurring_infra_grants_low += lo;
                         summary.recurring_infra_grants_high += hi;
                     }
                 }
                 (FundingScope::Infrastructure, FundingMechanism::Loan, FundingCadence::Recurring) => {
                     if let (Some(lo), Some(hi)) = (s.annual_million_low, s.annual_million_high) {
+                        summary.has_recurring_infra_loans = true;
                         summary.recurring_infra_loans_low += lo;
                         summary.recurring_infra_loans_high += hi;
                     }
                 }
                 (FundingScope::Watershed, _, FundingCadence::Recurring) => {
                     if let (Some(lo), Some(hi)) = (s.annual_million_low, s.annual_million_high) {
+                        summary.has_recurring_watershed = true;
                         summary.recurring_watershed_low += lo;
                         summary.recurring_watershed_high += hi;
                     }
                 }
                 (FundingScope::Infrastructure, _, FundingCadence::OneTime) => {
                     if let (Some(lo), Some(hi)) = (s.total_million_low, s.total_million_high) {
+                        summary.has_one_time_infra = true;
                         summary.one_time_infra_low += lo;
                         summary.one_time_infra_high += hi;
                     }
@@ -255,6 +277,18 @@ impl Governance {
         standards: &Standards,
         cities: &[CityReport],
         fixes: &Fixes,
+    ) -> Vec<String> {
+        self.check_for(scorecard, standards, cities, fixes, &Profile::minnesota_default())
+    }
+
+    /// Validate governance data for any jurisdiction profile.
+    pub fn check_for(
+        &self,
+        scorecard: &Scorecard,
+        standards: &Standards,
+        cities: &[CityReport],
+        fixes: &Fixes,
+        profile: &Profile,
     ) -> Vec<String> {
         let mut problems = Vec::new();
         if self.body.is_empty() {
@@ -286,13 +320,13 @@ impl Governance {
                     "body.{}: jurisdiction '{}' must be lowercase letters, digits and underscores",
                     b.id, b.jurisdiction
                 ));
-            } else if b.jurisdiction != "minnesota"
+            } else if !b.is_state(profile)
                 && has_benchmark_registry
                 && !benchmark_ids.contains(b.jurisdiction.as_str())
             {
                 problems.push(format!(
-                    "body.{}: jurisdiction '{}' is not 'minnesota' or a registered [[benchmark]] in data/scorecard.toml",
-                    b.id, b.jurisdiction
+                    "body.{}: jurisdiction '{}' is not '{}' or a registered [[benchmark]] in data/scorecard.toml",
+                    b.id, b.jurisdiction, profile.id
                 ));
             }
             if b.name.trim().is_empty() {
@@ -443,8 +477,8 @@ impl Governance {
             if sm.what_drops.trim().is_empty() {
                 problems.push(format!("seam.{}: what_drops is blank", sm.id));
             }
-            if sm.minnesota_lever.trim().is_empty() {
-                problems.push(format!("seam.{}: minnesota_lever is blank", sm.id));
+            if sm.state_lever.trim().is_empty() {
+                problems.push(format!("seam.{}: {}_lever is blank", sm.id, profile.id));
             }
             if sm.benchmark_contrast.trim().is_empty() {
                 problems.push(format!("seam.{}: benchmark_contrast is blank", sm.id));
@@ -502,27 +536,75 @@ pub fn governance_report(
     cities: &[CityReport],
     fixes: &Fixes,
 ) -> String {
+    governance_report_for(
+        gov,
+        scorecard,
+        standards,
+        cities,
+        fixes,
+        &Profile::minnesota_default(),
+    )
+}
+
+/// Write `docs/GOVERNANCE.md` for any jurisdiction profile.
+pub fn governance_report_for(
+    gov: &Governance,
+    scorecard: &Scorecard,
+    standards: &Standards,
+    cities: &[CityReport],
+    fixes: &Fixes,
+    profile: &Profile,
+) -> String {
     let summary = gov.funding_summary(scorecard);
-    let mn_bodies = gov.body.iter().filter(|b| b.is_minnesota()).count();
+    let state_bodies = gov.body.iter().filter(|b| b.is_state(profile)).count();
     let mut peer_names: Vec<String> = Vec::new();
     for b in &gov.body {
-        if !b.is_minnesota() {
-            let name = scorecard.benchmark_name(&b.jurisdiction);
+        if !b.is_state(profile) {
+            let name = scorecard.benchmark_name_for(&b.jurisdiction, profile);
             if !peer_names.contains(&name) {
                 peer_names.push(name);
             }
         }
     }
     let peers_label = join_list(&peer_names);
+    let need_bn_label = scorecard
+        .metric
+        .iter()
+        .find(|m| m.id == "funding_need")
+        .and_then(|m| m.state.value)
+        .map(|b| format!("${}B", concentration(b)));
+    let need_col_header = match &need_bn_label {
+        Some(bn) => format!("Counts against {bn} pipe/plant need?"),
+        None => "Counts against 20-yr pipe/plant need?".into(),
+    };
 
     let mut out = String::new();
-    out.push_str("# Minnesota water: governance, funding and structural seams\n\n");
+    let _ = writeln!(out, "# {} water: governance, funding and structural seams\n", profile.name);
     out.push_str("Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.toml`, `data/standards.toml`, `data/cities/*.toml` and `data/fixes.toml`. Do not edit by hand.\n\n");
-    out.push_str("Layer 3 showed that smaller Minnesota groundwater cities pay **$1,747–$4,840/person** for single-hazard treatment plants while St. Paul's regional plant runs **$556/person**. This page maps who legally owns each piece of the system, where the capital money actually comes from, and where water problems fall between agencies.\n\n");
+    if profile.id == "minnesota" {
+        out.push_str("Layer 3 showed that smaller Minnesota groundwater cities pay **$1,747–$4,840/person** for single-hazard treatment plants while St. Paul's regional plant runs **$556/person**. This page maps who legally owns each piece of the system, where the capital money actually comes from, and where water problems fall between agencies.\n\n");
+    } else {
+        let _ = writeln!(
+            out,
+            "This page maps who legally owns each piece of {}'s water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.\n",
+            profile.name,
+        );
+    }
+    let stream_word = if gov.funding_stream.len() == 1 {
+        "funding stream"
+    } else {
+        "funding streams"
+    };
+    let seam_word = if gov.seam.len() == 1 {
+        "structural seam"
+    } else {
+        "structural seams"
+    };
     let _ = writeln!(
         out,
-        "**{} Minnesota bodies/actor groups mapped (vs. {peers_label}), {} funding streams tracked, {} structural seams identified.**\n",
-        mn_bodies,
+        "**{} {} bodies/actor groups mapped (vs. {peers_label}), {} {stream_word} tracked, {} {seam_word} identified.**\n",
+        state_bodies,
+        profile.name,
         gov.funding_stream.len(),
         gov.seam.len(),
     );
@@ -530,57 +612,130 @@ pub fn governance_report(
     // Section 1: Capital Funding Reality Check (Guardrails #1 & #2 enforced in code)
     out.push_str("## Capital funding reality check\n\n");
     out.push_str("Three accounting rules keep this table honest:\n");
-    out.push_str("1. **Pipes and plants stay separate from watershed money.** Minnesota's EPA-surveyed infrastructure need ($16.9B over 20 years) is strictly municipal pipes, treatment plants, and sewers; Legacy Clean Water Fund watershed spending is listed separately so it never hides the pipe-and-plant shortfall.\n");
-    out.push_str("2. **Grants stay separate from loans.** Low-interest PFA loans save interest, but local water bills still repay 100% of the principal.\n");
-    out.push_str("3. **One-time pots stay separate from recurring capacity.** Finite money (the 3M settlement, federal IIJA lead-line and emerging-contaminant grants) helps today's projects but cannot be counted as permanent annual funding.\n\n");
-
-    out.push_str("| Bucket | Amount | Counts against $16.9B pipe/plant need? | Who actually pays |\n");
-    out.push_str("|---|---|---|---|\n");
-    if let Some(need) = summary.annual_need_million {
+    if profile.id == "minnesota" {
+        out.push_str("1. **Pipes and plants stay separate from watershed money.** Minnesota's EPA-surveyed infrastructure need ($16.9B over 20 years) is strictly municipal pipes, treatment plants, and sewers; Legacy Clean Water Fund watershed spending is listed separately so it never hides the pipe-and-plant shortfall.\n");
+        out.push_str("2. **Grants stay separate from loans.** Low-interest PFA loans save interest, but local water bills still repay 100% of the principal.\n");
+        out.push_str("3. **One-time pots stay separate from recurring capacity.** Finite money (the 3M settlement, federal IIJA lead-line and emerging-contaminant grants) helps today's projects but cannot be counted as permanent annual funding.\n\n");
+    } else {
+        let need_phrase = match &need_bn_label {
+            Some(bn) => format!("{}'s EPA-surveyed infrastructure need ({bn} over 20 years)", profile.name),
+            None => format!("{}'s 20-year EPA-surveyed infrastructure need", profile.name),
+        };
         let _ = writeln!(
             out,
-            "| **EPA 20-year pipe & plant need (annualized)** | **${}M/yr** ($16.9B / 20 yrs) | **Baseline need** | Utilities, state, federal |",
+            "1. **Pipes and plants stay separate from watershed money.** {need_phrase} is strictly municipal pipes, treatment plants, and sewers; watershed and source-protection spending is listed separately so it never hides the pipe-and-plant shortfall."
+        );
+        out.push_str("2. **Grants stay separate from loans.** Low-interest SRF loans save interest, but local water bills still repay 100% of the principal.\n");
+        out.push_str("3. **One-time pots stay separate from recurring capacity.** Finite money (temporary federal IIJA grants, one-time state appropriations, or settlements) helps today's projects but cannot be counted as permanent annual funding.\n\n");
+    }
+
+    let _ = writeln!(out, "| Bucket | Amount | {need_col_header} | Who actually pays |");
+    out.push_str("|---|---|---|---|\n");
+    if let Some(need) = summary.annual_need_million {
+        let bn_text = need_bn_label
+            .as_deref()
+            .map(|bn| format!(" ({bn} / 20 yrs)"))
+            .unwrap_or_default();
+        let _ = writeln!(
+            out,
+            "| **EPA 20-year pipe & plant need (annualized)** | **${}M/yr**{bn_text} | **Baseline need** | Utilities, state, federal |",
             number(need.round()),
         );
     }
+    let grants_payer = if profile.id == "minnesota" {
+        "State bonding & Legacy appropriation"
+    } else {
+        "State appropriations & grants"
+    };
+    let grants_cell = if summary.has_recurring_infra_grants {
+        format_millions_range(
+            summary.recurring_infra_grants_low,
+            summary.recurring_infra_grants_high,
+            "/yr",
+        )
+    } else {
+        "not yet cataloged".into()
+    };
+    let loans_cell = if summary.has_recurring_infra_loans {
+        format_millions_range(
+            summary.recurring_infra_loans_low,
+            summary.recurring_infra_loans_high,
+            "/yr",
+        )
+    } else {
+        "not yet cataloged".into()
+    };
+    let watershed_cell = if summary.has_recurring_watershed {
+        format_millions_range(
+            summary.recurring_watershed_low,
+            summary.recurring_watershed_high,
+            "/yr",
+        )
+    } else {
+        "not yet cataloged".into()
+    };
+    let one_time_cell = if summary.has_one_time_infra {
+        format_millions_range(
+            summary.one_time_infra_low,
+            summary.one_time_infra_high,
+            " total",
+        )
+    } else {
+        "not yet cataloged".into()
+    };
+
     let _ = writeln!(
         out,
-        "| Recurring state infrastructure grants (WIF + PSIG) | {} | Yes — directly lowers local bills | State bonding & Legacy appropriation |",
-        format_millions_range(summary.recurring_infra_grants_low, summary.recurring_infra_grants_high, "/yr"),
+        "| {} | {grants_cell} | Yes — directly lowers local bills | {grants_payer} |",
+        profile.grants_report_label(),
     );
     let _ = writeln!(
         out,
-        "| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | {} | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |",
-        format_millions_range(summary.recurring_infra_loans_low, summary.recurring_infra_loans_high, "/yr"),
+        "| {} | {loans_cell} | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |",
+        profile.loans_report_label(),
     );
     if let Some((lo, hi)) = summary.ratepayer_burden_million() {
+        let loan_note = if summary.has_recurring_infra_loans {
+            format!(
+                " (only {} fits in {})",
+                format_millions_range(
+                    summary.recurring_infra_loans_low,
+                    summary.recurring_infra_loans_high,
+                    "/yr"
+                ),
+                profile.loans_short_label(),
+            )
+        } else {
+            String::new()
+        };
         let _ = writeln!(
             out,
-            "| **Remaining annual capital burden after recurring grants** | **{}** | **Carried by local bills, municipal debt, or one-time aid** | Local ratepayers (only {} fits in sustainable PFA loans) |",
+            "| **Remaining annual capital burden after recurring grants** | **{}** | **Carried by local bills, municipal debt, or one-time aid** | Local ratepayers{loan_note} |",
             format_millions_range(lo.round(), hi.round(), "/yr"),
-            format_millions_range(summary.recurring_infra_loans_low, summary.recurring_infra_loans_high, "/yr"),
         );
     }
     let _ = writeln!(
         out,
-        "| *Separate:* Recurring watershed & source protection (Clean Water Fund) | {} | **No** — lakes, farms, monitoring & source protection | State Legacy 3/8% sales tax |",
-        format_millions_range(summary.recurring_watershed_low, summary.recurring_watershed_high, "/yr"),
+        "| {} | {watershed_cell} | **No** — lakes, farms, monitoring & source protection | {} |",
+        profile.watershed_report_label(),
+        profile.watershed_payer(),
     );
     let _ = writeln!(
         out,
-        "| *Separate:* Finite one-time infrastructure pots (LSLR, 3M settlement, IIJA EC) | {} | **Temporary** — expires or restricted by geography | State GF/bonds, federal IIJA, 3M settlement |",
-        format_millions_range(summary.one_time_infra_low, summary.one_time_infra_high, " total"),
+        "| {} | {one_time_cell} | **Temporary** — expires or restricted by geography | {} |",
+        profile.one_time_report_label(),
+        profile.one_time_payer(),
     );
 
     // Section 2: Who owns what
-    let _ = writeln!(out, "\n## Who owns what: Minnesota vs. {peers_label}\n");
+    let _ = writeln!(out, "\n## Who owns what: {} vs. {peers_label}\n", profile.name);
     out.push_str("| Jurisdiction | Body | Role | Legally owns | Cannot do / seam |\n");
     out.push_str("|---|---|---|---|---|\n");
     for b in &gov.body {
         let _ = writeln!(
             out,
             "| {} | {} | {} | {} | {} |",
-            escape_cell(&scorecard.benchmark_name(&b.jurisdiction)),
+            escape_cell(&scorecard.benchmark_name_for(&b.jurisdiction, profile)),
             escape_cell(&b.name),
             b.role.label(),
             escape_cell(&b.owns),
@@ -646,7 +801,7 @@ pub fn governance_report(
             let _ = writeln!(out, "- **Scorecard measures:** {}", metric_names.join("; "));
         }
         let _ = writeln!(out, "- **What drops through the seam:** {}", sm.what_drops);
-        let _ = writeln!(out, "- **Concrete Minnesota lever:** {}", sm.minnesota_lever);
+        let _ = writeln!(out, "- **Concrete {} lever:** {}", profile.name, sm.state_lever);
         let _ = writeln!(out, "- **Global benchmark contrast:** {}", sm.benchmark_contrast);
         let _ = writeln!(out, "- [source]({})", sm.source);
     }
@@ -654,7 +809,13 @@ pub fn governance_report(
     // Section 5: Notes and sources
     out.push_str("\n## Notes and sources\n");
     for b in &gov.body {
-        let _ = writeln!(out, "\n**{}** (`{}`) — {}", b.name, b.id, scorecard.benchmark_name(&b.jurisdiction));
+        let _ = writeln!(
+            out,
+            "\n**{}** (`{}`) — {}",
+            b.name,
+            b.id,
+            scorecard.benchmark_name_for(&b.jurisdiction, profile)
+        );
         let _ = writeln!(out, "  - Owns: {}", b.owns);
         let _ = writeln!(out, "  - Limit: {} [source]({})", b.cannot_do, b.source);
     }

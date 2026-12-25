@@ -1,0 +1,163 @@
+# Michigan water: governance, funding streams, and structural seams.
+
+# ----------------------------------------------------------------- State bodies
+
+[[body]]
+id = "egle"
+jurisdiction = "michigan"
+name = "Michigan Department of Environment, Great Lakes, and Energy (EGLE)"
+role = "regulator"
+owns = "Enforces Michigan's Safe Drinking Water Act (Act 399), Michigan's stricter 12 ppb Lead and Copper Rule, 7 state PFAS MCLs, wastewater permits, and DWSRF/CWSRF infrastructure financing."
+cannot_do = "Cannot directly regulate ongoing testing of ~1.12 million private residential wells (~2.6M residents) and cannot prevent local rate shocks in shrinking industrial cities without state grant appropriations."
+source = "https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/community-water-supply"
+
+[[body]]
+id = "mdhhs"
+jurisdiction = "michigan"
+name = "Michigan Department of Health and Human Services (MDHHS)"
+role = "planner"
+owns = "Issues public-health advisories for lead, PFAS, and private-well contaminants, distributes home water filters in impacted communities, and partners with 45 local health departments."
+cannot_do = "Does not regulate public water utilities or finance municipal treatment plants and lead-pipe replacements."
+source = "https://www.michigan.gov/mdhhs"
+
+[[body]]
+id = "mpart"
+jurisdiction = "michigan"
+name = "Michigan PFAS Action Response Team (MPART)"
+role = "planner"
+owns = "Coordinates seven state agencies (including EGLE and MDHHS) to investigate industrial and military PFAS plumes, test drinking water supplies, and publish statewide PFAS site tracking."
+cannot_do = "Is an interagency coordinating body without independent utility operating authority or permanent capital funding for municipal GAC/IX plants."
+source = "https://www.michigan.gov/pfasresponse"
+
+[[body]]
+id = "glwa"
+jurisdiction = "michigan"
+name = "Great Lakes Water Authority (GLWA)"
+role = "operator"
+owns = "Regional wholesale water and wastewater authority serving nearly 40% of Michigan's population across Southeast Michigan (including Detroit, Flint, and over 100 suburban member communities)."
+cannot_do = "Operates wholesale treatment and transmission mains rather than local city-owned distribution pipes or private lead service lines inside member municipalities."
+source = "https://www.glwater.org/"
+
+[[body]]
+id = "local_utilities"
+jurisdiction = "michigan"
+name = "Michigan Local Community Water Systems (~1,385 systems)"
+role = "operator"
+owns = "Cities, townships, and authorities operate local distribution mains, manage lead service line inventories and replacement programs, and set local retail water rates."
+cannot_do = "Shrinking older cities face massive legacy lead-pipe and main-replacement bills spread across smaller, lower-income ratepayer bases."
+source = "https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/community-water-supply"
+
+[[body]]
+id = "private_well_owners"
+jurisdiction = "michigan"
+name = "Private Well Owners (~2.6 million Michiganders)"
+role = "owner"
+owns = "Roughly 1.12 million households (~30% of Michigan) own, test, and pay to treat their own residential groundwater wells."
+cannot_do = "Exempt from the Safe Drinking Water Act; no statewide point-of-sale or periodic testing mandate exists for arsenic, nitrate, or PFAS."
+source = "https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/water-well-construction"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[body]]
+id = "israel_water_authority"
+jurisdiction = "israel"
+name = "Israel Water Authority"
+role = "regulator"
+owns = "Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations."
+cannot_do = "Relies on coastal Mediterranean desalination access that landlocked Great Lakes states do not need."
+source = "https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf"
+
+[[body]]
+id = "singapore_pub"
+jurisdiction = "singapore"
+name = "PUB, Singapore's National Water Agency"
+role = "operator"
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+cannot_do = "Operates in a dense island city-state without legacy Rust Belt lead-pipe liabilities."
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+
+[[body]]
+id = "nl_drinking_water_companies"
+jurisdiction = "netherlands"
+name = "10 Dutch Public Regional Drinking Water Companies (Vewin)"
+role = "operator"
+owns = "Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes meeting a 5 ppb lead bar."
+cannot_do = "Do not directly regulate upstream farm runoff or industrial PFAS discharges."
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+
+[[body]]
+id = "dk_waterworks_framework"
+jurisdiction = "denmark"
+name = "Danish Waterworks & National Groundwater Framework (DANVA / GEUS)"
+role = "operator"
+owns = "Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, a 2 ppt sum-of-4-PFAS legal limit, and a >10% water-loss penalty tax."
+cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate."
+source = "https://www.danva.dk/vandital"
+
+# -------------------------------------------------------------- Funding streams
+
+[[funding_stream]]
+id = "iija_lslr_michigan"
+name = "Federal IIJA Lead Service Line Replacement Allotment (Michigan)"
+administrator = "egle"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 143.5
+total_million_high = 143.5
+period_note = "Recent single-year federal IIJA LSLR allotment cycle (excludes other FY2022–2026 cycles)"
+eligible_fixes = ["lead_line_replacement"]
+bottleneck = "Replacing ~294,000 lead and galvanized service lines at ~$10,000–$15,000/line requires roughly $3B–$4.4B — far exceeding temporary federal IIJA allotments."
+source = "https://www.epa.gov/ground-water-and-drinking-water/seventh-drinking-water-infrastructure-needs-survey-and-assessment"
+
+[[funding_stream]]
+id = "local_utility_rates"
+name = "Michigan Local Water Rates, Municipal Bonds & EGLE SRF Loans"
+administrator = "local_utilities"
+scope = "infrastructure"
+mechanism = "rates"
+cadence = "recurring"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Against $22.3B in 20-year EPA-surveyed infrastructure need (~$1.11B/yr), local water bills and repayable SRF loans carry most capital costs—driving severe affordability stress in older cities; exact recurring EGLE DWSRF/CWSRF annual figures will be added from EGLE's annual SRF report."
+source = "https://www.michigan.gov/egle/about/organization/finance/state-revolving-fund"
+
+# ------------------------------------------------------------- Structural seams
+
+[[seam]]
+id = "lead_mandate_vs_municipal_affordability"
+title = "Strict 12 ppb state lead mandate vs. ~$3B–$4.4B replacement burden on shrinking cities"
+bodies = ["egle", "glwa", "local_utilities"]
+metrics = ["lead_lines", "funding_need"]
+standards = ["lead"]
+fixes = ["lead_line_replacement", "corrosion_control"]
+cities = ["detroit", "flint"]
+what_drops = "GLWA delivers lead-free Great Lakes water to city borders, but ~294,000 buried lead/galvanized service lines sit inside local municipal grids and private yards, leaving lower-income cities facing billion-dollar replacement mandates."
+state_lever = "Pair Michigan's strict 12 ppb Lead & Copper Rule with permanent state grant funding (not just loans) prioritized by lead-line density and household income, plus shared regional contracting across GLWA member cities."
+benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar across 10 consolidated regional public utilities that pool capital risk across urban and suburban ratepayers."
+source = "https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/community-water-supply/lead-and-copper-rule"
+
+[[seam]]
+id = "pfas_plumes_vs_small_systems"
+title = "Industrial & military PFAS plumes vs. small-utility capital capacity"
+bodies = ["egle", "mpart", "local_utilities"]
+metrics = ["pfas", "water_systems"]
+standards = ["pfoa", "pfos", "pfna", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange"]
+cities = []
+what_drops = "Michigan enacted 7 enforceable state PFAS MCLs in 2020 (ahead of EPA), yet tightening to EPA's 4 ppt PFOA/PFOS limit requires expensive GAC or ion-exchange upgrades across impacted groundwater communities."
+state_lever = "Channel polluter-pays natural-resource settlements and state principal-forgiveness grants directly into shared regional PFAS treatment hubs."
+benchmark_contrast = "Denmark already enforces a 2 ppt sum-of-4-PFAS legal limit backed by national groundwater protection zones."
+source = "https://www.michigan.gov/pfasresponse/drinking-water/mcl"
+
+[[seam]]
+id = "unregulated_private_wells_mi"
+title = "2.6 million Michiganders (~30% of state) on private wells outside the Safe Drinking Water Act"
+bodies = ["egle", "mdhhs", "private_well_owners"]
+metrics = ["private_well_people"]
+standards = ["arsenic", "nitrate", "pfoa"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = []
+what_drops = "Nearly 1.12 million Michigan households draw groundwater with no mandatory periodic testing for naturally occurring arsenic (especially in the Thumb/southeast), agricultural nitrate, or industrial PFAS plumes."
+state_lever = "Adopt statewide point-of-sale well water testing for arsenic, nitrate, lead, and PFAS paired with state-funded testing vouchers and POU reverse-osmosis grants for low-income rural households."
+benchmark_contrast = "Israel and Singapore put ~100% of households on regulated, continuously monitored public grids; Denmark pairs rural wells with national GEUS aquifer mapping."
+source = "https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/water-well-construction"

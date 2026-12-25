@@ -1,0 +1,33 @@
+id = "tucson"
+name = "Tucson"
+utility = "Tucson Water"
+pwsid = "AZ0410112"
+population = 750000
+source_water = "Colorado River (CAP) recharged & recovered groundwater blend"
+year = 2024
+source = "https://www.tucsonaz.gov/Departments/Water/About-Your-Water-Quality/Water-Quality-Reports"
+note = "Tucson Water recharges Colorado River water underground and recovers a blended supply, maintains one of the Southwest's lowest residential water-use rates (~76–80 GPCD), and proactively shuts down wells approaching PFAS limits."
+
+[[reading]]
+standard = "arsenic"
+value = 2.1
+unit = "ppb"
+basis = "system average (EWG/CCR summary)"
+note = "Well below EPA's 10 ppb legal limit, though still above EPA's 0 ppb cancer health goal."
+
+[[reading]]
+standard = "lead"
+value = 0.9
+unit = "ppb"
+basis = "90th percentile"
+note = "Well below EPA's 15 ppb Action Level; Tucson runs an active 'Get the Lead Out' service-line program."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+note = "Not detected in active finished drinking-water supply; Tucson Water takes affected wells offline when monitoring approaches PFAS thresholds."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+note = "Not detected in active finished drinking-water supply; Tucson Water removes impacted wells from service."

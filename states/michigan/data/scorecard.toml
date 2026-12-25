@@ -1,0 +1,395 @@
+# Michigan water scorecard: the numbers.
+#
+# Great Lakes water-rich state pack stress-testing legacy lead service lines,
+# stricter-than-EPA state PFAS & lead rules (12 ppb lead AL, 7 state PFAS MCLs),
+# and 2.6 million residents on unregulated private wells.
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[benchmark]]
+id = "israel"
+name = "Israel"
+context = "Arid national grid; benchmark for unified water authority, bulk carrier, low leaks, and wastewater reuse."
+
+[[benchmark]]
+id = "singapore"
+name = "Singapore"
+context = "Island city-state; benchmark for one full-loop agency (PUB), 100% WHO tap compliance, and low home water use."
+
+[[benchmark]]
+id = "netherlands"
+name = "Netherlands"
+context = "Cold-climate river and groundwater leader; 10 consolidated public regional utilities, chlorine-free distribution, 5 ppb lead bar, and 6.5% unbilled water."
+
+[[benchmark]]
+id = "denmark"
+name = "Denmark"
+context = "Cold-climate groundwater leader; 97 L/day home use, 2 ppt sum-of-4-PFAS limit, and 6.9% leaks enforced by a >10% water-loss penalty tax."
+
+# ---------------------------------------------------------------- Safe to drink
+
+[[metric]]
+id = "meets_standards"
+theme = "Safe to drink"
+name = "Public water systems meeting every federal health standard"
+unit = "%"
+better = "higher"
+note = "Covers public systems regulated under Act 399 only; excludes ~2.6 million residents on private domestic wells."
+[metric.target]
+value = 100
+from = "standard"
+why = "Every public system meets every enforceable federal and Michigan health standard."
+[metric.state]
+note = "Not yet extracted as a single statewide percentage from EGLE's latest Annual Compliance Report across ~1,385 community and ~10,000 non-community systems."
+source = "https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/community-water-supply"
+[metric.benchmarks.israel]
+value = 99.5
+low = 99.5
+high = 99.5
+year = 2024
+conf = "high"
+source = "https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf"
+note = "A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard."
+[metric.benchmarks.singapore]
+value = 100
+low = 100
+high = 100
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "A different measure: share of water tests meeting World Health Organization guidelines (100% for ten straight years)."
+[metric.benchmarks.netherlands]
+value = 99.8
+low = 99.8
+high = 99.9
+year = 2025
+conf = "high"
+source = "https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025"
+note = "A different measure: share of statutory drinking-water measurements meeting Dutch Drinking Water Decree limits (99.83% in 2025)."
+[metric.benchmarks.denmark]
+value = 99.5
+low = 99.5
+high = 99.5
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "A different measure: share of accredited microbiological samples meeting Danish quality requirements."
+
+[[metric]]
+id = "lead_lines"
+theme = "Safe to drink"
+name = "Lead service lines still in the ground"
+unit = "lines"
+better = "lower"
+note = "Michigan carries one of the heaviest legacy lead-pipe burdens in the United States. State law mandates full lead and galvanized-requiring-replacement removal (at least 5%/yr) and tightened the state Action Level to 12 ppb in January 2025."
+[metric.target]
+value = 0
+from = "michigan"
+why = "Michigan Lead and Copper Rule mandates 100% replacement of all lead and galvanized-requiring-replacement service lines."
+[metric.state]
+value = 294000
+low = 294000
+high = 294000
+year = 2024
+conf = "medium"
+source = "https://www.epa.gov/ground-water-and-drinking-water/seventh-drinking-water-infrastructure-needs-survey-and-assessment"
+note = "EPA's updated 7th DWINSA projection estimates ~294,000 lead and galvanized service lines requiring replacement in Michigan (utilities are still resolving unknown-material lines from October 2024 LCRR inventories)."
+
+[[metric]]
+id = "pfas"
+theme = "Safe to drink"
+name = "People served by water systems that tested above enforceable PFAS limits"
+unit = "people"
+better = "lower"
+note = "Michigan led the nation by enacting 7 enforceable state PFAS MCLs in August 2020 (including PFNA 6 ppt, PFOA 8 ppt, PFOS 16 ppt) ahead of EPA's 2024 federal 4 ppt PFOA/PFOS rule."
+[metric.target]
+value = 0
+from = "standard"
+why = "Nobody drinks water above enforceable state or federal PFAS limits."
+[metric.state]
+note = "Not yet summed as a single current statewide headcount against EPA's stricter 4 ppt PFOA/PFOS rule from EGLE/MPART sampling dashboards."
+source = "https://www.michigan.gov/pfasresponse"
+
+[[metric]]
+id = "private_well_people"
+theme = "Safe to drink"
+name = "People drinking from private wells"
+unit = "people"
+better = "lower"
+note = "Roughly 30% of Michigan residents (~1.12 million households) rely on private domestic wells exempt from the Safe Drinking Water Act, with ~15,000 new wells drilled annually."
+[metric.state]
+value = 2600000
+low = 2600000
+high = 3000000
+year = 2024
+conf = "medium"
+source = "https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/water-well-construction"
+note = "EGLE and MDHHS report nearly 1.12 million private residential wells serving over 2.6 million Michiganders (low end 2.6M is the agency floor; high end 3.0M is ~30% of Michigan's ~10 million population)."
+
+# ------------------------------------------------- Rivers, lakes and groundwater
+
+[[metric]]
+id = "impaired_waters"
+theme = "Rivers, lakes and groundwater"
+name = "Assessed water bodies that fail at least one standard"
+unit = "%"
+better = "lower"
+note = "Clean Water Act Section 305(b) / 303(d) integrated water quality assessment."
+[metric.target]
+value = 0
+from = "standard"
+why = "Clean Water Act goal: every assessed water body meets its standards."
+[metric.state]
+note = "Not yet extracted from EGLE's biennial Clean Water Act Integrated Report."
+source = "https://www.michigan.gov/egle"
+
+[[metric]]
+id = "weather_proof_supply"
+theme = "Rivers, lakes and groundwater"
+name = "Supply that does not depend on the weather"
+unit = "%"
+better = "higher"
+note = "Honest caveat: bordered by four Great Lakes, Michigan does not need seawater desalination; its resilience challenge is aging treatment/pipes, algal blooms (Western Lake Erie), and localized groundwater plumes."
+[metric.state]
+note = "Not measured as a single statewide index; Great Lakes surface intakes supply major metros while rural areas draw groundwater."
+source = "https://www.michigan.gov/egle"
+[metric.benchmarks.israel]
+value = 43.6
+low = 43.6
+high = 46.0
+year = 2024
+conf = "high"
+source = "https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf"
+note = "Desalinated seawater (21.1%) plus reclaimed effluents (22.5%) out of total national production in 2024."
+[metric.benchmarks.singapore]
+value = 65
+low = 65
+high = 65
+year = 2017
+conf = "medium"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf"
+note = "Capacity share: NEWater (up to 40%) plus desalination (up to 25%), targeting 85% by 2060."
+
+# --------------------------------------------------------------- Using it well
+
+[[metric]]
+id = "water_loss"
+theme = "Using it well"
+name = "Treated water lost between the plant and the customer"
+unit = "%"
+better = "lower"
+note = "Aging century-old cast-iron mains in Rust Belt cities lose treated water and drive main breaks."
+[metric.target]
+value = 6.5
+from = "netherlands"
+why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
+[metric.state]
+note = "Not yet published as a single statewide AWWA water-loss audit average across Michigan utilities."
+source = "https://www.michigan.gov/egle"
+[metric.benchmarks.israel]
+value = 6
+low = 6
+high = 18
+year = 2021
+conf = "medium"
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+note = "State Comptroller: 6% average in ordinary corporations, 18% in weaker ones."
+[metric.benchmarks.singapore]
+value = 7.2
+low = 7.1
+high = 7.2
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "Distribution loss in the drinking water network (7.2% in 2025)."
+[metric.benchmarks.netherlands]
+value = 6.5
+low = 6.5
+high = 6.7
+year = 2024
+conf = "high"
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+note = "Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025)."
+[metric.benchmarks.denmark]
+value = 6.9
+low = 6.8
+high = 7.5
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "6.85% average distribution water loss enforced by Denmark's >10% water-loss penalty tax."
+
+[[metric]]
+id = "wastewater_reuse"
+theme = "Using it well"
+name = "Treated wastewater that is used again"
+unit = "%"
+better = "higher"
+note = "Honest caveat: Great Lakes Compact return-flow rules return treated wastewater to the Great Lakes basin, so desert-scale farm reuse (Israel's 87%) is not the right target for Michigan."
+[metric.state]
+note = "No statewide wastewater-reuse percentage published; treated effluent returns to Great Lakes tributaries."
+source = "https://www.michigan.gov/egle"
+[metric.benchmarks.israel]
+value = 87
+low = 82
+high = 90
+year = 2021
+conf = "medium"
+source = "https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html"
+note = "Mostly reused for agriculture and recharge."
+[metric.benchmarks.singapore]
+value = 40
+low = 23
+high = 40
+year = 2017
+conf = "medium"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf"
+note = "A different measure: NEWater capacity as a share of total demand (up to 40%)."
+
+[[metric]]
+id = "home_use"
+theme = "Using it well"
+name = "Water used at home, per person per day"
+unit = "L"
+better = "lower"
+note = "Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785."
+[metric.target]
+value = 97
+from = "denmark"
+why = "Denmark's 97 L/person/day cold-climate household benchmark (vs. 123 L in the Netherlands and 141 L in Singapore)."
+[metric.state]
+note = "Not yet verified from a recent statewide residential GPCD report (USGS / EGLE)."
+source = "https://www.michigan.gov/egle"
+[metric.benchmarks.singapore]
+value = 141
+low = 141
+high = 142
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+[metric.benchmarks.israel]
+value = 152
+low = 152
+high = 152
+year = 2020
+conf = "medium"
+source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
+note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+[metric.benchmarks.netherlands]
+value = 123
+low = 117
+high = 123
+year = 2025
+conf = "high"
+source = "https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/"
+note = "Vewin/CBS household survey (target: 100 L/day by 2035)."
+[metric.benchmarks.denmark]
+value = 97
+low = 97
+high = 108
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs."
+
+# ----------------------------------------------------------- Running the system
+
+[[metric]]
+id = "state_agencies"
+theme = "Running the system"
+name = "State and regional bodies that share responsibility for water"
+unit = "agencies"
+better = "lower"
+note = "EGLE consolidates drinking water, wastewater, PFAS, and SRF financing under one department, though public health (MDHHS), MPART (interagency PFAS response), 45 local health departments (private wells), and GLWA (Southeast Michigan wholesale) still split duties."
+[metric.target]
+value = 1
+from = "singapore"
+why = "Singapore's PUB runs the full water loop under one statutory agency."
+[metric.state]
+value = 4
+low = 3
+high = 5
+year = 2025
+conf = "medium"
+source = "https://www.michigan.gov/egle"
+note = "Core actors: EGLE, MDHHS, local county health departments (private/noncommunity wells), and GLWA (regional wholesale); high end includes MPART interagency PFAS team."
+[metric.benchmarks.israel]
+value = 1
+low = 1
+high = 1
+year = 2007
+conf = "medium"
+source = "https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf"
+note = "Single Israel Water Authority since 2007."
+[metric.benchmarks.singapore]
+value = 1
+low = 1
+high = 1
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "PUB runs catchments, treatment, taps, sewers, recycling, and desalination."
+
+[[metric]]
+id = "water_systems"
+theme = "Running the system"
+name = "Separate public water systems"
+unit = "systems"
+better = "lower"
+note = "Approximately 1,385 community water systems serve ~7.45 million residents, alongside ~10,000 non-community supplies regulated by EGLE and local health departments."
+[metric.state]
+value = 11385
+low = 11000
+high = 11500
+year = 2025
+conf = "medium"
+source = "https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/community-water-supply"
+note = "EGLE tracks ~1,377–1,387 active community water supplies (serving ~7.45M people) plus roughly 10,000 non-community public water supplies."
+[metric.benchmarks.israel]
+value = 56
+low = 56
+high = 56
+year = 2021
+conf = "medium"
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+note = "Municipal water corporations under one national regulator."
+[metric.benchmarks.singapore]
+value = 1
+low = 1
+high = 1
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "Single national piped network serving 100% of residents."
+[metric.benchmarks.netherlands]
+value = 10
+low = 10
+high = 10
+year = 2024
+conf = "high"
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+note = "Consolidated from >200 utilities down to 10 publicly owned regional companies."
+[metric.benchmarks.denmark]
+value = 2300
+low = 2300
+high = 2600
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "Decentralized waterworks paired with a >10% water-loss penalty tax and national aquifer mapping."
+
+[[metric]]
+id = "funding_need"
+theme = "Running the system"
+name = "Drinking water and wastewater work needed over 20 years"
+unit = "$ bn"
+better = "lower"
+note = "Sum of EPA's 7th Drinking Water Infrastructure Needs Survey ($16.25B drinking water, including ~$11.7B pipes and >$2.2B treatment) and 2022 Clean Watersheds Needs Survey ($6.0B clean water) = ~$22.25B (~$1.11B/yr). Left without a target because it is an infrastructure inventory."
+[metric.state]
+value = 22.3
+low = 22.2
+high = 22.3
+year = 2022
+conf = "medium"
+source = "https://www.epa.gov/system/files/documents/2023-09/Seventh%20DWINSA_September2023_Final.pdf"
+note = "EPA 7th DWINSA drinking-water need for Michigan is $16.25B ($5.36B large CWS, $6.57B medium CWS, $2.81B small CWS, $1.51B NPNCWS in Jan 2021 dollars) plus $6.0B in EPA's 2022 CWNS (https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf)."

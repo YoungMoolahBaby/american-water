@@ -1,0 +1,119 @@
+# Arizona water scorecard
+
+Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
+
+**12 measures: 0 at level, 2 behind, 8 not measured, 2 with no target yet.**
+
+"Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
+
+## Safe to drink
+
+| Measure | Arizona | Israel | Singapore | Netherlands | Denmark | Target | Status |
+|---|---|---|---|---|---|---|---|
+| Public water systems meeting every federal health standard | no number | 99.5% (2024) | 100% (2025) | 99.8% (2025) | 99.5% (2025) | 100% | **not measured** |
+| Lead service lines still in the ground | no number | n/a | n/a | n/a | n/a | 0 lines | **not measured** |
+| People served by water systems that tested above the federal PFAS limits | no number | n/a | n/a | n/a | n/a | 0 people | **not measured** |
+| People drinking from private wells | no number | n/a | n/a | n/a | n/a | none yet | **not measured** |
+
+## Rivers, lakes and groundwater
+
+| Measure | Arizona | Israel | Singapore | Netherlands | Denmark | Target | Status |
+|---|---|---|---|---|---|---|---|
+| Assessed water bodies that fail at least one standard | no number | n/a | n/a | n/a | n/a | 0% | **not measured** |
+| Supply that does not depend on the weather | no number | 43.6% (2024) | 65% (2017) | n/a | n/a | none yet | **not measured** |
+
+## Using it well
+
+| Measure | Arizona | Israel | Singapore | Netherlands | Denmark | Target | Status |
+|---|---|---|---|---|---|---|---|
+| Treated water lost between the plant and the customer | no number | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 7.2% | **not measured** |
+| Treated wastewater that is used again | no number | 87% (2021) | 40% (2017) | n/a | n/a | 87% | **not measured** |
+| Water used at home, per person per day | 553 L (2024) | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 141 L | **behind** by 412 L |
+
+## Running the system
+
+| Measure | Arizona | Israel | Singapore | Netherlands | Denmark | Target | Status |
+|---|---|---|---|---|---|---|---|
+| State and regional bodies that share responsibility for water | 4 agencies (2025) | 1 agency (2007) | 1 agency (2025) | n/a | n/a | 1 agency | **behind** by 3 agencies |
+| Separate public water systems | 1,508 systems (2024) | 56 systems (2021) | 1 system (2025) | 10 systems (2024) | 2,300 systems (2025) | none yet | no target yet |
+| Drinking water and wastewater work needed over 20 years | $13.7 bn (2022) | n/a | n/a | n/a | n/a | none yet | no target yet |
+
+## Notes and sources
+
+**Public water systems meeting every federal health standard** (`meets_standards`)
+  - Covers ADEQ-regulated public systems only, excluding tribal systems (EPA-regulated) and private domestic wells.
+  - Target: Every public system meets every federal health standard.
+  - Arizona: Not yet verified from a single published statewide annual percentage. ADEQ tracks live MCL and treatment-technique exceedances across 1,508 systems on AZSDWIS (azsdwis.azdeq.gov). [source](https://www.azdeq.gov/drinking-water-compliance)
+  - Israel: 99.5, confidence high. A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf)
+  - Singapore: 100, confidence high. A different measure: share of water tests meeting World Health Organization guidelines (100% for ten straight years). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
+  - Netherlands: 99.8 (range 99.8 to 99.9), confidence high. A different measure: share of statutory drinking-water measurements meeting Dutch Drinking Water Decree limits (99.83% in 2025). [source](https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025)
+  - Denmark: 99.5, confidence medium. A different measure: share of accredited microbiological samples meeting Danish quality requirements. [source](https://www.danva.dk/vandital)
+
+**Lead service lines still in the ground** (`lead_lines`)
+  - Most Arizona cities grew rapidly after lead pipes were phased out, so Arizona's lead-line count is far smaller than older Midwest states, though EPA LCRR inventories are still resolving unknown-material lines.
+  - Target: Federal goal: zero lead service lines remaining by 2037.
+  - Arizona: Not yet verified from ADEQ's compiled October 2024 statewide Lead Service Line Inventory. [source](https://www.azdeq.gov/drinking-water-compliance)
+
+**People served by water systems that tested above the federal PFAS limits** (`pfas`)
+  - Tracks residents served by public water systems exceeding EPA's 2024 PFAS MCLs (PFOA/PFOS 4 ppt, PFHxS 10 ppt); military and industrial plumes affect parts of Tucson and Phoenix.
+  - Target: Nobody drinks water above enforceable PFAS limits.
+  - Arizona: Not yet verified as a single statewide population headcount from ADEQ/EPA UCMR 5 data. Tucson Water actively shuts down wells approaching PFAS limits. [source](https://www.azdeq.gov/pfas)
+
+**People drinking from private wells** (`private_well_people`)
+  - Private domestic wells are exempt from the Safe Drinking Water Act and, outside Arizona's Active Management Areas, face minimal groundwater pumping limits.
+  - Arizona: Not yet verified from a current USGS/ADWR headcount. [source](https://www.azwater.gov/)
+
+**Assessed water bodies that fail at least one standard** (`impaired_waters`)
+  - Clean Water Act Section 305(b) / 303(d) integrated water quality assessment.
+  - Target: Clean Water Act goal: every assessed water body meets its standards.
+  - Arizona: Not yet extracted from ADEQ's biennial Clean Water Act Integrated Report. [source](https://www.azdeq.gov/water-quality)
+
+**Supply that does not depend on the weather** (`weather_proof_supply`)
+  - Unlike water-rich northern states, arid Arizona depends heavily on the over-allocated Colorado River (~36%–40% of total supply) and groundwater, making potable reuse, recharge, and brackish desalination directly relevant.
+  - Arizona: No single official statewide percentage combining potable reuse and desalination is published yet; ADWR/GPEC report reclaimed water supplies roughly 5% of Arizona's overall water portfolio (~12% in Greater Phoenix). [source](https://www.azwater.gov/)
+  - Israel: 43.6 (range 43.6 to 46), confidence high. Desalinated seawater (21.1%) plus reclaimed effluents (22.5%) out of total national production in 2024. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf)
+  - Singapore: 65, confidence medium. Capacity share: NEWater (up to 40%) plus desalination (up to 25%), targeting 85% by 2060. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
+
+**Treated water lost between the plant and the customer** (`water_loss`)
+  - Real physical leaks plus meter error and unbilled consumption. Large AMA municipal providers report lost-and-unaccounted-for water to ADWR (10% target for large providers).
+  - Target: Singapore's audited 7.2% drinking-water distribution loss (Netherlands reaches 6.5%).
+  - Arizona: Not yet compiled as a single statewide weighted average across all 751 community systems from ADWR AMA annual reports. [source](https://www.azwater.gov/conservation/public-resources)
+  - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
+  - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
+  - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
+  - Denmark: 6.9 (range 6.8 to 7.5), confidence medium. 6.85% average distribution water loss enforced by Denmark's >10% water-loss penalty tax. [source](https://www.danva.dk/vandital)
+
+**Treated wastewater that is used again** (`wastewater_reuse`)
+  - In arid Arizona, Israel's 87% wastewater reuse is a direct operational benchmark. Greater Phoenix already reuses >89% of its municipal effluent (for irrigation, Palo Verde nuclear cooling, and aquifer recharge), though rural reuse lags.
+  - Target: Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge.
+  - Arizona: No single official statewide percentage of all treated wastewater reused is published yet; Greater Phoenix reuses >89% of municipal effluent, and reclaimed water supplies ~5% of Arizona's total water portfolio (~12% in Greater Phoenix). [source](https://www.azwater.gov/)
+  - Israel: 87 (range 82 to 90), confidence medium. Mostly reused for agriculture and recharge. [source](https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html)
+  - Singapore: 40 (range 23 to 40), confidence medium. A different measure: NEWater capacity as a share of total demand (up to 40%). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
+
+**Water used at home, per person per day** (`home_use`)
+  - Outdoor turf and pools drive huge spreads across Arizona cities: Tucson has cut residential use to ~76–80 GPCD (~288–303 L/day) through desert xeriscaping, while older Phoenix suburbs still run 140–190+ GPCD.
+  - Target: Singapore's 141 L/person/day household benchmark (global arid/urban best practice; Denmark reaches 97 L/day).
+  - Arizona: 553 (range 288 to 719), confidence medium. ADWR reports ~146 gallons per capita per day (553 L/day) statewide residential average. Range spans Tucson (~76 GPCD / 288 L/day) up to high-turf Phoenix-area suburbs (~190 GPCD / 719 L/day). [source](https://www.azwater.gov/conservation/public-resources)
+  - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
+  - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
+  - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS household survey (target: 100 L/day by 2035). [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
+  - Denmark: 97 (range 97 to 108), confidence medium. DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs. [source](https://www.danva.dk/vandital)
+
+**State and regional bodies that share responsibility for water** (`state_agencies`)
+  - Arizona splits water across ADWR (quantity, Colorado River & AMAs), ADEQ (drinking water & reclaimed water quality), WIFA (SRF loans & water augmentation), and CAP/CAWCD (Colorado River canal delivery), plus the Arizona Corporation Commission for private utilities and SRP in Phoenix.
+  - Target: Singapore's PUB runs the full water loop under one statutory agency.
+  - Arizona: 4 (range 4 to 6), confidence medium. Four core state/regional statutory bodies (ADWR, ADEQ, WIFA, CAP/CAWCD); high end (6) includes the Arizona Corporation Commission (private water company rates) and Salt River Project (major Phoenix surface-water supplier). [source](https://www.azwater.gov/)
+  - Israel: 1, confidence medium. Single Israel Water Authority since 2007. [source](https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf)
+  - Singapore: 1, confidence high. PUB runs catchments, treatment, taps, sewers, recycling, and desalination. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
+
+**Separate public water systems** (`water_systems`)
+  - Over 95% of Arizona's ADEQ-regulated systems are small utilities serving fewer than 10,000 people; tribal public water systems are regulated separately by EPA.
+  - Arizona: 1,508 (range 751 to 1,508), confidence high. ADEQ regulates 1,508 public water systems: 751 community water systems (low end), 197 non-transient non-community systems, and 560 transient non-community systems (excluding EPA-regulated tribal systems). [source](https://www.azdeq.gov/drinking-water-compliance)
+  - Israel: 56, confidence medium. Municipal water corporations under one national regulator. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
+  - Singapore: 1, confidence high. Single national piped network serving 100% of residents. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
+  - Netherlands: 10, confidence high. Consolidated from >200 utilities down to 10 publicly owned regional companies. [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
+  - Denmark: 2,300 (range 2,300 to 2,600), confidence medium. Decentralized waterworks paired with a >10% water-loss penalty tax and national aquifer mapping. [source](https://www.danva.dk/vandital)
+
+**Drinking water and wastewater work needed over 20 years** (`funding_need`)
+  - Anchored by EPA's 7th Drinking Water Infrastructure Needs Survey ($12.05B drinking water over 20 years, including ~$7B distribution pipes and >$1.3B treatment) plus documented 2022 Clean Watersheds treatment plant needs (~$1.6B). Left without a target because it is an infrastructure inventory.
+  - Arizona: 13.7 (range 12.1 to 13.7), confidence medium. Low end ($12.05B) is EPA's 7th DWINSA drinking-water-only 20-year total for Arizona ($3.62B large CWS, $6.97B medium CWS, $1.33B small CWS, $0.13B NPNCWS in Jan 2021 dollars); $13.7B adds $1.6B documented 2022 CWNS wastewater treatment plant needs (real total is likely higher once full stormwater/nonpoint CWNS categories are summed). [source](https://www.epa.gov/system/files/documents/2023-09/Seventh%20DWINSA_September2023_Final.pdf)

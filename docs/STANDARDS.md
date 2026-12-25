@@ -430,7 +430,7 @@ PWSID `MN1270024` · ~425,300 people · Surface water (Mississippi River; 78 MGD
 
 Twin Cities core surface-water peer directly across the Mississippi River from St. Paul (serving ~425,300 people directly plus wholesale suburbs). Drawing upstream of the East Metro 3M plumes, Minneapolis had zero regulated PFOA/PFOS/PFHxS detections in 2025 and holds lead's 90th percentile to 2 ppb via orthophosphate corrosion control and high pH (9.06) — despite having 38,473 known lead service lines (more than double St. Paul's 17,772, with 2026 PFA LSLR aid capped at $21.38M). Shares St. Paul's river challenges: unregulated algal toxin anatoxin-a hit 0.20 ppb (2× MDH's 0.1 ppb guidance), chloraminated TTHM averaged 36.8 ppb (peak 66.1 ppb), and seasonal river sodium peaked at 22.2 ppm.
 
-**Summary:** 0 legal failures, 1 pass legal but fail the health bar, 3 unregulated or peak spikes above health guidance.
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 3 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|

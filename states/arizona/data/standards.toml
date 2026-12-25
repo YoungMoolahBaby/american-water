@@ -1,0 +1,189 @@
+# Arizona drinking water: federal legal bar vs. health bar.
+#
+# Arizona enforces federal EPA MCLs via ADEQ. Naturally occurring arsenic in
+# desert groundwater and disinfection byproducts in warm surface water drive
+# the widest legal-vs-health gaps in Phoenix and Tucson.
+
+[[standard]]
+id = "lead"
+name = "Lead"
+unit = "ppb"
+why_gap = "Federal rules only trigger action when more than 10% of sampled homes exceed 15 ppb (dropping to 10 ppb in November 2027), even though EPA states there is no safe level of lead."
+[standard.legal]
+value = 15.0
+label = "EPA Action Level, 90th pct"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "EPA's Lead and Copper Rule Improvements lower the action level to 10 ppb in November 2027."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "No known safe blood lead level."
+
+[[standard]]
+id = "copper"
+name = "Copper"
+unit = "ppb"
+why_gap = "EPA sets both the action level and health goal at 1,300 ppb (1.3 ppm) based on short-term gastrointestinal risk."
+[standard.legal]
+value = 1300.0
+label = "EPA Action Level, 90th pct"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 1300.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfoa"
+name = "PFOA (PFAS)"
+unit = "ppt"
+why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029)."
+[standard.legal]
+value = 4.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfos"
+name = "PFOS (PFAS)"
+unit = "ppt"
+why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+[standard.legal]
+value = 4.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfhxs"
+name = "PFHxS (PFAS)"
+unit = "ppt"
+why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025)."
+[standard.legal]
+value = 10.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "arsenic"
+name = "Arsenic"
+unit = "ppb"
+why_gap = "EPA's health goal is 0 ppb (cancer risk), but the federal legal limit is 10 ppb as a cost-and-feasibility compromise — leaving Arizona's naturally arsenic-rich groundwater legally compliant even at 7–9 ppb."
+[standard.legal]
+value = 10.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "nitrate"
+name = "Nitrate (as N)"
+unit = "ppm"
+why_gap = "Federal legal limit and health goal are both 10 ppm to prevent infant methemoglobinemia (blue baby syndrome), though epidemiology flags lower chronic risks."
+[standard.legal]
+value = 10.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "manganese"
+name = "Manganese"
+unit = "ppb"
+why_gap = "There is no enforceable federal health limit for manganese; EPA sets only an unenforceable 50 ppb Secondary MCL for taste and staining and a 300 ppb lifetime health advisory."
+[standard.health]
+value = 300.0
+label = "EPA lifetime health advisory"
+source = "https://www.epa.gov/sdwa/drinking-water-health-advisories-has"
+
+[[standard]]
+id = "radium"
+name = "Combined Radium (226 + 228)"
+unit = "pCi/L"
+why_gap = "EPA's health goal for radioactive radium is 0 pCi/L, while the legal limit allows up to 5 pCi/L."
+[standard.legal]
+value = 5.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "gross_alpha"
+name = "Gross Alpha Particle Activity"
+unit = "pCi/L"
+why_gap = "EPA's health goal is 0 pCi/L (cancer risk), while the legal limit is 15 pCi/L."
+[standard.legal]
+value = 15.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "tthm"
+name = "Total Trihalomethanes (TTHM)"
+unit = "ppb"
+why_gap = "Warm desert surface water reacts faster with chlorine to form disinfection byproducts; regulated as a group at 80 ppb even though individual compounds carry an EPA health goal of 0 ppb."
+health_note = "No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb."
+[standard.legal]
+value = 80.0
+label = "EPA MCL (LRAA)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "haa5"
+name = "Haloacetic Acids (HAA5)"
+unit = "ppb"
+why_gap = "Regulated as a five-compound disinfection byproduct group at 60 ppb even though dichloroacetic acid has an EPA health goal of 0 ppb."
+health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb."
+[standard.legal]
+value = 60.0
+label = "EPA MCL (LRAA)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ---------------------------------------------- Phoenix Metro vs. global peers
+
+[[global_benchmark]]
+id = "arsenic_health_gap"
+topic = "Arsenic in desert groundwater"
+standard_ids = ["arsenic"]
+flagship_now = "7.0 ppb RAA (peaks 8.5 ppb)"
+metro_worst = "8.5 ppb peak (passes 10 ppb EPA MCL)"
+global_best = "0 ppb health goal (<1 ppb Dutch target)"
+global_place = "EPA MCLG / Netherlands"
+why_gap = "Phoenix legally complies with EPA's 10 ppb arsenic MCL, yet sits 70%–85% of the way to the legal ceiling for a known carcinogen whose EPA health goal is 0 ppb."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[global_benchmark]]
+id = "tthm_warm_water"
+topic = "Chlorine disinfection byproducts (TTHM)"
+standard_ids = ["tthm"]
+flagship_now = "49 ppb LRAA (peaks 68 ppb)"
+metro_worst = "68 ppb peak (passes 80 ppb EPA MCL)"
+global_best = "0 ppb chlorine-free (Netherlands)"
+global_place = "Netherlands"
+why_gap = "Warm desert distribution pipes accelerate trihalomethane formation from chlorination; advanced pretreatment (ozone/GAC) lowers DBP precursors even when US law still requires a disinfectant residual."
+source = "https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025"

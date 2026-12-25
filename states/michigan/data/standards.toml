@@ -1,0 +1,207 @@
+# Michigan drinking water: state-stricter + federal legal bars vs. health bars.
+#
+# Michigan proves states can set stricter legal limits than EPA:
+# - Lead Action Level dropped to 12 ppb in January 2025 (vs. EPA's 15 ppb floor)
+# - 7 enforceable state PFAS MCLs took effect in August 2020 (including PFNA 6 ppt,
+#   stricter than EPA's 10 ppt rule, plus PFOA 8 ppt and PFOS 16 ppt years ahead of EPA).
+
+[[standard]]
+id = "lead"
+name = "Lead"
+unit = "ppb"
+why_gap = "Michigan tightened its enforceable Lead Action Level to 12 ppb in January 2025 (stricter than EPA's 15 ppb federal floor and using tougher 5th-liter sampling), yet both EPA and EGLE affirm there is no safe level of lead."
+[standard.legal]
+value = 12.0
+label = "Michigan LCR Action Level, eff. 2025"
+source = "https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/community-water-supply/lead-and-copper-rule"
+note = "Michigan's 2018 Lead and Copper Rule lowered the state action level from 15 ppb to 12 ppb effective January 1, 2025 and requires 1st- and 5th-liter sampling at lead service line homes."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "No known safe blood lead level."
+
+[[standard]]
+id = "copper"
+name = "Copper"
+unit = "ppb"
+why_gap = "EPA and Michigan set both the action level and health goal at 1,300 ppb (1.3 ppm) based on short-term gastrointestinal risk."
+[standard.legal]
+value = 1300.0
+label = "EPA / MI Action Level, 90th pct"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 1300.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfoa"
+name = "PFOA (PFAS)"
+unit = "ppt"
+why_gap = "Michigan enforced an 8 ppt state MCL starting August 2020; EPA's 4 ppt federal MCL (effective 2029) tightens that further, while EPA's health goal remains 0 ppt."
+[standard.legal]
+value = 4.0
+label = "EPA MCL eff. 2029 (MI active MCL: 8 ppt)"
+source = "https://www.michigan.gov/pfasresponse/drinking-water/mcl"
+note = "Michigan's 8 ppt state MCL has been legally enforced since August 3, 2020; EPA's 4 ppt federal MCL takes effect in 2029."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfos"
+name = "PFOS (PFAS)"
+unit = "ppt"
+why_gap = "Michigan enforced a 16 ppt state MCL starting August 2020; EPA's 4 ppt federal MCL (effective 2029) tightens that further, while EPA's health goal remains 0 ppt."
+[standard.legal]
+value = 4.0
+label = "EPA MCL eff. 2029 (MI active MCL: 16 ppt)"
+source = "https://www.michigan.gov/pfasresponse/drinking-water/mcl"
+note = "Michigan's 16 ppt state MCL has been legally enforced since August 3, 2020."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfna"
+name = "PFNA (PFAS)"
+unit = "ppt"
+why_gap = "Michigan's enforceable 6 ppt state MCL (active since August 2020) is stricter than EPA's 2024 10 ppt federal PFNA standard (which EPA announced plans to reconsider in May 2025)."
+[standard.legal]
+value = 6.0
+label = "Michigan state MCL (active since 2020)"
+source = "https://www.michigan.gov/pfasresponse/drinking-water/mcl"
+note = "One of seven enforceable Michigan PFAS MCLs (also PFHxS 51 ppt, HFPO-DA 370 ppt, PFBS 420 ppt, PFHxA 400,000 ppt)."
+[standard.health]
+value = 6.0
+label = "Michigan health-based MCL"
+source = "https://www.michigan.gov/pfasresponse/drinking-water/mcl"
+
+[[standard]]
+id = "pfhxs"
+name = "PFHxS (PFAS)"
+unit = "ppt"
+why_gap = "Michigan enforces a 51 ppt state MCL (since August 2020); EPA finalized a 10 ppt federal limit in 2024 (reconsideration announced May 2025)."
+[standard.legal]
+value = 10.0
+label = "EPA MCL eff. 2029 (MI active MCL: 51 ppt)"
+source = "https://www.michigan.gov/pfasresponse/drinking-water/mcl"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "arsenic"
+name = "Arsenic"
+unit = "ppb"
+why_gap = "EPA's health goal is 0 ppb (cancer risk), but the federal/Michigan legal limit is 10 ppb — a recurring exceedance in parts of Michigan's Thumb and southeastern groundwater aquifers."
+[standard.legal]
+value = 10.0
+label = "EPA / MI MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "nitrate"
+name = "Nitrate (as N)"
+unit = "ppm"
+why_gap = "Federal and Michigan legal limit and health goal are both 10 ppm to prevent infant methemoglobinemia."
+[standard.legal]
+value = 10.0
+label = "EPA / MI MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "manganese"
+name = "Manganese"
+unit = "ppb"
+why_gap = "There is no enforceable federal or Michigan health limit for manganese; EPA sets only an unenforceable 50 ppb Secondary MCL for taste/staining and a 300 ppb lifetime health advisory."
+[standard.health]
+value = 300.0
+label = "EPA lifetime health advisory"
+source = "https://www.epa.gov/sdwa/drinking-water-health-advisories-has"
+
+[[standard]]
+id = "radium"
+name = "Combined Radium (226 + 228)"
+unit = "pCi/L"
+why_gap = "EPA's health goal for radioactive radium is 0 pCi/L, while the legal limit allows up to 5 pCi/L."
+[standard.legal]
+value = 5.0
+label = "EPA / MI MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "gross_alpha"
+name = "Gross Alpha Particle Activity"
+unit = "pCi/L"
+why_gap = "EPA's health goal is 0 pCi/L (cancer risk), while the legal limit is 15 pCi/L."
+[standard.legal]
+value = 15.0
+label = "EPA / MI MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "tthm"
+name = "Total Trihalomethanes (TTHM)"
+unit = "ppb"
+why_gap = "Regulated as a four-compound disinfection byproduct group at 80 ppb even though individual compounds carry an EPA health goal of 0 ppb."
+health_note = "No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb."
+[standard.legal]
+value = 80.0
+label = "EPA / MI MCL (LRAA)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "haa5"
+name = "Haloacetic Acids (HAA5)"
+unit = "ppb"
+why_gap = "Regulated as a five-compound disinfection byproduct group at 60 ppb even though dichloroacetic acid has an EPA health goal of 0 ppb."
+health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb."
+[standard.legal]
+value = 60.0
+label = "EPA / MI MCL (LRAA)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ---------------------------------------------- Detroit Metro vs. global peers
+
+[[global_benchmark]]
+id = "lead_state_bar_vs_dutch"
+topic = "Lead at the tap (90th percentile)"
+standard_ids = ["lead"]
+flagship_now = "8 ppb (2025, down from 13 ppb in 2024)"
+metro_worst = ">12 ppb in several GLWA member suburbs"
+global_best = "5 ppb statutory limit (Netherlands)"
+global_place = "Netherlands"
+why_gap = "Michigan lowered its state Lead Action Level to 12 ppb in 2025, yet Detroit's 8 ppb (2025) and Flint's 6 ppb (late 2025) still exceed the Dutch 5 ppb bar and the 0 ppb health goal while ~294,000 lead/galvanized lines remain statewide."
+source = "https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025"
+
+[[global_benchmark]]
+id = "pfas_state_vs_denmark"
+topic = "PFAS legal protection"
+standard_ids = ["pfoa", "pfos", "pfna", "pfhxs"]
+flagship_now = "ND (GLWA Great Lakes surface water)"
+metro_worst = "Multiple MI groundwater plumes > state MCLs"
+global_best = "2 ppt sum-of-4-PFAS legal limit"
+global_place = "Denmark"
+why_gap = "Michigan's 2020 state PFAS MCLs (6 ppt PFNA, 8 ppt PFOA, 16 ppt PFOS) beat EPA by years, yet Denmark already enforces a 2 ppt combined sum-of-4-PFAS legal limit across all utilities."
+source = "https://www.danva.dk/vandital"

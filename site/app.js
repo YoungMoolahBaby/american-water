@@ -1,9 +1,9 @@
 (function () {
   "use strict";
 
-  const views = ["scorecard", "tap", "fixes", "governance", "blueprint", "sandbox"];
   const navTabs = Array.from(document.querySelectorAll("[data-nav]"));
   const panels = Array.from(document.querySelectorAll("[data-view]"));
+  const views = panels.map((p) => p.dataset.view);
 
   function showView(name, pushHash) {
     const target = views.includes(name) ? name : "scorecard";
@@ -577,6 +577,8 @@
     }
   }
 
-  initWasmSandbox();
+  if (document.getElementById("view-sandbox")) {
+    initWasmSandbox();
+  }
   routeFromHash();
 })();

@@ -1,5 +1,6 @@
-//! Legal bar vs. health bar for Minnesota drinking water, plus city report checks.
+//! Legal bar vs. health bar for drinking water, plus city report checks.
 
+use crate::profile::Profile;
 use crate::{escape_cell, is_single_line_non_empty, is_valid_id, is_valid_url, number};
 use serde::Deserialize;
 use std::collections::{HashMap, HashSet};
@@ -19,7 +20,8 @@ pub struct GlobalTapBenchmark {
     pub id: String,
     pub topic: String,
     pub standard_ids: Vec<String>,
-    pub st_paul_now: String,
+    #[serde(alias = "st_paul_now")]
+    pub flagship_now: String,
     pub metro_worst: String,
     pub global_best: String,
     pub global_place: String,
@@ -281,8 +283,8 @@ impl Standards {
                     problems.push(format!("global_benchmark.{label}: unknown standard id '{sid}'"));
                 }
             }
-            if !is_single_line_non_empty(&gb.st_paul_now) {
-                problems.push(format!("global_benchmark.{label}: st_paul_now must be a non-empty single line"));
+            if !is_single_line_non_empty(&gb.flagship_now) {
+                problems.push(format!("global_benchmark.{label}: flagship_now must be a non-empty single line"));
             }
             if !is_single_line_non_empty(&gb.metro_worst) {
                 problems.push(format!("global_benchmark.{label}: metro_worst must be a non-empty single line"));
@@ -541,10 +543,24 @@ pub fn standards_report(
     cities: &[CityReport],
     st_paul_upgrade: Option<&StPaulUpgradeModel>,
 ) -> String {
+    standards_report_for(standards, cities, st_paul_upgrade, &Profile::minnesota_default())
+}
+
+/// Write `docs/STANDARDS.md` for any jurisdiction profile.
+pub fn standards_report_for(
+    standards: &Standards,
+    cities: &[CityReport],
+    st_paul_upgrade: Option<&StPaulUpgradeModel>,
+    profile: &Profile,
+) -> String {
     let mut out = String::new();
-    out.push_str("# Minnesota drinking water: legal bar vs. health bar\n\n");
+    let _ = writeln!(out, "# {} drinking water: legal bar vs. health bar\n", profile.name);
     out.push_str("Written by `cargo run -- report` from `data/standards.toml` and `data/cities/*.toml`. Do not edit by hand.\n\n");
-    out.push_str("Passing every federal drinking water test does not mean water meets health-based goals. Federal limits (MCLs and action levels) balance health against cost and lab detection limits; health goals (EPA MCLGs and Minnesota Department of Health guidance values) are based on health alone.\n\n");
+    let _ = writeln!(
+        out,
+        "Passing every federal drinking water test does not mean water meets health-based goals. Federal limits (MCLs and action levels) balance health against cost and lab detection limits; health goals (EPA MCLGs and {} guidance values) are based on health alone.\n",
+        profile.health_agency_label(),
+    );
 
     let unregulated = standards.standard.iter().filter(|s| matches!(s.gap(), GapKind::Unregulated)).count();
     let looser_legal = standards
@@ -552,16 +568,22 @@ pub fn standards_report(
         .iter()
         .filter(|s| matches!(s.gap(), GapKind::HealthIsZero { .. } | GapKind::StricterHealth { .. }))
         .count();
+    let unreg_verb = if unregulated == 1 { "has" } else { "have" };
+    let looser_verb = if looser_legal == 1 { "has" } else { "have" };
     let _ = writeln!(
         out,
-        "**{} hazards tracked: {} have no legal limit at all, {} have a legal limit looser than the health bar.**\n",
+        "**{} hazards tracked: {} {unreg_verb} no legal limit at all, {} {looser_verb} a legal limit looser than the health bar.**\n",
         standards.standard.len(),
         unregulated,
         looser_legal,
     );
 
     out.push_str("## Legal bar vs. health bar\n\n");
-    out.push_str("| Contaminant | Legal bar (MN city must meet) | Health bar | Gap |\n");
+    let _ = writeln!(
+        out,
+        "| Contaminant | Legal bar ({} city must meet) | Health bar | Gap |",
+        escape_cell(&profile.short_name)
+    );
     out.push_str("|---|---|---|---|\n");
     for s in &standards.standard {
         let legal = bar_cell(s.legal.as_ref(), &s.unit, "none (unregulated)");
@@ -581,15 +603,19 @@ pub fn standards_report(
     }
 
     if !standards.global_benchmark.is_empty() {
-        out.push_str("\n## St. Paul Metro vs. global best-in-class\n\n");
-        out.push_str("| Dimension | St. Paul now | Metro worst | Global best-in-class | Why it matters |\n");
+        let _ = writeln!(out, "\n## {} vs. global best-in-class\n", profile.metro_name);
+        let _ = writeln!(
+            out,
+            "| Dimension | {} now | Metro worst | Global best-in-class | Why it matters |",
+            escape_cell(&profile.flagship_city)
+        );
         out.push_str("|---|---|---|---|---|\n");
         for gb in &standards.global_benchmark {
             let _ = writeln!(
                 out,
                 "| {} | {} | {} | **{}** ({}) | {} [source]({}) |",
                 escape_cell(&gb.topic),
-                escape_cell(&gb.st_paul_now),
+                escape_cell(&gb.flagship_now),
                 escape_cell(&gb.metro_worst),
                 escape_cell(&gb.global_best),
                 escape_cell(&gb.global_place),
@@ -697,9 +723,14 @@ pub fn standards_report(
             }
         }
         let legal_word = if fails_legal == 1 { "legal failure" } else { "legal failures" };
+        let pass_phrase = if passes_legal_fails_health == 1 {
+            "passes legal but fails the health bar"
+        } else {
+            "pass legal but fail the health bar"
+        };
         let _ = writeln!(
             out,
-            "**Summary:** {} {legal_word}, {} pass legal but fail the health bar, {} unregulated or peak spikes above health guidance.\n",
+            "**Summary:** {} {legal_word}, {} {pass_phrase}, {} unregulated or peak spikes above health guidance.\n",
             fails_legal,
             passes_legal_fails_health,
             unreg_or_peak,

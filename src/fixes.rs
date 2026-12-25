@@ -1,5 +1,6 @@
-//! Treatment technologies, real Minnesota project costs, and auto-matched city fix plans.
+//! Treatment technologies, real project costs, and auto-matched city fix plans.
 
+use crate::profile::Profile;
 use crate::standards::{CityReport, CityStatus, Standard, Standards};
 use crate::{escape_cell, is_single_line_non_empty, is_valid_id, is_valid_url, number};
 use serde::Deserialize;
@@ -10,6 +11,7 @@ use std::fmt::Write as _;
 #[serde(deny_unknown_fields)]
 pub struct Fixes {
     pub fix: Vec<Fix>,
+    #[serde(default)]
     pub project: Vec<Project>,
 }
 
@@ -334,18 +336,33 @@ fn join_standard_names(stds: &[&Standard]) -> String {
     stds.iter().map(|s| s.name.as_str()).collect::<Vec<_>>().join(", ")
 }
 
-/// Write `docs/FIXES.md`: treatment catalog, real Minnesota project costs, and per-city gap plans.
+/// Write `docs/FIXES.md`: treatment catalog, real project costs, and per-city gap plans.
 pub fn fixes_report(fixes: &Fixes, standards: &Standards, cities: &[CityReport]) -> String {
+    fixes_report_for(fixes, standards, cities, &Profile::minnesota_default())
+}
+
+/// Write `docs/FIXES.md` for any jurisdiction profile.
+pub fn fixes_report_for(
+    fixes: &Fixes,
+    standards: &Standards,
+    cities: &[CityReport],
+    profile: &Profile,
+) -> String {
     let mut out = String::new();
-    out.push_str("# Minnesota drinking water: fixes, tradeoffs and costs\n\n");
+    let _ = writeln!(out, "# {} drinking water: fixes, tradeoffs and costs\n", profile.name);
     out.push_str("Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` and `data/cities/*.toml`. Do not edit by hand.\n\n");
-    out.push_str("No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Minnesota capital projects, and checks what each city's current projects close — and leave behind.\n\n");
+    let _ = writeln!(
+        out,
+        "No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real {} capital projects, and checks what each city's current projects close — and leave behind.\n",
+        profile.name,
+    );
 
     let _ = writeln!(
         out,
-        "**{} fixes cataloged, {} real Minnesota projects anchored, {} cities analyzed.**\n",
+        "**{} fixes cataloged, {} real {} projects anchored, {} cities analyzed.**\n",
         fixes.fix.len(),
         fixes.project.len(),
+        profile.name,
         cities.len(),
     );
 
@@ -372,8 +389,12 @@ pub fn fixes_report(fixes: &Fixes, standards: &Standards, cities: &[CityReport])
 
     if !fixes.project.is_empty() {
         let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
-        out.push_str("\n## Real Minnesota project anchors\n\n");
-        out.push_str("Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than St. Paul's regional plant.\n\n");
+        let _ = writeln!(out, "\n## Real {} project anchors\n", profile.name);
+        let _ = writeln!(
+            out,
+            "Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than {}'s regional plant.\n",
+            profile.flagship_city,
+        );
         out.push_str("| City | Project | Total cost | Cost per resident | Target | Status | Funding |\n");
         out.push_str("|---|---|---|---|---|---|---|\n");
         for p in &fixes.project {

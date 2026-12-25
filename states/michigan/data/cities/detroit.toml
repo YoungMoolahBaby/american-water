@@ -1,0 +1,41 @@
+id = "detroit"
+name = "Detroit"
+utility = "Detroit Water and Sewerage Department (DWSD / GLWA)"
+pwsid = "MI0001800"
+population = 639000
+source_water = "Detroit River & Lake Huron (Great Lakes Water Authority wholesale)"
+year = 2025
+source = "https://detroitmi.gov/departments/water-and-sewerage-department/water-quality"
+note = "Water leaving GLWA's Great Lakes treatment plants is lead-free and non-detect for PFOA/PFOS, but buried lead service lines drove Detroit's 90th-percentile tap lead to 13 ppb in 2024 before dropping to 8 ppb in 2025 (passing Michigan's stricter 12 ppb Action Level)."
+
+[[reading]]
+standard = "lead"
+value = 8.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (1 site > 12 ppb AL; was 13 ppb in 2024)"
+note = "Passes Michigan's 12 ppb 2025 Action Level, but exceeds both the 0 ppb EPA health goal and the Dutch 5 ppb legal limit."
+
+[[reading]]
+standard = "tthm"
+value = 45.0
+unit = "ppb"
+basis = "regional system average"
+note = "Passes EPA's 80 ppb group MCL."
+
+[[reading]]
+standard = "haa5"
+value = 24.5
+unit = "ppb"
+basis = "regional system average"
+note = "Passes EPA's 60 ppb group MCL."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+note = "Not detected in finished GLWA/Detroit Great Lakes surface water."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+note = "Not detected in finished GLWA/Detroit Great Lakes surface water."

@@ -1,0 +1,149 @@
+# Arizona water: governance, funding streams, and structural seams.
+
+# ----------------------------------------------------------------- State bodies
+
+[[body]]
+id = "adwr"
+jurisdiction = "arizona"
+name = "Arizona Department of Water Resources (ADWR)"
+role = "regulator"
+owns = "Administers the 1980 Groundwater Management Act across 7 Active Management Areas (Phoenix, Tucson, Pinal, Prescott, Santa Cruz, Douglas, Willcox), enforces 100-year Assured Water Supply rules in AMAs, and negotiates Arizona's Colorado River rights."
+cannot_do = "Has minimal statutory authority to limit agricultural or industrial groundwater pumping in rural basins outside Active Management Areas, and does not enforce drinking-water tap quality standards."
+source = "https://www.azwater.gov/"
+
+[[body]]
+id = "adeq"
+jurisdiction = "arizona"
+name = "Arizona Department of Environmental Quality (ADEQ)"
+role = "regulator"
+owns = "Enforces federal Safe Drinking Water Act rules across 1,508 public water systems (751 community utilities), permits wastewater and reclaimed-water reuse, and oversees Superfund/PFAS cleanup."
+cannot_do = "Cannot regulate tribal public water systems (EPA jurisdiction) or private domestic wells, and does not allocate groundwater or Colorado River water."
+source = "https://www.azdeq.gov/drinking-water-compliance"
+
+[[body]]
+id = "wifa"
+jurisdiction = "arizona"
+name = "Water Infrastructure Finance Authority of Arizona (WIFA)"
+role = "funder"
+owns = "Administers Arizona's Drinking Water and Clean Water State Revolving Funds (DWSRF/CWSRF) and oversees state water conservation and long-term supply augmentation funding."
+cannot_do = "Cannot mandate utility consolidation or force rural groundwater conservation; SRF loans still must be repaid by local ratepayers."
+source = "https://www.azwifa.gov/"
+
+[[body]]
+id = "cap_cawcd"
+jurisdiction = "arizona"
+name = "Central Arizona Project (CAWCD)"
+role = "operator"
+owns = "Operates the 336-mile canal delivering Colorado River water to Maricopa, Pinal, and Pima counties (Phoenix and Tucson metros) and runs underground recharge facilities."
+cannot_do = "Cannot create new Colorado River runoff; holds junior priority in the Lower Basin and absorbs the steepest federal cuts during Lake Mead shortages."
+source = "https://www.cap-az.com/"
+
+[[body]]
+id = "local_utilities"
+jurisdiction = "arizona"
+name = "Arizona Local Public Water Systems (751 community systems)"
+role = "operator"
+owns = "Municipal utilities (Phoenix, Tucson, Mesa, Scottsdale) and private water companies treat surface/groundwater, run pipes, set rates, and manage local conservation programs."
+cannot_do = "Over 95% of Arizona's 1,508 public water systems are small (<10,000 people) and struggle to finance arsenic, PFAS, or recharge upgrades alone."
+source = "https://www.azdeq.gov/drinking-water-compliance"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[body]]
+id = "israel_water_authority"
+jurisdiction = "israel"
+name = "Israel Water Authority"
+role = "regulator"
+owns = "Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations."
+cannot_do = "Relies on coastal Mediterranean desalination access that landlocked Arizona does not directly possess."
+source = "https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf"
+
+[[body]]
+id = "israel_mekorot"
+jurisdiction = "israel"
+name = "Mekorot (Israel National Water Company)"
+role = "operator"
+owns = "National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations."
+cannot_do = "Operates bulk supply rather than local household service lines."
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+
+[[body]]
+id = "singapore_pub"
+jurisdiction = "singapore"
+name = "PUB, Singapore's National Water Agency"
+role = "operator"
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+cannot_do = "Operates in a dense island city-state with sea outfall for brine."
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+
+[[body]]
+id = "nl_drinking_water_companies"
+jurisdiction = "netherlands"
+name = "10 Dutch Public Regional Drinking Water Companies (Vewin)"
+role = "operator"
+owns = "Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs."
+cannot_do = "Do not directly regulate upstream farm runoff or industrial PFAS discharges."
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+
+[[body]]
+id = "dk_waterworks_framework"
+jurisdiction = "denmark"
+name = "Danish Waterworks & National Groundwater Framework (DANVA / GEUS)"
+role = "operator"
+owns = "Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax."
+cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate."
+source = "https://www.danva.dk/vandital"
+
+# -------------------------------------------------------------- Funding streams
+
+[[funding_stream]]
+id = "local_utility_rates"
+name = "Arizona Local Water Rates, Municipal Bonds & WIFA SRF Financing"
+administrator = "local_utilities"
+scope = "infrastructure"
+mechanism = "rates"
+cadence = "recurring"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Arizona's $12.05B+ 20-year drinking-water need falls heavily on municipal rates and repayable WIFA SRF loans; exact recurring annual WIFA DWSRF/CWSRF and state grant totals will be added once verified from WIFA's annual financial report."
+source = "https://www.azwifa.gov/"
+
+# ------------------------------------------------------------- Structural seams
+
+[[seam]]
+id = "rural_groundwater_outside_amas"
+title = "Unregulated groundwater pumping outside Arizona's 7 Active Management Areas"
+bodies = ["adwr", "local_utilities"]
+metrics = ["weather_proof_supply", "private_well_people"]
+standards = ["arsenic"]
+fixes = ["source_protection"]
+cities = []
+what_drops = "Outside the seven Active Management Areas (AMAs), rural basins have almost no statutory limit on deep agricultural or commercial groundwater pumping, causing domestic wells to run dry and concentrating natural arsenic as water tables fall."
+state_lever = "Enact statewide rural groundwater management authority (basin-level pumping caps, metering, and safe-yield plans) beyond the 1980 AMA borders."
+benchmark_contrast = "Israel's single Water Authority meters and allocates every groundwater well nationwide under one statutory cap."
+source = "https://www.azwater.gov/"
+
+[[seam]]
+id = "colorado_river_vs_growth"
+title = "Colorado River structural shortage vs. Phoenix/Tucson water demand"
+bodies = ["adwr", "cap_cawcd", "wifa", "local_utilities"]
+metrics = ["home_use", "wastewater_reuse", "weather_proof_supply"]
+standards = []
+fixes = ["centralized_ro", "source_protection"]
+cities = ["phoenix", "tucson"]
+what_drops = "The Colorado River supplies ~36%–40% of Arizona's water, yet CAP holds junior Lower Basin priority during Lake Mead shortages while residential water use still averages ~553 L/day statewide (up to 719 L/day in high-turf suburbs)."
+state_lever = "Tie WIFA grants and new subdivision Assured Water Supply approvals to Tucson-level GPCD efficiency (<80 GPCD), non-functional turf removal, and direct potable reuse (Advanced Water Purification)."
+benchmark_contrast = "Israel recycles ~87% of treated wastewater and Singapore holds home use to 141 L/day while scaling NEWater potable reuse to 40%+ of demand."
+source = "https://www.azwater.gov/conservation/public-resources"
+
+[[seam]]
+id = "federal_arsenic_floor_vs_health"
+title = "Federal 10 ppb arsenic legal floor vs. 0 ppb cancer health goal"
+bodies = ["adeq", "local_utilities"]
+metrics = ["meets_standards", "water_systems"]
+standards = ["arsenic", "tthm", "pfoa"]
+fixes = ["anion_ion_exchange", "iron_manganese_biofiltration", "centralized_ro"]
+cities = ["phoenix", "tucson"]
+what_drops = "Phoenix (7.0 ppb RAA, peaks 8.5 ppb) and Tucson (2.1 ppb) legally pass EPA's 10 ppb arsenic MCL while delivering levels well above EPA's 0 ppb health goal; small rural systems struggle even to stay under 10 ppb."
+state_lever = "Pair WIFA principal-forgiveness grants with regional arsenic/PFAS treatment hubs and transparent CCR reporting against health goals."
+benchmark_contrast = "Dutch utilities target <1 ppb arsenic across consolidated regional companies funded by full-cost tariffs."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"

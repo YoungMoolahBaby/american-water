@@ -1,49 +1,44 @@
 #![forbid(unsafe_code)]
 
 use mnwater::blueprint::{blueprint_report, compute_rollup, Blueprint};
-use mnwater::fixes::{fixes_report, Fixes};
-use mnwater::governance::{governance_report, Governance};
+use mnwater::fixes::{fixes_report_for, Fixes};
+use mnwater::governance::{governance_report_for, Governance};
+use mnwater::profile::{ClimateProfile, Profile};
 use mnwater::regional::{
     regional_report, EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel,
     Regional,
 };
-use mnwater::site::build_site;
-use mnwater::standards::{standards_report, CityReport, StPaulUpgradeModel, Standards};
-use mnwater::{normalize_newlines, report, Scorecard};
+use mnwater::site::{build_site_with_states, state_links_for, SiteStateLink};
+use mnwater::standards::{standards_report_for, CityReport, StPaulUpgradeModel, Standards};
+use mnwater::template::{init_state, slugify_id, InitSpec};
+use mnwater::{normalize_newlines, report_for, Scorecard};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const USAGE: &str = "usage: mnwater <check | report | site | verify | audit> [--root <dir>]
-  check   read data files and list any problems
-  report  check, then write docs/SCORECARD.md (plus STANDARDS.md, FIXES.md and GOVERNANCE.md)
-  site    check, then write the static website to site/ (index.html, style.css, app.js)
-  verify  check, and fail if generated docs (or site/, if present) are out of date
-  audit   check, then list remaining weak spots in the scorecard";
+const USAGE: &str = "usage: mnwater <check | report | site | verify | audit | init> [options]
+  check   [--root <dir>]  read data files and list any problems
+  report  [--root <dir>]  check, then write docs/*.md
+  site    [--root <dir>]  check, then write the static website to site/
+  verify  [--root <dir>]  check, and fail if generated docs (or site/, if present) are out of date
+  audit   [--root <dir>]  check, then list remaining weak spots in the scorecard
+  init    <dir> --id <state_id> --name <Name> [--short <ST>] [--metro <Metro>] [--city <City>] [--city-id <id>] [--climate <water_rich|arid|mixed>] [--agency <Agency>] [--force]
+                          bootstrap a new state data pack with federal EPA standards and global benchmarks";
 
 enum Command {
-    Check,
-    Report,
-    Site,
-    Verify,
-    Audit,
+    Check(Option<PathBuf>),
+    Report(Option<PathBuf>),
+    Site(Option<PathBuf>),
+    Verify(Option<PathBuf>),
+    Audit(Option<PathBuf>),
+    Init {
+        dir: PathBuf,
+        spec: InitSpec,
+        force: bool,
+    },
 }
 
-fn parse_args() -> Result<(Command, Option<PathBuf>), String> {
-    let mut args = std::env::args().skip(1);
-    let Some(cmd) = args.next() else {
-        return Err(USAGE.into());
-    };
-    let command = match cmd.as_str() {
-        "check" => Command::Check,
-        "report" => Command::Report,
-        "site" => Command::Site,
-        "verify" => Command::Verify,
-        "audit" => Command::Audit,
-        "-h" | "--help" => return Err(USAGE.into()),
-        other => return Err(format!("unknown command: {other}\n\n{USAGE}")),
-    };
-
+fn parse_root_args(mut args: impl Iterator<Item = String>) -> Result<Option<PathBuf>, String> {
     let mut root = None;
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -59,7 +54,110 @@ fn parse_args() -> Result<(Command, Option<PathBuf>), String> {
             other => return Err(format!("unexpected argument: {other}\n\n{USAGE}")),
         }
     }
-    Ok((command, root))
+    Ok(root)
+}
+
+fn parse_init_args(mut args: impl Iterator<Item = String>) -> Result<Command, String> {
+    let Some(dir_str) = args.next() else {
+        return Err(format!("init requires a target directory\n\n{USAGE}"));
+    };
+    if dir_str == "-h" || dir_str == "--help" {
+        return Err(USAGE.into());
+    }
+    let dir = PathBuf::from(dir_str);
+
+    let mut id: Option<String> = None;
+    let mut name: Option<String> = None;
+    let mut short_name: Option<String> = None;
+    let mut metro_name: Option<String> = None;
+    let mut flagship_city: Option<String> = None;
+    let mut flagship_city_id: Option<String> = None;
+    let mut climate = ClimateProfile::WaterRich;
+    let mut health_agency: Option<String> = None;
+    let mut force = false;
+
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--id" => id = Some(args.next().ok_or_else(|| format!("--id requires a value\n\n{USAGE}"))?),
+            "--name" => name = Some(args.next().ok_or_else(|| format!("--name requires a value\n\n{USAGE}"))?),
+            "--short" => short_name = Some(args.next().ok_or_else(|| format!("--short requires a value\n\n{USAGE}"))?),
+            "--metro" => metro_name = Some(args.next().ok_or_else(|| format!("--metro requires a value\n\n{USAGE}"))?),
+            "--city" => flagship_city = Some(args.next().ok_or_else(|| format!("--city requires a value\n\n{USAGE}"))?),
+            "--city-id" => flagship_city_id = Some(args.next().ok_or_else(|| format!("--city-id requires a value\n\n{USAGE}"))?),
+            "--agency" => health_agency = Some(args.next().ok_or_else(|| format!("--agency requires a value\n\n{USAGE}"))?),
+            "--climate" => {
+                let raw = args.next().ok_or_else(|| format!("--climate requires a value\n\n{USAGE}"))?;
+                climate = match raw.as_str() {
+                    "water_rich" => ClimateProfile::WaterRich,
+                    "arid" => ClimateProfile::Arid,
+                    "mixed" => ClimateProfile::Mixed,
+                    other => {
+                        return Err(format!(
+                            "unknown --climate '{other}' (expected water_rich, arid, or mixed)\n\n{USAGE}"
+                        ))
+                    }
+                };
+            }
+            "--force" => force = true,
+            other => return Err(format!("unexpected argument for init: {other}\n\n{USAGE}")),
+        }
+    }
+
+    let id = id.ok_or_else(|| format!("init requires --id <state_id>\n\n{USAGE}"))?;
+    let name = name.ok_or_else(|| format!("init requires --name <State Name>\n\n{USAGE}"))?;
+    let short_name = short_name.unwrap_or_else(|| {
+        let letters: String = name.chars().filter(|c| c.is_ascii_alphabetic()).take(2).collect();
+        if letters.is_empty() {
+            "ST".into()
+        } else {
+            letters.to_ascii_uppercase()
+        }
+    });
+    let flagship_city = flagship_city.unwrap_or_else(|| format!("{name} Core City"));
+    let flagship_city_id = flagship_city_id.unwrap_or_else(|| slugify_id(&flagship_city));
+    let metro_name = metro_name.unwrap_or_else(|| format!("{flagship_city} Metro"));
+
+    Ok(Command::Init {
+        dir,
+        spec: InitSpec {
+            id,
+            name,
+            short_name,
+            metro_name,
+            flagship_city,
+            flagship_city_id,
+            climate,
+            health_agency,
+        },
+        force,
+    })
+}
+
+fn parse_args() -> Result<Command, String> {
+    let mut args = std::env::args().skip(1);
+    let Some(cmd) = args.next() else {
+        return Err(USAGE.into());
+    };
+    match cmd.as_str() {
+        "check" => Ok(Command::Check(parse_root_args(args)?)),
+        "report" => Ok(Command::Report(parse_root_args(args)?)),
+        "site" => Ok(Command::Site(parse_root_args(args)?)),
+        "verify" => Ok(Command::Verify(parse_root_args(args)?)),
+        "audit" => Ok(Command::Audit(parse_root_args(args)?)),
+        "init" => parse_init_args(args),
+        "-h" | "--help" => Err(USAGE.into()),
+        other => Err(format!("unknown command: {other}\n\n{USAGE}")),
+    }
+}
+
+fn load_profile(root: &Path) -> Result<Profile, String> {
+    let path = root.join("data").join("profile.toml");
+    if !path.is_file() {
+        return Ok(Profile::minnesota_default());
+    }
+    let text = std::fs::read_to_string(&path)
+        .map_err(|e| format!("cannot read {}: {e}", path.display()))?;
+    Profile::parse(&text).map_err(|e| format!("{}: {e}", path.display()))
 }
 
 fn find_root(explicit: Option<PathBuf>) -> PathBuf {
@@ -292,8 +390,343 @@ fn summary_line(card: &Scorecard, extra: &Option<ExtraData>) -> String {
     }
 }
 
+struct StatePack {
+    root: PathBuf,
+    profile: Profile,
+    card: Scorecard,
+    extra: Option<ExtraData>,
+}
+
+impl StatePack {
+    fn load(root: PathBuf) -> Result<Self, String> {
+        let profile = load_profile(&root)?;
+        let data = root.join("data").join("scorecard.toml");
+        let text = std::fs::read_to_string(&data)
+            .map_err(|e| format!("cannot read {}: {e}", data.display()))?;
+        let card = Scorecard::parse(&text).map_err(|e| format!("{}: {e}", data.display()))?;
+        let extra = load_extra(&root)?;
+        Ok(Self {
+            root,
+            profile,
+            card,
+            extra,
+        })
+    }
+
+    fn validate(&self) -> Vec<String> {
+        let mut problems = self.profile.check();
+        problems.extend(self.card.check_for(&self.profile));
+        if let Some(ex) = &self.extra {
+            problems.extend(ex.standards.check());
+            let mut seen_cities = HashSet::new();
+            for city in &ex.cities {
+                if !seen_cities.insert(city.id.as_str()) {
+                    problems.push(format!("city.{}: id used twice across data/cities", city.id));
+                }
+                problems.extend(city.check(&ex.standards));
+            }
+            if let Some(sp) = &ex.st_paul_upgrade_model {
+                problems.extend(sp.check(&ex.cities));
+            }
+            if let Some(fx) = &ex.fixes {
+                problems.extend(fx.check(&ex.standards, &ex.cities));
+                if let Some(gov) = &ex.governance {
+                    problems.extend(gov.check_for(
+                        &self.card,
+                        &ex.standards,
+                        &ex.cities,
+                        fx,
+                        &self.profile,
+                    ));
+                    if let Some(bp) = &ex.blueprint {
+                        problems.extend(bp.check(&ex.cities, gov));
+                    }
+                } else if ex.blueprint.is_some() {
+                    problems.push("blueprint: data/blueprint.toml requires data/governance.toml".into());
+                }
+                if let Some(reg) = &ex.regional {
+                    problems.extend(reg.check(&ex.cities, fx));
+                    if let Some(m) = &ex.interconnect_model {
+                        problems.extend(m.check(reg));
+                    }
+                    if let Some(em) = &ex.east_metro_model {
+                        problems.extend(em.check(reg));
+                    }
+                    if let Some(ne) = &ex.northeast_metro_model {
+                        problems.extend(ne.check(reg));
+                    }
+                    if let Some(jp) = &ex.joint_powers_model {
+                        problems.extend(jp.check(reg));
+                    }
+                } else {
+                    if ex.interconnect_model.is_some() {
+                        problems.push("interconnect_model: data/interconnect_model.toml requires data/regional.toml".into());
+                    }
+                    if ex.east_metro_model.is_some() {
+                        problems.push("east_metro_model: data/east_metro_model.toml requires data/regional.toml".into());
+                    }
+                    if ex.northeast_metro_model.is_some() {
+                        problems.push("northeast_metro_model: data/northeast_metro_model.toml requires data/regional.toml".into());
+                    }
+                    if ex.joint_powers_model.is_some() {
+                        problems.push("joint_powers_model: data/joint_powers_model.toml requires data/regional.toml".into());
+                    }
+                }
+            } else {
+                if ex.governance.is_some() {
+                    problems.push("governance: data/governance.toml requires data/fixes.toml".into());
+                }
+                if ex.regional.is_some() {
+                    problems.push("regional: data/regional.toml requires data/fixes.toml".into());
+                }
+            }
+        }
+        problems
+    }
+
+    fn check_docs(&self, fail_on_drift: bool) -> bool {
+        let docs = self.root.join("docs");
+        let mut ok = check_doc_sync(
+            &docs.join("SCORECARD.md"),
+            &report_for(&self.card, &self.profile),
+            fail_on_drift,
+        );
+        if let Some(ex) = &self.extra {
+            ok &= check_doc_sync(
+                &docs.join("STANDARDS.md"),
+                &standards_report_for(
+                    &ex.standards,
+                    &ex.cities,
+                    ex.st_paul_upgrade_model.as_ref(),
+                    &self.profile,
+                ),
+                fail_on_drift,
+            );
+            if let Some(fx) = &ex.fixes {
+                ok &= check_doc_sync(
+                    &docs.join("FIXES.md"),
+                    &fixes_report_for(fx, &ex.standards, &ex.cities, &self.profile),
+                    fail_on_drift,
+                );
+                if let Some(gov) = &ex.governance {
+                    ok &= check_doc_sync(
+                        &docs.join("GOVERNANCE.md"),
+                        &governance_report_for(
+                            gov,
+                            &self.card,
+                            &ex.standards,
+                            &ex.cities,
+                            fx,
+                            &self.profile,
+                        ),
+                        fail_on_drift,
+                    );
+                    if let Some(bp) = &ex.blueprint {
+                        let rollup = compute_rollup(
+                            ex.regional.as_ref(),
+                            ex.interconnect_model.as_ref(),
+                            ex.east_metro_model.as_ref(),
+                            ex.northeast_metro_model.as_ref(),
+                            ex.joint_powers_model.as_ref(),
+                            ex.st_paul_upgrade_model.as_ref(),
+                        );
+                        ok &= check_doc_sync(
+                            &docs.join("BLUEPRINT.md"),
+                            &blueprint_report(bp, &rollup, &ex.cities, gov),
+                            fail_on_drift,
+                        );
+                    }
+                }
+                if let Some(reg) = &ex.regional {
+                    ok &= check_doc_sync(
+                        &docs.join("REGIONAL.md"),
+                        &regional_report(
+                            reg,
+                            &ex.cities,
+                            fx,
+                            ex.interconnect_model.as_ref(),
+                            ex.east_metro_model.as_ref(),
+                            ex.northeast_metro_model.as_ref(),
+                            ex.joint_powers_model.as_ref(),
+                        ),
+                        fail_on_drift,
+                    );
+                }
+            }
+        }
+        ok
+    }
+
+    fn write_docs(&self) -> Result<(), String> {
+        let docs = self.root.join("docs");
+        std::fs::create_dir_all(&docs)
+            .map_err(|e| format!("cannot create {}: {e}", docs.display()))?;
+        let write_page = |name: &str, content: String| -> Result<(), String> {
+            let path = docs.join(name);
+            std::fs::write(&path, content)
+                .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+            println!("wrote {}", path.display());
+            Ok(())
+        };
+
+        write_page("SCORECARD.md", report_for(&self.card, &self.profile))?;
+        if let Some(ex) = &self.extra {
+            write_page(
+                "STANDARDS.md",
+                standards_report_for(
+                    &ex.standards,
+                    &ex.cities,
+                    ex.st_paul_upgrade_model.as_ref(),
+                    &self.profile,
+                ),
+            )?;
+            if let Some(fx) = &ex.fixes {
+                write_page(
+                    "FIXES.md",
+                    fixes_report_for(fx, &ex.standards, &ex.cities, &self.profile),
+                )?;
+                if let Some(gov) = &ex.governance {
+                    write_page(
+                        "GOVERNANCE.md",
+                        governance_report_for(
+                            gov,
+                            &self.card,
+                            &ex.standards,
+                            &ex.cities,
+                            fx,
+                            &self.profile,
+                        ),
+                    )?;
+                    if let Some(bp) = &ex.blueprint {
+                        let rollup = compute_rollup(
+                            ex.regional.as_ref(),
+                            ex.interconnect_model.as_ref(),
+                            ex.east_metro_model.as_ref(),
+                            ex.northeast_metro_model.as_ref(),
+                            ex.joint_powers_model.as_ref(),
+                            ex.st_paul_upgrade_model.as_ref(),
+                        );
+                        write_page("BLUEPRINT.md", blueprint_report(bp, &rollup, &ex.cities, gov))?;
+                    }
+                }
+                if let Some(reg) = &ex.regional {
+                    write_page(
+                        "REGIONAL.md",
+                        regional_report(
+                            reg,
+                            &ex.cities,
+                            fx,
+                            ex.interconnect_model.as_ref(),
+                            ex.east_metro_model.as_ref(),
+                            ex.northeast_metro_model.as_ref(),
+                            ex.joint_powers_model.as_ref(),
+                        ),
+                    )?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    fn build_site_bundle(&self, states: &[SiteStateLink]) -> Result<mnwater::site::SiteBundle, String> {
+        let Some(ex) = &self.extra else {
+            return Err(format!(
+                "{}: site requires data/standards.toml, data/cities/*.toml, data/fixes.toml and data/governance.toml",
+                self.profile.id
+            ));
+        };
+        let (Some(fx), Some(gov)) = (&ex.fixes, &ex.governance) else {
+            return Err(format!(
+                "{}: site requires data/fixes.toml and data/governance.toml",
+                self.profile.id
+            ));
+        };
+        Ok(build_site_with_states(
+            &self.card,
+            &ex.standards,
+            &ex.cities,
+            fx,
+            gov,
+            ex.regional.as_ref(),
+            ex.interconnect_model.as_ref(),
+            ex.east_metro_model.as_ref(),
+            ex.northeast_metro_model.as_ref(),
+            ex.joint_powers_model.as_ref(),
+            ex.st_paul_upgrade_model.as_ref(),
+            ex.blueprint.as_ref(),
+            &self.profile,
+            states,
+        ))
+    }
+
+    fn write_site(&self, site_dir: &Path, states: &[SiteStateLink]) -> Result<(), String> {
+        let bundle = self.build_site_bundle(states)?;
+        std::fs::create_dir_all(site_dir)
+            .map_err(|e| format!("cannot create {}: {e}", site_dir.display()))?;
+        for (name, content) in [
+            ("index.html", &bundle.index_html),
+            ("style.css", &bundle.style_css),
+            ("app.js", &bundle.app_js),
+        ] {
+            let path = site_dir.join(name);
+            std::fs::write(&path, content)
+                .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+            println!("wrote {}", path.display());
+        }
+        Ok(())
+    }
+
+    fn verify_site(&self, site_dir: &Path, states: &[SiteStateLink]) -> bool {
+        if !site_dir.join("index.html").is_file() {
+            return true;
+        }
+        let Ok(bundle) = self.build_site_bundle(states) else {
+            return true;
+        };
+        let mut ok = true;
+        for (name, expected) in [
+            ("index.html", &bundle.index_html),
+            ("style.css", &bundle.style_css),
+            ("app.js", &bundle.app_js),
+        ] {
+            let p = site_dir.join(name);
+            match report_is_current(&p, expected) {
+                Ok(true) => {}
+                Ok(false) => {
+                    eprintln!("problem: {} is out of date; run `cargo run -- site`", p.display());
+                    ok = false;
+                }
+                Err(e) => {
+                    eprintln!("cannot read {}: {e}", p.display());
+                    ok = false;
+                }
+            }
+        }
+        ok
+    }
+}
+
+fn discover_child_states(root: &Path) -> Result<Vec<StatePack>, String> {
+    let states_dir = root.join("states");
+    if !states_dir.is_dir() {
+        return Ok(Vec::new());
+    }
+    let mut dirs: Vec<PathBuf> = std::fs::read_dir(&states_dir)
+        .map_err(|e| format!("cannot read {}: {e}", states_dir.display()))?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.is_dir() && p.join("data").join("scorecard.toml").is_file())
+        .collect();
+    dirs.sort();
+    let mut packs = Vec::new();
+    for dir in dirs {
+        packs.push(StatePack::load(dir)?);
+    }
+    packs.sort_by(|a, b| a.profile.name.cmp(&b.profile.name));
+    Ok(packs)
+}
+
 fn main() -> ExitCode {
-    let (command, explicit_root) = match parse_args() {
+    let command = match parse_args() {
         Ok(parsed) => parsed,
         Err(msg) => {
             eprintln!("{msg}");
@@ -301,88 +734,69 @@ fn main() -> ExitCode {
         }
     };
 
-    let root = find_root(explicit_root);
-    let data = root.join("data").join("scorecard.toml");
-    let text = match std::fs::read_to_string(&data) {
-        Ok(text) => text,
-        Err(e) => {
-            eprintln!("cannot read {}: {e}", data.display());
-            return ExitCode::FAILURE;
+    if let Command::Init { dir, spec, force } = command {
+        match init_state(&dir, &spec, force) {
+            Ok(written) => {
+                println!(
+                    "initialized {} ({}) in {}:",
+                    spec.name,
+                    spec.climate.label(),
+                    dir.display()
+                );
+                for p in written {
+                    println!("  wrote {}", p.display());
+                }
+                println!(
+                    "next: run `cargo run -- check --root {}` and `cargo run -- audit --root {}`",
+                    dir.display(),
+                    dir.display()
+                );
+                return ExitCode::SUCCESS;
+            }
+            Err(e) => {
+                eprintln!("problem: {e}");
+                return ExitCode::FAILURE;
+            }
         }
-    };
-    let card = match Scorecard::parse(&text) {
-        Ok(card) => card,
-        Err(e) => {
-            eprintln!("{}: {e}", data.display());
-            return ExitCode::FAILURE;
-        }
-    };
-    let mut problems = card.check();
+    }
 
-    let extra = match load_extra(&root) {
-        Ok(loaded) => loaded,
+    let explicit_root = match &command {
+        Command::Check(r)
+        | Command::Report(r)
+        | Command::Site(r)
+        | Command::Verify(r)
+        | Command::Audit(r) => r.clone(),
+        Command::Init { .. } => unreachable!(),
+    };
+
+    let root = find_root(explicit_root);
+    let primary = match StatePack::load(root.clone()) {
+        Ok(pack) => pack,
         Err(e) => {
             eprintln!("{e}");
             return ExitCode::FAILURE;
         }
     };
-    if let Some(ex) = &extra {
-        problems.extend(ex.standards.check());
-        let mut seen_cities = HashSet::new();
-        for city in &ex.cities {
-            if !seen_cities.insert(city.id.as_str()) {
-                problems.push(format!("city.{}: id used twice across data/cities", city.id));
-            }
-            problems.extend(city.check(&ex.standards));
+    let children = match discover_child_states(&root) {
+        Ok(packs) => packs,
+        Err(e) => {
+            eprintln!("{e}");
+            return ExitCode::FAILURE;
         }
-        if let Some(sp) = &ex.st_paul_upgrade_model {
-            problems.extend(sp.check(&ex.cities));
+    };
+
+    let mut problems = primary.validate();
+    let mut seen_state_ids = HashSet::new();
+    seen_state_ids.insert(primary.profile.id.clone());
+    for child in &children {
+        if !seen_state_ids.insert(child.profile.id.clone()) {
+            problems.push(format!(
+                "states/{}: duplicate state id '{}'",
+                child.profile.id, child.profile.id
+            ));
         }
-        if let Some(fx) = &ex.fixes {
-            problems.extend(fx.check(&ex.standards, &ex.cities));
-            if let Some(gov) = &ex.governance {
-                problems.extend(gov.check(&card, &ex.standards, &ex.cities, fx));
-                if let Some(bp) = &ex.blueprint {
-                    problems.extend(bp.check(&ex.cities, gov));
-                }
-            } else if ex.blueprint.is_some() {
-                problems.push("blueprint: data/blueprint.toml requires data/governance.toml".into());
-            }
-            if let Some(reg) = &ex.regional {
-                problems.extend(reg.check(&ex.cities, fx));
-                if let Some(m) = &ex.interconnect_model {
-                    problems.extend(m.check(reg));
-                }
-                if let Some(em) = &ex.east_metro_model {
-                    problems.extend(em.check(reg));
-                }
-                if let Some(ne) = &ex.northeast_metro_model {
-                    problems.extend(ne.check(reg));
-                }
-                if let Some(jp) = &ex.joint_powers_model {
-                    problems.extend(jp.check(reg));
-                }
-            } else {
-                if ex.interconnect_model.is_some() {
-                    problems.push("interconnect_model: data/interconnect_model.toml requires data/regional.toml".into());
-                }
-                if ex.east_metro_model.is_some() {
-                    problems.push("east_metro_model: data/east_metro_model.toml requires data/regional.toml".into());
-                }
-                if ex.northeast_metro_model.is_some() {
-                    problems.push("northeast_metro_model: data/northeast_metro_model.toml requires data/regional.toml".into());
-                }
-                if ex.joint_powers_model.is_some() {
-                    problems.push("joint_powers_model: data/joint_powers_model.toml requires data/regional.toml".into());
-                }
-            }
-        } else {
-            if ex.governance.is_some() {
-                problems.push("governance: data/governance.toml requires data/fixes.toml".into());
-            }
-            if ex.regional.is_some() {
-                problems.push("regional: data/regional.toml requires data/fixes.toml".into());
-            }
+        for p in child.validate() {
+            problems.push(format!("[{}] {p}", child.profile.id));
         }
     }
 
@@ -393,256 +807,100 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
 
-    let docs = root.join("docs");
-    let page = docs.join("SCORECARD.md");
-    let std_page = docs.join("STANDARDS.md");
-    let fix_page = docs.join("FIXES.md");
-    let gov_page = docs.join("GOVERNANCE.md");
-    let reg_page = docs.join("REGIONAL.md");
-    let bp_page = docs.join("BLUEPRINT.md");
+    let child_profiles: Vec<&Profile> = children.iter().map(|c| &c.profile).collect();
+
     match command {
-        Command::Check => {
-            println!("{}", summary_line(&card, &extra));
-            check_doc_sync(&page, &report(&card), false);
-            if let Some(ex) = &extra {
-                check_doc_sync(
-                    &std_page,
-                    &standards_report(&ex.standards, &ex.cities, ex.st_paul_upgrade_model.as_ref()),
-                    false,
-                );
-                if let Some(fx) = &ex.fixes {
-                    check_doc_sync(&fix_page, &fixes_report(fx, &ex.standards, &ex.cities), false);
-                    if let Some(gov) = &ex.governance {
-                        check_doc_sync(&gov_page, &governance_report(gov, &card, &ex.standards, &ex.cities, fx), false);
-                        if let Some(bp) = &ex.blueprint {
-                            let rollup = compute_rollup(
-                                ex.regional.as_ref(),
-                                ex.interconnect_model.as_ref(),
-                                ex.east_metro_model.as_ref(),
-                                ex.northeast_metro_model.as_ref(),
-                                ex.joint_powers_model.as_ref(),
-                                ex.st_paul_upgrade_model.as_ref(),
-                            );
-                            check_doc_sync(&bp_page, &blueprint_report(bp, &rollup, &ex.cities, gov), false);
-                        }
-                    }
-                    if let Some(reg) = &ex.regional {
-                        check_doc_sync(
-                            &reg_page,
-                            &regional_report(
-                                reg,
-                                &ex.cities,
-                                fx,
-                                ex.interconnect_model.as_ref(),
-                                ex.east_metro_model.as_ref(),
-                                ex.northeast_metro_model.as_ref(),
-                                ex.joint_powers_model.as_ref(),
-                            ),
-                            false,
+        Command::Check(_) => {
+            println!("{}", summary_line(&primary.card, &primary.extra));
+            primary.check_docs(false);
+            for child in &children {
+                println!("[{}] {}", child.profile.id, summary_line(&child.card, &child.extra));
+                child.check_docs(false);
+            }
+        }
+        Command::Report(_) => {
+            println!("{}", summary_line(&primary.card, &primary.extra));
+            if let Err(e) = primary.write_docs() {
+                eprintln!("{e}");
+                return ExitCode::FAILURE;
+            }
+            for child in &children {
+                println!("[{}] {}", child.profile.id, summary_line(&child.card, &child.extra));
+                if let Err(e) = child.write_docs() {
+                    eprintln!("{e}");
+                    return ExitCode::FAILURE;
+                }
+            }
+        }
+        Command::Site(_) => {
+            let root_links = state_links_for(&primary.profile, &child_profiles, &primary.profile.id);
+            if let Err(e) = primary.write_site(&root.join("site"), &root_links) {
+                eprintln!("{e}");
+                return ExitCode::FAILURE;
+            }
+            println!("{}", summary_line(&primary.card, &primary.extra));
+            for child in &children {
+                let links = state_links_for(&primary.profile, &child_profiles, &child.profile.id);
+                let child_site_dir = root.join("site").join(&child.profile.id);
+                if let Err(e) = child.write_site(&child_site_dir, &links) {
+                    eprintln!("{e}");
+                    return ExitCode::FAILURE;
+                }
+                println!("[{}] {}", child.profile.id, summary_line(&child.card, &child.extra));
+            }
+        }
+        Command::Verify(_) => {
+            let mut ok = primary.check_docs(true);
+            let root_links = state_links_for(&primary.profile, &child_profiles, &primary.profile.id);
+            ok &= primary.verify_site(&root.join("site"), &root_links);
+            for child in &children {
+                ok &= child.check_docs(true);
+                let links = state_links_for(&primary.profile, &child_profiles, &child.profile.id);
+                let child_site_dir = root.join("site").join(&child.profile.id);
+                if root.join("site").join("index.html").is_file() {
+                    if !child_site_dir.join("index.html").is_file() {
+                        eprintln!(
+                            "problem: {} is missing; run `cargo run -- site`",
+                            child_site_dir.join("index.html").display()
                         );
-                    }
-                }
-            }
-        }
-        Command::Report => {
-            if let Err(e) = std::fs::create_dir_all(&docs) {
-                eprintln!("cannot create {}: {e}", docs.display());
-                return ExitCode::FAILURE;
-            }
-            if let Err(e) = std::fs::write(&page, report(&card)) {
-                eprintln!("cannot write {}: {e}", page.display());
-                return ExitCode::FAILURE;
-            }
-            println!("{}", summary_line(&card, &extra));
-            println!("wrote {}", page.display());
-            if let Some(ex) = &extra {
-                if let Err(e) = std::fs::write(
-                    &std_page,
-                    standards_report(&ex.standards, &ex.cities, ex.st_paul_upgrade_model.as_ref()),
-                ) {
-                    eprintln!("cannot write {}: {e}", std_page.display());
-                    return ExitCode::FAILURE;
-                }
-                println!("wrote {}", std_page.display());
-                if let Some(fx) = &ex.fixes {
-                    if let Err(e) = std::fs::write(&fix_page, fixes_report(fx, &ex.standards, &ex.cities)) {
-                        eprintln!("cannot write {}: {e}", fix_page.display());
-                        return ExitCode::FAILURE;
-                    }
-                    println!("wrote {}", fix_page.display());
-                    if let Some(gov) = &ex.governance {
-                        if let Err(e) = std::fs::write(&gov_page, governance_report(gov, &card, &ex.standards, &ex.cities, fx)) {
-                            eprintln!("cannot write {}: {e}", gov_page.display());
-                            return ExitCode::FAILURE;
-                        }
-                        println!("wrote {}", gov_page.display());
-                        if let Some(bp) = &ex.blueprint {
-                            let rollup = compute_rollup(
-                                ex.regional.as_ref(),
-                                ex.interconnect_model.as_ref(),
-                                ex.east_metro_model.as_ref(),
-                                ex.northeast_metro_model.as_ref(),
-                                ex.joint_powers_model.as_ref(),
-                                ex.st_paul_upgrade_model.as_ref(),
-                            );
-                            if let Err(e) = std::fs::write(&bp_page, blueprint_report(bp, &rollup, &ex.cities, gov)) {
-                                eprintln!("cannot write {}: {e}", bp_page.display());
-                                return ExitCode::FAILURE;
-                            }
-                            println!("wrote {}", bp_page.display());
-                        }
-                    }
-                    if let Some(reg) = &ex.regional {
-                        if let Err(e) = std::fs::write(
-                            &reg_page,
-                            regional_report(
-                                reg,
-                                &ex.cities,
-                                fx,
-                                ex.interconnect_model.as_ref(),
-                                ex.east_metro_model.as_ref(),
-                                ex.northeast_metro_model.as_ref(),
-                                ex.joint_powers_model.as_ref(),
-                            ),
-                        ) {
-                            eprintln!("cannot write {}: {e}", reg_page.display());
-                            return ExitCode::FAILURE;
-                        }
-                        println!("wrote {}", reg_page.display());
-                    }
-                }
-            }
-        }
-        Command::Site => {
-            let Some(ex) = &extra else {
-                eprintln!("site requires data/standards.toml, data/cities/*.toml, data/fixes.toml and data/governance.toml");
-                return ExitCode::FAILURE;
-            };
-            let (Some(fx), Some(gov)) = (&ex.fixes, &ex.governance) else {
-                eprintln!("site requires data/fixes.toml and data/governance.toml");
-                return ExitCode::FAILURE;
-            };
-            let bundle = build_site(
-                &card,
-                &ex.standards,
-                &ex.cities,
-                fx,
-                gov,
-                ex.regional.as_ref(),
-                ex.interconnect_model.as_ref(),
-                ex.east_metro_model.as_ref(),
-                ex.northeast_metro_model.as_ref(),
-                ex.joint_powers_model.as_ref(),
-                ex.st_paul_upgrade_model.as_ref(),
-                ex.blueprint.as_ref(),
-            );
-            let site_dir = root.join("site");
-            if let Err(e) = std::fs::create_dir_all(&site_dir) {
-                eprintln!("cannot create {}: {e}", site_dir.display());
-                return ExitCode::FAILURE;
-            }
-            for (name, content) in [
-                ("index.html", &bundle.index_html),
-                ("style.css", &bundle.style_css),
-                ("app.js", &bundle.app_js),
-            ] {
-                let path = site_dir.join(name);
-                if let Err(e) = std::fs::write(&path, content) {
-                    eprintln!("cannot write {}: {e}", path.display());
-                    return ExitCode::FAILURE;
-                }
-                println!("wrote {}", path.display());
-            }
-            println!("{}", summary_line(&card, &extra));
-        }
-        Command::Verify => {
-            let mut ok = check_doc_sync(&page, &report(&card), true);
-            if let Some(ex) = &extra {
-                ok &= check_doc_sync(
-                    &std_page,
-                    &standards_report(&ex.standards, &ex.cities, ex.st_paul_upgrade_model.as_ref()),
-                    true,
-                );
-                if let Some(fx) = &ex.fixes {
-                    ok &= check_doc_sync(&fix_page, &fixes_report(fx, &ex.standards, &ex.cities), true);
-                    if let Some(gov) = &ex.governance {
-                        ok &= check_doc_sync(&gov_page, &governance_report(gov, &card, &ex.standards, &ex.cities, fx), true);
-                        if let Some(bp) = &ex.blueprint {
-                            let rollup = compute_rollup(
-                                ex.regional.as_ref(),
-                                ex.interconnect_model.as_ref(),
-                                ex.east_metro_model.as_ref(),
-                                ex.northeast_metro_model.as_ref(),
-                                ex.joint_powers_model.as_ref(),
-                                ex.st_paul_upgrade_model.as_ref(),
-                            );
-                            ok &= check_doc_sync(&bp_page, &blueprint_report(bp, &rollup, &ex.cities, gov), true);
-                        }
-                        if let Some(reg) = &ex.regional {
-                            ok &= check_doc_sync(
-                                &reg_page,
-                                &regional_report(
-                                    reg,
-                                    &ex.cities,
-                                    fx,
-                                    ex.interconnect_model.as_ref(),
-                                    ex.east_metro_model.as_ref(),
-                                    ex.northeast_metro_model.as_ref(),
-                                    ex.joint_powers_model.as_ref(),
-                                ),
-                                true,
-                            );
-                        }
-                        let site_dir = root.join("site");
-                        if site_dir.join("index.html").is_file() {
-                            let bundle = build_site(
-                                &card,
-                                &ex.standards,
-                                &ex.cities,
-                                fx,
-                                gov,
-                                ex.regional.as_ref(),
-                                ex.interconnect_model.as_ref(),
-                                ex.east_metro_model.as_ref(),
-                                ex.northeast_metro_model.as_ref(),
-                                ex.joint_powers_model.as_ref(),
-                                ex.st_paul_upgrade_model.as_ref(),
-                                ex.blueprint.as_ref(),
-                            );
-                            for (name, expected) in [
-                                ("index.html", &bundle.index_html),
-                                ("style.css", &bundle.style_css),
-                                ("app.js", &bundle.app_js),
-                            ] {
-                                let p = site_dir.join(name);
-                                match report_is_current(&p, expected) {
-                                    Ok(true) => {}
-                                    Ok(false) => {
-                                        eprintln!("problem: {} is out of date; run `cargo run -- site`", p.display());
-                                        ok = false;
-                                    }
-                                    Err(e) => {
-                                        eprintln!("cannot read {}: {e}", p.display());
-                                        ok = false;
-                                    }
-                                }
-                            }
-                        }
+                        ok = false;
+                    } else {
+                        ok &= child.verify_site(&child_site_dir, &links);
                     }
                 }
             }
             if !ok {
                 return ExitCode::FAILURE;
             }
-            println!("{}, docs are up to date", summary_line(&card, &extra));
+            println!("{}, docs are up to date", summary_line(&primary.card, &primary.extra));
+            for child in &children {
+                println!(
+                    "[{}] {}, docs are up to date",
+                    child.profile.id,
+                    summary_line(&child.card, &child.extra)
+                );
+            }
         }
-        Command::Audit => {
-            let bubbles = card.audit();
-            println!("{} measures, {} weak spots:", card.metric.len(), bubbles.len());
+        Command::Audit(_) => {
+            let bubbles = primary.card.audit_for(&primary.profile);
+            println!("{} measures, {} weak spots:", primary.card.metric.len(), bubbles.len());
             for b in &bubbles {
                 println!("  - {}: {}", b.metric_id, b.detail);
             }
+            for child in &children {
+                let cb = child.card.audit_for(&child.profile);
+                println!(
+                    "\n[{}] {} measures, {} weak spots:",
+                    child.profile.id,
+                    child.card.metric.len(),
+                    cb.len()
+                );
+                for b in &cb {
+                    println!("  - {}: {}", b.metric_id, b.detail);
+                }
+            }
         }
+        Command::Init { .. } => unreachable!(),
     }
     ExitCode::SUCCESS
 }

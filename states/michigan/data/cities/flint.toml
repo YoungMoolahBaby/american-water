@@ -1,0 +1,19 @@
+id = "flint"
+name = "Flint"
+utility = "City of Flint Water Department (GLWA source)"
+pwsid = "MI0002310"
+population = 81000
+source_water = "Lake Huron (Great Lakes Water Authority wholesale)"
+year = 2025
+source = "https://www.michigan.gov/flintwater"
+note = "After switching back to GLWA Great Lakes water and replacing over 10,000 lead and galvanized service lines, Flint has met federal and Michigan's stricter 12 ppb Lead Action Level across consecutive monitoring rounds (3 ppb Jan–Jun 2025; 6 ppb Jul–Dec 2025)."
+
+[[reading]]
+standard = "lead"
+value = 6.0
+low = 3.0
+high = 6.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (Jul–Dec 2025; 3 ppb Jan–Jun 2025)"
+note = "Meets Michigan's 12 ppb 2025 Action Level under 1st/5th-liter sampling, though still above the 0 ppb EPA MCLG and Dutch 5 ppb standard."

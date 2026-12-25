@@ -65,6 +65,58 @@ code {
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
+.state-bar {
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.state-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.38rem;
+  padding-bottom: 0.38rem;
+  flex-wrap: wrap;
+}
+.state-bar-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.state-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.state-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.state-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.state-code {
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
 .header-inner {
   display: flex;
   align-items: baseline;

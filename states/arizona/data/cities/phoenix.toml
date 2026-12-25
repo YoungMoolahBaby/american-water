@@ -1,0 +1,36 @@
+id = "phoenix"
+name = "Phoenix"
+utility = "City of Phoenix Water Services"
+pwsid = "AZ0407025"
+population = 1700000
+source_water = "Salt/Verde rivers (SRP), Colorado River (CAP), and groundwater wells"
+year = 2024
+source = "https://www.phoenix.gov/waterservices/waterquality"
+note = "Phoenix's surface-plus-groundwater mix passes every EPA legal limit, but naturally occurring arsenic (7.0 ppb RAA, up to 8.5 ppb) and warm-water TTHMs (49 ppb LRAA, up to 68 ppb) sit well above health-based goals."
+
+[[reading]]
+standard = "arsenic"
+value = 7.0
+low = 0.0
+high = 8.5
+unit = "ppb"
+basis = "highest running annual average"
+note = "Passes EPA's 10 ppb legal limit, but fails EPA's 0 ppb health goal (MCLG)."
+
+[[reading]]
+standard = "lead"
+value = 3.0
+low = 0.0
+high = 41.8
+unit = "ppb"
+basis = "90th percentile (2 of 56 sites > 15 ppb)"
+note = "Passes the 15 ppb EPA Action Level (2.7–3.0 ppb 90th pct), though individual older taps reached 41.8 ppb."
+
+[[reading]]
+standard = "tthm"
+value = 49.0
+low = 4.0
+high = 68.0
+unit = "ppb"
+basis = "highest LRAA"
+note = "Passes the 80 ppb federal group MCL, though individual trihalomethanes carry health goals down to 0 ppb."

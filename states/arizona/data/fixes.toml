@@ -1,0 +1,149 @@
+# Arizona drinking water: treatment fixes, tradeoffs, and local project costs.
+#
+# Pre-populated with physics-based treatment, pipe, source, and home fixes.
+# Append real `[[project]]` anchors once cities are added under `data/cities/`.
+
+[[fix]]
+id = "lead_line_replacement"
+name = "Full lead service line replacement"
+scale = "pipe"
+addresses = ["lead"]
+cost_low = 10000
+cost_high = 15000
+cost_unit = "per service line"
+years_low = 5
+years_high = 10
+tradeoffs = "Permanently removes buried lead pipes, but does not remove indoor lead solder/brass fixtures and requires property-owner consent and street excavation."
+source = "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements"
+
+[[fix]]
+id = "corrosion_control"
+name = "Corrosion control treatment (orthophosphate / pH)"
+scale = "plant"
+addresses = ["lead", "copper"]
+cost_low = 1
+cost_high = 5
+cost_unit = "per person/yr (est.)"
+years_low = 1
+years_high = 2
+tradeoffs = "Coats pipes to reduce leaching quickly, but leaves lead pipes in the ground and adds phosphorus to wastewater."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "gac_filtration"
+name = "Granular Activated Carbon (GAC) plant"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "tthm", "haa5"]
+cost_low = 1000
+cost_high = 4500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "EPA Best Available Technology for PFAS and DBP precursors, but does not remove nitrate, arsenic, radium, or manganese; spent media requires reactivation or disposal."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "anion_ion_exchange"
+name = "Anion exchange treatment"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic"]
+cost_low = 1500
+cost_high = 3500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "Removes PFAS, nitrate, and arsenic in a compact footprint, but generates concentrated brine/resin waste requiring regulated disposal."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "radium_softening_hmo"
+name = "Radium removal (HMO media or cation softening)"
+scale = "plant"
+addresses = ["radium", "gross_alpha", "manganese"]
+cost_low = 1000
+cost_high = 3000
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Removes natural radium and alpha emitters from groundwater wells, but generates radioactive backwash residuals and (for salt softening) adds sodium/chloride."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "iron_manganese_biofiltration"
+name = "Oxidation and biological/gravity filtration"
+scale = "plant"
+addresses = ["manganese", "arsenic"]
+cost_low = 1500
+cost_high = 2500
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Removes iron, manganese, and co-precipitated arsenic without adding sodium, but does not remove PFAS, nitrate, or radium."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "centralized_ro"
+name = "Centralized Reverse Osmosis (RO) plant"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic", "radium", "gross_alpha", "manganese", "tthm", "haa5"]
+cost_low = 2500
+cost_high = 5000
+cost_unit = "per person capex (est.)"
+years_low = 4
+years_high = 7
+tradeoffs = "Broad-spectrum removal of nearly all dissolved contaminants, but energy-intensive and rejects 15–25% of inflow as concentrated brine that inland utilities must dispose of carefully."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "source_protection"
+name = "Watershed, recharge & source protection"
+scale = "source"
+addresses = ["nitrate"]
+cost_low = 50
+cost_high = 300
+cost_unit = "per person over 10 yrs (est.)"
+years_low = 5
+years_high = 15
+tradeoffs = "Cuts upstream pollution before treatment is needed, but takes years to decades to improve deep aquifers and requires multi-agency coordination."
+source = "https://www.epa.gov/sourcewaterprotection"
+
+[[fix]]
+id = "pou_reverse_osmosis"
+name = "Under-sink Reverse Osmosis (NSF/ANSI 58)"
+scale = "home"
+addresses = ["lead", "copper", "pfoa", "pfos", "pfhxs", "manganese", "arsenic", "radium", "gross_alpha", "nitrate", "tthm", "haa5"]
+cost_low = 300
+cost_high = 800
+cost_unit = "per home upfront (+$100–$200/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water."
+source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+
+[[fix]]
+id = "pou_nsf53_carbon"
+name = "Certified carbon filter (NSF/ANSI 53)"
+scale = "home"
+addresses = ["lead", "pfoa", "pfos", "pfhxs", "tthm", "haa5"]
+cost_low = 50
+cost_high = 250
+cost_unit = "per home upfront (+$60–$150/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule."
+source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+
+# --------------------------------------------------------- State project anchors
+# Add real capital projects here once matching cities exist in `data/cities/`:
+#
+# [[project]]
+# id = "example_pfas_plant"
+# city = "phoenix"
+# name = "Example PFAS Treatment Plant"
+# fixes = ["gac_filtration"]
+# cost_million_low = 50.0
+# cost_million_high = 65.0
+# target_year = 2028
+# status = "design"
+# funding = "DWSRF loan + local water rates"
+# source = "https://example.gov/water-project"

@@ -20,6 +20,10 @@ Blueprint and coupled McCarrons capacity balance sheet).
 
 ## How it works
 
+- `data/profile.toml` defines jurisdiction metadata (state name, metro, flagship
+  city, climate profile, and funding labels) so the same Rust engine powers
+  Minnesota at the root and any additional U.S. state pack under `states/<id>/`
+  (currently **Arizona** and **Michigan**, bootstrapped via `cargo run -- init`).
 - `data/scorecard.toml` holds the global `[[benchmark]]` registry and every
   statewide measure: a value, a low/high range, the year, a confidence and a
   source link.
@@ -47,21 +51,25 @@ Blueprint and coupled McCarrons capacity balance sheet).
 - `data/blueprint.toml` ties the 16-city tap data, all five CortenForge models,
   and direct Live WASM Sandbox scenarios into a validated 6-pillar, 10-year
   Twin Cities action plan (`docs/BLUEPRINT.md` and the **Blueprint** tab).
-- `cargo run -- report` checks, then writes `docs/SCORECARD.md`,
-  `docs/STANDARDS.md`, `docs/FIXES.md`, `docs/REGIONAL.md`,
-  `docs/GOVERNANCE.md`, and `docs/BLUEPRINT.md`.
-- `cargo run -- site` checks, then writes the 6-view static website (including
-  inline SVG model charts, Blueprint capacity balance sheet, and Live WASM
-  Sandbox) to `site/index.html`, `site/style.css`, and `site/app.js`.
-- `cargo run -- verify` checks the data and fails if generated docs or `site/`
-  files are out of date.
-- `cargo run -- audit` lists remaining weak spots in the data (unmeasured rows,
-  missing targets, low confidence, Wikipedia sources, missing benchmarks).
+- `cargo run -- init <dir> --id <id> --name "<Name>" [--climate arid|water_rich|mixed]`
+  bootstraps a brand-new state pack pre-populated with U.S. federal EPA
+  standards, global benchmarks, treatment technologies, and global governance peers.
+- `cargo run -- report` checks all states (root + `states/*/`), then writes
+  `docs/*.md` and `states/<id>/docs/*.md`.
+- `cargo run -- site` checks all states, then writes the unified multi-state
+  static website (Minnesota at `site/index.html`, plus `site/<id>/index.html`
+  with a top-bar state switcher, inline SVG model charts, Blueprint balance
+  sheet, and Live WASM Sandbox).
+- `cargo run -- verify` checks all states and fails if any generated docs or
+  `site/` files are out of date.
+- `cargo run -- audit` lists remaining weak spots across every state pack
+  (unmeasured rows, missing targets, low confidence, Wikipedia sources, missing
+  benchmarks).
 - `models/explorer_wasm` compiles all five model crates' exact physics and
   Goodhart Gate auditors into a ~112 KB zero-JS-toolchain WebAssembly binary
   (`site/explorer.wasm`) powering the interactive **Live Sandbox** tab in
   `site/index.html` (`<1 ms` per slider change, zero Rust↔JS drift).
-- `cargo test --workspace` runs all 65 tests (34 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm).
+- `cargo test --workspace` runs all 68 tests (37 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm).
 
 To change any figure, edit the TOML file and run `report` and `site`. Never
 edit `docs/*.md` or `site/*` by hand.

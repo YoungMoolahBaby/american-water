@@ -20,6 +20,11 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
 
 ## Layout
 
+- `data/profile.toml` + `src/profile.rs` + `src/template.rs`: state profile
+  schema and starter template generator (`mnwater init`) so Minnesota stays the
+  flagship root while sibling U.S. state packs live under `states/<id>/`
+  (`states/arizona/`, `states/michigan/`) and build into one unified site
+  (`site/` + `site/<id>/` with a state switcher).
 - `data/scorecard.toml`: `[[benchmark]]` global peer registry plus one
   `[[metric]]` per measure, with `[metric.benchmarks.<id>]` tables. Each
   reading has value, low, high, year, conf, source. A reading with no value
@@ -143,7 +148,7 @@ Global benchmarks tracked: Israel, Singapore, Netherlands, Denmark.
 
 ## Status
 
-All four foundation-up roadmap phases complete and verified (65 workspace tests passing: 34 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm):
+All four foundation-up roadmap phases plus the multi-state template engine are complete and verified (68 workspace tests passing: 37 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm):
 1. Statewide scorecard vs. Israel, Singapore, Netherlands, Denmark (`docs/SCORECARD.md`)
 2. Legal-bar vs. health-bar standards, St. Paul vs. global best-in-class, St. Paul (SPRWS) Goodhart-gated global-best-in-class upgrade model (`models/st_paul_upgrade` -> `data/st_paul_upgrade_model.toml`, View 2 of `site/index.html`), & 16-city Twin Cities tap checks (~1.46M people) (`docs/STANDARDS.md`)
 3. Fixes, tradeoffs, and 20 real Minnesota project cost anchors (`docs/FIXES.md`)

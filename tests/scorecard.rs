@@ -1,11 +1,12 @@
 use mnwater::blueprint::{blueprint_report, compute_rollup, Blueprint};
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
+use mnwater::profile::Profile;
 use mnwater::regional::{
     regional_report, EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel,
     Regional,
 };
-use mnwater::site::build_site;
+use mnwater::site::{build_site_with_states, state_links_for};
 use mnwater::standards::{
     concentration, standards_report, CityReport, CityStatus, GapKind, StPaulUpgradeModel, Standards,
 };
@@ -900,7 +901,25 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     let st_paul_upgrade = shipped_st_paul_upgrade_model();
     let blueprint = shipped_blueprint();
 
-    let bundle = build_site(
+    let root_profile = Profile::parse(
+        &std::fs::read_to_string(repo_root().join("data").join("profile.toml")).unwrap(),
+    )
+    .unwrap();
+    let mut child_profiles: Vec<Profile> = Vec::new();
+    let states_dir = repo_root().join("states");
+    if states_dir.is_dir() {
+        for entry in std::fs::read_dir(&states_dir).unwrap() {
+            let p = entry.unwrap().path().join("data").join("profile.toml");
+            if p.is_file() {
+                child_profiles.push(Profile::parse(&std::fs::read_to_string(p).unwrap()).unwrap());
+            }
+        }
+        child_profiles.sort_by(|a, b| a.name.cmp(&b.name));
+    }
+    let child_refs: Vec<&Profile> = child_profiles.iter().collect();
+    let links = state_links_for(&root_profile, &child_refs, &root_profile.id);
+
+    let bundle = build_site_with_states(
         &card,
         &standards,
         &cities,
@@ -913,6 +932,8 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
         Some(&joint_powers),
         Some(&st_paul_upgrade),
         Some(&blueprint),
+        &root_profile,
+        &links,
     );
     assert!(
         bundle.index_html.contains("cortenforge-st-paul-upgrade"),
@@ -992,4 +1013,269 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
             "site/{name} is out of date; run `cargo run -- site`"
         );
     }
+}
+
+#[test]
+fn shipped_profile_is_valid_and_validation_catches_bad_profiles() {
+    let text = std::fs::read_to_string(repo_root().join("data").join("profile.toml")).unwrap();
+    let profile = Profile::parse(&text).unwrap();
+    assert_eq!(profile.check(), Vec::<String>::new());
+    assert_eq!(profile.id, "minnesota");
+    assert!(profile.has_wasm_sandbox);
+
+    let bad = Profile::parse(
+        r#"
+id = "state"
+name = "   "
+short_name = ""
+metro_name = "Metro"
+flagship_city = "City"
+flagship_city_id = "Bad-City"
+health_agency = "   "
+"#,
+    )
+    .unwrap();
+    let problems = bad.check();
+    assert!(problems.iter().any(|p| p.contains("profile.id") && p.contains("reserved")));
+    assert!(problems.iter().any(|p| p.contains("profile.name")));
+    assert!(problems.iter().any(|p| p.contains("profile.short_name")));
+    assert!(problems.iter().any(|p| p.contains("profile.flagship_city_id")));
+    assert!(problems.iter().any(|p| p.contains("profile.health_agency")));
+}
+
+#[test]
+fn cli_init_bootstraps_arid_and_water_rich_states_with_zero_minnesota_leaks() {
+    let bin = env!("CARGO_BIN_EXE_mnwater");
+    let unique = format!(
+        "mnwater-init-test-{}",
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    );
+    let tmp = std::env::temp_dir().join(unique);
+    let az_dir = tmp.join("arizona");
+    let mi_dir = tmp.join("michigan");
+
+    let run = |args: &[&str]| Command::new(bin).args(args).output().unwrap();
+
+    // 1. Bootstrap Arizona (arid) and Michigan (water_rich)
+    let az_init = run(&[
+        "init",
+        az_dir.to_str().unwrap(),
+        "--id",
+        "arizona",
+        "--name",
+        "Arizona",
+        "--short",
+        "AZ",
+        "--metro",
+        "Phoenix Metro",
+        "--city",
+        "Phoenix",
+        "--climate",
+        "arid",
+        "--agency",
+        "Arizona Department of Environmental Quality (ADEQ)",
+    ]);
+    assert!(
+        az_init.status.success(),
+        "az init failed: {}",
+        String::from_utf8_lossy(&az_init.stderr)
+    );
+
+    // Refuses overwrite without --force, succeeds with --force
+    let az_dup = run(&[
+        "init",
+        az_dir.to_str().unwrap(),
+        "--id",
+        "arizona",
+        "--name",
+        "Arizona",
+    ]);
+    assert!(!az_dup.status.success());
+    let az_force = run(&[
+        "init",
+        az_dir.to_str().unwrap(),
+        "--id",
+        "arizona",
+        "--name",
+        "Arizona",
+        "--short",
+        "AZ",
+        "--metro",
+        "Phoenix Metro",
+        "--city",
+        "Phoenix",
+        "--climate",
+        "arid",
+        "--agency",
+        "Arizona Department of Environmental Quality (ADEQ)",
+        "--force",
+    ]);
+    assert!(az_force.status.success());
+
+    let mi_init = run(&[
+        "init",
+        mi_dir.to_str().unwrap(),
+        "--id",
+        "michigan",
+        "--name",
+        "Michigan",
+        "--short",
+        "MI",
+        "--metro",
+        "Detroit Metro",
+        "--city",
+        "Detroit",
+        "--climate",
+        "water_rich",
+        "--agency",
+        "Michigan Department of Environment, Great Lakes, and Energy (EGLE)",
+    ]);
+    assert!(
+        mi_init.status.success(),
+        "mi init failed: {}",
+        String::from_utf8_lossy(&mi_init.stderr)
+    );
+
+    // 2. Climate-specific targets: arid Arizona gets Israel 87% reuse + Singapore 141 L/day;
+    // water-rich Michigan leaves wastewater reuse untargeted and uses Denmark 97 L/day.
+    let az_card = Scorecard::parse(
+        &std::fs::read_to_string(az_dir.join("data").join("scorecard.toml")).unwrap(),
+    )
+    .unwrap();
+    let az_reuse = az_card.metric.iter().find(|m| m.id == "wastewater_reuse").unwrap();
+    assert_eq!(az_reuse.target.as_ref().map(|t| (t.from.as_str(), t.value)), Some(("israel", 87.0)));
+    let az_home = az_card.metric.iter().find(|m| m.id == "home_use").unwrap();
+    assert_eq!(az_home.target.as_ref().map(|t| (t.from.as_str(), t.value)), Some(("singapore", 141.0)));
+
+    let mi_card = Scorecard::parse(
+        &std::fs::read_to_string(mi_dir.join("data").join("scorecard.toml")).unwrap(),
+    )
+    .unwrap();
+    let mi_reuse = mi_card.metric.iter().find(|m| m.id == "wastewater_reuse").unwrap();
+    assert!(mi_reuse.target.is_none());
+    let mi_home = mi_card.metric.iter().find(|m| m.id == "home_use").unwrap();
+    assert_eq!(mi_home.target.as_ref().map(|t| (t.from.as_str(), t.value)), Some(("denmark", 97.0)));
+
+    // 3. Add a sample city tap report to Arizona to test city ordering, heatmap, and verification.
+    std::fs::write(
+        az_dir.join("data").join("cities").join("phoenix.toml"),
+        r#"id = "phoenix"
+name = "Phoenix"
+utility = "City of Phoenix Water Services"
+pwsid = "AZ0407025"
+population = 1700000
+source_water = "Salt/Verde rivers, Colorado River (CAP), and groundwater wells"
+year = 2025
+source = "https://www.phoenix.gov/waterservices/waterquality"
+
+[[reading]]
+standard = "arsenic"
+value = 5.4
+low = 1.0
+high = 8.2
+unit = "ppb"
+basis = "system average"
+"#,
+    )
+    .unwrap();
+
+    // 4. Full pipeline (`check`, `report`, `site`, `verify`, `audit`) must pass for both states.
+    for (label, dir, state_name, short_name, city_name) in [
+        ("arizona", &az_dir, "Arizona", "AZ", "Phoenix"),
+        ("michigan", &mi_dir, "Michigan", "MI", "Detroit"),
+    ] {
+        let dir_s = dir.to_str().unwrap();
+        for cmd in ["check", "report", "site", "verify", "audit"] {
+            let out = run(&[cmd, "--root", dir_s]);
+            assert!(
+                out.status.success(),
+                "{label} `{cmd}` failed:\nstdout: {}\nstderr: {}",
+                String::from_utf8_lossy(&out.stdout),
+                String::from_utf8_lossy(&out.stderr)
+            );
+        }
+
+        let sc_md = std::fs::read_to_string(dir.join("docs").join("SCORECARD.md")).unwrap();
+        let std_md = std::fs::read_to_string(dir.join("docs").join("STANDARDS.md")).unwrap();
+        let fix_md = std::fs::read_to_string(dir.join("docs").join("FIXES.md")).unwrap();
+        let gov_md = std::fs::read_to_string(dir.join("docs").join("GOVERNANCE.md")).unwrap();
+        let html = std::fs::read_to_string(dir.join("site").join("index.html")).unwrap();
+
+        assert!(sc_md.contains(&format!("# {state_name} water scorecard")));
+        assert!(std_md.contains(&format!("Legal bar ({short_name} city must meet)")));
+        assert!(fix_md.contains(&format!("# {state_name} drinking water: fixes, tradeoffs and costs")));
+        assert!(gov_md.contains(&format!("# {state_name} water: governance, funding and structural seams")));
+        assert!(html.contains(&format!("<div class=\"brand\">{state_name} Water</div>")));
+        assert!(html.contains(city_name) || label == "michigan");
+        assert!(!html.contains("view-blueprint"), "{label} should omit blueprint tab when absent");
+        assert!(!html.contains("view-sandbox"), "{label} should omit WASM sandbox tab when disabled");
+
+        for (fname, body) in [
+            ("SCORECARD.md", &sc_md),
+            ("STANDARDS.md", &std_md),
+            ("FIXES.md", &fix_md),
+            ("GOVERNANCE.md", &gov_md),
+            ("site/index.html", &html),
+        ] {
+            for leak in [
+                "Minnesota",
+                "St. Paul",
+                "Legacy Clean Water Fund",
+                "3M East Metro",
+            ] {
+                assert!(
+                    !body.contains(leak),
+                    "{label} {fname} leaked Minnesota-specific string '{leak}'"
+                );
+            }
+        }
+    }
+
+    let _ = std::fs::remove_dir_all(&tmp);
+}
+
+#[test]
+fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
+    let mn_html = std::fs::read_to_string(repo_root().join("site").join("index.html")).unwrap();
+    let az_html = std::fs::read_to_string(repo_root().join("site").join("arizona").join("index.html")).unwrap();
+    let mi_html = std::fs::read_to_string(repo_root().join("site").join("michigan").join("index.html")).unwrap();
+
+    // State switcher links resolve cleanly from root and from state subdirs
+    assert!(mn_html.contains("href=\"arizona/index.html\""));
+    assert!(mn_html.contains("href=\"michigan/index.html\""));
+    assert!(az_html.contains("href=\"../index.html\""));
+    assert!(az_html.contains("href=\"../michigan/index.html\""));
+    assert!(mi_html.contains("href=\"../index.html\""));
+    assert!(mi_html.contains("href=\"../arizona/index.html\""));
+
+    // State-specific facts rendered cleanly
+    assert!(mn_html.contains("6,582 separate public systems"));
+    assert!(!mn_html.contains("systems separate public systems"));
+    assert!(az_html.contains("Arizona Water"));
+    assert!(az_html.contains("Phoenix"));
+    assert!(az_html.contains("Tucson"));
+    assert!(az_html.contains("553 <span class=\"kpi-sub\">L/day at home</span>"));
+    assert!(!az_html.contains("$0M/yr"), "Arizona should say 'not yet cataloged', never $0M/yr");
+    assert!(!az_html.contains("systems separate public systems"));
+    assert!(!az_html.contains("Minnesota Water"));
+    assert!(mi_html.contains("Michigan Water"));
+    assert!(mi_html.contains("Detroit"));
+    assert!(mi_html.contains("Flint"));
+    assert!(mi_html.contains("Michigan LCR Action Level"));
+    assert!(mi_html.contains("PFNA (PFAS)"));
+    assert!(!mi_html.contains("$0M/yr"), "Michigan should say 'not yet cataloged', never $0M/yr");
+    assert!(!mi_html.contains("systems separate public systems"));
+
+    // CLI `verify` passes across root + all shipped states
+    let bin = env!("CARGO_BIN_EXE_mnwater");
+    let out = Command::new(bin).arg("verify").output().unwrap();
+    assert!(
+        out.status.success(),
+        "mnwater verify failed:\nstdout: {}\nstderr: {}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
 }

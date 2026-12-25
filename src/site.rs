@@ -1,11 +1,8 @@
-//! Pure-Rust static site generator for Minnesota Water.
+//! Pure-Rust static site generator for state water scorecards.
 //!
-//! Renders a four-view editorial data site directly from the validated TOML
-//! data structures (`Scorecard`, `Standards`, `CityReport`, `Fixes`, `Governance`):
-//!   1. Scorecard (overview + 18 statewide measures vs. global benchmarks)
-//!   2. Your Tap (7x14 verdict heatmap + unified per-city dossier & fix plan)
-//!   3. Fixes & Costs (per-resident project cost chart + filterable fix catalog)
-//!   4. Who Pays & Runs It ($845M/yr funding stack + agencies + structural seams)
+//! Renders an editorial data site directly from the validated TOML data
+//! structures (`Profile`, `Scorecard`, `Standards`, `CityReport`, `Fixes`,
+//! `Governance`, plus optional `Regional`, `Blueprint`, and CortenForge models).
 
 #![forbid(unsafe_code)]
 
@@ -17,6 +14,7 @@ use crate::governance::{
     format_millions_range, format_stream_amount, FundingCadence, FundingMechanism, FundingScope,
     Governance,
 };
+use crate::profile::{ClimateProfile, Profile};
 use crate::regional::{
     EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional,
 };
@@ -34,6 +32,59 @@ pub struct SiteBundle {
     pub index_html: String,
     pub style_css: String,
     pub app_js: String,
+}
+
+/// Entry in the multi-state switcher bar rendered when sibling state packs exist.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SiteStateLink {
+    pub id: String,
+    pub name: String,
+    pub short_name: String,
+    pub href: String,
+    pub active: bool,
+}
+
+/// Build relative state-switcher links for a unified multi-state site where the
+/// root state lives at `site/index.html` and each child state lives at `site/<id>/index.html`.
+pub fn state_links_for(
+    root_profile: &Profile,
+    child_profiles: &[&Profile],
+    active_id: &str,
+) -> Vec<SiteStateLink> {
+    if child_profiles.is_empty() {
+        return Vec::new();
+    }
+    let at_root = active_id == root_profile.id;
+    let mut links = Vec::with_capacity(1 + child_profiles.len());
+    links.push(SiteStateLink {
+        id: root_profile.id.clone(),
+        name: root_profile.name.clone(),
+        short_name: root_profile.short_name.clone(),
+        href: if at_root {
+            "index.html".into()
+        } else {
+            "../index.html".into()
+        },
+        active: at_root,
+    });
+    for child in child_profiles {
+        let is_active = active_id == child.id;
+        let href = if is_active {
+            "index.html".into()
+        } else if at_root {
+            format!("{}/index.html", child.id)
+        } else {
+            format!("../{}/index.html", child.id)
+        };
+        links.push(SiteStateLink {
+            id: child.id.clone(),
+            name: child.name.clone(),
+            short_name: child.short_name.clone(),
+            href,
+            active: is_active,
+        });
+    }
+    links
 }
 
 fn esc(s: &str) -> String {
@@ -151,13 +202,17 @@ fn reading_detail_card(place: &str, r: &Reading, unit: &str) -> String {
     out
 }
 
-fn city_order(cities: &[CityReport]) -> Vec<&CityReport> {
+fn city_order<'a>(cities: &'a [CityReport], profile: &Profile) -> Vec<&'a CityReport> {
     let mut ordered: Vec<&CityReport> = cities.iter().collect();
     ordered.sort_by(|a, b| {
-        let rank = |id: &str| match id {
-            "st_paul" => 0u8,
-            "minneapolis" => 1u8,
-            _ => 2u8,
+        let rank = |id: &str| {
+            if id == profile.flagship_city_id {
+                0usize
+            } else if let Some(pos) = profile.secondary_city_ids.iter().position(|s| s == id) {
+                pos + 1
+            } else {
+                profile.secondary_city_ids.len() + 1
+            }
         };
         rank(&a.id).cmp(&rank(&b.id)).then_with(|| a.name.cmp(&b.name))
     });
@@ -198,6 +253,7 @@ fn render_scorecard_section(
     fixes: &Fixes,
     cities: &[CityReport],
     governance: &Governance,
+    profile: &Profile,
 ) -> String {
     let count = |want: fn(&Status) -> bool| scorecard.metric.iter().filter(|m| want(&m.status())).count();
     let n_total = scorecard.metric.len();
@@ -206,14 +262,14 @@ fn render_scorecard_section(
     let n_unmeas = count(|s| matches!(s, Status::NotMeasured));
     let n_notarget = count(|s| matches!(s, Status::NoTarget));
 
-    let metric_val = |id: &str| -> String {
+    let metric_opt = |id: &str| -> Option<String> {
         scorecard
             .metric
             .iter()
             .find(|m| m.id == id)
-            .and_then(|m| m.minnesota.value.map(|v| with_unit(v, &m.unit)))
-            .unwrap_or_else(|| "—".into())
+            .and_then(|m| m.state.value.map(|v| with_unit(v, &m.unit)))
     };
+    let metric_val = |id: &str| -> String { metric_opt(id).unwrap_or_else(|| "—".into()) };
 
     let funding = governance.funding_summary(scorecard);
     let annual_need = funding
@@ -247,9 +303,9 @@ fn render_scorecard_section(
         }
     }
     let scale_ratio = if min_plant_per < f64::MAX && min_plant_per > 0.0 {
-        format!("{:.1}×", max_plant_per / min_plant_per)
+        Some(format!("{:.1}×", max_plant_per / min_plant_per))
     } else {
-        "—".into()
+        None
     };
 
     let benchmarks = scorecard.ordered_benchmarks();
@@ -263,8 +319,99 @@ fn render_scorecard_section(
     let mut out = String::new();
     out.push_str("<section id=\"view-scorecard\" class=\"view-panel\" data-view=\"scorecard\">\n");
 
-    // Executive strip: 4 dense reality cards
+    // Executive strip: 4 dense reality cards (adapting honestly to measured metrics & climate)
     let pct = |n: usize| -> f64 { (n as f64) * 100.0 / (n_total.max(1) as f64) };
+    let (gap_label, gap_big, gap_sub, gap_foot) = if let Some(lead) = metric_opt("lead_lines") {
+        let mut parts = Vec::new();
+        if let Some(pfas) = metric_opt("pfas") {
+            parts.push(format!("{} on PFAS-exceeding systems", esc(&pfas)));
+        }
+        if let Some(mn) = metric_opt("manganese_people") {
+            parts.push(format!("{} above infant manganese", esc(&mn)));
+        }
+        if let Some(wells) = metric_opt("private_well_people") {
+            parts.push(format!("{} on private wells", esc(&wells)));
+        }
+        let foot = if parts.is_empty() {
+            "Statewide PFAS and private-well counts not yet entered".into()
+        } else {
+            parts.join(" · ")
+        };
+        (
+            "The real gap: safe tap water",
+            esc(&lead.replace(" lines", "")),
+            "lead lines",
+            foot,
+        )
+    } else if profile.climate == ClimateProfile::Arid {
+        if let Some(home) = metric_opt("home_use") {
+            let home_target = scorecard
+                .metric
+                .iter()
+                .find(|m| m.id == "home_use")
+                .and_then(|m| m.target.as_ref())
+                .map(|t| format!("vs. {} ({})", with_unit(t.value, "L"), scorecard.benchmark_name_for(&t.from, profile)))
+                .unwrap_or_else(|| "per person per day".into());
+            (
+                "The real gap: arid demand &amp; supply",
+                esc(&home.replace(" L", "")),
+                "L/day at home",
+                format!(
+                    "{} · Colorado River &amp; groundwater pressure",
+                    esc(&home_target)
+                ),
+            )
+        } else {
+            (
+                "The real gap: safe tap & supply",
+                "—".into(),
+                "not yet measured",
+                "Add sourced statewide readings in data/scorecard.toml".into(),
+            )
+        }
+    } else {
+        (
+            "The real gap: safe tap water",
+            "—".into(),
+            "not yet measured",
+            "Add sourced statewide readings in data/scorecard.toml".into(),
+        )
+    };
+
+    let systems_count = metric_opt("water_systems")
+        .map(|s| s.replace(" systems", "").replace(" system", ""))
+        .unwrap_or_else(|| "—".into());
+    let gov_foot = match &scale_ratio {
+        Some(ratio) => format!(
+            "{} separate public systems — small metro cities pay up to <strong>{}</strong> more/resident",
+            esc(&systems_count),
+            esc(ratio)
+        ),
+        None => {
+            if let Some(ul) = &profile.utilities_label {
+                format!(
+                    "{} separate public systems (including {})",
+                    esc(&systems_count),
+                    esc(ul)
+                )
+            } else {
+                format!("{} separate public systems", esc(&systems_count))
+            }
+        }
+    };
+
+    let cap_foot = if funding.has_recurring_infra_grants {
+        format!(
+            "{} recurring grants → <strong>{}</strong> left on local bills &amp; debt",
+            esc(&grants_range),
+            esc(&ratepayer_range)
+        )
+    } else if funding.annual_need_million.is_some() {
+        "Recurring state grant &amp; SRF capacities not yet cataloged — see Who Pays &amp; Runs It".into()
+    } else {
+        "Add EPA 20-year DWINSA + CWNS need in data/scorecard.toml".into()
+    };
+
     let _ = write!(
         out,
         r#"<div class="kpi-grid">
@@ -280,19 +427,19 @@ fn render_scorecard_section(
     <div class="kpi-foot">{n_at} at level · {n_unmeas} not measured · {n_notarget} no target</div>
   </article>
   <article class="kpi-card">
-    <div class="kpi-label">The real gap: safe tap water</div>
-    <div class="kpi-big mono">{} <span class="kpi-sub">lead lines</span></div>
-    <div class="kpi-foot">{} on PFAS-exceeding systems · {} above infant manganese · {} on private wells</div>
+    <div class="kpi-label">{gap_label}</div>
+    <div class="kpi-big mono">{gap_big} <span class="kpi-sub">{gap_sub}</span></div>
+    <div class="kpi-foot">{gap_foot}</div>
   </article>
   <article class="kpi-card">
     <div class="kpi-label">Fragmented governance</div>
     <div class="kpi-big mono">{} <span class="kpi-sub">vs. 1 globally</span></div>
-    <div class="kpi-foot">{} separate public systems — small metro cities pay up to <strong>{}</strong> more/resident</div>
+    <div class="kpi-foot">{gov_foot}</div>
   </article>
   <article class="kpi-card">
     <div class="kpi-label">Pipe &amp; plant capital gap</div>
     <div class="kpi-big mono">{} <span class="kpi-sub">20-yr need</span></div>
-    <div class="kpi-foot">{} recurring grants → <strong>{}</strong> left on local bills &amp; debt</div>
+    <div class="kpi-foot">{cap_foot}</div>
   </article>
 </div>
 "#,
@@ -300,16 +447,8 @@ fn render_scorecard_section(
         pct(n_behind),
         pct(n_unmeas),
         pct(n_notarget),
-        esc(&metric_val("lead_lines").replace(" lines", "")),
-        esc(&metric_val("pfas")),
-        esc(&metric_val("manganese_people")),
-        esc(&metric_val("private_well_people")),
         esc(&metric_val("state_agencies")),
-        esc(&metric_val("water_systems")),
-        esc(&scale_ratio),
         esc(&annual_need),
-        esc(&grants_range),
-        esc(&ratepayer_range),
     );
 
     // Benchmarks context strip
@@ -361,9 +500,10 @@ fn render_scorecard_section(
     for theme in &themes {
         let _ = write!(
             out,
-            "<div class=\"theme-block\" data-theme-block=\"{}\">\n<h2 class=\"section-h2\">{}</h2>\n<div class=\"table-wrap\"><table class=\"data-table sc-table\">\n<thead><tr><th class=\"col-measure\">Measure</th><th class=\"num\">Minnesota</th>",
+            "<div class=\"theme-block\" data-theme-block=\"{}\">\n<h2 class=\"section-h2\">{}</h2>\n<div class=\"table-wrap\"><table class=\"data-table sc-table\">\n<thead><tr><th class=\"col-measure\">Measure</th><th class=\"num\">{}</th>",
             esc(theme),
-            esc(theme)
+            esc(theme),
+            esc(&profile.name),
         );
         for b in &benchmarks {
             let _ = write!(out, "<th class=\"num\">{}</th>", esc(&b.name));
@@ -389,7 +529,7 @@ fn render_scorecard_section(
                 search_blob.push(' ');
                 search_blob.push_str(n);
             }
-            if let Some(n) = &m.minnesota.note {
+            if let Some(n) = &m.state.note {
                 search_blob.push(' ');
                 search_blob.push_str(n);
             }
@@ -410,7 +550,7 @@ fn render_scorecard_section(
             let _ = write!(
                 out,
                 "<td class=\"num\">{}</td>",
-                reading_cell_html(Some(&m.minnesota), &m.unit, true)
+                reading_cell_html(Some(&m.state), &m.unit, true)
             );
             for b in &benchmarks {
                 let _ = write!(
@@ -443,7 +583,7 @@ fn render_scorecard_section(
                 );
             }
             out.push_str("<div class=\"proof-grid\">");
-            out.push_str(&reading_detail_card("Minnesota", &m.minnesota, &m.unit));
+            out.push_str(&reading_detail_card(&profile.name, &m.state, &m.unit));
             for b in &benchmarks {
                 if let Some(r) = m.benchmarks.get(&b.id) {
                     out.push_str(&reading_detail_card(&b.name, r, &m.unit));
@@ -700,8 +840,9 @@ fn render_tap_section(
     cities: &[CityReport],
     fixes: &Fixes,
     st_paul_upgrade: Option<&StPaulUpgradeModel>,
+    profile: &Profile,
 ) -> String {
-    let ordered_cities = city_order(cities);
+    let ordered_cities = city_order(cities, profile);
     let default_city_id = ordered_cities.first().map(|c| c.id.as_str()).unwrap_or("");
     let total_pop: u64 = ordered_cities.iter().map(|c| c.population).sum();
     let unregulated = standards
@@ -718,31 +859,41 @@ fn render_tap_section(
     let mut out = String::new();
     out.push_str("<section id=\"view-tap\" class=\"view-panel\" data-view=\"tap\" hidden>\n");
 
+    let unreg_verb = if unregulated == 1 { "has" } else { "have" };
+    let looser_verb = if looser == 1 { "has" } else { "have" };
     let _ = write!(
         out,
         r#"<div class="callout-bar">
   <div>
     <h2 class="callout-title">Legal compliance is not the same as health-based safety.</h2>
-    <p class="callout-sub"><strong>{}</strong> hazards tracked across <strong>{}</strong> St. Paul / East &amp; North Metro utilities (~{} people): <strong>{}</strong> have no legal limit at all, and <strong>{}</strong> have a legal limit looser than the health goal. Click any city or cell below to inspect tap readings and active fix plans.</p>
+    <p class="callout-sub"><strong>{}</strong> hazards tracked across <strong>{}</strong> {} utilities (~{} people): <strong>{}</strong> {unreg_verb} no legal limit at all, and <strong>{}</strong> {looser_verb} a legal limit looser than the health goal. Click any city or cell below to inspect tap readings and active fix plans.</p>
   </div>
 </div>
 "#,
         standards.standard.len(),
         ordered_cities.len(),
+        esc(profile.metro_tap_label()),
         esc(&number(total_pop as f64)),
         unregulated,
         looser
     );
 
     if !standards.global_benchmark.is_empty() {
-        out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">St. Paul Metro vs. Global Best-in-Class</h3><p class=\"card-desc\">Passing U.S. federal drinking-water rules still leaves the St. Paul area behind cold-climate global leaders. Click any row for the exact gap and source.</p></div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Dimension</th><th>St. Paul now</th><th>Metro worst</th><th>Global best-in-class</th></tr></thead><tbody>\n");
+        let _ = write!(
+            out,
+            "<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">{} vs. Global Best-in-Class</h3><p class=\"card-desc\">Passing U.S. federal drinking-water rules still leaves the {} area behind {}. Click any row for the exact gap and source.</p></div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Dimension</th><th>{} now</th><th>Metro worst</th><th>Global best-in-class</th></tr></thead><tbody>\n",
+            esc(&profile.metro_name),
+            esc(&profile.flagship_city),
+            esc(profile.climate.global_peer_phrase()),
+            esc(&profile.flagship_city),
+        );
         for gb in &standards.global_benchmark {
             let _ = writeln!(
                 out,
                 "<tr class=\"expand-row\" data-gb-row=\"{}\" tabindex=\"0\" aria-expanded=\"false\"><td><span class=\"chev\" aria-hidden=\"true\">&#9656;</span><strong>{}</strong></td><td class=\"mono small\">{}</td><td class=\"mono small txt-fail\">{}</td><td class=\"small\"><span class=\"pill pill-pass\">{}</span> <span class=\"mono\">{}</span></td></tr>",
                 esc(&gb.id),
                 esc(&gb.topic),
-                esc(&gb.st_paul_now),
+                esc(&gb.flagship_now),
                 esc(&gb.metro_worst),
                 esc(&gb.global_place),
                 esc(&gb.global_best),
@@ -762,13 +913,20 @@ fn render_tap_section(
         out.push_str(&render_st_paul_upgrade_block(sp));
     }
 
-    // Interactive Heatmap
-    let _ = writeln!(
-        out,
-        "<div class=\"card heatmap-card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Metro Tap-Water Matrix ({} Cities × {} Hazards)</h3><p class=\"card-desc\">Click any cell to open that city's full tap ledger and jump straight to that contaminant.</p></div>\n<div class=\"legend\">",
-        ordered_cities.len(),
-        standards.standard.len(),
-    );
+    if ordered_cities.is_empty() {
+        let _ = writeln!(
+            out,
+            "<div class=\"card\"><div class=\"card-head\"><div><h3 class=\"card-title\">No city tap-water reports added yet</h3><p class=\"card-desc\">Add Consumer Confidence Report (CCR) readings under <code>data/cities/&lt;city&gt;.toml</code> and re-run <code>cargo run -- site</code> to populate the metro tap-water heatmap and per-city gap plans for {}.</p></div></div></div>\n",
+            esc(&profile.name),
+        );
+    } else {
+        // Interactive Heatmap
+        let _ = writeln!(
+            out,
+            "<div class=\"card heatmap-card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Metro Tap-Water Matrix ({} Cities × {} Hazards)</h3><p class=\"card-desc\">Click any cell to open that city's full tap ledger and jump straight to that contaminant.</p></div>\n<div class=\"legend\">",
+            ordered_cities.len(),
+            standards.standard.len(),
+        );
     out.push_str("<span class=\"hm-badge hm-fail\">FAILS LEGAL</span>");
     out.push_str("<span class=\"hm-badge hm-unreg\">unreg &gt; health</span>");
     out.push_str("<span class=\"hm-badge hm-warn\">fails health</span>");
@@ -1064,9 +1222,15 @@ fn render_tap_section(
 
         out.push_str("</div>\n"); // end city-dossier
     }
+    } // end non-empty cities
 
-    // Collapsible All 14 Standards Reference Table
-    out.push_str("<details class=\"card ref-details\"><summary class=\"ref-summary\">Reference: All 14 Drinking-Water Standards (Legal Bar vs. Health Bar)</summary>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Contaminant</th><th>Legal Bar (MN city must meet)</th><th>Health Bar</th><th>Gap</th><th>Why it matters</th></tr></thead><tbody>\n");
+    // Collapsible All Standards Reference Table
+    let _ = write!(
+        out,
+        "<details class=\"card ref-details\"><summary class=\"ref-summary\">Reference: All {} Drinking-Water Standards (Legal Bar vs. Health Bar)</summary>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Contaminant</th><th>Legal Bar ({} city must meet)</th><th>Health Bar</th><th>Gap</th><th>Why it matters</th></tr></thead><tbody>\n",
+        standards.standard.len(),
+        esc(&profile.short_name),
+    );
     for s in &standards.standard {
         let legal = match &s.legal {
             None => "<span class=\"muted\">none (unregulated)</span>".into(),
@@ -2197,6 +2361,7 @@ fn render_fixes_section(
     east_metro_model: Option<&EastMetroModel>,
     northeast_metro_model: Option<&NortheastMetroModel>,
     joint_powers_model: Option<&JointPowersModel>,
+    profile: &Profile,
 ) -> String {
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
     let mut projects_ranked: Vec<(&crate::fixes::Project, &CityReport, f64, f64)> = fixes
@@ -2235,7 +2400,13 @@ fn render_fixes_section(
     }
 
     // Visual Economies-of-Scale Cost-per-Resident Bar Chart
-    out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h2 class=\"section-h2\" style=\"margin:0\">Real Minnesota Capital Costs per Resident</h2><p class=\"card-desc\">Small and mid-size groundwater cities pay far more per resident for single-hazard plants than St. Paul's regional system. Click any bar for funding and source details.</p></div></div>\n<div class=\"bar-chart\">\n");
+    if !projects_ranked.is_empty() {
+        let _ = write!(
+            out,
+            "<div class=\"card\">\n<div class=\"card-head\"><div><h2 class=\"section-h2\" style=\"margin:0\">Real {} Capital Costs per Resident</h2><p class=\"card-desc\">Small and mid-size groundwater cities pay far more per resident for single-hazard plants than {}'s regional system. Click any bar for funding and source details.</p></div></div>\n<div class=\"bar-chart\">\n",
+            esc(&profile.name),
+            esc(&profile.flagship_city),
+        );
     for (p, c, per_lo, per_hi) in &projects_ranked {
         let lo_pct = (per_lo / max_per * 100.0).clamp(1.2, 100.0);
         let hi_pct = (per_hi / max_per * 100.0).clamp(lo_pct, 100.0);
@@ -2289,7 +2460,8 @@ fn render_fixes_section(
             esc(&c.name)
         );
     }
-    out.push_str("</div></div>\n");
+        out.push_str("</div></div>\n");
+    }
 
     // Fix Catalog Filters
     let count_scale = |sc: FixScale| fixes.fix.iter().filter(|f| f.scale == sc).count();
@@ -2390,9 +2562,17 @@ fn render_governance_section(
     standards: &Standards,
     cities: &[CityReport],
     fixes: &Fixes,
+    profile: &Profile,
 ) -> String {
     let summary = gov.funding_summary(scorecard);
-    let need = summary.annual_need_million.unwrap_or(845.0).max(1.0);
+    let need_bn_label = scorecard
+        .metric
+        .iter()
+        .find(|m| m.id == "funding_need")
+        .and_then(|m| m.state.value)
+        .map(|b| format!("${}B", concentration(b)));
+    let need_opt = summary.annual_need_million;
+    let need = need_opt.unwrap_or(1.0).max(1.0);
     let grants_mid = (summary.recurring_infra_grants_low + summary.recurring_infra_grants_high) / 2.0;
     let loans_mid = (summary.recurring_infra_loans_low + summary.recurring_infra_loans_high) / 2.0;
     let rem_outside_srf_lo = (need - summary.recurring_infra_grants_high - summary.recurring_infra_loans_high).max(0.0);
@@ -2410,60 +2590,113 @@ fn render_governance_section(
     let mut out = String::new();
     out.push_str("<section id=\"view-governance\" class=\"view-panel\" data-view=\"governance\" hidden>\n");
 
-    // Section 1: Visual $845M/yr Capital Stack
+    let need_heading = match need_opt {
+        Some(n) => format!("${}M/yr Pipe &amp; Plant Need", esc(&number(n.round()))),
+        None => "20-Year Pipe &amp; Plant Need Not Yet Measured".into(),
+    };
+    let quarantine_need_tag = match &need_bn_label {
+        Some(bn) => format!("Kept separate · Does NOT count against {} pipes/plants", esc(bn)),
+        None => "Kept separate · Does NOT count against municipal pipes/plants".into(),
+    };
+
+    // Section 1: Visual Capital Stack
     let _ = write!(
         out,
         r#"<div class="card">
   <div class="card-head">
     <div>
-      <h2 class="section-h2" style="margin:0">Capital Funding Reality Check ({}/yr Pipe &amp; Plant Need)</h2>
+      <h2 class="section-h2" style="margin:0">Capital Funding Reality Check ({need_heading})</h2>
       <p class="card-desc">Three guardrails keep the math honest: <strong>1)</strong> watershed money never hides pipe/plant gaps, <strong>2)</strong> repayable loans are not grants, <strong>3)</strong> finite one-time pots are not permanent annual capacity.</p>
     </div>
   </div>
-  <div class="stack-wrap">
+"#
+    );
+    if need_opt.is_some() && (summary.has_recurring_infra_grants || summary.has_recurring_infra_loans) {
+        let _ = write!(
+            out,
+            r#"  <div class="stack-wrap">
     <div class="stack-bar" role="img" aria-label="Annual pipe and plant funding breakdown out of ${}M per year">
       <div class="sb-grant" style="width:{grant_pct:.1}%"><span>Grants {}</span></div>
       <div class="sb-loan" style="width:{loan_pct:.1}%"><span>SRF Loans {} (repaid)</span></div>
       <div class="sb-gap" style="width:{gap_pct:.1}%"><span>Unfunded by state grants/SRF: {}</span></div>
     </div>
     <div class="stack-legend">
-      <div><span class="dot dot-grant"></span><strong>Recurring grants (WIF + PSIG):</strong> {} — directly lowers local bills</div>
-      <div><span class="dot dot-loan"></span><strong>Sustainable PFA loans (DWSRF + CWSRF):</strong> {} — saves interest, but 100% repaid on water bills</div>
-      <div><span class="dot dot-gap"></span><strong>Total local ratepayer &amp; municipal debt burden:</strong> <strong>{}</strong> (only {} fits in sustainable PFA loans)</div>
+      <div><span class="dot dot-grant"></span><strong>{}:</strong> {} — directly lowers local bills</div>
+      <div><span class="dot dot-loan"></span><strong>{}:</strong> {} — saves interest, but 100% repaid on water bills</div>
+      <div><span class="dot dot-gap"></span><strong>Total local ratepayer &amp; municipal debt burden:</strong> <strong>{}</strong> (only {} fits in {})</div>
     </div>
   </div>
-  <div class="quarantine-grid">
+"#,
+            esc(&number(need.round())),
+            esc(&format_millions_range(summary.recurring_infra_grants_low, summary.recurring_infra_grants_high, "/yr")),
+            esc(&format_millions_range(summary.recurring_infra_loans_low, summary.recurring_infra_loans_high, "/yr")),
+            esc(&format_millions_range(rem_outside_srf_lo.round(), rem_outside_srf_hi.round(), "/yr")),
+            esc(profile.grants_label()),
+            esc(&format_millions_range(summary.recurring_infra_grants_low, summary.recurring_infra_grants_high, "/yr")),
+            esc(profile.loans_label()),
+            esc(&format_millions_range(summary.recurring_infra_loans_low, summary.recurring_infra_loans_high, "/yr")),
+            esc(&ratepayer_str),
+            esc(&format_millions_range(summary.recurring_infra_loans_low, summary.recurring_infra_loans_high, "/yr")),
+            esc(profile.loans_short_label()),
+        );
+    } else if let Some(n) = need_opt {
+        let _ = writeln!(
+            out,
+            "  <p class=\"small muted\" style=\"margin:0 0 0.85rem\">EPA 20-year pipe &amp; plant need averages <strong>${}M/yr</strong>. Recurring state grant and SRF loan capacities have not been cataloged yet in <code>data/governance.toml</code> — left blank rather than assumed $0.</p>",
+            esc(&number(n.round())),
+        );
+    } else {
+        out.push_str("  <p class=\"small muted\" style=\"margin:0 0 0.85rem\">Enter the EPA 20-year Drinking Water &amp; Clean Water Needs Survey figure under <code>funding_need</code> in <code>data/scorecard.toml</code> to unlock the annual funding stack chart.</p>\n");
+    }
+    let watershed_val_html = if summary.has_recurring_watershed {
+        esc(&format_millions_range(
+            summary.recurring_watershed_low,
+            summary.recurring_watershed_high,
+            "/yr",
+        ))
+    } else {
+        "Not yet cataloged".into()
+    };
+    let one_time_val_html = if summary.has_one_time_infra {
+        esc(&format_millions_range(
+            summary.one_time_infra_low,
+            summary.one_time_infra_high,
+            " total",
+        ))
+    } else {
+        "Not yet cataloged".into()
+    };
+    let _ = write!(
+        out,
+        r#"  <div class="quarantine-grid">
     <div class="quarantine-box">
-      <div class="q-tag">Kept separate · Does NOT count against $16.9B pipes/plants</div>
-      <div class="q-val mono">{}</div>
-      <div class="q-title">Recurring Watershed &amp; Source Protection (Legacy Clean Water Fund)</div>
-      <p class="small muted">Dedicated 3/8% sales tax split across 7 agencies for lakes, rivers, farm buffers &amp; monitoring — not municipal drinking-water treatment plants or lead lines.</p>
+      <div class="q-tag">{quarantine_need_tag}</div>
+      <div class="q-val mono">{watershed_val_html}</div>
+      <div class="q-title">{}</div>
+      <p class="small muted">{}</p>
     </div>
     <div class="quarantine-box">
       <div class="q-tag">Kept separate · Temporary or geography-restricted</div>
-      <div class="q-val mono">{}</div>
-      <div class="q-title">Finite One-Time Infrastructure Pots</div>
-      <p class="small muted">Lead Service Line Replacement ($527M committed vs. $1.5B need), 3M East Metro PFAS Settlement ($720M–$820M, East Metro only), and IIJA Emerging Contaminants ($40.4M–$65M).</p>
+      <div class="q-val mono">{one_time_val_html}</div>
+      <div class="q-title">{}</div>
+      <p class="small muted">{}</p>
     </div>
   </div>
 </div>
 "#,
-        esc(&format!("${}M", number(need.round()))),
-        esc(&number(need.round())),
-        esc(&format_millions_range(summary.recurring_infra_grants_low, summary.recurring_infra_grants_high, "/yr")),
-        esc(&format_millions_range(summary.recurring_infra_loans_low, summary.recurring_infra_loans_high, "/yr")),
-        esc(&format_millions_range(rem_outside_srf_lo.round(), rem_outside_srf_hi.round(), "/yr")),
-        esc(&format_millions_range(summary.recurring_infra_grants_low, summary.recurring_infra_grants_high, "/yr")),
-        esc(&format_millions_range(summary.recurring_infra_loans_low, summary.recurring_infra_loans_high, "/yr")),
-        esc(&ratepayer_str),
-        esc(&format_millions_range(summary.recurring_infra_loans_low, summary.recurring_infra_loans_high, "/yr")),
-        esc(&format_millions_range(summary.recurring_watershed_low, summary.recurring_watershed_high, "/yr")),
-        esc(&format_millions_range(summary.one_time_infra_low, summary.one_time_infra_high, " total")),
+        esc(profile.watershed_title()),
+        esc(profile.watershed_note()),
+        esc(profile.one_time_title()),
+        esc(profile.one_time_note()),
     );
 
-    // Section 2: 7 Structural Seams (High-signal action cards)
+    // Section 2: Structural Seams (High-signal action cards)
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
-    out.push_str("<div class=\"section-head\"><h2 class=\"section-h2\">Structural Seams (Where Water Problems Fall Through)</h2><p class=\"card-desc\">Every seam is anchored to real Minnesota cities, concrete statutory/funding levers, and global best-in-class comparisons.</p></div>\n<div class=\"seam-grid\">\n");
+    let _ = write!(
+        out,
+        "<div class=\"section-head\"><h2 class=\"section-h2\">Structural Seams (Where Water Problems Fall Through)</h2><p class=\"card-desc\">Every seam is anchored to real {} cities, concrete statutory/funding levers, and global best-in-class comparisons.</p></div>\n<div class=\"seam-grid\">\n",
+        esc(&profile.name),
+    );
     for (idx, sm) in gov.seam.iter().enumerate() {
         let _ = writeln!(
             out,
@@ -2479,9 +2712,10 @@ fn render_governance_section(
         out.push_str("</div>\n");
         let _ = write!(
             out,
-            "<div class=\"seam-row seam-drop\"><strong>What drops through:</strong> {}</div>\n<div class=\"seam-row seam-lever\"><strong>Concrete Minnesota lever:</strong> {}</div>\n<div class=\"seam-row seam-bench\"><strong>Global benchmark contrast:</strong> {}</div>\n",
+            "<div class=\"seam-row seam-drop\"><strong>What drops through:</strong> {}</div>\n<div class=\"seam-row seam-lever\"><strong>Concrete {} lever:</strong> {}</div>\n<div class=\"seam-row seam-bench\"><strong>Global benchmark contrast:</strong> {}</div>\n",
             esc(&sm.what_drops),
-            esc(&sm.minnesota_lever),
+            esc(&profile.name),
+            esc(&sm.state_lever),
             esc(&sm.benchmark_contrast),
         );
         out.push_str("<div class=\"seam-foot\"><div class=\"tag-list\">");
@@ -2518,14 +2752,34 @@ fn render_governance_section(
         *jur_counts.entry(b.jurisdiction.clone()).or_insert(0) += 1;
     }
 
-    out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h2 class=\"section-h2\" style=\"margin:0\">Who Owns What: Minnesota vs. Global Benchmarks</h2><p class=\"card-desc\">Compare split authority across Minnesota agencies and 965 community utilities against unified global water authorities.</p></div>\n<div class=\"jur-pills\">");
+    let systems_desc = profile.utilities_label.clone().unwrap_or_else(|| {
+        scorecard
+            .metric
+            .iter()
+            .find(|m| m.id == "water_systems")
+            .and_then(|m| m.state.value)
+            .map(|v| format!("{} public water systems", number(v)))
+            .unwrap_or_else(|| "local public water systems".into())
+    });
+
+    let _ = write!(
+        out,
+        "<div class=\"card\">\n<div class=\"card-head\"><div><h2 class=\"section-h2\" style=\"margin:0\">Who Owns What: {} vs. Global Benchmarks</h2><p class=\"card-desc\">Compare split authority across {} agencies and {} against unified global water authorities.</p></div>\n<div class=\"jur-pills\">",
+        esc(&profile.name),
+        esc(&profile.name),
+        esc(&systems_desc),
+    );
     for j in &jur_order {
         let cnt = jur_counts.get(j).copied().unwrap_or(0);
-        let cls = if j == "minnesota" { "pill-fail" } else { "pill-pass" };
+        let cls = if j == &profile.id || j == "state" {
+            "pill-fail"
+        } else {
+            "pill-pass"
+        };
         let _ = write!(
             out,
             "<span class=\"pill {cls}\">{}: <span class=\"mono\">{cnt}</span></span>",
-            esc(&scorecard.benchmark_name(j))
+            esc(&scorecard.benchmark_name_for(j, profile))
         );
     }
     out.push_str("</div></div>\n<div class=\"toolbar\" id=\"gov-body-toolbar\"><div class=\"filter-group\">");
@@ -2540,17 +2794,17 @@ fn render_governance_section(
             out,
             "<button class=\"chip\" data-gov-jur=\"{}\">{} <span class=\"mono\">{cnt}</span></button>",
             esc(j),
-            esc(&scorecard.benchmark_name(j))
+            esc(&scorecard.benchmark_name_for(j, profile))
         );
     }
     out.push_str("</div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Jurisdiction</th><th>Body</th><th>Role</th><th>Legally owns</th><th>Cannot do / seam</th></tr></thead><tbody>\n");
     for b in &gov.body {
-        let j_pill = if b.is_minnesota() { "pill-neutral" } else { "pill-pass" };
+        let j_pill = if b.is_state(profile) { "pill-neutral" } else { "pill-pass" };
         let _ = writeln!(
             out,
             "<tr data-gov-body-row data-jur=\"{}\"><td><span class=\"pill {j_pill}\">{}</span></td><td><strong>{}</strong><div class=\"small\">{}</div></td><td><span class=\"mono small\">{}</span></td><td class=\"small\">{}</td><td class=\"small\">{}</td></tr>",
             esc(&b.jurisdiction),
-            esc(&scorecard.benchmark_name(&b.jurisdiction)),
+            esc(&scorecard.benchmark_name_for(&b.jurisdiction, profile)),
             esc(&b.name),
             source_pill(&b.source),
             esc(b.role.label()),
@@ -2910,6 +3164,74 @@ pub fn build_site(
     st_paul_upgrade_model: Option<&StPaulUpgradeModel>,
     blueprint: Option<&Blueprint>,
 ) -> SiteBundle {
+    build_site_for(
+        scorecard,
+        standards,
+        cities,
+        fixes,
+        governance,
+        regional,
+        interconnect_model,
+        east_metro_model,
+        northeast_metro_model,
+        joint_powers_model,
+        st_paul_upgrade_model,
+        blueprint,
+        &Profile::minnesota_default(),
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn build_site_for(
+    scorecard: &Scorecard,
+    standards: &Standards,
+    cities: &[CityReport],
+    fixes: &Fixes,
+    governance: &Governance,
+    regional: Option<&Regional>,
+    interconnect_model: Option<&InterconnectModel>,
+    east_metro_model: Option<&EastMetroModel>,
+    northeast_metro_model: Option<&NortheastMetroModel>,
+    joint_powers_model: Option<&JointPowersModel>,
+    st_paul_upgrade_model: Option<&StPaulUpgradeModel>,
+    blueprint: Option<&Blueprint>,
+    profile: &Profile,
+) -> SiteBundle {
+    build_site_with_states(
+        scorecard,
+        standards,
+        cities,
+        fixes,
+        governance,
+        regional,
+        interconnect_model,
+        east_metro_model,
+        northeast_metro_model,
+        joint_powers_model,
+        st_paul_upgrade_model,
+        blueprint,
+        profile,
+        &[],
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn build_site_with_states(
+    scorecard: &Scorecard,
+    standards: &Standards,
+    cities: &[CityReport],
+    fixes: &Fixes,
+    governance: &Governance,
+    regional: Option<&Regional>,
+    interconnect_model: Option<&InterconnectModel>,
+    east_metro_model: Option<&EastMetroModel>,
+    northeast_metro_model: Option<&NortheastMetroModel>,
+    joint_powers_model: Option<&JointPowersModel>,
+    st_paul_upgrade_model: Option<&StPaulUpgradeModel>,
+    blueprint: Option<&Blueprint>,
+    profile: &Profile,
+    states: &[SiteStateLink],
+) -> SiteBundle {
     let mut html = String::new();
     let _ = write!(
         html,
@@ -2918,17 +3240,40 @@ pub fn build_site(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Minnesota Water — St. Paul Metro &amp; Statewide Global Benchmark Scorecard</title>
-  <meta name="description" content="Sourced, zero-drift scorecard of Minnesota and St. Paul metro drinking water against global best-in-class benchmarks, health standards, project costs, and governance.">
+  <title>{}</title>
+  <meta name="description" content="{}">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
+"#,
+        esc(&profile.site_title()),
+        esc(&profile.site_description()),
+    );
+    if states.len() > 1 {
+        html.push_str(
+            "    <div class=\"state-bar\">\n      <div class=\"container state-bar-inner\">\n        <span class=\"state-bar-label\">States</span>\n        <nav class=\"state-switcher\" aria-label=\"Switch state\">\n",
+        );
+        for st in states {
+            let active_cls = if st.active { " active" } else { "" };
+            let aria_cur = if st.active { " aria-current=\"page\"" } else { "" };
+            let _ = writeln!(
+                html,
+                "          <a class=\"state-pill{active_cls}\" href=\"{}\"{aria_cur}><span class=\"mono state-code\">{}</span> {}</a>",
+                esc(&st.href),
+                esc(&st.short_name),
+                esc(&st.name),
+            );
+        }
+        html.push_str("        </nav>\n      </div>\n    </div>\n");
+    }
+    let _ = write!(
+        html,
+        r#"    <div class="container header-inner">
       <div>
-        <div class="brand">Minnesota Water</div>
-        <div class="tagline">St. Paul Metro &amp; Statewide Scorecard — Measuring the Gap to Global Best-in-Class</div>
+        <div class="brand">{} Water</div>
+        <div class="tagline">{}</div>
       </div>
       <div class="meta-pills mono">
         <span>{} measures</span>
@@ -2944,14 +3289,9 @@ pub fn build_site(
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">{} cities</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">{}</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">{} seams</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="blueprint">Blueprint <span class="tab-count mono">10-yr</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="sandbox">Live Sandbox <span class="tab-count mono">WASM</span></button>
-      </div>
-    </nav>
-  </header>
-
-  <main class="container main-content">
 "#,
+        esc(&profile.name),
+        esc(&profile.tagline()),
         scorecard.metric.len(),
         cities.len(),
         standards.standard.len(),
@@ -2962,9 +3302,27 @@ pub fn build_site(
         fixes.fix.len(),
         governance.seam.len(),
     );
+    if blueprint.is_some() {
+        html.push_str(
+            "        <button type=\"button\" class=\"nav-tab\" role=\"tab\" aria-selected=\"false\" data-nav=\"blueprint\">Blueprint <span class=\"tab-count mono\">10-yr</span></button>\n",
+        );
+    }
+    if profile.has_wasm_sandbox {
+        html.push_str(
+            "        <button type=\"button\" class=\"nav-tab\" role=\"tab\" aria-selected=\"false\" data-nav=\"sandbox\">Live Sandbox <span class=\"tab-count mono\">WASM</span></button>\n",
+        );
+    }
+    html.push_str(
+        r#"      </div>
+    </nav>
+  </header>
 
-    html.push_str(&render_scorecard_section(scorecard, fixes, cities, governance));
-    html.push_str(&render_tap_section(standards, cities, fixes, st_paul_upgrade_model));
+  <main class="container main-content">
+"#,
+    );
+
+    html.push_str(&render_scorecard_section(scorecard, fixes, cities, governance, profile));
+    html.push_str(&render_tap_section(standards, cities, fixes, st_paul_upgrade_model, profile));
     html.push_str(&render_fixes_section(
         fixes,
         standards,
@@ -2974,8 +3332,9 @@ pub fn build_site(
         east_metro_model,
         northeast_metro_model,
         joint_powers_model,
+        profile,
     ));
-    html.push_str(&render_governance_section(governance, scorecard, standards, cities, fixes));
+    html.push_str(&render_governance_section(governance, scorecard, standards, cities, fixes, profile));
     if let Some(bp) = blueprint {
         let rollup = compute_rollup(
             regional,
@@ -2987,20 +3346,28 @@ pub fn build_site(
         );
         html.push_str(&render_blueprint_section(bp, &rollup, cities, governance));
     }
-    html.push_str(&render_sandbox_section());
+    if profile.has_wasm_sandbox {
+        html.push_str(&render_sandbox_section());
+    }
 
-    html.push_str(
+    let footer_sources = if profile.has_wasm_sandbox {
+        "Generated directly from validated TOML files (<code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>, plus verified CortenForge model snapshots &amp; <code>site/explorer.wasm</code>) via <code>cargo run -- site</code>."
+    } else {
+        "Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/governance.toml</code>) via <code>cargo run -- site</code>."
+    };
+    let _ = write!(
+        html,
         r#"  </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Generated directly from validated TOML files (<code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>, plus verified CortenForge model snapshots &amp; <code>site/explorer.wasm</code>) via <code>cargo run -- site</code>.</div>
+      <div>{footer_sources}</div>
       <div class="muted">Every number carries a range, year, confidence level, and primary source link. Gaps are left unmeasured rather than guessed.</div>
     </div>
   </footer>
 </body>
 </html>
-"#,
+"#
     );
 
     SiteBundle {
@@ -3076,6 +3443,58 @@ code {
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
+}
+.state-bar {
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.state-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.38rem;
+  padding-bottom: 0.38rem;
+  flex-wrap: wrap;
+}
+.state-bar-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.state-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.state-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.state-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.state-code {
+  font-size: 0.72rem;
+  opacity: 0.8;
 }
 .header-inner {
   display: flex;
@@ -3908,9 +4327,9 @@ code {
 const SITE_JS: &str = r##"(function () {
   "use strict";
 
-  const views = ["scorecard", "tap", "fixes", "governance", "blueprint", "sandbox"];
   const navTabs = Array.from(document.querySelectorAll("[data-nav]"));
   const panels = Array.from(document.querySelectorAll("[data-view]"));
+  const views = panels.map((p) => p.dataset.view);
 
   function showView(name, pushHash) {
     const target = views.includes(name) ? name : "scorecard";
@@ -4484,7 +4903,9 @@ const SITE_JS: &str = r##"(function () {
     }
   }
 
-  initWasmSandbox();
+  if (document.getElementById("view-sandbox")) {
+    initWasmSandbox();
+  }
   routeFromHash();
 })();
 "##;
