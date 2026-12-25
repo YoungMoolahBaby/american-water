@@ -23,7 +23,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
 
-## Phoenix Metro vs. global best-in-class
+## Phoenix, Tucson, Mesa, Gilbert & Tempe vs. global best-in-class
 
 | Dimension | Phoenix now | Metro worst | Global best-in-class | Why it matters |
 |---|---|---|---|---|
@@ -34,20 +34,62 @@ Passing every federal drinking water test does not mean water meets health-based
 
 `FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
 
-| Contaminant | Phoenix | Tucson |
-|---|---|---|
-| Lead | **fails health** | **fails health** |
-| Copper | — | — |
-| PFOA (PFAS) | — | — |
-| PFOS (PFAS) | — | — |
-| PFHxS (PFAS) | — | — |
-| Arsenic | **fails health** | **fails health** |
-| Nitrate (as N) | — | — |
-| Manganese | — | — |
-| Combined Radium (226 + 228) | — | — |
-| Gross Alpha Particle Activity | — | — |
-| Total Trihalomethanes (TTHM) | legal (group) | — |
-| Haloacetic Acids (HAA5) | — | — |
+| Contaminant | Gilbert | Mesa | Phoenix | Tempe | Tucson |
+|---|---|---|---|---|---|
+| Lead | ok | **fails health** | **fails health** | **fails health** | **fails health** |
+| Copper | — | — | — | — | — |
+| PFOA (PFAS) | **FAILS LEGAL** | — | — | **FAILS LEGAL** | — |
+| PFOS (PFAS) | **FAILS LEGAL** | — | — | **FAILS LEGAL** | — |
+| PFHxS (PFAS) | — | ok | — | **FAILS LEGAL** | — |
+| Arsenic | — | — | **fails health** | — | **fails health** |
+| Nitrate (as N) | — | — | — | — | — |
+| Manganese | — | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — | — |
+| Gross Alpha Particle Activity | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | legal (group) | — | — |
+| Haloacetic Acids (HAA5) | — | — | — | — | — |
+
+## Gilbert (Town of Gilbert Water Services, 2025)
+
+PWSID `AZ0407092` · ~247,600 people · Surface water & groundwater (Salt River Project, Central Arizona Project & East Valley wells). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Fast-growing East Valley suburb (248k residents). Tap lead is 0.0 ppb (2025) with 0 SDWIS health violations since 2020, but EPA UCMR 5 entry-point samples hit 9.8 ppt PFOS (2.45x EPA's 4 ppt MCL) and 6.5 ppt PFOA (1.6x EPA's 4 ppt MCL) plus 18.1 ppt PFBS through May 2024.
+
+**Summary:** 2 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | 6.5 ppt, EPA UCMR 5 peak entry-point sample (through May 2024) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFOS (PFAS) | 9.8 ppt, EPA UCMR 5 peak entry-point sample (through May 2024) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.0 mg/L (non-detect 90th percentile) in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: 6.5 ppt PFOA peak in EPA UCMR 5 — exceeds EPA's 4 ppt MCL (effective 2029).
+- **PFOS (PFAS)**: 9.8 ppt PFOS peak in EPA UCMR 5 — 2.45x EPA's 4 ppt MCL (combined PFOA+PFOS reaches 16.3 ppt, 8.1x Denmark's 2 ppt legal cap; 18.1 ppt PFBS also detected).
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits through May 2024.
+
+## Mesa (City of Mesa Water Resources, 2025)
+
+PWSID `AZ0407095` · ~466,000 people · Surface water & groundwater (Salt/Verde Rivers, Central Arizona Project Colorado River & East Valley wells). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AZ0407095/JSON)
+
+Arizona's third-largest municipal utility (466k residents in the East Valley). EPA SDWIS records 0 health-based violations since 2020, while 90th-percentile tap lead reached 5.01 ppb in 2024 (just over Netherlands' 5 ppb cap, up from 3.9 ppb in 2021) and EPA UCMR 5 detected 9.3 ppt PFHxS (just under EPA's 10 ppt MCL and 4.6x Denmark's 2 ppt legal cap) plus 15.2 ppt PFBS through Oct 2025.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 5.01 ppb, 90th percentile (EPA SDWIS LCR, period ending 2024-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | 9.3 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2025) | 10 ppt | 10 ppt | passes both |
+
+### City notes
+- **Lead**: 0.00501 mg/L (5.01 ppb) 90th-percentile tap lead in EPA SDWIS (up from 3.9 ppb in 2021); meets EPA's 15 ppb Action Level but edges above Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Oct 2025 (15.2 ppt PFBS also detected).
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits through Oct 2025.
+- **PFHxS (PFAS)**: 9.3 ppt PFHxS peak in EPA UCMR 5 — just below EPA's 10 ppt MCL, but 4.65x Denmark's 2 ppt sum-of-4-PFAS legal cap.
 
 ## Phoenix (City of Phoenix Water Services, 2024)
 
@@ -67,6 +109,27 @@ Phoenix's surface-plus-groundwater mix passes every EPA legal limit, but natural
 - **Arsenic**: Passes EPA's 10 ppb legal limit, but fails EPA's 0 ppb health goal (MCLG).
 - **Lead**: Passes the 15 ppb EPA Action Level (2.7–3.0 ppb 90th pct), though individual older taps reached 41.8 ppb.
 - **Total Trihalomethanes (TTHM)**: Passes the 80 ppb federal group MCL, though individual trihalomethanes carry health goals down to 0 ppb.
+
+## Tempe (City of Tempe Municipal Utilities, 2025)
+
+PWSID `AZ0407100` · ~165,000 people · Surface water & groundwater (Salt/Verde Rivers, CAP Colorado River & urban valley wells). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Phoenix-metro inner suburb (165k residents) and one of Arizona's sharpest urban PFAS hotspots: EPA UCMR 5 entry-point samples hit 70.5 ppt PFHxS (7x EPA's 10 ppt MCL), 55.8 ppt PFOS (14x EPA's 4 ppt MCL), and 38.7 ppt PFOA (9.7x EPA's 4 ppt MCL) through Jan 2025. Tap lead is 4.4 ppb (2024) with 0 SDWIS health violations since 2020.
+
+**Summary:** 3 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 4.4 ppb, 90th percentile (EPA SDWIS LCR, period ending 2024-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | 38.7 ppt, EPA UCMR 5 peak entry-point sample (through Jan 2025) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFOS (PFAS) | 55.8 ppt, EPA UCMR 5 peak entry-point sample (through Jan 2025) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 70.5 ppt, EPA UCMR 5 peak entry-point sample (through Jan 2025) | 10 ppt | 10 ppt | **fails legal limit** |
+
+### City notes
+- **Lead**: 0.0044 mg/L (4.4 ppb) 90th-percentile tap lead in EPA SDWIS (down from 5.0 ppb in 2021); meets EPA's 15 ppb Action Level and sits just under Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: 38.7 ppt PFOA peak in EPA UCMR 5 — 9.7x EPA's 4 ppt MCL (effective 2029).
+- **PFOS (PFAS)**: 55.8 ppt PFOS peak in EPA UCMR 5 — 14x EPA's 4 ppt MCL (effective 2029).
+- **PFHxS (PFAS)**: 70.5 ppt PFHxS peak in EPA UCMR 5 — 7x EPA's 10 ppt MCL (combined PFOA+PFOS+PFHxS hits 165.0 ppt, 82x Denmark's 2 ppt legal cap; 25.7 ppt PFBS also detected).
 
 ## Tucson (Tucson Water, 2024)
 

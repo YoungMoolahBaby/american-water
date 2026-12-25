@@ -85,6 +85,10 @@ Serves ~1.6M residents across Baltimore City and surrounding counties (plus whol
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2026-04-01** (Stage 2 DBP Rule (Rule 220) · Total Trihalomethanes (TTHM)): Two consecutive EPA SDWIS Stage 2 TTHM MCL violations (code 02/2950) recorded in Q1 and Q2 2026. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON)
+- **2022-09-01** (Revised Total Coliform Rule (Rule 111) · E. coli): EPA SDWIS RTCR E. coli MCL violation (code 1A/8000) associated with the Sept 2022 West Baltimore boil-water advisory. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: 0.00274 mg/L (2.74 ppb) 90th-percentile tap lead in EPA SDWIS (down from 3.53 ppb in 2021); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.

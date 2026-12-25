@@ -64,6 +64,9 @@ Northeastern South Dakota's regional hub (28k residents). While tap lead is 3.0 
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2026-02-01** (IESWTR (Rule 122) · Surface Water Turbidity / Filtration): Seven EPA SDWIS health-based IESWTR turbidity Treatment Technique violations (codes 43/44-0300) recorded between Apr 2022 and Feb 2026. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/SD4600020/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: 0.003 mg/L (3.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 4.0 ppb in 2024); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023.
@@ -81,6 +84,9 @@ Eastern South Dakota university city (23k residents). EPA SDWIS records a July 2
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
 | Lead | 8 ppb, 90th percentile (EPA SDWIS LCR, period ending 2023-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2020-07-01** (Stage 2 DBP Rule (Rule 220) · Total Trihalomethanes (TTHM)): EPA SDWIS Stage 2 TTHM MCL violation (code 02/2950) recorded in July 2020. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/SD4600071/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 0.008 mg/L (8.0 ppb) 90th-percentile tap lead in EPA SDWIS (improved from 14.0 ppb in 2021 and 11.0 ppb in 2022); meets EPA's 15 ppb Action Level but still fails Netherlands' 5 ppb cap.

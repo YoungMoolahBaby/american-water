@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Louisiana capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Louisiana projects anchored, 4 cities analyzed.**
+**10 fixes cataloged, 0 real Louisiana projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -26,6 +26,13 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
 
 ### Baton Rouge (596,844 people)
+
+- **Open health/legal gaps (1):** Lead
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### East Jefferson Parish (Metairie / Kenner) (275,163 people)
 
 - **Open health/legal gaps (1):** Lead
 - **Anchored capital projects in this dataset:** none yet.

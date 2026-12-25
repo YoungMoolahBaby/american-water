@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real West Virginia capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real West Virginia projects anchored, 3 cities analyzed.**
+**10 fixes cataloged, 0 real West Virginia projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -39,12 +39,24 @@ Matched automatically from each city's failing legal or health-bar readings in `
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
+### Morgantown (66,851 people)
+
+- **Open health/legal gaps (1):** Lead
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
 ### Parkersburg (34,251 people)
 
 - **Open health/legal gaps (1):** PFOA (PFAS)
 - **Anchored capital projects in this dataset:** none yet.
 - **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Wheeling (29,899 people)
+
+- **Open health/legal gaps (0):** none
+- **Anchored capital projects in this dataset:** none yet.
 
 ## Notes and sources
 

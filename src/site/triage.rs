@@ -31,6 +31,7 @@ pub struct NationalCityRow {
     pub peak_pfas_ppt: Option<f64>,
     pub peak_pfas_name: Option<String>,
     pub pfas_exceeds_epa: bool,
+    pub sdwis_violations: usize,
     pub legal_fails: usize,
     pub health_gaps: usize,
     pub status_label: &'static str,

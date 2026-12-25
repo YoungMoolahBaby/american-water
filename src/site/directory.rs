@@ -254,6 +254,7 @@ fn render_national_cities_section(cities: &[NationalCityRow]) -> String {
         .filter(|c| c.lead_ppb.is_some_and(|v| v > 10.0))
         .count();
     let n_fail = cities.iter().filter(|c| c.legal_fails > 0).count();
+    let n_vio = cities.iter().filter(|c| c.sdwis_violations > 0).count();
 
     let mut out = String::new();
     let _ = write!(
@@ -262,7 +263,7 @@ fn render_national_cities_section(cities: &[NationalCityRow]) -> String {
       <div class="card-head">
         <div>
           <h2 class="section-h2" style="margin:0">National {total}-City Tap Explorer ({} Residents)</h2>
-          <p class="card-desc">Search, filter, and rank every city tap check across all 48 lower states on primary EPA SDWIS lead (90th pct) and EPA UCMR 5 PFAS data. Click any city to jump directly into its tap dossier.</p>
+          <p class="card-desc">Search, filter, and rank every city tap check across all 48 lower states on primary EPA SDWIS lead (90th pct), health violations, and EPA UCMR 5 PFAS data. Click any city to jump directly into its tap dossier.</p>
         </div>
       </div>
       <div class="toolbar" id="nc-toolbar">
@@ -271,6 +272,7 @@ fn render_national_cities_section(cities: &[NationalCityRow]) -> String {
           <button type="button" class="chip" data-nc-filter="pfas">PFAS &gt; EPA MCL <span class="mono">{n_pfas}</span></button>
           <button type="button" class="chip" data-nc-filter="lead5">Lead &gt; 5 ppb (Dutch) <span class="mono">{n_lead5}</span></button>
           <button type="button" class="chip" data-nc-filter="lead10">Lead &gt; 10 ppb (2027 EPA) <span class="mono">{n_lead10}</span></button>
+          <button type="button" class="chip" data-nc-filter="vio">SDWIS Health Vio <span class="mono">{n_vio}</span></button>
           <button type="button" class="chip" data-nc-filter="fail">Over Legal Bar <span class="mono">{n_fail}</span></button>
         </div>
         <div class="toolbar-right">
@@ -334,12 +336,18 @@ fn render_national_cities_section(cities: &[NationalCityRow]) -> String {
             c.city_name, c.utility, c.state_name, c.state_short, c.status_label
         )
         .to_lowercase();
+        let vio_pill = if c.sdwis_violations > 0 && c.status_label != "SDWIS health vio" {
+            format!(" <span class=\"pill pill-fail mono\">{} vio</span>", c.sdwis_violations)
+        } else {
+            String::new()
+        };
         let _ = writeln!(
             out,
-            "            <tr data-nc-row{extra_attr} data-nc-pfas=\"{}\" data-nc-lead5=\"{}\" data-nc-lead10=\"{}\" data-nc-fail=\"{}\" data-nc-search=\"{}\" data-nc-name=\"{}\" data-nc-pop=\"{}\" data-nc-lead=\"{lead_sort}\" data-nc-pfas-val=\"{pfas_sort}\"><td><a class=\"state-row-link\" href=\"{}\"><span class=\"mono state-code-box\">{}</span> <strong>{}</strong></a><div class=\"cell-sub\">{} · {}</div></td><td class=\"num mono\">{}</td><td class=\"num mono\">{lead_cell}</td><td class=\"num mono\">{pfas_cell}</td><td><span class=\"pill {}\">{}</span></td></tr>",
+            "            <tr data-nc-row{extra_attr} data-nc-pfas=\"{}\" data-nc-lead5=\"{}\" data-nc-lead10=\"{}\" data-nc-vio=\"{}\" data-nc-fail=\"{}\" data-nc-search=\"{}\" data-nc-name=\"{}\" data-nc-pop=\"{}\" data-nc-lead=\"{lead_sort}\" data-nc-pfas-val=\"{pfas_sort}\"><td><a class=\"state-row-link\" href=\"{}\"><span class=\"mono state-code-box\">{}</span> <strong>{}</strong></a><div class=\"cell-sub\">{} · {}</div></td><td class=\"num mono\">{}</td><td class=\"num mono\">{lead_cell}</td><td class=\"num mono\">{pfas_cell}</td><td><span class=\"pill {}\">{}</span>{vio_pill}</td></tr>",
             if c.pfas_exceeds_epa { "1" } else { "0" },
             if c.lead_ppb.is_some_and(|v| v > 5.0) { "1" } else { "0" },
             if c.lead_ppb.is_some_and(|v| v > 10.0) { "1" } else { "0" },
+            if c.sdwis_violations > 0 { "1" } else { "0" },
             if c.legal_fails > 0 { "1" } else { "0" },
             esc(&search_txt),
             esc(&c.city_name.to_lowercase()),

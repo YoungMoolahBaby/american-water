@@ -37,3 +37,17 @@ standard = "pfhxs"
 unit = "ppt"
 year = 2024
 note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
+
+[[violation]]
+date = "2026-04-01"
+rule = "Stage 2 DBP Rule (Rule 220)"
+contaminant = "Total Trihalomethanes (TTHM)"
+summary = "Two consecutive EPA SDWIS Stage 2 TTHM MCL violations (code 02/2950) recorded in Q1 and Q2 2026."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2022-09-01"
+rule = "Revised Total Coliform Rule (Rule 111)"
+contaminant = "E. coli"
+summary = "EPA SDWIS RTCR E. coli MCL violation (code 1A/8000) associated with the Sept 2022 West Baltimore boil-water advisory."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON"

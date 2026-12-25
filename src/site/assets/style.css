@@ -1237,6 +1237,25 @@ code {
   background: var(--surface);
 }
 
+.vio-alert {
+  margin-top: 0.7rem;
+  padding: 0.65rem 0.85rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #b91c1c;
+  border-radius: 6px;
+}
+.vio-alert-head { margin-bottom: 0.35rem; }
+.vio-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);

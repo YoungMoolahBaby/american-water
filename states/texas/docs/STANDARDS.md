@@ -127,6 +127,9 @@ Texas's largest water utility (2.97M residents). EPA UCMR 5 through Sept 2024 re
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2025-05-01** (IESWTR (Rule 122) · Surface Water Turbidity / Filtration): EPA SDWIS health-based IESWTR turbidity Treatment Technique violation recorded in May 2025. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/TX1010013/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: 0.005 mg/L (5.0 ppb) 90th-percentile tap lead in Jun 2024 (up from 3.0 ppb Dec 2023); passes EPA's 15 ppb Action Level but sits right on the Netherlands' 5.0 ppb legal cap.
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024.

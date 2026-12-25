@@ -23,7 +23,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
 
-## New Orleans, Baton Rouge & Shreveport vs. global best-in-class
+## New Orleans, Baton Rouge, East Jefferson, Shreveport & Tangipahoa vs. global best-in-class
 
 | Dimension | New Orleans now | Metro worst | Global best-in-class | Why it matters |
 |---|---|---|---|---|
@@ -35,20 +35,20 @@ Passing every federal drinking water test does not mean water meets health-based
 
 `FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
 
-| Contaminant | Baton Rouge | New Orleans (SWBNO) | Shreveport | Tangipahoa Parish |
-|---|---|---|---|---|
-| Lead | **fails health** | **fails health** | **fails health** | **fails health** |
-| Copper | — | — | — | — |
-| PFOA (PFAS) | — | **FAILS LEGAL** | — | — |
-| PFOS (PFAS) | — | **FAILS LEGAL** | — | — |
-| PFHxS (PFAS) | — | — | — | — |
-| Arsenic | — | — | — | — |
-| Nitrate (as N) | — | — | — | — |
-| Manganese | — | — | — | — |
-| Combined Radium (226 + 228) | — | — | — | — |
-| Gross Alpha Particle Activity | — | — | — | — |
-| Total Trihalomethanes (TTHM) | — | legal (group) | **FAILS LEGAL** | — |
-| Haloacetic Acids (HAA5) | — | legal (group) | — | — |
+| Contaminant | Baton Rouge | East Jefferson Parish (Metairie / Kenner) | New Orleans (SWBNO) | Shreveport | Tangipahoa Parish |
+|---|---|---|---|---|---|
+| Lead | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** |
+| Copper | — | — | — | — | — |
+| PFOA (PFAS) | — | — | **FAILS LEGAL** | — | — |
+| PFOS (PFAS) | — | — | **FAILS LEGAL** | — | — |
+| PFHxS (PFAS) | — | — | — | — | — |
+| Arsenic | — | — | — | — | — |
+| Nitrate (as N) | — | — | — | — | — |
+| Manganese | — | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — | — |
+| Gross Alpha Particle Activity | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | legal (group) | **FAILS LEGAL** | — |
+| Haloacetic Acids (HAA5) | — | — | legal (group) | — | — |
 
 ## Baton Rouge (Baton Rouge Water Company, 2025)
 
@@ -70,6 +70,27 @@ Louisiana's largest public water utility. Drawing from deep Southern Hills Aquif
 - **PFOA (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.
 - **PFOS (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.
 - **PFHxS (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling (lithium detected across 72 wellfield samples averaging 14.9 ppb, peak 45.6 ppb).
+
+## East Jefferson Parish (Metairie / Kenner) (East Jefferson Waterworks District No. 1, 2025)
+
+PWSID `LA1051001` · ~275,163 people · Surface water (Mississippi River — East Bank Water Treatment Plant). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/LA1051001/JSON)
+
+Louisiana's third-largest water utility (275k residents across Metairie, Kenner, and Harahan in suburban New Orleans). EPA SDWIS records 0 health-based violations since 2020 and 2.65 ppb 90th-percentile tap lead (2025, 2.0 ppb in 2022), while EPA UCMR 5 recorded non-detect regulated PFAS through Apr 2024.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 2.65 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.002651 mg/L (2.65 ppb) 90th-percentile tap lead in EPA SDWIS (2.0 ppb in 2022); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Apr 2024.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Apr 2024.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Apr 2024.
 
 ## New Orleans (SWBNO) (Sewerage and Water Board of New Orleans — Carrollton Water Works, 2025)
 

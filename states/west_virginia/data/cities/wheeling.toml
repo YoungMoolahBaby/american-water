@@ -1,0 +1,50 @@
+# Wheeling tap check from EPA SDWIS & UCMR 5 (2021-2025).
+
+id = "wheeling"
+name = "Wheeling"
+utility = "City of Wheeling Water Department"
+pwsid = "WV3303516"
+population = 29899
+source_water = "Surface water (Ohio River — Wheeling WTP)"
+year = 2025
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/WV3303516/IS_HEALTH_BASED_IND/Y/JSON"
+note = "Northern Panhandle Ohio River hub (30k residents) flagged in EPA ECHO as an active health-based violator: EPA SDWIS records three Long Term 2 Enhanced Surface Water Treatment Rule (LT2ESWTR) microbial/Cryptosporidium Treatment Technique violations (Feb 2021 and two in Aug 2025). Tap lead is 0.0 ppb (2025), and UCMR 5 detected 3.3 ppt PFHxS (>Denmark's 2 ppt legal cap)."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.0 mg/L (non-detect 90th percentile) in EPA SDWIS (down from 0.97 ppb in 2022 and 4.2 ppb in 2019); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Nov 2024 (3.7 ppt PFBS also detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Nov 2024."
+
+[[reading]]
+standard = "pfhxs"
+value = 3.3
+low = 3.3
+high = 3.3
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 peak entry-point sample (through Nov 2024)"
+note = "3.3 ppt PFHxS peak in EPA UCMR 5 — below EPA's 10 ppt MCL, but exceeds Denmark's 2 ppt sum-of-4-PFAS legal cap."
+
+[[violation]]
+date = "2025-08-01"
+rule = "LT2ESWTR (Rule 123)"
+contaminant = "Cryptosporidium / Microbial Treatment Technique"
+summary = "Two EPA SDWIS health-based Treatment Technique violations (code 45/0800) recorded for Aug 2025 following an earlier Feb 2021 LT2ESWTR violation."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/WV3303516/IS_HEALTH_BASED_IND/Y/JSON"

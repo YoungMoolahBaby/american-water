@@ -24,7 +24,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
 | Sodium | none (unregulated) | 20 ppm (EPA low-sodium diet advisory) | **no legal limit** |
 
-## Charleston & Ohio Valley vs. global best-in-class
+## Charleston, Huntington, Morgantown, Parkersburg & Wheeling vs. global best-in-class
 
 | Dimension | Charleston now | Metro worst | Global best-in-class | Why it matters |
 |---|---|---|---|---|
@@ -36,21 +36,21 @@ Passing every federal drinking water test does not mean water meets health-based
 
 `FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
 
-| Contaminant | Charleston (Kanawha Valley) | Huntington | Parkersburg |
-|---|---|---|---|
-| Lead | **peak > health** | **fails health** | — |
-| Copper | ok | ok | — |
-| PFOA (PFAS) | — | **fails health** | **FAILS LEGAL** |
-| PFOS (PFAS) | — | — | — |
-| PFHxS (PFAS) | — | — | — |
-| Arsenic | — | — | — |
-| Nitrate (as N) | ok | ok | — |
-| Manganese | — | — | — |
-| Combined Radium (226 + 228) | — | — | — |
-| Gross Alpha Particle Activity | **fails health** | — | — |
-| Total Trihalomethanes (TTHM) | legal (group) | legal (group) | — |
-| Haloacetic Acids (HAA5) | legal (group) | legal (group) | — |
-| Sodium | ok | **unreg > health** | — |
+| Contaminant | Charleston (Kanawha Valley) | Huntington | Morgantown | Parkersburg | Wheeling |
+|---|---|---|---|---|---|
+| Lead | **peak > health** | **fails health** | **fails health** | — | ok |
+| Copper | ok | ok | — | — | — |
+| PFOA (PFAS) | — | **fails health** | — | **FAILS LEGAL** | — |
+| PFOS (PFAS) | — | — | — | — | — |
+| PFHxS (PFAS) | — | — | — | — | ok |
+| Arsenic | — | — | — | — | — |
+| Nitrate (as N) | ok | ok | — | — | — |
+| Manganese | — | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — | — |
+| Gross Alpha Particle Activity | **fails health** | — | — | — | — |
+| Total Trihalomethanes (TTHM) | legal (group) | legal (group) | — | — | — |
+| Haloacetic Acids (HAA5) | legal (group) | legal (group) | — | — | — |
+| Sodium | ok | **unreg > health** | — | — | — |
 
 ## Charleston (Kanawha Valley) (West Virginia American Water — Kanawha Valley District, 2025)
 
@@ -130,6 +130,27 @@ West Virginia's second-largest water system, drawing directly from the Ohio Rive
 - **Combined Radium (226 + 228)**: Radium-228 not detected in 2025 compliance monitoring.
 - **Gross Alpha Particle Activity**: Not detected in 2025 radiological compliance monitoring.
 
+## Morgantown (Morgantown Utility Board (MUB), 2025)
+
+PWSID `WV3303111` · ~66,851 people · Surface water (Monongahela River & Cobun Creek Reservoir). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WV3303111/JSON)
+
+North-central West Virginia's largest municipal water utility (67k residents in Monongalia County). EPA SDWIS records 0 health-based violations since 2020 and 0.38 ppb 90th-percentile tap lead (2025, down from 0.58 ppb in 2022), while EPA UCMR 5 recorded non-detect regulated PFAS.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0.38 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.00038 mg/L (0.38 ppb) 90th-percentile tap lead in EPA SDWIS (down from 0.58 ppb in 2022); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023.
+
 ## Parkersburg (Parkersburg Utility Board (PUB), 2026)
 
 PWSID `WV3305407` · ~34,251 people · Ohio River alluvial aquifer wellfield (groundwater under industrial C8/PFOA legacy corridor). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
@@ -148,6 +169,30 @@ Ohio River Valley city near the historic Washington Works C8/PFOA fluoropolymer 
 - **PFOA (PFAS)**: Fails EPA's 4.0 ppt federal MCL by more than 7x on average and 11.6x on peak; requires full-scale GAC or anion-exchange PFAS remediation ahead of 2029.
 - **PFOS (PFAS)**: Not detected in EPA UCMR 5 sampling (0/2 samples).
 - **PFHxS (PFAS)**: Not detected in EPA UCMR 5 sampling (0/2 samples).
+
+## Wheeling (City of Wheeling Water Department, 2025)
+
+PWSID `WV3303516` · ~29,899 people · Surface water (Ohio River — Wheeling WTP). [Water quality report](https://data.epa.gov/efservice/VIOLATION/PWSID/WV3303516/IS_HEALTH_BASED_IND/Y/JSON)
+
+Northern Panhandle Ohio River hub (30k residents) flagged in EPA ECHO as an active health-based violator: EPA SDWIS records three Long Term 2 Enhanced Surface Water Treatment Rule (LT2ESWTR) microbial/Cryptosporidium Treatment Technique violations (Feb 2021 and two in Aug 2025). Tap lead is 0.0 ppb (2025), and UCMR 5 detected 3.3 ppt PFHxS (>Denmark's 2 ppt legal cap).
+
+**Summary:** 0 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | 3.3 ppt, EPA UCMR 5 peak entry-point sample (through Nov 2024) | 10 ppt | 10 ppt | passes both |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2025-08-01** (LT2ESWTR (Rule 123) · Cryptosporidium / Microbial Treatment Technique): Two EPA SDWIS health-based Treatment Technique violations (code 45/0800) recorded for Aug 2025 following an earlier Feb 2021 LT2ESWTR violation. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/WV3303516/IS_HEALTH_BASED_IND/Y/JSON)
+
+### City notes
+- **Lead**: 0.0 mg/L (non-detect 90th percentile) in EPA SDWIS (down from 0.97 ppb in 2022 and 4.2 ppb in 2019); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Nov 2024 (3.7 ppt PFBS also detected).
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits through Nov 2024.
+- **PFHxS (PFAS)**: 3.3 ppt PFHxS peak in EPA UCMR 5 — below EPA's 10 ppt MCL, but exceeds Denmark's 2 ppt sum-of-4-PFAS legal cap.
 
 ## Standards notes and sources
 

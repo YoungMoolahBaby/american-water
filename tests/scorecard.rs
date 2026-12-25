@@ -1274,10 +1274,15 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     );
     assert_eq!(
         dir_html.matches("data-nc-row").count(),
-        242,
-        "expected all 242 checked cities in the National City Tap Explorer"
+        251,
+        "expected all 251 checked cities in the National City Tap Explorer"
+    );
+    assert!(
+        dir_html.matches("data-nc-vio=\"1\"").count() >= 9,
+        "expected structured EPA SDWIS health-violation rows in the National City Tap Explorer"
     );
     assert!(dir_html.contains("index.html#tap/st_paul"));
+    assert!(dir_html.contains("arizona/index.html#tap/tempe"));
     assert!(dir_html.contains("nebraska/index.html#tap/omaha"));
     assert!(dir_html.contains("oklahoma/index.html#tap/broken_arrow"));
     assert!(mn_html.contains("vision-banner"), "Minnesota L4 root should display the national vision banner");
@@ -1319,6 +1324,10 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(az_html.contains("Arizona Water"));
     assert!(az_html.contains("Phoenix"));
     assert!(az_html.contains("Tucson"));
+    assert!(az_html.contains("Mesa"));
+    assert!(az_html.contains("Gilbert"));
+    assert!(az_html.contains("Tempe"));
+    assert!(az_html.contains("70.5 ppt"));
     assert!(az_html.contains("553 <span class=\"kpi-sub\">L/day at home</span>"));
     assert!(!az_html.contains("$0M/yr"), "Arizona should say 'not yet cataloged', never $0M/yr");
     assert!(!az_html.contains("systems separate public systems"));
@@ -1326,6 +1335,10 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(mi_html.contains("Michigan Water"));
     assert!(mi_html.contains("Detroit"));
     assert!(mi_html.contains("Flint"));
+    assert!(mi_html.contains("Grand Rapids"));
+    assert!(mi_html.contains("Kalamazoo"));
+    assert!(mi_html.contains("Lansing"));
+    assert!(mi_html.contains("6.98 ppb"));
     assert!(mi_html.contains("Michigan LCR Action Level"));
     assert!(mi_html.contains("PFNA (PFAS)"));
     assert!(!mi_html.contains("$0M/yr"), "Michigan should say 'not yet cataloged', never $0M/yr");
@@ -1335,6 +1348,9 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(wv_html.contains("Charleston (Kanawha Valley)"));
     assert!(wv_html.contains("Huntington"));
     assert!(wv_html.contains("Parkersburg"));
+    assert!(wv_html.contains("Morgantown"));
+    assert!(wv_html.contains("Wheeling"));
+    assert!(wv_html.contains("vio-alert"));
     assert!(wv_html.contains("29.1 ppt"));
     assert!(wv_html.contains("WV Bureau for Public Health"));
     assert!(!wv_html.contains("$0M/yr"), "West Virginia must never fabricate $0M/yr");
@@ -1343,6 +1359,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(la_html.contains("Baton Rouge"));
     assert!(la_html.contains("Shreveport"));
     assert!(la_html.contains("Tangipahoa Parish"));
+    assert!(la_html.contains("East Jefferson Parish"));
     assert!(la_html.contains("95 ppb"));
     assert!(la_html.contains("4.1 ppt"));
     assert!(la_html.contains("$75M/yr"));
@@ -1560,6 +1577,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(!il_html.contains("$0M/yr"), "Illinois must never fabricate $0M/yr");
     assert!(tx_html.contains("Texas Water"));
     assert!(tx_html.contains("Houston"));
+    assert!(tx_html.contains("vio-alert"));
     assert!(tx_html.contains("Dallas"));
     assert!(tx_html.contains("Fort Worth"));
     assert!(tx_html.contains("25.8 ppt"));
@@ -1582,6 +1600,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(!ks_html.contains("$0M/yr"), "Kansas must never fabricate $0M/yr");
     assert!(md_html.contains("Maryland Water"));
     assert!(md_html.contains("Baltimore"));
+    assert!(md_html.contains("vio-alert"));
     assert!(md_html.contains("Suburban DC (WSSC Water)"));
     assert!(md_html.contains("Howard County (Columbia / Ellicott City)"));
     assert!(md_html.contains("2.74 ppb"));
@@ -1691,5 +1710,61 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
             .iter()
             .any(|p| p.contains("cross-check: scorecard pfas")),
         "expected cross-check failure on drifted PFAS count, got: {problems:?}"
+    );
+}
+
+#[test]
+fn city_check_catches_invalid_health_violation() {
+    let standards = Standards::parse(
+        &std::fs::read_to_string(repo_root().join("data").join("standards.toml")).unwrap(),
+    )
+    .unwrap();
+    let bad_city = CityReport::parse(
+        r#"
+id = "test_city"
+name = "Test City"
+utility = "Test Water"
+pwsid = "XX0000001"
+population = 10000
+source_water = "Surface water"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/XX0000001/JSON"
+note = "Synthetic violation check."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile"
+note = "Low lead."
+
+[[violation]]
+date = ""
+rule = "IESWTR"
+contaminant = "Turbidity"
+summary = "   "
+source = "not-a-url"
+"#,
+    )
+    .unwrap();
+    let problems = bad_city.check(&standards);
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.contains("violation[0]: date must be a non-empty single line")),
+        "expected missing date error, got: {problems:?}"
+    );
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.contains("violation[0]: summary must be a non-empty single line")),
+        "expected missing summary error, got: {problems:?}"
+    );
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.contains("violation[0]: source must be an http:// or https:// link")),
+        "expected bad source URL error, got: {problems:?}"
     );
 }

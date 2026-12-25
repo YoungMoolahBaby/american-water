@@ -64,6 +64,9 @@ Central Nebraska hub (51k residents) listed as an EPA Serious Violator after rec
 | PFOS (PFAS) | 7.5 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2023) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | 24.6 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2023) | 10 ppt | 10 ppt | **fails legal limit** |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2025-10-01** (Radionuclides Rule (Rule 340) · Combined Uranium): Two consecutive EPA SDWIS Combined Uranium MCL violations (code 02/4006) recorded in Q3 and Q4 2025 (EPA Serious Violator). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NE3107902/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: 0.00198 mg/L (1.98 ppb) 90th-percentile tap lead in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Oct 2023 (4.8 ppt PFBS also detected).
@@ -84,6 +87,9 @@ South-central Nebraska hub (25k residents) facing a triple tap challenge: EPA SD
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFOS (PFAS) | 6.6 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2023) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | 6 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2023) | 10 ppt | 10 ppt | passes both |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2024-04-01** (Nitrate Rule (Rule 331) · Nitrate-Nitrite): EPA SDWIS Nitrate-Nitrite MCL violation (code 01/1038) recorded in April 2024. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NE3100101/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 0.0075 mg/L (7.5 ppb) 90th-percentile tap lead in EPA SDWIS (up from 5.99 ppb in 2025); meets EPA's 15 ppb Action Level but fails Netherlands' 5 ppb cap.

@@ -1,0 +1,43 @@
+# Mesa tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "mesa"
+name = "Mesa"
+utility = "City of Mesa Water Resources"
+pwsid = "AZ0407095"
+population = 466000
+source_water = "Surface water & groundwater (Salt/Verde Rivers, Central Arizona Project Colorado River & East Valley wells)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AZ0407095/JSON"
+note = "Arizona's third-largest municipal utility (466k residents in the East Valley). EPA SDWIS records 0 health-based violations since 2020, while 90th-percentile tap lead reached 5.01 ppb in 2024 (just over Netherlands' 5 ppb cap, up from 3.9 ppb in 2021) and EPA UCMR 5 detected 9.3 ppt PFHxS (just under EPA's 10 ppt MCL and 4.6x Denmark's 2 ppt legal cap) plus 15.2 ppt PFBS through Oct 2025."
+
+[[reading]]
+standard = "lead"
+value = 5.01
+low = 5.01
+high = 5.01
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.00501 mg/L (5.01 ppb) 90th-percentile tap lead in EPA SDWIS (up from 3.9 ppb in 2021); meets EPA's 15 ppb Action Level but edges above Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Oct 2025 (15.2 ppt PFBS also detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Oct 2025."
+
+[[reading]]
+standard = "pfhxs"
+value = 9.3
+low = 9.3
+high = 9.3
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 peak entry-point sample (through Oct 2025)"
+note = "9.3 ppt PFHxS peak in EPA UCMR 5 — just below EPA's 10 ppt MCL, but 4.65x Denmark's 2 ppt sum-of-4-PFAS legal cap."

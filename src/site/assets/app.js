@@ -792,6 +792,7 @@
           (ncFilter === "pfas" && row.dataset.ncPfas === "1") ||
           (ncFilter === "lead5" && row.dataset.ncLead5 === "1") ||
           (ncFilter === "lead10" && row.dataset.ncLead10 === "1") ||
+          (ncFilter === "vio" && row.dataset.ncVio === "1") ||
           (ncFilter === "fail" && row.dataset.ncFail === "1");
         const okQ = !q || (row.dataset.ncSearch || "").includes(q);
         const matched = okFilter && okQ;

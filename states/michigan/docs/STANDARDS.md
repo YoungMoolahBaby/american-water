@@ -24,7 +24,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA / MI MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA / MI MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
 
-## Detroit Metro vs. global best-in-class
+## Detroit, Flint, Grand Rapids, Kalamazoo & Lansing vs. global best-in-class
 
 | Dimension | Detroit now | Metro worst | Global best-in-class | Why it matters |
 |---|---|---|---|---|
@@ -35,21 +35,21 @@ Passing every federal drinking water test does not mean water meets health-based
 
 `FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
 
-| Contaminant | Detroit | Flint |
-|---|---|---|
-| Lead | **fails health** | **fails health** |
-| Copper | — | — |
-| PFOA (PFAS) | — | — |
-| PFOS (PFAS) | — | — |
-| PFNA (PFAS) | — | — |
-| PFHxS (PFAS) | — | — |
-| Arsenic | — | — |
-| Nitrate (as N) | — | — |
-| Manganese | — | — |
-| Combined Radium (226 + 228) | — | — |
-| Gross Alpha Particle Activity | — | — |
-| Total Trihalomethanes (TTHM) | legal (group) | — |
-| Haloacetic Acids (HAA5) | legal (group) | — |
+| Contaminant | Detroit | Flint | Grand Rapids | Kalamazoo | Lansing (BWL) |
+|---|---|---|---|---|---|
+| Lead | **fails health** | **fails health** | **fails health** | **fails health** | ok |
+| Copper | — | — | — | — | — |
+| PFOA (PFAS) | — | — | — | **fails health** | — |
+| PFOS (PFAS) | — | — | — | **FAILS LEGAL** | — |
+| PFNA (PFAS) | — | — | — | — | — |
+| PFHxS (PFAS) | — | — | — | ok | — |
+| Arsenic | — | — | — | — | — |
+| Nitrate (as N) | — | — | — | — | — |
+| Manganese | — | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — | — |
+| Gross Alpha Particle Activity | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | legal (group) | — | — | — | — |
+| Haloacetic Acids (HAA5) | legal (group) | — | — | — | — |
 
 ## Detroit (Detroit Water and Sewerage Department (DWSD / GLWA), 2025)
 
@@ -88,6 +88,69 @@ After switching back to GLWA Great Lakes water and replacing over 10,000 lead an
 
 ### City notes
 - **Lead**: Meets Michigan's 12 ppb 2025 Action Level under 1st/5th-liter sampling, though still above the 0 ppb EPA MCLG and Dutch 5 ppb standard.
+
+## Grand Rapids (City of Grand Rapids Water System, 2025)
+
+PWSID `MI0002790` · ~306,901 people · Surface water (Lake Michigan — Lake Michigan Filtration Plant). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MI0002790/JSON)
+
+Michigan's second-largest water utility (307k residents across Grand Rapids and Kent/Ottawa suburbs). Lake Michigan water kept EPA UCMR 5 PFAS at non-detect with 0 SDWIS health violations since 2020, but 90th-percentile tap lead sits at 6.98 ppb (2025, under Michigan's stricter 12 ppb Action Level but failing Netherlands' 5 ppb cap).
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 6.98 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 12 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.00698 mg/L (6.98 ppb) 90th-percentile tap lead in EPA SDWIS (6.03 ppb in 2024, 7.89 ppb in 2023); meets Michigan's 12 ppb Action Level but fails Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2023.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2023.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2023.
+
+## Kalamazoo (City of Kalamazoo Public Services — Water System, 2026)
+
+PWSID `MI0003520` · ~192,992 people · Groundwater (18 glacial-drift municipal wellfields across Kalamazoo County). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Michigan's largest groundwater utility (193k residents across Kalamazoo and surrounding townships). EPA UCMR 5 detected 6.7 ppt PFOS (above EPA's 4 ppt MCL), 4.2 ppt PFHxS, and 4.0 ppt PFOA through Jan 2024 (below Michigan's earlier 16 ppt PFOS MCL, requiring upgrade for 2029 federal limits). Tap lead dropped to 4.0 ppb in June 2026 (down from 5.3 ppb in 2025) with 0 SDWIS health violations since 2020.
+
+**Summary:** 1 legal failure, 2 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 4 ppb, 90th percentile (EPA SDWIS LCR, period ending 2026-06-30) | 12 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | 4 ppt, EPA UCMR 5 peak entry-point sample (through Jan 2024) | 4 ppt | 0 ppt | **passes legal, fails health** |
+| PFOS (PFAS) | 6.7 ppt, EPA UCMR 5 peak entry-point sample (through Jan 2024) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 4.2 ppt, EPA UCMR 5 peak entry-point sample (through Jan 2024) | 10 ppt | 10 ppt | passes both |
+
+### City notes
+- **Lead**: 0.004 mg/L (4.0 ppb) 90th-percentile tap lead in EPA SDWIS (improved from 5.3 ppb in Dec 2025); meets Michigan's 12 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: 4.0 ppt PFOA peak in EPA UCMR 5 — right at EPA's 4 ppt MCL (effective 2029).
+- **PFOS (PFAS)**: 6.7 ppt PFOS peak in EPA UCMR 5 — exceeds EPA's 4 ppt MCL (effective 2029); combined PFOA+PFOS+PFHxS reaches 14.9 ppt (7.4x Denmark's 2 ppt legal cap).
+- **PFHxS (PFAS)**: 4.2 ppt PFHxS peak in EPA UCMR 5 (7.6 ppt PFBS also detected).
+
+## Lansing (BWL) (Lansing Board of Water & Light (BWL), 2026)
+
+PWSID `MI0003760` · ~166,000 people · Groundwater (Saginaw Formation sandstone aquifer — Dye & Wise Road Conditioning Plants). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MI0003760/JSON)
+
+Michigan's capital city utility (166k residents) — national proof-point for full lead service line removal, having eliminated 100% of its buried lead lines ahead of EPA's 2037 mandate. EPA SDWIS records 0.0 ppb 90th-percentile tap lead across 2023 and 2026 (down from 1.6 ppb in 2020) with 0 health violations since 2020, and EPA UCMR 5 recorded non-detect regulated PFAS.
+
+**Summary:** 0 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2026-12-31) | 12 ppb | 0 ppb | passes both |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.0 mg/L (non-detect 90th percentile) in both 2023 and 2026 EPA SDWIS cycles following full lead service line removal; meets Michigan's 12 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
 
 ## Standards notes and sources
 

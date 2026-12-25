@@ -558,9 +558,14 @@ pub(super) fn render_tap_section(
         let plan = fixes.plan_for(c, standards);
         let active = if c.id == default_city_id { " active" } else { "" };
         let selected = if c.id == default_city_id { "true" } else { "false" };
+        let vio_tag = if !c.violation.is_empty() {
+            format!(" <span class=\"pill pill-fail mono\">{} vio</span>", c.violation.len())
+        } else {
+            String::new()
+        };
         let _ = writeln!(
             out,
-            "<button type=\"button\" class=\"city-tab{active}\" role=\"tab\" aria-selected=\"{selected}\" data-city-tab=\"{}\"><strong>{}</strong> <span class=\"mono muted\">{} gaps</span></button>",
+            "<button type=\"button\" class=\"city-tab{active}\" role=\"tab\" aria-selected=\"{selected}\" data-city-tab=\"{}\"><strong>{}</strong> <span class=\"mono muted\">{} gaps</span>{vio_tag}</button>",
             esc(&c.id),
             esc(&c.name),
             plan.open_hazards.len()
@@ -621,6 +626,21 @@ pub(super) fn render_tap_section(
         );
         if let Some(n) = &c.note {
             let _ = write!(out, "<p class=\"dossier-note\">{}</p>", esc(n));
+        }
+        if !c.violation.is_empty() {
+            out.push_str("<div class=\"vio-alert\"><div class=\"vio-alert-head\"><span class=\"pill pill-fail mono\">EPA SDWIS Health Violations (2020–2026)</span></div><ul class=\"vio-list\">");
+            for v in &c.violation {
+                let _ = write!(
+                    out,
+                    "<li><span class=\"mono\"><strong>{}</strong></span> · <strong>{}</strong> ({}): {} {}</li>",
+                    esc(&v.date),
+                    esc(&v.rule),
+                    esc(&v.contaminant),
+                    esc(&v.summary),
+                    source_pill(&v.source),
+                );
+            }
+            out.push_str("</ul></div>\n");
         }
         out.push_str("</div>\n");
 

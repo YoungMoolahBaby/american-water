@@ -759,8 +759,11 @@ impl NationalWorkspace {
                         _ => {}
                     }
                 }
+                let sdwis_violations = c.violation.len();
                 let (status_label, status_cls) = if legal_fails > 0 {
                     ("over legal bar", "pill-fail")
+                } else if sdwis_violations > 0 {
+                    ("SDWIS health vio", "pill-fail")
                 } else if pfas_exceeds_epa {
                     ("over 2029 PFAS", "pill-fail")
                 } else if lead_ppb.is_some_and(|v| v > 10.0) {
@@ -783,6 +786,7 @@ impl NationalWorkspace {
                     peak_pfas_ppt: peak_pfas.as_ref().map(|(v, _)| *v),
                     peak_pfas_name: peak_pfas.map(|(_, n)| n),
                     pfas_exceeds_epa,
+                    sdwis_violations,
                     legal_fails,
                     health_gaps,
                     status_label,
@@ -801,7 +805,8 @@ impl NationalWorkspace {
                 let pfas_s = c.peak_pfas_ppt.unwrap_or(0.0) * if c.pfas_exceeds_epa { 2.5 } else { 0.8 };
                 let lead_s = c.lead_ppb.unwrap_or(0.0) * if c.lead_ppb.unwrap_or(0.0) > 5.0 { 4.0 } else { 1.0 };
                 let fail_s = (c.legal_fails as f64) * 35.0;
-                fail_s + pfas_s + lead_s
+                let vio_s = (c.sdwis_violations as f64) * 28.0;
+                fail_s + vio_s + pfas_s + lead_s
             };
             score(b)
                 .partial_cmp(&score(a))

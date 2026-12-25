@@ -85,6 +85,9 @@ Serves 105k residents south of Oklahoma City from Lake Thunderbird and Garber-We
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2024-10-17** (Lead & Copper Rule Revisions (Rule 351) · Lead & Copper Rule Treatment Technique): EPA SDWIS health-based LCRR violation (code 2E/5200) recorded in October 2024. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/OK1020801/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: 0.0 mg/L (non-detect 90th percentile) in EPA SDWIS (0.55 ppb in 2025); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Apr 2024 (trace 3.0 ppt PFBS detected).
@@ -126,6 +129,9 @@ Serves 53k residents in north-central Oklahoma from Kaw Lake. EPA UCMR 5 detecte
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFOS (PFAS) | 8.6 ppt, EPA UCMR 5 peak entry-point sample (through Sept 2024) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | 6.4 ppt, EPA UCMR 5 peak entry-point sample (through Sept 2024) | 10 ppt | 10 ppt | passes both |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2023-02-01** (SWTR & Stage 1 DBP (Rules 121 / 210) · Surface Water Treatment & TOC Precursors): Six EPA SDWIS health-based Treatment Technique violations recorded across 2021-2023 (four DBP precursor/TOC violations plus two Feb 2023 SWTR violations). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/OK1021220/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 0.0026 mg/L (2.6 ppb) 90th-percentile tap lead in EPA SDWIS (up slightly from 2.1 ppb in 2025); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.

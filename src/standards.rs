@@ -165,6 +165,16 @@ pub struct Bar {
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct HealthViolation {
+    pub date: String,
+    pub rule: String,
+    pub contaminant: String,
+    pub summary: String,
+    pub source: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct CityReport {
     pub id: String,
     pub name: String,
@@ -176,6 +186,8 @@ pub struct CityReport {
     pub source: String,
     pub note: Option<String>,
     pub reading: Vec<CityReading>,
+    #[serde(default)]
+    pub violation: Vec<HealthViolation>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -380,6 +392,26 @@ impl CityReport {
         }
         if self.reading.is_empty() {
             problems.push(format!("city.{label}: report has no readings"));
+        }
+        for (idx, v) in self.violation.iter().enumerate() {
+            let vlabel = format!("city.{label}.violation[{idx}]");
+            if !is_single_line_non_empty(&v.date) {
+                problems.push(format!("{vlabel}: date must be a non-empty single line"));
+            }
+            if !is_single_line_non_empty(&v.rule) {
+                problems.push(format!("{vlabel}: rule must be a non-empty single line"));
+            }
+            if !is_single_line_non_empty(&v.contaminant) {
+                problems.push(format!("{vlabel}: contaminant must be a non-empty single line"));
+            }
+            if !is_single_line_non_empty(&v.summary) {
+                problems.push(format!("{vlabel}: summary must be a non-empty single line"));
+            }
+            if !is_valid_url(&v.source) {
+                problems.push(format!(
+                    "{vlabel}: source must be an http:// or https:// link with no spaces"
+                ));
+            }
         }
 
         let std_map: HashMap<&str, &Standard> = standards.standard.iter().map(|s| (s.id.as_str(), s)).collect();
@@ -758,6 +790,17 @@ pub fn standards_report_for(
                 escape_cell(&health),
                 escape_cell(verdict),
             );
+        }
+
+        if !city.violation.is_empty() {
+            out.push_str("\n### Documented EPA SDWIS health-based violations (2020–2026)\n");
+            for v in &city.violation {
+                let _ = writeln!(
+                    out,
+                    "- **{}** ({} · {}): {} [EPA SDWIS]({})",
+                    v.date, v.rule, v.contaminant, v.summary, v.source
+                );
+            }
         }
 
         let noted: Vec<&CityReading> = city.reading.iter().filter(|r| r.note.is_some()).collect();

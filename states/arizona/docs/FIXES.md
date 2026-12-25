@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Arizona capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Arizona projects anchored, 2 cities analyzed.**
+**10 fixes cataloged, 0 real Arizona projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -25,11 +25,32 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
 
+### Gilbert (247,600 people)
+
+- **Open health/legal gaps (2):** PFOA (PFAS), PFOS (PFAS)
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Mesa (466,000 people)
+
+- **Open health/legal gaps (1):** Lead
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
 ### Phoenix (1,700,000 people)
 
 - **Open health/legal gaps (2):** Arsenic, Lead
 - **Anchored capital projects in this dataset:** none yet.
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Anion exchange treatment; Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Tempe (165,000 people)
+
+- **Open health/legal gaps (4):** Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Tucson (750,000 people)
