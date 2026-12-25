@@ -1,0 +1,39 @@
+# South Burlington tap check from EPA SDWIS & UCMR 5 (2024-2027 cycle).
+
+id = "south_burlington"
+name = "South Burlington (Champlain Water District)"
+utility = "South Burlington Water Department (supplied by Champlain Water District)"
+pwsid = "VT0005091"
+population = 19500
+source_water = "Purchased surface water (Lake Champlain via Champlain Water District regional plant)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/VT0005091/JSON"
+note = "Vermont's second-largest city system (19.5k residents), supplied wholesale by the multi-municipality Champlain Water District — Vermont's strongest model of regional water consolidation. EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb 90th-percentile tap lead, while EPA UCMR 5 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, 2025-2027 compliance period)"
+note = "0.0 mg/L (non-detect 90th percentile) in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Apr 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Apr 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Apr 2024."

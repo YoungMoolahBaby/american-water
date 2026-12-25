@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "nv_reno_elko_pfas_and_colorado_river_scarcity_vs_israel"
+topic = "Reno/Sparks (20.0 ppt PFOS / 15.0 ppt PFHxS) & Elko (46.0 ppt PFOS / 29.0 ppt PFHxS) plus 463 L/day arid home use"
+standard_ids = ["pfos", "pfhxs", "pfoa"]
+flagship_now = "Las Vegas (LVVWD), North Las Vegas & Henderson (SNWA Lake Mead, 2.25M): non-detect PFAS; statewide: 488,064 residents (16.0%) > EPA PFAS limits"
+metro_worst = "Elko (23k): 46.0 ppt PFOS / 29.0 ppt PFHxS / 5.9 ppt PFOA; Reno/Sparks TMWA (442k): 20.0 ppt PFOS / 15.0 ppt PFHxS / 5.5 ppt PFOA"
+global_best = "141 L/day urban home use (Singapore) & 87% wastewater reuse (Israel)"
+global_place = "Singapore"
+why_gap = "Three northern Nevada utilities (TMWA Reno, Elko, Fernley) breach federal PFAS limits across 488k residents while statewide residential water use (463 L/day) still more than triples Singapore's 141 L/day arid benchmark despite SNWA's indoor recycling."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "nv_26_rural_health_violators_and_19_serious_violators_vs_netherlands"
+topic = "26 health-violating rural CWS (12.3%) & 19 EPA Serious Violators outside the Las Vegas SNWA grid"
+standard_ids = ["arsenic", "nitrate", "lead"]
+flagship_now = "Las Vegas (2.08 ppb lead), North Las Vegas (1.38 ppb), Henderson (3.8 ppb) & Reno (0.0 ppb): 0 SDWIS health violations since 2020"
+metro_worst = "26 of 211 active Nevada CWS (12.3%, 16,029 residents) with 3-year health violations & 19 EPA Serious Violators in small desert arsenic/nitrate communities"
+global_best = "99.83% tap compliance across 10 consolidated regional public utilities"
+global_place = "Netherlands"
+why_gap = "While SNWA's regional scale delivers zero-violation tap compliance to 2.25M southern Nevadans, tiny rural desert groundwater towns struggle with naturally occurring arsenic, fluoride, and treatment costs."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NV&p_systyp=CWS&p_act=Y"

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Vermont's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Vermont bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**4 Vermont bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,10 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Vermont | Vermont Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Vermont agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Vermont statutory limits). |
-| Vermont | Vermont Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Vermont | Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division | regulator | Holds SDWA primacy over 1,253 active public water systems (377 community systems), enforces Vermont's pioneering 20 ppt sum-of-5-PFAS MCL, and administers DWSRF and CWSRF financing alongside the Vermont Bond Bank. | Cannot mandate recurring testing on the 243,796 Vermonters (37.8%) relying on private domestic bedrock wells. |
+| Vermont | Vermont Department of Health (VDH) | planner | Sets state drinking-water health advisories (PFAS, arsenic, manganese, uranium, radon) and runs private-well testing guidance and lab kits for rural homeowners. | Does not enforce Safe Drinking Water Act rules or finance municipal water mains. |
+| Vermont | Vermont Public Utility Commission (VPUC) | regulator | Regulates rates, service territories, and financing for private investor-owned water utilities operating in Vermont. | Does not regulate municipal water departments or fire districts (Burlington, South Burlington, Rutland, Barre, Bennington), which serve most public-water customers. |
+| Vermont | Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems) | operator | Regional Lake Champlain systems (Burlington 42k, Champlain Water District / South Burlington 19.5k), town systems (Rutland 18.5k, Barre 14k, Bennington 13.3k), and ~370 tiny village and fire-district systems run intakes and pipes. | Tiny rural ratepayer bases struggle to absorb flood-resilience upgrades, Lake Champlain phosphorus sewer rules, and $6,050/resident capital needs without heavy state grants. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +40,71 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Vermont Local Water Rates & Municipal Bonds (Placeholder) | Vermont Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Vermont's real DWSRF, CWSRF, and state grant annual capacities. |
+| Vermont Utility Rates, ANR/DEC DWSRF/CWSRF & Vermont Bond Bank (Full Annual Grants Not Yet Cataloged) | Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers carry a heavy $6,050/resident 20-year water and wastewater backlog ($3.9B total: $1.78B drinking water + $2.10B clean water across just 645k residents), compounded by Lake Champlain phosphorus rules and flood recovery. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 37.8% of Vermonters (243,796 residents) rely on unregulated bedrock private wells
 
-- **Bodies involved:** Vermont Drinking Water Primacy Agency; Vermont Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Vermont lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Vermont statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division; Vermont Department of Health (VDH)
+- **Visible right now in:** Bennington, Rutland, Barre
+- **Hazards affected:** Arsenic, Nitrate (as N), Sum of 5 PFAS (VT State MCL)
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** Nearly 4 in 10 Vermonters drink from private domestic bedrock wells exempt from SDWA testing, exposing rural households to naturally occurring arsenic, uranium, radon, manganese, and industrial plumes (as in Bennington's ChemFab/Saint-Gobain PFOA crisis).
+- **Concrete Vermont lever:** Require certified bedrock-well testing (arsenic, uranium, nitrate, bacteria, PFAS) at residential property transfer and expand VDH/DEC point-of-use treatment subsidies.
+- **Global benchmark contrast:** Denmark maps national groundwater aquifers and protects recharge zones over ~99% groundwater supplies.
+- [source](https://doi.org/10.5066/F7TB15V5)
+
+### $6,050/resident backlog ($3.9B) across 377 tiny rural systems & recurring flood damage
+
+- **Bodies involved:** Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division; Vermont Public Utility Commission (VPUC); Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems)
+- **Visible right now in:** Barre, Rutland, Burlington
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Separate public water systems; Public water systems meeting every federal health standard
+- **What drops through the seam:** Vermont spreads $3.9B in 20-year drinking-water and clean-water needs across 645k residents and 1,253 small systems (377 CWS, 9 health violators, 4 Serious Violators), while catastrophic river valley floods (July 2023 & 2024) repeatedly damage treatment plants and mains in towns like Barre.
+- **Concrete Vermont lever:** Expand Champlain Water District-style regional wholesale authorities and tie DEC/Bond Bank principal-forgiveness grants to flood-resilient relocation and small-system consolidation.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance.
+- [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
+
+### Vermont's 20 ppt sum-of-5-PFAS MCL cleaned major public taps, now transitioning to EPA's 4 ppt limits
+
+- **Bodies involved:** Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division; Vermont Department of Health (VDH); Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems)
+- **Visible right now in:** Bennington, Burlington, South Burlington (Champlain Water District)
+- **Hazards affected:** Sum of 5 PFAS (VT State MCL), PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
+- **What drops through the seam:** Early state enforcement of Vermont's 20 ppt sum-of-5-PFAS rule plus Saint-Gobain water-main extensions in Bennington kept major UCMR 5 municipal taps at non-detect, but smaller rural systems and private wells near landfills/AFFF sites still require lower-level 4 ppt remediation.
+- **Concrete Vermont lever:** Align DEC rules with EPA's 4 ppt PFOA/PFOS limits while using BIL Emerging Contaminants grants and polluter-pays enforcement for rural wellhead filtration.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater systems.
+- [source](https://dec.vermont.gov/water/drinking-water/water-quality-monitoring/pfas)
+
+### Bennington's drop from 13.2 ppb (2023) to 1.2 ppb (2026) shows corrosion/pipe discipline across 1,587 GRR lines
+
+- **Bodies involved:** Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division; Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems)
+- **Visible right now in:** Bennington, Burlington
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground; Water used at home, per person per day
+- **What drops through the seam:** Vermont has few projected lead lines (24 lead + 1,563 GRR), yet older mill towns like Bennington recorded 13.2 ppb tap lead in 2023 (and 10.2 ppb in 2020) before dropping to 1.2 ppb in 2026.
+- **Concrete Vermont lever:** Complete DEC BIL LSLR removal of all 1,587 projected lead/GRR pipes ahead of 2037 and keep mandatory school/childcare fixture remediation funded.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines.
+- [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/VT0005016/JSON)
 
 ## Notes and sources
 
-**Vermont Drinking Water Primacy Agency** (`state_primacy_agency`) — Vermont
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Vermont agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Vermont statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division** (`vt_dec`) — Vermont
+  - Owns: Holds SDWA primacy over 1,253 active public water systems (377 community systems), enforces Vermont's pioneering 20 ppt sum-of-5-PFAS MCL, and administers DWSRF and CWSRF financing alongside the Vermont Bond Bank.
+  - Limit: Cannot mandate recurring testing on the 243,796 Vermonters (37.8%) relying on private domestic bedrock wells. [source](https://dec.vermont.gov/water)
 
-**Vermont Local Public Water Systems** (`local_utilities`) — Vermont
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Vermont Department of Health (VDH)** (`vt_vdh`) — Vermont
+  - Owns: Sets state drinking-water health advisories (PFAS, arsenic, manganese, uranium, radon) and runs private-well testing guidance and lab kits for rural homeowners.
+  - Limit: Does not enforce Safe Drinking Water Act rules or finance municipal water mains. [source](https://www.healthvermont.gov/environment/drinking-water)
+
+**Vermont Public Utility Commission (VPUC)** (`vt_puc`) — Vermont
+  - Owns: Regulates rates, service territories, and financing for private investor-owned water utilities operating in Vermont.
+  - Limit: Does not regulate municipal water departments or fire districts (Burlington, South Burlington, Rutland, Barre, Bennington), which serve most public-water customers. [source](https://puc.vermont.gov/)
+
+**Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems)** (`local_utilities`) — Vermont
+  - Owns: Regional Lake Champlain systems (Burlington 42k, Champlain Water District / South Burlington 19.5k), town systems (Rutland 18.5k, Barre 14k, Bennington 13.3k), and ~370 tiny village and fire-district systems run intakes and pipes.
+  - Limit: Tiny rural ratepayer bases struggle to absorb flood-resilience upgrades, Lake Champlain phosphorus sewer rules, and $6,050/resident capital needs without heavy state grants. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=VT&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +130,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Vermont Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Vermont Utility Rates, ANR/DEC DWSRF/CWSRF & Vermont Bond Bank (Full Annual Grants Not Yet Cataloged)** (`vt_local_rates_and_dec_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Vermont's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers carry a heavy $6,050/resident 20-year water and wastewater backlog ($3.9B total: $1.78B drinking water + $2.10B clean water across just 645k residents), compounded by Lake Champlain phosphorus rules and flood recovery. [source](https://dec.vermont.gov/water-investment/water-financing/srf)

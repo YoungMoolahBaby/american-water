@@ -165,3 +165,41 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfas5_vt"
+name = "Sum of 5 PFAS (VT State MCL)"
+unit = "ppt"
+why_gap = "Vermont enacted a pioneering 20 ppt combined MCL for five PFAS compounds (PFOA, PFOS, PFHxS, PFHpA, PFNA) in 2020 ahead of EPA's 2024 federal 4 ppt individual PFOA/PFOS rules."
+[standard.legal]
+value = 20.0
+label = "VT DEC MCL (sum of 5 PFAS)"
+source = "https://dec.vermont.gov/water/drinking-water/water-quality-monitoring/pfas"
+[standard.health]
+value = 0.0
+label = "EPA health goal (PFOA/PFOS MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "vt_38pct_private_wells_and_6050_per_capita_backlog_vs_denmark"
+topic = "37.8% of Vermonters (244k) on unregulated private wells & $6,050/person ($3.9B) 20-year capital backlog"
+standard_ids = ["arsenic", "nitrate", "pfas5_vt"]
+flagship_now = "Burlington, South Burlington, Rutland, Barre & Bennington: non-detect regulated PFAS and 0.0-1.4 ppb lead (2024-2026); statewide home use 164 L/day"
+metro_worst = "243,796 Vermonters (37.8%) draw from unregulated bedrock private wells (radon, arsenic, uranium & legacy Bennington PFOA plumes); $6,050/resident backlog across 377 small systems"
+global_best = "National aquifer mapping, 2.0 ppt legal PFAS cap & 97 L/day home use"
+global_place = "Denmark"
+why_gap = "Vermont pioneered an early 20 ppt sum-of-5-PFAS state MCL and holds U.S.-leading low water use (164 L/day), yet 37.8% of residents remain outside SDWA testing and small rural towns face a $6,050/person infrastructure bill."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[global_benchmark]]
+id = "vt_377_tiny_systems_bennington_lead_and_flood_resilience_vs_netherlands"
+topic = "377 tiny community systems (9 health violators) & historic Bennington tap lead (13.2 ppb in 2023 -> 1.2 ppb in 2026)"
+standard_ids = ["lead", "tthm"]
+flagship_now = "Burlington: 1.4 ppb lead (2024); South Burlington, Rutland & Barre: 0.0 ppb lead; Bennington: dropped from 13.2 ppb (2023) to 1.2 ppb (2026)"
+metro_worst = "9 of 404 active VT CWS (1,121 residents) with 3-year health violations & 4 EPA Serious Violators across 1,253 tiny rural systems"
+global_best = "5.0 ppb legal lead cap & 99.83% compliance across 10 consolidated regional utilities"
+global_place = "Netherlands"
+why_gap = "Most Vermont towns serve fewer than 2,000 people across mountainous valleys vulnerable to catastrophic flooding (July 2023 & 2024), multiplying per-capita capital costs to $6,050/resident."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"

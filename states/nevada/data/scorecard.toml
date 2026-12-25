@@ -324,7 +324,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Nevada."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://ndep.nv.gov/water/drinking-water"
+note = "Four state and regional bodies split Nevada water: NDEP Bureau of Safe Drinking Water & Office of Financial Assistance (SDWA primacy & DWSRF/CWSRF), Nevada Division of Water Resources / State Engineer (surface & groundwater rights), Southern Nevada Water Authority (SNWA — Colorado River regional wholesale & conservation), and PUCN (investor-owned utilities) — alongside 228 community systems."
 [metric.benchmarks.israel]
 value = 1
 low = 1

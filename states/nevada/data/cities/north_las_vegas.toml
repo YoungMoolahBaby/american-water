@@ -1,0 +1,39 @@
+# North Las Vegas tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "north_las_vegas"
+name = "North Las Vegas"
+utility = "City of North Las Vegas Utilities Department (SNWA member)"
+pwsid = "NV0000175"
+population = 376515
+source_water = "Purchased surface water & groundwater (SNWA Lake Mead / Colorado River + local wells)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NV0000175/JSON"
+note = "Serves 377k residents as a founding SNWA member utility. EPA SDWIS records 0 health-based violations since 2020 and 1.38 ppb 90th-percentile tap lead (2024), while EPA UCMR 5 recorded non-detect regulated PFAS through Nov 2025."
+
+[[reading]]
+standard = "lead"
+value = 1.38
+low = 1.38
+high = 1.38
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.00138 mg/L (1.38 ppb) 90th-percentile tap lead in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2025."

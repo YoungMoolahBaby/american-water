@@ -1,0 +1,39 @@
+# Bennington tap check from EPA SDWIS & UCMR 5 (2020-2026).
+
+id = "bennington"
+name = "Bennington"
+utility = "Town of Bennington Water Department"
+pwsid = "VT0005016"
+population = 13250
+source_water = "Surface water & spring (Bolles Brook & Morgan Spring)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/VT0005016/JSON"
+note = "Southwestern Vermont hub (13.3k residents) whose surrounding private wells suffered the historic ChemFab/Saint-Gobain PFOA crisis (leading to public water-main extensions and Vermont's 20 ppt sum-of-5-PFAS MCL). Municipal tap water recorded non-detect PFAS in UCMR 5 and dropped from 13.2 ppb tap lead (2023) and 10.2 ppb (2020) down to 1.2 ppb in 2026, with 0 SDWIS health violations since 2020."
+
+[[reading]]
+standard = "lead"
+value = 1.2
+low = 1.2
+high = 1.2
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0.0012 mg/L (1.2 ppb) 90th-percentile tap lead in EPA SDWIS — sharp drop from 13.2 ppb in 2023 and 10.2 ppb in 2020; now meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits in the municipal surface-water system through July 2023 (contrasting with legacy PFOA contamination in surrounding rural private wells)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through July 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through July 2023."
