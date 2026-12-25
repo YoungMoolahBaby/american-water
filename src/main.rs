@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 use american_water::profile::ClimateProfile;
+use american_water::site::{build_states_redirect_html, site_css, site_js};
 use american_water::template::{init_state, slugify_id, InitSpec};
 use american_water::workspace::{report_is_current, NationalWorkspace};
 use std::path::PathBuf;
@@ -281,85 +282,138 @@ fn main() -> ExitCode {
         }
         Command::Site(_) => {
             let ranks = ws.national_ranks();
-            let root_links = ws.state_links(&ws.primary.profile.id);
-            if let Err(e) = ws.primary.write_site(
-                &ws.root.join("site"),
-                &root_links,
-                false,
-                ranks.get(&ws.primary.profile.id),
-            ) {
-                eprintln!("{e}");
-                return ExitCode::FAILURE;
-            }
-            println!("{}", ws.primary.summary_line());
-            if !ws.children.is_empty() {
-                let dir_path = ws.root.join("site").join("states.html");
-                if let Err(e) = std::fs::write(&dir_path, ws.build_directory_html()) {
-                    eprintln!("cannot write {}: {e}", dir_path.display());
-                    return ExitCode::FAILURE;
-                }
-                println!("wrote {}", dir_path.display());
-            }
-            for child in &ws.children {
-                let links = ws.state_links(&child.profile.id);
-                let child_site_dir = ws.root.join("site").join(&child.profile.id);
-                if let Err(e) = child.write_site(
-                    &child_site_dir,
-                    &links,
-                    true,
-                    ranks.get(&child.profile.id),
+            let site_root = ws.root.join("site");
+            if ws.children.is_empty() {
+                let root_links = ws.state_links(&ws.primary.profile.id);
+                if let Err(e) = ws.primary.write_site(
+                    &site_root,
+                    &root_links,
+                    false,
+                    ranks.get(&ws.primary.profile.id),
                 ) {
                     eprintln!("{e}");
                     return ExitCode::FAILURE;
                 }
-                println!("[{}] {}", child.profile.id, child.summary_line());
+                println!("{}", ws.primary.summary_line());
+            } else {
+                if let Err(e) = std::fs::create_dir_all(&site_root) {
+                    eprintln!("cannot create {}: {e}", site_root.display());
+                    return ExitCode::FAILURE;
+                }
+                for (name, content) in [
+                    ("index.html", ws.build_directory_html()),
+                    ("states.html", build_states_redirect_html()),
+                    ("style.css", site_css().to_string()),
+                    ("app.js", site_js().to_string()),
+                ] {
+                    let path = site_root.join(name);
+                    if let Err(e) = std::fs::write(&path, content) {
+                        eprintln!("cannot write {}: {e}", path.display());
+                        return ExitCode::FAILURE;
+                    }
+                    println!("wrote {}", path.display());
+                }
+                let primary_links = ws.state_links(&ws.primary.profile.id);
+                let primary_site_dir = site_root.join(&ws.primary.profile.id);
+                if let Err(e) = ws.primary.write_site(
+                    &primary_site_dir,
+                    &primary_links,
+                    true,
+                    ranks.get(&ws.primary.profile.id),
+                ) {
+                    eprintln!("{e}");
+                    return ExitCode::FAILURE;
+                }
+                println!("{}", ws.primary.summary_line());
+                for child in &ws.children {
+                    let links = ws.state_links(&child.profile.id);
+                    let child_site_dir = site_root.join(&child.profile.id);
+                    if let Err(e) = child.write_site(
+                        &child_site_dir,
+                        &links,
+                        true,
+                        ranks.get(&child.profile.id),
+                    ) {
+                        eprintln!("{e}");
+                        return ExitCode::FAILURE;
+                    }
+                    println!("[{}] {}", child.profile.id, child.summary_line());
+                }
             }
         }
         Command::Verify(_) => {
             let ranks = ws.national_ranks();
             let mut ok = ws.primary.check_docs(true);
-            let root_links = ws.state_links(&ws.primary.profile.id);
-            ok &= ws.primary.verify_site(
-                &ws.root.join("site"),
-                &root_links,
-                false,
-                ranks.get(&ws.primary.profile.id),
-            );
-            if !ws.children.is_empty() && ws.root.join("site").join("index.html").is_file() {
-                let dir_path = ws.root.join("site").join("states.html");
-                match report_is_current(&dir_path, &ws.build_directory_html()) {
-                    Ok(true) => {}
-                    Ok(false) => {
-                        eprintln!(
-                            "problem: {} is out of date; run `cargo run -- site`",
-                            dir_path.display()
-                        );
-                        ok = false;
+            let site_root = ws.root.join("site");
+            if ws.children.is_empty() {
+                let root_links = ws.state_links(&ws.primary.profile.id);
+                ok &= ws.primary.verify_site(
+                    &site_root,
+                    &root_links,
+                    false,
+                    ranks.get(&ws.primary.profile.id),
+                );
+            } else {
+                if site_root.join("index.html").is_file() {
+                    let root_files = [
+                        ("index.html", ws.build_directory_html()),
+                        ("states.html", build_states_redirect_html()),
+                        ("style.css", site_css().to_string()),
+                        ("app.js", site_js().to_string()),
+                    ];
+                    for (name, expected) in &root_files {
+                        let p = site_root.join(name);
+                        match report_is_current(&p, expected) {
+                            Ok(true) => {}
+                            Ok(false) => {
+                                eprintln!(
+                                    "problem: {} is out of date; run `cargo run -- site`",
+                                    p.display()
+                                );
+                                ok = false;
+                            }
+                            Err(e) => {
+                                eprintln!("cannot read {}: {e}", p.display());
+                                ok = false;
+                            }
+                        }
                     }
-                    Err(e) => {
-                        eprintln!("cannot read {}: {e}", dir_path.display());
-                        ok = false;
-                    }
-                }
-            }
-            for child in &ws.children {
-                ok &= child.check_docs(true);
-                let links = ws.state_links(&child.profile.id);
-                let child_site_dir = ws.root.join("site").join(&child.profile.id);
-                if ws.root.join("site").join("index.html").is_file() {
-                    if !child_site_dir.join("index.html").is_file() {
+                    let primary_links = ws.state_links(&ws.primary.profile.id);
+                    let primary_site_dir = site_root.join(&ws.primary.profile.id);
+                    if !primary_site_dir.join("index.html").is_file() {
                         eprintln!(
                             "problem: {} is missing; run `cargo run -- site`",
-                            child_site_dir.join("index.html").display()
+                            primary_site_dir.join("index.html").display()
                         );
                         ok = false;
                     } else {
-                        ok &= child.verify_site(
-                            &child_site_dir,
-                            &links,
+                        ok &= ws.primary.verify_site(
+                            &primary_site_dir,
+                            &primary_links,
                             true,
-                            ranks.get(&child.profile.id),
+                            ranks.get(&ws.primary.profile.id),
                         );
+                    }
+                }
+                for child in &ws.children {
+                    ok &= child.check_docs(true);
+                    let links = ws.state_links(&child.profile.id);
+                    let child_site_dir = site_root.join(&child.profile.id);
+                    if site_root.join("index.html").is_file() {
+                        if !child_site_dir.join("index.html").is_file() {
+                            eprintln!(
+                                "problem: {} is missing; run `cargo run -- site`",
+                                child_site_dir.join("index.html").display()
+                            );
+                            ok = false;
+                        } else {
+                            ok &= child.verify_site(
+                                &child_site_dir,
+                                &links,
+                                true,
+                                ranks.get(&child.profile.id),
+                            );
+                        }
                     }
                 }
             }

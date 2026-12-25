@@ -580,9 +580,9 @@ impl StatePack {
     ) -> Result<(), String> {
         let asset_prefix = if shared_assets { "../" } else { "" };
         let directory_href = if shared_assets {
-            "../states.html"
+            "../index.html"
         } else {
-            "states.html"
+            "index.html"
         };
         let bundle = self.build_site_bundle(states, asset_prefix, directory_href, national_rank)?;
         std::fs::create_dir_all(site_dir)
@@ -614,9 +614,9 @@ impl StatePack {
         }
         let asset_prefix = if shared_assets { "../" } else { "" };
         let directory_href = if shared_assets {
-            "../states.html"
+            "../index.html"
         } else {
-            "states.html"
+            "index.html"
         };
         let Ok(bundle) =
             self.build_site_bundle(states, asset_prefix, directory_href, national_rank)
@@ -695,7 +695,12 @@ impl NationalWorkspace {
 
     pub fn directory_rows(&self) -> Vec<StateDirectoryRow> {
         let mut rows = Vec::with_capacity(1 + self.children.len());
-        rows.push(self.primary.directory_row("index.html".into()));
+        let primary_href = if self.children.is_empty() {
+            "index.html".into()
+        } else {
+            format!("{}/index.html", self.primary.profile.id)
+        };
+        rows.push(self.primary.directory_row(primary_href));
         for child in &self.children {
             rows.push(child.directory_row(format!("{}/index.html", child.profile.id)));
         }
@@ -794,7 +799,12 @@ impl NationalWorkspace {
                 });
             }
         };
-        collect_pack(&self.primary, "index.html", &mut out);
+        let primary_base = if self.children.is_empty() {
+            "index.html".to_string()
+        } else {
+            format!("{}/index.html", self.primary.profile.id)
+        };
+        collect_pack(&self.primary, &primary_base, &mut out);
         for child in &self.children {
             let base = format!("{}/index.html", child.profile.id);
             collect_pack(child, &base, &mut out);

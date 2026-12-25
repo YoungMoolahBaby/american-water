@@ -9,10 +9,11 @@ systems are actually behind on primary federal and state data, then engineer
 honest plans to close each gap.
 
 The interactive static website is generated directly from validated TOML packs
-into [site/index.html](site/index.html) (Minnesota L4 apex) and
-[site/states.html](site/states.html) (American Water — Interactive 48-State U.S.
-Tile Map, 6-Pillar Priority Triage, and National 251-City Tap Explorer) via
-`cargo run -- site` and deployed live at
+into [site/index.html](site/index.html) (American Water — Interactive 48-State
+U.S. Tile Map, 6-Pillar Priority Triage, and National 251-City Tap Explorer) and
+[site/minnesota/index.html](site/minnesota/index.html) (Minnesota L4 Blueprint &
+Live WASM Sandbox, alongside all 47 other states at `site/<state>/index.html`)
+via `cargo run -- site` and deployed live at
 https://youngmoolahbaby.github.io/american-water/. The generated Markdown
 reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 [docs/STANDARDS.md](docs/STANDARDS.md), [docs/FIXES.md](docs/FIXES.md),
@@ -30,9 +31,10 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
   Census Vintage 2025 population, state agencies, and structural seams).
 - `src/site/{mod.rs, triage.rs, directory.rs, views.rs, charts.rs}` +
   `src/site/assets/{style.css, app.js}`: modular pure-Rust static site generator
-  rendering Minnesota (`site/index.html`), the 48-state U.S. Tile Map & 251-City
-  Explorer (`site/states.html`), and every state page (`site/<id>/index.html`)
-  with live national priority rank context and shared root assets.
+  rendering the 48-state U.S. Tile Map & 251-City Explorer (`site/index.html`),
+  Minnesota's flagship L4 Blueprint (`site/minnesota/index.html`), and every other
+  state page (`site/<id>/index.html`) with live national priority rank context
+  and shared root assets.
 - `data/scorecard.toml` holds the global `[[benchmark]]` registry and every
   statewide measure: a value, a low/high range, the year, a confidence and a
   source link.
@@ -66,10 +68,11 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 - `cargo run -- report` checks all states (root + `states/*/`), then writes
   `docs/*.md` and `states/<id>/docs/*.md`.
 - `cargo run -- site` checks all 48 states, then writes the unified pyramid
-  static website (Minnesota at `site/index.html`, the sortable 48-State Pyramid
-  Directory at `site/states.html`, plus `site/<id>/index.html` sharing root
-  `style.css`/`app.js`, with a compact dropdown state switcher and live L1–L4
-  pyramid depth indicator on every page).
+  static website (the sortable 48-State U.S. Map & Directory at
+  `site/index.html`, plus all 48 states symmetrically at `site/<id>/index.html`
+  including Minnesota's L4 apex at `site/minnesota/index.html`, sharing root
+  `style.css`/`app.js`/`explorer.wasm`, with a compact dropdown state switcher
+  and live L1–L4 pyramid depth indicator on every page).
 - `cargo run -- verify` checks all states and fails if any generated docs or
   `site/` files are out of date.
 - `cargo run -- audit` lists remaining weak spots across every state pack
@@ -78,7 +81,7 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 - `models/explorer_wasm` compiles all five model crates' exact physics and
   Goodhart Gate auditors into a ~112 KB zero-JS-toolchain WebAssembly binary
   (`site/explorer.wasm`) powering the interactive **Live Sandbox** tab in
-  `site/index.html` (`<1 ms` per slider change, zero Rust↔JS drift).
+  `site/minnesota/index.html` (`<1 ms` per slider change, zero Rust↔JS drift).
 - `cargo test --workspace` runs all 70 tests (39 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm).
 
 To change any figure, edit the TOML file and run `report` and `site`. Never

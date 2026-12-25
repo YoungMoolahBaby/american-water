@@ -1549,8 +1549,12 @@ pub(super) fn render_blueprint_section(
     out
 }
 
-pub(super) fn render_sandbox_section() -> String {
-    r##"<section id="view-sandbox" class="view-panel" data-view="sandbox" hidden>
+pub(super) fn render_sandbox_section(asset_prefix: &str) -> String {
+    let wasm_src = format!("{asset_prefix}explorer.wasm");
+    format!(
+        r##"<section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="{}" hidden>"##,
+        esc(&wasm_src),
+    ) + r##"
 <div class="callout-bar">
   <div>
     <h2 class="callout-title">Live Engineering &amp; Policy Sandbox (Rust &rarr; WebAssembly)</h2>
@@ -1605,5 +1609,4 @@ pub(super) fn render_sandbox_section() -> String {
 </div>
 </section>
 "##
-    .to_string()
 }

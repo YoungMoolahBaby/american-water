@@ -551,7 +551,9 @@
     const ws = document.getElementById("sb-workspace");
     renderSandboxControls(activeSbModel);
     try {
-      const resp = await fetch("explorer.wasm");
+      const sbEl = document.getElementById("view-sandbox");
+      const wasmSrc = (sbEl && sbEl.dataset.wasmSrc) || "explorer.wasm";
+      const resp = await fetch(wasmSrc);
       if (!resp.ok) throw new Error("HTTP " + resp.status);
       const bytes = await resp.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes, {});

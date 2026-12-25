@@ -499,7 +499,7 @@ pub fn build_national_directory_with_cities(
   <header class="site-header">
 "#
     );
-    html.push_str(&render_pyramid_topbar(states, "states.html", true, None));
+    html.push_str(&render_pyramid_topbar(states, "index.html", true, None));
     let _ = write!(
         html,
         r#"    <div class="container header-inner">
@@ -517,7 +517,27 @@ pub fn build_national_directory_with_cities(
   </header>
 
   <main class="container main-content" id="national-directory">
-    <div class="kpi-grid">
+"#
+    );
+    if let Some(apex) = rows.iter().find(|r| r.tier == PyramidTier::L4Blueprint) {
+        let _ = write!(
+            html,
+            r#"    <div class="vision-banner">
+      <div class="vision-copy">
+        <span class="pill pill-pass mono">L4 Flagship Blueprint</span>
+        <strong>{}</strong> is our fully modeled L4 engineering apex — 5 CortenForge Goodhart-gated regional models, a 10-year Twin Cities action plan, and a live Rust&rarr;WASM policy sandbox.
+      </div>
+      <a class="vision-cta" href="{}">Open {} L4 Blueprint &amp; Live WASM &rarr;</a>
+    </div>
+"#,
+            esc(&apex.name),
+            esc(&apex.href),
+            esc(&apex.name),
+        );
+    }
+    let _ = write!(
+        html,
+        r#"    <div class="kpi-grid">
       <article class="kpi-card">
         <div class="kpi-label">Combined 20-yr EPA need</div>
         <div class="kpi-big mono">${}B</div>
@@ -863,4 +883,22 @@ pub fn build_national_directory_with_cities(
 "#,
     );
     html
+}
+
+/// Lightweight redirect from legacy `site/states.html` bookmarks to root `index.html`.
+pub fn build_states_redirect_html() -> String {
+    r#"<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>American Water — Redirecting</title>
+  <meta http-equiv="refresh" content="0; url=index.html">
+  <link rel="canonical" href="index.html">
+</head>
+<body>
+  <p>American Water&rsquo;s 48-state hub now lives at <a href="index.html">index.html</a>.</p>
+</body>
+</html>
+"#
+    .to_string()
 }

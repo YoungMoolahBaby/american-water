@@ -894,7 +894,12 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     let links = ws.state_links(&ws.primary.profile.id);
     let bundle = ws
         .primary
-        .build_site_bundle(&links, "", "states.html", ranks.get(&ws.primary.profile.id))
+        .build_site_bundle(
+            &links,
+            "../",
+            "../index.html",
+            ranks.get(&ws.primary.profile.id),
+        )
         .unwrap();
 
     let card = &ws.primary.card;
@@ -970,8 +975,14 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     }
 
     let site_dir = repo_root().join("site");
+    let mn_on_disk = std::fs::read_to_string(site_dir.join("minnesota").join("index.html"))
+        .unwrap_or_else(|e| panic!("missing site/minnesota/index.html ({e}); run `cargo run -- site`"));
+    assert_eq!(
+        normalize_newlines(&mn_on_disk),
+        normalize_newlines(&bundle.index_html),
+        "site/minnesota/index.html is out of date; run `cargo run -- site`"
+    );
     for (name, expected) in [
-        ("index.html", &bundle.index_html),
         ("style.css", &bundle.style_css),
         ("app.js", &bundle.app_js),
     ] {
@@ -1209,8 +1220,9 @@ basis = "system average"
 
 #[test]
 fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
-    let mn_html = std::fs::read_to_string(repo_root().join("site").join("index.html")).unwrap();
-    let dir_html = std::fs::read_to_string(repo_root().join("site").join("states.html")).unwrap();
+    let dir_html = std::fs::read_to_string(repo_root().join("site").join("index.html")).unwrap();
+    let states_redirect = std::fs::read_to_string(repo_root().join("site").join("states.html")).unwrap();
+    let mn_html = std::fs::read_to_string(repo_root().join("site").join("minnesota").join("index.html")).unwrap();
     let az_html = std::fs::read_to_string(repo_root().join("site").join("arizona").join("index.html")).unwrap();
     let mi_html = std::fs::read_to_string(repo_root().join("site").join("michigan").join("index.html")).unwrap();
     let wv_html = std::fs::read_to_string(repo_root().join("site").join("west_virginia").join("index.html")).unwrap();
@@ -1282,11 +1294,14 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
         dir_html.matches("data-nc-vio=\"1\"").count() >= 9,
         "expected structured EPA SDWIS health-violation rows in the National City Tap Explorer"
     );
-    assert!(dir_html.contains("index.html#tap/st_paul"));
+    assert!(states_redirect.contains("url=index.html"), "legacy states.html should redirect cleanly to root index.html");
+    assert!(dir_html.contains("minnesota/index.html#tap/st_paul"));
     assert!(dir_html.contains("arizona/index.html#tap/tempe"));
     assert!(dir_html.contains("nebraska/index.html#tap/omaha"));
     assert!(dir_html.contains("oklahoma/index.html#tap/broken_arrow"));
-    assert!(mn_html.contains("vision-banner"), "Minnesota L4 root should display the national vision banner");
+    assert!(dir_html.contains("vision-banner"), "American Water root should spotlight Minnesota's L4 Flagship Blueprint");
+    assert!(mn_html.contains("vision-banner"), "Minnesota L4 page should display the national vision banner");
+    assert!(mn_html.contains("data-wasm-src=\"../explorer.wasm\""), "Minnesota L4 sandbox must point to root ../explorer.wasm");
     assert!(mn_html.contains("rank-pill-link"), "Minnesota header should display national priority rank pill");
     assert!(mn_html.contains("L4 · Blueprint Apex (1)"));
     assert!(mn_html.contains("L3 · Metro Tap States (47, A–Z)"));
@@ -1307,16 +1322,19 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
         "state switcher dropdown should list each of the 48 states exactly once"
     );
 
-    // State switcher dropdown & directory links resolve cleanly from root and child subdirs
-    assert!(mn_html.contains("href=\"states.html\""));
-    assert!(mn_html.contains("value=\"arizona/index.html\""));
-    assert!(mn_html.contains("value=\"michigan/index.html\""));
-    assert!(az_html.contains("href=\"../states.html\""));
+    // State switcher dropdown & directory links resolve cleanly from root hub and all 48 state subdirs
+    assert!(dir_html.contains("value=\"minnesota/index.html\""));
+    assert!(dir_html.contains("value=\"arizona/index.html\""));
+    assert!(mn_html.contains("href=\"../index.html\""));
+    assert!(mn_html.contains("href=\"../style.css\""));
+    assert!(mn_html.contains("value=\"../arizona/index.html\""));
+    assert!(mn_html.contains("value=\"../michigan/index.html\""));
+    assert!(az_html.contains("href=\"../index.html\""));
     assert!(az_html.contains("href=\"../style.css\""));
-    assert!(az_html.contains("value=\"../index.html\""));
+    assert!(az_html.contains("value=\"../minnesota/index.html\""));
     assert!(az_html.contains("value=\"../michigan/index.html\""));
-    assert!(mi_html.contains("href=\"../states.html\""));
-    assert!(mi_html.contains("value=\"../index.html\""));
+    assert!(mi_html.contains("href=\"../index.html\""));
+    assert!(mi_html.contains("value=\"../minnesota/index.html\""));
     assert!(mi_html.contains("value=\"../arizona/index.html\""));
 
     // State-specific facts rendered cleanly with zero misleading $0M/yr or grammar glitches

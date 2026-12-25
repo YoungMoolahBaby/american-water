@@ -27,9 +27,11 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
   contiguous U.S. states live under `states/<id>/` at **L3 Metro Taps** (251
   total cities / 100.1M residents across all 48 lower states, uniform 5+ cities
   per state) and build into one
-  unified pyramid site (`site/index.html`, `site/states.html` with interactive
-  48-state U.S. SVG tile map & 251-city tap explorer, and `site/<id>/index.html`
-  sharing root `style.css`/`app.js`).
+  unified pyramid site (`site/index.html` with interactive 48-state U.S. SVG
+  tile map & 251-city tap explorer, and all 48 states symmetrically at
+  `site/<id>/index.html` — including Minnesota L4 at `site/minnesota/index.html` —
+  sharing root `style.css`/`app.js`/`explorer.wasm`, plus `site/states.html`
+  redirecting to `index.html`).
 - `data/scorecard.toml`: `[[benchmark]]` global peer registry plus one
   `[[metric]]` per measure, with `[metric.benchmarks.<id>]` tables. Each
   reading has value, low, high, year, conf, source. A reading with no value

@@ -11,10 +11,20 @@ mod directory;
 mod triage;
 mod views;
 
-pub use directory::{build_national_directory, build_national_directory_with_cities};
+pub use directory::{
+    build_national_directory, build_national_directory_with_cities, build_states_redirect_html,
+};
 pub use triage::{
     national_rank_contexts, NationalCityRow, NationalRankContext, StateDirectoryRow,
 };
+
+pub fn site_css() -> &'static str {
+    SITE_CSS
+}
+
+pub fn site_js() -> &'static str {
+    SITE_JS
+}
 
 use crate::blueprint::{compute_rollup, Blueprint};
 use crate::fixes::Fixes;
@@ -81,8 +91,8 @@ pub fn compute_pyramid_tier(
 }
 
 /// Build relative state-switcher links for a unified multi-state site where the
-/// root state lives at `site/index.html`, the directory at `site/states.html`,
-/// and each child state at `site/<id>/index.html`.
+/// 48-state national hub lives at `site/index.html` and every state (including
+/// the flagship L4 apex) lives symmetrically at `site/<id>/index.html`.
 pub fn state_links_for(
     root_profile: &Profile,
     root_tier: PyramidTier,
@@ -92,37 +102,29 @@ pub fn state_links_for(
     if child_states.is_empty() {
         return Vec::new();
     }
-    let at_root = active_id == root_profile.id || active_id == "__directory__";
+    let at_directory = active_id == "__directory__";
     let mut links = Vec::with_capacity(1 + child_states.len());
-    links.push(SiteStateLink {
-        id: root_profile.id.clone(),
-        name: root_profile.name.clone(),
-        short_name: root_profile.short_name.clone(),
-        href: if at_root {
-            "index.html".into()
-        } else {
-            "../index.html".into()
-        },
-        active: active_id == root_profile.id,
-        tier: root_tier,
-    });
-    for (child, tier) in child_states {
-        let is_active = active_id == child.id;
+    let make_link = |prof: &Profile, tier: PyramidTier| {
+        let is_active = active_id == prof.id;
         let href = if is_active {
             "index.html".into()
-        } else if at_root {
-            format!("{}/index.html", child.id)
+        } else if at_directory {
+            format!("{}/index.html", prof.id)
         } else {
-            format!("../{}/index.html", child.id)
+            format!("../{}/index.html", prof.id)
         };
-        links.push(SiteStateLink {
-            id: child.id.clone(),
-            name: child.name.clone(),
-            short_name: child.short_name.clone(),
+        SiteStateLink {
+            id: prof.id.clone(),
+            name: prof.name.clone(),
+            short_name: prof.short_name.clone(),
             href,
             active: is_active,
-            tier: *tier,
-        });
+            tier,
+        }
+    };
+    links.push(make_link(root_profile, root_tier));
+    for (child, tier) in child_states {
+        links.push(make_link(child, *tier));
     }
     links
 }
@@ -697,7 +699,7 @@ pub fn build_site_with_context(
         html.push_str(&render_blueprint_section(bp, &rollup, cities, governance));
     }
     if profile.has_wasm_sandbox {
-        html.push_str(&render_sandbox_section());
+        html.push_str(&render_sandbox_section(asset_prefix));
     }
 
     let footer_sources = if profile.has_wasm_sandbox {
