@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Iowa's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Iowa bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**4 Iowa bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,10 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Iowa | Iowa Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Iowa agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Iowa statutory limits). |
-| Iowa | Iowa Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Iowa | Iowa Department of Natural Resources (Iowa DNR) | regulator | Holds Safe Drinking Water Act primacy over 1,826 active public water systems (1,083 community systems), runs Iowa's PFAS Action Plan, and ranks State Revolving Fund drinking-water and wastewater projects. | Cannot enforce federal SDWA rules on private domestic wells serving 494k rural Iowans and lacks regulatory authority over nonpoint agricultural tile-drainage nitrate runoff. |
+| Iowa | Iowa Finance Authority (IFA — State Revolving Fund) | funder | Co-administers Iowa's Drinking Water and Clean Water State Revolving Funds with Iowa DNR, issuing revenue bonds and low-interest loans plus BIL principal forgiveness for pipe and treatment upgrades. | Provides primarily repayable debt rather than recurring grants sized to Iowa's $22.4B ($6,917/person) 20-year water and wastewater backlog. |
+| Iowa | Iowa Utilities Commission (IUC) | regulator | Regulates rates, service rules, and capital recovery for investor-owned water utilities in Iowa (such as Iowa-American Water serving Davenport and the Quad Cities). | Does not regulate rates or capital budgets of municipal utilities (Des Moines, Cedar Rapids, Sioux City, Waterloo) and does not set drinking-water health standards. |
+| Iowa | Iowa Public Water Utilities (1,083 Community Systems) | operator | Municipal boards (Des Moines Water Works / Central Iowa Water Works, Cedar Rapids, Sioux City, Waterloo), rural water associations, and Iowa-American Water run treatment plants, nitrate removal systems, and distribution pipes. | Downstream municipal utilities cannot regulate upstream agricultural drainage districts, forcing city ratepayers to pay for nitrate removal, PFAS retrofits, and 95,724 lead-line replacements. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +40,71 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Iowa Local Water Rates & Municipal Bonds (Placeholder) | Iowa Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Iowa's real DWSRF, CWSRF, and state grant annual capacities. |
+| Iowa Local Water Rates & IFA/DNR SRF Loans (Annual State Grants Not Yet Cataloged) | Iowa Public Water Utilities (1,083 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Iowa carries a $22.4B 20-year EPA backlog ($6,917 per resident — top 6 highest per-capita burden in the U.S.) paid overwhelmingly by local ratepayers via IFA SRF debt and utility bonds. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### $22.4B 20-year backlog ($6,917/resident — #6 highest per capita in U.S.) strains 1,083 small systems
 
-- **Bodies involved:** Iowa Drinking Water Primacy Agency; Iowa Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Iowa lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Iowa statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Iowa Department of Natural Resources (Iowa DNR); Iowa Finance Authority (IFA — State Revolving Fund); Iowa Public Water Utilities (1,083 Community Systems)
+- **Visible right now in:** Des Moines, Cedar Rapids, Sioux City
+- **Hazards affected:** Lead, Nitrate (as N), PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Separate public water systems
+- **What drops through the seam:** EPA DWINSA ($10.1B) plus CWNS ($12.3B) equals $6,917 per Iowan across 1,083 community water systems, leaving small rural towns unable to afford nitrate, PFAS, and lead-pipe upgrades without steep water-rate spikes.
+- **Concrete Iowa lever:** Pair IFA SRF principal forgiveness with regional joint-production authorities (like Central Iowa Water Works) so small systems pool treatment plants and engineering scale.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance.
+- [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
+
+### Sioux City (35 ppt PFHxS), Waterloo (13 ppt PFHxS), and Davenport (4.1 ppt PFOA) breach EPA PFAS limits
+
+- **Bodies involved:** Iowa Department of Natural Resources (Iowa DNR); Iowa Finance Authority (IFA — State Revolving Fund); Iowa Utilities Commission (IUC); Iowa Public Water Utilities (1,083 Community Systems)
+- **Visible right now in:** Sioux City, Waterloo, Davenport / Quad Cities (Iowa-American)
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** EPA UCMR 5 detected PFAS above federal 4 ppt / 10 ppt MCLs across 405,784 Iowans (16.4% of tested population), led by Sioux City (35.0 ppt PFHxS, 6.0 ppt PFOA, 4.3 ppt PFOS), Waterloo (13.0 ppt PFHxS), and Davenport (4.1 ppt PFOA).
+- **Concrete Iowa lever:** Direct BIL Emerging Contaminants SRF grants and manufacturer settlement recoveries to GAC/ion-exchange wellhead treatment in Sioux City, Waterloo, and affected river towns.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater utilities backed by national aquifer mapping.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 95,724 projected lead/GRR service lines (29.6 per 1,000 residents) hide behind low 90th-pct lead tests
+
+- **Bodies involved:** Iowa Department of Natural Resources (Iowa DNR); Iowa Finance Authority (IFA — State Revolving Fund); Iowa Utilities Commission (IUC); Iowa Public Water Utilities (1,083 Community Systems)
+- **Visible right now in:** Des Moines, Davenport / Quad Cities (Iowa-American), Cedar Rapids, Sioux City, Waterloo
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Iowa ranks in the worst 10 states nationally for lead service line density (74,143 lead + 21,581 GRR lines). Orthophosphate keeps 90th-percentile tap lead low across major cities (0.0–2.0 ppb; Cedar Rapids dropped from 5.62 ppb in 2023 to 1.62 ppb in 2025), masking massive curb-to-tap removal costs ahead of 2037.
+- **Concrete Iowa lever:** Expand IFA BIL lead-service-line principal forgiveness and require full curb-to-tap replacement whenever mains or private lines are disturbed.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all lead service lines across 10 consolidated regional utilities.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+
+### Agricultural tile-drainage nitrate shifts massive treatment costs onto cities and 494k private-well residents
+
+- **Bodies involved:** Iowa Department of Natural Resources (Iowa DNR); Iowa Public Water Utilities (1,083 Community Systems)
+- **Visible right now in:** Des Moines, Cedar Rapids
+- **Hazards affected:** Nitrate (as N), Arsenic
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** Intensive row-crop tile drainage drives recurring >10 ppm raw-river nitrate spikes in the Raccoon and Des Moines Rivers — forcing Des Moines Water Works to run expensive ion-exchange denitrification and triggering regional lawn bans — while 494k rural private-well Iowans (15.3%) have zero mandatory SDWA nitrate testing.
+- **Concrete Iowa lever:** Pair measurable watershed nutrient-reduction targets and wetland/bioreactor funding upstream of drinking-water intakes with expanded county Grants-to-Counties private-well testing and RO cost-share.
+- **Global benchmark contrast:** Denmark maps every drinking-water recharge zone nationally and protects groundwater capture zones to keep nitrate out of raw water before treatment.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**Iowa Drinking Water Primacy Agency** (`state_primacy_agency`) — Iowa
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Iowa agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Iowa statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Iowa Department of Natural Resources (Iowa DNR)** (`iowa_dnr`) — Iowa
+  - Owns: Holds Safe Drinking Water Act primacy over 1,826 active public water systems (1,083 community systems), runs Iowa's PFAS Action Plan, and ranks State Revolving Fund drinking-water and wastewater projects.
+  - Limit: Cannot enforce federal SDWA rules on private domestic wells serving 494k rural Iowans and lacks regulatory authority over nonpoint agricultural tile-drainage nitrate runoff. [source](https://www.iowadnr.gov/Environmental-Protection/Water-Quality/Drinking-Water-Compliance)
 
-**Iowa Local Public Water Systems** (`local_utilities`) — Iowa
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Iowa Finance Authority (IFA — State Revolving Fund)** (`iowa_ifa`) — Iowa
+  - Owns: Co-administers Iowa's Drinking Water and Clean Water State Revolving Funds with Iowa DNR, issuing revenue bonds and low-interest loans plus BIL principal forgiveness for pipe and treatment upgrades.
+  - Limit: Provides primarily repayable debt rather than recurring grants sized to Iowa's $22.4B ($6,917/person) 20-year water and wastewater backlog. [source](https://www.iowasrf.com/)
+
+**Iowa Utilities Commission (IUC)** (`iowa_iuc`) — Iowa
+  - Owns: Regulates rates, service rules, and capital recovery for investor-owned water utilities in Iowa (such as Iowa-American Water serving Davenport and the Quad Cities).
+  - Limit: Does not regulate rates or capital budgets of municipal utilities (Des Moines, Cedar Rapids, Sioux City, Waterloo) and does not set drinking-water health standards. [source](https://iuc.iowa.gov/)
+
+**Iowa Public Water Utilities (1,083 Community Systems)** (`local_utilities`) — Iowa
+  - Owns: Municipal boards (Des Moines Water Works / Central Iowa Water Works, Cedar Rapids, Sioux City, Waterloo), rural water associations, and Iowa-American Water run treatment plants, nitrate removal systems, and distribution pipes.
+  - Limit: Downstream municipal utilities cannot regulate upstream agricultural drainage districts, forcing city ratepayers to pay for nitrate removal, PFAS retrofits, and 95,724 lead-line replacements. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=IA&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +130,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Iowa Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Iowa Local Water Rates & IFA/DNR SRF Loans (Annual State Grants Not Yet Cataloged)** (`ia_local_rates_and_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Iowa's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Iowa carries a $22.4B 20-year EPA backlog ($6,917 per resident — top 6 highest per-capita burden in the U.S.) paid overwhelmingly by local ratepayers via IFA SRF debt and utility bonds. [source](https://www.iowasrf.com/)

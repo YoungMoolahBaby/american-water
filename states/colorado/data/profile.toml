@@ -7,10 +7,11 @@ short_name = "CO"
 metro_name = "Denver Metro"
 flagship_city = "Denver"
 flagship_city_id = "denver"
-secondary_city_ids = []
+secondary_city_ids = ["aurora", "colorado_springs", "thornton", "westminster"]
 climate = "arid"
 has_wasm_sandbox = false
-utilities_label = "1,102 community utilities"
+health_agency = "Colorado Department of Public Health and Environment (CDPHE WQCD)"
+utilities_label = "1,060 community utilities"
 
 [federal_triage]
 population = 6012561

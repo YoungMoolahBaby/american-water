@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ia_pfas_vs_denmark"
+topic = "PFAS in alluvial & karst groundwater hubs"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Des Moines: non-detect PFAS; statewide: 405,784 Iowans (16.4% tested) > EPA 4/10 ppt MCLs"
+metro_worst = "Sioux City: 35.0 ppt PFHxS / 6.0 ppt PFOA / 4.3 ppt PFOS; Waterloo: 13.0 ppt PFHxS; Davenport: 4.1 ppt PFOA"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Sioux City's 45.3 ppt combined PFAS peak (22.6x Denmark's 2 ppt legal cap) and Waterloo's 13.0 ppt PFHxS expose Iowa's alluvial and limestone aquifers to AFFF and industrial PFAS plumes."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "ia_lead_and_nitrate_vs_netherlands"
+topic = "Lead service line density & farm nitrate pressure"
+standard_ids = ["lead", "nitrate"]
+flagship_now = "Des Moines: 0.0 ppb lead (runs industrial nitrate-removal plant); 95,724 IA lead/GRR lines (29.6/1k)"
+metro_worst = "Sioux City: 2.0 ppb lead; Cedar Rapids peaked at 5.62 ppb in 2023 before dropping to 1.62 ppb in 2025"
+global_best = "5.0 ppb lead cap; near-zero lead pipes; source-water nitrate protection"
+global_place = "Netherlands & Denmark"
+why_gap = "Iowa carries 29.6 projected lead/GRR lines per 1,000 residents (top-10 worst density in the U.S.) and forces downstream cities like Des Moines to pay tens of thousands per day to strip upstream tile-drained farm nitrate out of source rivers."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"

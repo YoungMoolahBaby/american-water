@@ -1,0 +1,37 @@
+id = "denver"
+name = "Denver"
+utility = "Denver Water"
+pwsid = "CO0116001"
+population = 1287000
+source_water = "Mountain snowmelt surface water (South Platte River & trans-basin Colorado River diversions)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/CO0116001/JSON"
+note = "Serving 1.29 million metro residents from high-elevation snowmelt, Denver Water tests non-detect for PFAS across 450 UCMR 5 records (zero recent EPA health violations) and holds tap lead at 3.6 ppb (Jun 2026) under its nationally watched no-cost Lead Reduction Program."
+
+[[reading]]
+standard = "lead"
+value = 3.6
+low = 3.1
+high = 3.9
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (3.6 ppb in Jun 2026; 3.1 ppb in Dec 2025; 3.9 ppb in Jun 2025)"
+note = "Passes EPA's 15 ppb action level and Dutch 5 ppb cap; EPA-approved Lead Reduction Program combines pH adjustment, free NSF-53 filters, and no-cost full lead service line replacement."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (450 records through Apr 2025; all below 4.0 ppt MRL; 10.8 ug/L natural lithium detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (450 records through Apr 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (450 records through Apr 2025; all below 3.0 ppt MRL)."

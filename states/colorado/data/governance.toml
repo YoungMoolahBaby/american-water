@@ -1,29 +1,51 @@
 # Colorado water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Colorado's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "cdphe_wqcd"
 jurisdiction = "colorado"
-name = "Colorado Drinking Water Primacy Agency"
+name = "Colorado Department of Public Health and Environment (CDPHE — Water Quality Control Division)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Colorado agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Colorado statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds Safe Drinking Water Act primacy over 2,276 active public water systems (1,060 community systems), enforces drinking-water MCLs and PFAS monitoring rules, and oversees Denver Water's EPA lead variance."
+cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 286k rural/mountain residents and does not allocate prior-appropriation river water rights."
+source = "https://cdphe.colorado.gov/water-quality"
+
+[[body]]
+id = "co_dwr"
+jurisdiction = "colorado"
+name = "Colorado Division of Water Resources (Office of the State Engineer)"
+role = "regulator"
+owns = "Administers Colorado's prior-appropriation water-rights doctrine, interstate river compacts (Colorado, South Platte, Arkansas, Rio Grande), reservoir operations, and well-permitting across 7 water divisions."
+cannot_do = "Regulates legal water rights and physical diversion priority rather than drinking-water treatment quality or municipal pipe financing."
+source = "https://dwr.colorado.gov/"
+
+[[body]]
+id = "co_cwcb"
+jurisdiction = "colorado"
+name = "Colorado Water Conservation Board (CWCB)"
+role = "regulator"
+owns = "Leads the Colorado Water Plan, funds conservation, turf-replacement, and water-supply storage projects, and coordinates Colorado River drought contingency planning."
+cannot_do = "Does not hold SDWA enforcement authority and does not directly administer federal DWSRF treatment loans."
+source = "https://cwcb.colorado.gov/"
+
+[[body]]
+id = "cwrpda"
+jurisdiction = "colorado"
+name = "Colorado Water Resources and Power Development Authority (CWRPDA)"
+role = "funder"
+owns = "Issues revenue bonds and partners with CDPHE and DOLA to finance Colorado's Drinking Water Revolving Fund (DWRF) and Water Pollution Control Revolving Fund (WPCRF), including BIL lead and PFAS allocations."
+cannot_do = "Provides primarily repayable loans and limited principal forgiveness against Colorado's $31.2B ($5,189/person) 20-year water and wastewater backlog."
+source = "https://www.cwrpda.com/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "colorado"
-name = "Colorado Local Public Water Systems"
+name = "Colorado Public Water Utilities & Special Districts (1,060 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Major Front Range utilities (Denver Water 1.29M, Aurora 533k, Colorado Springs 464k, Thornton 226k, Westminster 202k) plus hundreds of mountain and plains special districts build trans-basin pipelines, reuse plants, and treatment works."
+cannot_do = "Small rural plains and mountain districts struggle with compliance (58 CWS health violators and 21 EPA Serious Violators) and face steep unit costs for PFAS, arsenic, and radionuclide upgrades."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CO&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +104,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Colorado Local Water Rates & Municipal Bonds (Placeholder)"
+id = "co_local_rates_and_cwrpda"
+name = "Colorado Local Water Rates & CWRPDA DWRF Loans (Annual State Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Colorado's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers and repayable CWRPDA revolving loans shoulder most of Colorado's $31.2B 20-year backlog ($5,189/resident), leaving small plains and mountain utilities squeezed between arid-supply scarcity and new PFAS/lead compliance."
+source = "https://www.cwrpda.com/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Colorado statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "co_arid_466l_use_and_colorado_river"
+title = "Arid Colorado averages 466 L/person/day home water use (3.3x Singapore) amid Colorado River scarcity"
+bodies = ["co_dwr", "co_cwcb", "local_utilities"]
+metrics = ["home_use", "wastewater_reuse"]
+standards = ["pfoa", "pfos"]
+fixes = ["centralized_ro", "source_protection"]
+cities = ["denver", "aurora", "colorado_springs", "westminster"]
+what_drops = "Colorado public-supply domestic deliveries average 466 L/person/day (123.1 GPCD — top-10 highest in the U.S.) even as Front Range cities depend heavily on over-allocated Colorado River trans-basin diversions and declining snowpack."
+state_lever = "Scale CWCB turf-removal mandates, universal tiered outdoor-irrigation pricing, and direct/indirect potable reuse (expanding Aurora's Prairie Waters model with advanced GAC/RO PFAS polishing)."
+benchmark_contrast = "Singapore holds home water use to 141 L/day with 40% NEWater capacity; Israel holds home use to 152 L/day with 87% wastewater reuse."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[seam]]
+id = "co_downstream_pfas_and_military_plumes"
+title = "528,933 Coloradans (8.4% tested) exceed EPA 4 ppt PFAS MCLs in downstream rivers & AFFF plumes"
+bodies = ["cdphe_wqcd", "cwrpda", "local_utilities"]
+metrics = ["pfas", "meets_standards"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["thornton", "aurora"]
+what_drops = "While high-altitude snowmelt supplies (Denver, Colorado Springs, Westminster) test non-detect for PFAS, downstream Front Range systems like Thornton (7.1 ppt PFOA / 5.0 ppt PFOS / 5.9 ppt PFHxS) and military AFFF corridors south of Colorado Springs face federal MCL exceedances."
+state_lever = "Enforce CDPHE industrial PFAS pretreatment limits upstream of South Platte and Fountain Creek intakes and direct BIL Emerging Contaminants funds to affected Front Range and Security/Widefield treatment plants."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public water systems."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "co_5189_backlog_and_58_violators"
+title = "$31.2B 20-year backlog ($5,189/resident) leaves 58 mostly small community systems violating health standards"
+bodies = ["cdphe_wqcd", "cwrpda", "local_utilities"]
+metrics = ["funding_need", "meets_standards", "water_systems"]
+standards = ["arsenic", "radium", "nitrate", "lead"]
+fixes = ["radium_softening_hmo", "anion_ion_exchange", "lead_line_replacement"]
+cities = ["colorado_springs", "denver"]
+what_drops = "Colorado's five largest Front Range utilities maintain zero recent health violations, yet 58 of 1,060 active CWS (5.5%, 28,688 residents) recorded recent health-based SDWA violations (21 EPA Serious Violators) across scattered plains and mountain districts facing natural radium, arsenic, and a $5,189/person backlog."
+state_lever = "Use CWRPDA principal-forgiveness grants and regional special-district interconnections to bring small plains/mountain systems under shared certified operators and treatment hubs."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CO&p_systyp=CWS&p_act=Y"
+
+[[seam]]
+id = "co_lead_variance_vs_tail"
+title = "Colorado Springs hits 5.7 ppb tap lead (above Dutch 5 ppb cap) while Denver's variance program drives lead down"
+bodies = ["cdphe_wqcd", "cwrpda", "local_utilities"]
+metrics = ["lead_lines"]
+standards = ["lead"]
+fixes = ["lead_line_replacement", "corrosion_control"]
+cities = ["denver", "aurora", "colorado_springs"]
+what_drops = "Denver Water's EPA-approved Lead Reduction Program (free customer-side replacement plus pitcher filters) holds Denver at 3.6 ppb (Jun 2026), whereas Colorado Springs sits at 5.7 ppb (Dec 2025; 6.8 ppb in 2021) and Aurora rose to 4.7 ppb (Jun 2026) with 24,017 projected lead/GRR lines statewide."
+state_lever = "Replicate Denver Water's no-cost private-side replacement model across Colorado Springs, Pueblo, and older Front Range neighborhoods using CWRPDA BIL LSLR funds."
+benchmark_contrast = "The Netherlands enforces a 5 ppb tap-lead cap and eliminated nearly all lead service lines."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/CO0121150/JSON"

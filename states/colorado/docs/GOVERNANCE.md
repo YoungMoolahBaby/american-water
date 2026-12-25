@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Colorado's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Colorado bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Colorado bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Colorado | Colorado Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Colorado agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Colorado statutory limits). |
-| Colorado | Colorado Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Colorado | Colorado Department of Public Health and Environment (CDPHE — Water Quality Control Division) | regulator | Holds Safe Drinking Water Act primacy over 2,276 active public water systems (1,060 community systems), enforces drinking-water MCLs and PFAS monitoring rules, and oversees Denver Water's EPA lead variance. | Cannot enforce SDWA limits on private domestic wells serving 286k rural/mountain residents and does not allocate prior-appropriation river water rights. |
+| Colorado | Colorado Division of Water Resources (Office of the State Engineer) | regulator | Administers Colorado's prior-appropriation water-rights doctrine, interstate river compacts (Colorado, South Platte, Arkansas, Rio Grande), reservoir operations, and well-permitting across 7 water divisions. | Regulates legal water rights and physical diversion priority rather than drinking-water treatment quality or municipal pipe financing. |
+| Colorado | Colorado Water Conservation Board (CWCB) | regulator | Leads the Colorado Water Plan, funds conservation, turf-replacement, and water-supply storage projects, and coordinates Colorado River drought contingency planning. | Does not hold SDWA enforcement authority and does not directly administer federal DWSRF treatment loans. |
+| Colorado | Colorado Water Resources and Power Development Authority (CWRPDA) | funder | Issues revenue bonds and partners with CDPHE and DOLA to finance Colorado's Drinking Water Revolving Fund (DWRF) and Water Pollution Control Revolving Fund (WPCRF), including BIL lead and PFAS allocations. | Provides primarily repayable loans and limited principal forgiveness against Colorado's $31.2B ($5,189/person) 20-year water and wastewater backlog. |
+| Colorado | Colorado Public Water Utilities & Special Districts (1,060 Community Systems) | operator | Major Front Range utilities (Denver Water 1.29M, Aurora 533k, Colorado Springs 464k, Thornton 226k, Westminster 202k) plus hundreds of mountain and plains special districts build trans-basin pipelines, reuse plants, and treatment works. | Small rural plains and mountain districts struggle with compliance (58 CWS health violators and 21 EPA Serious Violators) and face steep unit costs for PFAS, arsenic, and radionuclide upgrades. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Colorado Local Water Rates & Municipal Bonds (Placeholder) | Colorado Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Colorado's real DWSRF, CWSRF, and state grant annual capacities. |
+| Colorado Local Water Rates & CWRPDA DWRF Loans (Annual State Grants Not Yet Cataloged) | Colorado Public Water Utilities & Special Districts (1,060 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable CWRPDA revolving loans shoulder most of Colorado's $31.2B 20-year backlog ($5,189/resident), leaving small plains and mountain utilities squeezed between arid-supply scarcity and new PFAS/lead compliance. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### Arid Colorado averages 466 L/person/day home water use (3.3x Singapore) amid Colorado River scarcity
 
-- **Bodies involved:** Colorado Drinking Water Primacy Agency; Colorado Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Colorado lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Colorado statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Colorado Division of Water Resources (Office of the State Engineer); Colorado Water Conservation Board (CWCB); Colorado Public Water Utilities & Special Districts (1,060 Community Systems)
+- **Visible right now in:** Denver, Aurora, Colorado Springs, Westminster
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** Water used at home, per person per day; Treated wastewater that is used again
+- **What drops through the seam:** Colorado public-supply domestic deliveries average 466 L/person/day (123.1 GPCD — top-10 highest in the U.S.) even as Front Range cities depend heavily on over-allocated Colorado River trans-basin diversions and declining snowpack.
+- **Concrete Colorado lever:** Scale CWCB turf-removal mandates, universal tiered outdoor-irrigation pricing, and direct/indirect potable reuse (expanding Aurora's Prairie Waters model with advanced GAC/RO PFAS polishing).
+- **Global benchmark contrast:** Singapore holds home water use to 141 L/day with 40% NEWater capacity; Israel holds home use to 152 L/day with 87% wastewater reuse.
+- [source](https://doi.org/10.5066/F7TB15V5)
+
+### 528,933 Coloradans (8.4% tested) exceed EPA 4 ppt PFAS MCLs in downstream rivers & AFFF plumes
+
+- **Bodies involved:** Colorado Department of Public Health and Environment (CDPHE — Water Quality Control Division); Colorado Water Resources and Power Development Authority (CWRPDA); Colorado Public Water Utilities & Special Districts (1,060 Community Systems)
+- **Visible right now in:** Thornton, Aurora
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** While high-altitude snowmelt supplies (Denver, Colorado Springs, Westminster) test non-detect for PFAS, downstream Front Range systems like Thornton (7.1 ppt PFOA / 5.0 ppt PFOS / 5.9 ppt PFHxS) and military AFFF corridors south of Colorado Springs face federal MCL exceedances.
+- **Concrete Colorado lever:** Enforce CDPHE industrial PFAS pretreatment limits upstream of South Platte and Fountain Creek intakes and direct BIL Emerging Contaminants funds to affected Front Range and Security/Widefield treatment plants.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public water systems.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### $31.2B 20-year backlog ($5,189/resident) leaves 58 mostly small community systems violating health standards
+
+- **Bodies involved:** Colorado Department of Public Health and Environment (CDPHE — Water Quality Control Division); Colorado Water Resources and Power Development Authority (CWRPDA); Colorado Public Water Utilities & Special Districts (1,060 Community Systems)
+- **Visible right now in:** Colorado Springs, Denver
+- **Hazards affected:** Arsenic, Combined Radium (226 + 228), Nitrate (as N), Lead
+- **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Public water systems meeting every federal health standard; Separate public water systems
+- **What drops through the seam:** Colorado's five largest Front Range utilities maintain zero recent health violations, yet 58 of 1,060 active CWS (5.5%, 28,688 residents) recorded recent health-based SDWA violations (21 EPA Serious Violators) across scattered plains and mountain districts facing natural radium, arsenic, and a $5,189/person backlog.
+- **Concrete Colorado lever:** Use CWRPDA principal-forgiveness grants and regional special-district interconnections to bring small plains/mountain systems under shared certified operators and treatment hubs.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance.
+- [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CO&p_systyp=CWS&p_act=Y)
+
+### Colorado Springs hits 5.7 ppb tap lead (above Dutch 5 ppb cap) while Denver's variance program drives lead down
+
+- **Bodies involved:** Colorado Department of Public Health and Environment (CDPHE — Water Quality Control Division); Colorado Water Resources and Power Development Authority (CWRPDA); Colorado Public Water Utilities & Special Districts (1,060 Community Systems)
+- **Visible right now in:** Denver, Aurora, Colorado Springs
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground
+- **What drops through the seam:** Denver Water's EPA-approved Lead Reduction Program (free customer-side replacement plus pitcher filters) holds Denver at 3.6 ppb (Jun 2026), whereas Colorado Springs sits at 5.7 ppb (Dec 2025; 6.8 ppb in 2021) and Aurora rose to 4.7 ppb (Jun 2026) with 24,017 projected lead/GRR lines statewide.
+- **Concrete Colorado lever:** Replicate Denver Water's no-cost private-side replacement model across Colorado Springs, Pueblo, and older Front Range neighborhoods using CWRPDA BIL LSLR funds.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb tap-lead cap and eliminated nearly all lead service lines.
+- [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/CO0121150/JSON)
 
 ## Notes and sources
 
-**Colorado Drinking Water Primacy Agency** (`state_primacy_agency`) — Colorado
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Colorado agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Colorado statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Colorado Department of Public Health and Environment (CDPHE — Water Quality Control Division)** (`cdphe_wqcd`) — Colorado
+  - Owns: Holds Safe Drinking Water Act primacy over 2,276 active public water systems (1,060 community systems), enforces drinking-water MCLs and PFAS monitoring rules, and oversees Denver Water's EPA lead variance.
+  - Limit: Cannot enforce SDWA limits on private domestic wells serving 286k rural/mountain residents and does not allocate prior-appropriation river water rights. [source](https://cdphe.colorado.gov/water-quality)
 
-**Colorado Local Public Water Systems** (`local_utilities`) — Colorado
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Colorado Division of Water Resources (Office of the State Engineer)** (`co_dwr`) — Colorado
+  - Owns: Administers Colorado's prior-appropriation water-rights doctrine, interstate river compacts (Colorado, South Platte, Arkansas, Rio Grande), reservoir operations, and well-permitting across 7 water divisions.
+  - Limit: Regulates legal water rights and physical diversion priority rather than drinking-water treatment quality or municipal pipe financing. [source](https://dwr.colorado.gov/)
+
+**Colorado Water Conservation Board (CWCB)** (`co_cwcb`) — Colorado
+  - Owns: Leads the Colorado Water Plan, funds conservation, turf-replacement, and water-supply storage projects, and coordinates Colorado River drought contingency planning.
+  - Limit: Does not hold SDWA enforcement authority and does not directly administer federal DWSRF treatment loans. [source](https://cwcb.colorado.gov/)
+
+**Colorado Water Resources and Power Development Authority (CWRPDA)** (`cwrpda`) — Colorado
+  - Owns: Issues revenue bonds and partners with CDPHE and DOLA to finance Colorado's Drinking Water Revolving Fund (DWRF) and Water Pollution Control Revolving Fund (WPCRF), including BIL lead and PFAS allocations.
+  - Limit: Provides primarily repayable loans and limited principal forgiveness against Colorado's $31.2B ($5,189/person) 20-year water and wastewater backlog. [source](https://www.cwrpda.com/)
+
+**Colorado Public Water Utilities & Special Districts (1,060 Community Systems)** (`local_utilities`) — Colorado
+  - Owns: Major Front Range utilities (Denver Water 1.29M, Aurora 533k, Colorado Springs 464k, Thornton 226k, Westminster 202k) plus hundreds of mountain and plains special districts build trans-basin pipelines, reuse plants, and treatment works.
+  - Limit: Small rural plains and mountain districts struggle with compliance (58 CWS health violators and 21 EPA Serious Violators) and face steep unit costs for PFAS, arsenic, and radionuclide upgrades. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CO&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Colorado Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Colorado Local Water Rates & CWRPDA DWRF Loans (Annual State Grants Not Yet Cataloged)** (`co_local_rates_and_cwrpda`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Colorado's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable CWRPDA revolving loans shoulder most of Colorado's $31.2B 20-year backlog ($5,189/resident), leaving small plains and mountain utilities squeezed between arid-supply scarcity and new PFAS/lead compliance. [source](https://www.cwrpda.com/)

@@ -1,0 +1,49 @@
+id = "thornton"
+name = "Thornton"
+utility = "City of Thornton Water Utilities"
+pwsid = "CO0101150"
+population = 226465
+source_water = "Surface water (Clear Creek & downstream South Platte River alluvial gravel lakes)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Drawing downstream of the Denver metro along the South Platte and Clear Creek, Thornton holds tap lead at 2.3 ppb (Dec 2025) with zero recent SDWA violations, but EPA UCMR 5 detected 7.1 ppt PFOA and 5.0 ppt PFOS (both above EPA's 4 ppt federal MCLs) plus 5.9 ppt PFHxS."
+
+[[reading]]
+standard = "lead"
+value = 2.3
+low = 1.4
+high = 2.3
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (2.3 ppb in Dec 2025; 1.4 ppb in 2024 and 2023)"
+note = "Passes EPA and Dutch tap-lead caps; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+value = 7.1
+low = 0.0
+high = 7.1
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Feb 2023; 210 records through Nov 2023)"
+note = "Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 5.0
+low = 0.0
+high = 5.0
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Feb 2023; alongside 12.6 ppt PFHxA, 12.4 ppt PFPeA, 10.4 ppt PFBA, 8.1 ppt PFBS, 34 ug/L lithium)"
+note = "Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029) and drives an 18.0 ppt combined sum-of-4-PFAS peak (9x Denmark's 2 ppt cap)."
+
+[[reading]]
+standard = "pfhxs"
+value = 5.9
+low = 0.0
+high = 5.9
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Feb 2023)"
+note = "Below EPA's 10.0 ppt PFHxS MCL, contributing to downstream South Platte multi-PFAS exposure."

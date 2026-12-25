@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "co_arid_use_and_pfas_vs_israel_denmark"
+topic = "Arid home water demand & Front Range PFAS"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Denver: non-detect PFAS; CO home use: 466 L/person/day (3.1x Israel, 3.3x Singapore)"
+metro_worst = "Thornton (downstream South Platte): 7.1 ppt PFOA / 5.0 ppt PFOS / 5.9 ppt PFHxS (9x Denmark 2 ppt cap)"
+global_best = "2.0 ppt PFAS cap (Denmark); 141–152 L/day & 87% reuse (Singapore/Israel)"
+global_place = "Israel & Denmark"
+why_gap = "Mountain headwater cities (Denver, Colorado Springs) test non-detect for PFAS, but downstream Front Range utilities like Thornton pull treated urban effluent carrying 7.1 ppt PFOA / 5.0 ppt PFOS while arid-state household demand averages 466 L/day."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "co_lead_vs_netherlands"
+topic = "Tap lead in older Front Range neighborhoods"
+standard_ids = ["lead"]
+flagship_now = "Denver: 3.6 ppb (Jun 2026 under EPA-variance Lead Reduction Program); Aurora: 4.7 ppb"
+metro_worst = "Colorado Springs: 5.7 ppb 90th pct (Dec 2025; 6.8 ppb in 2021 — fails Dutch 5 ppb cap)"
+global_best = "5.0 ppb legal cap; near-zero lead service lines"
+global_place = "Netherlands"
+why_gap = "Denver Water's nationally watched no-cost Lead Reduction Program keeps Denver at 3.6 ppb, whereas Colorado Springs (5.7 ppb) exceeds the Dutch 5 ppb legal cap and Aurora (4.7 ppb) sits just under it."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/CO0121150/JSON"

@@ -1,0 +1,37 @@
+id = "aurora"
+name = "Aurora"
+utility = "Aurora Water"
+pwsid = "CO0103005"
+population = 533407
+source_water = "Mountain surface water (South Platte, Arkansas & Colorado basins) + Prairie Waters indirect potable reuse"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/CO0103005/JSON"
+note = "Pioneering arid indirect potable reuse (Prairie Waters), Aurora tests non-detect for regulated PFAS across 360 UCMR 5 records (trace short-chain 7.8 ppt PFBA / 7.2 ppt PFPeA) with zero recent EPA health violations, while 90th-percentile tap lead climbed to 4.7 ppb in Jun 2026."
+
+[[reading]]
+standard = "lead"
+value = 4.7
+low = 1.3
+high = 4.7
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (4.7 ppb in Jun 2026; up from 2.5 ppb in Dec 2025 and 1.3 ppb in 2021)"
+note = "Passes EPA's 15 ppb action level, but rose close to the Dutch 5.0 ppb legal cap in Jun 2026."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (360 records through Oct 2023; all below 4.0 ppt MRL; unregulated short-chain PFBA 7.8 ppt and PFPeA 7.2 ppt detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (360 records through Oct 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (360 records through Oct 2023; all below 3.0 ppt MRL)."

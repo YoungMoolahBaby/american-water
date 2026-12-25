@@ -324,7 +324,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Colorado."
+value = 4
+low = 4
+high = 5
+year = 2026
+conf = "high"
+source = "https://cdphe.colorado.gov/water-quality"
+note = "Four core state bodies split Colorado drinking-water quality, allocation, and financing: CDPHE Water Quality Control Division (SDWA primacy), Division of Water Resources / State Engineer (prior-appropriation water rights), Colorado Water Conservation Board (CWCB, statewide water plan & supply grants), and CWRPDA (DWSRF/WPCRF bond financing), alongside DOLA small-system technical grants (high end 5)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

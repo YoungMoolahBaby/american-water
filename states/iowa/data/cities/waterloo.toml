@@ -1,0 +1,41 @@
+id = "waterloo"
+name = "Waterloo"
+utility = "Waterloo Water Works"
+pwsid = "IA0790074"
+population = 69504
+source_water = "Municipal groundwater wells (Devonian Silurian-Devonian limestone aquifer)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Waterloo holds tap lead at 1.8 ppb (Dec 2025) with zero recent EPA health violations, but EPA UCMR 5 detected 13.0 ppt PFHxS in municipal groundwater — exceeding EPA's 10 ppt federal PFHxS MCL."
+
+[[reading]]
+standard = "lead"
+value = 1.8
+low = 1.2
+high = 2.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (1.8 ppb in Dec 2025; 2.0 ppb in 2024; 1.2 ppb in 2023)"
+note = "Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (540 records through Aug 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (540 records through Aug 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+value = 13.0
+low = 0.0
+high = 13.0
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Feb 2023; alongside 4.8 ppt PFPeA, 3.2 ppt PFBS, and 20 ug/L lithium)"
+note = "Exceeds EPA's 10.0 ppt federal PFHxS MCL (effective 2029) and is 6.5x Denmark's 2 ppt sum-of-4-PFAS cap."

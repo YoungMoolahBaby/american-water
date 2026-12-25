@@ -1,0 +1,37 @@
+id = "cedar_rapids"
+name = "Cedar Rapids"
+utility = "City of Cedar Rapids Water Division"
+pwsid = "IA5715093"
+population = 142364
+source_water = "Groundwater under direct influence of surface water (Cedar River alluvial collector wells)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/IA5715093/JSON"
+note = "Cedar Rapids tested non-detect for PFAS across 240 EPA UCMR 5 records and cut 90th-percentile tap lead from 5.62 ppb (Dec 2023, above the Dutch 5 ppb cap) down to 1.62 ppb (Dec 2025) with zero recent EPA health violations."
+
+[[reading]]
+standard = "lead"
+value = 1.62
+low = 1.62
+high = 5.62
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (1.62 ppb in Dec 2025; down from 2.6 ppb in 2024 and 5.62 ppb in 2023)"
+note = "Rebounded cleanly below the Dutch 5 ppb cap by 2025; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (240 records through Oct 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (240 records through Oct 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (240 records through Oct 2023; all below 3.0 ppt MRL)."

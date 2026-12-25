@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Iowa."
+value = 3
+low = 3
+high = 4
+year = 2026
+conf = "high"
+source = "https://www.iowadnr.gov/Environmental-Protection/Water-Quality/Drinking-Water-Compliance"
+note = "Three core state agencies split Iowa drinking-water oversight: Iowa DNR (SDWA primacy, PFAS monitoring, and SRF technical ranking), the Iowa Finance Authority (IFA, DWSRF/CWSRF bond financing), and the Iowa Utilities Commission (IUC, investor-owned water rates like Iowa-American Water), alongside IDALS voluntary agricultural nutrient programs (high end 4)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

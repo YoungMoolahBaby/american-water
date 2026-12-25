@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 4 behind, 5 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 5 behind, 4 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -34,7 +34,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | Iowa | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| State and regional bodies that share responsibility for water | no number | 1 agency (2007) | 1 agency (2025) | n/a | n/a | 1 agency | **not measured** |
+| State and regional bodies that share responsibility for water | 3 agencies (2026) | 1 agency (2007) | 1 agency (2025) | n/a | n/a | 1 agency | **behind** by 2 agencies |
 | Separate public water systems | 1,826 systems (2026) | 56 systems (2021) | 1 system (2025) | 10 systems (2024) | 2,300 systems (2025) | none yet | no target yet |
 | Drinking water and wastewater work needed over 20 years | $22.4 bn (2022) | n/a | n/a | n/a | n/a | none yet | no target yet |
 
@@ -101,7 +101,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **State and regional bodies that share responsibility for water** (`state_agencies`)
   - Count distinct state agencies and regional authorities splitting water quality, allocation, and financing.
   - Target: Singapore's PUB runs the full water loop under one statutory agency.
-  - Iowa: Not yet researched for Iowa.
+  - Iowa: 3 (range 3 to 4), confidence high. Three core state agencies split Iowa drinking-water oversight: Iowa DNR (SDWA primacy, PFAS monitoring, and SRF technical ranking), the Iowa Finance Authority (IFA, DWSRF/CWSRF bond financing), and the Iowa Utilities Commission (IUC, investor-owned water rates like Iowa-American Water), alongside IDALS voluntary agricultural nutrient programs (high end 4). [source](https://www.iowadnr.gov/Environmental-Protection/Water-Quality/Drinking-Water-Compliance)
   - Israel: 1, confidence medium. Single Israel Water Authority since 2007. [source](https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf)
   - Singapore: 1, confidence high. PUB runs catchments, treatment, taps, sewers, recycling, and desalination. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 

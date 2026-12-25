@@ -1,0 +1,37 @@
+id = "colorado_springs"
+name = "Colorado Springs"
+utility = "Colorado Springs Utilities"
+pwsid = "CO0121150"
+population = 464111
+source_water = "Mountain snowmelt surface water (Pikes Peak & Arkansas/Colorado trans-basin diversions)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/CO0121150/JSON"
+note = "Mountain snowmelt keeps Colorado Springs Utilities non-detect for PFAS across 720 UCMR 5 records with zero recent EPA health violations, but 90th-percentile tap lead sits at 5.7 ppb (Dec 2025; 6.8 ppb in 2021) — exceeding the Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "lead"
+value = 5.7
+low = 3.7
+high = 6.8
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (5.7 ppb in Dec 2025; 6.8 ppb in 2021; 3.7 ppb in 2020)"
+note = "Passes EPA's 15 ppb action level, but exceeds the Netherlands' 5.0 ppb legal cap across the two most recent compliance rounds."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (720 records through Jul 2025; all below 4.0 ppt MRL; 17.0 ug/L natural lithium detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (720 records through Jul 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (720 records through Jul 2025; all below 3.0 ppt MRL)."
