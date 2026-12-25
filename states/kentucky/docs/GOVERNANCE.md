@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Kentucky's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Kentucky bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**4 Kentucky bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,10 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Kentucky | Kentucky Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Kentucky agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Kentucky statutory limits). |
-| Kentucky | Kentucky Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Kentucky | Kentucky Energy & Environment Cabinet — Division of Water (EEC/DOW) | regulator | Holds SDWA primacy over 446 active public water systems (375 community systems), enforces drinking-water compliance and PFAS monitoring, and ranks technical priority lists for DWSRF/CWSRF. | Cannot enforce SDWA testing on 440,663 Kentuckians using private domestic wells and does not regulate utility water rates (KPSC does for jurisdictional systems). |
+| Kentucky | Kentucky Infrastructure Authority (KIA) | funder | Administers Kentucky's DWSRF and CWSRF revolving loans, Cleaner Water Program grants, and regional Area Development District (ADD) project pipelines. | Does not enforce drinking-water health standards (DOW does) and cannot close Kentucky's $15.3B 20-year backlog with loans alone. |
+| Kentucky | Kentucky Public Service Commission (KPSC) | regulator | Regulates rates, financing, and non-revenue water-loss rules (15% threshold) for investor-owned utilities (including Kentucky American Water serving 669k) and rural public water districts and associations. | Does not regulate municipal utilities such as Louisville Water Company or city-owned systems. |
+| Kentucky | Kentucky Municipal Utilities, Water Districts & Private Companies (375 Community Systems) | operator | Major hubs (Louisville Water 807k, Kentucky American Water 669k, Northern KY Water District 260k, Hardin Co. WD #2 76k, Georgetown 45k) and ~370 rural districts operate river plants and pipes. | Small Appalachian and rural water districts struggle with severe pipe leaks (often >25% water loss), flood damage, and PFAS filtration capital costs. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +40,71 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Kentucky Local Water Rates & Municipal Bonds (Placeholder) | Kentucky Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Kentucky's real DWSRF, CWSRF, and state grant annual capacities. |
+| Kentucky Utility Rates, KIA DWSRF/CWSRF & Cleaner Water Program (Full Annual Grants Not Yet Cataloged) | Kentucky Municipal Utilities, Water Districts & Private Companies (375 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers carry most of Kentucky's $15.3B 20-year water and wastewater backlog ($7.84B drinking water + $7.48B clean water), including Ohio River PFAS treatment for 1.34M residents and chronic Eastern Kentucky pipe leaks. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 1.34M Kentuckians (27.7%) across 32 utilities tested above federal PFAS limits
 
-- **Bodies involved:** Kentucky Drinking Water Primacy Agency; Kentucky Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Kentucky lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Kentucky statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Kentucky Energy & Environment Cabinet — Division of Water (EEC/DOW); Kentucky Infrastructure Authority (KIA); Kentucky Municipal Utilities, Water Districts & Private Companies (375 Community Systems)
+- **Visible right now in:** Louisville (Louisville Water Co.), Georgetown, KY, Elizabethtown (Hardin County WD #2), Northern Kentucky (Covington / Newport — NKWD)
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
+- **What drops through the seam:** EPA UCMR 5 found 32 of 231 tested Kentucky systems (1,335,703 residents, 27.7%) over 2024 EPA PFAS MCLs — led by Louisville (807k: 7.5 ppt PFOA), Georgetown (12.0 ppt PFOS / 9.3 ppt PFOA), Hardin Co. WD #2 (6.2/5.3 ppt), Paducah (8.1/5.8 ppt), Harrison Co. (47.9 ppt PFOS), and Big Sandy (25.0 ppt GenX) — whereas Northern KY's GAC plant achieved non-detect on the same Ohio River.
+- **Concrete Kentucky lever:** Expand Northern Kentucky-style GAC/ion-exchange upgrades across the 32 affected utilities using KIA BIL Emerging Contaminants grants and enforce interstate ORSANCO/Ohio River industrial PFAS discharge limits.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 36,093 lead/GRR service lines & Elizabethtown (Hardin Co. WD #2) rising to 6.0 ppb lead
+
+- **Bodies involved:** Kentucky Energy & Environment Cabinet — Division of Water (EEC/DOW); Kentucky Infrastructure Authority (KIA); Kentucky Municipal Utilities, Water Districts & Private Companies (375 Community Systems)
+- **Visible right now in:** Elizabethtown (Hardin County WD #2), Georgetown, KY, Louisville (Louisville Water Co.)
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** EPA projects 6,756 lead + 29,337 GRR service lines across Kentucky; Hardin Co. WD #2 jumped from 2.0 ppb (2021) to 6.0 ppb (2024, failing the Dutch 5 ppb cap) and Georgetown reached 5.0 ppb.
+- **Concrete Kentucky lever:** Direct KIA BIL Lead Service Line Replacement principal forgiveness to complete inventories and replace all 36,093 lead/GRR pipes ahead of EPA's 2037 deadline.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+
+### Severe rural water loss across KPSC-regulated districts & $15.3B 20-year backlog
+
+- **Bodies involved:** Kentucky Public Service Commission (KPSC); Kentucky Infrastructure Authority (KIA); Kentucky Energy & Environment Cabinet — Division of Water (EEC/DOW); Kentucky Municipal Utilities, Water Districts & Private Companies (375 Community Systems)
+- **Visible right now in:** Lexington (Kentucky American Water), Northern Kentucky (Covington / Newport — NKWD), Louisville (Louisville Water Co.)
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Separate public water systems; Drinking water and wastewater work needed over 20 years; Water used at home, per person per day
+- **What drops through the seam:** Despite high federal SDWA compliance (99.5% CWS), dozens of Eastern Kentucky and rural water districts lose >20-40% of treated water through leaking hillside mains while facing flood recovery and $15.3B in 20-year needs.
+- **Concrete Kentucky lever:** Pair KPSC's 15% water-loss surcharge/enforcement audits with KIA grant-funded main replacements and regional mergers into strong hubs like Louisville Water and NKWD.
+- **Global benchmark contrast:** Denmark uses a >10% water-loss penalty tax to keep leaks at 6.9%, and the Netherlands holds unbilled water to 6.5%.
+- [source](https://psc.ky.gov/)
+
+### 441k Kentuckians on unregulated private wells in karst limestone groundwater
+
+- **Bodies involved:** Kentucky Energy & Environment Cabinet — Division of Water (EEC/DOW)
+- **Visible right now in:** Elizabethtown (Hardin County WD #2), Georgetown, KY
+- **Hazards affected:** Nitrate (as N), Arsenic
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** 440,663 rural Kentuckians draw from private domestic wells outside SDWA testing across fractured karst aquifers where farm runoff, septic systems, and surface spills rapidly reach groundwater.
+- **Concrete Kentucky lever:** Fund county-level karst wellhead protection, septic remediation, and subsidized nitrate/bacteria/PFAS testing for private-well households.
+- **Global benchmark contrast:** Denmark maps aquifers nationally and enforces binding recharge-zone protections over groundwater supplies.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**Kentucky Drinking Water Primacy Agency** (`state_primacy_agency`) — Kentucky
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Kentucky agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Kentucky statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Kentucky Energy & Environment Cabinet — Division of Water (EEC/DOW)** (`ky_dow`) — Kentucky
+  - Owns: Holds SDWA primacy over 446 active public water systems (375 community systems), enforces drinking-water compliance and PFAS monitoring, and ranks technical priority lists for DWSRF/CWSRF.
+  - Limit: Cannot enforce SDWA testing on 440,663 Kentuckians using private domestic wells and does not regulate utility water rates (KPSC does for jurisdictional systems). [source](https://eec.ky.gov/Environmental-Protection/Water/Drinking/Pages/default.aspx)
 
-**Kentucky Local Public Water Systems** (`local_utilities`) — Kentucky
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Kentucky Infrastructure Authority (KIA)** (`ky_kia`) — Kentucky
+  - Owns: Administers Kentucky's DWSRF and CWSRF revolving loans, Cleaner Water Program grants, and regional Area Development District (ADD) project pipelines.
+  - Limit: Does not enforce drinking-water health standards (DOW does) and cannot close Kentucky's $15.3B 20-year backlog with loans alone. [source](https://kia.ky.gov/)
+
+**Kentucky Public Service Commission (KPSC)** (`ky_psc`) — Kentucky
+  - Owns: Regulates rates, financing, and non-revenue water-loss rules (15% threshold) for investor-owned utilities (including Kentucky American Water serving 669k) and rural public water districts and associations.
+  - Limit: Does not regulate municipal utilities such as Louisville Water Company or city-owned systems. [source](https://psc.ky.gov/)
+
+**Kentucky Municipal Utilities, Water Districts & Private Companies (375 Community Systems)** (`local_utilities`) — Kentucky
+  - Owns: Major hubs (Louisville Water 807k, Kentucky American Water 669k, Northern KY Water District 260k, Hardin Co. WD #2 76k, Georgetown 45k) and ~370 rural districts operate river plants and pipes.
+  - Limit: Small Appalachian and rural water districts struggle with severe pipe leaks (often >25% water loss), flood damage, and PFAS filtration capital costs. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=KY&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +130,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Kentucky Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Kentucky Utility Rates, KIA DWSRF/CWSRF & Cleaner Water Program (Full Annual Grants Not Yet Cataloged)** (`ky_local_rates_and_kia_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Kentucky's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers carry most of Kentucky's $15.3B 20-year water and wastewater backlog ($7.84B drinking water + $7.48B clean water), including Ohio River PFAS treatment for 1.34M residents and chronic Eastern Kentucky pipe leaks. [source](https://kia.ky.gov/)

@@ -1,0 +1,47 @@
+# Hardin County Water District #2 (Elizabethtown) tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "hardin_county_wd2"
+name = "Elizabethtown (Hardin County WD #2)"
+utility = "Hardin County Water District #2"
+pwsid = "KY0470175"
+population = 76326
+source_water = "Surface water & spring (Nolin River, White Mills Spring & City Lake)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Central Kentucky regional district (76k residents in the Elizabethtown/Glendale corridor) showing dual lead and PFAS gaps: EPA SDWIS 90th-percentile tap lead rose to 6.0 ppb in 2024 (exceeding Netherlands' 5 ppb cap, up from 2.0 ppb in 2021), while EPA UCMR 5 detected 6.2 ppt PFOA and 5.3 ppt PFOS (both above EPA's 4 ppt MCL) plus 4.7 ppt PFNA through Aug 2025."
+
+[[reading]]
+standard = "lead"
+value = 6.0
+low = 6.0
+high = 6.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.006 mg/L (6.0 ppb) 90th-percentile tap lead in EPA SDWIS (up from 2.0 ppb in 2021); meets EPA's 15 ppb Action Level but fails Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+value = 6.2
+low = 6.2
+high = 6.2
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 peak entry-point sample (through Aug 2025)"
+note = "6.2 ppt PFOA peak in EPA UCMR 5 — exceeds EPA's 4 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 5.3
+low = 5.3
+high = 5.3
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 peak entry-point sample (through Aug 2025)"
+note = "5.3 ppt PFOS peak in EPA UCMR 5 — exceeds EPA's 4 ppt MCL (4.7 ppt PFNA and 5.2 ppt PFBS also detected)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Aug 2025."

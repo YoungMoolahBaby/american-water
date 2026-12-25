@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of North Dakota's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 North Dakota bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**4 North Dakota bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,10 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| North Dakota | North Dakota Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact North Dakota agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact North Dakota statutory limits). |
-| North Dakota | North Dakota Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| North Dakota | North Dakota Department of Environmental Quality (NDDEQ — Division of Municipal Facilities) | regulator | Holds SDWA primacy over 407 active public water systems (317 community systems), enforces lead/copper and drinking-water compliance, and manages technical priority lists for DWSRF and CWSRF. | Cannot mandate testing on 46,353 North Dakotans on private domestic wells and does not build or allocate regional water supply pipelines (DWR/SWC does). |
+| North Dakota | North Dakota Department of Water Resources & State Water Commission (DWR / SWC) | planner | Allocates surface-water and groundwater rights and leads state cost-share funding and construction for mega-regional pipelines (Southwest Pipeline Project, NAWS to Minot, Red River Valley Water Supply Project to Fargo/Grand Forks). | Does not hold SDWA enforcement primacy (NDDEQ does) or replace private household lead service lines. |
+| North Dakota | North Dakota Public Finance Authority (PFA — Industrial Commission) | funder | Issues revenue bonds and administers below-market loans and BIL principal forgiveness for North Dakota's DWSRF and CWSRF programs in partnership with NDDEQ. | Does not set environmental standards or directly operate municipal water utilities. |
+| North Dakota | North Dakota Municipal Utilities & Regional Rural Water Districts (317 Community Systems) | operator | Five urban systems (Fargo 121k, Bismarck 72k, Grand Forks 57k, Minot 49k, West Fargo 35k) serve 42% of residents alongside ~310 rural water districts and small Plains towns. | Sparse populations and extreme cold-climate freeze-thaw cycles inflate pipe replacement costs, leaving Minot (13.5 ppb) and Grand Forks (8.91 ppb) with stubborn lead levels. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +40,71 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| North Dakota Local Water Rates & Municipal Bonds (Placeholder) | North Dakota Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with North Dakota's real DWSRF, CWSRF, and state grant annual capacities. |
+| North Dakota Utility Rates, NDDEQ/PFA SRF Loans & SWC Resources Trust Fund (Full Annual Grants Not Yet Cataloged) | North Dakota Municipal Utilities & Regional Rural Water Districts (317 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | North Dakota faces the highest per-capita 20-year water/sewer need in the contiguous U.S. ($7,256/resident — $5.8B total: $3.17B drinking water + $2.62B clean water) across 799k people, requiring oil-tax Resources Trust grants alongside PFA SRF loans. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### Minot (13.5 ppb, >2027 EPA 10 ppb bar) & Grand Forks (8.91 ppb) lead spikes across 10,050 lead/GRR pipes
 
-- **Bodies involved:** North Dakota Drinking Water Primacy Agency; North Dakota Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete North Dakota lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to North Dakota statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** North Dakota Department of Environmental Quality (NDDEQ — Division of Municipal Facilities); North Dakota Public Finance Authority (PFA — Industrial Commission); North Dakota Municipal Utilities & Regional Rural Water Districts (317 Community Systems)
+- **Visible right now in:** Minot, Grand Forks, Bismarck, Fargo
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground
+- **What drops through the seam:** EPA projects 9,272 lead + 778 GRR service lines across North Dakota; Minot rose to 13.5 ppb in 2024 (up from 10.8 ppb in 2021 — already over EPA's Nov 2027 10 ppb Action Level) and Grand Forks climbed to 8.91 ppb (failing Netherlands' 5 ppb cap).
+- **Concrete North Dakota lever:** Dedicate NDDEQ/PFA BIL Lead Service Line Replacement principal forgiveness and Resources Trust cost-share grants to full public-plus-private removal in Minot and Grand Forks before 2027.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide.
+- [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/ND5100660/JSON)
+
+### #1 highest per-capita water backlog in America ($7,256/person, $5.8B) driven by regional drought pipelines
+
+- **Bodies involved:** North Dakota Department of Water Resources & State Water Commission (DWR / SWC); North Dakota Public Finance Authority (PFA — Industrial Commission); North Dakota Municipal Utilities & Regional Rural Water Districts (317 Community Systems)
+- **Visible right now in:** Fargo, Grand Forks, Minot, West Fargo
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Separate public water systems
+- **What drops through the seam:** North Dakota's $5.8B 20-year capital need equals $7,256 per resident — the steepest in the lower 48 — driven by multi-hundred-mile Missouri River drought-insurance pipelines (Red River Valley Water Supply & NAWS) and freeze-thaw pipe renewal.
+- **Concrete North Dakota lever:** Pair state Resources Trust Fund oil-extraction grants with binding regional wholesale governance and full-cost depreciation reserves so long pipelines stay solvent long-term.
+- **Global benchmark contrast:** Israel's Mekorot operates a national bulk carrier backed by uniform national tariffs and metering under a single Water Authority.
+- [source](https://www.dwr.nd.gov/)
+
+### 303 L/day household water use (3.1x Denmark) increases Red River & Missouri River drought exposure
+
+- **Bodies involved:** North Dakota Department of Water Resources & State Water Commission (DWR / SWC); North Dakota Municipal Utilities & Regional Rural Water Districts (317 Community Systems)
+- **Visible right now in:** Fargo, Bismarck, West Fargo
+- **Hazards affected:** Total Trihalomethanes (TTHM)
+- **Scorecard measures:** Water used at home, per person per day; Treated water lost between the plant and the customer
+- **What drops through the seam:** North Dakota residential water use averages 303 L/person/day (80 GPCD), inflating peak summer treatment sizing for eastern cities vulnerable to multi-year Red River drought.
+- **Concrete North Dakota lever:** Tie DWR regional pipeline cost-share grants to mandatory utility water-loss audits (<10%) and summer conservation tiers.
+- **Global benchmark contrast:** Denmark holds residential use to 97 L/day and leaks to 6.9% via volumetric tariffs and a >10% water-loss penalty tax.
+- [source](https://doi.org/10.5066/F7TB15V5)
+
+### 46k rural private wells outside SDWA testing & preserving North Dakota's 0-exceedance PFAS record
+
+- **Bodies involved:** North Dakota Department of Environmental Quality (NDDEQ — Division of Municipal Facilities); North Dakota Department of Water Resources & State Water Commission (DWR / SWC)
+- **Visible right now in:** Bismarck, Minot
+- **Hazards affected:** Nitrate (as N), Arsenic, PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** People drinking from private wells; People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** All 38 UCMR 5-tested North Dakota utilities posted zero regulated PFAS exceedances, yet 46,353 rural residents rely on unregulated domestic wells exposed to glacial-aquifer arsenic, high sulfate/TDS, and farm nitrate.
+- **Concrete North Dakota lever:** Keep expanding rural regional water hookups to replace high-arsenic/nitrate private wells and maintain NDDEQ monitoring near military bases and airfields to preserve zero-PFAS taps.
+- **Global benchmark contrast:** Denmark protects ~99% groundwater supplies through national aquifer mapping and recharge-zone controls.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
 ## Notes and sources
 
-**North Dakota Drinking Water Primacy Agency** (`state_primacy_agency`) — North Dakota
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact North Dakota agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact North Dakota statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**North Dakota Department of Environmental Quality (NDDEQ — Division of Municipal Facilities)** (`nd_deq`) — North Dakota
+  - Owns: Holds SDWA primacy over 407 active public water systems (317 community systems), enforces lead/copper and drinking-water compliance, and manages technical priority lists for DWSRF and CWSRF.
+  - Limit: Cannot mandate testing on 46,353 North Dakotans on private domestic wells and does not build or allocate regional water supply pipelines (DWR/SWC does). [source](https://deq.nd.gov/MF/)
 
-**North Dakota Local Public Water Systems** (`local_utilities`) — North Dakota
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**North Dakota Department of Water Resources & State Water Commission (DWR / SWC)** (`nd_dwr`) — North Dakota
+  - Owns: Allocates surface-water and groundwater rights and leads state cost-share funding and construction for mega-regional pipelines (Southwest Pipeline Project, NAWS to Minot, Red River Valley Water Supply Project to Fargo/Grand Forks).
+  - Limit: Does not hold SDWA enforcement primacy (NDDEQ does) or replace private household lead service lines. [source](https://www.dwr.nd.gov/)
+
+**North Dakota Public Finance Authority (PFA — Industrial Commission)** (`nd_pfa`) — North Dakota
+  - Owns: Issues revenue bonds and administers below-market loans and BIL principal forgiveness for North Dakota's DWSRF and CWSRF programs in partnership with NDDEQ.
+  - Limit: Does not set environmental standards or directly operate municipal water utilities. [source](https://www.nd.gov/pfa/)
+
+**North Dakota Municipal Utilities & Regional Rural Water Districts (317 Community Systems)** (`local_utilities`) — North Dakota
+  - Owns: Five urban systems (Fargo 121k, Bismarck 72k, Grand Forks 57k, Minot 49k, West Fargo 35k) serve 42% of residents alongside ~310 rural water districts and small Plains towns.
+  - Limit: Sparse populations and extreme cold-climate freeze-thaw cycles inflate pipe replacement costs, leaving Minot (13.5 ppb) and Grand Forks (8.91 ppb) with stubborn lead levels. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=ND&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +130,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**North Dakota Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**North Dakota Utility Rates, NDDEQ/PFA SRF Loans & SWC Resources Trust Fund (Full Annual Grants Not Yet Cataloged)** (`nd_local_rates_pfa_srf_and_resources_trust`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with North Dakota's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: North Dakota faces the highest per-capita 20-year water/sewer need in the contiguous U.S. ($7,256/resident — $5.8B total: $3.17B drinking water + $2.62B clean water) across 799k people, requiring oil-tax Resources Trust grants alongside PFA SRF loans. [source](https://www.nd.gov/pfa/)

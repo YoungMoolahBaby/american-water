@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Kentucky."
+value = 3
+low = 3
+high = 3
+year = 2026
+conf = "high"
+source = "https://eec.ky.gov/Environmental-Protection/Water/Drinking/Pages/default.aspx"
+note = "Three state bodies split Kentucky water: EEC Division of Water (SDWA primacy, PFAS monitoring & DWSRF technical priority ranking), Kentucky Infrastructure Authority (KIA — DWSRF/CWSRF loans & Cleaner Water Program grants), and Kentucky Public Service Commission (KPSC — rate & water-loss oversight for investor-owned utilities like Kentucky American Water and rural water districts) — alongside 375 community systems."
 [metric.benchmarks.israel]
 value = 1
 low = 1

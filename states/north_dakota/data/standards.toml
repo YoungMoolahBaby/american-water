@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "nd_minot_13_5ppb_grand_forks_8_9ppb_lead_and_10k_lines_vs_netherlands"
+topic = "Minot (13.5 ppb, >2027 EPA LCRI 10 ppb limit) & Grand Forks (8.91 ppb) lead spikes across 10,050 lead/GRR pipes"
+standard_ids = ["lead"]
+flagship_now = "Fargo: 1.89 ppb lead (2026); Bismarck: 2.8 ppb (2024); West Fargo: 0.0 ppb (2026); statewide: 10,050 projected lead/GRR pipes (9,272 lead)"
+metro_worst = "Minot (49k): 13.5 ppb lead (2024, up from 10.8 ppb in 2021 — fails 2027 EPA 10 ppb cap & 2.7x Dutch 5 ppb); Grand Forks (57k): 8.91 ppb lead (2024)"
+global_best = "5.0 ppb legal lead cap & near-zero buried lead service lines"
+global_place = "Netherlands"
+why_gap = "Despite zero UCMR 5 PFAS exceedances statewide, legacy lead service lines (9,272 projected lead pipes across 799k people) push both Minot and Grand Forks sharply above the Dutch 5 ppb bar."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/ND5100660/JSON"
+
+[[global_benchmark]]
+id = "nd_7256_per_capita_backlog_highest_in_us_vs_denmark"
+topic = "#1 highest per-capita 20-year water backlog in the U.S. ($7,256/person, $5.8B) & 303 L/day home use"
+standard_ids = ["tthm", "haa5", "arsenic", "nitrate"]
+flagship_now = "All 38 tested North Dakota utilities (559k residents): 0 EPA UCMR 5 PFAS exceedances & 99.4% CWS SDWA compliance"
+metro_worst = "$5.8B 20-year backlog ($3.17B drinking water + $2.62B clean water) spread across 799k residents ($7,256/person — #1 in the contiguous U.S.) & 303 L/day home use"
+global_best = "97 L/day home water use & 6.9% distribution loss"
+global_place = "Denmark"
+why_gap = "Long-distance drought-proofing pipelines (Red River Valley Water Supply, NAWS, Southwest Pipeline) and freeze-thaw pipe replacement across sparse Plains distances drive the nation's highest per-capita capital need."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"

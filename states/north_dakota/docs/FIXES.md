@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real North Dakota capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real North Dakota projects anchored, 0 cities analyzed.**
+**10 fixes cataloged, 0 real North Dakota projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -24,6 +24,39 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
+
+### Bismarck (72,417 people)
+
+- **Open health/legal gaps (1):** Lead
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Fargo (120,762 people)
+
+- **Open health/legal gaps (1):** Lead
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Grand Forks (57,339 people)
+
+- **Open health/legal gaps (1):** Lead
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Minot (48,743 people)
+
+- **Open health/legal gaps (1):** Lead
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### West Fargo (34,858 people)
+
+- **Open health/legal gaps (0):** none
+- **Anchored capital projects in this dataset:** none yet.
 
 ## Notes and sources
 

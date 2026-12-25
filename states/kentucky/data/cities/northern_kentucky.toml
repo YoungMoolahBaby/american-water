@@ -1,0 +1,39 @@
+# Northern Kentucky Water District (Covington / Newport) tap check from EPA SDWIS & UCMR 5 (2024).
+
+id = "northern_kentucky"
+name = "Northern Kentucky (Covington / Newport — NKWD)"
+utility = "Northern Kentucky Water District (NKWD)"
+pwsid = "KY0590220"
+population = 259949
+source_water = "Surface water (Ohio River & Licking River with GAC filtration)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/KY0590220/JSON"
+note = "Serves 260k residents across Boone, Campbell, and Kenton Counties opposite Cincinnati. Granular Activated Carbon (GAC) treatment kept Ohio River entry points at non-detect for regulated PFAS across EPA UCMR 5 through Jan 2024, while EPA SDWIS records 0.0 ppb tap lead (2024) and 0 health violations since 2020."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.0 mg/L (non-detect 90th percentile) in 2021 and 2024 EPA SDWIS cycles; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Jan 2024 (existing GAC treatment controls Ohio River PFAS)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Jan 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Jan 2024."

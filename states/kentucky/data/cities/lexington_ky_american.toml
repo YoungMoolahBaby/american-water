@@ -1,0 +1,39 @@
+# Lexington (Kentucky American Water) tap check from EPA SDWIS & UCMR 5 (2023-2024).
+
+id = "lexington_ky_american"
+name = "Lexington (Kentucky American Water)"
+utility = "Kentucky American Water Company"
+pwsid = "KY0340250"
+population = 669042
+source_water = "Surface water (Kentucky River & Jacobson Reservoir — KPSC-regulated)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/KY0340250/JSON"
+note = "Kentucky's second-largest water utility (669k residents across Lexington/Fayette County and central Kentucky, investor-owned under KPSC regulation). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb 90th-percentile tap lead across 2018, 2021, and 2024, while EPA UCMR 5 detected trace PFBS (3.6 ppt) with non-detect PFOA, PFOS, and PFHxS."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.0 mg/L (non-detect 90th percentile) across 2018, 2021, and 2024 EPA SDWIS cycles; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through Sept 2023 (trace 3.6 ppt PFBS detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through Sept 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through Sept 2023."

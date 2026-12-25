@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ky_1_34m_pfas_louisville_georgetown_and_32_utilities_vs_denmark"
+topic = "1.34M Kentuckians (27.7%) across 32 utilities over EPA PFAS limits, led by Louisville (7.5 ppt PFOA) & Georgetown (12.0 ppt PFOS / 9.3 ppt PFOA)"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Louisville (807k, Ohio River): 7.5 ppt PFOA (1.9x EPA MCL); Northern KY (260k, GAC) & Lexington (669k): non-detect regulated PFAS"
+metro_worst = "Georgetown (45k): 12.0 ppt PFOS / 9.3 ppt PFOA; Hardin Co. WD #2 (76k): 6.2 ppt PFOA / 5.3 ppt PFOS; Harrison Co. (47.9 ppt PFOS) & Big Sandy (25.0 ppt GenX)"
+global_best = "2.0 ppt legal PFAS limit & 97 L/day home water use"
+global_place = "Denmark"
+why_gap = "Ohio River and tributary industrial PFAS discharges push 27.7% of Kentucky's tested public-water population (1.34M people across 32 utilities) over 2024 federal MCLs."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "ky_36k_lead_lines_hardin_and_15b_backlog_vs_netherlands"
+topic = "36,093 lead/GRR pipes, Hardin Co. WD #2 at 6.0 ppb lead (>Dutch 5 ppb cap) & $15.3B backlog"
+standard_ids = ["lead", "tthm"]
+flagship_now = "Louisville: 1.1 ppb lead (2023); Lexington & Northern KY: 0.0 ppb lead (2024)"
+metro_worst = "Elizabethtown / Hardin Co. WD #2 (76k): 6.0 ppb lead (fails Dutch 5 ppb cap); Georgetown: 5.0 ppb lead; statewide: $15.3B 20-year backlog & chronic rural water loss"
+global_best = "5.0 ppb legal lead cap, 6.5% distribution loss & 99.83% compliance across 10 regional utilities"
+global_place = "Netherlands"
+why_gap = "Kentucky's $15.3B 20-year water/sewer backlog ($7.84B drinking water + $7.48B clean water), 36k lead/GRR lines, and high Appalachian rural pipe losses strain small water districts."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"

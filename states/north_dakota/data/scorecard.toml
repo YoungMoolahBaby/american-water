@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for North Dakota."
+value = 3
+low = 3
+high = 3
+year = 2026
+conf = "high"
+source = "https://deq.nd.gov/MF/"
+note = "Three state bodies split North Dakota water: NDDEQ Division of Municipal Facilities (SDWA primacy & DWSRF/CWSRF technical oversight), North Dakota Department of Water Resources / State Water Commission (water rights & mega-regional supply pipelines like NAWS, SWPP, and Red River Valley), and North Dakota Public Finance Authority (SRF bond & loan administration) — alongside 317 community systems."
 [metric.benchmarks.israel]
 value = 1
 low = 1

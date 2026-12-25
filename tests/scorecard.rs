@@ -1310,13 +1310,15 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     let nv_html = std::fs::read_to_string(repo_root().join("site").join("nevada").join("index.html")).unwrap();
     let vt_html = std::fs::read_to_string(repo_root().join("site").join("vermont").join("index.html")).unwrap();
     let ky_html = std::fs::read_to_string(repo_root().join("site").join("kentucky").join("index.html")).unwrap();
+    let nd_html = std::fs::read_to_string(repo_root().join("site").join("north_dakota").join("index.html")).unwrap();
+    let ut_html = std::fs::read_to_string(repo_root().join("site").join("utah").join("index.html")).unwrap();
 
     // All 48 contiguous U.S. states present in the National Pyramid Directory & Priority Triage
     let dir_row_count = dir_html.matches("data-dir-row").count();
     assert_eq!(dir_row_count, 48, "expected all 48 lower states in site/states.html");
     assert!(dir_html.contains("All 48 States"));
     assert!(dir_html.contains("1 L4 blueprint"));
-    assert!(dir_html.contains("42 L3 metro taps"));
+    assert!(dir_html.contains("44 L3 metro taps"));
     assert!(dir_html.contains("Priority Triage: Worst L1 States Next in Queue"));
     assert!(dir_html.contains("data-dir-lens=\"scale\""));
     assert!(dir_html.contains("$149.0B total"), "EPA need total should align to one decimal place");
@@ -1363,9 +1365,9 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(mi_html.contains("PFNA (PFAS)"));
     assert!(!mi_html.contains("$0M/yr"), "Michigan should say 'not yet cataloged', never $0M/yr");
     assert!(!mi_html.contains("systems separate public systems"));
-    assert!(ky_html.contains("Kentucky Water"));
-    assert!(!ky_html.contains("1 seams"), "singular '1 seam' required on L1 states");
-    assert!(!ky_html.contains("$0M/yr"), "L1 states must never fabricate $0M/yr");
+    assert!(ut_html.contains("Utah Water"));
+    assert!(!ut_html.contains("1 seams"), "singular '1 seam' required on L1 states");
+    assert!(!ut_html.contains("$0M/yr"), "L1 states must never fabricate $0M/yr");
     assert!(wv_html.contains("West Virginia Water"));
     assert!(wv_html.contains("Charleston (Kanawha Valley)"));
     assert!(wv_html.contains("Huntington"));
@@ -1654,6 +1656,24 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(vt_html.contains("Sum of 5 PFAS (VT State MCL)"));
     assert!(vt_html.contains("1.4 ppb"));
     assert!(!vt_html.contains("$0M/yr"), "Vermont must never fabricate $0M/yr");
+    assert!(ky_html.contains("Kentucky Water"));
+    assert!(ky_html.contains("Louisville (Louisville Water Co.)"));
+    assert!(ky_html.contains("Lexington (Kentucky American Water)"));
+    assert!(ky_html.contains("Elizabethtown (Hardin County WD #2)"));
+    assert!(ky_html.contains("Georgetown, KY"));
+    assert!(ky_html.contains("7.5 ppt"));
+    assert!(ky_html.contains("12 ppt"));
+    assert!(ky_html.contains("9.3 ppt"));
+    assert!(ky_html.contains("6 ppb"));
+    assert!(!ky_html.contains("$0M/yr"), "Kentucky must never fabricate $0M/yr");
+    assert!(nd_html.contains("North Dakota Water"));
+    assert!(nd_html.contains("Fargo"));
+    assert!(nd_html.contains("Bismarck"));
+    assert!(nd_html.contains("Grand Forks"));
+    assert!(nd_html.contains("Minot"));
+    assert!(nd_html.contains("13.5 ppb"));
+    assert!(nd_html.contains("8.91 ppb"));
+    assert!(!nd_html.contains("$0M/yr"), "North Dakota must never fabricate $0M/yr");
 
     // CLI `verify` passes across root + all 47 child states
     let bin = env!("CARGO_BIN_EXE_mnwater");

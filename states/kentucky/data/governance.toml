@@ -1,29 +1,42 @@
 # Kentucky water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Kentucky's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "ky_dow"
 jurisdiction = "kentucky"
-name = "Kentucky Drinking Water Primacy Agency"
+name = "Kentucky Energy & Environment Cabinet — Division of Water (EEC/DOW)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Kentucky agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Kentucky statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds SDWA primacy over 446 active public water systems (375 community systems), enforces drinking-water compliance and PFAS monitoring, and ranks technical priority lists for DWSRF/CWSRF."
+cannot_do = "Cannot enforce SDWA testing on 440,663 Kentuckians using private domestic wells and does not regulate utility water rates (KPSC does for jurisdictional systems)."
+source = "https://eec.ky.gov/Environmental-Protection/Water/Drinking/Pages/default.aspx"
+
+[[body]]
+id = "ky_kia"
+jurisdiction = "kentucky"
+name = "Kentucky Infrastructure Authority (KIA)"
+role = "funder"
+owns = "Administers Kentucky's DWSRF and CWSRF revolving loans, Cleaner Water Program grants, and regional Area Development District (ADD) project pipelines."
+cannot_do = "Does not enforce drinking-water health standards (DOW does) and cannot close Kentucky's $15.3B 20-year backlog with loans alone."
+source = "https://kia.ky.gov/"
+
+[[body]]
+id = "ky_psc"
+jurisdiction = "kentucky"
+name = "Kentucky Public Service Commission (KPSC)"
+role = "regulator"
+owns = "Regulates rates, financing, and non-revenue water-loss rules (15% threshold) for investor-owned utilities (including Kentucky American Water serving 669k) and rural public water districts and associations."
+cannot_do = "Does not regulate municipal utilities such as Louisville Water Company or city-owned systems."
+source = "https://psc.ky.gov/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "kentucky"
-name = "Kentucky Local Public Water Systems"
+name = "Kentucky Municipal Utilities, Water Districts & Private Companies (375 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Major hubs (Louisville Water 807k, Kentucky American Water 669k, Northern KY Water District 260k, Hardin Co. WD #2 76k, Georgetown 45k) and ~370 rural districts operate river plants and pipes."
+cannot_do = "Small Appalachian and rural water districts struggle with severe pipe leaks (often >25% water loss), flood damage, and PFAS filtration capital costs."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=KY&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +95,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Kentucky Local Water Rates & Municipal Bonds (Placeholder)"
+id = "ky_local_rates_and_kia_srf"
+name = "Kentucky Utility Rates, KIA DWSRF/CWSRF & Cleaner Water Program (Full Annual Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Kentucky's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers carry most of Kentucky's $15.3B 20-year water and wastewater backlog ($7.84B drinking water + $7.48B clean water), including Ohio River PFAS treatment for 1.34M residents and chronic Eastern Kentucky pipe leaks."
+source = "https://kia.ky.gov/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Kentucky statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "ky_1_34m_pfas_ohio_river_and_32_utilities"
+title = "1.34M Kentuckians (27.7%) across 32 utilities tested above federal PFAS limits"
+bodies = ["ky_dow", "ky_kia", "local_utilities"]
+metrics = ["pfas"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["louisville", "georgetown_ky", "hardin_county_wd2", "northern_kentucky"]
+what_drops = "EPA UCMR 5 found 32 of 231 tested Kentucky systems (1,335,703 residents, 27.7%) over 2024 EPA PFAS MCLs — led by Louisville (807k: 7.5 ppt PFOA), Georgetown (12.0 ppt PFOS / 9.3 ppt PFOA), Hardin Co. WD #2 (6.2/5.3 ppt), Paducah (8.1/5.8 ppt), Harrison Co. (47.9 ppt PFOS), and Big Sandy (25.0 ppt GenX) — whereas Northern KY's GAC plant achieved non-detect on the same Ohio River."
+state_lever = "Expand Northern Kentucky-style GAC/ion-exchange upgrades across the 32 affected utilities using KIA BIL Emerging Contaminants grants and enforce interstate ORSANCO/Ohio River industrial PFAS discharge limits."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "ky_36k_lead_lines_and_hardin_6ppb_lead"
+title = "36,093 lead/GRR service lines & Elizabethtown (Hardin Co. WD #2) rising to 6.0 ppb lead"
+bodies = ["ky_dow", "ky_kia", "local_utilities"]
+metrics = ["lead_lines", "funding_need"]
+standards = ["lead"]
+fixes = ["lead_line_replacement", "corrosion_control"]
+cities = ["hardin_county_wd2", "georgetown_ky", "louisville"]
+what_drops = "EPA projects 6,756 lead + 29,337 GRR service lines across Kentucky; Hardin Co. WD #2 jumped from 2.0 ppb (2021) to 6.0 ppb (2024, failing the Dutch 5 ppb cap) and Georgetown reached 5.0 ppb."
+state_lever = "Direct KIA BIL Lead Service Line Replacement principal forgiveness to complete inventories and replace all 36,093 lead/GRR pipes ahead of EPA's 2037 deadline."
+benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+
+[[seam]]
+id = "ky_appalachian_water_loss_and_15b_backlog"
+title = "Severe rural water loss across KPSC-regulated districts & $15.3B 20-year backlog"
+bodies = ["ky_psc", "ky_kia", "ky_dow", "local_utilities"]
+metrics = ["water_systems", "funding_need", "home_use"]
+standards = ["tthm", "haa5"]
+fixes = ["gac_filtration", "centralized_ro"]
+cities = ["lexington_ky_american", "northern_kentucky", "louisville"]
+what_drops = "Despite high federal SDWA compliance (99.5% CWS), dozens of Eastern Kentucky and rural water districts lose >20-40% of treated water through leaking hillside mains while facing flood recovery and $15.3B in 20-year needs."
+state_lever = "Pair KPSC's 15% water-loss surcharge/enforcement audits with KIA grant-funded main replacements and regional mergers into strong hubs like Louisville Water and NKWD."
+benchmark_contrast = "Denmark uses a >10% water-loss penalty tax to keep leaks at 6.9%, and the Netherlands holds unbilled water to 6.5%."
+source = "https://psc.ky.gov/"
+
+[[seam]]
+id = "ky_441k_private_wells_and_karst_vulnerability"
+title = "441k Kentuckians on unregulated private wells in karst limestone groundwater"
+bodies = ["ky_dow"]
+metrics = ["private_well_people"]
+standards = ["nitrate", "arsenic"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["hardin_county_wd2", "georgetown_ky"]
+what_drops = "440,663 rural Kentuckians draw from private domestic wells outside SDWA testing across fractured karst aquifers where farm runoff, septic systems, and surface spills rapidly reach groundwater."
+state_lever = "Fund county-level karst wellhead protection, septic remediation, and subsidized nitrate/bacteria/PFAS testing for private-well households."
+benchmark_contrast = "Denmark maps aquifers nationally and enforces binding recharge-zone protections over groundwater supplies."
+source = "https://doi.org/10.5066/F7TB15V5"

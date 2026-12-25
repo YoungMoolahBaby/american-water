@@ -1,0 +1,39 @@
+# Minot tap check from EPA SDWIS & UCMR 5 (2023-2024).
+
+id = "minot"
+name = "Minot"
+utility = "City of Minot Water Treatment Plant"
+pwsid = "ND5100660"
+population = 48743
+source_water = "Groundwater & regional pipeline (Sundre/Minot aquifers + Northwest Area Water Supply Missouri River pipeline)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/ND5100660/JSON"
+note = "North-central North Dakota's regional hub (49k residents, anchor of the NAWS Missouri River pipeline). While EPA UCMR 5 recorded non-detect regulated PFAS and 0 SDWIS health violations since 2020, 90th-percentile tap lead rose sharply to 13.5 ppb in 2024 (up from 10.8 ppb in 2021 and 4.56 ppb in 2018) — exceeding EPA's Nov 2027 10 ppb LCRI Action Level and 2.7x Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "lead"
+value = 13.5
+low = 13.5
+high = 13.5
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.0135 mg/L (13.5 ppb) 90th-percentile tap lead in EPA SDWIS (rising from 4.56 ppb in 2018 and 10.8 ppb in 2021); below EPA's current 15 ppb Action Level but already breaches EPA's Nov 2027 10 ppb LCRI bar and 2.7x Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."

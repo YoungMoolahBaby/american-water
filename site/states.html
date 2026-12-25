@@ -33,6 +33,7 @@
               <option value="indiana/index.html">IN · Indiana [L3]</option>
               <option value="iowa/index.html">IA · Iowa [L3]</option>
               <option value="kansas/index.html">KS · Kansas [L3]</option>
+              <option value="kentucky/index.html">KY · Kentucky [L3]</option>
               <option value="louisiana/index.html">LA · Louisiana [L3]</option>
               <option value="maine/index.html">ME · Maine [L3]</option>
               <option value="maryland/index.html">MD · Maryland [L3]</option>
@@ -47,6 +48,7 @@
               <option value="new_mexico/index.html">NM · New Mexico [L3]</option>
               <option value="new_york/index.html">NY · New York [L3]</option>
               <option value="north_carolina/index.html">NC · North Carolina [L3]</option>
+              <option value="north_dakota/index.html">ND · North Dakota [L3]</option>
               <option value="ohio/index.html">OH · Ohio [L3]</option>
               <option value="oklahoma/index.html">OK · Oklahoma [L3]</option>
               <option value="oregon/index.html">OR · Oregon [L3]</option>
@@ -62,10 +64,8 @@
               <option value="wisconsin/index.html">WI · Wisconsin [L3]</option>
               <option value="wyoming/index.html">WY · Wyoming [L3]</option>
             </optgroup>
-            <optgroup label="Federal Baseline States (L1–L2, 5 A–Z)">
-              <option value="kentucky/index.html">KY · Kentucky [L1]</option>
+            <optgroup label="Federal Baseline States (L1–L2, 3 A–Z)">
               <option value="nebraska/index.html">NE · Nebraska [L1]</option>
-              <option value="north_dakota/index.html">ND · North Dakota [L1]</option>
               <option value="south_dakota/index.html">SD · South Dakota [L1]</option>
               <option value="utah/index.html">UT · Utah [L1]</option>
             </optgroup>
@@ -82,8 +82,8 @@
       <div class="meta-pills mono">
         <span>48 states</span>
         <span>1 L4 blueprint</span>
-        <span>42 L3 metro taps</span>
-        <span>217 cities checked</span>
+        <span>44 L3 metro taps</span>
+        <span>227 cities checked</span>
       </div>
     </div>
   </header>
@@ -120,24 +120,6 @@
         </div>
       </div>
       <div class="triage-queue-grid">
-        <a class="triage-queue-item" href="kentucky/index.html">
-          <div class="tq-top">
-            <span class="tq-rank mono">#43</span>
-            <strong>Kentucky</strong>
-            <span class="score-pill score-high mono">41.0</span>
-          </div>
-          <div class="tq-driver"><span class="pill pill-fail">Top driver: PFAS</span> <span class="tier-badge tier-1 mono">L1 &rarr; next</span></div>
-          <div class="tq-facts mono">0.5% CWS vio · 27.7% PFAS<br>$3,321/p backlog · 7.8 lead/1k</div>
-        </a>
-        <a class="triage-queue-item" href="north_dakota/index.html">
-          <div class="tq-top">
-            <span class="tq-rank mono">#45</span>
-            <strong>North Dakota</strong>
-            <span class="score-pill score-high mono">39.5</span>
-          </div>
-          <div class="tq-driver"><span class="pill pill-fail">Top driver: Backlog/p</span> <span class="tier-badge tier-1 mono">L1 &rarr; next</span></div>
-          <div class="tq-facts mono">0.6% CWS vio · 0.0% PFAS<br>$7,256/p backlog · 12.6 lead/1k</div>
-        </a>
         <a class="triage-queue-item" href="utah/index.html">
           <div class="tq-top">
             <span class="tq-rank mono">#46</span>
@@ -220,7 +202,7 @@
         <button type="button" class="pyr-band pyr-l3" data-dir-tier="3">
           <span class="pyr-code mono">L3 · METROS</span>
           <strong>City CCR Tap Checks &amp; State Policy Seams</strong>
-          <span class="pyr-meta mono">42 states · utility tap verdicts + auto-matched fix plans</span>
+          <span class="pyr-meta mono">44 states · utility tap verdicts + auto-matched fix plans</span>
         </button>
         <button type="button" class="pyr-band pyr-l2" data-dir-tier="2">
           <span class="pyr-code mono">L2 · STATE RULES</span>
@@ -230,7 +212,7 @@
         <button type="button" class="pyr-band pyr-l1" data-dir-tier="1">
           <span class="pyr-code mono">L1 · FOUNDATION</span>
           <strong>National Federal Baseline (EPA DWINSA · CWNS · ECHO · UCMR 5 · USGS)</strong>
-          <span class="pyr-meta mono">5 baseline-only (48 total covered) · uniform federal tables</span>
+          <span class="pyr-meta mono">3 baseline-only (48 total covered) · uniform federal tables</span>
         </button>
       </div>
     </div>
@@ -244,9 +226,9 @@
       <div class="filter-group" role="group" aria-label="Filter by pyramid tier">
         <button class="chip active" data-dir-tier-chip="all">All <span class="mono">48</span></button>
         <button class="chip" data-dir-tier-chip="4">L4 <span class="mono">1</span></button>
-        <button class="chip" data-dir-tier-chip="3">L3 <span class="mono">42</span></button>
+        <button class="chip" data-dir-tier-chip="3">L3 <span class="mono">44</span></button>
         <button class="chip" data-dir-tier-chip="2">L2 <span class="mono">0</span></button>
-        <button class="chip" data-dir-tier-chip="1">L1 <span class="mono">5</span></button>
+        <button class="chip" data-dir-tier-chip="1">L1 <span class="mono">3</span></button>
       </div>
       <div class="filter-group" role="group" aria-label="Filter by climate">
         <button class="chip active" data-dir-climate="all">All climates</button>
@@ -316,9 +298,9 @@
           <tr data-dir-row data-tier="3" data-climate="arid" data-search="nevada nv nevada health vio" data-sort-severity="42.199" data-sort-scale="29.787" data-sort-tier="3" data-sort-name="nevada" data-sort-health="12.322" data-sort-pfas="16.006" data-sort-lead="0.387" data-sort-need="2102.26" data-sort-wells="5.867" data-sort-home="463.00"><td class="mono"><span class="rank-num">#40</span> <span class="score-pill score-low">42.2</span></td><td><a class="state-row-link" href="nevada/index.html"><span class="mono state-code-box">NV</span> <strong>Nevada</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Health Vio</span></div></td><td class="num mono"><div>12.3%</div><div class="cell-sub">26 CWS · 19 SV</div></td><td class="num mono"><div>16.0%</div><div class="cell-sub">488k ppl</div></td><td class="num mono"><div>0.4</div><div class="cell-sub">1k lines</div></td><td class="num mono"><div>$2,102</div><div class="cell-sub">$6.9B total</div></td><td class="num mono"><div>5.9%</div><div class="cell-sub">193k ppl</div></td><td class="num mono">463 L/d</td></tr>
           <tr data-dir-row data-tier="3" data-climate="water_rich" data-search="vermont vt vermont wells %" data-sort-severity="41.844" data-sort-scale="11.702" data-sort-tier="3" data-sort-name="vermont" data-sort-health="2.228" data-sort-pfas="0.000" data-sort-lead="2.462" data-sort-need="6049.67" data-sort-wells="37.818" data-sort-home="164.00"><td class="mono"><span class="rank-num">#41</span> <span class="score-pill score-low">41.8</span></td><td><a class="state-row-link" href="vermont/index.html"><span class="mono state-code-box">VT</span> <strong>Vermont</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Wells %</span></div></td><td class="num mono"><div>2.2%</div><div class="cell-sub">9 CWS · 4 SV</div></td><td class="num mono"><div>0.0%</div><div class="cell-sub">0 ppl</div></td><td class="num mono"><div>2.5</div><div class="cell-sub">2k lines</div></td><td class="num mono"><div>$6,050</div><div class="cell-sub">$3.9B total</div></td><td class="num mono"><div>37.8%</div><div class="cell-sub">244k ppl</div></td><td class="num mono">164 L/d</td></tr>
           <tr data-dir-row data-tier="3" data-climate="arid" data-search="arizona az arizona home use" data-sort-severity="41.844" data-sort-scale="46.383" data-sort-tier="3" data-sort-name="arizona" data-sort-health="7.609" data-sort-pfas="15.371" data-sort-lead="0.400" data-sort-need="2203.62" data-sort-wells="2.862" data-sort-home="553.00"><td class="mono"><span class="rank-num">#42</span> <span class="score-pill score-low">41.8</span></td><td><a class="state-row-link" href="arizona/index.html"><span class="mono state-code-box">AZ</span> <strong>Arizona</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Home Use</span></div></td><td class="num mono"><div>7.6%</div><div class="cell-sub">70 CWS · 48 SV</div></td><td class="num mono"><div>15.4%</div><div class="cell-sub">1.0M ppl</div></td><td class="num mono"><div>0.4</div><div class="cell-sub">3k lines</div></td><td class="num mono"><div>$2,204</div><div class="cell-sub">$16.8B total</div></td><td class="num mono"><div>2.9%</div><div class="cell-sub">218k ppl</div></td><td class="num mono">553 L/d</td></tr>
-          <tr data-dir-row data-tier="1" data-climate="water_rich" data-search="kentucky ky kentucky pfas" data-sort-severity="40.957" data-sort-scale="50.213" data-sort-tier="1" data-sort-name="kentucky" data-sort-health="0.538" data-sort-pfas="27.724" data-sort-lead="7.835" data-sort-need="3321.13" data-sort-wells="9.565" data-sort-home="265.00"><td class="mono"><span class="rank-num">#43</span> <span class="score-pill score-low">41.0</span></td><td><a class="state-row-link" href="kentucky/index.html"><span class="mono state-code-box">KY</span> <strong>Kentucky</strong></a><div class="state-sub-tags"><span class="tier-badge tier-1 mono">L1</span> <span class="driver-tag">PFAS</span></div></td><td class="num mono"><div>0.5%</div><div class="cell-sub">2 CWS · 3 SV</div></td><td class="num mono"><div>27.7%</div><div class="cell-sub">1.3M ppl</div></td><td class="num mono"><div>7.8</div><div class="cell-sub">36k lines</div></td><td class="num mono"><div>$3,321</div><div class="cell-sub">$15.3B total</div></td><td class="num mono"><div>9.6%</div><div class="cell-sub">441k ppl</div></td><td class="num mono">265 L/d</td></tr>
+          <tr data-dir-row data-tier="3" data-climate="water_rich" data-search="kentucky ky kentucky pfas" data-sort-severity="40.957" data-sort-scale="50.213" data-sort-tier="3" data-sort-name="kentucky" data-sort-health="0.538" data-sort-pfas="27.724" data-sort-lead="7.835" data-sort-need="3321.13" data-sort-wells="9.565" data-sort-home="265.00"><td class="mono"><span class="rank-num">#43</span> <span class="score-pill score-low">41.0</span></td><td><a class="state-row-link" href="kentucky/index.html"><span class="mono state-code-box">KY</span> <strong>Kentucky</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">PFAS</span></div></td><td class="num mono"><div>0.5%</div><div class="cell-sub">2 CWS · 3 SV</div></td><td class="num mono"><div>27.7%</div><div class="cell-sub">1.3M ppl</div></td><td class="num mono"><div>7.8</div><div class="cell-sub">36k lines</div></td><td class="num mono"><div>$3,321</div><div class="cell-sub">$15.3B total</div></td><td class="num mono"><div>9.6%</div><div class="cell-sub">441k ppl</div></td><td class="num mono">265 L/d</td></tr>
           <tr data-dir-row data-tier="4" data-climate="water_rich" data-search="minnesota mn minnesota lead/1k" data-sort-severity="39.716" data-sort-scale="55.319" data-sort-tier="4" data-sort-name="minnesota" data-sort-health="1.804" data-sort-pfas="9.239" data-sort-lead="17.151" data-sort-need="2898.60" data-sort-wells="20.582" data-sort-home="208.00"><td class="mono"><span class="rank-num">#44</span> <span class="score-pill score-low">39.7</span></td><td><a class="state-row-link" href="index.html"><span class="mono state-code-box">MN</span> <strong>Minnesota</strong></a><div class="state-sub-tags"><span class="tier-badge tier-4 mono">L4</span> <span class="driver-tag">Lead/1k</span></div></td><td class="num mono"><div>1.8%</div><div class="cell-sub">18 CWS · 12 SV</div></td><td class="num mono"><div>9.2%</div><div class="cell-sub">388k ppl</div></td><td class="num mono"><div>17.2</div><div class="cell-sub">100k lines</div></td><td class="num mono"><div>$2,899</div><div class="cell-sub">$16.9B total</div></td><td class="num mono"><div>20.6%</div><div class="cell-sub">1.2M ppl</div></td><td class="num mono">208 L/d</td></tr>
-          <tr data-dir-row data-tier="1" data-climate="mixed" data-search="north dakota nd north_dakota backlog/p" data-sort-severity="39.539" data-sort-scale="11.277" data-sort-tier="1" data-sort-name="north dakota" data-sort-health="0.627" data-sort-pfas="0.000" data-sort-lead="12.573" data-sort-need="7255.82" data-sort-wells="5.799" data-sort-home="303.00"><td class="mono"><span class="rank-num">#45</span> <span class="score-pill score-low">39.5</span></td><td><a class="state-row-link" href="north_dakota/index.html"><span class="mono state-code-box">ND</span> <strong>North Dakota</strong></a><div class="state-sub-tags"><span class="tier-badge tier-1 mono">L1</span> <span class="driver-tag">Backlog/p</span></div></td><td class="num mono"><div>0.6%</div><div class="cell-sub">2 CWS · 1 SV</div></td><td class="num mono"><div>0.0%</div><div class="cell-sub">0 ppl</div></td><td class="num mono"><div>12.6</div><div class="cell-sub">10k lines</div></td><td class="num mono"><div>$7,256</div><div class="cell-sub">$5.8B total</div></td><td class="num mono"><div>5.8%</div><div class="cell-sub">46k ppl</div></td><td class="num mono">303 L/d</td></tr>
+          <tr data-dir-row data-tier="3" data-climate="mixed" data-search="north dakota nd north_dakota backlog/p" data-sort-severity="39.539" data-sort-scale="11.277" data-sort-tier="3" data-sort-name="north dakota" data-sort-health="0.627" data-sort-pfas="0.000" data-sort-lead="12.573" data-sort-need="7255.82" data-sort-wells="5.799" data-sort-home="303.00"><td class="mono"><span class="rank-num">#45</span> <span class="score-pill score-low">39.5</span></td><td><a class="state-row-link" href="north_dakota/index.html"><span class="mono state-code-box">ND</span> <strong>North Dakota</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Backlog/p</span></div></td><td class="num mono"><div>0.6%</div><div class="cell-sub">2 CWS · 1 SV</div></td><td class="num mono"><div>0.0%</div><div class="cell-sub">0 ppl</div></td><td class="num mono"><div>12.6</div><div class="cell-sub">10k lines</div></td><td class="num mono"><div>$7,256</div><div class="cell-sub">$5.8B total</div></td><td class="num mono"><div>5.8%</div><div class="cell-sub">46k ppl</div></td><td class="num mono">303 L/d</td></tr>
           <tr data-dir-row data-tier="1" data-climate="arid" data-search="utah ut utah home use" data-sort-severity="39.362" data-sort-scale="30.213" data-sort-tier="1" data-sort-name="utah" data-sort-health="2.308" data-sort-pfas="11.698" data-sort-lead="0.289" data-sort-need="4238.60" data-sort-wells="1.734" data-sort-home="640.00"><td class="mono"><span class="rank-num">#46</span> <span class="score-pill score-low">39.4</span></td><td><a class="state-row-link" href="utah/index.html"><span class="mono state-code-box">UT</span> <strong>Utah</strong></a><div class="state-sub-tags"><span class="tier-badge tier-1 mono">L1</span> <span class="driver-tag">Home Use</span></div></td><td class="num mono"><div>2.3%</div><div class="cell-sub">12 CWS · 5 SV</div></td><td class="num mono"><div>11.7%</div><div class="cell-sub">409k ppl</div></td><td class="num mono"><div>0.3</div><div class="cell-sub">1k lines</div></td><td class="num mono"><div>$4,239</div><div class="cell-sub">$15.0B total</div></td><td class="num mono"><div>1.7%</div><div class="cell-sub">61k ppl</div></td><td class="num mono">640 L/d</td></tr>
           <tr data-dir-row data-tier="1" data-climate="mixed" data-search="nebraska ne nebraska lead/1k" data-sort-severity="36.879" data-sort-scale="28.936" data-sort-tier="1" data-sort-name="nebraska" data-sort-health="0.504" data-sort-pfas="7.592" data-sort-lead="27.628" data-sort-need="3171.45" data-sort-wells="8.496" data-sort-home="283.00"><td class="mono"><span class="rank-num">#47</span> <span class="score-pill score-low">36.9</span></td><td><a class="state-row-link" href="nebraska/index.html"><span class="mono state-code-box">NE</span> <strong>Nebraska</strong></a><div class="state-sub-tags"><span class="tier-badge tier-1 mono">L1</span> <span class="driver-tag">Lead/1k</span></div></td><td class="num mono"><div>0.5%</div><div class="cell-sub">3 CWS · 4 SV</div></td><td class="num mono"><div>7.6%</div><div class="cell-sub">108k ppl</div></td><td class="num mono"><div>27.6</div><div class="cell-sub">56k lines</div></td><td class="num mono"><div>$3,171</div><div class="cell-sub">$6.4B total</div></td><td class="num mono"><div>8.5%</div><div class="cell-sub">171k ppl</div></td><td class="num mono">283 L/d</td></tr>
           <tr data-dir-row data-tier="1" data-climate="mixed" data-search="south dakota sd south_dakota wells %" data-sort-severity="35.461" data-sort-scale="18.723" data-sort-tier="1" data-sort-name="south dakota" data-sort-health="2.740" data-sort-pfas="1.671" data-sort-lead="5.380" data-sort-need="3529.06" data-sort-wells="13.764" data-sort-home="220.00"><td class="mono"><span class="rank-num">#48</span> <span class="score-pill score-low">35.5</span></td><td><a class="state-row-link" href="south_dakota/index.html"><span class="mono state-code-box">SD</span> <strong>South Dakota</strong></a><div class="state-sub-tags"><span class="tier-badge tier-1 mono">L1</span> <span class="driver-tag">Wells %</span></div></td><td class="num mono"><div>2.7%</div><div class="cell-sub">14 CWS · 4 SV</div></td><td class="num mono"><div>1.7%</div><div class="cell-sub">11k ppl</div></td><td class="num mono"><div>5.4</div><div class="cell-sub">5k lines</div></td><td class="num mono"><div>$3,529</div><div class="cell-sub">$3.3B total</div></td><td class="num mono"><div>13.8%</div><div class="cell-sub">129k ppl</div></td><td class="num mono">220 L/d</td></tr>
