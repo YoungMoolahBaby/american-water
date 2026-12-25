@@ -1156,6 +1156,87 @@ code {
 }
 
 /* Footer */
+.rank-pill-link {
+  background: var(--accent-soft);
+  border: 1px solid #bfdbfe;
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0.14rem 0.55rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.rank-pill-link:hover { background: #dbeafe; border-color: var(--accent); text-decoration: none; }
+
+.vision-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: linear-gradient(90deg, #f0f6ff 0%, #faf9f7 100%);
+  border: 1px solid #cfe0f5;
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.72rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.87rem;
+}
+.vision-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: var(--ink-2); }
+.vision-cta {
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  text-decoration: none;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid #bfdbfe;
+}
+.vision-cta:hover { background: var(--accent); color: #ffffff; text-decoration: none; }
+
+/* Interactive 48-State U.S. Tile Map */
+.us-map-card { margin-bottom: 1rem; }
+.us-map-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.us-map-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+  padding: 0.48rem 0.72rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.83rem;
+}
+.us-map-readout { color: var(--ink-2); font-weight: 500; }
+.us-map-legend { display: flex; align-items: center; gap: 0.25rem; font-size: 0.74rem; color: var(--muted); }
+.leg-sw { display: inline-block; width: 14px; height: 12px; border-radius: 3px; border: 1px solid rgba(20,25,31,0.16); }
+.us-map-wrap { width: 100%; max-width: 820px; margin: 0 auto; }
+.us-map-wrap svg { width: 100%; height: auto; display: block; }
+.us-tile { cursor: pointer; text-decoration: none; }
+.us-tile-rect { transition: transform 110ms ease, filter 110ms ease, fill 160ms ease; transform-box: fill-box; transform-origin: center; }
+.us-tile:hover .us-tile-rect, .us-tile:focus .us-tile-rect { filter: brightness(0.93); stroke: #14191f; stroke-width: 2.2; }
+.us-tile-code { font-size: 13px; font-weight: 800; font-family: var(--mono); pointer-events: none; }
+.us-tile-val { font-size: 10.5px; font-weight: 600; font-family: var(--mono); opacity: 0.92; pointer-events: none; }
+.us-map-foot { margin-top: 0.55rem; text-align: center; }
+
+/* National 242-City Tap Explorer */
+.nc-card { margin-top: 1.2rem; }
+.nc-more-wrap { display: flex; justify-content: center; margin-top: 0.85rem; }
+.cell-sub-inline { font-size: 0.74rem; color: var(--muted); }
+
+.chip:disabled, .pyr-band:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.chip:disabled:hover, .pyr-band:disabled:hover {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);

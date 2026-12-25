@@ -698,6 +698,169 @@
     });
   }
 
+  // Interactive 48-State U.S. Tile Map
+  const usMapSvg = document.getElementById("us-map-svg");
+  if (usMapSvg) {
+    const tiles = Array.from(usMapSvg.querySelectorAll("[data-us-tile]"));
+    const readout = document.getElementById("us-map-readout");
+    const mapLensBtns = Array.from(document.querySelectorAll("[data-map-lens]"));
+    const RAMP = [
+      { bg: "#d8eadb", fg: "#14191f" },
+      { bg: "#e8d8b0", fg: "#14191f" },
+      { bg: "#e69a38", fg: "#14191f" },
+      { bg: "#dc5328", fg: "#ffffff" },
+      { bg: "#b91c1c", fg: "#ffffff" }
+    ];
+    const LENS_META = {
+      severity: { attr: "mSeverity", lbl: "lblSeverity", title: "Priority Score", stops: [41, 47, 54, 62], fmt: (v) => v.toFixed(0) },
+      pfas: { attr: "mPfas", lbl: "lblPfas", title: "PFAS > EPA MCL", stops: [1, 8, 18, 35], fmt: (v) => v.toFixed(0) + "%" },
+      lead: { attr: "mLead", lbl: "lblLead", title: "Lead Lines / 1k", stops: [3, 10, 22, 35], fmt: (v) => v.toFixed(0) },
+      health: { attr: "mHealth", lbl: "lblHealth", title: "CWS Health Violations", stops: [1, 3, 6, 11], fmt: (v) => v.toFixed(1) + "%" },
+      need: { attr: "mNeed", lbl: "lblNeed", title: "20-Yr Backlog / Person", stops: [2200, 3000, 3800, 4800], fmt: (v) => "$" + (v / 1000).toFixed(1) + "k" },
+      wells: { attr: "mWells", lbl: "lblWells", title: "Unregulated Private Wells", stops: [6, 13, 21, 30], fmt: (v) => v.toFixed(0) + "%" },
+      home: { attr: "mHome", lbl: "lblHome", title: "Home Use", stops: [230, 280, 340, 440], fmt: (v) => Math.round(v) + "L" }
+    };
+    let activeLens = "severity";
+
+    function colorFor(val, stops) {
+      if (!Number.isFinite(val) || val < 0) return { bg: "#eceae4", fg: "#66707d" };
+      for (let i = 0; i < stops.length; i++) {
+        if (val < stops[i]) return RAMP[i];
+      }
+      return RAMP[RAMP.length - 1];
+    }
+
+    function applyMapLens(lens) {
+      activeLens = LENS_META[lens] ? lens : "severity";
+      const cfg = LENS_META[activeLens];
+      mapLensBtns.forEach((b) => b.classList.toggle("active", b.dataset.mapLens === activeLens));
+      tiles.forEach((tile) => {
+        const raw = parseFloat(tile.dataset[cfg.attr] || "-1");
+        const c = colorFor(raw, cfg.stops);
+        const rect = tile.querySelector(".us-tile-rect");
+        const code = tile.querySelector(".us-tile-code");
+        const val = tile.querySelector(".us-tile-val");
+        if (rect) rect.setAttribute("fill", c.bg);
+        if (code) code.setAttribute("fill", c.fg);
+        if (val) {
+          val.setAttribute("fill", c.fg);
+          val.textContent = Number.isFinite(raw) && raw >= 0 ? cfg.fmt(raw) : "—";
+        }
+      });
+    }
+
+    function showTileReadout(tile) {
+      if (!readout) return;
+      const cfg = LENS_META[activeLens];
+      const lbl = tile.dataset[cfg.lbl] || "—";
+      readout.innerHTML =
+        "<strong>" + escHtml(tile.dataset.state || "") + "</strong> " +
+        "<span class=\"mono\">[" + escHtml(tile.dataset.tier || "") + " · " + escHtml(tile.dataset.rank || "") + "]</span> — " +
+        escHtml(cfg.title) + ": <strong class=\"mono\">" + escHtml(lbl) + "</strong> · Top driver: " +
+        escHtml(tile.dataset.driver || "");
+    }
+
+    mapLensBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyMapLens(btn.dataset.mapLens));
+    });
+    tiles.forEach((tile) => {
+      tile.addEventListener("mouseenter", () => showTileReadout(tile));
+      tile.addEventListener("focus", () => showTileReadout(tile));
+    });
+  }
+
+  // National 242-City Tap Explorer
+  const ncTbody = document.getElementById("nc-tbody");
+  if (ncTbody) {
+    const ncSearch = document.getElementById("nc-search");
+    const ncEmpty = document.getElementById("nc-empty");
+    const ncShowAll = document.getElementById("nc-show-all");
+    const ncSortBtns = Array.from(document.querySelectorAll("[data-nc-sort]"));
+    let ncFilter = "all";
+    let ncExpanded = false;
+    let ncSortKey = "";
+    let ncSortAsc = false;
+
+    function applyNcFilters() {
+      const q = (ncSearch ? ncSearch.value : "").trim().toLowerCase();
+      const filtering = ncFilter !== "all" || q.length > 0 || ncExpanded;
+      let shown = 0;
+      let matchingTotal = 0;
+      Array.from(ncTbody.querySelectorAll("[data-nc-row]")).forEach((row) => {
+        const okFilter =
+          ncFilter === "all" ||
+          (ncFilter === "pfas" && row.dataset.ncPfas === "1") ||
+          (ncFilter === "lead5" && row.dataset.ncLead5 === "1") ||
+          (ncFilter === "lead10" && row.dataset.ncLead10 === "1") ||
+          (ncFilter === "fail" && row.dataset.ncFail === "1");
+        const okQ = !q || (row.dataset.ncSearch || "").includes(q);
+        const matched = okFilter && okQ;
+        if (matched) matchingTotal++;
+        const vis = matched && (filtering || matchingTotal <= 25);
+        row.hidden = !vis;
+        if (vis) shown++;
+      });
+      if (ncEmpty) ncEmpty.hidden = shown > 0;
+      if (ncShowAll) {
+        if (ncFilter !== "all" || q.length > 0 || matchingTotal <= 25) {
+          ncShowAll.hidden = true;
+        } else {
+          ncShowAll.hidden = false;
+          ncShowAll.textContent = ncExpanded
+            ? "Show top 25 priority cities"
+            : "Show all " + matchingTotal + " cities";
+        }
+      }
+    }
+
+    document.querySelectorAll("[data-nc-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ncFilter = btn.dataset.ncFilter;
+        document.querySelectorAll("[data-nc-filter]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        applyNcFilters();
+      });
+    });
+    if (ncSearch) ncSearch.addEventListener("input", applyNcFilters);
+    if (ncShowAll) {
+      ncShowAll.addEventListener("click", () => {
+        ncExpanded = !ncExpanded;
+        applyNcFilters();
+      });
+    }
+    ncSortBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.ncSort;
+        ncSortAsc = ncSortKey === key ? !ncSortAsc : key === "name";
+        ncSortKey = key;
+        ncSortBtns.forEach((b) => {
+          const on = b.dataset.ncSort === key;
+          b.classList.toggle("sort-active", on);
+          const arrow = b.querySelector(".sort-arrow");
+          if (arrow) arrow.textContent = on ? (ncSortAsc ? "\u2191" : "\u2193") : "\u2195";
+        });
+        const rows = Array.from(ncTbody.querySelectorAll("[data-nc-row]"));
+        rows.sort((a, b) => {
+          if (key === "name") {
+            return ncSortAsc
+              ? (a.dataset.ncName || "").localeCompare(b.dataset.ncName || "")
+              : (b.dataset.ncName || "").localeCompare(a.dataset.ncName || "");
+          }
+          const attr = key === "pop" ? "ncPop" : key === "lead" ? "ncLead" : "ncPfasVal";
+          const na = parseFloat(a.dataset[attr] || "-1");
+          const nb = parseFloat(b.dataset[attr] || "-1");
+          if (na < 0 && nb < 0) return (a.dataset.ncName || "").localeCompare(b.dataset.ncName || "");
+          if (na < 0) return 1;
+          if (nb < 0) return -1;
+          return ncSortAsc ? na - nb : nb - na;
+        });
+        rows.forEach((r) => ncTbody.appendChild(r));
+        applyNcFilters();
+      });
+    });
+  }
+
   if (document.getElementById("view-sandbox")) {
     initWasmSandbox();
   }

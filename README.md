@@ -1,33 +1,37 @@
 # minnesota-water
 
-A scorecard of Minnesota's water—focused on bringing the St. Paul metro area
-and Minnesota to global best-in-class—measured against Israel, Singapore, the
-Netherlands, and Denmark. The goal is to find where Minnesota is actually
-behind, then work on closing each gap.
+A zero-drift Rust drinking-water scorecard and national 48-state pyramid—anchored
+by Minnesota's flagship **L4 Blueprint & Live WASM Sandbox** and extending across
+**all 48 contiguous U.S. states** (**242 cities / 98.2 million residents**)
+measured against global best-in-class peers (Israel, Singapore, the Netherlands,
+and Denmark). The goal is to find where water systems are actually behind on
+primary federal and state data, then engineer honest plans to close each gap.
 
-The interactive static website is generated directly from the TOML data into
-[site/index.html](site/index.html) (`cargo run -- site`) and deployed live at
-https://youngmoolahbaby.github.io/minnesota-water/. The generated
-Markdown reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
-[docs/STANDARDS.md](docs/STANDARDS.md) (including the St. Paul Metro vs. global
-best-in-class tap comparison and 16-city Twin Cities metro tap checks covering
-~1.46 million residents),
-[docs/FIXES.md](docs/FIXES.md), [docs/REGIONAL.md](docs/REGIONAL.md) (core
-river hubs vs. standalone suburban plants plus four Goodhart-gated CortenForge
-regional corridor models), [docs/GOVERNANCE.md](docs/GOVERNANCE.md), and
-[docs/BLUEPRINT.md](docs/BLUEPRINT.md) (the 10-year Twin Cities Regional Water
-Blueprint and coupled McCarrons capacity balance sheet).
+The interactive static website is generated directly from validated TOML packs
+into [site/index.html](site/index.html) (Minnesota L4 apex) and
+[site/states.html](site/states.html) (Interactive 48-State U.S. Tile Map,
+6-Pillar Priority Triage, and National 242-City Tap Explorer) via
+`cargo run -- site` and deployed live at
+https://youngmoolahbaby.github.io/minnesota-water/. The generated Markdown
+reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
+[docs/STANDARDS.md](docs/STANDARDS.md), [docs/FIXES.md](docs/FIXES.md),
+[docs/REGIONAL.md](docs/REGIONAL.md), [docs/GOVERNANCE.md](docs/GOVERNANCE.md),
+[docs/BLUEPRINT.md](docs/BLUEPRINT.md), and `states/<id>/docs/*.md`.
 
 ## How it works
 
-- `data/profile.toml` defines jurisdiction metadata (state name, metro, flagship
-  city, climate profile, and funding labels) so the same Rust engine powers
-  Minnesota at the root (**L4 · Blueprint & WASM**) plus all 47 other
-  contiguous U.S. states under `states/<id>/` (**L3**: Arizona, Michigan;
-  **L1**: 45-state federal baseline populated from EPA 7th DWINSA, 2022 CWNS,
-  live SDWIS, Sept 2025 EPA lead-line projections, and USGS water use), all
-  linked through the 4-layer Pyramid Directory (`site/states.html`) and shared
-  `site/{style.css,app.js}`.
+- `data/profile.toml` + `src/profile.rs` + `src/workspace.rs`: jurisdiction
+  metadata, uniform 6-pillar federal triage schema, and shared multi-state
+  loader/validator. Minnesota sits at the **L4 · Blueprint & WASM** apex while
+  all 47 other contiguous U.S. states live under `states/<id>/` at **L3 · Metro
+  Taps** (each with primary EPA SDWIS lead/violations, EPA UCMR 5 July 2026 PFAS,
+  EPA 7th DWINSA + Sept 2025 lead-line projections, 2022 CWNS, USGS water use,
+  Census Vintage 2025 population, state agencies, and structural seams).
+- `src/site/{mod.rs, triage.rs, directory.rs, views.rs, charts.rs}` +
+  `src/site/assets/{style.css, app.js}`: modular pure-Rust static site generator
+  rendering Minnesota (`site/index.html`), the 48-state U.S. Tile Map & 242-City
+  Explorer (`site/states.html`), and every state page (`site/<id>/index.html`)
+  with live national priority rank context and shared root assets.
 - `data/scorecard.toml` holds the global `[[benchmark]]` registry and every
   statewide measure: a value, a low/high range, the year, a confidence and a
   source link.
@@ -74,7 +78,7 @@ Blueprint and coupled McCarrons capacity balance sheet).
   Goodhart Gate auditors into a ~112 KB zero-JS-toolchain WebAssembly binary
   (`site/explorer.wasm`) powering the interactive **Live Sandbox** tab in
   `site/index.html` (`<1 ms` per slider change, zero Rust↔JS drift).
-- `cargo test --workspace` runs all 68 tests (37 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm).
+- `cargo test --workspace` runs all 69 tests (38 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm).
 
 To change any figure, edit the TOML file and run `report` and `site`. Never
 edit `docs/*.md` or `site/*` by hand.
@@ -112,7 +116,9 @@ edit `docs/*.md` or `site/*` by hand.
 
 ## Next
 
-All four foundation-up roadmap phases are complete. Future refreshes will
-incorporate SPRWS's 2026 full-year post-ozone Water Quality Report, new
-suburban PFAS/RO bid actuals, and additional Twin Cities utilities as data
-becomes public.
+All 48 contiguous U.S. states have graduated from L1 Federal Baseline to L3
+Metro Taps (47 states) or L4 Blueprint (Minnesota), totaling 242 cities and
+98.2M residents. Next up: expanding Goodhart-gated L4 engineering blueprints to
+the highest-severity states in the Priority Triage Queue (starting with West
+Virginia and Louisiana) and enriching state-level SRF grant streams and local
+project cost anchors.

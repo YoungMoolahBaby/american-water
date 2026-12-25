@@ -20,13 +20,15 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
 
 ## Layout
 
-- `data/profile.toml` + `src/profile.rs` + `src/template.rs`: state profile
-  schema, dynamic 4-layer `PyramidTier` (`L1Baseline`..`L4Blueprint`), and
-  starter template generator (`mnwater init`). Minnesota stays the flagship L4
-  root while the other 47 contiguous U.S. states live under `states/<id>/`
-  (L3: Arizona, Michigan; L1: 45-state EPA/USGS federal baseline) and build into
-  one unified pyramid site (`site/index.html`, `site/states.html`, and
-  `site/<id>/index.html` sharing root `style.css`/`app.js`).
+- `data/profile.toml` + `src/profile.rs` + `src/workspace.rs` + `src/template.rs`:
+  state profile schema, dynamic 4-layer `PyramidTier` (`L1Baseline`..`L4Blueprint`),
+  shared multi-state workspace loader/cross-validator, and starter generator
+  (`mnwater init`). Minnesota stays the flagship **L4** apex while all 47 other
+  contiguous U.S. states live under `states/<id>/` at **L3 Metro Taps** (242
+  total cities / 98.2M residents across all 48 lower states) and build into one
+  unified pyramid site (`site/index.html`, `site/states.html` with interactive
+  48-state U.S. SVG tile map & 242-city tap explorer, and `site/<id>/index.html`
+  sharing root `style.css`/`app.js`).
 - `data/scorecard.toml`: `[[benchmark]]` global peer registry plus one
   `[[metric]]` per measure, with `[metric.benchmarks.<id>]` tables. Each
   reading has value, low, high, year, conf, source. A reading with no value
@@ -44,15 +46,18 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
   streams (separating grants, repayable loans, watershed funds, and one-time
   pots), and structural seams anchored to real cities and policy levers.
 - `src/lib.rs`, `src/standards.rs`, `src/fixes.rs`, `src/regional.rs`,
-  `src/governance.rs`, and `src/site.rs`: parse, validate, evaluate, and render
-  both Markdown pages and the 4-view static website. `src/main.rs`: the CLI
-  (`check`, `report`, `site`, `verify`, `audit`).
+  `src/governance.rs`, `src/workspace.rs`, and `src/site/{mod.rs, triage.rs,
+  directory.rs, views.rs, charts.rs, assets/{style.css, app.js}}`: parse,
+  validate, cross-check, evaluate, and render Markdown pages and the unified
+  48-state static website. `src/main.rs`: thin CLI entrypoint (`check`,
+  `report`, `site`, `verify`, `audit`, `init`).
 - `docs/SCORECARD.md`, `docs/STANDARDS.md`, `docs/FIXES.md`, `docs/REGIONAL.md`,
-  `docs/GOVERNANCE.md`, and `site/{index.html,style.css,app.js}`: written by
-  the program. Never edit by hand.
-- `tests/scorecard.rs`: 33 tests (scorecard, extensible benchmarks, standards,
-  16-city metro matrix, fixes/project coverage, regional scale rollups,
-  governance/funding math, report-sync, site-sync, and CLI tests).
+  `docs/GOVERNANCE.md`, `docs/BLUEPRINT.md`, `states/*/docs/*.md`, and
+  `site/{index.html,states.html,style.css,app.js,<state>/index.html}`: written
+  by the program. Never edit by hand.
+- `tests/scorecard.rs`: 38 root tests (69 workspace tests total across all
+  models + WASM + 48-state directory, U.S. tile map, 242-city explorer, and
+  workspace cross-validation).
 - `.cargo/config.toml` is gitignored and sends build output to
   `D:/cargo-target/minnesota-water` (C: is nearly full). Keep it that way.
 
@@ -150,7 +155,7 @@ Global benchmarks tracked: Israel, Singapore, Netherlands, Denmark.
 
 ## Status
 
-All four foundation-up roadmap phases plus the multi-state template engine are complete and verified (68 workspace tests passing: 37 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm):
+All 48 contiguous U.S. states (1 L4 Blueprint apex + 47 L3 Metro Taps, 242 cities / 98.2M residents) plus the modular site engine and workspace cross-validator are complete and verified (69 workspace tests passing: 38 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm):
 1. Statewide scorecard vs. Israel, Singapore, Netherlands, Denmark (`docs/SCORECARD.md`)
 2. Legal-bar vs. health-bar standards, St. Paul vs. global best-in-class, St. Paul (SPRWS) Goodhart-gated global-best-in-class upgrade model (`models/st_paul_upgrade` -> `data/st_paul_upgrade_model.toml`, View 2 of `site/index.html`), & 16-city Twin Cities tap checks (~1.46M people) (`docs/STANDARDS.md`)
 3. Fixes, tradeoffs, and 20 real Minnesota project cost anchors (`docs/FIXES.md`)

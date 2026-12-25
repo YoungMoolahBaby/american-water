@@ -1,15 +1,15 @@
 use mnwater::blueprint::{blueprint_report, compute_rollup, Blueprint};
 use mnwater::fixes::{fixes_report, Fixes};
 use mnwater::governance::{governance_report, Governance};
-use mnwater::profile::{Profile, PyramidTier};
+use mnwater::profile::Profile;
 use mnwater::regional::{
     regional_report, EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel,
     Regional,
 };
-use mnwater::site::{build_site_with_states, compute_pyramid_tier, state_links_for};
 use mnwater::standards::{
     concentration, standards_report, CityReport, CityStatus, GapKind, StPaulUpgradeModel, Standards,
 };
+use mnwater::workspace::NationalWorkspace;
 use mnwater::{normalize_newlines, number, report, BubbleKind, Scorecard, Status};
 use std::path::PathBuf;
 use std::process::Command;
@@ -888,79 +888,23 @@ fn shipped_blueprint_has_no_problems_fits_mccarrons_and_matches_doc() {
 
 #[test]
 fn shipped_site_renders_all_four_views_and_matches_generated_files() {
-    let card = shipped();
-    let standards = shipped_standards();
-    let cities = shipped_cities();
-    let fixes = shipped_fixes();
-    let gov = shipped_governance();
-    let regional = shipped_regional();
-    let model = shipped_interconnect_model();
-    let east_metro = shipped_east_metro_model();
-    let northeast_metro = shipped_northeast_metro_model();
-    let joint_powers = shipped_joint_powers_model();
-    let st_paul_upgrade = shipped_st_paul_upgrade_model();
-    let blueprint = shipped_blueprint();
+    let ws = NationalWorkspace::load(repo_root()).unwrap();
+    assert_eq!(ws.validate(), Vec::<String>::new());
+    let ranks = ws.national_ranks();
+    let links = ws.state_links(&ws.primary.profile.id);
+    let bundle = ws
+        .primary
+        .build_site_bundle(&links, "", "states.html", ranks.get(&ws.primary.profile.id))
+        .unwrap();
 
-    let root_profile = Profile::parse(
-        &std::fs::read_to_string(repo_root().join("data").join("profile.toml")).unwrap(),
-    )
-    .unwrap();
-    let root_tier = compute_pyramid_tier(&root_profile, &cities, &gov, Some(&blueprint));
-    let mut child_meta_owned: Vec<(Profile, PyramidTier)> = Vec::new();
-    let states_dir = repo_root().join("states");
-    if states_dir.is_dir() {
-        for entry in std::fs::read_dir(&states_dir).unwrap() {
-            let dir = entry.unwrap().path();
-            let p = dir.join("data").join("profile.toml");
-            if p.is_file() {
-                let prof = Profile::parse(&std::fs::read_to_string(p).unwrap()).unwrap();
-                let c_gov = Governance::parse(
-                    &std::fs::read_to_string(dir.join("data").join("governance.toml")).unwrap(),
-                )
-                .unwrap();
-                let mut c_cities = Vec::new();
-                let cdir = dir.join("data").join("cities");
-                if cdir.is_dir() {
-                    for ce in std::fs::read_dir(cdir).unwrap() {
-                        let cp = ce.unwrap().path();
-                        if cp.extension().and_then(|s| s.to_str()) == Some("toml") {
-                            c_cities.push(
-                                CityReport::parse(&std::fs::read_to_string(cp).unwrap()).unwrap(),
-                            );
-                        }
-                    }
-                }
-                let tier = compute_pyramid_tier(&prof, &c_cities, &c_gov, None);
-                child_meta_owned.push((prof, tier));
-            }
-        }
-        child_meta_owned.sort_by(|a, b| a.0.name.cmp(&b.0.name));
-    }
-    let child_refs: Vec<(&Profile, PyramidTier)> = child_meta_owned
-        .iter()
-        .map(|(p, t)| (p, *t))
-        .collect();
-    let links = state_links_for(&root_profile, root_tier, &child_refs, &root_profile.id);
-
-    let bundle = build_site_with_states(
-        &card,
-        &standards,
-        &cities,
-        &fixes,
-        &gov,
-        Some(&regional),
-        Some(&model),
-        Some(&east_metro),
-        Some(&northeast_metro),
-        Some(&joint_powers),
-        Some(&st_paul_upgrade),
-        Some(&blueprint),
-        &root_profile,
-        &links,
-        root_tier,
-        "",
-        "states.html",
-    );
+    let card = &ws.primary.card;
+    let ex = ws.primary.extra.as_ref().unwrap();
+    let standards = &ex.standards;
+    let cities = &ex.cities;
+    let fixes = ex.fixes.as_ref().unwrap();
+    let gov = ex.governance.as_ref().unwrap();
+    let regional = ex.regional.as_ref().unwrap();
+    let blueprint = ex.blueprint.as_ref().unwrap();
     assert!(
         bundle.index_html.contains("cortenforge-st-paul-upgrade"),
         "missing CortenForge Goodhart-gated St. Paul global best-in-class card in site/index.html"
@@ -1009,7 +953,7 @@ fn shipped_site_renders_all_four_views_and_matches_generated_files() {
     for m in &card.metric {
         assert!(bundle.index_html.contains(&m.id), "missing metric {}", m.id);
     }
-    for c in &cities {
+    for c in cities {
         assert!(bundle.index_html.contains(&c.name), "missing city {}", c.name);
     }
     for f in &fixes.fix {
@@ -1323,6 +1267,24 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(dir_html.contains("47 L3 metro taps"));
     assert!(dir_html.contains("Priority Triage: Worst L3 States Next for L4 Engineering Blueprint"));
     assert!(dir_html.contains("L3 &rarr; L4 next"));
+    assert_eq!(
+        dir_html.matches("data-us-tile").count(),
+        48,
+        "expected all 48 lower states on the interactive U.S. SVG tile map"
+    );
+    assert_eq!(
+        dir_html.matches("data-nc-row").count(),
+        242,
+        "expected all 242 checked cities in the National City Tap Explorer"
+    );
+    assert!(dir_html.contains("index.html#tap/st_paul"));
+    assert!(dir_html.contains("nebraska/index.html#tap/omaha"));
+    assert!(dir_html.contains("oklahoma/index.html#tap/broken_arrow"));
+    assert!(mn_html.contains("vision-banner"), "Minnesota L4 root should display the national vision banner");
+    assert!(mn_html.contains("rank-pill-link"), "Minnesota header should display national priority rank pill");
+    assert!(mn_html.contains("L4 · Blueprint Apex (1)"));
+    assert!(mn_html.contains("L3 · Metro Tap States (47, A–Z)"));
+    assert!(ne_html.contains("rank-pill-link"), "Child state pages should display national priority rank pill");
     assert!(dir_html.contains("data-dir-lens=\"scale\""));
     assert!(dir_html.contains("$149.0B total"), "EPA need total should align to one decimal place");
     assert!(dir_html.contains("sort-btn sort-active"), "default priority sort should be highlighted");
@@ -1709,5 +1671,25 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
         "mnwater verify failed:\nstdout: {}\nstderr: {}",
         String::from_utf8_lossy(&out.stdout),
         String::from_utf8_lossy(&out.stderr)
+    );
+}
+
+#[test]
+fn workspace_cross_check_catches_triage_scorecard_drift() {
+    let mut ws = NationalWorkspace::load(repo_root()).unwrap();
+    assert_eq!(ws.children.len(), 47, "expected all 47 contiguous child states");
+    assert_eq!(ws.validate(), Vec::<String>::new());
+
+    // Introduce intentional drift between federal_triage and a federal-sourced scorecard metric
+    let child = ws.children.iter_mut().find(|c| c.profile.id == "nebraska").unwrap();
+    let pfas = child.card.metric.iter_mut().find(|m| m.id == "pfas").unwrap();
+    pfas.state.value = Some(999_999.0);
+    pfas.state.high = Some(999_999.0);
+    let problems = child.validate();
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.contains("cross-check: scorecard pfas")),
+        "expected cross-check failure on drifted PFAS count, got: {problems:?}"
     );
 }

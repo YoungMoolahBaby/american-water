@@ -1,0 +1,1589 @@
+//! Per-state interactive tab view renderers (Scorecard, Tap, Fixes, Governance, Blueprint, Sandbox).
+
+#![forbid(unsafe_code)]
+
+use super::charts::{
+    render_east_metro_model_block, render_interconnect_model_block,
+    render_joint_powers_model_block, render_mccarrons_balance_svg,
+    render_northeast_metro_model_block, render_regional_block, render_st_paul_upgrade_block,
+};
+use super::{
+    city_order, city_status_meta, esc, metric_status_key, metric_status_pill,
+    reading_cell_html, reading_detail_card, source_pill, standard_gap_pill,
+};
+use crate::blueprint::{Blueprint, BlueprintPillar, BlueprintRollup};
+use crate::fixes::{format_dollars_range, format_millions, format_range, format_years, FixScale, Fixes};
+use crate::governance::{
+    format_millions_range, format_stream_amount, FundingCadence, FundingMechanism, FundingScope,
+    Governance,
+};
+use crate::profile::{ClimateProfile, Profile};
+use crate::regional::{
+    EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional,
+};
+use crate::standards::{
+    city_reading_cell, concentration, CityReport, CityStatus, GapKind, StPaulUpgradeModel,
+    Standards,
+};
+use crate::{number, with_unit, Better, Scorecard, Status};
+use std::collections::{HashMap, HashSet};
+use std::fmt::Write as _;
+pub(super) fn render_scorecard_section(
+    scorecard: &Scorecard,
+    fixes: &Fixes,
+    cities: &[CityReport],
+    governance: &Governance,
+    profile: &Profile,
+) -> String {
+    let count = |want: fn(&Status) -> bool| scorecard.metric.iter().filter(|m| want(&m.status())).count();
+    let n_total = scorecard.metric.len();
+    let n_at = count(|s| matches!(s, Status::AtLevel));
+    let n_behind = count(|s| matches!(s, Status::Behind(_)));
+    let n_unmeas = count(|s| matches!(s, Status::NotMeasured));
+    let n_notarget = count(|s| matches!(s, Status::NoTarget));
+
+    let metric_opt = |id: &str| -> Option<String> {
+        scorecard
+            .metric
+            .iter()
+            .find(|m| m.id == id)
+            .and_then(|m| m.state.value.map(|v| with_unit(v, &m.unit)))
+    };
+
+    let funding = governance.funding_summary(scorecard);
+    let annual_need = funding
+        .annual_need_million
+        .map(|v| format!("${}M/yr", number(v.round())))
+        .unwrap_or_else(|| "—".into());
+    let grants_range = format_millions_range(
+        funding.recurring_infra_grants_low,
+        funding.recurring_infra_grants_high,
+        "/yr",
+    );
+    let ratepayer_range = funding
+        .ratepayer_burden_million()
+        .map(|(lo, hi)| format_millions_range(lo.round(), hi.round(), "/yr"))
+        .unwrap_or_else(|| "—".into());
+
+    // Compute real per-resident spread from anchored projects (e.g., St. Paul vs. Woodbury)
+    let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
+    let mut min_plant_per = f64::MAX;
+    let mut max_plant_per = 0.0_f64;
+    for p in &fixes.project {
+        if let Some(c) = city_map.get(p.city.as_str()) {
+            let lo = p.cost_million_low * 1_000_000.0 / (c.population as f64);
+            let hi = p.cost_million_high * 1_000_000.0 / (c.population as f64);
+            if lo >= 300.0 && lo < min_plant_per {
+                min_plant_per = lo;
+            }
+            if hi > max_plant_per {
+                max_plant_per = hi;
+            }
+        }
+    }
+    let scale_ratio = if min_plant_per < f64::MAX && min_plant_per > 0.0 {
+        Some(format!("{:.1}×", max_plant_per / min_plant_per))
+    } else {
+        None
+    };
+
+    let benchmarks = scorecard.ordered_benchmarks();
+    let mut themes: Vec<&str> = Vec::new();
+    for m in &scorecard.metric {
+        if !themes.contains(&m.theme.as_str()) {
+            themes.push(&m.theme);
+        }
+    }
+
+    let mut out = String::new();
+    out.push_str("<section id=\"view-scorecard\" class=\"view-panel\" data-view=\"scorecard\">\n");
+
+    // Executive strip: 4 dense reality cards (adapting honestly to measured metrics & climate)
+    let pct = |n: usize| -> f64 { (n as f64) * 100.0 / (n_total.max(1) as f64) };
+    let (gap_label, gap_big, gap_sub, gap_foot) = if profile.climate == ClimateProfile::Arid {
+        if let Some(home) = metric_opt("home_use") {
+            let mut parts = Vec::new();
+            if let Some(t) = scorecard
+                .metric
+                .iter()
+                .find(|m| m.id == "home_use")
+                .and_then(|m| m.target.as_ref())
+            {
+                parts.push(format!(
+                    "vs. {} ({})",
+                    esc(&with_unit(t.value, "L")),
+                    esc(&scorecard.benchmark_name_for(&t.from, profile))
+                ));
+            }
+            if let Some(lead) = metric_opt("lead_lines") {
+                parts.push(format!("{} lead/GRR lines", esc(&lead.replace(" lines", ""))));
+            }
+            if let Some(wells) = metric_opt("private_well_people") {
+                parts.push(format!("{} on private wells", esc(&wells)));
+            }
+            (
+                "The real gap: arid demand &amp; supply",
+                esc(&home.replace(" L", "")),
+                "L/day at home",
+                parts.join(" · "),
+            )
+        } else {
+            (
+                "The real gap: arid demand &amp; supply",
+                "—".into(),
+                "not yet measured",
+                "Add sourced statewide readings in data/scorecard.toml".into(),
+            )
+        }
+    } else if let Some(lead) = metric_opt("lead_lines") {
+        let mut parts = Vec::new();
+        if let Some(pfas) = metric_opt("pfas") {
+            parts.push(format!("{} on PFAS-exceeding systems", esc(&pfas)));
+        }
+        if let Some(mn) = metric_opt("manganese_people") {
+            parts.push(format!("{} above infant manganese", esc(&mn)));
+        }
+        if let Some(wells) = metric_opt("private_well_people") {
+            parts.push(format!("{} on private wells", esc(&wells)));
+        }
+        if parts.is_empty() {
+            parts.push("Statewide PFAS and private-well counts not yet entered".into());
+        }
+        (
+            "The real gap: safe tap water",
+            esc(&lead.replace(" lines", "")),
+            "lead lines",
+            parts.join(" · "),
+        )
+    } else {
+        (
+            "The real gap: safe tap water",
+            "—".into(),
+            "not yet measured",
+            "Add sourced statewide readings in data/scorecard.toml".into(),
+        )
+    };
+
+    let systems_count = metric_opt("water_systems")
+        .map(|s| s.replace(" systems", "").replace(" system", ""))
+        .unwrap_or_else(|| "—".into());
+    let (gov_big, gov_sub, gov_foot) = if let Some(agencies) = metric_opt("state_agencies") {
+        let foot = match &scale_ratio {
+            Some(ratio) => format!(
+                "{} separate public systems — small metro cities pay up to <strong>{}</strong> more/resident",
+                esc(&systems_count),
+                esc(ratio)
+            ),
+            None => {
+                if let Some(ul) = &profile.utilities_label {
+                    format!(
+                        "{} separate public systems (including {})",
+                        esc(&systems_count),
+                        esc(ul)
+                    )
+                } else {
+                    format!("{} separate public systems", esc(&systems_count))
+                }
+            }
+        };
+        (esc(&agencies), "vs. 1 globally", foot)
+    } else {
+        let foot = if let Some(ul) = &profile.utilities_label {
+            format!(
+                "{} (EPA SDWIS) · state agency split mapped at L2",
+                esc(ul)
+            )
+        } else {
+            "Active systems (EPA SDWIS) · state agency split mapped at L2".into()
+        };
+        (esc(&systems_count), "public systems", foot)
+    };
+
+    let cap_foot = if funding.has_recurring_infra_grants {
+        format!(
+            "{} recurring grants → <strong>{}</strong> left on local bills &amp; debt",
+            esc(&grants_range),
+            esc(&ratepayer_range)
+        )
+    } else if funding.has_recurring_infra_loans {
+        let loans_range = format_millions_range(
+            funding.recurring_infra_loans_low,
+            funding.recurring_infra_loans_high,
+            "/yr",
+        );
+        format!(
+            "{} revolving SRF loans cataloged · recurring state grants not yet cataloged",
+            esc(&loans_range)
+        )
+    } else if funding.annual_need_million.is_some() {
+        "Recurring state grant &amp; SRF capacities not yet cataloged — see Who Pays &amp; Runs It".into()
+    } else {
+        "Add EPA 20-year DWINSA + CWNS need in data/scorecard.toml".into()
+    };
+
+    let _ = write!(
+        out,
+        r#"<div class="kpi-grid">
+  <article class="kpi-card">
+    <div class="kpi-label">Scorecard tally</div>
+    <div class="kpi-big mono"><span class="txt-fail">{n_behind}</span> <span class="kpi-sub">of {n_total} behind</span></div>
+    <div class="micro-bar" aria-label="Scorecard status breakdown">
+      <span class="mb-pass" style="width:{:.1}%" title="{n_at} at level"></span>
+      <span class="mb-fail" style="width:{:.1}%" title="{n_behind} behind"></span>
+      <span class="mb-muted" style="width:{:.1}%" title="{n_unmeas} not measured"></span>
+      <span class="mb-neutral" style="width:{:.1}%" title="{n_notarget} no target"></span>
+    </div>
+    <div class="kpi-foot">{n_at} at level · {n_unmeas} not measured · {n_notarget} no target</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">{gap_label}</div>
+    <div class="kpi-big mono">{gap_big} <span class="kpi-sub">{gap_sub}</span></div>
+    <div class="kpi-foot">{gap_foot}</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">Fragmented governance</div>
+    <div class="kpi-big mono">{gov_big} <span class="kpi-sub">{gov_sub}</span></div>
+    <div class="kpi-foot">{gov_foot}</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">Pipe &amp; plant capital gap</div>
+    <div class="kpi-big mono">{} <span class="kpi-sub">20-yr need</span></div>
+    <div class="kpi-foot">{cap_foot}</div>
+  </article>
+</div>
+"#,
+        pct(n_at),
+        pct(n_behind),
+        pct(n_unmeas),
+        pct(n_notarget),
+        esc(&annual_need),
+    );
+
+    // Benchmarks context strip
+    out.push_str("<div class=\"bench-strip\"><div class=\"bench-strip-title\">Global benchmarks tracked</div><div class=\"bench-items\">");
+    for b in &benchmarks {
+        let _ = write!(out, "<div class=\"bench-item\"><strong>{}</strong>", esc(&b.name));
+        if let Some(ctx) = &b.context {
+            let _ = write!(out, "<span>{}</span>", esc(ctx));
+        }
+        out.push_str("</div>");
+    }
+    out.push_str("<div class=\"bench-item bench-future\"><strong>Extensible</strong><span>Add more global leaders (e.g. Switzerland, Tokyo, Vienna) directly in <code>data/scorecard.toml</code> — tables and governance views update automatically.</span></div>");
+    out.push_str("</div></div>\n");
+
+    // Filter toolbar
+    let _ = write!(
+        out,
+        r#"<div class="toolbar" id="sc-toolbar">
+  <div class="filter-group" role="group" aria-label="Filter by status">
+    <button class="chip active" data-sc-status="all">All <span class="mono">{n_total}</span></button>
+    <button class="chip" data-sc-status="behind">Behind <span class="mono">{n_behind}</span></button>
+    <button class="chip" data-sc-status="at_level">At level <span class="mono">{n_at}</span></button>
+    <button class="chip" data-sc-status="not_measured">Not measured <span class="mono">{n_unmeas}</span></button>
+    <button class="chip" data-sc-status="no_target">No target <span class="mono">{n_notarget}</span></button>
+  </div>
+  <div class="filter-group" role="group" aria-label="Filter by theme">
+    <button class="chip active" data-sc-theme="all">All themes</button>"#
+    );
+    for t in &themes {
+        let _ = write!(
+            out,
+            "<button class=\"chip\" data-sc-theme=\"{}\">{}</button>",
+            esc(t),
+            esc(t)
+        );
+    }
+    out.push_str(
+        r#"  </div>
+  <div class="toolbar-right">
+    <input type="search" id="sc-search" class="search-input" placeholder="Search measures or notes..." aria-label="Search scorecard measures">
+    <button type="button" class="btn-subtle" id="sc-toggle-all">Expand all</button>
+  </div>
+</div>
+"#,
+    );
+
+    // Theme-grouped expandable tables
+    let col_count = 4 + benchmarks.len();
+    for theme in &themes {
+        let _ = write!(
+            out,
+            "<div class=\"theme-block\" data-theme-block=\"{}\">\n<h2 class=\"section-h2\">{}</h2>\n<div class=\"table-wrap\"><table class=\"data-table sc-table\">\n<thead><tr><th class=\"col-measure\">Measure</th><th class=\"num\">{}</th>",
+            esc(theme),
+            esc(theme),
+            esc(&profile.name),
+        );
+        for b in &benchmarks {
+            let _ = write!(out, "<th class=\"num\">{}</th>", esc(&b.name));
+        }
+        out.push_str("<th class=\"num\">Target</th><th>Status</th></tr></thead>\n<tbody>\n");
+
+        for m in scorecard.metric.iter().filter(|m| m.theme == *theme) {
+            let st_key = metric_status_key(m.status());
+            let dir_hint = match m.better {
+                Better::Lower => "↓ lower is better",
+                Better::Higher => "↑ higher is better",
+            };
+            let target_html = match &m.target {
+                None => "<span class=\"val-na\">none yet</span>".into(),
+                Some(t) => format!(
+                    "<span class=\"val-num\">{}</span> <span class=\"src-tag\">{}</span>",
+                    esc(&with_unit(t.value, &m.unit)),
+                    esc(&t.from)
+                ),
+            };
+            let mut search_blob = format!("{} {} {}", m.id, m.name, m.theme);
+            if let Some(n) = &m.note {
+                search_blob.push(' ');
+                search_blob.push_str(n);
+            }
+            if let Some(n) = &m.state.note {
+                search_blob.push(' ');
+                search_blob.push_str(n);
+            }
+
+            let _ = write!(
+                out,
+                "<tr class=\"expand-row\" data-sc-row=\"{}\" data-status=\"{}\" data-theme=\"{}\" data-search=\"{}\" tabindex=\"0\" aria-expanded=\"false\">",
+                esc(&m.id),
+                st_key,
+                esc(&m.theme),
+                esc(&search_blob.to_lowercase()),
+            );
+            let _ = write!(
+                out,
+                "<td class=\"col-measure\"><span class=\"chev\" aria-hidden=\"true\">&#9656;</span><div class=\"measure-cell\"><span class=\"measure-name\">{}</span><span class=\"measure-dir\">{dir_hint}</span></div></td>",
+                esc(&m.name)
+            );
+            let _ = write!(
+                out,
+                "<td class=\"num\">{}</td>",
+                reading_cell_html(Some(&m.state), &m.unit, true)
+            );
+            for b in &benchmarks {
+                let _ = write!(
+                    out,
+                    "<td class=\"num\">{}</td>",
+                    reading_cell_html(m.benchmarks.get(&b.id), &m.unit, false)
+                );
+            }
+            let _ = writeln!(
+                out,
+                "<td class=\"num\">{target_html}</td><td>{}</td></tr>",
+                metric_status_pill(m)
+            );
+
+            // Inline detail drawer row
+            let _ = write!(
+                out,
+                "<tr class=\"detail-row\" data-sc-detail=\"{}\" hidden><td colspan=\"{col_count}\"><div class=\"detail-box\">",
+                esc(&m.id)
+            );
+            if let Some(n) = &m.note {
+                let _ = write!(out, "<p class=\"detail-lead\">{}</p>", esc(n));
+            }
+            if let Some(t) = &m.target {
+                let _ = write!(
+                    out,
+                    "<p class=\"detail-target\"><strong>Target ({}):</strong> {}</p>",
+                    esc(&t.from),
+                    esc(&t.why)
+                );
+            }
+            out.push_str("<div class=\"proof-grid\">");
+            out.push_str(&reading_detail_card(&profile.name, &m.state, &m.unit));
+            for b in &benchmarks {
+                if let Some(r) = m.benchmarks.get(&b.id) {
+                    out.push_str(&reading_detail_card(&b.name, r, &m.unit));
+                }
+            }
+            out.push_str("</div></div></td></tr>\n");
+        }
+        out.push_str("</tbody></table></div></div>\n");
+    }
+
+    out.push_str("<p class=\"empty-msg\" id=\"sc-empty\" hidden>No measures match that filter.</p>\n");
+    out.push_str("</section>\n");
+    out
+}
+
+
+pub(super) fn render_tap_section(
+    standards: &Standards,
+    cities: &[CityReport],
+    fixes: &Fixes,
+    st_paul_upgrade: Option<&StPaulUpgradeModel>,
+    profile: &Profile,
+) -> String {
+    let ordered_cities = city_order(cities, profile);
+    let default_city_id = ordered_cities.first().map(|c| c.id.as_str()).unwrap_or("");
+    let total_pop: u64 = ordered_cities.iter().map(|c| c.population).sum();
+    let unregulated = standards
+        .standard
+        .iter()
+        .filter(|s| matches!(s.gap(), GapKind::Unregulated))
+        .count();
+    let looser = standards
+        .standard
+        .iter()
+        .filter(|s| matches!(s.gap(), GapKind::HealthIsZero { .. } | GapKind::StricterHealth { .. }))
+        .count();
+
+    let mut out = String::new();
+    out.push_str("<section id=\"view-tap\" class=\"view-panel\" data-view=\"tap\" hidden>\n");
+
+    let unreg_verb = if unregulated == 1 { "has" } else { "have" };
+    let looser_verb = if looser == 1 { "has" } else { "have" };
+    let _ = write!(
+        out,
+        r#"<div class="callout-bar">
+  <div>
+    <h2 class="callout-title">Legal compliance is not the same as health-based safety.</h2>
+    <p class="callout-sub"><strong>{}</strong> hazards tracked across <strong>{}</strong> {} utilities (~{} people): <strong>{}</strong> {unreg_verb} no legal limit at all, and <strong>{}</strong> {looser_verb} a legal limit looser than the health goal. Click any city or cell below to inspect tap readings and active fix plans.</p>
+  </div>
+</div>
+"#,
+        standards.standard.len(),
+        ordered_cities.len(),
+        esc(profile.metro_tap_label()),
+        esc(&number(total_pop as f64)),
+        unregulated,
+        looser
+    );
+
+    if !standards.global_benchmark.is_empty() {
+        let _ = write!(
+            out,
+            "<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">{} vs. Global Best-in-Class</h3><p class=\"card-desc\">Passing U.S. federal drinking-water rules still leaves the {} area behind {}. Click any row for the exact gap and source.</p></div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Dimension</th><th>{} now</th><th>Metro worst</th><th>Global best-in-class</th></tr></thead><tbody>\n",
+            esc(&profile.metro_name),
+            esc(&profile.flagship_city),
+            esc(profile.climate.global_peer_phrase()),
+            esc(&profile.flagship_city),
+        );
+        for gb in &standards.global_benchmark {
+            let _ = writeln!(
+                out,
+                "<tr class=\"expand-row\" data-gb-row=\"{}\" tabindex=\"0\" aria-expanded=\"false\"><td><span class=\"chev\" aria-hidden=\"true\">&#9656;</span><strong>{}</strong></td><td class=\"mono small\">{}</td><td class=\"mono small txt-fail\">{}</td><td class=\"small\"><span class=\"pill pill-pass\">{}</span> <span class=\"mono\">{}</span></td></tr>",
+                esc(&gb.id),
+                esc(&gb.topic),
+                esc(&gb.flagship_now),
+                esc(&gb.metro_worst),
+                esc(&gb.global_place),
+                esc(&gb.global_best),
+            );
+            let _ = writeln!(
+                out,
+                "<tr class=\"detail-row\" data-gb-detail=\"{}\" hidden><td colspan=\"4\"><div class=\"detail-box\"><p class=\"detail-lead\">{}</p><div class=\"proof-src\">{}</div></div></td></tr>",
+                esc(&gb.id),
+                esc(&gb.why_gap),
+                source_pill(&gb.source),
+            );
+        }
+        out.push_str("</tbody></table></div></div>\n");
+    }
+
+    if let Some(sp) = st_paul_upgrade {
+        out.push_str(&render_st_paul_upgrade_block(sp));
+    }
+
+    if ordered_cities.is_empty() {
+        let _ = writeln!(
+            out,
+            "<div class=\"card\"><div class=\"card-head\"><div><h3 class=\"card-title\">No city tap-water reports added yet</h3><p class=\"card-desc\">Add Consumer Confidence Report (CCR) readings under <code>data/cities/&lt;city&gt;.toml</code> and re-run <code>cargo run -- site</code> to populate the metro tap-water heatmap and per-city gap plans for {}.</p></div></div></div>\n",
+            esc(&profile.name),
+        );
+    } else {
+        // Interactive Heatmap
+        let _ = writeln!(
+            out,
+            "<div class=\"card heatmap-card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Metro Tap-Water Matrix ({} Cities × {} Hazards)</h3><p class=\"card-desc\">Click any cell to open that city's full tap ledger and jump straight to that contaminant.</p></div>\n<div class=\"legend\">",
+            ordered_cities.len(),
+            standards.standard.len(),
+        );
+    out.push_str("<span class=\"hm-badge hm-fail\">FAILS LEGAL</span>");
+    out.push_str("<span class=\"hm-badge hm-unreg\">unreg &gt; health</span>");
+    out.push_str("<span class=\"hm-badge hm-warn\">fails health</span>");
+    out.push_str("<span class=\"hm-badge hm-peak\">peak &gt; health</span>");
+    out.push_str("<span class=\"hm-badge hm-group\">legal (group)</span>");
+    out.push_str("<span class=\"hm-badge hm-ok\">ok</span>");
+    out.push_str("<span class=\"hm-badge hm-nd\">— ND</span>");
+    out.push_str("</div></div>\n<div class=\"table-wrap\"><table class=\"heatmap-table\"><thead><tr><th class=\"hm-std-col\">Contaminant &amp; Legal/Health Gap</th>");
+    for c in &ordered_cities {
+        let active = if c.id == default_city_id { " active" } else { "" };
+        let _ = write!(
+            out,
+            "<th><button type=\"button\" class=\"hm-col-btn{active}\" data-select-city=\"{}\"><span>{}</span><span class=\"mono muted\">{}k</span></button></th>",
+            esc(&c.id),
+            esc(&c.name),
+            (c.population + 500) / 1000
+        );
+    }
+    out.push_str("</tr></thead><tbody>\n");
+
+    for s in &standards.standard {
+        let _ = write!(
+            out,
+            "<tr><td class=\"hm-std-col\"><div class=\"hm-std-name\">{}</div><div class=\"hm-std-gap\">{}</div></td>",
+            esc(&s.name),
+            standard_gap_pill(s)
+        );
+        for c in &ordered_cities {
+            let reading = c.reading.iter().find(|r| r.standard == s.id);
+            let status = reading.map_or(CityStatus::NotDetected, |r| r.evaluate(s));
+            let (cls, short, full_label) = city_status_meta(status);
+            let val_sub = reading
+                .and_then(|r| r.value.map(|v| format!("{} {}", concentration(v), r.unit)))
+                .unwrap_or_default();
+            let _ = write!(
+                out,
+                "<td><button type=\"button\" class=\"hm-cell {cls}\" data-select-city=\"{}\" data-focus-std=\"{}\" title=\"{} — {}: {}\"><span class=\"hm-short\">{short}</span>",
+                esc(&c.id),
+                esc(&s.id),
+                esc(&c.name),
+                esc(&s.name),
+                esc(full_label),
+            );
+            if !val_sub.is_empty() {
+                let _ = write!(out, "<span class=\"hm-val mono\">{}</span>", esc(&val_sub));
+            }
+            out.push_str("</button></td>");
+        }
+        out.push_str("</tr>\n");
+    }
+    out.push_str("</tbody></table></div></div>\n");
+
+    // City Switcher Bar
+    out.push_str("<div class=\"city-tabs\" role=\"tablist\" aria-label=\"Select a city dossier\">\n");
+    for c in &ordered_cities {
+        let plan = fixes.plan_for(c, standards);
+        let active = if c.id == default_city_id { " active" } else { "" };
+        let selected = if c.id == default_city_id { "true" } else { "false" };
+        let _ = writeln!(
+            out,
+            "<button type=\"button\" class=\"city-tab{active}\" role=\"tab\" aria-selected=\"{selected}\" data-city-tab=\"{}\"><strong>{}</strong> <span class=\"mono muted\">{} gaps</span></button>",
+            esc(&c.id),
+            esc(&c.name),
+            plan.open_hazards.len()
+        );
+    }
+    out.push_str("</div>\n");
+
+    // Unified Per-City Dossiers
+    for c in &ordered_cities {
+        let plan = fixes.plan_for(c, standards);
+        let hidden = if c.id == default_city_id { "" } else { " hidden" };
+        let covered_ids: HashSet<&str> = plan.covered_by_projects.iter().map(|s| s.id.as_str()).collect();
+        let still_open_ids: HashSet<&str> = plan.still_open_after_projects.iter().map(|s| s.id.as_str()).collect();
+
+        let mut fails_legal = 0usize;
+        let mut fails_health = 0usize;
+        let mut unreg_peak = 0usize;
+        for r in &c.reading {
+            if let Some(std) = standards.by_id(&r.standard) {
+                match r.evaluate(std) {
+                    CityStatus::FailsLegal => fails_legal += 1,
+                    CityStatus::PassesLegalFailsHealth => fails_health += 1,
+                    CityStatus::UnregulatedAboveHealth | CityStatus::PeakAboveHealth => unreg_peak += 1,
+                    _ => {}
+                }
+            }
+        }
+
+        let _ = writeln!(
+            out,
+            "<div class=\"city-dossier\" data-city-panel=\"{}\"{hidden}>",
+            esc(&c.id)
+        );
+        let _ = write!(
+            out,
+            r#"<div class="dossier-head card">
+  <div class="dossier-meta-row">
+    <div>
+      <h3 class="dossier-title">{} <span class="dossier-util">{} ({})</span></h3>
+      <div class="dossier-specs"><span class="mono">PWSID {}</span> · <strong>~{} people</strong> · {} · {}</div>
+    </div>
+    <div class="dossier-counters">
+      <div class="mini-stat"><span class="mono txt-fail">{fails_legal}</span><small>Legal fails</small></div>
+      <div class="mini-stat"><span class="mono txt-warn">{fails_health}</span><small>Pass legal / fail health</small></div>
+      <div class="mini-stat"><span class="mono txt-unreg">{unreg_peak}</span><small>Unreg / peak</small></div>
+      <div class="mini-stat"><span class="mono txt-pass">{}</span><small>Closed by projects</small></div>
+    </div>
+  </div>
+"#,
+            esc(&c.name),
+            esc(&c.utility),
+            c.year,
+            esc(&c.pwsid),
+            esc(&number(c.population as f64)),
+            esc(&c.source_water),
+            source_pill(&c.source),
+            plan.covered_by_projects.len(),
+        );
+        if let Some(n) = &c.note {
+            let _ = write!(out, "<p class=\"dossier-note\">{}</p>", esc(n));
+        }
+        out.push_str("</div>\n");
+
+        // City Tap Results Table
+        out.push_str("<div class=\"card\"><div class=\"card-head\"><h4 class=\"card-title\">Tap Water Results vs. Legal &amp; Health Bars</h4><span class=\"muted small\">Click any row for city notes &amp; regulatory basis</span></div>\n<div class=\"table-wrap\"><table class=\"data-table city-table\">\n<thead><tr><th>Contaminant</th><th>City Tap Result</th><th class=\"num\">Legal Bar</th><th class=\"num\">Health Bar</th><th>Verdict</th><th>Project Plan</th></tr></thead><tbody>\n");
+        for r in &c.reading {
+            let Some(std) = standards.by_id(&r.standard) else { continue };
+            let status = r.evaluate(std);
+            let (hm_cls, _, verdict_text) = city_status_meta(status);
+            let legal = std
+                .legal
+                .as_ref()
+                .map_or("unregulated".into(), |b| format!("{} {}", concentration(b.value), std.unit));
+            let health = std
+                .health
+                .as_ref()
+                .map_or("group (→ 0)".into(), |b| format!("{} {}", concentration(b.value), std.unit));
+            let proj_badge = if covered_ids.contains(std.id.as_str()) {
+                "<span class=\"pill pill-pass\">closed by project</span>"
+            } else if still_open_ids.contains(std.id.as_str()) {
+                "<span class=\"pill pill-fail\">still open</span>"
+            } else {
+                "<span class=\"val-na\">—</span>"
+            };
+            let row_key = format!("{}__{}", c.id, std.id);
+            let _ = writeln!(
+                out,
+                "<tr class=\"expand-row\" data-city-std=\"{}\" data-tap-row=\"{}\" tabindex=\"0\" aria-expanded=\"false\"><td><span class=\"chev\" aria-hidden=\"true\">&#9656;</span><strong>{}</strong></td><td class=\"mono\">{}</td><td class=\"num mono\">{}</td><td class=\"num mono\">{}</td><td><span class=\"hm-badge {hm_cls}\">{}</span></td><td>{proj_badge}</td></tr>",
+                esc(&std.id),
+                esc(&row_key),
+                esc(&std.name),
+                esc(&city_reading_cell(r)),
+                esc(&legal),
+                esc(&health),
+                esc(verdict_text),
+            );
+
+            // Inline detail row: city note + standard explanation + sources
+            let _ = write!(
+                out,
+                "<tr class=\"detail-row\" data-tap-detail=\"{}\" hidden><td colspan=\"6\"><div class=\"detail-box\">",
+                esc(&row_key)
+            );
+            if let Some(cn) = &r.note {
+                let _ = write!(
+                    out,
+                    "<p class=\"detail-lead\"><strong>{} note:</strong> {}</p>",
+                    esc(&c.name),
+                    esc(cn)
+                );
+            }
+            let _ = write!(
+                out,
+                "<p class=\"detail-target\"><strong>Why legal ≠ health:</strong> {}</p><div class=\"proof-grid\">",
+                esc(&std.why_gap)
+            );
+            if let Some(b) = &std.legal {
+                let _ = write!(
+                    out,
+                    "<div class=\"proof-card\"><div class=\"proof-head\"><strong>Legal bar</strong> <span class=\"muted\">{}</span></div><div class=\"proof-val mono\">{} {}</div>",
+                    esc(&b.label),
+                    esc(&concentration(b.value)),
+                    esc(&std.unit)
+                );
+                if let Some(n) = &b.note {
+                    let _ = write!(out, "<p class=\"proof-note\">{}</p>", esc(n));
+                }
+                let _ = write!(out, "<div class=\"proof-src\">{}</div></div>", source_pill(&b.source));
+            } else {
+                out.push_str("<div class=\"proof-card\"><div class=\"proof-head\"><strong>Legal bar</strong></div><div class=\"proof-val muted\">Unregulated</div><p class=\"proof-note\">No enforceable federal or state drinking water limit.</p></div>");
+            }
+            if let Some(b) = &std.health {
+                let _ = write!(
+                    out,
+                    "<div class=\"proof-card\"><div class=\"proof-head\"><strong>Health bar</strong> <span class=\"muted\">{}</span></div><div class=\"proof-val mono\">{} {}</div>",
+                    esc(&b.label),
+                    esc(&concentration(b.value)),
+                    esc(&std.unit)
+                );
+                if let Some(n) = &b.note {
+                    let _ = write!(out, "<p class=\"proof-note\">{}</p>", esc(n));
+                }
+                let _ = write!(out, "<div class=\"proof-src\">{}</div></div>", source_pill(&b.source));
+            } else if let Some(hn) = &std.health_note {
+                let _ = write!(
+                    out,
+                    "<div class=\"proof-card\"><div class=\"proof-head\"><strong>Health bar</strong></div><p class=\"proof-note\">{}</p></div>",
+                    esc(hn)
+                );
+            }
+            out.push_str("</div></div></td></tr>\n");
+        }
+        out.push_str("</tbody></table></div></div>\n");
+
+        // Unified City Fix & Project Plan right below the city's tap table
+        out.push_str("<div class=\"plan-grid\">\n");
+        out.push_str("<div class=\"card\"><h4 class=\"card-title\">Active &amp; Planned Capital Projects</h4>");
+        if plan.projects.is_empty() {
+            out.push_str("<p class=\"muted\">No anchored capital projects in this dataset yet.</p>");
+        } else {
+            for p in &plan.projects {
+                let per_lo = (p.cost_million_low * 1_000_000.0 / (c.population as f64)).round();
+                let per_hi = (p.cost_million_high * 1_000_000.0 / (c.population as f64)).round();
+                let _ = write!(
+                    out,
+                    "<div class=\"proj-mini\"><div class=\"proj-mini-head\"><strong>{}</strong><span class=\"mono\">{} ({}/person)</span></div><div class=\"proj-mini-meta\">Target <strong>{}</strong> · {} · {}</div>",
+                    esc(&p.name),
+                    esc(&format_millions(p.cost_million_low, p.cost_million_high)),
+                    esc(&format!("${}", format_range(per_lo, per_hi))),
+                    p.target_year,
+                    esc(&p.status),
+                    source_pill(&p.source),
+                );
+                let _ = write!(out, "<div class=\"proj-mini-fund\"><strong>Funding:</strong> {}</div>", esc(&p.funding));
+                if let Some(n) = &p.note {
+                    let _ = write!(out, "<p class=\"proj-mini-note\">{}</p>", esc(n));
+                }
+                out.push_str("</div>");
+            }
+        }
+        out.push_str("</div>\n");
+
+        out.push_str("<div class=\"card\"><h4 class=\"card-title\">What Closes vs. What Stays Open</h4>");
+        out.push_str("<div class=\"closure-row\"><span class=\"closure-label\">Closed by current projects</span><div class=\"tag-list\">");
+        if plan.covered_by_projects.is_empty() {
+            out.push_str("<span class=\"muted\">none</span>");
+        } else {
+            for s in &plan.covered_by_projects {
+                let _ = write!(out, "<span class=\"pill pill-pass\">{}</span>", esc(&s.name));
+            }
+        }
+        out.push_str("</div></div>");
+
+        out.push_str("<div class=\"closure-row\"><span class=\"closure-label\">Still open after projects</span><div class=\"tag-list\">");
+        if plan.still_open_after_projects.is_empty() {
+            out.push_str("<span class=\"pill pill-pass\">All open gaps covered</span>");
+        } else {
+            for s in &plan.still_open_after_projects {
+                let _ = write!(out, "<span class=\"pill pill-fail\">{}</span>", esc(&s.name));
+            }
+        }
+        out.push_str("</div></div>");
+
+        if !plan.municipal_fixes.is_empty() {
+            out.push_str("<div class=\"closure-row\"><span class=\"closure-label\">Municipal fixes for remaining gaps</span><div class=\"tag-list\">");
+            for f in &plan.municipal_fixes {
+                let _ = write!(
+                    out,
+                    "<a class=\"jump-chip\" href=\"#fixes/{}\" data-jump-fix=\"{}\">{}</a>",
+                    esc(&f.id),
+                    esc(&f.id),
+                    esc(&f.name)
+                );
+            }
+            out.push_str("</div></div>");
+        }
+        if !plan.home_fixes.is_empty() {
+            out.push_str("<div class=\"closure-row\"><span class=\"closure-label\">Interim home protection today</span><div class=\"tag-list\">");
+            for f in &plan.home_fixes {
+                let _ = write!(
+                    out,
+                    "<a class=\"jump-chip\" href=\"#fixes/{}\" data-jump-fix=\"{}\">{} ({})</a>",
+                    esc(&f.id),
+                    esc(&f.id),
+                    esc(&f.name),
+                    esc(&format_dollars_range(f.cost_low, f.cost_high, &f.cost_unit))
+                );
+            }
+            out.push_str("</div></div>");
+        }
+        out.push_str("</div></div>\n");
+
+        out.push_str("</div>\n"); // end city-dossier
+    }
+    } // end non-empty cities
+
+    // Collapsible All Standards Reference Table
+    let _ = write!(
+        out,
+        "<details class=\"card ref-details\"><summary class=\"ref-summary\">Reference: All {} Drinking-Water Standards (Legal Bar vs. Health Bar)</summary>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Contaminant</th><th>Legal Bar ({} city must meet)</th><th>Health Bar</th><th>Gap</th><th>Why it matters</th></tr></thead><tbody>\n",
+        standards.standard.len(),
+        esc(&profile.short_name),
+    );
+    for s in &standards.standard {
+        let legal = match &s.legal {
+            None => "<span class=\"muted\">none (unregulated)</span>".into(),
+            Some(b) => format!(
+                "<span class=\"mono\">{} {}</span> <span class=\"muted\">({})</span> {}",
+                esc(&concentration(b.value)),
+                esc(&s.unit),
+                esc(&b.label),
+                source_pill(&b.source)
+            ),
+        };
+        let health = match &s.health {
+            None => esc(s.health_note.as_deref().unwrap_or("none")),
+            Some(b) => format!(
+                "<span class=\"mono\">{} {}</span> <span class=\"muted\">({})</span> {}",
+                esc(&concentration(b.value)),
+                esc(&s.unit),
+                esc(&b.label),
+                source_pill(&b.source)
+            ),
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td><strong>{}</strong></td><td>{legal}</td><td>{health}</td><td>{}</td><td class=\"small\">{}</td></tr>",
+            esc(&s.name),
+            standard_gap_pill(s),
+            esc(&s.why_gap)
+        );
+    }
+    out.push_str("</tbody></table></div></details>\n");
+    out.push_str("</section>\n");
+    out
+}
+
+
+#[allow(clippy::too_many_arguments)]
+pub(super) fn render_fixes_section(
+    fixes: &Fixes,
+    standards: &Standards,
+    cities: &[CityReport],
+    regional: Option<&Regional>,
+    interconnect_model: Option<&InterconnectModel>,
+    east_metro_model: Option<&EastMetroModel>,
+    northeast_metro_model: Option<&NortheastMetroModel>,
+    joint_powers_model: Option<&JointPowersModel>,
+    profile: &Profile,
+) -> String {
+    let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
+    let mut projects_ranked: Vec<(&crate::fixes::Project, &CityReport, f64, f64)> = fixes
+        .project
+        .iter()
+        .filter_map(|p| {
+            let c = *city_map.get(p.city.as_str())?;
+            let per_lo = (p.cost_million_low * 1_000_000.0 / (c.population as f64)).round();
+            let per_hi = (p.cost_million_high * 1_000_000.0 / (c.population as f64)).round();
+            Some((p, c, per_lo, per_hi))
+        })
+        .collect();
+    projects_ranked.sort_by(|a, b| b.3.partial_cmp(&a.3).unwrap_or(std::cmp::Ordering::Equal));
+    let max_per = projects_ranked
+        .iter()
+        .map(|x| x.3)
+        .fold(1.0_f64, f64::max);
+
+    let mut out = String::new();
+    out.push_str("<section id=\"view-fixes\" class=\"view-panel\" data-view=\"fixes\" hidden>\n");
+
+    if let Some(reg) = regional {
+        out.push_str(&render_regional_block(reg, cities, fixes));
+    }
+    if let Some(em) = east_metro_model {
+        out.push_str(&render_east_metro_model_block(em));
+    }
+    if let Some(ne) = northeast_metro_model {
+        out.push_str(&render_northeast_metro_model_block(ne));
+    }
+    if let Some(jp) = joint_powers_model {
+        out.push_str(&render_joint_powers_model_block(jp));
+    }
+    if let Some(model) = interconnect_model {
+        out.push_str(&render_interconnect_model_block(model));
+    }
+
+    // Visual Economies-of-Scale Cost-per-Resident Bar Chart
+    if !projects_ranked.is_empty() {
+        let _ = write!(
+            out,
+            "<div class=\"card\">\n<div class=\"card-head\"><div><h2 class=\"section-h2\" style=\"margin:0\">Real {} Capital Costs per Resident</h2><p class=\"card-desc\">Small and mid-size groundwater cities pay far more per resident for single-hazard plants than {}'s regional system. Click any bar for funding and source details.</p></div></div>\n<div class=\"bar-chart\">\n",
+            esc(&profile.name),
+            esc(&profile.flagship_city),
+        );
+    for (p, c, per_lo, per_hi) in &projects_ranked {
+        let lo_pct = (per_lo / max_per * 100.0).clamp(1.2, 100.0);
+        let hi_pct = (per_hi / max_per * 100.0).clamp(lo_pct, 100.0);
+        let bar_cls = if *per_hi >= 1500.0 {
+            "bar-high"
+        } else if *per_hi >= 400.0 {
+            "bar-mid"
+        } else {
+            "bar-low"
+        };
+        let _ = write!(
+            out,
+            r#"<details class="bar-row">
+  <summary class="bar-summary">
+    <div class="bar-label">
+      <strong>{}</strong>
+      <span class="bar-proj">{}</span>
+    </div>
+    <div class="bar-track" aria-hidden="true">
+      <div class="bar-fill-hi {bar_cls}" style="width:{hi_pct:.1}%"></div>
+      <div class="bar-fill-lo {bar_cls}" style="width:{lo_pct:.1}%"></div>
+    </div>
+    <div class="bar-val mono">
+      <strong>${}/person</strong>
+      <span class="muted">{} · {}</span>
+    </div>
+  </summary>
+  <div class="bar-detail">
+    <div><strong>Status:</strong> {} · <strong>Target:</strong> {} · <strong>Population served:</strong> ~{}</div>
+    <div><strong>Funding:</strong> {}</div>
+"#,
+            esc(&c.name),
+            esc(&p.name),
+            esc(&format_range(*per_lo, *per_hi)),
+            esc(&format_millions(p.cost_million_low, p.cost_million_high)),
+            p.target_year,
+            esc(&p.status),
+            p.target_year,
+            esc(&number(c.population as f64)),
+            esc(&p.funding),
+        );
+        if let Some(n) = &p.note {
+            let _ = write!(out, "<p class=\"proof-note\">{}</p>", esc(n));
+        }
+        let _ = writeln!(
+            out,
+            "<div class=\"bar-actions\">{} <a class=\"jump-chip\" href=\"#tap/{}\" data-jump-city=\"{}\">Open {} tap dossier &#8594;</a></div></div></details>",
+            source_pill(&p.source),
+            esc(&c.id),
+            esc(&c.id),
+            esc(&c.name)
+        );
+    }
+        out.push_str("</div></div>\n");
+    }
+
+    // Fix Catalog Filters
+    let count_scale = |sc: FixScale| fixes.fix.iter().filter(|f| f.scale == sc).count();
+    let _ = write!(
+        out,
+        r#"<div class="toolbar" id="fx-toolbar">
+  <div class="filter-group" role="group" aria-label="Filter fixes by scale">
+    <button class="chip active" data-fx-scale="all">All fixes <span class="mono">{}</span></button>
+    <button class="chip" data-fx-scale="plant">Plant <span class="mono">{}</span></button>
+    <button class="chip" data-fx-scale="pipe">Pipe <span class="mono">{}</span></button>
+    <button class="chip" data-fx-scale="source">Source <span class="mono">{}</span></button>
+    <button class="chip" data-fx-scale="home">Home (POU) <span class="mono">{}</span></button>
+  </div>
+  <div class="toolbar-right">
+    <label class="select-label" for="fx-hazard">Removes hazard:</label>
+    <select id="fx-hazard" class="select-input">
+      <option value="all">Any contaminant (all 14)</option>
+"#,
+        fixes.fix.len(),
+        count_scale(FixScale::Plant),
+        count_scale(FixScale::Pipe),
+        count_scale(FixScale::Source),
+        count_scale(FixScale::Home),
+    );
+    for s in &standards.standard {
+        let _ = writeln!(out, "<option value=\"{}\">{}</option>", esc(&s.id), esc(&s.name));
+    }
+    out.push_str("    </select>\n  </div>\n</div>\n");
+
+    // Fix Catalog Cards
+    out.push_str("<div class=\"fix-grid\" id=\"fx-grid\">\n");
+    for f in &fixes.fix {
+        let scale_key = match f.scale {
+            FixScale::Pipe => "pipe",
+            FixScale::Plant => "plant",
+            FixScale::Home => "home",
+            FixScale::Source => "source",
+        };
+        let addr_attr = f.addresses.join(",");
+        let _ = write!(
+            out,
+            r#"<article class="card fix-card" id="fix-{}" data-fix-id="{}" data-scale="{scale_key}" data-hazards="{}">
+  <div class="fix-head">
+    <div>
+      <span class="pill pill-scale scale-{scale_key}">{}</span>
+      <h3 class="fix-name">{}</h3>
+    </div>
+    <div class="fix-cost mono">
+      <strong>{}</strong>
+      <span>{}</span>
+    </div>
+  </div>
+  <div class="tag-list fix-tags">
+"#,
+            esc(&f.id),
+            esc(&f.id),
+            esc(&addr_attr),
+            esc(f.scale.label()),
+            esc(&f.name),
+            esc(&format_dollars_range(f.cost_low, f.cost_high, &f.cost_unit)),
+            esc(&format_years(f.years_low, f.years_high)),
+        );
+        for sid in &f.addresses {
+            if let Some(s) = standards.by_id(sid) {
+                let _ = write!(
+                    out,
+                    "<span class=\"hazard-tag\" data-htag=\"{}\">{}</span>",
+                    esc(sid),
+                    esc(&s.name)
+                );
+            }
+        }
+        let _ = write!(
+            out,
+            "</div>\n  <p class=\"fix-tradeoffs\"><strong>Tradeoffs:</strong> {}</p>\n",
+            esc(&f.tradeoffs)
+        );
+        if let Some(n) = &f.note {
+            let _ = writeln!(
+                out,
+                "  <details class=\"inline-more\"><summary>Engineering note &amp; source</summary><p class=\"proof-note\">{}</p><div class=\"proof-src\">{}</div></details>",
+                esc(n),
+                source_pill(&f.source)
+            );
+        } else {
+            let _ = writeln!(out, "  <div class=\"proof-src\">{}</div>", source_pill(&f.source));
+        }
+        out.push_str("</article>\n");
+    }
+    out.push_str("</div>\n<p class=\"empty-msg\" id=\"fx-empty\" hidden>No fixes match that scale and hazard combination.</p>\n");
+    out.push_str("</section>\n");
+    out
+}
+
+pub(super) fn render_governance_section(
+    gov: &Governance,
+    scorecard: &Scorecard,
+    standards: &Standards,
+    cities: &[CityReport],
+    fixes: &Fixes,
+    profile: &Profile,
+) -> String {
+    let summary = gov.funding_summary(scorecard);
+    let need_bn_label = scorecard
+        .metric
+        .iter()
+        .find(|m| m.id == "funding_need")
+        .and_then(|m| m.state.value)
+        .map(|b| format!("${}B", concentration(b)));
+    let need_opt = summary.annual_need_million;
+    let need = need_opt.unwrap_or(1.0).max(1.0);
+    let grants_mid = (summary.recurring_infra_grants_low + summary.recurring_infra_grants_high) / 2.0;
+    let loans_mid = (summary.recurring_infra_loans_low + summary.recurring_infra_loans_high) / 2.0;
+    let rem_outside_srf_lo = (need - summary.recurring_infra_grants_high - summary.recurring_infra_loans_high).max(0.0);
+    let rem_outside_srf_hi = (need - summary.recurring_infra_grants_low - summary.recurring_infra_loans_low).max(0.0);
+
+    let grant_pct = if summary.has_recurring_infra_grants {
+        (grants_mid / need * 100.0).clamp(2.0, 100.0)
+    } else {
+        0.0
+    };
+    let loan_pct = if summary.has_recurring_infra_loans {
+        (loans_mid / need * 100.0).clamp(2.0, 100.0 - grant_pct)
+    } else {
+        0.0
+    };
+    let gap_pct = (100.0 - grant_pct - loan_pct).max(0.0);
+
+    let ratepayer_str = summary
+        .ratepayer_burden_million()
+        .map(|(lo, hi)| format_millions_range(lo.round(), hi.round(), "/yr"))
+        .unwrap_or_else(|| "—".into());
+
+    let mut out = String::new();
+    out.push_str("<section id=\"view-governance\" class=\"view-panel\" data-view=\"governance\" hidden>\n");
+
+    let need_heading = match need_opt {
+        Some(n) => format!("${}M/yr Pipe &amp; Plant Need", esc(&number(n.round()))),
+        None => "20-Year Pipe &amp; Plant Need Not Yet Measured".into(),
+    };
+    let quarantine_need_tag = match &need_bn_label {
+        Some(bn) => format!("Kept separate · Does NOT count against {} pipes/plants", esc(bn)),
+        None => "Kept separate · Does NOT count against municipal pipes/plants".into(),
+    };
+
+    // Section 1: Visual Capital Stack
+    let _ = write!(
+        out,
+        r#"<div class="card">
+  <div class="card-head">
+    <div>
+      <h2 class="section-h2" style="margin:0">Capital Funding Reality Check ({need_heading})</h2>
+      <p class="card-desc">Three guardrails keep the math honest: <strong>1)</strong> watershed money never hides pipe/plant gaps, <strong>2)</strong> repayable loans are not grants, <strong>3)</strong> finite one-time pots are not permanent annual capacity.</p>
+    </div>
+  </div>
+"#
+    );
+    if need_opt.is_some() && (summary.has_recurring_infra_grants || summary.has_recurring_infra_loans) {
+        let grants_disp = if summary.has_recurring_infra_grants {
+            esc(&format_millions_range(
+                summary.recurring_infra_grants_low,
+                summary.recurring_infra_grants_high,
+                "/yr",
+            ))
+        } else {
+            "not yet cataloged".into()
+        };
+        let loans_disp = if summary.has_recurring_infra_loans {
+            esc(&format_millions_range(
+                summary.recurring_infra_loans_low,
+                summary.recurring_infra_loans_high,
+                "/yr",
+            ))
+        } else {
+            "not yet cataloged".into()
+        };
+        let grant_bar = if summary.has_recurring_infra_grants {
+            format!("      <div class=\"sb-grant\" style=\"width:{grant_pct:.1}%\"><span>Grants {grants_disp}</span></div>\n")
+        } else {
+            String::new()
+        };
+        let loan_bar = if summary.has_recurring_infra_loans {
+            format!("      <div class=\"sb-loan\" style=\"width:{loan_pct:.1}%\"><span>SRF Loans {loans_disp} (repaid)</span></div>\n")
+        } else {
+            String::new()
+        };
+        let _ = write!(
+            out,
+            r#"  <div class="stack-wrap">
+    <div class="stack-bar" role="img" aria-label="Annual pipe and plant funding breakdown out of ${}M per year">
+{grant_bar}{loan_bar}      <div class="sb-gap" style="width:{gap_pct:.1}%"><span>Unfunded by cataloged grants/SRF: {}</span></div>
+    </div>
+    <div class="stack-legend">
+      <div><span class="dot dot-grant"></span><strong>{}:</strong> {grants_disp} — directly lowers local bills</div>
+      <div><span class="dot dot-loan"></span><strong>{}:</strong> {loans_disp} — saves interest, but 100% repaid on water bills</div>
+      <div><span class="dot dot-gap"></span><strong>Total local ratepayer &amp; municipal debt burden:</strong> <strong>{}</strong> (only {loans_disp} fits in {})</div>
+    </div>
+  </div>
+"#,
+            esc(&number(need.round())),
+            esc(&format_millions_range(rem_outside_srf_lo.round(), rem_outside_srf_hi.round(), "/yr")),
+            esc(profile.grants_label()),
+            esc(profile.loans_label()),
+            esc(&ratepayer_str),
+            esc(profile.loans_short_label()),
+        );
+    } else if let Some(n) = need_opt {
+        let _ = writeln!(
+            out,
+            "  <p class=\"small muted\" style=\"margin:0 0 0.85rem\">EPA 20-year pipe &amp; plant need averages <strong>${}M/yr</strong>. Recurring state grant and SRF loan capacities have not been cataloged yet in <code>data/governance.toml</code> — left blank rather than assumed $0.</p>",
+            esc(&number(n.round())),
+        );
+    } else {
+        out.push_str("  <p class=\"small muted\" style=\"margin:0 0 0.85rem\">Enter the EPA 20-year Drinking Water &amp; Clean Water Needs Survey figure under <code>funding_need</code> in <code>data/scorecard.toml</code> to unlock the annual funding stack chart.</p>\n");
+    }
+    let watershed_val_html = if summary.has_recurring_watershed {
+        esc(&format_millions_range(
+            summary.recurring_watershed_low,
+            summary.recurring_watershed_high,
+            "/yr",
+        ))
+    } else {
+        "Not yet cataloged".into()
+    };
+    let one_time_val_html = if summary.has_one_time_infra {
+        esc(&format_millions_range(
+            summary.one_time_infra_low,
+            summary.one_time_infra_high,
+            " total",
+        ))
+    } else {
+        "Not yet cataloged".into()
+    };
+    let _ = write!(
+        out,
+        r#"  <div class="quarantine-grid">
+    <div class="quarantine-box">
+      <div class="q-tag">{quarantine_need_tag}</div>
+      <div class="q-val mono">{watershed_val_html}</div>
+      <div class="q-title">{}</div>
+      <p class="small muted">{}</p>
+    </div>
+    <div class="quarantine-box">
+      <div class="q-tag">Kept separate · Temporary or geography-restricted</div>
+      <div class="q-val mono">{one_time_val_html}</div>
+      <div class="q-title">{}</div>
+      <p class="small muted">{}</p>
+    </div>
+  </div>
+</div>
+"#,
+        esc(profile.watershed_title()),
+        esc(profile.watershed_note()),
+        esc(profile.one_time_title()),
+        esc(profile.one_time_note()),
+    );
+
+    // Section 2: Structural Seams (High-signal action cards)
+    let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
+    let _ = write!(
+        out,
+        "<div class=\"section-head\"><h2 class=\"section-h2\">Structural Seams (Where Water Problems Fall Through)</h2><p class=\"card-desc\">Every seam is anchored to real {} cities, concrete statutory/funding levers, and global best-in-class comparisons.</p></div>\n<div class=\"seam-grid\">\n",
+        esc(&profile.name),
+    );
+    for (idx, sm) in gov.seam.iter().enumerate() {
+        let _ = writeln!(
+            out,
+            "<article class=\"card seam-card\"><div class=\"seam-top\"><span class=\"seam-num mono\">{:02}</span><h3 class=\"seam-title\">{}</h3></div>",
+            idx + 1,
+            esc(&sm.title)
+        );
+        out.push_str("<div class=\"tag-list seam-bodies\">");
+        for bid in &sm.bodies {
+            let bname = gov.by_body_id(bid).map_or(bid.as_str(), |b| b.name.as_str());
+            let _ = write!(out, "<span class=\"pill pill-neutral\">{}</span>", esc(bname));
+        }
+        out.push_str("</div>\n");
+        let _ = write!(
+            out,
+            "<div class=\"seam-row seam-drop\"><strong>What drops through:</strong> {}</div>\n<div class=\"seam-row seam-lever\"><strong>Concrete {} lever:</strong> {}</div>\n<div class=\"seam-row seam-bench\"><strong>Global benchmark contrast:</strong> {}</div>\n",
+            esc(&sm.what_drops),
+            esc(&profile.name),
+            esc(&sm.state_lever),
+            esc(&sm.benchmark_contrast),
+        );
+        out.push_str("<div class=\"seam-foot\"><div class=\"tag-list\">");
+        if !sm.cities.is_empty() {
+            out.push_str("<span class=\"muted small\">Visible in:</span>");
+            for cid in &sm.cities {
+                if let Some(c) = city_map.get(cid.as_str()) {
+                    let _ = write!(
+                        out,
+                        "<a class=\"jump-chip\" href=\"#tap/{}\" data-jump-city=\"{}\">{}</a>",
+                        esc(&c.id),
+                        esc(&c.id),
+                        esc(&c.name)
+                    );
+                }
+            }
+        }
+        for sid in &sm.standards {
+            if let Some(s) = standards.by_id(sid) {
+                let _ = write!(out, "<span class=\"hazard-tag\">{}</span>", esc(&s.name));
+            }
+        }
+        let _ = writeln!(out, "</div>{}</div></article>", source_pill(&sm.source));
+    }
+    out.push_str("</div>\n");
+
+    // Section 3: Who Owns What (Dynamic Jurisdiction Counts + Filterable Table)
+    let mut jur_order: Vec<String> = Vec::new();
+    let mut jur_counts: HashMap<String, usize> = HashMap::new();
+    for b in &gov.body {
+        if !jur_order.contains(&b.jurisdiction) {
+            jur_order.push(b.jurisdiction.clone());
+        }
+        *jur_counts.entry(b.jurisdiction.clone()).or_insert(0) += 1;
+    }
+
+    let systems_desc = profile.utilities_label.clone().unwrap_or_else(|| {
+        scorecard
+            .metric
+            .iter()
+            .find(|m| m.id == "water_systems")
+            .and_then(|m| m.state.value)
+            .map(|v| format!("{} public water systems", number(v)))
+            .unwrap_or_else(|| "local public water systems".into())
+    });
+
+    let _ = write!(
+        out,
+        "<div class=\"card\">\n<div class=\"card-head\"><div><h2 class=\"section-h2\" style=\"margin:0\">Who Owns What: {} vs. Global Benchmarks</h2><p class=\"card-desc\">Compare split authority across {} agencies and {} against unified global water authorities.</p></div>\n<div class=\"jur-pills\">",
+        esc(&profile.name),
+        esc(&profile.name),
+        esc(&systems_desc),
+    );
+    for j in &jur_order {
+        let cnt = jur_counts.get(j).copied().unwrap_or(0);
+        let cls = if j == &profile.id || j == "state" {
+            "pill-fail"
+        } else {
+            "pill-pass"
+        };
+        let _ = write!(
+            out,
+            "<span class=\"pill {cls}\">{}: <span class=\"mono\">{cnt}</span></span>",
+            esc(&scorecard.benchmark_name_for(j, profile))
+        );
+    }
+    out.push_str("</div></div>\n<div class=\"toolbar\" id=\"gov-body-toolbar\"><div class=\"filter-group\">");
+    let _ = write!(
+        out,
+        "<button class=\"chip active\" data-gov-jur=\"all\">All <span class=\"mono\">{}</span></button>",
+        gov.body.len()
+    );
+    for j in &jur_order {
+        let cnt = jur_counts.get(j).copied().unwrap_or(0);
+        let _ = write!(
+            out,
+            "<button class=\"chip\" data-gov-jur=\"{}\">{} <span class=\"mono\">{cnt}</span></button>",
+            esc(j),
+            esc(&scorecard.benchmark_name_for(j, profile))
+        );
+    }
+    out.push_str("</div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Jurisdiction</th><th>Body</th><th>Role</th><th>Legally owns</th><th>Cannot do / seam</th></tr></thead><tbody>\n");
+    for b in &gov.body {
+        let j_pill = if b.is_state(profile) { "pill-neutral" } else { "pill-pass" };
+        let _ = writeln!(
+            out,
+            "<tr data-gov-body-row data-jur=\"{}\"><td><span class=\"pill {j_pill}\">{}</span></td><td><strong>{}</strong><div class=\"small\">{}</div></td><td><span class=\"mono small\">{}</span></td><td class=\"small\">{}</td><td class=\"small\">{}</td></tr>",
+            esc(&b.jurisdiction),
+            esc(&scorecard.benchmark_name_for(&b.jurisdiction, profile)),
+            esc(&b.name),
+            source_pill(&b.source),
+            esc(b.role.label()),
+            esc(&b.owns),
+            esc(&b.cannot_do),
+        );
+    }
+    out.push_str("</tbody></table></div></div>\n");
+
+    // Section 4: Funding Streams Table
+    let fix_map: HashMap<&str, &str> = fixes.fix.iter().map(|f| (f.id.as_str(), f.name.as_str())).collect();
+    let _ = write!(
+        out,
+        "<div class=\"card\">\n<div class=\"card-head\"><div><h2 class=\"section-h2\" style=\"margin:0\">All Funding Streams ({})</h2><p class=\"card-desc\">Filter by scope or click any row for eligible fixes, accounting notes, and primary reports.</p></div></div>\n",
+        gov.funding_stream.len()
+    );
+    out.push_str(
+        r#"<div class="toolbar" id="gov-stream-toolbar">
+  <div class="filter-group">
+    <button class="chip active" data-fs-scope="all">All scopes</button>
+    <button class="chip" data-fs-scope="infrastructure">Pipes &amp; plants</button>
+    <button class="chip" data-fs-scope="watershed">Watershed &amp; source</button>
+    <button class="chip" data-fs-scope="home_private">Home / private well</button>
+  </div>
+</div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Stream</th><th>Scope</th><th>Mechanism</th><th class="num">Scale</th><th>Key bottleneck</th></tr></thead><tbody>
+"#,
+    );
+    for s in &gov.funding_stream {
+        let scope_key = match s.scope {
+            FundingScope::Infrastructure => "infrastructure",
+            FundingScope::Watershed => "watershed",
+            FundingScope::HomePrivate => "home_private",
+        };
+        let mech_cls = match s.mechanism {
+            FundingMechanism::Grant => "pill-pass",
+            FundingMechanism::Loan => "pill-warn",
+            FundingMechanism::Rates => "pill-neutral",
+        };
+        let cad_tag = match s.cadence {
+            FundingCadence::Recurring => "recurring",
+            FundingCadence::OneTime => "one-time",
+        };
+        let admin = gov
+            .by_body_id(&s.administrator)
+            .map_or(s.administrator.as_str(), |b| b.name.as_str());
+        let _ = writeln!(
+            out,
+            "<tr class=\"expand-row\" data-fs-row=\"{}\" data-scope=\"{scope_key}\" tabindex=\"0\" aria-expanded=\"false\"><td><span class=\"chev\" aria-hidden=\"true\">&#9656;</span><strong>{}</strong><div class=\"small muted\" style=\"padding-left:1.1rem\">{}</div></td><td><span class=\"pill pill-neutral\">{}</span></td><td><span class=\"pill {mech_cls}\">{}</span> <span class=\"src-tag\">{cad_tag}</span></td><td class=\"num mono\">{}</td><td class=\"small\">{}</td></tr>",
+            esc(&s.id),
+            esc(&s.name),
+            esc(admin),
+            esc(s.scope.label()),
+            esc(s.mechanism.label()),
+            esc(&format_stream_amount(s)),
+            esc(&s.bottleneck),
+        );
+        let _ = write!(
+            out,
+            "<tr class=\"detail-row\" data-fs-detail=\"{}\" hidden><td colspan=\"5\"><div class=\"detail-box\">",
+            esc(&s.id)
+        );
+        if let Some(n) = &s.note {
+            let _ = write!(out, "<p class=\"detail-lead\">{}</p>", esc(n));
+        }
+        let fix_names: Vec<&str> = s
+            .eligible_fixes
+            .iter()
+            .filter_map(|id| fix_map.get(id.as_str()).copied())
+            .collect();
+        if !fix_names.is_empty() {
+            out.push_str("<div class=\"closure-row\"><span class=\"closure-label\">Eligible fixes</span><div class=\"tag-list\">");
+            for name in fix_names {
+                let _ = write!(out, "<span class=\"hazard-tag\">{}</span>", esc(name));
+            }
+            out.push_str("</div></div>");
+        }
+        let _ = writeln!(out, "<div class=\"proof-src\">{}</div></div></td></tr>", source_pill(&s.source));
+    }
+    out.push_str("</tbody></table></div></div>\n");
+
+    out.push_str("</section>\n");
+    out
+}
+
+
+pub(super) fn render_blueprint_section(
+    bp: &Blueprint,
+    rollup: &BlueprintRollup,
+    cities: &[CityReport],
+    gov: &Governance,
+) -> String {
+    let mut out = String::new();
+    out.push_str("<section id=\"view-blueprint\" class=\"view-panel\" data-view=\"blueprint\" hidden>\n");
+
+    let _ = writeln!(
+        out,
+        "<div class=\"callout-bar\"><div><h2 class=\"callout-title\">{}</h2><p class=\"callout-sub\">{}</p></div><span class=\"pill pill-pass mono\">{}</span></div>",
+        esc(&bp.meta.title),
+        esc(&bp.meta.subtitle),
+        esc(&bp.meta.horizon),
+    );
+
+    // Executive KPI Strip
+    out.push_str("<div class=\"kpi-grid\">\n");
+    let _ = writeln!(
+        out,
+        "<div class=\"kpi-card\"><div class=\"kpi-label\">Net Capex Avoided</div><div class=\"kpi-value mono txt-pass\">${:.0}M–${:.0}M</div><div class=\"kpi-sub\">${:.0}M–${:.0}M gross savings minus ${:.1}M shared McCarrons peak expansion</div></div>",
+        rollup.net_capex_avoided_low_m,
+        rollup.net_capex_avoided_high_m,
+        rollup.gross_capex_avoided_low_m,
+        rollup.gross_capex_avoided_high_m,
+        rollup.shared_mccarrons_expansion_adj_m,
+    );
+    let _ = writeln!(
+        out,
+        "<div class=\"kpi-card\"><div class=\"kpi-label\">McCarrons Triad Fit</div><div class=\"kpi-value mono txt-pass\">{:.1} / {:.0} MGD</div><div class=\"kpi-sub\">Simultaneous peak ({:.1}/{:.0} avg) across {} residents</div></div>",
+        rollup.triad_peak_mgd,
+        rollup.mccarrons_max_peak_headroom_mgd,
+        rollup.triad_avg_mgd,
+        rollup.mccarrons_avg_headroom_mgd,
+        esc(&number(rollup.triad_total_pop as f64)),
+    );
+    let _ = writeln!(
+        out,
+        "<div class=\"kpi-card\"><div class=\"kpi-label\">St. Paul Bill Payback</div><div class=\"kpi-value mono\">${:.2} &rarr; ${:.2}/mo</div><div class=\"kpi-sub\">At 15 MGD wholesale sharing (down to ~${:.2}/mo at full {:.1} MGD triad)</div></div>",
+        rollup.st_paul_standalone_bill_usd,
+        rollup.st_paul_15mgd_bill_usd,
+        rollup.st_paul_full_triad_bill_usd,
+        rollup.triad_avg_mgd,
+    );
+    let _ = writeln!(
+        out,
+        "<div class=\"kpi-card\"><div class=\"kpi-label\">Total Metro Reach</div><div class=\"kpi-value mono\">{}</div><div class=\"kpi-sub\">St. Paul + Triad + Non-Settlement Joint-Powers upgraded to global bars</div></div>",
+        esc(&number(rollup.total_metro_reach as f64)),
+    );
+    out.push_str("</div>\n");
+
+    // Coupled McCarrons Balance Sheet Card
+    out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Coupled McCarrons Capacity &amp; Fiscal Balance Sheet</h3><p class=\"card-desc\">Cross-model check across all five Goodhart-gated CortenForge crates: can St. Paul's McCarrons hub physically carry South St. Paul + Northeast Metro + Washington County East Metro simultaneously?</p></div><span class=\"pill pill-pass mono\">Simultaneous Fit Verified</span></div>\n");
+    out.push_str(&render_mccarrons_balance_svg(rollup));
+    let _ = writeln!(
+        out,
+        "<p class=\"small muted\" style=\"margin:0.5rem 0 0\"><strong>Honest scope note:</strong> {}</p>\n</div>\n",
+        esc(&bp.meta.honest_caveat)
+    );
+
+    // Sequenced 6-Pillar Grid
+    let mut pillars: Vec<&BlueprintPillar> = bp.pillar.iter().collect();
+    pillars.sort_by_key(|p| p.order);
+    out.push_str("<div class=\"seam-grid\">\n");
+    for p in pillars {
+        let _ = writeln!(
+            out,
+            "<article class=\"card seam-card\" data-blueprint-pillar=\"{}\"><div class=\"seam-top\"><span class=\"seam-num mono\">{:02}</span><div><h3 class=\"seam-title\">{}</h3><div class=\"small muted\">{} · {}</div></div></div>",
+            esc(&p.id),
+            p.order,
+            esc(&p.title),
+            esc(&p.horizon_label),
+            esc(&p.tagline),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"seam-row seam-bench\"><strong>Capital &amp; Impact:</strong> <span class=\"mono\">{}</span> · {}</div>",
+            esc(&p.capex_label),
+            esc(&p.savings_label),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"seam-row seam-lever\"><strong>What the model proves:</strong> {}</div>",
+            esc(&p.what_model_proves),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"seam-row\" style=\"background:#f8f7f3;border-left-color:#0f4c81\"><strong>Concrete next action:</strong> {} <span class=\"muted\">(Lever: {})</span></div>",
+            esc(&p.concrete_action),
+            esc(&p.policy_lever),
+        );
+        out.push_str("<div class=\"seam-foot\"><div class=\"tag-list\">");
+        let _ = write!(
+            out,
+            "<a class=\"jump-chip\" href=\"#sandbox/{}\" data-jump-sandbox=\"{}\">Open Live WASM &rarr;</a>",
+            esc(&p.sandbox_model),
+            esc(&p.sandbox_model),
+        );
+        for cid in &p.cities {
+            if let Some(c) = cities.iter().find(|x| x.id == *cid) {
+                let _ = write!(
+                    out,
+                    "<a class=\"jump-chip\" href=\"#tap/{}\" data-jump-city=\"{}\">{}</a>",
+                    esc(&c.id),
+                    esc(&c.id),
+                    esc(&c.name),
+                );
+            }
+        }
+        for sid in &p.seams {
+            if let Some(sm) = gov.seam.iter().find(|x| x.id == *sid) {
+                let _ = write!(out, "<span class=\"hazard-tag\">{}</span>", esc(&sm.id));
+            }
+        }
+        let _ = writeln!(out, "</div>{}</div></article>", source_pill(&p.source));
+    }
+    out.push_str("</div>\n</section>\n");
+    out
+}
+
+pub(super) fn render_sandbox_section() -> String {
+    r##"<section id="view-sandbox" class="view-panel" data-view="sandbox" hidden>
+<div class="callout-bar">
+  <div>
+    <h2 class="callout-title">Live Engineering &amp; Policy Sandbox (Rust &rarr; WebAssembly)</h2>
+    <p class="callout-sub">Drag any tariff, grant share, pipe size, or treatment lever below. Your browser executes the <strong>exact Rust physics and all 59 Goodhart Gate checks</strong> compiled from <code>models/*</code> into <code>explorer.wasm</code> &mdash; zero duplicated math, sub-millisecond evaluation.</p>
+  </div>
+  <span class="pill pill-neutral mono" id="sb-engine-pill">Loading WASM&hellip;</span>
+</div>
+
+<div class="city-tabs" role="tablist" aria-label="Select a Rust WASM model">
+  <button type="button" class="city-tab active" role="tab" aria-selected="true" data-sb-model="st_paul"><strong>St. Paul Best-in-Class</strong> <span class="mono muted">12 checks</span></button>
+  <button type="button" class="city-tab" role="tab" aria-selected="false" data-sb-model="interconnect"><strong>South St. Paul &harr; SPRWS</strong> <span class="mono muted">13 checks</span></button>
+  <button type="button" class="city-tab" role="tab" aria-selected="false" data-sb-model="east_metro"><strong>East Metro 5-City</strong> <span class="mono muted">12 checks</span></button>
+  <button type="button" class="city-tab" role="tab" aria-selected="false" data-sb-model="northeast_metro"><strong>Northeast Metro / WBL</strong> <span class="mono muted">13 checks</span></button>
+  <button type="button" class="city-tab" role="tab" aria-selected="false" data-sb-model="joint_powers"><strong>Non-Settlement RO/GAC</strong> <span class="mono muted">9 checks</span></button>
+</div>
+
+<div class="card" id="sb-fallback" hidden>
+  <h3 class="card-title">WASM Sandbox requires HTTP/HTTPS</h3>
+  <p class="small muted" style="margin:0.35rem 0 0" id="sb-fallback-msg">Browsers block <code>fetch("explorer.wasm")</code> when opening local HTML via <code>file://</code>. View the live interactive sandbox on GitHub Pages or run any local static server in <code>site/</code>.</p>
+</div>
+
+<div class="sb-layout" id="sb-workspace">
+  <div class="card sb-controls-card">
+    <h3 class="card-title" id="sb-model-title">St. Paul (SPRWS) to Global Best-in-Class</h3>
+    <p class="card-desc" id="sb-model-desc" style="margin-bottom:0.75rem">Test lead-line pace, McCarrons post-filter GAC, DMA leak sensors, LSLR grant share, and Phase-1 regional headroom sharing.</p>
+    <div class="sb-presets-wrap">
+      <div class="small muted" style="margin-bottom:0.35rem;font-weight:600">One-click presets (including Goodhart failure traps):</div>
+      <div class="filter-group" id="sb-presets"></div>
+    </div>
+    <div class="sb-sliders" id="sb-controls"></div>
+  </div>
+
+  <div class="card sb-results-card">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title" style="margin:0">Live Goodhart Gate &amp; Cost Audit</h3>
+        <p class="card-desc" id="sb-eval-meta">Executing compiled Rust physics &amp; unseen holdout stress suite</p>
+      </div>
+      <span class="pill pill-neutral mono" id="sb-verdict-pill">&mdash;</span>
+    </div>
+    <div class="sb-kpi-grid" id="sb-kpis"></div>
+    <div class="sb-bars" id="sb-bars"></div>
+    <div class="table-wrap" style="margin-top:0.85rem">
+      <table class="data-table">
+        <thead>
+          <tr><th>Type</th><th>Check</th><th class="num">Actual</th><th class="num">Req.</th><th>Result</th><th>Margin &amp; Rationale</th></tr>
+        </thead>
+        <tbody id="sb-checks-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+"##
+    .to_string()
+}

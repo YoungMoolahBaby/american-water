@@ -10,6 +10,7 @@ pub mod regional;
 pub mod site;
 pub mod standards;
 pub mod template;
+pub mod workspace;
 
 use crate::profile::Profile;
 
