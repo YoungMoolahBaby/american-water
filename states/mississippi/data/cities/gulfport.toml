@@ -1,0 +1,39 @@
+# Gulfport tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "gulfport"
+name = "Gulfport"
+utility = "City of Gulfport Public Works — Water Division"
+pwsid = "MS0240003"
+population = 75056
+source_water = "Groundwater (deep coastal Miocene aquifers)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MS0240003/JSON"
+note = "Mississippi's second-largest city (75k Gulf Coast residents). Deep confined Miocene aquifers deliver non-detect regulated PFAS through July 2025, 1.5 ppb 90th-percentile lead (2023), and 0 health-based violations since 2020."
+
+[[reading]]
+standard = "lead"
+value = 1.5
+low = 1.5
+high = 1.5
+unit = "ppb"
+year = 2023
+basis = "90th percentile (EPA SDWIS LCR, period ending 2023-12-31)"
+note = "0.0015 mg/L (1.5 ppb) 90th-percentile tap lead in EPA SDWIS (1.3 ppb in 2020, 3.0 ppb in 2017); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2025."

@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ms_jackson_receivership_hattiesburg_lead_vs_netherlands"
+topic = "Jackson federal receivership & Hattiesburg 10.4 ppb lead breach (2x Dutch cap)"
+standard_ids = ["lead"]
+flagship_now = "Jackson (JXN Water): EPA Serious Violator under DOJ/EPA receivership (lead dropped to 3.2 ppb Jun 2026 after chronic LCR/turbidity violations)"
+metro_worst = "Hattiesburg: 10.4 ppb lead (2023, breaches both Netherlands' 5 ppb cap and EPA's Nov 2027 10 ppb LCRI Action Level); 26,692 lead/GRR lines statewide"
+global_best = "5.0 ppb legal lead cap & 99.83% statutory compliance across 10 regional utilities"
+global_place = "Netherlands"
+why_gap = "Decades of deferred maintenance drove Jackson's 2022 system collapse into federal court receivership (JXN Water), while Hattiesburg hit 10.4 ppb tap lead and 23 MS CWS failed federal health standards."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MS0180008/JSON"
+
+[[global_benchmark]]
+id = "ms_oxford_72ppt_pfas_and_372l_home_use_vs_denmark"
+topic = "Severe groundwater PFAS hotspot (Oxford 72.2 ppt PFOS) & 372 L/day home water use"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Jackson, Gulfport, Southaven & Hattiesburg: non-detect PFAS; statewide: 98.7k residents across 7 utilities > EPA 4 ppt"
+metro_worst = "Oxford: 72.2 ppt PFOS (18.1x EPA 4 ppt MCL) / 13.6 ppt PFHxS / 4.4 ppt PFOA; statewide home use averages 372 L/day (3.8x Denmark)"
+global_best = "2.0 ppt legal PFAS limit & 97 L/day home water use"
+global_place = "Denmark"
+why_gap = "Even though most deep Gulf Coast aquifers test non-detect, Oxford's 72.2 ppt PFOS plume highlights severe localized groundwater vulnerability alongside 372 L/day domestic water use and 988 fragmented utilities."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

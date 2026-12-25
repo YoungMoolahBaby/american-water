@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ga_pfas_augusta_columbus_coosa_vs_denmark"
+topic = "Severe river-basin PFAS (Augusta 51.2/51.0 ppt; Columbus 33.9 ppt) & carpet-mill plumes"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Atlanta & Gwinnett: non-detect regulated PFAS; statewide: 1.74M Georgians (17.7% tested across 43 utilities) > EPA 4 ppt"
+metro_worst = "Augusta: 51.2 ppt PFHxS / 51.0 ppt PFOS / 29.9 ppt PFOA; Columbus: 33.9 ppt PFOA / 8.4 ppt PFOS (plus Dalton/Rome Coosa River carpet-mill plumes)"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Georgia relies on EPA's 2029 federal floor rather than state PFAS MCLs, leaving major river cities like Augusta and Columbus over 8x-12x EPA limits and far above Denmark's 2 ppt sum-of-4-PFAS legal cap."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "ga_45b_backlog_1722_systems_vs_netherlands"
+topic = "$45.2B 20-year backlog ($3,999/person) & 53,857 lead/GRR pipes across 1,722 utilities"
+standard_ids = ["lead"]
+flagship_now = "Atlanta: 1.4 ppb lead (2024); Savannah: 3.9 ppb (2024); 25 EPA Serious Violators statewide despite 99.9% headline CWS compliance"
+metro_worst = "$45.2B total need ($19.7B drinking water + $25.6B clean water), 53,857 projected lead/GRR lines, and 1.51M residents on unregulated private wells"
+global_best = "99.83% statutory compliance & 6.5% distribution loss across 10 consolidated regional utilities"
+global_place = "Netherlands"
+why_gap = "Aging urban water mains (underscored by Atlanta's 2024 trunk-main failures), 25 Serious Violator small systems, and 288 L/day home water use drive one of the Southeast's heaviest per-capita infrastructure backlogs."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"

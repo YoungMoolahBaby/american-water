@@ -1,0 +1,39 @@
+# Jackson (JXN Water) tap check from EPA SDWIS & UCMR 5 (2025-2026).
+
+id = "jackson"
+name = "Jackson (JXN Water)"
+utility = "City of Jackson / JXN Water, Inc. (DOJ/EPA Federal Receivership)"
+pwsid = "MS0250008"
+population = 189673
+source_water = "Surface water (Ross Barnett Reservoir / Pearl River — O.B. Curtis & J.H. Fewell plants)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MS0250008/JSON"
+note = "Mississippi's capital city (190k residents) — an EPA Serious Violator placed under federal court receivership (JXN Water) after its 2022 system collapse and repeated 2020-2023 LCR corrosion-control and surface-water turbidity violations. Under federal management, 90th-percentile tap lead declined from 4.5 ppb (Jun 2025) to 3.2 ppb (Jun 2026), and EPA UCMR 5 through Aug 2025 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 3.2
+low = 3.2
+high = 4.5
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-06-30; high = Jun 2025)"
+note = "0.0032 mg/L (3.2 ppb) 90th-percentile tap lead in Jun 2026 (steadily declining from 4.5 ppb Jun 2025 and 4.1 ppb Dec 2025 under JXN Water corrosion-control stabilization), though system remains an EPA Serious Violator under federal court oversight."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025."

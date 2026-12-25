@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Georgia capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Georgia projects anchored, 0 cities analyzed.**
+**10 fixes cataloged, 0 real Georgia projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -24,6 +24,39 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
+
+### Atlanta (1,089,893 people)
+
+- **Open health/legal gaps (1):** Lead
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Augusta (Richmond County) (204,000 people)
+
+- **Open health/legal gaps (4):** Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Columbus, GA (229,000 people)
+
+- **Open health/legal gaps (3):** Lead, PFOA (PFAS), PFOS (PFAS)
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Gwinnett County (Metro Atlanta) (975,000 people)
+
+- **Open health/legal gaps (0):** none
+- **Anchored capital projects in this dataset:** none yet.
+
+### Savannah (168,958 people)
+
+- **Open health/legal gaps (1):** Lead
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ## Notes and sources
 

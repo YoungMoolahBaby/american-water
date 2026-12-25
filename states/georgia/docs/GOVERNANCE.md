@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Georgia's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Georgia bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Georgia bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Georgia | Georgia Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Georgia agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Georgia statutory limits). |
-| Georgia | Georgia Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Georgia | Georgia Environmental Protection Division (GA EPD — Watershed Protection Branch) | regulator | Holds SDWA primacy over 2,380 active public water systems (1,722 community systems), issues river and groundwater withdrawal permits across Chattahoochee/Coosa/Savannah basins, and conducts targeted PFAS sampling. | Cannot enforce SDWA limits on 1.51 million Georgians on private domestic wells and currently relies on EPA's 2029 federal PFAS MCL rather than binding state limits. |
+| Georgia | Georgia Environmental Finance Authority (GEFA) | funder | Administers Georgia's Drinking Water SRF, Clean Water SRF, and federal BIL Emerging Contaminants and Lead Service Line financing alongside Georgia EPD. | Annual SRF and BIL loan/subsidy capacities cover only a small slice of Georgia's $45.2B ($3,999/resident) 20-year water and wastewater backlog. |
+| Georgia | Metropolitan North Georgia Water Planning District (MNGWPD) | regulator | Sets regional water conservation, watershed, and wastewater master plans across 15 metro Atlanta counties; compliance is required for local utilities to receive GEFA SRF financing. | Does not operate water treatment plants or pipelines and has no jurisdiction outside metro Atlanta (e.g., Augusta, Columbus, Savannah, or Dalton/Rome). |
+| Georgia | Georgia Department of Public Health (GA DPH) | regulator | Regulates onsite septic systems and publishes health guidance for rural homeowners on unregulated private domestic wells. | Does not hold public water primacy and lacks statutory authority to mandate point-of-sale testing of private wells. |
+| Georgia | Georgia County & Municipal Water Utilities (1,722 Community Systems) | operator | Large metro utilities (Atlanta 1.09M, Gwinnett 975k, DeKalb 743k, Cobb 695k, Columbus 229k, Augusta 204k, Savannah 169k) and ~1,700 smaller town/county systems run river intakes, reservoirs, and distribution pipes. | Downstream river utilities cannot stop upstream industrial or carpet-mill PFAS discharges without EPD pretreatment enforcement or litigation (as in Rome's $280M settlement). |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Georgia Local Water Rates & Municipal Bonds (Placeholder) | Georgia Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Georgia's real DWSRF, CWSRF, and state grant annual capacities. |
+| Georgia Utility Rates & GEFA DWSRF/CWSRF Loans (Annual State Grants Not Yet Cataloged) | Georgia County & Municipal Water Utilities (1,722 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable GEFA SRF loans carry almost all of Georgia's $45.2B 20-year water and wastewater backlog ($3,999/resident — $19.7B drinking water + $25.6B clean water), with polluter settlements (such as Rome's $280M Coosa River carpet-mill settlement) and federal BIL grants offsetting only isolated corridors. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 1.74 million Georgians (17.7% tested across 43 utilities) exceed EPA's 4 ppt PFAS MCLs
 
-- **Bodies involved:** Georgia Drinking Water Primacy Agency; Georgia Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Georgia lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Georgia statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Georgia Environmental Protection Division (GA EPD — Watershed Protection Branch); Georgia Environmental Finance Authority (GEFA); Georgia County & Municipal Water Utilities (1,722 Community Systems)
+- **Visible right now in:** Augusta (Richmond County), Columbus, GA
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** EPA UCMR 5 logged severe PFAS in major river cities: Augusta hit 51.2 ppt PFHxS / 51.0 ppt PFOS / 29.9 ppt PFOA and Columbus hit 33.9 ppt PFOA / 8.4 ppt PFOS, alongside legacy Dalton/Rome Coosa River carpet-mill plumes (where Rome won a $280M RO settlement).
+- **Concrete Georgia lever:** Enforce industrial PFAS pretreatment limits in Georgia EPD NPDES permits across the Coosa, Chattahoochee, and Savannah basins and prioritize GEFA BIL Emerging Contaminants grants for GAC/RO plants.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water systems.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### $45.2B ($3,999/person) backlog & 25 EPA Serious Violators split across 1,722 community utilities
+
+- **Bodies involved:** Georgia Environmental Protection Division (GA EPD — Watershed Protection Branch); Georgia Environmental Finance Authority (GEFA); Metropolitan North Georgia Water Planning District (MNGWPD); Georgia County & Municipal Water Utilities (1,722 Community Systems)
+- **Visible right now in:** Atlanta, Gwinnett County (Metro Atlanta), Savannah
+- **Hazards affected:** Lead, Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Separate public water systems; Public water systems meeting every federal health standard
+- **What drops through the seam:** Georgia carries the Southeast's largest per-capita water-and-sewer backlog ($45.2B across 2,380 active PWS) with 25 EPA Serious Violators among small systems and aging urban trunk mains in legacy core cities like Atlanta.
+- **Concrete Georgia lever:** Extend MNGWPD-style regional capital planning and mandatory AWWA water-loss enforcement statewide as a condition for GEFA SRF loan forgiveness.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies holding distribution loss to 6.5%.
+- [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
+
+### 53,857 projected lead/GRR service lines remain buried across aging Georgia neighborhoods
+
+- **Bodies involved:** Georgia Environmental Protection Division (GA EPD — Watershed Protection Branch); Georgia Environmental Finance Authority (GEFA); Georgia County & Municipal Water Utilities (1,722 Community Systems)
+- **Visible right now in:** Savannah, Atlanta, Columbus, GA
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground
+- **What drops through the seam:** EPA's 2025 survey projects 53,632 galvanized-requiring-replacement (GRR) + 225 lead lines across Georgia; Savannah rose from 2.3 ppb (2021) to 3.9 ppb lead (2024) as older urban plumbing ages.
+- **Concrete Georgia lever:** Target GEFA BIL LSLR principal forgiveness to full utility-plus-private-side replacement in legacy urban cores ahead of EPA's 2037 deadline.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+
+### 1.51 million Georgians (13.4%) rely on unregulated private wells alongside 288 L/day home use
+
+- **Bodies involved:** Georgia Department of Public Health (GA DPH); Georgia Environmental Protection Division (GA EPD — Watershed Protection Branch); Metropolitan North Georgia Water Planning District (MNGWPD)
+- **Visible right now in:** Savannah, Augusta (Richmond County), Columbus, GA
+- **Hazards affected:** Nitrate (as N), Arsenic, PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** People drinking from private wells; Water used at home, per person per day
+- **What drops through the seam:** Over 1.5 million rural Georgians drink from private domestic wells outside SDWA testing across Coastal Plain and Piedmont aquifers, while statewide home water use runs 288 L/day (3.0x Denmark) amid recurring Chattahoochee/Flint interstate water pressure.
+- **Concrete Georgia lever:** Require certified nitrate, bacteria, and PFAS testing at rural property sale, expand coastal Floridan aquifer conservation, and incentivize tiered volumetric tariffs statewide.
+- **Global benchmark contrast:** Denmark holds home water use to 97 L/person/day and the Netherlands connects >99.9% of households to audited public pipes.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**Georgia Drinking Water Primacy Agency** (`state_primacy_agency`) — Georgia
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Georgia agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Georgia statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Georgia Environmental Protection Division (GA EPD — Watershed Protection Branch)** (`ga_epd`) — Georgia
+  - Owns: Holds SDWA primacy over 2,380 active public water systems (1,722 community systems), issues river and groundwater withdrawal permits across Chattahoochee/Coosa/Savannah basins, and conducts targeted PFAS sampling.
+  - Limit: Cannot enforce SDWA limits on 1.51 million Georgians on private domestic wells and currently relies on EPA's 2029 federal PFAS MCL rather than binding state limits. [source](https://epd.georgia.gov/watershed-protection-branch/drinking-water)
 
-**Georgia Local Public Water Systems** (`local_utilities`) — Georgia
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Georgia Environmental Finance Authority (GEFA)** (`ga_gefa`) — Georgia
+  - Owns: Administers Georgia's Drinking Water SRF, Clean Water SRF, and federal BIL Emerging Contaminants and Lead Service Line financing alongside Georgia EPD.
+  - Limit: Annual SRF and BIL loan/subsidy capacities cover only a small slice of Georgia's $45.2B ($3,999/resident) 20-year water and wastewater backlog. [source](https://gefa.georgia.gov/water-resources)
+
+**Metropolitan North Georgia Water Planning District (MNGWPD)** (`ga_mngwpd`) — Georgia
+  - Owns: Sets regional water conservation, watershed, and wastewater master plans across 15 metro Atlanta counties; compliance is required for local utilities to receive GEFA SRF financing.
+  - Limit: Does not operate water treatment plants or pipelines and has no jurisdiction outside metro Atlanta (e.g., Augusta, Columbus, Savannah, or Dalton/Rome). [source](https://northgeorgiawater.org/)
+
+**Georgia Department of Public Health (GA DPH)** (`ga_dph`) — Georgia
+  - Owns: Regulates onsite septic systems and publishes health guidance for rural homeowners on unregulated private domestic wells.
+  - Limit: Does not hold public water primacy and lacks statutory authority to mandate point-of-sale testing of private wells. [source](https://dph.georgia.gov/environmental-health)
+
+**Georgia County & Municipal Water Utilities (1,722 Community Systems)** (`local_utilities`) — Georgia
+  - Owns: Large metro utilities (Atlanta 1.09M, Gwinnett 975k, DeKalb 743k, Cobb 695k, Columbus 229k, Augusta 204k, Savannah 169k) and ~1,700 smaller town/county systems run river intakes, reservoirs, and distribution pipes.
+  - Limit: Downstream river utilities cannot stop upstream industrial or carpet-mill PFAS discharges without EPD pretreatment enforcement or litigation (as in Rome's $280M settlement). [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=GA&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Georgia Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Georgia Utility Rates & GEFA DWSRF/CWSRF Loans (Annual State Grants Not Yet Cataloged)** (`ga_local_rates_and_gefa_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Georgia's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable GEFA SRF loans carry almost all of Georgia's $45.2B 20-year water and wastewater backlog ($3,999/resident — $19.7B drinking water + $25.6B clean water), with polluter settlements (such as Rome's $280M Coosa River carpet-mill settlement) and federal BIL grants offsetting only isolated corridors. [source](https://gefa.georgia.gov/water-resources)

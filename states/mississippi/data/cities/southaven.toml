@@ -1,0 +1,39 @@
+# Southaven tap check from EPA SDWIS & UCMR 5 (2024).
+
+id = "southaven"
+name = "Southaven"
+utility = "City of Southaven Utilities"
+pwsid = "MS0170018"
+population = 56000
+source_water = "Groundwater (Sparta / Memphis Sand aquifer)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MS0170018/JSON"
+note = "DeSoto County's largest municipal utility (56k residents in the North MS / Memphis metro). Deep Sparta/Memphis Sand wells deliver 0.0 ppb 90th-percentile lead (2024), non-detect regulated PFAS through June 2024, and 0 health-based violations since 2020."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 0.6 ppb in 2021 and 0.9 ppb in 2018)."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through June 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through June 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through June 2024."

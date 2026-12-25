@@ -1,0 +1,39 @@
+# Hattiesburg tap check from EPA SDWIS & UCMR 5 (2023-2024).
+
+id = "hattiesburg"
+name = "Hattiesburg"
+utility = "City of Hattiesburg Water & Sewer Department"
+pwsid = "MS0180008"
+population = 43449
+source_water = "Groundwater (Catahoula & Hattiesburg Miocene aquifers)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MS0180008/JSON"
+note = "Pine Belt regional hub serving 43.4k residents. While EPA UCMR 5 through Aug 2024 recorded non-detect regulated PFAS and 0 health-based violations since 2020, 2023 90th-percentile tap lead jumped to 10.4 ppb (up from 2.8 ppb in 2020) — more than 2x the Netherlands' 5 ppb cap and above EPA's Nov 2027 10 ppb LCRI Action Level."
+
+[[reading]]
+standard = "lead"
+value = 10.4
+low = 10.4
+high = 10.4
+unit = "ppb"
+year = 2023
+basis = "90th percentile (EPA SDWIS LCR, period ending 2023-12-31)"
+note = "0.0104 mg/L (10.4 ppb) 90th-percentile tap lead in EPA SDWIS (up from 2.8 ppb in 2020); passes EPA's current 15 ppb Action Level but breaches both the Netherlands' 5.0 ppb cap and EPA's Nov 2027 10.0 ppb LCRI threshold."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024."

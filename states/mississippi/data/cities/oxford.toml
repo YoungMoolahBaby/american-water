@@ -1,0 +1,51 @@
+# Oxford tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "oxford"
+name = "Oxford"
+utility = "City of Oxford Utilities"
+pwsid = "MS0360011"
+population = 28500
+source_water = "Groundwater (Meridian-Upper Wilcox aquifer wells)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "North Mississippi university hub (28.5k residents). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb lead (2024), yet Sept 2025 EPA UCMR 5 recorded Mississippi's most severe urban PFAS hotspot: 72.2 ppt PFOS (18.1x EPA's 4 ppt MCL), 13.6 ppt PFHxS (above EPA's 10 ppt MCL), and 4.4 ppt PFOA (plus 10.9 ppt PFBS)."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2021 and 2024 compliance periods."
+
+[[reading]]
+standard = "pfoa"
+value = 4.4
+low = 0.0
+high = 4.4
+unit = "ppt"
+year = 2025
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOA of 4.4 ppt exceeds EPA's 4.0 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 72.2
+low = 0.0
+high = 72.2
+unit = "ppt"
+year = 2025
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFOS of 72.2 ppt is 18.1x EPA's 4.0 ppt MCL (plus 10.9 ppt PFBS detected in UCMR 5)."
+
+[[reading]]
+standard = "pfhxs"
+value = 13.6
+low = 0.0
+high = 13.6
+unit = "ppt"
+year = 2025
+basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
+note = "Max entry-point PFHxS of 13.6 ppt exceeds EPA's 10.0 ppt MCL."

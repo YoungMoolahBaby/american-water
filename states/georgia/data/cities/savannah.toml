@@ -1,0 +1,39 @@
+# Savannah tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "savannah"
+name = "Savannah"
+utility = "City of Savannah Water Supply & Treatment (Main)"
+pwsid = "GA0510003"
+population = 168958
+source_water = "Groundwater & surface water (Upper Floridan aquifer wells plus Abercorn Creek I&D plant)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/GA0510003/JSON"
+note = "Coastal Georgia's flagship system (169k residents). EPA SDWIS records 0 health-based violations since 2020 and EPA UCMR 5 through Sept 2025 recorded non-detect regulated PFAS, while 90th-percentile tap lead rose from 2.3 ppb (2021) to 3.9 ppb (2024) — passing EPA's 15 ppb rule and sitting below the Dutch 5 ppb cap."
+
+[[reading]]
+standard = "lead"
+value = 3.9
+low = 3.9
+high = 3.9
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.0039 mg/L (3.9 ppb) 90th-percentile tap lead in EPA SDWIS (up from 2.3 ppb in 2021 and 2.0 ppb in 2020); passes EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2025."
