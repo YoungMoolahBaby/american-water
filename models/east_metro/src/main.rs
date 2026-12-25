@@ -1,14 +1,14 @@
 //! CLI runner for the Goodhart-gated East Metro 3M Plume branching backbone model.
 //!
 //! Run with:
-//! `cargo run -p mnwater-east-metro`
-//! `cargo run -p mnwater-east-metro -- --write-toml`
+//! `cargo run -p american-water-east-metro`
+//! `cargo run -p american-water-east-metro -- --write-toml`
 
 use std::env;
 use std::fs;
 use std::path::PathBuf;
 
-use mnwater_east_metro::{
+use american_water_east_metro::{
     BackboneParams, Coalition, MCCARRONS_AVG_HEADROOM_MGD, MCCARRONS_FIRM_PEAK_HEADROOM_MGD,
     MCCARRONS_MAX_PEAK_HEADROOM_MGD, analyze_coalition, optimize_naive_backbone,
     render_east_metro_model_toml,
@@ -26,7 +26,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     println!("=================================================================================");
-    println!("  MINNESOTA WATER — STEP 3B: CORTENFORGE EAST METRO 3M BACKBONE CO-DESIGN MODEL");
+    println!("  AMERICAN WATER (MN L4) — STEP 3B: CORTENFORGE EAST METRO 3M BACKBONE CO-DESIGN MODEL");
     println!("  Branching Tree: SPRWS McCarrons -> Oakdale, Lake Elmo, Woodbury, Cottage Grove, Hastings");
     println!("=================================================================================\n");
     println!(

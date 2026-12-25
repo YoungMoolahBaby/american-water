@@ -131,7 +131,7 @@ mod tests {
                 .replace("\r\n", "\n");
             assert_eq!(
                 shipped, fresh,
-                "data/joint_powers_model.toml is out of date — run `cargo run -p mnwater-joint-powers -- --write-toml`"
+                "data/joint_powers_model.toml is out of date — run `cargo run -p american-water-joint-powers -- --write-toml`"
             );
         }
     }

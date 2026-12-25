@@ -223,7 +223,7 @@ mod tests {
                 .replace("\r\n", "\n");
             assert_eq!(
                 shipped, fresh,
-                "data/interconnect_model.toml is out of date — run `cargo run -p mnwater-interconnect -- --write-toml`"
+                "data/interconnect_model.toml is out of date — run `cargo run -p american-water-interconnect -- --write-toml`"
             );
         }
     }

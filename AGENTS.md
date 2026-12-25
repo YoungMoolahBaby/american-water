@@ -1,4 +1,4 @@
-# Notes for AI agents (Claude, Gemini) working on minnesota-water
+# Notes for AI agents (Claude, Gemini) working on american-water
 
 Both Claude Code and Gemini CLI may work on this repo, one after the other.
 Read `git log` and `data/scorecard.toml` before changing anything; the other
@@ -12,7 +12,7 @@ cold-climate peers like the Netherlands and Denmark, and extensible to more).
 He wants to fix everything, not one problem, so the scorecard and website come
 first and decide where to dig.
 
-All Rust. The root `mnwater` crate stays lightweight (`serde` + `toml` only)
+All Rust. The root `american-water` crate stays lightweight (`serde` + `toml` only)
 for fast scorecard/site builds (`default-members = ["."]`). Physical and
 cost-optimization models using `cortenforge` live as isolated Cargo workspace
 members under `models/` (starting with `models/interconnect`), exporting
@@ -23,7 +23,7 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
 - `data/profile.toml` + `src/profile.rs` + `src/workspace.rs` + `src/template.rs`:
   state profile schema, dynamic 4-layer `PyramidTier` (`L1Baseline`..`L4Blueprint`),
   shared multi-state workspace loader/cross-validator, and starter generator
-  (`mnwater init`). Minnesota stays the flagship **L4** apex while all 47 other
+  (`american-water init`). Minnesota stays the flagship **L4** apex while all 47 other
   contiguous U.S. states live under `states/<id>/` at **L3 Metro Taps** (251
   total cities / 100.1M residents across all 48 lower states, uniform 5+ cities
   per state) and build into one
@@ -60,7 +60,7 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
   models + WASM + 48-state directory, U.S. tile map, 251-city explorer,
   structured SDWIS health-violation validation, and workspace cross-validation).
 - `.cargo/config.toml` is gitignored and sends build output to
-  `D:/cargo-target/minnesota-water` (C: is nearly full). Keep it that way.
+  `D:/cargo-target/american-water` (C: is nearly full). Keep it that way.
 
 ## Commands
 
@@ -147,7 +147,7 @@ Global benchmarks tracked: Israel, Singapore, Netherlands, Denmark.
 - Short answers first: two or three plain sentences and one question. Give
   depth when he asks for it.
 - Commit only when he says so. Push only when he says so. The remote is the
-  GitHub repo YoungMoolahBaby/minnesota-water.
+  GitHub repo YoungMoolahBaby/american-water.
 - Say plainly when a number or an idea does not hold up. He wants that.
 - Israel and Singapore are short of water and Minnesota is not. Their numbers
   are fair targets for leaks, home use and who is in charge. They may be the

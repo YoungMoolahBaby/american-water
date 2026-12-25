@@ -1,12 +1,12 @@
 #![forbid(unsafe_code)]
 
-use mnwater::profile::ClimateProfile;
-use mnwater::template::{init_state, slugify_id, InitSpec};
-use mnwater::workspace::{report_is_current, NationalWorkspace};
+use american_water::profile::ClimateProfile;
+use american_water::template::{init_state, slugify_id, InitSpec};
+use american_water::workspace::{report_is_current, NationalWorkspace};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-const USAGE: &str = "usage: mnwater <check | report | site | verify | audit | init> [options]
+const USAGE: &str = "usage: american-water <check | report | site | verify | audit | init> [options]
   check   [--root <dir>]  read data files and list any problems
   report  [--root <dir>]  check, then write docs/*.md
   site    [--root <dir>]  check, then write the static website to site/

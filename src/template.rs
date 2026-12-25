@@ -1,4 +1,4 @@
-//! State water scorecard template generator (`mnwater init`).
+//! State water scorecard template generator (`american-water init`).
 //!
 //! Bootstraps a new U.S. state data pack pre-populated with verified global
 //! benchmarks (Israel, Singapore, Netherlands, Denmark), U.S. federal EPA

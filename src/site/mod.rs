@@ -164,7 +164,7 @@ pub(super) fn render_pyramid_topbar(
     let mut out = String::new();
     let _ = write!(
         out,
-        "    <div class=\"state-bar\">\n      <div class=\"container state-bar-inner\">\n        <div class=\"state-bar-left\">\n          <a class=\"dir-link{dir_active_cls}\" href=\"{}\"{dir_aria}><span class=\"pyr-tri\" aria-hidden=\"true\">&#9650;</span> All {} States</a>\n          <label class=\"sr-only\" for=\"state-jump\">Jump to state</label>\n          <select id=\"state-jump\" class=\"state-select\" aria-label=\"Switch state\">\n",
+        "    <div class=\"state-bar\">\n      <div class=\"container state-bar-inner\">\n        <div class=\"state-bar-left\">\n          <a class=\"dir-link{dir_active_cls}\" href=\"{}\"{dir_aria}><span class=\"pyr-tri\" aria-hidden=\"true\">&#9650;</span> American Water · All {} States</a>\n          <label class=\"sr-only\" for=\"state-jump\">Jump to state</label>\n          <select id=\"state-jump\" class=\"state-select\" aria-label=\"Switch state\">\n",
         esc(directory_href),
         states.len(),
     );
@@ -659,7 +659,7 @@ pub fn build_site_with_context(
             r#"    <div class="vision-banner">
       <div class="vision-copy">
         <span class="pill pill-pass mono">L4 Flagship Blueprint</span>
-        <strong>{}</strong> is the fully modeled L4 apex of an open, zero-drift water scorecard spanning <strong>all {} lower U.S. states</strong> and <strong>{} cities</strong>.
+        <strong>{}</strong> is the flagship L4 blueprint inside <strong>American Water</strong> — an open, zero-drift drinking-water scorecard spanning <strong>all {} lower U.S. states</strong> and <strong>{} cities</strong>.
       </div>
       <a class="vision-cta" href="{}">Explore 48-State U.S. Map &amp; {cities_total}-City Explorer &rarr;</a>
     </div>

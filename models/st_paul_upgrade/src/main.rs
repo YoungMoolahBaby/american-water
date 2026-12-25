@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use mnwater_st_paul_upgrade::render_st_paul_upgrade_model_toml;
+use american_water_st_paul_upgrade::render_st_paul_upgrade_model_toml;
 
 fn main() -> ExitCode {
     let write_toml = std::env::args().any(|a| a == "--write-toml");

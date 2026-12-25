@@ -1,16 +1,16 @@
-use mnwater::blueprint::{blueprint_report, compute_rollup, Blueprint};
-use mnwater::fixes::{fixes_report, Fixes};
-use mnwater::governance::{governance_report, Governance};
-use mnwater::profile::Profile;
-use mnwater::regional::{
+use american_water::blueprint::{blueprint_report, compute_rollup, Blueprint};
+use american_water::fixes::{fixes_report, Fixes};
+use american_water::governance::{governance_report, Governance};
+use american_water::profile::Profile;
+use american_water::regional::{
     regional_report, EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel,
     Regional,
 };
-use mnwater::standards::{
+use american_water::standards::{
     concentration, standards_report, CityReport, CityStatus, GapKind, StPaulUpgradeModel, Standards,
 };
-use mnwater::workspace::NationalWorkspace;
-use mnwater::{normalize_newlines, number, report, BubbleKind, Scorecard, Status};
+use american_water::workspace::NationalWorkspace;
+use american_water::{normalize_newlines, number, report, BubbleKind, Scorecard, Status};
 use std::path::PathBuf;
 use std::process::Command;
 
@@ -190,9 +190,9 @@ fn audit_finds_every_bubble_kind_and_shipped_data_has_no_soft_citations() {
 
 #[test]
 fn cli_verify_report_and_audit_work_with_custom_root() {
-    let bin = env!("CARGO_BIN_EXE_mnwater");
+    let bin = env!("CARGO_BIN_EXE_american-water");
     let unique = format!(
-        "mnwater-test-{}",
+        "american-water-test-{}",
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
@@ -1015,9 +1015,9 @@ health_agency = "   "
 
 #[test]
 fn cli_init_bootstraps_arid_and_water_rich_states_with_zero_minnesota_leaks() {
-    let bin = env!("CARGO_BIN_EXE_mnwater");
+    let bin = env!("CARGO_BIN_EXE_american-water");
     let unique = format!(
-        "mnwater-init-test-{}",
+        "american-water-init-test-{}",
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
@@ -1262,6 +1262,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     // All 48 contiguous U.S. states present in the National Pyramid Directory & Priority Triage
     let dir_row_count = dir_html.matches("data-dir-row").count();
     assert_eq!(dir_row_count, 48, "expected all 48 lower states in site/states.html");
+    assert!(dir_html.contains("American Water"));
     assert!(dir_html.contains("All 48 States"));
     assert!(dir_html.contains("1 L4 blueprint"));
     assert!(dir_html.contains("47 L3 metro taps"));
@@ -1683,11 +1684,11 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(!sd_html.contains("$0M/yr"), "South Dakota must never fabricate $0M/yr");
 
     // CLI `verify` passes across root + all 47 child states
-    let bin = env!("CARGO_BIN_EXE_mnwater");
+    let bin = env!("CARGO_BIN_EXE_american-water");
     let out = Command::new(bin).arg("verify").output().unwrap();
     assert!(
         out.status.success(),
-        "mnwater verify failed:\nstdout: {}\nstderr: {}",
+        "american-water verify failed:\nstdout: {}\nstderr: {}",
         String::from_utf8_lossy(&out.stdout),
         String::from_utf8_lossy(&out.stderr)
     );

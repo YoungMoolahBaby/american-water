@@ -1,6 +1,6 @@
 //! Unified multi-state workspace loader, validator, and report/site orchestrator.
 //!
-//! Shared by the `mnwater` CLI and integration tests so discovery, cross-file
+//! Shared by the `american-water` CLI and integration tests so discovery, cross-file
 //! validation, Markdown generation, and site verification have one source of truth.
 
 #![forbid(unsafe_code)]

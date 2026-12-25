@@ -121,7 +121,7 @@ mod tests {
                 .replace("\r\n", "\n");
             assert_eq!(
                 shipped, fresh,
-                "data/northeast_metro_model.toml is out of date — run `cargo run -p mnwater-northeast-metro -- --write-toml`"
+                "data/northeast_metro_model.toml is out of date — run `cargo run -p american-water-northeast-metro -- --write-toml`"
             );
         }
     }

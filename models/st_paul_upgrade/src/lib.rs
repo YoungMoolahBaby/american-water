@@ -100,7 +100,7 @@ mod tests {
                 .replace("\r\n", "\n");
             assert_eq!(
                 shipped, fresh,
-                "data/st_paul_upgrade_model.toml is out of date — run `cargo run -p mnwater-st-paul-upgrade -- --write-toml`"
+                "data/st_paul_upgrade_model.toml is out of date — run `cargo run -p american-water-st-paul-upgrade -- --write-toml`"
             );
         }
     }

@@ -1,14 +1,14 @@
 //! CLI runner for the Goodhart-gated South St. Paul <-> SPRWS CortenForge co-design model.
 //!
 //! Run with:
-//! `cargo run -p mnwater-interconnect`
-//! `cargo run -p mnwater-interconnect -- --write-toml`
+//! `cargo run -p american-water-interconnect`
+//! `cargo run -p american-water-interconnect -- --write-toml`
 
 use std::env;
 use std::fs;
 use std::path::PathBuf;
 
-use mnwater_interconnect::{
+use american_water_interconnect::{
     EXPORT_SWEEP_RATES, OptimizerEngine, QualityPolicy, REFERENCE_WHOLESALE_USD_PER_KGAL,
     SiteParams, eval_standalone_baseline, optimize_goodhart_commercial, optimize_naive,
     optimize_nominal_only, render_interconnect_model_toml, wholesale_breakeven_sweep,
@@ -29,7 +29,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let standalone = eval_standalone_baseline(&site);
 
     println!("==============================================================================");
-    println!("  MINNESOTA WATER — STEP 3: CORTENFORGE GOODHART-GATED CO-DESIGN MODEL");
+    println!("  AMERICAN WATER (MN L4) — STEP 3: CORTENFORGE GOODHART-GATED CO-DESIGN MODEL");
     println!("  Case Study: South St. Paul (MN1190020) <-> SPRWS Wholesale Interconnection");
     println!("==============================================================================\n");
 

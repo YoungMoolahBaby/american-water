@@ -1,14 +1,14 @@
 //! CLI runner for the Northeast Metro / White Bear Lake CortenForge model.
 //!
 //! Run with:
-//! `cargo run -p mnwater-northeast-metro`
-//! `cargo run -p mnwater-northeast-metro -- --write-toml`
+//! `cargo run -p american-water-northeast-metro`
+//! `cargo run -p american-water-northeast-metro -- --write-toml`
 
 use std::env;
 use std::fs;
 use std::path::PathBuf;
 
-use mnwater_northeast_metro::{
+use american_water_northeast_metro::{
     ConversionMode, NeCorridor, NeMetroParams, optimize_naive_ne, optimize_ne_commercial,
     render_northeast_metro_model_toml,
 };
@@ -43,7 +43,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     )?;
 
     println!("==================================================================================");
-    println!("  MINNESOTA WATER — PHASE 1A: NORTHEAST METRO / WHITE BEAR LAKE CO-DESIGN MODEL");
+    println!("  AMERICAN WATER (MN L4) — PHASE 1A: NORTHEAST METRO / WHITE BEAR LAKE CO-DESIGN MODEL");
     println!("  Coupled Prairie du Chien-Jordan Aquifer Recovery + Conjunctive SPRWS Backbone");
     println!("==================================================================================\n");
 

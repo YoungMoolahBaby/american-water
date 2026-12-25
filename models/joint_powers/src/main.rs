@@ -1,14 +1,14 @@
 //! CLI runner for the Non-Settlement Suburbs Hybrid RO/GAC & Joint-Powers CortenForge model.
 //!
 //! Run with:
-//! `cargo run -p mnwater-joint-powers`
-//! `cargo run -p mnwater-joint-powers -- --write-toml`
+//! `cargo run -p american-water-joint-powers`
+//! `cargo run -p american-water-joint-powers -- --write-toml`
 
 use std::env;
 use std::fs;
 use std::path::PathBuf;
 
-use mnwater_joint_powers::{
+use american_water_joint_powers::{
     CASES, ProcessParams, optimize_jp_commercial, optimize_naive_jp, render_joint_powers_model_toml,
 };
 
@@ -33,7 +33,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let bp = optimize_jp_commercial(&params, &CASES[3], None)?;
 
     println!("===================================================================================");
-    println!("  MINNESOTA WATER — PHASE 1B: NON-SETTLEMENT HYBRID RO/GAC & JOINT-POWERS MODEL");
+    println!("  AMERICAN WATER (MN L4) — PHASE 1B: NON-SETTLEMENT HYBRID RO/GAC & JOINT-POWERS MODEL");
     println!("  Apple Valley, Burnsville, Stillwater & Brooklyn Park (CortenForge 0.10.0)");
     println!("===================================================================================\n");
 

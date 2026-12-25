@@ -18,6 +18,60 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
+name = "american-water"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "toml",
+]
+
+[[package]]
+name = "american-water-east-metro"
+version = "0.1.0"
+dependencies = [
+ "cortenforge",
+]
+
+[[package]]
+name = "american-water-explorer-wasm"
+version = "0.1.0"
+dependencies = [
+ "american-water-east-metro",
+ "american-water-interconnect",
+ "american-water-joint-powers",
+ "american-water-northeast-metro",
+ "american-water-st-paul-upgrade",
+]
+
+[[package]]
+name = "american-water-interconnect"
+version = "0.1.0"
+dependencies = [
+ "cortenforge",
+]
+
+[[package]]
+name = "american-water-joint-powers"
+version = "0.1.0"
+dependencies = [
+ "cortenforge",
+]
+
+[[package]]
+name = "american-water-northeast-metro"
+version = "0.1.0"
+dependencies = [
+ "cortenforge",
+]
+
+[[package]]
+name = "american-water-st-paul-upgrade"
+version = "0.1.0"
+dependencies = [
+ "cortenforge",
+]
+
+[[package]]
 name = "approx"
 version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -962,60 +1016,6 @@ name = "memchr"
 version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
-
-[[package]]
-name = "mnwater"
-version = "0.1.0"
-dependencies = [
- "serde",
- "toml",
-]
-
-[[package]]
-name = "mnwater-east-metro"
-version = "0.1.0"
-dependencies = [
- "cortenforge",
-]
-
-[[package]]
-name = "mnwater-explorer-wasm"
-version = "0.1.0"
-dependencies = [
- "mnwater-east-metro",
- "mnwater-interconnect",
- "mnwater-joint-powers",
- "mnwater-northeast-metro",
- "mnwater-st-paul-upgrade",
-]
-
-[[package]]
-name = "mnwater-interconnect"
-version = "0.1.0"
-dependencies = [
- "cortenforge",
-]
-
-[[package]]
-name = "mnwater-joint-powers"
-version = "0.1.0"
-dependencies = [
- "cortenforge",
-]
-
-[[package]]
-name = "mnwater-northeast-metro"
-version = "0.1.0"
-dependencies = [
- "cortenforge",
-]
-
-[[package]]
-name = "mnwater-st-paul-upgrade"
-version = "0.1.0"
-dependencies = [
- "cortenforge",
-]
 
 [[package]]
 name = "nalgebra"

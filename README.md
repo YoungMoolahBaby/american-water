@@ -1,18 +1,19 @@
-# minnesota-water
+# american-water
 
-A zero-drift Rust drinking-water scorecard and national 48-state pyramid—anchored
-by Minnesota's flagship **L4 Blueprint & Live WASM Sandbox** and extending across
-**all 48 contiguous U.S. states** (**251 cities / 100.1 million residents**)
-measured against global best-in-class peers (Israel, Singapore, the Netherlands,
-and Denmark). The goal is to find where water systems are actually behind on
-primary federal and state data, then engineer honest plans to close each gap.
+**American Water** is a zero-drift Rust drinking-water scorecard and national
+48-state pyramid—anchored by Minnesota's flagship **L4 Blueprint & Live WASM
+Sandbox** and extending across **all 48 contiguous U.S. states** (**251 cities /
+100.1 million residents**) measured against global best-in-class peers (Israel,
+Singapore, the Netherlands, and Denmark). The goal is to find where U.S. water
+systems are actually behind on primary federal and state data, then engineer
+honest plans to close each gap.
 
 The interactive static website is generated directly from validated TOML packs
 into [site/index.html](site/index.html) (Minnesota L4 apex) and
-[site/states.html](site/states.html) (Interactive 48-State U.S. Tile Map,
-6-Pillar Priority Triage, and National 251-City Tap Explorer) via
+[site/states.html](site/states.html) (American Water — Interactive 48-State U.S.
+Tile Map, 6-Pillar Priority Triage, and National 251-City Tap Explorer) via
 `cargo run -- site` and deployed live at
-https://youngmoolahbaby.github.io/minnesota-water/. The generated Markdown
+https://youngmoolahbaby.github.io/american-water/. The generated Markdown
 reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 [docs/STANDARDS.md](docs/STANDARDS.md), [docs/FIXES.md](docs/FIXES.md),
 [docs/REGIONAL.md](docs/REGIONAL.md), [docs/GOVERNANCE.md](docs/GOVERNANCE.md),
@@ -49,7 +50,7 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
   Goodhart-gated hydraulic, aquifer-recovery, hybrid RO/GAC brine-minimization,
   St. Paul global-best-in-class modernization, and 20-year lifecycle NPV
   co-design, exporting verified snapshots to `data/*_model.toml` so the root
-  `mnwater` crate stays lightweight (`serde` + `toml` only).
+  `american-water` crate stays lightweight (`serde` + `toml` only).
 - `data/governance.toml` maps Minnesota's agencies vs. global benchmarks,
   separates grants from loans and watershed money from pipes/plants, and ties
   each structural seam to real cities and concrete Minnesota policy levers.

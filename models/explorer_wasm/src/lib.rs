@@ -14,17 +14,17 @@
 use std::fmt::Write as _;
 use std::sync::Mutex;
 
-use mnwater_east_metro::{
+use american_water_east_metro::{
     AWWA_TRUNK_DIAMETERS_IN, BackboneDesign, BackboneParams, Coalition, EastMetroGoodhartGate,
 };
-use mnwater_interconnect::{
+use american_water_interconnect::{
     DesignVars, GoodhartGate, QualityPolicy, SiteParams, eval_standalone_baseline,
 };
-use mnwater_joint_powers::{CASES, JointPowersGoodhartGate, PlantDesign, ProcessParams};
-use mnwater_northeast_metro::{
+use american_water_joint_powers::{CASES, JointPowersGoodhartGate, PlantDesign, ProcessParams};
+use american_water_northeast_metro::{
     NeCorridor, NeDesign, NeMetroGoodhartGate, NeMetroParams,
 };
-use mnwater_st_paul_upgrade::{StPaulDesign, StPaulGoodhartGate, StPaulParams};
+use american_water_st_paul_upgrade::{StPaulDesign, StPaulGoodhartGate, StPaulParams};
 
 static OUT_BUF: Mutex<Vec<u8>> = Mutex::new(Vec::new());
 

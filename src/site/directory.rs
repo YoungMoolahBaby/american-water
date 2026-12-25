@@ -86,7 +86,7 @@ fn render_us_tile_map(rows: &[StateDirectoryRow], triage: &[ComputedTriage]) -> 
         r#"    <div class="card us-map-card">
       <div class="card-head">
         <div>
-          <h2 class="section-h2" style="margin:0">America&rsquo;s Water at a Glance — Interactive 48-State Map</h2>
+          <h2 class="section-h2" style="margin:0">American Water at a Glance — Interactive 48-State Map</h2>
           <p class="card-desc">Every tile links to a state&rsquo;s verified scorecard, city tap checks, and governance seams. Switch the lens to see where each drinking-water risk concentrates nationwide.</p>
         </div>
       </div>
@@ -490,7 +490,7 @@ pub fn build_national_directory_with_cities(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>U.S. Water Priority Triage &amp; Pyramid — All {n_total} States</title>
+  <title>American Water — 48-State Priority Triage &amp; Pyramid</title>
   <meta name="description" content="Ranks all {n_total} contiguous U.S. states on uniform federal drinking-water risk (EPA ECHO health violations, UCMR 5 PFAS, lead density, capital backlog, private wells, home use) to find where help is needed most.">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -504,8 +504,8 @@ pub fn build_national_directory_with_cities(
         html,
         r#"    <div class="container header-inner">
       <div>
-        <div class="brand">U.S. Water Priority Triage &amp; Pyramid</div>
-        <div class="tagline">Ranking all {n_total} lower states on uniform federal water risk — finding where help is needed most, then diamonding upward</div>
+        <div class="brand">American Water <span class="tier-badge tier-4 mono">{n_total} States</span></div>
+        <div class="tagline">Ranking all {n_total} contiguous U.S. states on uniform federal drinking-water risk — finding where help is needed most, then diamonding upward</div>
       </div>
       <div class="meta-pills mono">
         <span>{n_total} states</span>
