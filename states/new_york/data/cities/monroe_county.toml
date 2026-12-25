@@ -1,0 +1,43 @@
+id = "monroe_county"
+name = "Monroe County (Rochester Suburbs)"
+utility = "Monroe County Water Authority (MCWA)"
+pwsid = "NY2701047"
+population = 525262
+source_water = "Surface water (Lake Ontario — Shoremont Treatment Plant & Lake Erie/Hemlock Lake)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NY2701047/JSON"
+note = "Lake Ontario supply tests non-detect for PFAS across 540 UCMR 5 records (only 12.1 ug/L lithium), while 90th-percentile tap lead reached 5.0 ppb in Jun 2026 alongside a Jan 2025 Lead and Copper Rule treatment violation in EPA SDWIS."
+
+[[reading]]
+standard = "lead"
+value = 5.0
+low = 4.0
+high = 5.0
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (5.0 ppb in Jun 2026; 4.0 ppb in Dec 2025; 4.7 ppb in Jun 2025)"
+note = "Sits right at the Netherlands' 5.0 ppb legal cap; EPA SDWIS also logged a Jan 2025 Lead and Copper Rule treatment-technique violation (code 5000 / 58)."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (540 records through May 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (540 records through May 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (540 records through May 2024; all below 3.0 ppt MRL)."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (540 records through May 2024; all below 4.0 ppt MRL)."

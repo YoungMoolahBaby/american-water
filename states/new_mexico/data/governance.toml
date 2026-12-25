@@ -1,29 +1,51 @@
 # New Mexico water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with New Mexico's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "nmed_dwb"
 jurisdiction = "new_mexico"
-name = "New Mexico Drinking Water Primacy Agency"
+name = "New Mexico Environment Department (NMED — Drinking Water Bureau)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact New Mexico agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact New Mexico statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds Safe Drinking Water Act primacy over 1,121 active public water systems (648 community systems), enforces federal arsenic/radionuclide/microbial/PFAS rules, and leads state military-plume PFAS investigations."
+cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 292k residents and lacks authority to force consolidation of insolvent rural mutual-domestic water associations."
+source = "https://www.env.nm.gov/drinking_water/"
+
+[[body]]
+id = "nm_ose"
+jurisdiction = "new_mexico"
+name = "New Mexico Office of the State Engineer (OSE)"
+role = "regulator"
+owns = "Administers surface-water and groundwater rights, interstate river compacts (Rio Grande, Pecos, Colorado), well-drilling permits, and arid-basin depletion rules across New Mexico."
+cannot_do = "Regulates water quantity and rights rather than drinking-water treatment quality or municipal capital financing."
+source = "https://www.ose.state.nm.us/"
+
+[[body]]
+id = "nmfa"
+jurisdiction = "new_mexico"
+name = "New Mexico Finance Authority (NMFA — DWSRF & Water Trust Board)"
+role = "funder"
+owns = "Administers New Mexico's Drinking Water State Revolving Fund (with NMED) and Water Project Fund grants/loans for municipal, regional, and mutual-domestic water infrastructure."
+cannot_do = "Small rural systems often lack engineering staff and rate-base capacity to apply for and repay loans against a $15.6B ($7,339/person) 20-year backlog."
+source = "https://www.nmfinance.com/"
+
+[[body]]
+id = "nmprc"
+jurisdiction = "new_mexico"
+name = "New Mexico Public Regulation Commission (NMPRC)"
+role = "regulator"
+owns = "Regulates rates, service territories, and capital cost recovery for investor-owned water utilities (such as EPCOR in Clovis) and rural cooperatives under PRC jurisdiction."
+cannot_do = "Does not regulate municipal utilities (Albuquerque, Las Cruces, Santa Fe, Rio Rancho) and does not set drinking-water health standards."
+source = "https://www.nm-prc.org/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "new_mexico"
-name = "New Mexico Local Public Water Systems"
+name = "New Mexico Public Water Systems (648 Community Systems & Mutual Domestics)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Regional municipal authorities (Albuquerque ABCWUA 560k, Rio Rancho 107k, Las Cruces 98k, Santa Fe 91k) plus hundreds of small rural Mutual Domestic Water Consumers Associations (MDWCAs) pump aquifers and run treatment plants."
+cannot_do = "Tiny rural MDWCAs lack certified operators and scale — driving 134 health-based violators (20.7% of all CWS, #1 worst in the U.S.) and 57 EPA Serious Violators."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NM&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +104,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "New Mexico Local Water Rates & Municipal Bonds (Placeholder)"
+id = "nm_local_rates_and_nmfa"
+name = "New Mexico Local Rates, NMFA DWSRF & Water Trust Board Financing (Annual State Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with New Mexico's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "New Mexico carries a $15.6B 20-year EPA backlog ($7,339 per resident — one of the highest per-capita burdens in the U.S.), and tiny rural mutual-domestic utilities cannot borrow or raise rates enough to replace failing wells and treatment plants."
+source = "https://www.nmfinance.com/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to New Mexico statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "nm_20pct_health_violations"
+title = "20.7% of New Mexico community water systems violated health standards — the worst rate in the U.S."
+bodies = ["nmed_dwb", "nmfa", "local_utilities"]
+metrics = ["meets_standards", "water_systems"]
+standards = ["arsenic", "nitrate", "tthm", "haa5"]
+fixes = ["anion_ion_exchange", "iron_manganese_biofiltration", "centralized_ro"]
+cities = ["roswell", "rio_rancho"]
+what_drops = "EPA ECHO records 134 of 648 active New Mexico CWS (291,338 residents) with recent health-based SDWA violations and 57 EPA Serious Violators — including Groundwater Rule significant-deficiency violations in Roswell (Serious Violator) and Rio Rancho alongside dozens of rural mutual-domestic systems."
+state_lever = "Fund circuit-rider engineering teams through NMED/NMFA and tie Water Trust Board grants to regional mutual-domestic consolidation so small systems share certified operators and arsenic/disinfection treatment."
+benchmark_contrast = "Singapore maintains 100% WHO tap compliance under one statutory board; the Netherlands consolidated >200 utilities into 10 regional public companies at 99.83% compliance."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NM&p_systyp=CWS&p_act=Y"
+
+[[seam]]
+id = "nm_7339_per_capita_backlog"
+title = "$15.6B 20-year backlog ($7,339/resident) overwhelms a small state tax and ratepayer base"
+bodies = ["nmfa", "nmed_dwb", "local_utilities"]
+metrics = ["funding_need", "water_systems"]
+standards = ["arsenic", "pfoa", "pfos"]
+fixes = ["centralized_ro", "gac_filtration", "anion_ion_exchange"]
+cities = ["albuquerque", "roswell", "las_cruces"]
+what_drops = "EPA DWINSA ($3.31B) plus CWNS ($12.28B) totals $15.6B across 2.13 million residents ($7,339/person — #4 highest per-capita backlog in the U.S.), leaving rural drinking-water and wastewater upgrades chronically underfunded."
+state_lever = "Dedicate recurring state severance-tax / permanent-fund water grants through NMFA for high-poverty rural systems alongside 100% principal-forgiveness DWSRF awards."
+benchmark_contrast = "Israel finances bulk water treatment and transmission through one unified national utility (Mekorot) under full-cost national tariff pooling."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"
+
+[[seam]]
+id = "nm_military_pfas_and_geogenic_groundwater"
+title = "Military AFFF PFAS plumes (Alamogordo 7.4 ppt PFOA) and extreme geogenic minerals stress arid aquifers"
+bodies = ["nmed_dwb", "nm_ose", "local_utilities"]
+metrics = ["pfas", "private_well_people"]
+standards = ["pfoa", "pfos", "arsenic"]
+fixes = ["gac_filtration", "anion_ion_exchange", "pou_reverse_osmosis"]
+cities = ["alamogordo", "rio_rancho", "las_cruces"]
+what_drops = "AFFF plumes around Holloman and Cannon AFBs push systems like Alamogordo (7.4 ppt PFOA) above EPA's 4 ppt MCL and threaten 292k private-well residents, while volcanic/basin aquifers show extreme natural arsenic and lithium (up to 467 ug/L in Rio Rancho, 171 ug/L in Las Cruces)."
+state_lever = "Enforce federal DOD/polluter remediation for AFFF plumes, expand NMED private-well testing and point-of-use RO distributions, and pair OSE aquifer monitoring with treatment grants."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit backed by national aquifer mapping."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "nm_arid_scarcity_and_306l_use"
+title = "Arid Rio Grande & Ogallala basins average 306 L/person/day home use — double Israel's 152 L/day"
+bodies = ["nm_ose", "local_utilities"]
+metrics = ["home_use", "wastewater_reuse"]
+standards = ["nitrate", "arsenic"]
+fixes = ["source_protection", "centralized_ro"]
+cities = ["albuquerque", "las_cruces", "rio_rancho"]
+what_drops = "Despite arid-basin drought and declining Rio Grande snowpack, New Mexico domestic public-supply deliveries still average 306 L/person/day (80.9 GPCD) and split water-rights permitting (OSE) from quality and reuse planning (NMED)."
+state_lever = "Expand municipal non-potable and aquifer-recharge reuse (building on Albuquerque's San Juan-Chama conjunctive-use model), turf-removal rebates, and universal tiered conservation pricing."
+benchmark_contrast = "Israel holds home water use to 152 L/person/day and reuses ~87% of treated wastewater for irrigation and recharge."
+source = "https://doi.org/10.5066/F7TB15V5"

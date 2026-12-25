@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of New York's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 New York bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 New York bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| New York | New York Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact New York agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact New York statutory limits). |
-| New York | New York Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| New York | New York State Department of Health (NYSDOH) | regulator | Holds Safe Drinking Water Act primacy over 7,784 active public water systems (2,253 community systems), enforces New York's landmark Aug 2020 state MCLs (10 ppt PFOA, 10 ppt PFOS, 1 ppb 1,4-dioxane), and oversees county health department sanitary inspections. | Cannot enforce public drinking-water MCLs on private domestic wells serving 2.50 million upstate/rural New Yorkers and does not operate municipal plants or set water rates. |
+| New York | New York State Department of Environmental Conservation (NYSDEC) | regulator | Permits water withdrawals, protects watersheds and sole-source aquifers, and runs Superfund / environmental remediation for industrial PFAS and solvent plumes contaminating wellfields. | Does not hold SDWA tap-water primacy (NYSDOH does) and cannot directly finance municipal treatment upgrades. |
+| New York | New York State Environmental Facilities Corporation (EFC) | funder | Administers New York's Drinking Water and Clean Water State Revolving Funds (DWSRF/CWSRF) alongside state Water Infrastructure Improvement (WIIA) grants for municipal PFAS treatment, lead-line replacement, and sewer upgrades. | Even multi-billion-dollar state grant packages cover only a fraction of New York's $89.1B 20-year EPA backlog (#2 largest in the U.S.). |
+| New York | New York State Public Service Commission (NYPSC) | regulator | Regulates rates, service quality, and capital recovery for investor-owned water utilities (such as Veolia Water New York and Liberty Utilities NY). | Does not regulate rates or capital budgets of municipal systems (NYC DEP, Suffolk County Water Authority, Buffalo, Monroe County) and does not set health MCLs. |
+| New York | New York Public Water Utilities (2,253 Community Systems) | operator | Massive regional systems (NYC DEP 8.27M, Suffolk County Water Authority 1.10M, MCWA 525k, Buffalo 276k) plus over 2,200 village, town, and private systems operate reservoirs, wellfields, treatment plants, and distribution pipes. | Aging city utilities face tens of billions in tunnel, lead-line, and sewer upgrades while small upstate systems struggle with operator capacity and financing. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| New York Local Water Rates & Municipal Bonds (Placeholder) | New York Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with New York's real DWSRF, CWSRF, and state grant annual capacities. |
+| New York Local Water Rates & EFC SRF/WIIA Financing (Annual State Grants Not Yet Cataloged) | New York Public Water Utilities (2,253 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and municipal debt shoulder most of New York's $89.1B 20-year backlog ($4,454/resident — #2 largest total backlog in the U.S.), spanning NYC water tunnels, 383,390 lead/GRR lines, and Long Island/Hudson Valley PFAS plants. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### NYC sits at 10.0 ppb tap lead (2x Dutch cap) alongside 383,390 buried New York lead/GRR lines
 
-- **Bodies involved:** New York Drinking Water Primacy Agency; New York Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete New York lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to New York statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** New York State Department of Health (NYSDOH); New York State Environmental Facilities Corporation (EFC); New York Public Water Utilities (2,253 Community Systems)
+- **Visible right now in:** New York City, Monroe County (Rochester Suburbs), Buffalo
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** NYC's Catskill/Delaware mountain water arrives pristine at the city gate, yet private lead service lines push NYC's 90th-percentile tap lead to 10.0 ppb (Dec 2024; 11.0 ppb in 2022–2023) — right on EPA's Nov 2027 10 ppb LCRI action level — while Monroe County sits at 5.0 ppb and 383,390 lead/GRR lines remain buried statewide.
+- **Concrete New York lever:** Fund full curb-to-tap private-side lead-line replacement through NYC DEP and EFC WIIA/BIL grants so property-owner cost barriers stop stalling replacement ahead of 2037.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all lead service lines across 10 consolidated regional utilities.
+- [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NY7003493/JSON)
+
+### Long Island & Rockland aquifers still breach NYSDOH's 10 ppt and EPA's 4 ppt PFAS limits across 2.46M New Yorkers
+
+- **Bodies involved:** New York State Department of Health (NYSDOH); New York State Department of Environmental Conservation (NYSDEC); New York State Environmental Facilities Corporation (EFC); New York State Public Service Commission (NYPSC); New York Public Water Utilities (2,253 Community Systems)
+- **Visible right now in:** Suffolk County (Long Island), Rockland County (Veolia NY)
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), PFNA (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** While NYC's upstate reservoirs test non-detect for PFAS, EPA UCMR 5 found 52 NY utilities (2.46M residents, 14.4% tested) over EPA's 4 ppt limits — including Suffolk County (17.4 ppt PFOS / 10.8 ppt PFHxS / 6.5 ppt PFOA) and Veolia Water NY (14.0 ppt PFOA peak plus four active 2025–Apr 2026 NYSDOH 10 ppt PFOA MCL violations).
+- **Concrete New York lever:** Finalize NYSDOH's proposed 4 ppt PFOA/PFOS update, enforce NYSDEC Superfund polluter-pays cost recovery against Long Island and Hudson Valley PFAS sources, and prioritize EFC emerging-contaminant grants for affected wellfields.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater utilities backed by national aquifer mapping.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### $89.1B 20-year backlog (#2 in the U.S. at $4,454/person) spans 2,253 separate community systems
+
+- **Bodies involved:** New York State Department of Health (NYSDOH); New York State Environmental Facilities Corporation (EFC); New York Public Water Utilities (2,253 Community Systems)
+- **Visible right now in:** New York City, Buffalo, Monroe County (Rochester Suburbs)
+- **Hazards affected:** Lead, PFOA (PFAS), PFOS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Separate public water systems; Public water systems meeting every federal health standard
+- **What drops through the seam:** New York has $35.1B in drinking-water need plus $53.9B in clean-water need across 2,253 active CWS (7,784 total active PWS), with 53 CWS logging recent health-based SDWA violations (including Monroe County's Jan 2025 LCR treatment violation).
+- **Concrete New York lever:** Sustain dedicated multi-year WIIA capital grants at EFC and incentivize intermunicipal consolidation among tiny upstate town and village water districts.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance.
+- [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
+
+### 2.50 million upstate and rural New Yorkers (12.5%) drink from private wells outside SDWA protection
+
+- **Bodies involved:** New York State Department of Health (NYSDOH); New York State Department of Environmental Conservation (NYSDEC)
+- **Visible right now in:** Suffolk County (Long Island), Rockland County (Veolia NY)
+- **Hazards affected:** Arsenic, Nitrate (as N), PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** One in eight New Yorkers relies on a private domestic well exempt from NYSDOH public-system MCL testing — exposing rural Hudson Valley, Finger Lakes, and Eastern Long Island households to unmonitored PFAS, nitrate, and arsenic.
+- **Concrete New York lever:** Require certified water-quality testing at rural home sale statewide (expanding existing local county ordinances) and subsidize point-of-use treatment or public-main extensions near mapped NYSDEC plumes.
+- **Global benchmark contrast:** Singapore and the Netherlands connect >99.9% of households to audited public networks.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**New York Drinking Water Primacy Agency** (`state_primacy_agency`) — New York
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact New York agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact New York statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**New York State Department of Health (NYSDOH)** (`nysdoh`) — New York
+  - Owns: Holds Safe Drinking Water Act primacy over 7,784 active public water systems (2,253 community systems), enforces New York's landmark Aug 2020 state MCLs (10 ppt PFOA, 10 ppt PFOS, 1 ppb 1,4-dioxane), and oversees county health department sanitary inspections.
+  - Limit: Cannot enforce public drinking-water MCLs on private domestic wells serving 2.50 million upstate/rural New Yorkers and does not operate municipal plants or set water rates. [source](https://www.health.ny.gov/environmental/water/drinking/)
 
-**New York Local Public Water Systems** (`local_utilities`) — New York
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**New York State Department of Environmental Conservation (NYSDEC)** (`nysdec`) — New York
+  - Owns: Permits water withdrawals, protects watersheds and sole-source aquifers, and runs Superfund / environmental remediation for industrial PFAS and solvent plumes contaminating wellfields.
+  - Limit: Does not hold SDWA tap-water primacy (NYSDOH does) and cannot directly finance municipal treatment upgrades. [source](https://dec.ny.gov/environmental-protection/water)
+
+**New York State Environmental Facilities Corporation (EFC)** (`nys_efc`) — New York
+  - Owns: Administers New York's Drinking Water and Clean Water State Revolving Funds (DWSRF/CWSRF) alongside state Water Infrastructure Improvement (WIIA) grants for municipal PFAS treatment, lead-line replacement, and sewer upgrades.
+  - Limit: Even multi-billion-dollar state grant packages cover only a fraction of New York's $89.1B 20-year EPA backlog (#2 largest in the U.S.). [source](https://efc.ny.gov/)
+
+**New York State Public Service Commission (NYPSC)** (`nypsc`) — New York
+  - Owns: Regulates rates, service quality, and capital recovery for investor-owned water utilities (such as Veolia Water New York and Liberty Utilities NY).
+  - Limit: Does not regulate rates or capital budgets of municipal systems (NYC DEP, Suffolk County Water Authority, Buffalo, Monroe County) and does not set health MCLs. [source](https://dps.ny.gov/water)
+
+**New York Public Water Utilities (2,253 Community Systems)** (`local_utilities`) — New York
+  - Owns: Massive regional systems (NYC DEP 8.27M, Suffolk County Water Authority 1.10M, MCWA 525k, Buffalo 276k) plus over 2,200 village, town, and private systems operate reservoirs, wellfields, treatment plants, and distribution pipes.
+  - Limit: Aging city utilities face tens of billions in tunnel, lead-line, and sewer upgrades while small upstate systems struggle with operator capacity and financing. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NY&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**New York Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**New York Local Water Rates & EFC SRF/WIIA Financing (Annual State Grants Not Yet Cataloged)** (`ny_local_rates_and_efc`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with New York's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and municipal debt shoulder most of New York's $89.1B 20-year backlog ($4,454/resident — #2 largest total backlog in the U.S.), spanning NYC water tunnels, 383,390 lead/GRR lines, and Long Island/Hudson Valley PFAS plants. [source](https://efc.ny.gov/)

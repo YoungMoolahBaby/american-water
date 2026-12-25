@@ -1,0 +1,41 @@
+id = "alamogordo"
+name = "Alamogordo"
+utility = "City of Alamogordo Domestic Water System"
+pwsid = "NM3513319"
+population = 35301
+source_water = "Surface water (Sacramento Mountains springs/La Luz Creek) & Tularosa Basin groundwater wells"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Near the Holloman Air Force Base corridor, Alamogordo holds tap lead at 2.0 ppb (Dec 2024) with zero recent SDWA violations, but EPA UCMR 5 recorded a 7.4 ppt PFOA peak — nearly 2x EPA's 4 ppt federal MCL."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 2.0
+high = 3.0
+unit = "ppb"
+year = 2024
+basis = "EPA SDWIS LCR 90th percentile (2.0 ppb in Dec 2024; down from 3.0 ppb in 2021 and 2018)"
+note = "Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+value = 7.4
+low = 0.0
+high = 7.4
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Nov 2023; 420 records through May 2024)"
+note = "Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029) and is 3.7x Denmark's 2 ppt sum-of-4-PFAS cap."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (420 records through May 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (420 records through May 2024; all below 3.0 ppt MRL)."

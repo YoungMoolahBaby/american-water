@@ -39,11 +39,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if New York enforces a stricter or earlier state MCL."
+why_gap = "NYSDOH enacted a binding 10 ppt state PFOA MCL in August 2020, while EPA finalized a stricter 4 ppt federal MCL (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA MCL, effective 2029 (NYSDOH enforces 10 ppt now)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "NYSDOH's binding 10.0 ppt state PFOA MCL took effect Aug 2020 (and triggered active violations at Veolia NY in 2025–2026); EPA's 4.0 ppt MCL takes effect in 2029."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,11 +54,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "NYSDOH enacted a binding 10 ppt state PFOS MCL in August 2020, while EPA finalized a stricter 4 ppt federal MCL (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA MCL, effective 2029 (NYSDOH enforces 10 ppt now)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "NYSDOH's binding 10.0 ppt state PFOS MCL took effect Aug 2020; EPA's 4.0 ppt MCL takes effect in 2029."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -67,7 +69,21 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfhxs"
 name = "PFHxS (PFAS)"
 unit = "ppt"
-why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025). Some states enforce stricter state PFHxS MCLs."
+why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025); Suffolk County Water Authority hit 10.8 ppt PFHxS in UCMR 5."
+[standard.legal]
+value = 10.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfna"
+name = "PFNA (PFAS)"
+unit = "ppt"
+why_gap = "EPA finalized a 10 ppt PFNA MCL and MCLG in 2024 (reconsideration announced May 2025); both Suffolk County and Veolia NY detected PFNA above 5 ppt in UCMR 5."
 [standard.legal]
 value = 10.0
 label = "EPA MCL, effective 2029"
@@ -165,3 +181,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ny_lead_nyc_vs_netherlands"
+topic = "NYC tap lead & 383,390 buried lead lines"
+standard_ids = ["lead"]
+flagship_now = "NYC: 10.0 ppb 90th pct (Dec 2024; 11.0 ppb in 2022–2023) — 2x Dutch 5 ppb cap"
+metro_worst = "NYC: 10.0 ppb; Monroe County: 5.0 ppb (383,390 projected NY lead/GRR lines)"
+global_best = "5.0 ppb legal cap; near-zero lead service lines"
+global_place = "Netherlands"
+why_gap = "Even though NYC's Catskill/Delaware watershed is exceptionally clean at the source, legacy lead service lines and indoor plumbing push NYC's 90th-percentile tap lead to 10.0 ppb (right on EPA's 2027 10 ppb LCRI cliff and double the Dutch 5 ppb cap)."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NY7003493/JSON"
+
+[[global_benchmark]]
+id = "ny_pfas_long_island_rockland_vs_denmark"
+topic = "PFAS in Long Island & Rockland aquifers"
+standard_ids = ["pfoa", "pfos", "pfhxs", "pfna"]
+flagship_now = "NYC (Catskill/Delaware): non-detect PFAS; statewide: 2.46M New Yorkers (14.4% tested) > EPA 4 ppt"
+metro_worst = "Suffolk County: 17.4 ppt PFOS / 10.8 ppt PFHxS; Veolia NY: 14.0 ppt PFOA (4 active 2025–2026 10 ppt MCL violations)"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "While NYC's protected mountain reservoirs test non-detect, Long Island's sole-source aquifer (Suffolk County) and Rockland County (Veolia NY) still breach both EPA's 4 ppt limits and NYSDOH's 2020 10 ppt state MCLs at peak wellheads."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

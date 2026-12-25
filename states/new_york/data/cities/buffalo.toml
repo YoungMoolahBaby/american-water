@@ -1,0 +1,43 @@
+id = "buffalo"
+name = "Buffalo"
+utility = "Buffalo Water Authority"
+pwsid = "NY1400422"
+population = 276000
+source_water = "Surface water (Lake Erie / Niagara River intake — Colonel Ward Treatment Facility)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NY1400422/JSON"
+note = "Lake Erie intake tests non-detect for PFAS in EPA UCMR 5 and holds 90th-percentile tap lead at 3.0 ppb (Jun 2026) with zero recent EPA health violations, though Buffalo still carries tens of thousands of legacy lead service lines."
+
+[[reading]]
+standard = "lead"
+value = 3.0
+low = 3.0
+high = 3.0
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (3.0 ppb across Jun 2025, Dec 2025, and Jun 2026 cycles)"
+note = "Passes EPA's 15 ppb action level and Dutch 5 ppb cap via orthophosphate; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (95 records through Nov 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (95 records through Nov 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (95 records through Nov 2023; all below 3.0 ppt MRL)."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (95 records through Nov 2023; all below 4.0 ppt MRL)."

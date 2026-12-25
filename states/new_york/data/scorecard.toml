@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for New York."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://www.health.ny.gov/environmental/water/drinking/"
+note = "Four distinct state bodies split New York water oversight: NYSDOH (SDWA primacy and 2020 state 10 ppt PFOA/PFOS MCLs), NYSDEC (watershed/source pollution remediation and withdrawal permits), NYS Environmental Facilities Corporation (EFC, DWSRF/CWSRF and WIIA grant financing), and NYPSC (rates for investor-owned water utilities like Veolia NY and Liberty)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

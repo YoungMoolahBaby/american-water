@@ -1,0 +1,37 @@
+id = "rio_rancho"
+name = "Rio Rancho"
+utility = "City of Rio Rancho Water and Wastewater Services"
+pwsid = "NM3509623"
+population = 107350
+source_water = "Deep groundwater wells (Middle Rio Grande / Santa Fe Group aquifer)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NM3509623/JSON"
+note = "Rio Rancho holds tap lead at 2.0 ppb (2026) and tests non-detect for PFAS in UCMR 5, but logged a March 2026 Groundwater Rule significant-deficiency health violation in EPA SDWIS and recorded 467 ug/L natural lithium."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 1.0
+high = 2.0
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (2.0 ppb in 2026 and 2025; 1.0 ppb in 2022)"
+note = "Passes EPA and Dutch tap-lead limits; note EPA SDWIS recorded a Mar 2026 Groundwater Rule health-based treatment violation (code 0700 / 45)."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (420 records through Jul 2025; all below 4.0 ppt MRL; elevated natural lithium reached 467 ug/L)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (420 records through Jul 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (420 records through Jul 2025; all below 3.0 ppt MRL)."

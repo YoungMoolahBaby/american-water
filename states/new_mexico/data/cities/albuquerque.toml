@@ -1,0 +1,37 @@
+id = "albuquerque"
+name = "Albuquerque"
+utility = "Albuquerque Bernalillo County Water Utility Authority (ABCWUA)"
+pwsid = "NM3510701"
+population = 560326
+source_water = "Conjunctive surface water (San Juan-Chama / Rio Grande) & Santa Fe Group groundwater wells"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NM3510701/JSON"
+note = "Serving 560k residents (over a quarter of New Mexico), Albuquerque posts 0.0 ppb 90th-percentile tap lead (Dec 2024), zero recent EPA health violations, and non-detect PFAS across 1,560 EPA UCMR 5 records (with 71.4 ug/L natural lithium)."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 2.0
+unit = "ppb"
+year = 2024
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb in Dec 2024; down from 2.0 ppb in 2021 and 1.0 ppb in 2018)"
+note = "Meets EPA's 0 ppb health goal at the 90th percentile; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (1,560 records through Dec 2024; all below 4.0 ppt MRL; 71.4 ug/L unregulated lithium detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (1,560 records through Dec 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (1,560 records through Dec 2024; all below 3.0 ppt MRL)."

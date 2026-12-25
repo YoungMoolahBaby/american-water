@@ -1,0 +1,59 @@
+id = "suffolk_county"
+name = "Suffolk County (Long Island)"
+utility = "Suffolk County Water Authority (SCWA)"
+pwsid = "NY5110526"
+population = 1100000
+source_water = "Sole-source groundwater (Long Island Upper Glacial, Magothy, and Lloyd aquifers — >600 wells)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "America's largest groundwater supplier keeps tap lead very low at 1.25 ppb, but across 14,418 EPA UCMR 5 samples its sole-source Long Island wells recorded peaks of 17.4 ppt PFOS, 10.8 ppt PFHxS, 6.5 ppt PFOA, and 5.7 ppt PFNA — exceeding federal 4/10 ppt limits and NYSDOH's 10 ppt PFOS rule at peak wellheads."
+
+[[reading]]
+standard = "lead"
+value = 1.25
+low = 1.25
+high = 2.32
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (1.25 ppb in 2025–2027 cycle; 1.27 ppb in 2025; down from 2.32 ppb in 2024)"
+note = "Passes EPA and Dutch tap-lead caps; well-protected corrosion control across Long Island distribution mains."
+
+[[reading]]
+standard = "pfoa"
+value = 6.5
+low = 0.0
+high = 6.5
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Mar 2023; 14,418 total SCWA records)"
+note = "Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029) while staying under NYSDOH's 2020 10 ppt state MCL."
+
+[[reading]]
+standard = "pfos"
+value = 17.4
+low = 0.0
+high = 17.4
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Nov 2023; alongside 43.5 ppt PFHxA, 39.4 ppt PFPeA, 23.6 ppt 6:2 FTS)"
+note = "Over 4x EPA's 4.0 ppt federal PFOS MCL and exceeds NYSDOH's 10.0 ppt state MCL at peak wellhead, driving major GAC/AOP wellhead retrofits."
+
+[[reading]]
+standard = "pfhxs"
+value = 10.8
+low = 0.0
+high = 10.8
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Feb 2023)"
+note = "Exceeds EPA's 10.0 ppt federal PFHxS MCL (effective 2029)."
+
+[[reading]]
+standard = "pfna"
+value = 5.7
+low = 0.0
+high = 5.7
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Jul 2023)"
+note = "Below EPA's 10.0 ppt PFNA MCL individually, contributing to a 40.4 ppt combined sum-of-4-PFAS peak across wellheads (20x Denmark's 2 ppt cap)."

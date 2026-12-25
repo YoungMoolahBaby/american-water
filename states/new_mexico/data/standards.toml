@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "nm_health_vio_vs_singapore"
+topic = "Public system health-standard compliance"
+standard_ids = ["arsenic", "nitrate", "lead"]
+flagship_now = "Albuquerque: 0.0 ppb lead, 0 health violations; statewide: 20.7% of CWS violated health standards (#1 worst in U.S.)"
+metro_worst = "Roswell (EPA Serious Violator, 2025 GWR violations) & Rio Rancho (Mar 2026 GWR violation) + 132 rural/mutual-domestic CWS"
+global_best = "100% WHO tap compliance; unified national operator"
+global_place = "Singapore"
+why_gap = "New Mexico posts the worst public-system health violation rate in the lower 48 states (134 of 648 CWS = 20.7%, affecting 291,338 residents), driven by tiny underfunded rural and mutual-domestic groundwater systems facing naturally occurring arsenic and unaddressed sanitary deficiencies."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NM&p_systyp=CWS&p_act=Y"
+
+[[global_benchmark]]
+id = "nm_pfas_and_arid_use_vs_israel"
+topic = "PFAS plumes & arid household water demand"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Albuquerque: non-detect PFAS; NM home use: 306 L/person/day (2.0x Israel)"
+metro_worst = "Alamogordo (Holloman corridor): 7.4 ppt PFOA (exceeds EPA 4 ppt MCL & 3.7x Denmark 2 ppt cap)"
+global_best = "2.0 ppt PFAS cap (Denmark); 141–152 L/day & 87% reuse (Singapore/Israel)"
+global_place = "Israel & Denmark"
+why_gap = "Military AFFF plumes (Holloman and Cannon AFB corridors) push local systems like Alamogordo above EPA's 4 ppt PFOA limit while arid Rio Grande and Ogallala basins still average 306 L/person/day — double Israel's 152 L/day benchmark."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

@@ -324,7 +324,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for New Mexico."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://www.env.nm.gov/drinking_water/"
+note = "Four distinct state agencies split New Mexico water oversight: NMED Drinking Water Bureau (SDWA primacy and quality enforcement), the Office of the State Engineer (OSE, water rights and groundwater allocation), the New Mexico Finance Authority (NMFA, DWSRF and Water Trust Board loans/grants), and NMPRC (investor-owned utility rates)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

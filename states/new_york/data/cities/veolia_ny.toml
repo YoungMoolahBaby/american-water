@@ -1,0 +1,59 @@
+id = "veolia_ny"
+name = "Rockland County (Veolia NY)"
+utility = "Veolia Water New York"
+pwsid = "NY4303673"
+population = 270000
+source_water = "Surface water (Lake DeForest Reservoir) & Rockland County groundwater wells"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Serving 270k suburban Rockland County residents with 3.0 ppb tap lead, Veolia Water NY recorded 14.0 ppt PFOA, 6.8 ppt PFOS, 6.2 ppt PFHxS, and 5.4 ppt PFNA in EPA UCMR 5 — and logged four active state PFOA MCL violations (10.4–11.3 ppt) in EPA SDWIS through April 2026 under NYSDOH's 10 ppt rule."
+
+[[reading]]
+standard = "lead"
+value = 3.0
+low = 3.0
+high = 3.0
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (3.0 ppb across Dec 2023, Jun 2025, and Jun 2026 cycles)"
+note = "Passes EPA and Dutch tap-lead limits."
+
+[[reading]]
+standard = "pfoa"
+value = 14.0
+low = 0.0
+high = 14.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 entry-point peak (14.0 ppt, May 2023; 2,193 records) + EPA SDWIS active state MCL violations of 10.4–11.3 ppt (Oct 2025–Apr 2026, code 2806)"
+note = "3.5x EPA's 4.0 ppt federal PFOA MCL and actively breaching NYSDOH's binding 10.0 ppt state PFOA MCL across four compliance quarters into April 2026."
+
+[[reading]]
+standard = "pfos"
+value = 6.8
+low = 0.0
+high = 6.8
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (May 2023; alongside 12.0 ppt 6:2 FTS and 10.0 ppt PFPeA)"
+note = "Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029) while staying under NYSDOH's 10 ppt state MCL."
+
+[[reading]]
+standard = "pfhxs"
+value = 6.2
+low = 0.0
+high = 6.2
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (May 2023)"
+note = "Below EPA's 10.0 ppt PFHxS MCL, contributing to a 32.4 ppt combined sum-of-4-PFAS peak (16x Denmark's 2 ppt cap)."
+
+[[reading]]
+standard = "pfna"
+value = 5.4
+low = 0.0
+high = 5.4
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Dec 2023)"
+note = "Below EPA's 10.0 ppt PFNA MCL individually, adding to multi-compound PFAS exposure."

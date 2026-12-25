@@ -1,0 +1,43 @@
+id = "new_york_city"
+name = "New York City"
+utility = "NYC Department of Environmental Protection (NYC DEP)"
+pwsid = "NY7003493"
+population = 8271000
+source_water = "Protected upstate surface reservoirs (Catskill/Delaware unfiltered watershed & Croton Filtration Plant)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NY7003493/JSON"
+note = "Serving 8.27 million residents from protected mountain watersheds that test non-detect for PFAS across 480 UCMR 5 records, NYC's primary tap-water risk is legacy lead plumbing: 90th-percentile tap lead sits at 10.0 ppb (Dec 2024; 11.0 ppb in 2022–2023) — 2x the Dutch 5 ppb cap and right on EPA's upcoming 2027 10 ppb LCRI action level."
+
+[[reading]]
+standard = "lead"
+value = 10.0
+low = 10.0
+high = 11.0
+unit = "ppb"
+year = 2024
+basis = "EPA SDWIS LCR 90th percentile (10.0 ppb in Dec 2024; 11.0 ppb in Dec 2023 and Dec 2022)"
+note = "Passes EPA's current 15 ppb action level, but sits right at EPA's Nov 2027 10 ppb LCRI threshold and doubles the Netherlands' 5 ppb legal cap due to legacy lead service lines."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (480 records through Jan 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (480 records through Jan 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (480 records through Jan 2025; all below 3.0 ppt MRL)."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (480 records through Jan 2025; all below 4.0 ppt MRL)."
