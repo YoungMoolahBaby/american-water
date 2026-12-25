@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 4 behind, 5 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 5 behind, 4 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -34,7 +34,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | Washington | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| State and regional bodies that share responsibility for water | no number | 1 agency (2007) | 1 agency (2025) | n/a | n/a | 1 agency | **not measured** |
+| State and regional bodies that share responsibility for water | 4 agencies (2026) | 1 agency (2007) | 1 agency (2025) | n/a | n/a | 1 agency | **behind** by 3 agencies |
 | Separate public water systems | 4,753 systems (2026) | 56 systems (2021) | 1 system (2025) | 10 systems (2024) | 2,300 systems (2025) | none yet | no target yet |
 | Drinking water and wastewater work needed over 20 years | $34.9 bn (2022) | n/a | n/a | n/a | n/a | none yet | no target yet |
 
@@ -101,7 +101,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **State and regional bodies that share responsibility for water** (`state_agencies`)
   - Count distinct state agencies and regional authorities splitting water quality, allocation, and financing.
   - Target: Singapore's PUB runs the full water loop under one statutory agency.
-  - Washington: Not yet researched for Washington.
+  - Washington: 4, confidence high. Four distinct state bodies split Washington water oversight: WA DOH Office of Drinking Water (SDWA primacy, PFAS State Action Levels, and DWSRF technical review), WA Department of Ecology (water rights, Clean Water SRF, and MTCA PFAS plume cleanups), WA Public Works Board / Commerce (infrastructure loan underwriting), and WUTC (investor-owned water utility rates). [source](https://doh.wa.gov/community-and-environment/drinking-water)
   - Israel: 1, confidence medium. Single Israel Water Authority since 2007. [source](https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf)
   - Singapore: 1, confidence high. PUB runs catchments, treatment, taps, sewers, recycling, and desalination. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 

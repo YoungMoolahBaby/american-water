@@ -1,0 +1,41 @@
+id = "spokane"
+name = "Spokane"
+utility = "City of Spokane Water Department"
+pwsid = "WA5383100"
+population = 346138
+source_water = "Sole-source groundwater (Spokane Valley-Rathdrum Prairie Aquifer)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Drawing from the sole-source Spokane Valley-Rathdrum Prairie Aquifer, Spokane holds tap lead at 2.0 ppb (Dec 2024) with zero recent EPA health violations, but EPA UCMR 5 recorded 6.1 ppt PFOS (Feb 2024) — exceeding EPA's 4 ppt federal MCL."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 1.4
+high = 2.0
+unit = "ppb"
+year = 2024
+basis = "EPA SDWIS LCR 90th percentile (2.0 ppb in Dec 2024; 1.7 ppb in 2021; 1.4 ppb in 2018)"
+note = "Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (360 records through Jan 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+value = 6.1
+low = 0.0
+high = 6.1
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Feb 2024; 360 records through Jan 2025, alongside 3.9 ppt PFBS and 3.5 ppt PFHxA)"
+note = "Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029) and is 3.0x Denmark's 2 ppt sum-of-4-PFAS cap."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (360 records through Jan 2025; all below 3.0 ppt MRL)."

@@ -1,0 +1,49 @@
+id = "vancouver"
+name = "Vancouver, WA"
+utility = "City of Vancouver Water Utility"
+pwsid = "WA5391200"
+population = 373047
+source_water = "Municipal groundwater wells (Columbia River valley Troutdale & alluvial aquifers — 9 water stations)"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Holding tap lead at 2.2 ppb (2023) with zero recent SDWA health violations, Vancouver recorded Washington's sharpest major-city PFAS peaks in EPA UCMR 5: 18.6 ppt PFOS, 11.5 ppt PFOA, and 6.6 ppt PFHxS — exceeding BOTH EPA's 4 ppt MCLs and WA DOH's 10/15 ppt State Action Levels."
+
+[[reading]]
+standard = "lead"
+value = 2.2
+low = 1.6
+high = 2.2
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (2.2 ppb in Dec 2023; 1.7 ppb in 2020; 1.6 ppb in 2017)"
+note = "Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+value = 11.5
+low = 0.0
+high = 11.5
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Nov 2023; 600 records)"
+note = "Nearly 3x EPA's 4.0 ppt federal PFOA MCL and breaches WA DOH's 10 ppt State Action Level, driving major municipal PFAS filtration construction."
+
+[[reading]]
+standard = "pfos"
+value = 18.6
+low = 0.0
+high = 18.6
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Nov 2023; alongside 7.6 ppt PFBS, 7.4 ppt PFPeA, 7.3 ppt PFHxA)"
+note = "4.6x EPA's 4.0 ppt federal PFOS MCL and breaches WA DOH's 15 ppt State Action Level (combined sum-of-4-PFAS peak 36.7 ppt = 18.3x Denmark's 2 ppt cap)."
+
+[[reading]]
+standard = "pfhxs"
+value = 6.6
+low = 0.0
+high = 6.6
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (May 2023)"
+note = "Below EPA's 10.0 ppt PFHxS MCL, contributing to elevated multi-compound PFAS exposure across Southwest Washington."

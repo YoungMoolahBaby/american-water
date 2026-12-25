@@ -1,0 +1,37 @@
+id = "springfield"
+name = "Springfield"
+utility = "Springfield Water and Sewer Commission"
+pwsid = "MA1281000"
+population = 169170
+source_water = "Surface water (Cobble Mountain & Borden Brook Reservoirs — West Parish Filters)"
+year = 2026
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/MA1281000/IS_HEALTH_BASED_IND/Y/JSON"
+note = "While testing non-detect for PFAS in UCMR 5 and holding tap lead at 3.5 ppb (Dec 2024), Springfield is flagged as an EPA Serious Violator after posting three consecutive Haloacetic Acids (HAA5) MCL violations in Oct 2025, Jan 2026, and Apr 2026 while constructing a new West Parish filtration plant."
+
+[[reading]]
+standard = "lead"
+value = 3.5
+low = 0.0
+high = 3.5
+unit = "ppb"
+year = 2024
+basis = "EPA SDWIS LCR 90th percentile (3.5 ppb in Dec 2024; 0.0 ppb in Sep 2024 and 2021)"
+note = "Passes EPA and Dutch tap-lead limits, but EPA ECHO flags Springfield as a Serious Violator due to three consecutive HAA5 MCL violations (code 2456 / 02) from Oct 2025 through Apr 2026."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (120 records through Nov 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (120 records through Nov 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (120 records through Nov 2023; all below 3.0 ppt MRL)."

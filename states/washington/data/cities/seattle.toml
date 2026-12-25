@@ -1,0 +1,37 @@
+id = "seattle"
+name = "Seattle"
+utility = "Seattle Public Utilities (SPU)"
+pwsid = "WA5377050"
+population = 1161961
+source_water = "Protected Cascade mountain surface watersheds (Cedar River & South Fork Tolt River — ozone/UV/filtration)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WA5377050/JSON"
+note = "Protected mountain watersheds plus modern treatment keep Seattle non-detect for PFAS across 240 UCMR 5 records, zero recent EPA health violations, and 90th-percentile tap lead low at 1.6 ppb (Dec 2025, down from 3.5 ppb in 2023–2024)."
+
+[[reading]]
+standard = "lead"
+value = 1.6
+low = 1.6
+high = 3.5
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (1.6 ppb in Dec 2025; down from 3.5 ppb in 2024 and 2023)"
+note = "Well below EPA's 15 ppb action level and Dutch 5 ppb cap; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (240 records through Dec 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (240 records through Dec 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (240 records through Dec 2023; all below 3.0 ppt MRL)."

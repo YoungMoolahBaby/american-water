@@ -1,0 +1,37 @@
+id = "boston"
+name = "Boston (BWSC / MWRA)"
+utility = "Boston Water and Sewer Commission (MWRA Wholesale)"
+pwsid = "MA3035000"
+population = 675647
+source_water = "Protected upstate surface reservoirs (MWRA Quabbin & Wachusett Reservoirs — ozone/UV/chloramine)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MA3035000/JSON"
+note = "Protected MWRA reservoirs keep Boston completely non-detect for PFAS across 120 UCMR 5 records, yet legacy lead service lines drove a Dec 2025 EPA Lead Action Level breach at 22.5 ppb before rebounding to 5.8 ppb in Jun 2026 (still exceeding the Dutch 5 ppb cap)."
+
+[[reading]]
+standard = "lead"
+value = 5.8
+low = 5.8
+high = 22.5
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (5.8 ppb in Jun 2026; spiked to 22.5 ppb in Dec 2025 — breaching EPA's 15 ppb action level; 7.96 ppb in Dec 2024)"
+note = "Rebounded below EPA's 15 ppb limit in Jun 2026 after breaching it in Dec 2025, yet still exceeds the Netherlands' 5.0 ppb legal cap due to remaining lead service lines."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (120 records through Oct 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (120 records through Oct 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (120 records through Oct 2024; all below 3.0 ppt MRL)."

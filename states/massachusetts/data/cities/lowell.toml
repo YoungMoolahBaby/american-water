@@ -1,0 +1,41 @@
+id = "lowell"
+name = "Lowell"
+utility = "Lowell Regional Water Utility"
+pwsid = "MA3160000"
+population = 120418
+source_water = "Surface water (Merrimack River)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Drawing from the Merrimack River downstream of southern New Hampshire industrial corridors, Lowell holds tap lead at 0.0 ppb (Dec 2025) with zero recent SDWA health violations, but EPA UCMR 5 detected 4.6 ppt PFOA — passing MassDEP's 20 ppt PFAS6 rule while exceeding EPA's 4 ppt federal MCL."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 1.1
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb in Dec 2025 and 2023; 1.1 ppb in 2024)"
+note = "Meets EPA's 0 ppb health goal at the 90th percentile; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+value = 4.6
+low = 0.0
+high = 4.6
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Sep 2023; alongside 4.0 ppt PFHxA and 3.9 ppt PFPeA)"
+note = "Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029) and is 2.3x Denmark's 2 ppt sum-of-4-PFAS cap, while staying below MassDEP's 20 ppt PFAS6 MCL."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (120 records through Dec 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (120 records through Dec 2023; all below 3.0 ppt MRL)."

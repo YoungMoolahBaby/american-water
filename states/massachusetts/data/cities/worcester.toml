@@ -1,0 +1,37 @@
+id = "worcester"
+name = "Worcester"
+utility = "City of Worcester DPW&P — Water Supply Division"
+pwsid = "MA2348000"
+population = 206518
+source_water = "Protected surface reservoirs (10-reservoir upland system — Holden Filtration Plant)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MA2348000/JSON"
+note = "New England's second-largest city holds 90th-percentile tap lead low at 2.0 ppb (Dec 2024) with zero recent EPA health violations and non-detect regulated PFAS across 116 UCMR 5 records (only 3.2 ppt PFPeA)."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 2.0
+high = 3.0
+unit = "ppb"
+year = 2024
+basis = "EPA SDWIS LCR 90th percentile (2.0 ppb in Dec 2024; down from 3.0 ppb in 2021; 2.0 ppb in 2018)"
+note = "Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (116 records through Apr 2024; all below 4.0 ppt MRL; only 3.2 ppt unregulated PFPeA detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (116 records through Apr 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (116 records through Apr 2024; all below 3.0 ppt MRL)."

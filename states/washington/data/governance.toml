@@ -1,29 +1,51 @@
 # Washington water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Washington's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "wa_doh_odw"
 jurisdiction = "washington"
-name = "Washington Drinking Water Primacy Agency"
+name = "Washington State Department of Health (WA DOH — Office of Drinking Water)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Washington agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Washington statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds Safe Drinking Water Act primacy over 4,753 active public water systems (2,373 community systems), enforces WAC 246-290 PFAS State Action Levels (10 ppt PFOA, 15 ppt PFOS, 9 ppt PFNA), and ranks DWSRF drinking-water grants/loans."
+cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 1.02 million Washingtonians and does not regulate upstream soil/groundwater contamination cleanups."
+source = "https://doh.wa.gov/community-and-environment/drinking-water"
+
+[[body]]
+id = "wa_ecology"
+jurisdiction = "washington"
+name = "Washington State Department of Ecology"
+role = "regulator"
+owns = "Administers water rights, watershed instream flows, Clean Water SRF wastewater loans, and Model Toxics Control Act (MTCA) cleanups of industrial and military AFFF PFAS groundwater plumes."
+cannot_do = "Does not hold SDWA tap-water primacy (WA DOH does) and does not operate municipal drinking-water plants."
+source = "https://ecology.wa.gov/water-shorelines"
+
+[[body]]
+id = "wa_pwb"
+jurisdiction = "washington"
+name = "Washington Public Works Board & Department of Commerce"
+role = "funder"
+owns = "Co-administers low-interest municipal water/sewer construction loans and Public Works Assistance Account infrastructure financing alongside DOH and Ecology."
+cannot_do = "Provides largely repayable debt against Washington's $34.9B ($4,362/person) 20-year water and wastewater backlog."
+source = "https://www.commerce.wa.gov/building-infrastructure/pwb/"
+
+[[body]]
+id = "wa_utc"
+jurisdiction = "washington"
+name = "Washington Utilities and Transportation Commission (WUTC)"
+role = "regulator"
+owns = "Regulates rates, service rules, and capital recovery for investor-owned water companies operating in Washington."
+cannot_do = "Does not regulate rates of municipal utilities or Public Utility Districts (Seattle, Tacoma, Vancouver, Spokane, Clark PUD) and does not set drinking-water health standards."
+source = "https://www.utc.wa.gov/regulated-industries/utilities/water"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "washington"
-name = "Washington Local Public Water Systems"
+name = "Washington Public Water Utilities & PUDs (2,373 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Large municipal systems (Seattle 1.16M, Tacoma 446k, Vancouver 373k, Spokane 346k), Public Utility Districts (Clark PUD 154k), and over 2,300 smaller water associations pump aquifers, protect watersheds, and run treatment plants."
+cannot_do = "Hundreds of tiny rural Group A systems lack capital scale, while urban groundwater cities cannot stop legacy military/industrial AFFF PFAS plumes without Ecology MTCA enforcement."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=WA&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +104,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Washington Local Water Rates & Municipal Bonds (Placeholder)"
+id = "wa_local_rates_and_dwsrf"
+name = "Washington Utility Rates, DOH DWSRF & Public Works Board Loans (Annual State Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Washington's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers and repayable DWSRF/PWB debt carry most of Washington's $34.9B 20-year backlog ($4,362/resident), spanning seismic upgrades, Puget Sound nutrient/CSO controls, and PFAS wellhead filtration."
+source = "https://doh.wa.gov/community-and-environment/drinking-water/water-system-assistance/drinking-water-state-revolving-fund-dwsrf"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Washington statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "wa_pfas_groundwater_sal_to_mcl"
+title = "2.20 million Washingtonians (24.9% tested) exceed EPA's 4 ppt PFAS MCLs across urban & sole-source aquifers"
+bodies = ["wa_doh_odw", "wa_ecology", "local_utilities"]
+metrics = ["pfas", "meets_standards"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["vancouver", "clark_pud", "spokane", "tacoma"]
+what_drops = "While Seattle's Cascade reservoirs test non-detect, EPA UCMR 5 found 35 of 248 tested WA utilities over EPA's 4 ppt limits: Vancouver hit 18.6 ppt PFOS / 11.5 ppt PFOA (exceeding WA DOH's own 10/15 ppt State Action Levels), Clark PUD hit 8.4 ppt PFOS / 8.0 ppt PFOA, and Spokane hit 6.1 ppt PFOS."
+state_lever = "Update WAC 246-290 State Action Levels into binding 4 ppt MCLs, direct DWSRF Emerging Contaminants grants to GAC/IX wellhead builds, and enforce Ecology MTCA polluter-pays cleanups at military/industrial AFFF sites."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater utilities backed by national aquifer mapping."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "wa_2373_fragmented_cws_and_35b_backlog"
+title = "2,373 separate community water systems (#2 most fragmented in U.S.) split a $34.9B ($4,362/person) backlog"
+bodies = ["wa_doh_odw", "wa_pwb", "wa_utc", "local_utilities"]
+metrics = ["water_systems", "funding_need", "meets_standards"]
+standards = ["arsenic", "nitrate", "pfoa", "pfos"]
+fixes = ["gac_filtration", "anion_ion_exchange"]
+cities = ["seattle", "tacoma", "spokane"]
+what_drops = "Washington has 4,753 active public water systems (2,373 community systems — nearly as many as California with one-fifth the population), straining operator coverage across tiny rural systems (23 EPA Serious Violators) alongside $16.3B in drinking-water and $18.6B in clean-water capital needs."
+state_lever = "Tie WA DOH Satellite Management Agency (SMA) policies and DWSRF principal forgiveness to permanent consolidation of distressed small systems into county PUDs and regional municipal hubs."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance."
+source = "https://data.epa.gov/efservice/WATER_SYSTEM/STATE_CODE/WA/PWS_ACTIVITY_CODE/A/COUNT/JSON"
+
+[[seam]]
+id = "wa_389l_home_use_and_snowpack"
+title = "389 L/person/day statewide home use (4.0x Denmark) pressures snowpack-fed basins and Eastern WA aquifers"
+bodies = ["wa_ecology", "local_utilities"]
+metrics = ["home_use"]
+standards = ["nitrate"]
+fixes = ["source_protection"]
+cities = ["spokane", "vancouver", "clark_pud"]
+what_drops = "Despite Seattle's strong urban conservation, statewide public-supply domestic deliveries average 102.7 GPCD (389 L/day) driven by high summer irrigation in Eastern and Southwest Washington as Cascade snowpack declines."
+state_lever = "Expand Ecology seasonal conservation rate incentives, turf-replacement rebates, and reclaimed-water irrigation in fast-growing Eastern and Southwest Washington corridors."
+benchmark_contrast = "Denmark holds home water use to 97 L/person/day and water loss to 6.9% through universal volumetric pricing."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[seam]]
+id = "wa_private_wells_102m_yakima_nitrate"
+title = "1.02 million Washingtonians (12.8%) drink from private domestic wells outside SDWA protection"
+bodies = ["wa_doh_odw", "wa_ecology"]
+metrics = ["private_well_people"]
+standards = ["nitrate", "arsenic", "pfoa", "pfos"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["spokane", "clark_pud"]
+what_drops = "Over one million rural Washington residents rely on private wells outside SDWA testing — including severe chronic dairy/farm nitrate contamination in the Lower Yakima Valley and military AFFF PFAS plumes around Whidbey Island and Fairchild AFB."
+state_lever = "Mandate certified nitrate, arsenic, and PFAS testing at rural property sale and expand state-funded point-of-use RO and public-water main extensions in designated Groundwater Management Areas."
+benchmark_contrast = "Singapore and the Netherlands connect >99.9% of households to continuously audited public networks."
+source = "https://doi.org/10.5066/F7TB15V5"

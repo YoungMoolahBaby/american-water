@@ -1,0 +1,41 @@
+id = "cambridge"
+name = "Cambridge"
+utility = "Cambridge Water Department"
+pwsid = "MA3049000"
+population = 118214
+source_water = "Surface water (Hobbs Brook, Stony Brook & Fresh Pond Reservoirs — Walter J. Sullivan GAC Plant)"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Operating its own reservoir supply outside MWRA, Cambridge recorded 8.0 ppb 90th-percentile tap lead (Dec 2023 — 1.6x the Dutch 5 ppb cap) and a 4.8 ppt PFOA peak in Dec 2023 EPA UCMR 5 sampling despite upgraded GAC filtration."
+
+[[reading]]
+standard = "lead"
+value = 8.0
+low = 4.0
+high = 8.0
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (8.0 ppb in Dec 2023; up from 4.0 ppb in 2020; 7.0 ppb in 2017)"
+note = "Passes EPA's 15 ppb action level, but reaches 1.6x the Netherlands' 5.0 ppb legal cap."
+
+[[reading]]
+standard = "pfoa"
+value = 4.8
+low = 0.0
+high = 4.8
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Dec 2023; 120 records through Jun 2024, alongside 3.6 ppt PFPeA and 3.1 ppt PFHxA)"
+note = "Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029) and is 2.4x Denmark's 2 ppt sum-of-4-PFAS cap, while passing MassDEP's 20 ppt PFAS6 MCL."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (120 records through Jun 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (120 records through Jun 2024; all below 3.0 ppt MRL)."

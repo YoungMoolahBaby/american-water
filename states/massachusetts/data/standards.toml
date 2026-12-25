@@ -39,11 +39,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if Massachusetts enforces a stricter or earlier state MCL."
+why_gap = "MassDEP enacted a binding 20 ppt PFAS6 (sum of 6 PFAS) MCL in October 2020, while EPA finalized a stricter 4 ppt individual PFOA MCL (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA MCL, effective 2029 (MassDEP enforces 20 ppt PFAS6 now)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "MassDEP enforces a binding 20 ppt sum-of-6 PFAS MCL (PFOA+PFOS+PFHxS+PFNA+PFHpA+PFDA) ahead of EPA's 4.0 ppt individual PFOA/PFOS limits."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,11 +54,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "MassDEP enforces a binding 20 ppt PFAS6 combined MCL, while EPA finalized a stricter 4 ppt individual PFOS MCL (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA MCL, effective 2029 (MassDEP enforces 20 ppt PFAS6 now)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "MassDEP enforces a binding 20 ppt sum-of-6 PFAS MCL ahead of EPA's 4.0 ppt individual PFOS MCL."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -165,3 +167,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ma_lead_boston_cambridge_vs_netherlands"
+topic = "Legacy tap lead in Boston & Cambridge despite clean MWRA source"
+standard_ids = ["lead"]
+flagship_now = "Boston: 5.8 ppb (Jun 2026) after Dec 2025 22.5 ppb EPA Action Level breach; Cambridge: 8.0 ppb"
+metro_worst = "Cambridge: 8.0 ppb (2023); Boston peaked at 22.5 ppb (Dec 2025) with 51,506 MA lead/GRR lines"
+global_best = "5.0 ppb legal cap; near-zero lead service lines"
+global_place = "Netherlands"
+why_gap = "MWRA's protected Quabbin/Wachusett reservoirs arrive pristine, yet legacy lead pipes pushed Boston to 22.5 ppb in Dec 2025 (and 5.8 ppb in Jun 2026) and Cambridge to 8.0 ppb — both failing the Netherlands' 5 ppb cap."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MA3035000/JSON"
+
+[[global_benchmark]]
+id = "ma_pfas6_to_4ppt_vs_denmark"
+topic = "PFAS jump from MassDEP's 20 ppt PFAS6 rule to EPA's 4 ppt limits"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Boston (MWRA): non-detect PFAS; statewide: 2.21M MA residents (31.0% tested across 106 utilities) > EPA 4 ppt"
+metro_worst = "Cambridge: 4.8 ppt PFOA; Lowell: 4.6 ppt PFOA; 106 non-MWRA utilities exceed EPA 4 ppt while passing MA 20 ppt"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Massachusetts pioneered a 20 ppt PFAS6 MCL in 2020, yet 106 mostly local-groundwater and river utilities (31% of tested population) still sit above EPA's 4 ppt PFOA/PFOS limits and Denmark's 2 ppt sum-of-4-PFAS standard."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

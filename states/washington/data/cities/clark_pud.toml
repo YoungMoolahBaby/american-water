@@ -1,0 +1,49 @@
+id = "clark_pud"
+name = "Clark County (Clark Public Utilities)"
+utility = "Clark Public Utilities"
+pwsid = "WA5313333"
+population = 153526
+source_water = "Municipal groundwater wells (Clark County Troutdale & Columbia River aquifers)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Serving 154k suburban Clark County residents with 1.8 ppb tap lead (Dec 2025) and zero recent EPA health violations, Clark Public Utilities recorded 8.4 ppt PFOS, 8.0 ppt PFOA, and 5.3 ppt PFHxS in EPA UCMR 5 — more than double EPA's 4 ppt federal limits."
+
+[[reading]]
+standard = "lead"
+value = 1.8
+low = 1.8
+high = 3.7
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (1.8 ppb in Dec 2025; 2.0 ppb in 2022; 3.7 ppb in 2019)"
+note = "Passes EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+value = 8.0
+low = 0.0
+high = 8.0
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Mar 2023; 600 records through Sep 2023)"
+note = "2x EPA's 4.0 ppt federal PFOA MCL (effective 2029) while staying under WA DOH's 10 ppt State Action Level."
+
+[[reading]]
+standard = "pfos"
+value = 8.4
+low = 0.0
+high = 8.4
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Mar 2023; alongside 4.1 ppt PFBS and 3.3 ppt PFHxA)"
+note = "More than 2x EPA's 4.0 ppt federal PFOS MCL and drives a 21.7 ppt combined sum-of-4-PFAS peak (10.8x Denmark's 2 ppt cap)."
+
+[[reading]]
+standard = "pfhxs"
+value = 5.3
+low = 0.0
+high = 5.3
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Mar 2023)"
+note = "Below EPA's 10.0 ppt PFHxS MCL, adding to multi-compound PFAS exposure across Clark County."

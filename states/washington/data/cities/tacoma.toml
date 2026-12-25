@@ -1,0 +1,41 @@
+id = "tacoma"
+name = "Tacoma"
+utility = "Tacoma Water"
+pwsid = "WA5386800"
+population = 446245
+source_water = "Surface water (Green River Filtration Facility) & South Tacoma groundwater wells"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Tacoma holds 90th-percentile tap lead at 0.0 ppb (Dec 2025) with zero recent EPA health violations, while EPA UCMR 5 detected 5.1 ppt PFHxS (Apr 2025) in blended groundwater — below EPA's 10 ppt MCL yet above Denmark's 2 ppt sum-of-4-PFAS cap."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 1.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb in Dec 2025; down from 1.0 ppb in 2022 and 2019)"
+note = "Meets EPA's 0 ppb health goal at the 90th percentile; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (240 records through Oct 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (240 records through Oct 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+value = 5.1
+low = 0.0
+high = 5.1
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Apr 2025; alongside 3.3 ppt PFBS)"
+note = "Below EPA's 10.0 ppt PFHxS MCL, but 2.5x Denmark's 2 ppt sum-of-4-PFAS legal limit."

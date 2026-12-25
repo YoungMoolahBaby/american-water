@@ -39,11 +39,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if Washington enforces a stricter or earlier state MCL."
+why_gap = "WA DOH enacted a 10 ppt State Action Level (SAL) under WAC 246-290, while EPA finalized a stricter 4 ppt federal MCL (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA MCL, effective 2029 (WA DOH SAL: 10 ppt)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "WA DOH enforces a 10 ppt State Action Level for public notification and monitoring ahead of EPA's 4.0 ppt federal MCL (2029)."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,11 +54,12 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "WA DOH enacted a 15 ppt State Action Level (SAL) under WAC 246-290, while EPA finalized a stricter 4 ppt federal MCL (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
+label = "EPA MCL, effective 2029 (WA DOH SAL: 15 ppt)"
 source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+note = "WA DOH enforces a 15 ppt State Action Level for public notification and monitoring ahead of EPA's 4.0 ppt federal MCL (2029)."
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -165,3 +167,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "wa_pfas_groundwater_vs_denmark"
+topic = "PFAS in groundwater hubs vs. Cascade snowmelt"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Seattle (Cascade snowmelt): non-detect PFAS; statewide: 2.20M WA residents (24.9% tested) > EPA 4 ppt"
+metro_worst = "Vancouver: 18.6 ppt PFOS / 11.5 ppt PFOA (exceeds WA DOH SALs); Clark PUD: 8.4/8.0 ppt; Spokane: 6.1 ppt PFOS"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Seattle's protected Cedar/Tolt mountain reservoirs test non-detect, yet urban and sole-source groundwater cities (Vancouver, Clark PUD, Spokane) reach up to 18x Denmark's 2 ppt sum-of-4-PFAS cap."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "wa_use_and_fragmentation_vs_netherlands"
+topic = "389 L/day home use & 2,373 separate community systems"
+standard_ids = ["lead", "nitrate"]
+flagship_now = "Seattle: 1.6 ppb lead, 0 health violations; WA home use: 389 L/day (4.0x Denmark); $34.9B backlog"
+metro_worst = "2,373 separate CWS (4,753 total PWS), 1.02M on private wells & $4,362/person 20-year backlog"
+global_best = "97–123 L/day home use; 10 consolidated regional public utilities"
+global_place = "Netherlands & Denmark"
+why_gap = "Major Puget Sound and Spokane utilities keep tap lead very low (0.0–2.2 ppb), yet Washington runs 2,373 fragmented community systems, averages 389 L/day domestic water use, and leaves 1.02M rural residents on unregulated private wells."
+source = "https://doi.org/10.5066/F7TB15V5"

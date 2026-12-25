@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Massachusetts's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Massachusetts bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Massachusetts bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Massachusetts | Massachusetts Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Massachusetts agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Massachusetts statutory limits). |
-| Massachusetts | Massachusetts Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Massachusetts | Massachusetts Department of Environmental Protection (MassDEP) | regulator | Holds Safe Drinking Water Act primacy over 1,849 active public water systems (529 community systems), enforces Massachusetts' 2020 binding 20 ppt PFAS6 MCL, and prioritizes DWSRF treatment and lead-replacement projects. | Cannot enforce public drinking-water MCLs on private domestic wells serving 616k rural residents and relies on local boards of health for private-well standards. |
+| Massachusetts | Massachusetts Clean Water Trust (DWSRF / CWSRF) | funder | Partners with MassDEP to issue 0%-interest PFAS remediation loans, 2% DWSRF/CWSRF loans, and principal-forgiveness grants for disadvantaged Massachusetts communities. | Provides largely repayable SRF financing rather than recurring grants sized to Massachusetts' $36.9B ($5,158/person) 20-year water and wastewater backlog. |
+| Massachusetts | Massachusetts Water Resources Authority (MWRA) | operator | Regional wholesale water and sewer authority delivering protected Quabbin and Wachusett Reservoir water (non-detect PFAS) to 53 Greater Boston member communities serving ~2.58 million residents. | Wholesales water to municipal distribution grids (like Boston Water & Sewer Commission) and cannot directly replace private household lead service lines without local/homeowner participation. |
+| Massachusetts | Massachusetts Department of Public Utilities (MA DPU) | regulator | Regulates rates, service territories, and capital cost recovery for investor-owned water utilities operating in Massachusetts. | Does not regulate rates of municipal utilities (Boston, Worcester, Springfield, Lowell, Cambridge) or MWRA and does not set drinking-water health standards. |
+| Massachusetts | Massachusetts Municipal & Local Public Water Systems (529 Community Systems) | operator | Municipal water departments (Boston BWSC 676k, Worcester 207k, Springfield 169k, Lowell 120k, Cambridge 118k) and suburban town districts run local distribution pipes, lead-line replacement, and non-MWRA treatment plants. | Non-MWRA towns tapping local glacial aquifers and the Merrimack/Charles/Concord rivers face steep standalone PFAS and disinfection-byproduct treatment costs. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Massachusetts Local Water Rates & Municipal Bonds (Placeholder) | Massachusetts Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Massachusetts's real DWSRF, CWSRF, and state grant annual capacities. |
+| Massachusetts Utility Rates, MWRA Assessments & Clean Water Trust Loans (Annual State Grants Not Yet Cataloged) | Massachusetts Municipal & Local Public Water Systems (529 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable Clean Water Trust SRF loans carry most of Massachusetts' $36.9B 20-year backlog ($5,158/resident), spanning Boston/older-city lead lines, Springfield's DBP plant upgrades, and 106 PFAS-impacted non-MWRA utilities. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 106 Massachusetts utilities (2.21M people, 31.0% tested) face the cliff from MassDEP's 20 ppt PFAS6 to EPA's 4 ppt
 
-- **Bodies involved:** Massachusetts Drinking Water Primacy Agency; Massachusetts Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Massachusetts lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Massachusetts statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Massachusetts Department of Environmental Protection (MassDEP); Massachusetts Clean Water Trust (DWSRF / CWSRF); Massachusetts Water Resources Authority (MWRA); Massachusetts Municipal & Local Public Water Systems (529 Community Systems)
+- **Visible right now in:** Cambridge, Lowell, Boston (BWSC / MWRA)
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** While MWRA's Quabbin/Wachusett reservoirs keep Boston non-detect, 106 mostly local-well and river communities — including Cambridge (4.8 ppt PFOA) and Lowell (4.6 ppt PFOA) — passed MassDEP's 2020 20 ppt PFAS6 MCL yet exceed EPA's 2024 4 ppt federal limits.
+- **Concrete Massachusetts lever:** Expand Clean Water Trust 0%-interest PFAS loans and extend MWRA regional wholesale interconnections to PFAS-impacted MetroWest and South Shore towns where bulk hookups beat standalone plants.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across all public water systems.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### Boston spiked to 22.5 ppb lead (Dec 2025) and Cambridge sits at 8.0 ppb despite clean regional source water
+
+- **Bodies involved:** Massachusetts Department of Environmental Protection (MassDEP); Massachusetts Clean Water Trust (DWSRF / CWSRF); Massachusetts Water Resources Authority (MWRA); Massachusetts Municipal & Local Public Water Systems (529 Community Systems)
+- **Visible right now in:** Boston (BWSC / MWRA), Cambridge, Worcester
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Boston's 90th-percentile tap lead breached EPA's 15 ppb federal action level at 22.5 ppb in Dec 2025 before dropping to 5.8 ppb in Jun 2026 (still failing the Dutch 5 ppb cap), while Cambridge sits at 8.0 ppb and 51,506 lead/GRR lines remain buried statewide.
+- **Concrete Massachusetts lever:** Pair MWRA's zero-interest lead-loan program and Clean Water Trust BIL LSLR funds with mandatory no-cost private-side replacement ordinances across Greater Boston and Gateway Cities.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all lead service lines across 10 consolidated regional utilities.
+- [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MA3035000/JSON)
+
+### $36.9B 20-year backlog ($5,158/resident) leaves Gateway Cities like Springfield in chronic HAA5 non-compliance
+
+- **Bodies involved:** Massachusetts Department of Environmental Protection (MassDEP); Massachusetts Clean Water Trust (DWSRF / CWSRF); Massachusetts Municipal & Local Public Water Systems (529 Community Systems)
+- **Visible right now in:** Springfield, Lowell
+- **Hazards affected:** Haloacetic Acids (HAA5), Total Trihalomethanes (TTHM)
+- **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Public water systems meeting every federal health standard; Separate public water systems
+- **What drops through the seam:** Springfield (169k residents) is flagged as an EPA Serious Violator after posting three consecutive Haloacetic Acids (HAA5) MCL violations in Oct 2025, Jan 2026, and Apr 2026 while building a new West Parish filtration plant under a $5,158/person statewide capital backlog.
+- **Concrete Massachusetts lever:** Target Clean Water Trust principal-forgiveness grants to environmental-justice Gateway Cities for advanced filtration and CSO elimination.
+- **Global benchmark contrast:** The Netherlands delivers chlorine-free water across 10 regional utilities, eliminating chlorinated disinfection byproducts (HAA5/TTHM) at the tap.
+- [source](https://data.epa.gov/efservice/VIOLATION/PWSID/MA1281000/IS_HEALTH_BASED_IND/Y/JSON)
+
+### 615,948 rural and suburban Massachusetts residents (8.6%) drink from private wells under patchwork local boards
+
+- **Bodies involved:** Massachusetts Department of Environmental Protection (MassDEP)
+- **Visible right now in:** Worcester, Springfield
+- **Hazards affected:** Arsenic, PFOA (PFAS), PFOS (PFAS), Nitrate (as N)
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** Private domestic wells in Central/Western Massachusetts and Cape Cod fall under 351 separate municipal boards of health with no uniform statewide testing mandate for bedrock arsenic, radon, or PFAS.
+- **Concrete Massachusetts lever:** Adopt a uniform statewide private-well testing requirement at property transfer and sustain MassDEP's free private-well PFAS sampling and point-of-use treatment grant program.
+- **Global benchmark contrast:** Singapore and the Netherlands connect >99.9% of households to continuously audited public networks.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**Massachusetts Drinking Water Primacy Agency** (`state_primacy_agency`) — Massachusetts
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Massachusetts agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Massachusetts statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Massachusetts Department of Environmental Protection (MassDEP)** (`massdep`) — Massachusetts
+  - Owns: Holds Safe Drinking Water Act primacy over 1,849 active public water systems (529 community systems), enforces Massachusetts' 2020 binding 20 ppt PFAS6 MCL, and prioritizes DWSRF treatment and lead-replacement projects.
+  - Limit: Cannot enforce public drinking-water MCLs on private domestic wells serving 616k rural residents and relies on local boards of health for private-well standards. [source](https://www.mass.gov/orgs/massachusetts-department-of-environmental-protection)
 
-**Massachusetts Local Public Water Systems** (`local_utilities`) — Massachusetts
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Massachusetts Clean Water Trust (DWSRF / CWSRF)** (`mass_cwt`) — Massachusetts
+  - Owns: Partners with MassDEP to issue 0%-interest PFAS remediation loans, 2% DWSRF/CWSRF loans, and principal-forgiveness grants for disadvantaged Massachusetts communities.
+  - Limit: Provides largely repayable SRF financing rather than recurring grants sized to Massachusetts' $36.9B ($5,158/person) 20-year water and wastewater backlog. [source](https://www.mass.gov/orgs/the-massachusetts-clean-water-trust)
+
+**Massachusetts Water Resources Authority (MWRA)** (`mwra`) — Massachusetts
+  - Owns: Regional wholesale water and sewer authority delivering protected Quabbin and Wachusett Reservoir water (non-detect PFAS) to 53 Greater Boston member communities serving ~2.58 million residents.
+  - Limit: Wholesales water to municipal distribution grids (like Boston Water & Sewer Commission) and cannot directly replace private household lead service lines without local/homeowner participation. [source](https://www.mwra.com/)
+
+**Massachusetts Department of Public Utilities (MA DPU)** (`ma_dpu`) — Massachusetts
+  - Owns: Regulates rates, service territories, and capital cost recovery for investor-owned water utilities operating in Massachusetts.
+  - Limit: Does not regulate rates of municipal utilities (Boston, Worcester, Springfield, Lowell, Cambridge) or MWRA and does not set drinking-water health standards. [source](https://www.mass.gov/orgs/department-of-public-utilities)
+
+**Massachusetts Municipal & Local Public Water Systems (529 Community Systems)** (`local_utilities`) — Massachusetts
+  - Owns: Municipal water departments (Boston BWSC 676k, Worcester 207k, Springfield 169k, Lowell 120k, Cambridge 118k) and suburban town districts run local distribution pipes, lead-line replacement, and non-MWRA treatment plants.
+  - Limit: Non-MWRA towns tapping local glacial aquifers and the Merrimack/Charles/Concord rivers face steep standalone PFAS and disinfection-byproduct treatment costs. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=MA&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Massachusetts Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Massachusetts Utility Rates, MWRA Assessments & Clean Water Trust Loans (Annual State Grants Not Yet Cataloged)** (`ma_local_rates_and_cwt`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Massachusetts's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable Clean Water Trust SRF loans carry most of Massachusetts' $36.9B 20-year backlog ($5,158/resident), spanning Boston/older-city lead lines, Springfield's DBP plant upgrades, and 106 PFAS-impacted non-MWRA utilities. [source](https://www.mass.gov/orgs/the-massachusetts-clean-water-trust)

@@ -7,10 +7,11 @@ short_name = "WA"
 metro_name = "Seattle Metro"
 flagship_city = "Seattle"
 flagship_city_id = "seattle"
-secondary_city_ids = []
+secondary_city_ids = ["tacoma", "vancouver", "spokane", "clark_pud"]
 climate = "mixed"
 has_wasm_sandbox = false
-utilities_label = "2,401 community utilities"
+health_agency = "Washington State Department of Health (WA DOH Office of Drinking Water)"
+utilities_label = "2,373 community utilities"
 
 [federal_triage]
 population = 8001020

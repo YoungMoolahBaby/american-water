@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Washington."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://doh.wa.gov/community-and-environment/drinking-water"
+note = "Four distinct state bodies split Washington water oversight: WA DOH Office of Drinking Water (SDWA primacy, PFAS State Action Levels, and DWSRF technical review), WA Department of Ecology (water rights, Clean Water SRF, and MTCA PFAS plume cleanups), WA Public Works Board / Commerce (infrastructure loan underwriting), and WUTC (investor-owned water utility rates)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

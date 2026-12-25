@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Washington's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Washington bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Washington bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Washington | Washington Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Washington agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Washington statutory limits). |
-| Washington | Washington Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Washington | Washington State Department of Health (WA DOH — Office of Drinking Water) | regulator | Holds Safe Drinking Water Act primacy over 4,753 active public water systems (2,373 community systems), enforces WAC 246-290 PFAS State Action Levels (10 ppt PFOA, 15 ppt PFOS, 9 ppt PFNA), and ranks DWSRF drinking-water grants/loans. | Cannot enforce SDWA limits on private domestic wells serving 1.02 million Washingtonians and does not regulate upstream soil/groundwater contamination cleanups. |
+| Washington | Washington State Department of Ecology | regulator | Administers water rights, watershed instream flows, Clean Water SRF wastewater loans, and Model Toxics Control Act (MTCA) cleanups of industrial and military AFFF PFAS groundwater plumes. | Does not hold SDWA tap-water primacy (WA DOH does) and does not operate municipal drinking-water plants. |
+| Washington | Washington Public Works Board & Department of Commerce | funder | Co-administers low-interest municipal water/sewer construction loans and Public Works Assistance Account infrastructure financing alongside DOH and Ecology. | Provides largely repayable debt against Washington's $34.9B ($4,362/person) 20-year water and wastewater backlog. |
+| Washington | Washington Utilities and Transportation Commission (WUTC) | regulator | Regulates rates, service rules, and capital recovery for investor-owned water companies operating in Washington. | Does not regulate rates of municipal utilities or Public Utility Districts (Seattle, Tacoma, Vancouver, Spokane, Clark PUD) and does not set drinking-water health standards. |
+| Washington | Washington Public Water Utilities & PUDs (2,373 Community Systems) | operator | Large municipal systems (Seattle 1.16M, Tacoma 446k, Vancouver 373k, Spokane 346k), Public Utility Districts (Clark PUD 154k), and over 2,300 smaller water associations pump aquifers, protect watersheds, and run treatment plants. | Hundreds of tiny rural Group A systems lack capital scale, while urban groundwater cities cannot stop legacy military/industrial AFFF PFAS plumes without Ecology MTCA enforcement. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Washington Local Water Rates & Municipal Bonds (Placeholder) | Washington Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Washington's real DWSRF, CWSRF, and state grant annual capacities. |
+| Washington Utility Rates, DOH DWSRF & Public Works Board Loans (Annual State Grants Not Yet Cataloged) | Washington Public Water Utilities & PUDs (2,373 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable DWSRF/PWB debt carry most of Washington's $34.9B 20-year backlog ($4,362/resident), spanning seismic upgrades, Puget Sound nutrient/CSO controls, and PFAS wellhead filtration. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 2.20 million Washingtonians (24.9% tested) exceed EPA's 4 ppt PFAS MCLs across urban & sole-source aquifers
 
-- **Bodies involved:** Washington Drinking Water Primacy Agency; Washington Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Washington lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Washington statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Washington State Department of Health (WA DOH — Office of Drinking Water); Washington State Department of Ecology; Washington Public Water Utilities & PUDs (2,373 Community Systems)
+- **Visible right now in:** Vancouver, WA, Clark County (Clark Public Utilities), Spokane, Tacoma
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** While Seattle's Cascade reservoirs test non-detect, EPA UCMR 5 found 35 of 248 tested WA utilities over EPA's 4 ppt limits: Vancouver hit 18.6 ppt PFOS / 11.5 ppt PFOA (exceeding WA DOH's own 10/15 ppt State Action Levels), Clark PUD hit 8.4 ppt PFOS / 8.0 ppt PFOA, and Spokane hit 6.1 ppt PFOS.
+- **Concrete Washington lever:** Update WAC 246-290 State Action Levels into binding 4 ppt MCLs, direct DWSRF Emerging Contaminants grants to GAC/IX wellhead builds, and enforce Ecology MTCA polluter-pays cleanups at military/industrial AFFF sites.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater utilities backed by national aquifer mapping.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 2,373 separate community water systems (#2 most fragmented in U.S.) split a $34.9B ($4,362/person) backlog
+
+- **Bodies involved:** Washington State Department of Health (WA DOH — Office of Drinking Water); Washington Public Works Board & Department of Commerce; Washington Utilities and Transportation Commission (WUTC); Washington Public Water Utilities & PUDs (2,373 Community Systems)
+- **Visible right now in:** Seattle, Tacoma, Spokane
+- **Hazards affected:** Arsenic, Nitrate (as N), PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** Separate public water systems; Drinking water and wastewater work needed over 20 years; Public water systems meeting every federal health standard
+- **What drops through the seam:** Washington has 4,753 active public water systems (2,373 community systems — nearly as many as California with one-fifth the population), straining operator coverage across tiny rural systems (23 EPA Serious Violators) alongside $16.3B in drinking-water and $18.6B in clean-water capital needs.
+- **Concrete Washington lever:** Tie WA DOH Satellite Management Agency (SMA) policies and DWSRF principal forgiveness to permanent consolidation of distressed small systems into county PUDs and regional municipal hubs.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance.
+- [source](https://data.epa.gov/efservice/WATER_SYSTEM/STATE_CODE/WA/PWS_ACTIVITY_CODE/A/COUNT/JSON)
+
+### 389 L/person/day statewide home use (4.0x Denmark) pressures snowpack-fed basins and Eastern WA aquifers
+
+- **Bodies involved:** Washington State Department of Ecology; Washington Public Water Utilities & PUDs (2,373 Community Systems)
+- **Visible right now in:** Spokane, Vancouver, WA, Clark County (Clark Public Utilities)
+- **Hazards affected:** Nitrate (as N)
+- **Scorecard measures:** Water used at home, per person per day
+- **What drops through the seam:** Despite Seattle's strong urban conservation, statewide public-supply domestic deliveries average 102.7 GPCD (389 L/day) driven by high summer irrigation in Eastern and Southwest Washington as Cascade snowpack declines.
+- **Concrete Washington lever:** Expand Ecology seasonal conservation rate incentives, turf-replacement rebates, and reclaimed-water irrigation in fast-growing Eastern and Southwest Washington corridors.
+- **Global benchmark contrast:** Denmark holds home water use to 97 L/person/day and water loss to 6.9% through universal volumetric pricing.
+- [source](https://doi.org/10.5066/F7TB15V5)
+
+### 1.02 million Washingtonians (12.8%) drink from private domestic wells outside SDWA protection
+
+- **Bodies involved:** Washington State Department of Health (WA DOH — Office of Drinking Water); Washington State Department of Ecology
+- **Visible right now in:** Spokane, Clark County (Clark Public Utilities)
+- **Hazards affected:** Nitrate (as N), Arsenic, PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** Over one million rural Washington residents rely on private wells outside SDWA testing — including severe chronic dairy/farm nitrate contamination in the Lower Yakima Valley and military AFFF PFAS plumes around Whidbey Island and Fairchild AFB.
+- **Concrete Washington lever:** Mandate certified nitrate, arsenic, and PFAS testing at rural property sale and expand state-funded point-of-use RO and public-water main extensions in designated Groundwater Management Areas.
+- **Global benchmark contrast:** Singapore and the Netherlands connect >99.9% of households to continuously audited public networks.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**Washington Drinking Water Primacy Agency** (`state_primacy_agency`) — Washington
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Washington agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Washington statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Washington State Department of Health (WA DOH — Office of Drinking Water)** (`wa_doh_odw`) — Washington
+  - Owns: Holds Safe Drinking Water Act primacy over 4,753 active public water systems (2,373 community systems), enforces WAC 246-290 PFAS State Action Levels (10 ppt PFOA, 15 ppt PFOS, 9 ppt PFNA), and ranks DWSRF drinking-water grants/loans.
+  - Limit: Cannot enforce SDWA limits on private domestic wells serving 1.02 million Washingtonians and does not regulate upstream soil/groundwater contamination cleanups. [source](https://doh.wa.gov/community-and-environment/drinking-water)
 
-**Washington Local Public Water Systems** (`local_utilities`) — Washington
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Washington State Department of Ecology** (`wa_ecology`) — Washington
+  - Owns: Administers water rights, watershed instream flows, Clean Water SRF wastewater loans, and Model Toxics Control Act (MTCA) cleanups of industrial and military AFFF PFAS groundwater plumes.
+  - Limit: Does not hold SDWA tap-water primacy (WA DOH does) and does not operate municipal drinking-water plants. [source](https://ecology.wa.gov/water-shorelines)
+
+**Washington Public Works Board & Department of Commerce** (`wa_pwb`) — Washington
+  - Owns: Co-administers low-interest municipal water/sewer construction loans and Public Works Assistance Account infrastructure financing alongside DOH and Ecology.
+  - Limit: Provides largely repayable debt against Washington's $34.9B ($4,362/person) 20-year water and wastewater backlog. [source](https://www.commerce.wa.gov/building-infrastructure/pwb/)
+
+**Washington Utilities and Transportation Commission (WUTC)** (`wa_utc`) — Washington
+  - Owns: Regulates rates, service rules, and capital recovery for investor-owned water companies operating in Washington.
+  - Limit: Does not regulate rates of municipal utilities or Public Utility Districts (Seattle, Tacoma, Vancouver, Spokane, Clark PUD) and does not set drinking-water health standards. [source](https://www.utc.wa.gov/regulated-industries/utilities/water)
+
+**Washington Public Water Utilities & PUDs (2,373 Community Systems)** (`local_utilities`) — Washington
+  - Owns: Large municipal systems (Seattle 1.16M, Tacoma 446k, Vancouver 373k, Spokane 346k), Public Utility Districts (Clark PUD 154k), and over 2,300 smaller water associations pump aquifers, protect watersheds, and run treatment plants.
+  - Limit: Hundreds of tiny rural Group A systems lack capital scale, while urban groundwater cities cannot stop legacy military/industrial AFFF PFAS plumes without Ecology MTCA enforcement. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=WA&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Washington Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Washington Utility Rates, DOH DWSRF & Public Works Board Loans (Annual State Grants Not Yet Cataloged)** (`wa_local_rates_and_dwsrf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Washington's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable DWSRF/PWB debt carry most of Washington's $34.9B 20-year backlog ($4,362/resident), spanning seismic upgrades, Puget Sound nutrient/CSO controls, and PFAS wellhead filtration. [source](https://doh.wa.gov/community-and-environment/drinking-water/water-system-assistance/drinking-water-state-revolving-fund-dwsrf)
