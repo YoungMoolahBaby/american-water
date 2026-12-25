@@ -1,0 +1,39 @@
+# Aberdeen, SD tap check from EPA SDWIS & UCMR 5 (2022-2026).
+
+id = "aberdeen_sd"
+name = "Aberdeen, SD"
+utility = "City of Aberdeen Water Treatment Plant"
+pwsid = "SD4600020"
+population = 27989
+source_water = "Surface water (Elm River & Willow Creek reservoirs)"
+year = 2026
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/SD4600020/IS_HEALTH_BASED_IND/Y/JSON"
+note = "Northeastern South Dakota's regional hub (28k residents). While tap lead is 3.0 ppb (June 2025) and EPA UCMR 5 PFAS was non-detect, EPA SDWIS records seven health-based Interim Enhanced Surface Water Treatment Rule (IESWTR) turbidity/filtration Treatment Technique violations from April 2022 through Feb 2026 (codes 43/44-0300-122)."
+
+[[reading]]
+standard = "lead"
+value = 3.0
+low = 3.0
+high = 3.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-06-30)"
+note = "0.003 mg/L (3.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 4.0 ppb in 2024); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023."

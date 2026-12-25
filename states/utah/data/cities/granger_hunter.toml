@@ -1,0 +1,39 @@
+# Granger-Hunter Improvement District (West Valley City) tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "granger_hunter"
+name = "West Valley City (Granger-Hunter ID)"
+utility = "Granger-Hunter Improvement District"
+pwsid = "UTAH18007"
+population = 121083
+source_water = "Purchased surface water & groundwater (Jordan Valley WCD & Salt Lake Valley wells)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/UTAH18007/JSON"
+note = "Utah's second-largest retail water system (121k residents in West Valley City). EPA SDWIS records 0 health-based violations since 2020 and 1.9 ppb 90th-percentile tap lead (2025, down from 2.3 ppb in 2022), while EPA UCMR 5 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 1.9
+low = 1.9
+high = 1.9
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.0019 mg/L (1.9 ppb) 90th-percentile tap lead in EPA SDWIS (down from 2.3 ppb in 2022); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Dec 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Dec 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Dec 2023."

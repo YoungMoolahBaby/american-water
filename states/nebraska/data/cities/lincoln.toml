@@ -1,0 +1,39 @@
+# Lincoln tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "lincoln"
+name = "Lincoln"
+utility = "Lincoln Transportation and Utilities — Lincoln Water System"
+pwsid = "NE3110926"
+population = 296000
+source_water = "Groundwater under surface influence (Platte River alluvial wellfield near Ashland)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NE3110926/JSON"
+note = "Nebraska's capital city utility (296k residents supplied via pipeline from the Platte River wellfield near Ashland). EPA SDWIS records 0 health-based violations since 2020 and 4.5 ppb 90th-percentile tap lead (2025, up from 1.8 ppb in 2022 — approaching Netherlands' 5 ppb cap), while EPA UCMR 5 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 4.5
+low = 4.5
+high = 4.5
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.0045 mg/L (4.5 ppb) 90th-percentile tap lead in EPA SDWIS (up from 1.8 ppb in 2022); meets EPA's 15 ppb Action Level and sits just under Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023."

@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for South Dakota."
+value = 2
+low = 2
+high = 2
+year = 2026
+conf = "high"
+source = "https://danr.sd.gov/OfficeOfWater/DrinkingWater/default.aspx"
+note = "Two state bodies split South Dakota water: South Dakota Dept. of Agriculture and Natural Resources (DANR — Drinking Water Program SDWA primacy, water rights & SRF technical administration) and the Board of Water and Natural Resources (BWNR — State Water Plan approvals, DWSRF/CWSRF awards & Consolidated Water Facilities grants) — alongside 512 community utilities."
 [metric.benchmarks.israel]
 value = 1
 low = 1

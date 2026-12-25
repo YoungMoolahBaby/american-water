@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "sd_brookings_rapid_city_lead_and_aberdeen_turbidity_vs_netherlands"
+topic = "Brookings (8.0 ppb) & Rapid City (6.0 ppb) tap lead over Dutch 5 ppb cap, Aberdeen's 7 IESWTR violations & 14 failing CWS"
+standard_ids = ["lead", "tthm"]
+flagship_now = "Sioux Falls (216k): 3.0 ppb lead (2024), non-detect PFAS & 0 violations; Rapid City (72k): 6.0 ppb lead (>Dutch 5 ppb)"
+metro_worst = "Brookings: 8.0 ppb lead (down from 14 ppb in 2021) + 2020 TTHM MCL; Aberdeen: 7 IESWTR turbidity violations (2022-2026); statewide: 14 health-violating CWS & 5,031 lead/GRR pipes"
+global_best = "5.0 ppb legal lead cap & 99.83% compliance across 10 consolidated regional utilities"
+global_place = "Netherlands"
+why_gap = "South Dakota's 512 small community systems (serving 935k residents) face recurring surface-water turbidity treatment challenges in smaller cities like Aberdeen and lingering legacy lead plumbing in Brookings and Rapid City."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/SD4600020/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[global_benchmark]]
+id = "sd_rapid_valley_pfas_129k_private_wells_and_3_3b_backlog_vs_denmark"
+topic = "Ellsworth/Rapid Valley PFAS plume (5.7 ppt PFOS / 5.8 ppt PFHxS), 129k private wells (13.8%) & $3,529/person backlog"
+standard_ids = ["pfos", "pfhxs", "nitrate", "arsenic"]
+flagship_now = "Sioux Falls & Aberdeen: non-detect PFAS; Rapid City: 5.6 ppt PFHxS (>Denmark 2 ppt); statewide: 11,408 residents > EPA PFAS limits"
+metro_worst = "Rapid Valley Sanitary District (11.4k, near Ellsworth AFB): 5.7 ppt PFOS & 5.8 ppt PFHxS; 128,711 South Dakotans (13.8%) on unregulated private wells; $3.3B ($3,529/person) backlog"
+global_best = "2.0 ppt legal PFAS limit, national aquifer mapping & 97 L/day home use"
+global_place = "Denmark"
+why_gap = "Military AFFF contamination near Rapid City/Ellsworth AFB drives 100% of South Dakota's municipal UCMR 5 PFAS exceedance while 129k rural/tribal residents on private wells remain outside SDWA monitoring."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

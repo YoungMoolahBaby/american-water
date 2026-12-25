@@ -23,6 +23,137 @@ Passing every federal drinking water test does not mean water meets health-based
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
 
+## Omaha (M.U.D.), Lincoln, Grand Island, North Platte & Hastings vs. global best-in-class
+
+| Dimension | Omaha (M.U.D.) now | Metro worst | Global best-in-class | Why it matters |
+|---|---|---|---|---|
+| Omaha (12.3 ppb, >2027 EPA 10 ppb LCRI cap), North Platte (7.59 ppb) & Hastings (7.5 ppb) lead spikes across 55,754 lead/GRR pipes | Omaha M.U.D. (660k): 12.3 ppb lead (2025, up from 7.59 ppb in 2022 — exceeds EPA's Nov 2027 10 ppb bar); Lincoln (296k): 4.5 ppb | Three of Nebraska's top cities breach Netherlands' 5 ppb cap (Omaha 12.3 ppb, North Platte 7.59 ppb, Hastings 7.5 ppb) amid 55,754 projected lead/GRR lines (27.6 per 1,000) | **5.0 ppb legal lead cap & near-zero buried lead service lines** (Netherlands) | Nebraska's heavy legacy lead-pipe density (23,971 lead + 31,783 GRR lines) pushes Omaha M.U.D. above EPA's 2027 10 ppb limit and puts North Platte and Hastings above Europe's 5 ppb bar. [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NE3105507/JSON) |
+| Grand Island (24.6 ppt PFHxS + 2025 Uranium MCLs), North Platte (17.0 ppt PFOS) & Hastings (2024 Nitrate MCL + 6.6 ppt PFOS) | Omaha & Lincoln: non-detect PFAS; statewide: 108,085 residents across 4 utilities > EPA PFAS limits | Grand Island (51k, EPA Serious Violator): 24.6 ppt PFHxS, 7.5 ppt PFOS & two 2025 Uranium MCL violations; North Platte: 17.0 ppt PFOS; Hastings: Apr 2024 Nitrate MCL violation & 6.6 ppt PFOS | **2.0 ppt legal PFAS limit, national aquifer protection & 97 L/day home use** (Denmark) | Intensive row-crop fertilizer leaching across the Platte and Big Blue basins drives widespread groundwater nitrate and uranium mobilization alongside AFFF/industrial PFAS plumes. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip) |
+
+## City comparison matrix
+
+`FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
+
+| Contaminant | Grand Island | Hastings, NE | Lincoln | North Platte | Omaha (M.U.D.) |
+|---|---|---|---|---|---|
+| Lead | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** |
+| Copper | — | — | — | — | — |
+| PFOA (PFAS) | — | — | — | — | — |
+| PFOS (PFAS) | **FAILS LEGAL** | **FAILS LEGAL** | — | **FAILS LEGAL** | — |
+| PFHxS (PFAS) | **FAILS LEGAL** | ok | — | ok | — |
+| Arsenic | — | — | — | — | — |
+| Nitrate (as N) | — | — | — | — | — |
+| Manganese | — | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — | — |
+| Gross Alpha Particle Activity | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | — | — | — |
+| Haloacetic Acids (HAA5) | — | — | — | — | — |
+
+## Grand Island (City of Grand Island Utilities Department, 2025)
+
+PWSID `NE3107902` · ~51,478 people · Groundwater (Platte River valley municipal wellfield). [Water quality report](https://data.epa.gov/efservice/VIOLATION/PWSID/NE3107902/IS_HEALTH_BASED_IND/Y/JSON)
+
+Central Nebraska hub (51k residents) listed as an EPA Serious Violator after recording two consecutive Combined Uranium MCL violations in Q3 and Q4 2025 (code 02/4006/340). EPA UCMR 5 also detected 24.6 ppt PFHxS (2.5x EPA's 10 ppt MCL) and 7.5 ppt PFOS (1.9x EPA's 4 ppt MCL) through Oct 2023. Tap lead is 1.98 ppb (2025).
+
+**Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1.98 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | 7.5 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2023) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 24.6 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2023) | 10 ppt | 10 ppt | **fails legal limit** |
+
+### City notes
+- **Lead**: 0.00198 mg/L (1.98 ppb) 90th-percentile tap lead in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Oct 2023 (4.8 ppt PFBS also detected).
+- **PFOS (PFAS)**: 7.5 ppt PFOS peak in EPA UCMR 5 — 1.9x EPA's 4 ppt MCL (effective 2029).
+- **PFHxS (PFAS)**: 24.6 ppt PFHxS peak in EPA UCMR 5 — 2.5x EPA's 10 ppt PFHxS MCL and MCLG (combined PFHxS+PFOS reaches 32.1 ppt, 16x Denmark's 2 ppt legal cap).
+
+## Hastings, NE (Hastings Utilities, 2026)
+
+PWSID `NE3100101` · ~24,927 people · Groundwater (High Plains / Ogallala aquifer wells with ASR nitrate-management project). [Water quality report](https://data.epa.gov/efservice/VIOLATION/PWSID/NE3100101/IS_HEALTH_BASED_IND/Y/JSON)
+
+South-central Nebraska hub (25k residents) facing a triple tap challenge: EPA SDWIS records an Apr 2024 Nitrate-Nitrite MCL violation (code 01/1038/331) and 7.5 ppb 90th-percentile tap lead (June 2026, failing Netherlands' 5 ppb cap, up from 5.99 ppb in 2025), while EPA UCMR 5 detected 6.6 ppt PFOS (>4 ppt EPA MCL) and 6.0 ppt PFHxS.
+
+**Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 7.5 ppb, 90th percentile (EPA SDWIS LCR, period ending 2026-06-30) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | 6.6 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2023) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 6 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2023) | 10 ppt | 10 ppt | passes both |
+
+### City notes
+- **Lead**: 0.0075 mg/L (7.5 ppb) 90th-percentile tap lead in EPA SDWIS (up from 5.99 ppb in 2025); meets EPA's 15 ppb Action Level but fails Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Oct 2023.
+- **PFOS (PFAS)**: 6.6 ppt PFOS peak in EPA UCMR 5 — 1.65x EPA's 4 ppt MCL (effective 2029).
+- **PFHxS (PFAS)**: 6.0 ppt PFHxS peak in EPA UCMR 5 — combined PFOS+PFHxS reaches 12.6 ppt (6.3x Denmark's 2 ppt legal cap).
+
+## Lincoln (Lincoln Transportation and Utilities — Lincoln Water System, 2025)
+
+PWSID `NE3110926` · ~296,000 people · Groundwater under surface influence (Platte River alluvial wellfield near Ashland). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NE3110926/JSON)
+
+Nebraska's capital city utility (296k residents supplied via pipeline from the Platte River wellfield near Ashland). EPA SDWIS records 0 health-based violations since 2020 and 4.5 ppb 90th-percentile tap lead (2025, up from 1.8 ppb in 2022 — approaching Netherlands' 5 ppb cap), while EPA UCMR 5 recorded non-detect regulated PFAS.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 4.5 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.0045 mg/L (4.5 ppb) 90th-percentile tap lead in EPA SDWIS (up from 1.8 ppb in 2022); meets EPA's 15 ppb Action Level and sits just under Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2023.
+
+## North Platte (City of North Platte Municipal Light & Water, 2025)
+
+PWSID `NE3111106` · ~25,000 people · Groundwater (Platte Valley & Ogallala alluvial municipal wells). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Western-central Nebraska hub (25k residents) showing dual lead and PFAS gaps: EPA SDWIS 90th-percentile tap lead hit 7.59 ppb in 2025 (failing Netherlands' 5 ppb cap, up from 5.66 ppb in 2022), while EPA UCMR 5 detected 17.0 ppt PFOS (4.25x EPA's 4 ppt MCL) and 6.5 ppt PFHxS through Dec 2023.
+
+**Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 7.59 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | 17 ppt, EPA UCMR 5 peak entry-point sample (through Dec 2023) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 6.5 ppt, EPA UCMR 5 peak entry-point sample (through Dec 2023) | 10 ppt | 10 ppt | passes both |
+
+### City notes
+- **Lead**: 0.00759 mg/L (7.59 ppb) 90th-percentile tap lead in EPA SDWIS (up from 5.66 ppb in 2022); meets EPA's 15 ppb Action Level but fails Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Dec 2023.
+- **PFOS (PFAS)**: 17.0 ppt PFOS peak in EPA UCMR 5 — 4.25x EPA's 4 ppt MCL (effective 2029).
+- **PFHxS (PFAS)**: 6.5 ppt PFHxS peak in EPA UCMR 5 — below EPA's 10 ppt MCL, but combined PFOS+PFHxS reaches 23.5 ppt (11.7x Denmark's 2 ppt legal cap).
+
+## Omaha (M.U.D.) (Metropolitan Utilities District of Omaha (M.U.D.), 2025)
+
+PWSID `NE3105507` · ~660,000 people · Surface water & alluvial groundwater (Missouri River & Platte River wellfields). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NE3105507/JSON)
+
+Nebraska's largest public utility (660k residents across the Omaha metro). While EPA UCMR 5 recorded non-detect PFAS through May 2025 and 0 SDWIS health violations since 2020, 90th-percentile tap lead jumped to 12.3 ppb in 2025 (up from 7.59 ppb in 2022 and 7.34 ppb in 2019) — exceeding EPA's Nov 2027 10 ppb LCRI Action Level and 2.5x Netherlands' 5 ppb cap.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 12.3 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.0123 mg/L (12.3 ppb) 90th-percentile tap lead in EPA SDWIS (surged from 7.59 ppb in 2022 and 7.34 ppb in 2019); below EPA's current 15 ppb Action Level but already breaches EPA's Nov 2027 10 ppb LCRI bar and 2.5x Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2025.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2025.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2025.
+
 ## Standards notes and sources
 
 **Lead** (`lead`)

@@ -1,0 +1,47 @@
+# Hastings, NE tap check from EPA SDWIS & UCMR 5 (2023-2026).
+
+id = "hastings_ne"
+name = "Hastings, NE"
+utility = "Hastings Utilities"
+pwsid = "NE3100101"
+population = 24927
+source_water = "Groundwater (High Plains / Ogallala aquifer wells with ASR nitrate-management project)"
+year = 2026
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NE3100101/IS_HEALTH_BASED_IND/Y/JSON"
+note = "South-central Nebraska hub (25k residents) facing a triple tap challenge: EPA SDWIS records an Apr 2024 Nitrate-Nitrite MCL violation (code 01/1038/331) and 7.5 ppb 90th-percentile tap lead (June 2026, failing Netherlands' 5 ppb cap, up from 5.99 ppb in 2025), while EPA UCMR 5 detected 6.6 ppt PFOS (>4 ppt EPA MCL) and 6.0 ppt PFHxS."
+
+[[reading]]
+standard = "lead"
+value = 7.5
+low = 7.5
+high = 7.5
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-06-30)"
+note = "0.0075 mg/L (7.5 ppb) 90th-percentile tap lead in EPA SDWIS (up from 5.99 ppb in 2025); meets EPA's 15 ppb Action Level but fails Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through Oct 2023."
+
+[[reading]]
+standard = "pfos"
+value = 6.6
+low = 6.6
+high = 6.6
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 peak entry-point sample (through Oct 2023)"
+note = "6.6 ppt PFOS peak in EPA UCMR 5 — 1.65x EPA's 4 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfhxs"
+value = 6.0
+low = 6.0
+high = 6.0
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 peak entry-point sample (through Oct 2023)"
+note = "6.0 ppt PFHxS peak in EPA UCMR 5 — combined PFOS+PFHxS reaches 12.6 ppt (6.3x Denmark's 2 ppt legal cap)."

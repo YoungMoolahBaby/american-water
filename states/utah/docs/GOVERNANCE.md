@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Utah's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Utah bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Utah bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Utah | Utah Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Utah agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Utah statutory limits). |
-| Utah | Utah Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Utah | Utah DEQ — Division of Drinking Water & Drinking Water Board (DDW) | regulator | Holds SDWA primacy over 1,184 active public water systems (555 community systems), oversees PFAS and lead compliance, and administers Utah's Drinking Water SRF loans and disadvantaged-community grants. | Cannot regulate water-right diversions (State Engineer does) or enforce testing on 61,378 Utahns on private domestic wells. |
+| Utah | Utah DNR — Division of Water Rights (Office of the State Engineer) | regulator | Administers surface-water and groundwater appropriation rights across the Great Salt Lake and Colorado River basins and licenses well drillers. | Does not enforce Safe Drinking Water Act health standards (DEQ/DDW does) or set retail municipal water rates. |
+| Utah | Utah DNR — Division of Water Resources (DWRe) | planner | Leads long-range Utah water planning, Great Salt Lake watershed conservation programs, turf buybacks, and secondary-water metering grants. | Does not hold direct statutory power to override local property-tax subsidies that keep retail water rates artificially low. |
+| Utah | Utah Public Service Commission (PSC) | regulator | Regulates rates and service territories for private investor-owned water utilities in Utah. | Does not regulate municipal utilities or regional Water Conservancy Districts (Salt Lake City, Jordan Valley WCD, Provo, St. George), which serve nearly all Utahns. |
+| Utah | Utah Municipal Utilities & Water Conservancy Districts (555 Community Systems) | operator | Major Wasatch Front and southern Utah utilities (Salt Lake City 384k, Granger-Hunter 121k, West Jordan 117k, Provo 116k, St. George 105k) and regional conservancy districts (JVWCD, CUWCD, WCWCD) run reservoirs, wells, and pipelines. | Heavy reliance on property-tax levies by water conservancy districts suppresses volumetric water-rate price signals, sustaining 640 L/day residential consumption. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Utah Local Water Rates & Municipal Bonds (Placeholder) | Utah Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Utah's real DWSRF, CWSRF, and state grant annual capacities. |
+| Utah Utility Rates, Water Conservancy Property Taxes & DEQ/DDW SRF (Full Annual Grants Not Yet Cataloged) | Utah Municipal Utilities & Water Conservancy Districts (555 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and water-conservancy property taxes carry Utah's $15.0B 20-year water and wastewater backlog ($4,239/resident: $5.24B drinking water + $9.73B clean water) while masking volumetric conservation incentives. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### #2 highest home water use in the U.S. (640 L/day) & property-tax subsidies starve the Great Salt Lake
 
-- **Bodies involved:** Utah Drinking Water Primacy Agency; Utah Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Utah lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Utah statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Utah DNR — Division of Water Resources (DWRe); Utah DNR — Division of Water Rights (Office of the State Engineer); Utah Municipal Utilities & Water Conservancy Districts (555 Community Systems)
+- **Visible right now in:** Salt Lake City, Provo, St. George, West Jordan
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Water used at home, per person per day; Treated wastewater that is used again; Supply that does not depend on the weather
+- **What drops through the seam:** Utah's 640 L/person/day residential use (4.5x Singapore's 141 L/day) is fueled by historically unmetered secondary lawn irrigation and conservancy-district property-tax subsidies, accelerating Great Salt Lake shrinkage (toxic dust risk) and Virgin River / Colorado River shortages.
+- **Concrete Utah lever:** Complete statewide secondary-water metering (HB 242), phase out property-tax subsidies in favor of steep tiered volumetric pricing, and scale potable/agricultural wastewater reuse and turf bans like SNWA.
+- **Global benchmark contrast:** Israel reuses 87% of treated wastewater under full-cost volumetric tariffs, and Singapore holds urban household demand to 141 L/day.
+- [source](https://water.utah.gov/)
+
+### Salt Lake City (18.2 ppt PFHxS / 7.1 ppt PFOS) drives 94% of Utah's 409k-resident PFAS exceedance
+
+- **Bodies involved:** Utah DEQ — Division of Drinking Water & Drinking Water Board (DDW); Utah Municipal Utilities & Water Conservancy Districts (555 Community Systems)
+- **Visible right now in:** Salt Lake City
+- **Hazards affected:** PFHxS (PFAS), PFOS (PFAS), PFOA (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
+- **What drops through the seam:** EPA UCMR 5 identified 4 of 129 tested Utah systems (409,152 residents, 11.7%) over 2024 EPA PFAS MCLs — overwhelmingly Salt Lake City (384k: 18.2 ppt PFHxS & 7.1 ppt PFOS), plus South Davis WD (12.0 ppt PFHxS), Park City (6.7 ppt PFOS / 4.8 ppt PFOA), and Hildale (26.0 ppt PFOS / 22.0 ppt PFHxS).
+- **Concrete Utah lever:** Deploy DEQ/DDW BIL Emerging Contaminants grants for wellhead GAC/ion-exchange treatment in Salt Lake City, Park City, and Hildale before EPA's 2029 deadline.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater systems.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### $15.0B ($4,239/person) 20-year backlog across 555 utilities & 12 health-violating rural systems
+
+- **Bodies involved:** Utah DEQ — Division of Drinking Water & Drinking Water Board (DDW); Utah Public Service Commission (PSC); Utah Municipal Utilities & Water Conservancy Districts (555 Community Systems)
+- **Visible right now in:** West Valley City (Granger-Hunter ID), West Jordan, St. George
+- **Hazards affected:** Arsenic, Nitrate (as N)
+- **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Public water systems meeting every federal health standard; Separate public water systems
+- **What drops through the seam:** Rapid growth across the Wasatch Front and St. George pushes Utah's 20-year capital need to $15.0B ($9.73B clean water + $5.24B drinking water), while 12 of 520 active CWS (41,396 residents) and 5 Serious Violators struggle with rural arsenic, nitrate, and treatment compliance.
+- **Concrete Utah lever:** Condition DWRe/DDW state infrastructure funding on regional system consolidation, full-cost rate planning, and binding per-capita conservation benchmarks.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance.
+- [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
+
+### 1,022 projected lead/GRR pipes & 61k rural Utahns on unregulated private wells
+
+- **Bodies involved:** Utah DEQ — Division of Drinking Water & Drinking Water Board (DDW); Utah DNR — Division of Water Rights (Office of the State Engineer)
+- **Visible right now in:** Provo, Salt Lake City
+- **Hazards affected:** Lead, Arsenic, Nitrate (as N)
+- **Scorecard measures:** Lead service lines still in the ground; People drinking from private wells
+- **What drops through the seam:** Utah has one of the lowest buried lead-line totals in the nation (308 lead + 714 GRR), yet Provo sits at 4.3 ppb tap lead and 61,378 rural residents on private domestic wells face naturally occurring Great Basin arsenic without SDWA monitoring.
+- **Concrete Utah lever:** Eliminate all 1,022 lead/GRR lines early using DDW BIL grants and pair State Engineer well-drilling permits with mandatory initial arsenic/nitrate testing.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap with near-zero lead lines, while Denmark maps aquifers nationally.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
 
 ## Notes and sources
 
-**Utah Drinking Water Primacy Agency** (`state_primacy_agency`) — Utah
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Utah agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Utah statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Utah DEQ — Division of Drinking Water & Drinking Water Board (DDW)** (`ut_ddw`) — Utah
+  - Owns: Holds SDWA primacy over 1,184 active public water systems (555 community systems), oversees PFAS and lead compliance, and administers Utah's Drinking Water SRF loans and disadvantaged-community grants.
+  - Limit: Cannot regulate water-right diversions (State Engineer does) or enforce testing on 61,378 Utahns on private domestic wells. [source](https://deq.utah.gov/division-drinking-water)
 
-**Utah Local Public Water Systems** (`local_utilities`) — Utah
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Utah DNR — Division of Water Rights (Office of the State Engineer)** (`ut_dwri`) — Utah
+  - Owns: Administers surface-water and groundwater appropriation rights across the Great Salt Lake and Colorado River basins and licenses well drillers.
+  - Limit: Does not enforce Safe Drinking Water Act health standards (DEQ/DDW does) or set retail municipal water rates. [source](https://waterrights.utah.gov/)
+
+**Utah DNR — Division of Water Resources (DWRe)** (`ut_dwre`) — Utah
+  - Owns: Leads long-range Utah water planning, Great Salt Lake watershed conservation programs, turf buybacks, and secondary-water metering grants.
+  - Limit: Does not hold direct statutory power to override local property-tax subsidies that keep retail water rates artificially low. [source](https://water.utah.gov/)
+
+**Utah Public Service Commission (PSC)** (`ut_psc`) — Utah
+  - Owns: Regulates rates and service territories for private investor-owned water utilities in Utah.
+  - Limit: Does not regulate municipal utilities or regional Water Conservancy Districts (Salt Lake City, Jordan Valley WCD, Provo, St. George), which serve nearly all Utahns. [source](https://psc.utah.gov/)
+
+**Utah Municipal Utilities & Water Conservancy Districts (555 Community Systems)** (`local_utilities`) — Utah
+  - Owns: Major Wasatch Front and southern Utah utilities (Salt Lake City 384k, Granger-Hunter 121k, West Jordan 117k, Provo 116k, St. George 105k) and regional conservancy districts (JVWCD, CUWCD, WCWCD) run reservoirs, wells, and pipelines.
+  - Limit: Heavy reliance on property-tax levies by water conservancy districts suppresses volumetric water-rate price signals, sustaining 640 L/day residential consumption. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=UT&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Utah Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Utah Utility Rates, Water Conservancy Property Taxes & DEQ/DDW SRF (Full Annual Grants Not Yet Cataloged)** (`ut_local_rates_property_tax_and_ddw_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Utah's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and water-conservancy property taxes carry Utah's $15.0B 20-year water and wastewater backlog ($4,239/resident: $5.24B drinking water + $9.73B clean water) while masking volumetric conservation incentives. [source](https://deq.utah.gov/drinking-water/financial-assistance)

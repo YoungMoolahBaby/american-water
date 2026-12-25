@@ -1,0 +1,47 @@
+# North Platte tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "north_platte"
+name = "North Platte"
+utility = "City of North Platte Municipal Light & Water"
+pwsid = "NE3111106"
+population = 25000
+source_water = "Groundwater (Platte Valley & Ogallala alluvial municipal wells)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Western-central Nebraska hub (25k residents) showing dual lead and PFAS gaps: EPA SDWIS 90th-percentile tap lead hit 7.59 ppb in 2025 (failing Netherlands' 5 ppb cap, up from 5.66 ppb in 2022), while EPA UCMR 5 detected 17.0 ppt PFOS (4.25x EPA's 4 ppt MCL) and 6.5 ppt PFHxS through Dec 2023."
+
+[[reading]]
+standard = "lead"
+value = 7.59
+low = 7.59
+high = 7.59
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.00759 mg/L (7.59 ppb) 90th-percentile tap lead in EPA SDWIS (up from 5.66 ppb in 2022); meets EPA's 15 ppb Action Level but fails Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through Dec 2023."
+
+[[reading]]
+standard = "pfos"
+value = 17.0
+low = 17.0
+high = 17.0
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 peak entry-point sample (through Dec 2023)"
+note = "17.0 ppt PFOS peak in EPA UCMR 5 — 4.25x EPA's 4 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfhxs"
+value = 6.5
+low = 6.5
+high = 6.5
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 peak entry-point sample (through Dec 2023)"
+note = "6.5 ppt PFHxS peak in EPA UCMR 5 — below EPA's 10 ppt MCL, but combined PFOS+PFHxS reaches 23.5 ppt (11.7x Denmark's 2 ppt legal cap)."

@@ -23,6 +23,131 @@ Passing every federal drinking water test does not mean water meets health-based
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
 
+## Sioux Falls, Rapid City, Aberdeen, Brookings & Rapid Valley vs. global best-in-class
+
+| Dimension | Sioux Falls now | Metro worst | Global best-in-class | Why it matters |
+|---|---|---|---|---|
+| Brookings (8.0 ppb) & Rapid City (6.0 ppb) tap lead over Dutch 5 ppb cap, Aberdeen's 7 IESWTR violations & 14 failing CWS | Sioux Falls (216k): 3.0 ppb lead (2024), non-detect PFAS & 0 violations; Rapid City (72k): 6.0 ppb lead (>Dutch 5 ppb) | Brookings: 8.0 ppb lead (down from 14 ppb in 2021) + 2020 TTHM MCL; Aberdeen: 7 IESWTR turbidity violations (2022-2026); statewide: 14 health-violating CWS & 5,031 lead/GRR pipes | **5.0 ppb legal lead cap & 99.83% compliance across 10 consolidated regional utilities** (Netherlands) | South Dakota's 512 small community systems (serving 935k residents) face recurring surface-water turbidity treatment challenges in smaller cities like Aberdeen and lingering legacy lead plumbing in Brookings and Rapid City. [source](https://data.epa.gov/efservice/VIOLATION/PWSID/SD4600020/IS_HEALTH_BASED_IND/Y/JSON) |
+| Ellsworth/Rapid Valley PFAS plume (5.7 ppt PFOS / 5.8 ppt PFHxS), 129k private wells (13.8%) & $3,529/person backlog | Sioux Falls & Aberdeen: non-detect PFAS; Rapid City: 5.6 ppt PFHxS (>Denmark 2 ppt); statewide: 11,408 residents > EPA PFAS limits | Rapid Valley Sanitary District (11.4k, near Ellsworth AFB): 5.7 ppt PFOS & 5.8 ppt PFHxS; 128,711 South Dakotans (13.8%) on unregulated private wells; $3.3B ($3,529/person) backlog | **2.0 ppt legal PFAS limit, national aquifer mapping & 97 L/day home use** (Denmark) | Military AFFF contamination near Rapid City/Ellsworth AFB drives 100% of South Dakota's municipal UCMR 5 PFAS exceedance while 129k rural/tribal residents on private wells remain outside SDWA monitoring. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip) |
+
+## City comparison matrix
+
+`FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
+
+| Contaminant | Aberdeen, SD | Brookings | Rapid City | Rapid Valley (Ellsworth Corridor) | Sioux Falls |
+|---|---|---|---|---|---|
+| Lead | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** |
+| Copper | — | — | — | — | — |
+| PFOA (PFAS) | — | — | — | — | — |
+| PFOS (PFAS) | — | — | — | **FAILS LEGAL** | — |
+| PFHxS (PFAS) | — | — | ok | ok | — |
+| Arsenic | — | — | — | — | — |
+| Nitrate (as N) | — | — | — | — | — |
+| Manganese | — | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — | — |
+| Gross Alpha Particle Activity | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | — | — | — |
+| Haloacetic Acids (HAA5) | — | — | — | — | — |
+
+## Aberdeen, SD (City of Aberdeen Water Treatment Plant, 2026)
+
+PWSID `SD4600020` · ~27,989 people · Surface water (Elm River & Willow Creek reservoirs). [Water quality report](https://data.epa.gov/efservice/VIOLATION/PWSID/SD4600020/IS_HEALTH_BASED_IND/Y/JSON)
+
+Northeastern South Dakota's regional hub (28k residents). While tap lead is 3.0 ppb (June 2025) and EPA UCMR 5 PFAS was non-detect, EPA SDWIS records seven health-based Interim Enhanced Surface Water Treatment Rule (IESWTR) turbidity/filtration Treatment Technique violations from April 2022 through Feb 2026 (codes 43/44-0300-122).
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 3 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-06-30) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.003 mg/L (3.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 4.0 ppb in 2024); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023.
+
+## Brookings (Brookings Municipal Utilities, 2023)
+
+PWSID `SD4600071` · ~23,377 people · Groundwater (Big Sioux Aquifer wellfields). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/SD4600071/JSON)
+
+Eastern South Dakota university city (23k residents). EPA SDWIS records a July 2020 Stage 2 TTHM MCL violation (code 02/2950/220) and elevated tap lead that improved from 14.0 ppb (June 2021) and 11.0 ppb (2022) down to 8.0 ppb (2023) — still failing Netherlands' 5 ppb lead cap. No regulated PFAS exceedance was recorded in EPA UCMR 5.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 8 ppb, 90th percentile (EPA SDWIS LCR, period ending 2023-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+
+### City notes
+- **Lead**: 0.008 mg/L (8.0 ppb) 90th-percentile tap lead in EPA SDWIS (improved from 14.0 ppb in 2021 and 11.0 ppb in 2022); meets EPA's 15 ppb Action Level but still fails Netherlands' 5 ppb cap.
+
+## Rapid City (City of Rapid City Water Division, 2025)
+
+PWSID `SD4600406` · ~72,009 people · Surface water & groundwater (Rapid Creek & Madison/Minnelusa deep aquifers). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/SD4600406/JSON)
+
+Western South Dakota's largest utility (72k residents). EPA SDWIS records 0 health-based violations since 2020, but 90th-percentile tap lead rose to 6.0 ppb in 2024 (failing Netherlands' 5 ppb cap, up from 2.0 ppb in 2021) and EPA UCMR 5 detected 5.6 ppt PFHxS through Sept 2025 (below EPA's 10 ppt MCL but 2.8x Denmark's 2 ppt sum-of-4-PFAS legal cap).
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 6 ppb, 90th percentile (EPA SDWIS LCR, period ending 2024-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | 5.6 ppt, EPA UCMR 5 peak entry-point sample (through Sept 2025) | 10 ppt | 10 ppt | passes both |
+
+### City notes
+- **Lead**: 0.006 mg/L (6.0 ppb) 90th-percentile tap lead in EPA SDWIS (up from 2.0 ppb in 2021); meets EPA's 15 ppb Action Level but fails Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Sept 2025.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits through Sept 2025.
+- **PFHxS (PFAS)**: 5.6 ppt PFHxS peak in EPA UCMR 5 — below EPA's 10 ppt MCL, but 2.8x Denmark's 2 ppt sum-of-4-PFAS legal cap.
+
+## Rapid Valley (Ellsworth Corridor) (Rapid Valley Sanitary District, 2024)
+
+PWSID `SD4600274` · ~11,408 people · Surface water (Rapid Creek — Rapid Valley WTP near Ellsworth AFB). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+Eastern Rapid City / Box Elder corridor utility (11.4k residents near Ellsworth Air Force Base) accounting for 100% of South Dakota's municipal UCMR 5 PFAS exceedance total: entry-point samples hit 5.7 ppt PFOS (>EPA's 4 ppt MCL) and 5.8 ppt PFHxS through Dec 2024. Tap lead is 3.0 ppb (2024) with 0 SDWIS health violations since 2020.
+
+**Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 3 ppb, 90th percentile (EPA SDWIS LCR, period ending 2024-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | 5.7 ppt, EPA UCMR 5 peak entry-point sample (through Dec 2024) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 5.8 ppt, EPA UCMR 5 peak entry-point sample (through Dec 2024) | 10 ppt | 10 ppt | passes both |
+
+### City notes
+- **Lead**: 0.003 mg/L (3.0 ppb) 90th-percentile tap lead in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Dec 2024.
+- **PFOS (PFAS)**: 5.7 ppt PFOS peak in EPA UCMR 5 — exceeds EPA's 4 ppt MCL (effective 2029).
+- **PFHxS (PFAS)**: 5.8 ppt PFHxS peak in EPA UCMR 5 — below EPA's 10 ppt MCL, but combined PFOS+PFHxS reaches 11.5 ppt (5.75x Denmark's 2 ppt legal cap).
+
+## Sioux Falls (City of Sioux Falls Water Purification Plant, 2024)
+
+PWSID `SD4600294` · ~216,462 people · Surface water & groundwater (Big Sioux River, Skunk Creek aquifer & Lewis & Clark Regional Missouri River pipeline). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/SD4600294/JSON)
+
+South Dakota's largest municipal utility (216k residents — backed by the tri-state Lewis & Clark Regional Water System Missouri River pipeline). EPA SDWIS records 0 health-based violations since 2020 and 3.0 ppb 90th-percentile tap lead (2024, up from 1.0 ppb in 2021), while EPA UCMR 5 recorded non-detect regulated PFAS through May 2024.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 3 ppb, 90th percentile (EPA SDWIS LCR, period ending 2024-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.003 mg/L (3.0 ppb) 90th-percentile tap lead in EPA SDWIS (up from 1.0 ppb in 2021); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2024.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2024.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through May 2024.
+
 ## Standards notes and sources
 
 **Lead** (`lead`)

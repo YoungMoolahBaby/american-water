@@ -1,0 +1,47 @@
+# Salt Lake City tap check from EPA SDWIS & UCMR 5 (2024).
+
+id = "salt_lake_city"
+name = "Salt Lake City"
+utility = "Salt Lake City Department of Public Utilities"
+pwsid = "UTAH18026"
+population = 383612
+source_water = "Surface water & groundwater (Wasatch canyon creeks, Deer Creek/Little Dell Reservoirs & valley wells)"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Utah's largest water utility (384k residents — representing 94% of Utah's 409k-resident UCMR 5 PFAS exceedance count). Entry-point groundwater samples hit 18.2 ppt PFHxS (above EPA's 10 ppt MCL) and 7.1 ppt PFOS (above EPA's 4 ppt MCL) through Oct 2024. Tap lead dropped to 2.51 ppb (2024, down from 4.47 ppb in 2021) with 0 SDWIS health violations since 2020."
+
+[[reading]]
+standard = "lead"
+value = 2.51
+low = 2.51
+high = 2.51
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.002506 mg/L (2.51 ppb) 90th-percentile tap lead in EPA SDWIS (down from 4.47 ppb in 2021); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Oct 2024."
+
+[[reading]]
+standard = "pfos"
+value = 7.1
+low = 7.1
+high = 7.1
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 peak entry-point sample (through Oct 2024)"
+note = "7.1 ppt PFOS peak in EPA UCMR 5 — 1.8x EPA's 4 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfhxs"
+value = 18.2
+low = 18.2
+high = 18.2
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 peak entry-point sample (through Oct 2024)"
+note = "18.2 ppt PFHxS peak in EPA UCMR 5 — 1.8x EPA's 10 ppt PFHxS MCL and MCLG (combined PFHxS+PFOS reaches 25.3 ppt, 12.6x Denmark's 2 ppt legal cap)."

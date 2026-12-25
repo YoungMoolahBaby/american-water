@@ -1312,14 +1312,17 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     let ky_html = std::fs::read_to_string(repo_root().join("site").join("kentucky").join("index.html")).unwrap();
     let nd_html = std::fs::read_to_string(repo_root().join("site").join("north_dakota").join("index.html")).unwrap();
     let ut_html = std::fs::read_to_string(repo_root().join("site").join("utah").join("index.html")).unwrap();
+    let ne_html = std::fs::read_to_string(repo_root().join("site").join("nebraska").join("index.html")).unwrap();
+    let sd_html = std::fs::read_to_string(repo_root().join("site").join("south_dakota").join("index.html")).unwrap();
 
     // All 48 contiguous U.S. states present in the National Pyramid Directory & Priority Triage
     let dir_row_count = dir_html.matches("data-dir-row").count();
     assert_eq!(dir_row_count, 48, "expected all 48 lower states in site/states.html");
     assert!(dir_html.contains("All 48 States"));
     assert!(dir_html.contains("1 L4 blueprint"));
-    assert!(dir_html.contains("44 L3 metro taps"));
-    assert!(dir_html.contains("Priority Triage: Worst L1 States Next in Queue"));
+    assert!(dir_html.contains("47 L3 metro taps"));
+    assert!(dir_html.contains("Priority Triage: Worst L3 States Next for L4 Engineering Blueprint"));
+    assert!(dir_html.contains("L3 &rarr; L4 next"));
     assert!(dir_html.contains("data-dir-lens=\"scale\""));
     assert!(dir_html.contains("$149.0B total"), "EPA need total should align to one decimal place");
     assert!(dir_html.contains("sort-btn sort-active"), "default priority sort should be highlighted");
@@ -1365,9 +1368,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(mi_html.contains("PFNA (PFAS)"));
     assert!(!mi_html.contains("$0M/yr"), "Michigan should say 'not yet cataloged', never $0M/yr");
     assert!(!mi_html.contains("systems separate public systems"));
-    assert!(ut_html.contains("Utah Water"));
-    assert!(!ut_html.contains("1 seams"), "singular '1 seam' required on L1 states");
-    assert!(!ut_html.contains("$0M/yr"), "L1 states must never fabricate $0M/yr");
+    assert!(!mn_html.contains("1 seams"), "singular '1 seam' required if ever rendered");
     assert!(wv_html.contains("West Virginia Water"));
     assert!(wv_html.contains("Charleston (Kanawha Valley)"));
     assert!(wv_html.contains("Huntington"));
@@ -1674,6 +1675,31 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(nd_html.contains("13.5 ppb"));
     assert!(nd_html.contains("8.91 ppb"));
     assert!(!nd_html.contains("$0M/yr"), "North Dakota must never fabricate $0M/yr");
+    assert!(ut_html.contains("Utah Water"));
+    assert!(ut_html.contains("Salt Lake City"));
+    assert!(ut_html.contains("West Valley City (Granger-Hunter ID)"));
+    assert!(ut_html.contains("St. George"));
+    assert!(ut_html.contains("18.2 ppt"));
+    assert!(ut_html.contains("7.1 ppt"));
+    assert!(!ut_html.contains("$0M/yr"), "Utah must never fabricate $0M/yr");
+    assert!(ne_html.contains("Nebraska Water"));
+    assert!(ne_html.contains("Omaha (M.U.D.)"));
+    assert!(ne_html.contains("Grand Island"));
+    assert!(ne_html.contains("North Platte"));
+    assert!(ne_html.contains("Hastings, NE"));
+    assert!(ne_html.contains("12.3 ppb"));
+    assert!(ne_html.contains("24.6 ppt"));
+    assert!(ne_html.contains("17 ppt"));
+    assert!(!ne_html.contains("$0M/yr"), "Nebraska must never fabricate $0M/yr");
+    assert!(sd_html.contains("South Dakota Water"));
+    assert!(sd_html.contains("Sioux Falls"));
+    assert!(sd_html.contains("Rapid City"));
+    assert!(sd_html.contains("Aberdeen, SD"));
+    assert!(sd_html.contains("Brookings"));
+    assert!(sd_html.contains("Rapid Valley (Ellsworth Corridor)"));
+    assert!(sd_html.contains("8 ppb"));
+    assert!(sd_html.contains("5.7 ppt"));
+    assert!(!sd_html.contains("$0M/yr"), "South Dakota must never fabricate $0M/yr");
 
     // CLI `verify` passes across root + all 47 child states
     let bin = env!("CARGO_BIN_EXE_mnwater");

@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Nebraska."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://dee.nebraska.gov/NDEQProg.nsf/OnWeb/DW"
+note = "Four state and regional bodies split Nebraska water: NDEE Drinking Water & Water Wells Division (SDWA primacy & DWSRF/CWSRF), Nebraska Dept. of Natural Resources (NeDNR — surface-water rights & interstate compacts), 23 watershed Natural Resources Districts (NRDs — groundwater & agricultural nitrate management), and Nebraska DHHS (Title 179 health standards & lab certification) — alongside 592 community systems."
 [metric.benchmarks.israel]
 value = 1
 low = 1

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Nebraska's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Nebraska bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Nebraska bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Nebraska | Nebraska Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Nebraska agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Nebraska statutory limits). |
-| Nebraska | Nebraska Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Nebraska | Nebraska Department of Environment and Energy (NDEE — Drinking Water & Water Wells Division) | regulator | Holds SDWA primacy over 1,207 active public water systems (592 community systems), enforces lead, nitrate, uranium, and PFAS rules, and administers Nebraska's DWSRF and CWSRF financing. | Cannot enforce SDWA testing on 171,440 Nebraskans on private domestic wells and relies on local Natural Resources Districts to curb agricultural nitrate fertilizer leaching. |
+| Nebraska | Nebraska Department of Natural Resources (NeDNR) | regulator | Administers surface-water appropriations, interstate Platte/Republican River compacts, and integrated groundwater-surface water management plans with local NRDs. | Does not regulate drinking-water treatment compliance (NDEE does) or set local fertilizer application limits. |
+| Nebraska | Nebraska's 23 Natural Resources Districts (NRDs) | planner | Watershed-based local-state districts managing groundwater pumping allocations and Groundwater Quality Management Areas targeting agricultural nitrate across the High Plains / Ogallala Aquifer. | Voluntary or piecemeal Phase I-III fertilizer rules vary widely across the 23 districts and have not halted rising rural groundwater nitrate levels. |
+| Nebraska | Nebraska Department of Health and Human Services (DHHS — Division of Public Health) | planner | Maintains Title 179 public-health drinking-water standards, laboratory certification, and childhood lead/nitrate health guidance. | Transferred day-to-day SDWA utility enforcement and SRF lending to NDEE. |
+| Nebraska | Nebraska Municipal Utilities & Public Water Systems (592 Community Systems) | operator | Omaha M.U.D. (660k), Lincoln (296k), Grand Island (51k), North Platte (25k), Hastings (25k), and ~585 small towns operate alluvial wellfields, river intakes, and distribution mains. | Municipalities bear costly ion-exchange/RO treatment for upstream agricultural nitrate and legacy lead service line replacement across 55,754 pipes. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Nebraska Local Water Rates & Municipal Bonds (Placeholder) | Nebraska Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Nebraska's real DWSRF, CWSRF, and state grant annual capacities. |
+| Nebraska Utility Rates & NDEE DWSRF/CWSRF Loans (Full Annual Grants Not Yet Cataloged) | Nebraska Municipal Utilities & Public Water Systems (592 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable NDEE SRF loans carry most of Nebraska's $6.4B 20-year water and wastewater backlog ($3.24B drinking water + $3.17B clean water), led by 55,754 lead/GRR pipes and nitrate/uranium/PFAS treatment. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 55,754 lead/GRR pipes (27.6 per 1,000) push Omaha (12.3 ppb), North Platte (7.59 ppb) & Hastings (7.5 ppb) over Dutch 5 ppb cap
 
-- **Bodies involved:** Nebraska Drinking Water Primacy Agency; Nebraska Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Nebraska lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Nebraska statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Nebraska Department of Environment and Energy (NDEE — Drinking Water & Water Wells Division); Nebraska Department of Health and Human Services (DHHS — Division of Public Health); Nebraska Municipal Utilities & Public Water Systems (592 Community Systems)
+- **Visible right now in:** Omaha (M.U.D.), North Platte, Hastings, NE, Lincoln
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** EPA projects 23,971 lead + 31,783 GRR lines across Nebraska; Omaha M.U.D. (660k) rose to 12.3 ppb in 2025 (already exceeding EPA's Nov 2027 10 ppb LCRI Action Level), while North Platte (7.59 ppb) and Hastings (7.5 ppb) fail the Dutch 5 ppb bar.
+- **Concrete Nebraska lever:** Accelerate NDEE BIL Lead Service Line Replacement principal-forgiveness grants to fund full public-plus-private removal in Omaha, North Platte, Hastings, and Lincoln ahead of 2027.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide.
+- [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NE3105507/JSON)
+
+### PFAS plumes in Grand Island (24.6 ppt PFHxS), North Platte (17.0 ppt PFOS) & Hastings (6.6 ppt PFOS) hit 108k residents
+
+- **Bodies involved:** Nebraska Department of Environment and Energy (NDEE — Drinking Water & Water Wells Division); Nebraska Municipal Utilities & Public Water Systems (592 Community Systems)
+- **Visible right now in:** Grand Island, North Platte, Hastings, NE
+- **Hazards affected:** PFOS (PFAS), PFHxS (PFAS), PFOA (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
+- **What drops through the seam:** EPA UCMR 5 identified 4 of 53 tested Nebraska utilities (108,085 residents, 7.6%) above federal PFAS limits — Grand Island (24.6 ppt PFHxS / 7.5 ppt PFOS), North Platte (17.0 ppt PFOS), Hastings (6.6 ppt PFOS), and Plattsmouth (18.5 ppt PFOS).
+- **Concrete Nebraska lever:** Direct NDEE BIL Emerging Contaminants grants toward wellhead GAC/ion-exchange filtration in all four affected cities and trace upstream airfield/industrial AFFF sources.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater systems.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### Agricultural nitrate leaching & uranium mobilization hit Hastings (2024 Nitrate MCL) & Grand Island (2025 Uranium MCLs)
+
+- **Bodies involved:** Nebraska Department of Environment and Energy (NDEE — Drinking Water & Water Wells Division); Nebraska's 23 Natural Resources Districts (NRDs); Nebraska Department of Natural Resources (NeDNR)
+- **Visible right now in:** Hastings, NE, Grand Island
+- **Hazards affected:** Nitrate (as N), Gross Alpha Particle Activity, Combined Radium (226 + 228)
+- **Scorecard measures:** Public water systems meeting every federal health standard; People drinking from private wells
+- **What drops through the seam:** Excess nitrogen fertilizer over sandy Platte/Big Blue aquifers oxidizes natural uranium into groundwater — producing two 2025 Combined Uranium MCL violations in Grand Island (an EPA Serious Violator), an Apr 2024 Nitrate MCL violation in Hastings, and widespread contamination across 171k unregulated private wells.
+- **Concrete Nebraska lever:** Adopt enforceable statewide NRD fertilizer nitrogen budgets and cover-crop rules in nitrate-impaired wellhead protection zones, paired with private-well RO subsidies.
+- **Global benchmark contrast:** Denmark enforces binding national nitrogen-quota and wellhead protection rules over ~99% groundwater supplies.
+- [source](https://data.epa.gov/efservice/VIOLATION/PWSID/NE3107902/IS_HEALTH_BASED_IND/Y/JSON)
+
+### 592 separate community systems & 283 L/day home use across the Ogallala / Platte corridor
+
+- **Bodies involved:** Nebraska Department of Environment and Energy (NDEE — Drinking Water & Water Wells Division); Nebraska Department of Natural Resources (NeDNR); Nebraska Municipal Utilities & Public Water Systems (592 Community Systems)
+- **Visible right now in:** Omaha (M.U.D.), Lincoln
+- **Hazards affected:** Arsenic, Total Trihalomethanes (TTHM)
+- **Scorecard measures:** Separate public water systems; Water used at home, per person per day
+- **What drops through the seam:** Nebraska splits drinking-water delivery across 592 community systems (1,207 total PWS) and averages 283 L/day residential use (2.9x Denmark), straining small farm towns facing nitrate, arsenic, and uranium capital costs.
+- **Concrete Nebraska lever:** Pair NDEE SRF principal forgiveness with regional rural-water hookups and municipal summer conservation rates.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional companies, while Denmark holds home use to 97 L/day.
+- [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NE&p_systyp=CWS&p_act=Y)
 
 ## Notes and sources
 
-**Nebraska Drinking Water Primacy Agency** (`state_primacy_agency`) — Nebraska
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Nebraska agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Nebraska statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Nebraska Department of Environment and Energy (NDEE — Drinking Water & Water Wells Division)** (`ne_ndee`) — Nebraska
+  - Owns: Holds SDWA primacy over 1,207 active public water systems (592 community systems), enforces lead, nitrate, uranium, and PFAS rules, and administers Nebraska's DWSRF and CWSRF financing.
+  - Limit: Cannot enforce SDWA testing on 171,440 Nebraskans on private domestic wells and relies on local Natural Resources Districts to curb agricultural nitrate fertilizer leaching. [source](https://dee.nebraska.gov/NDEQProg.nsf/OnWeb/DW)
 
-**Nebraska Local Public Water Systems** (`local_utilities`) — Nebraska
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Nebraska Department of Natural Resources (NeDNR)** (`ne_dnr`) — Nebraska
+  - Owns: Administers surface-water appropriations, interstate Platte/Republican River compacts, and integrated groundwater-surface water management plans with local NRDs.
+  - Limit: Does not regulate drinking-water treatment compliance (NDEE does) or set local fertilizer application limits. [source](https://dnr.nebraska.gov/)
+
+**Nebraska's 23 Natural Resources Districts (NRDs)** (`ne_nrds`) — Nebraska
+  - Owns: Watershed-based local-state districts managing groundwater pumping allocations and Groundwater Quality Management Areas targeting agricultural nitrate across the High Plains / Ogallala Aquifer.
+  - Limit: Voluntary or piecemeal Phase I-III fertilizer rules vary widely across the 23 districts and have not halted rising rural groundwater nitrate levels. [source](https://www.nrdnet.org/)
+
+**Nebraska Department of Health and Human Services (DHHS — Division of Public Health)** (`ne_dhhs`) — Nebraska
+  - Owns: Maintains Title 179 public-health drinking-water standards, laboratory certification, and childhood lead/nitrate health guidance.
+  - Limit: Transferred day-to-day SDWA utility enforcement and SRF lending to NDEE. [source](https://dhhs.ne.gov/)
+
+**Nebraska Municipal Utilities & Public Water Systems (592 Community Systems)** (`local_utilities`) — Nebraska
+  - Owns: Omaha M.U.D. (660k), Lincoln (296k), Grand Island (51k), North Platte (25k), Hastings (25k), and ~585 small towns operate alluvial wellfields, river intakes, and distribution mains.
+  - Limit: Municipalities bear costly ion-exchange/RO treatment for upstream agricultural nitrate and legacy lead service line replacement across 55,754 pipes. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NE&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Nebraska Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Nebraska Utility Rates & NDEE DWSRF/CWSRF Loans (Full Annual Grants Not Yet Cataloged)** (`ne_local_rates_and_ndee_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Nebraska's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable NDEE SRF loans carry most of Nebraska's $6.4B 20-year water and wastewater backlog ($3.24B drinking water + $3.17B clean water), led by 55,754 lead/GRR pipes and nitrate/uranium/PFAS treatment. [source](https://dee.nebraska.gov/NDEQProg.nsf/OnWeb/SRF)

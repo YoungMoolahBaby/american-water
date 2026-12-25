@@ -1,0 +1,39 @@
+# Provo tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "provo"
+name = "Provo"
+utility = "Provo City Water Resources"
+pwsid = "UTAH25006"
+population = 116288
+source_water = "Purchased surface water, mountain springs & groundwater (Central Utah WCD & Wasatch springs)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/UTAH25006/JSON"
+note = "Utah County's largest municipal utility (116k residents). EPA SDWIS records 0 health-based violations since 2020 and 4.3 ppb 90th-percentile tap lead (2025, just under Netherlands' 5 ppb cap), while EPA UCMR 5 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 4.3
+low = 4.3
+high = 4.3
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.0043 mg/L (4.3 ppb) 90th-percentile tap lead in EPA SDWIS; meets EPA's 15 ppb Action Level and sits just under Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2023."

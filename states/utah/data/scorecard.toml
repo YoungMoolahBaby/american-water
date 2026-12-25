@@ -324,7 +324,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Utah."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://deq.utah.gov/division-drinking-water"
+note = "Four state bodies split Utah water: DEQ Division of Drinking Water & Drinking Water Board (SDWA primacy & DWSRF), DNR Division of Water Rights / State Engineer (water rights & well drillers), DNR Division of Water Resources (statewide water planning, Great Salt Lake conservation & secondary-water metering), and Utah PSC (investor-owned utilities) — alongside 555 community utilities and regional water conservancy districts."
 [metric.benchmarks.israel]
 value = 1
 low = 1

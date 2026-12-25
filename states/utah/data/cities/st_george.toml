@@ -1,0 +1,39 @@
+# St. George tap check from EPA SDWIS & UCMR 5 (2024).
+
+id = "st_george"
+name = "St. George"
+utility = "City of St. George Water Services"
+pwsid = "UTAH27015"
+population = 105240
+source_water = "Purchased surface water & groundwater (Virgin River / Washington County WCD & Navajo Sandstone wells)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/UTAH27015/JSON"
+note = "Fast-growing Mojave/Colorado Plateau desert metro (105k residents on the over-allocated Virgin River basin). EPA SDWIS records 0 health-based violations since 2020 and 1.4 ppb 90th-percentile tap lead (2024), while EPA UCMR 5 recorded non-detect regulated PFAS through July 2024."
+
+[[reading]]
+standard = "lead"
+value = 1.4
+low = 1.4
+high = 1.4
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.0014 mg/L (1.4 ppb) 90th-percentile tap lead in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2024."

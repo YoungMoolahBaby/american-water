@@ -3841,13 +3841,34 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
     let mut sorted_idx: Vec<usize> = (0..n_total).collect();
     sorted_idx.sort_by_key(|&i| triage[i].severity_rank);
 
-    // Top 6 L1 baseline states next in queue to diamond upward
-    let top_l1_queue: Vec<usize> = sorted_idx
+    // Top 6 states next in queue to diamond upward: L1 -> L3 until all 48 graduate, then L3 -> L4!
+    let all_l1_done = n_l1 == 0;
+    let queue_target_tier = if all_l1_done {
+        PyramidTier::L3MetroTaps
+    } else {
+        PyramidTier::L1Baseline
+    };
+    let top_queue: Vec<usize> = sorted_idx
         .iter()
         .copied()
-        .filter(|&i| rows[i].tier == PyramidTier::L1Baseline)
+        .filter(|&i| rows[i].tier == queue_target_tier)
         .take(6)
         .collect();
+    let (queue_heading, queue_desc, queue_badge_cls, queue_badge_txt) = if all_l1_done {
+        (
+            "Priority Triage: Worst L3 States Next for L4 Engineering Blueprint",
+            "All 48 contiguous U.S. states have graduated from L1 Federal Baseline to L3 Metro Taps or L4 Blueprint — these highest-severity L3 states are next in queue for Goodhart-gated L4 engineering blueprints, ranked across 6 uniform federal risk pillars.",
+            "tier-3",
+            "L3 &rarr; L4 next",
+        )
+    } else {
+        (
+            "Priority Triage: Worst L1 States Next in Queue",
+            "Highest-severity states still at L1 Federal Baseline — ranked by equal-weighted percentiles across 6 uniform federal risk pillars (tap health violations, UCMR 5 PFAS, lead density, capital backlog per person, private-well blind spot, and home water stress). Click any state to inspect its scorecard.",
+            "tier-1",
+            "L1 &rarr; next",
+        )
+    };
 
     // Helper for 6 pillar mini-leaderboards (top 3 worst per individual federal metric)
     let top3 = |extract: fn(&ComputedTriage) -> Option<f64>| -> Vec<(usize, f64)> {
@@ -3931,8 +3952,8 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
     <div class="card triage-card-wrap">
       <div class="card-head">
         <div>
-          <h2 class="section-h2" style="margin:0">Priority Triage: Worst L1 States Next in Queue</h2>
-          <p class="card-desc">Highest-severity states still at L1 Federal Baseline — ranked by equal-weighted percentiles across 6 uniform federal risk pillars (tap health violations, UCMR 5 PFAS, lead density, capital backlog per person, private-well blind spot, and home water stress). Click any state to inspect its scorecard.</p>
+          <h2 class="section-h2" style="margin:0">{queue_heading}</h2>
+          <p class="card-desc">{queue_desc}</p>
         </div>
       </div>
       <div class="triage-queue-grid">
@@ -3947,7 +3968,7 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
         esc(&fmt_millions_people(total_wells.round() as u64)),
     );
 
-    for idx in top_l1_queue {
+    for idx in top_queue {
         let r = &rows[idx];
         let t = &triage[idx];
         let hb_txt = t
@@ -3974,7 +3995,7 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
             <strong>{}</strong>
             <span class="score-pill score-high mono">{:.1}</span>
           </div>
-          <div class="tq-driver"><span class="pill pill-fail">Top driver: {}</span> <span class="tier-badge tier-1 mono">L1 &rarr; next</span></div>
+          <div class="tq-driver"><span class="pill pill-fail">Top driver: {}</span> <span class="tier-badge {queue_badge_cls} mono">{queue_badge_txt}</span></div>
           <div class="tq-facts mono">{hb_txt} · {pfas_txt}<br>{need_txt} · {lead_txt}</div>
         </a>
 "#,

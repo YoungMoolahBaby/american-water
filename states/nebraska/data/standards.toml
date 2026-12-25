@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ne_omaha_12_3ppb_lead_and_56k_lead_lines_vs_netherlands"
+topic = "Omaha (12.3 ppb, >2027 EPA 10 ppb LCRI cap), North Platte (7.59 ppb) & Hastings (7.5 ppb) lead spikes across 55,754 lead/GRR pipes"
+standard_ids = ["lead"]
+flagship_now = "Omaha M.U.D. (660k): 12.3 ppb lead (2025, up from 7.59 ppb in 2022 — exceeds EPA's Nov 2027 10 ppb bar); Lincoln (296k): 4.5 ppb"
+metro_worst = "Three of Nebraska's top cities breach Netherlands' 5 ppb cap (Omaha 12.3 ppb, North Platte 7.59 ppb, Hastings 7.5 ppb) amid 55,754 projected lead/GRR lines (27.6 per 1,000)"
+global_best = "5.0 ppb legal lead cap & near-zero buried lead service lines"
+global_place = "Netherlands"
+why_gap = "Nebraska's heavy legacy lead-pipe density (23,971 lead + 31,783 GRR lines) pushes Omaha M.U.D. above EPA's 2027 10 ppb limit and puts North Platte and Hastings above Europe's 5 ppb bar."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NE3105507/JSON"
+
+[[global_benchmark]]
+id = "ne_grand_island_north_platte_pfas_uranium_and_hastings_nitrate_vs_denmark"
+topic = "Grand Island (24.6 ppt PFHxS + 2025 Uranium MCLs), North Platte (17.0 ppt PFOS) & Hastings (2024 Nitrate MCL + 6.6 ppt PFOS)"
+standard_ids = ["pfos", "pfhxs", "nitrate"]
+flagship_now = "Omaha & Lincoln: non-detect PFAS; statewide: 108,085 residents across 4 utilities > EPA PFAS limits"
+metro_worst = "Grand Island (51k, EPA Serious Violator): 24.6 ppt PFHxS, 7.5 ppt PFOS & two 2025 Uranium MCL violations; North Platte: 17.0 ppt PFOS; Hastings: Apr 2024 Nitrate MCL violation & 6.6 ppt PFOS"
+global_best = "2.0 ppt legal PFAS limit, national aquifer protection & 97 L/day home use"
+global_place = "Denmark"
+why_gap = "Intensive row-crop fertilizer leaching across the Platte and Big Blue basins drives widespread groundwater nitrate and uranium mobilization alongside AFFF/industrial PFAS plumes."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

@@ -1,0 +1,43 @@
+# Rapid City tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "rapid_city"
+name = "Rapid City"
+utility = "City of Rapid City Water Division"
+pwsid = "SD4600406"
+population = 72009
+source_water = "Surface water & groundwater (Rapid Creek & Madison/Minnelusa deep aquifers)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/SD4600406/JSON"
+note = "Western South Dakota's largest utility (72k residents). EPA SDWIS records 0 health-based violations since 2020, but 90th-percentile tap lead rose to 6.0 ppb in 2024 (failing Netherlands' 5 ppb cap, up from 2.0 ppb in 2021) and EPA UCMR 5 detected 5.6 ppt PFHxS through Sept 2025 (below EPA's 10 ppt MCL but 2.8x Denmark's 2 ppt sum-of-4-PFAS legal cap)."
+
+[[reading]]
+standard = "lead"
+value = 6.0
+low = 6.0
+high = 6.0
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31)"
+note = "0.006 mg/L (6.0 ppb) 90th-percentile tap lead in EPA SDWIS (up from 2.0 ppb in 2021); meets EPA's 15 ppb Action Level but fails Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Sept 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Sept 2025."
+
+[[reading]]
+standard = "pfhxs"
+value = 5.6
+low = 5.6
+high = 5.6
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 peak entry-point sample (through Sept 2025)"
+note = "5.6 ppt PFHxS peak in EPA UCMR 5 — below EPA's 10 ppt MCL, but 2.8x Denmark's 2 ppt sum-of-4-PFAS legal cap."

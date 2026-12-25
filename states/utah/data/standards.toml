@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ut_640l_home_use_great_salt_lake_and_slc_pfas_vs_israel"
+topic = "#2 highest home water use in the U.S. (640 L/day, 4.5x Singapore) beside the shrinking Great Salt Lake & Salt Lake City PFAS (18.2 ppt PFHxS / 7.1 ppt PFOS)"
+standard_ids = ["pfhxs", "pfos", "pfoa"]
+flagship_now = "Salt Lake City (384k): 18.2 ppt PFHxS (>10 ppt EPA MCL) & 7.1 ppt PFOS (>4 ppt EPA MCL); Granger-Hunter, West Jordan, Provo & St. George: non-detect regulated PFAS"
+metro_worst = "640 L/person/day residential use (#2 highest in contiguous U.S.); Salt Lake City accounts for 94% of Utah's 409k PFAS exceedance count (plus Hildale 26.0 ppt PFOS / 22.0 ppt PFHxS)"
+global_best = "141 L/day urban home use (Singapore) & 87% wastewater reuse (Israel)"
+global_place = "Singapore"
+why_gap = "Unmetered secondary lawn irrigation and low property-tax-subsidized water tariffs drive 640 L/day desert consumption while Salt Lake City groundwater wells exceed EPA's PFHxS and PFOS MCLs."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[global_benchmark]]
+id = "ut_15b_backlog_555_systems_and_12_health_violators_vs_netherlands"
+topic = "$15.0B ($4,239/person) 20-year water/sewer backlog across 555 utilities & 12 health-violating CWS"
+standard_ids = ["lead", "arsenic", "nitrate"]
+flagship_now = "Salt Lake City (2.51 ppb lead), Granger-Hunter (1.9 ppb), West Jordan (2.5 ppb), Provo (4.3 ppb) & St. George (1.4 ppb): 0 SDWIS health violations since 2020"
+metro_worst = "12 of 520 active Utah CWS (41,396 residents) with 3-year health violations & 5 EPA Serious Violators; $15.0B 20-year need ($5.24B drinking water + $9.73B clean water)"
+global_best = "99.83% tap compliance & 6.5% water loss across 10 consolidated regional utilities"
+global_place = "Netherlands"
+why_gap = "Rapid Wasatch Front and St. George population growth plus $9.73B in wastewater/clean-water upgrades push Utah's per-capita infrastructure need to $4,239/resident."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of South Dakota's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 South Dakota bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**3 South Dakota bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,9 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| South Dakota | South Dakota Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact South Dakota agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact South Dakota statutory limits). |
-| South Dakota | South Dakota Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| South Dakota | South Dakota Department of Agriculture and Natural Resources (DANR — Drinking Water Program) | regulator | Consolidated environmental and water-rights agency holding SDWA primacy over 718 active public water systems (512 community systems), issuing water-right permits, and managing technical review for DWSRF and CWSRF. | Cannot enforce SDWA limits on 128,711 South Dakotans using private domestic wells or on sovereign tribal water systems regulated directly by EPA Region 8. |
+| South Dakota | South Dakota Board of Water and Natural Resources (BWNR) | funder | Approves State Water Facilities Plan placement and awards DWSRF/CWSRF loans, BIL principal forgiveness, and state Consolidated Water Facilities Construction Program grants. | Relies on legislative appropriations and repayable SRF loans to address $3.3B in 20-year drinking-water and clean-water needs ($3,529/resident). |
+| South Dakota | South Dakota Municipal Utilities & Regional Rural Water Systems (512 Community Systems) | operator | Regional anchors (Sioux Falls 216k, Rapid City 72k, Aberdeen 28k, Brookings 23k, Rapid Valley 11k) plus multistate regional rural-water systems (Lewis & Clark Regional Water System, WEB Water) operate plants and long-distance pipelines. | Small rural towns face recurring surface-water turbidity and TTHM treatment challenges (14 health-violating CWS, 4 EPA Serious Violators) alongside legacy lead plumbing. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +39,67 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| South Dakota Local Water Rates & Municipal Bonds (Placeholder) | South Dakota Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with South Dakota's real DWSRF, CWSRF, and state grant annual capacities. |
+| South Dakota Utility Rates, DANR/BWNR DWSRF/CWSRF & State Water Plan Grants (Full Annual Grants Not Yet Cataloged) | South Dakota Municipal Utilities & Regional Rural Water Systems (512 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable BWNR SRF loans carry most of South Dakota's $3.3B 20-year water and wastewater backlog ($3,529/resident: $2.17B drinking water + $1.12B clean water), alongside major regional pipeline expansions. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### Aberdeen's 7 IESWTR turbidity violations (2022-2026) & 14 health-violating small CWS across 512 utilities
 
-- **Bodies involved:** South Dakota Drinking Water Primacy Agency; South Dakota Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete South Dakota lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to South Dakota statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** South Dakota Department of Agriculture and Natural Resources (DANR — Drinking Water Program); South Dakota Board of Water and Natural Resources (BWNR); South Dakota Municipal Utilities & Regional Rural Water Systems (512 Community Systems)
+- **Visible right now in:** Aberdeen, SD, Brookings, Sioux Falls
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** EPA ECHO records 14 of 511 active South Dakota CWS (22,675 residents) with 3-year health violations and 4 Serious Violators, while Aberdeen alone logged seven IESWTR filtration/turbidity Treatment Technique violations from April 2022 through Feb 2026.
+- **Concrete South Dakota lever:** Pair BWNR grant-heavy State Water Plan awards with regional Missouri River pipeline interconnections (Lewis & Clark, WEB Water, Dakota Mainstem) for drought- and turbidity-stressed towns.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance.
+- [source](https://data.epa.gov/efservice/VIOLATION/PWSID/SD4600020/IS_HEALTH_BASED_IND/Y/JSON)
+
+### Brookings (8.0 ppb) & Rapid City (6.0 ppb) tap lead fail Dutch 5 ppb cap amid 5,031 lead/GRR pipes
+
+- **Bodies involved:** South Dakota Department of Agriculture and Natural Resources (DANR — Drinking Water Program); South Dakota Board of Water and Natural Resources (BWNR); South Dakota Municipal Utilities & Regional Rural Water Systems (512 Community Systems)
+- **Visible right now in:** Brookings, Rapid City, Sioux Falls
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground
+- **What drops through the seam:** EPA projects 3,435 lead + 1,596 GRR lines across South Dakota; Brookings improved from 14.0 ppb (2021) to 8.0 ppb (2023) and Rapid City rose to 6.0 ppb (2024) — both still above the Netherlands' 5 ppb cap.
+- **Concrete South Dakota lever:** Use DANR/BWNR BIL Lead Service Line Replacement principal forgiveness to eliminate all 5,031 projected lead/GRR pipes in Brookings, Rapid City, and older Plains towns before 2037.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+
+### Rapid Valley (5.7 ppt PFOS / 5.8 ppt PFHxS) & Rapid City (5.6 ppt PFHxS) reflect Black Hills military AFFF plumes
+
+- **Bodies involved:** South Dakota Department of Agriculture and Natural Resources (DANR — Drinking Water Program); South Dakota Municipal Utilities & Regional Rural Water Systems (512 Community Systems)
+- **Visible right now in:** Rapid Valley (Ellsworth Corridor), Rapid City
+- **Hazards affected:** PFOS (PFAS), PFHxS (PFAS), PFOA (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
+- **What drops through the seam:** While eastern South Dakota (Sioux Falls, Aberdeen) posted non-detect PFAS in UCMR 5, Rapid Valley Sanitary District (11,408 residents near Ellsworth AFB) exceeded EPA's 4 ppt PFOS MCL (5.7 ppt PFOS + 5.8 ppt PFHxS), and Rapid City detected 5.6 ppt PFHxS (>Denmark's 2 ppt legal cap).
+- **Concrete South Dakota lever:** Enforce DoD/Ellsworth AFB polluter-pays remediation and direct DANR BIL Emerging Contaminants funds to Rapid Valley and surrounding Black Hills wellfields.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water supplies.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 128,711 South Dakotans (13.8%) on unregulated private wells & rural/tribal safe-water gaps
+
+- **Bodies involved:** South Dakota Department of Agriculture and Natural Resources (DANR — Drinking Water Program); South Dakota Board of Water and Natural Resources (BWNR)
+- **Visible right now in:** Sioux Falls, Rapid City
+- **Hazards affected:** Nitrate (as N), Arsenic
+- **Scorecard measures:** People drinking from private wells; Water used at home, per person per day
+- **What drops through the seam:** 13.8% of South Dakotans draw from private domestic wells outside SDWA testing (vulnerable to glacial-aquifer arsenic, high sulfate, and agricultural nitrate), alongside capital gaps on sovereign tribal rural systems.
+- **Concrete South Dakota lever:** Keep funding rural regional water-system hookups (WEB, Lewis & Clark, Mid-Dakota, Mni Wiconi) and expand DANR subsidized private-well arsenic/nitrate testing.
+- **Global benchmark contrast:** Denmark maps national aquifers and holds household water use to 97 L/day (vs. South Dakota's 220 L/day).
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**South Dakota Drinking Water Primacy Agency** (`state_primacy_agency`) — South Dakota
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact South Dakota agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact South Dakota statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**South Dakota Department of Agriculture and Natural Resources (DANR — Drinking Water Program)** (`sd_danr`) — South Dakota
+  - Owns: Consolidated environmental and water-rights agency holding SDWA primacy over 718 active public water systems (512 community systems), issuing water-right permits, and managing technical review for DWSRF and CWSRF.
+  - Limit: Cannot enforce SDWA limits on 128,711 South Dakotans using private domestic wells or on sovereign tribal water systems regulated directly by EPA Region 8. [source](https://danr.sd.gov/OfficeOfWater/DrinkingWater/default.aspx)
 
-**South Dakota Local Public Water Systems** (`local_utilities`) — South Dakota
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**South Dakota Board of Water and Natural Resources (BWNR)** (`sd_bwnr`) — South Dakota
+  - Owns: Approves State Water Facilities Plan placement and awards DWSRF/CWSRF loans, BIL principal forgiveness, and state Consolidated Water Facilities Construction Program grants.
+  - Limit: Relies on legislative appropriations and repayable SRF loans to address $3.3B in 20-year drinking-water and clean-water needs ($3,529/resident). [source](https://danr.sd.gov/Funding/default.aspx)
+
+**South Dakota Municipal Utilities & Regional Rural Water Systems (512 Community Systems)** (`local_utilities`) — South Dakota
+  - Owns: Regional anchors (Sioux Falls 216k, Rapid City 72k, Aberdeen 28k, Brookings 23k, Rapid Valley 11k) plus multistate regional rural-water systems (Lewis & Clark Regional Water System, WEB Water) operate plants and long-distance pipelines.
+  - Limit: Small rural towns face recurring surface-water turbidity and TTHM treatment challenges (14 health-violating CWS, 4 EPA Serious Violators) alongside legacy lead plumbing. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=SD&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +125,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**South Dakota Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**South Dakota Utility Rates, DANR/BWNR DWSRF/CWSRF & State Water Plan Grants (Full Annual Grants Not Yet Cataloged)** (`sd_local_rates_and_danr_bwnr_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with South Dakota's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable BWNR SRF loans carry most of South Dakota's $3.3B 20-year water and wastewater backlog ($3,529/resident: $2.17B drinking water + $1.12B clean water), alongside major regional pipeline expansions. [source](https://danr.sd.gov/Funding/default.aspx)
