@@ -1,0 +1,39 @@
+# Chattanooga tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "chattanooga"
+name = "Chattanooga (Tennessee American Water)"
+utility = "Tennessee American Water"
+pwsid = "TN0000107"
+population = 207046
+source_water = "Surface water (Tennessee River — Citico WTP)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/TN0000107/JSON"
+note = "Serves 207k Chattanooga-area residents as Tennessee's largest investor-owned utility (rate-regulated by TPUC). EPA SDWIS records 0 health-based violations since 2020 and 1.0 ppb 90th-percentile tap lead (2025, down from 2.0 ppb in 2022); EPA UCMR 5 detected 9.5 ppt PFBS with non-detect PFOA, PFOS, and PFHxS."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 1.0
+high = 1.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 2.0 ppb in 2022); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Dec 2024 (9.5 ppt PFBS detected along the Tennessee River corridor)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Dec 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Dec 2024."

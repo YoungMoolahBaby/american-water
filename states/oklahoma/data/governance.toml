@@ -1,29 +1,51 @@
 # Oklahoma water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Oklahoma's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "ok_odeq"
 jurisdiction = "oklahoma"
-name = "Oklahoma Drinking Water Primacy Agency"
+name = "Oklahoma Department of Environmental Quality (ODEQ — Water Quality Division)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Oklahoma agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Oklahoma statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds SDWA primacy over 1,290 active public water systems (885 community systems), issues treatment permits and enforcement orders, certifies water operators, and co-administers DWSRF project priority lists with OWRB."
+cannot_do = "Cannot enforce SDWA testing on 356,860 Oklahomans using private domestic wells and does not allocate surface or groundwater rights (OWRB does)."
+source = "https://www.deq.ok.gov/water-quality-division/"
+
+[[body]]
+id = "ok_owrb"
+jurisdiction = "oklahoma"
+name = "Oklahoma Water Resources Board (OWRB)"
+role = "funder"
+owns = "Issues surface-water and groundwater appropriation permits, updates the Oklahoma Comprehensive Water Plan, licenses well drillers, and manages bond financing for Oklahoma's DWSRF (with ODEQ) and CWSRF."
+cannot_do = "Does not enforce Safe Drinking Water Act health compliance (ODEQ does) and relies mostly on repayable loan funds to address a $13.1B backlog."
+source = "https://oklahoma.gov/owrb.html"
+
+[[body]]
+id = "ok_occ"
+jurisdiction = "oklahoma"
+name = "Oklahoma Corporation Commission (OCC)"
+role = "regulator"
+owns = "Regulates investor-owned water utilities and protects freshwater aquifers from oil and gas drilling and saltwater/brine disposal injection wells."
+cannot_do = "Does not regulate municipal utilities or rural water districts (OKC, Tulsa, Broken Arrow, Norman, Stillwater), which serve almost all Oklahomans."
+source = "https://oklahoma.gov/occ.html"
+
+[[body]]
+id = "ok_osdh"
+jurisdiction = "oklahoma"
+name = "Oklahoma State Department of Health (OSDH)"
+role = "planner"
+owns = "Publishes public-health advisories on childhood lead exposure, nitrate, arsenic, and rural private-well safety."
+cannot_do = "Does not hold SDWA enforcement authority or water-infrastructure financing authority."
+source = "https://oklahoma.gov/health.html"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "oklahoma"
-name = "Oklahoma Local Public Water Systems"
+name = "Oklahoma Municipal Authorities & Rural Water Districts (885 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Major metro systems (Oklahoma City 644k, Tulsa 413k, Broken Arrow 116k, Norman 105k, Stillwater 53k) and ~880 small towns and Rural Water Districts (RWDs) operate reservoirs, wells, and distribution lines."
+cannot_do = "Hundreds of tiny towns and RWDs struggle with disinfection byproducts (TTHM/HAA5), nitrate, arsenic, and aging pipes, producing 101 health-violating CWS and 46 EPA Serious Violators."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=OK&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +104,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Oklahoma Local Water Rates & Municipal Bonds (Placeholder)"
+id = "ok_local_rates_and_owrb_odeq_srf"
+name = "Oklahoma Utility Rates & OWRB/ODEQ DWSRF/CWSRF Loans (Full Annual Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Oklahoma's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers and repayable OWRB/ODEQ SRF loans carry most of Oklahoma's $13.1B 20-year water and wastewater backlog ($9.71B drinking water + $3.44B clean water), while 101 small CWS breach federal health standards."
+source = "https://oklahoma.gov/owrb/financing/dwsrf.html"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Oklahoma statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "ok_101_health_violators_and_885_small_systems"
+title = "101 health-violating utilities (11.2% of CWS) & 46 EPA Serious Violators expose rural fragmentation"
+bodies = ["ok_odeq", "ok_owrb", "local_utilities"]
+metrics = ["meets_standards", "water_systems", "funding_need"]
+standards = ["tthm", "haa5", "nitrate", "arsenic"]
+fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+cities = ["stillwater", "norman", "oklahoma_city"]
+what_drops = "Oklahoma operates 885 community systems (1,290 total PWS), producing 101 health-violating CWS (11.2%, 102,629 residents) and 46 EPA Serious Violators — mostly small towns and Rural Water Districts hit by TTHM/HAA5, TOC, nitrate, and arsenic."
+state_lever = "Tie OWRB/ODEQ principal-forgiveness grants to regional wholesale interconnections (linking distressed RWDs to OKC, Tulsa, and regional plants) and shared certified-operator pools."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=OK&p_systyp=CWS&p_act=Y"
+
+[[seam]]
+id = "ok_broken_arrow_51ppt_verdigris_pfas_corridor"
+title = "Broken Arrow (51.3 ppt PFOS / 15.2 ppt PFHxS) & Verdigris River utilities drive 367k-resident PFAS gap"
+bodies = ["ok_odeq", "ok_owrb", "local_utilities"]
+metrics = ["pfas"]
+standards = ["pfos", "pfhxs", "pfoa"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["broken_arrow", "stillwater", "tulsa"]
+what_drops = "EPA UCMR 5 identified 13 of 166 tested Oklahoma systems (367,204 residents, 12.1%) above 2024 EPA PFAS MCLs — led by Verdigris River utilities Broken Arrow (51.3 ppt PFOS / 15.2 ppt PFHxS) and Wagoner Co. RWDs #4/#5 (29.5-34.0 ppt PFOS), plus Stillwater (8.6 ppt PFOS) and Edmond (6.4 ppt PFOS)."
+state_lever = "Trace and enforce upstream Verdigris River/airfield PFAS discharge controls while targeting ODEQ/OWRB BIL Emerging Contaminants grants toward regional GAC/ion-exchange upgrades."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water systems."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "ok_split_allocation_quality_and_oilfield_aquifer_risk"
+title = "Water quality (ODEQ), allocation/financing (OWRB), and oilfield brine protection (OCC) split across three agencies"
+bodies = ["ok_odeq", "ok_owrb", "ok_occ"]
+metrics = ["state_agencies", "home_use"]
+standards = ["arsenic", "nitrate"]
+fixes = ["source_protection", "centralized_ro"]
+cities = ["oklahoma_city", "norman", "tulsa"]
+what_drops = "ODEQ regulates tap safety, OWRB permits groundwater/surface withdrawals and runs SRF bonds, and OCC polices oilfield saltwater injection — leaving drought allocation, Arbuckle-Simpson/Ogallala overdraft, and aquifer quality fragmented."
+state_lever = "Integrate ODEQ source-water quality data directly into OWRB drought/allocation permits and OCC injection-well reviews under a unified Comprehensive Water Plan."
+benchmark_contrast = "Singapore's PUB and Israel's Water Authority integrate allocation, aquifer protection, treatment, and financing under one statutory body."
+source = "https://oklahoma.gov/owrb.html"
+
+[[seam]]
+id = "ok_357k_private_wells_and_16k_lead_lines"
+title = "357k residents on unregulated private wells & 16,457 projected lead/GRR pipes"
+bodies = ["ok_odeq", "ok_osdh", "local_utilities"]
+metrics = ["private_well_people", "lead_lines"]
+standards = ["lead", "nitrate", "arsenic"]
+fixes = ["lead_line_replacement", "corrosion_control", "pou_reverse_osmosis"]
+cities = ["norman", "stillwater", "tulsa"]
+what_drops = "356,860 rural Oklahomans draw from private domestic wells outside SDWA monitoring (vulnerable to naturally occurring arsenic, hexavalent chromium in Garber-Wellington aquifers, and nitrate), alongside 16,457 projected lead/GRR service lines."
+state_lever = "Deploy ODEQ/OWRB BIL LSLR grants to close service-line inventories and replace lead/GRR pipes before 2037, and expand OSDH rural well testing."
+benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap with near-zero lead pipes, while Denmark maps aquifers nationwide."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"

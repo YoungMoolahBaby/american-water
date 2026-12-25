@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "ok_broken_arrow_51ppt_pfos_and_367k_pfas_vs_denmark"
+topic = "Broken Arrow 51.3 ppt PFOS (12.8x EPA MCL) & 367k Oklahomans across 13 utilities over federal PFAS limits"
+standard_ids = ["pfos", "pfhxs", "pfoa"]
+flagship_now = "Oklahoma City & Tulsa: non-detect regulated PFAS; statewide: 367,204 residents (12.1% of tested pop) across 13 utilities > EPA 4 ppt"
+metro_worst = "Broken Arrow (116k, Verdigris River): 51.3 ppt PFOS & 15.2 ppt PFHxS; Stillwater (53k): 8.6 ppt PFOS; Wagoner Co. RWDs #4/#5: 29.5-34.0 ppt PFOS"
+global_best = "2.0 ppt legal PFAS limit & 97 L/day home water use"
+global_place = "Denmark"
+why_gap = "Verdigris River basin and industrial/military PFAS plumes push Broken Arrow to 12.8x the federal PFOS MCL and contaminate 12 other Oklahoma utilities, while household use averages 263 L/day."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "ok_101_health_violators_and_46_serious_violators_vs_netherlands"
+topic = "101 health-violating utilities (11.2% of CWS) & 46 EPA Serious Violators across 885 fragmented systems"
+standard_ids = ["tthm", "haa5", "nitrate", "arsenic"]
+flagship_now = "Oklahoma City (0.0 ppb lead) & Tulsa (1.53 ppb lead): 0 SDWIS health violations since 2020"
+metro_worst = "101 of 901 active CWS (11.2%, 102,629 residents) with 3-year health violations & 46 EPA Serious Violators; Stillwater recorded 6 health violations (2021-2023)"
+global_best = "99.83% tap compliance across 10 consolidated regional public utilities"
+global_place = "Netherlands"
+why_gap = "Oklahoma's 885 separate towns and rural water districts generate one of the nation's highest small-system health-violation rates (11.2% failing CWS) alongside a $13.1B 20-year backlog."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=OK&p_systyp=CWS&p_act=Y"

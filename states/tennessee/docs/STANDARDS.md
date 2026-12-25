@@ -23,6 +23,137 @@ Passing every federal drinking water test does not mean water meets health-based
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
 
+## Nashville, Memphis, Knoxville, Chattanooga & Jackson vs. global best-in-class
+
+| Dimension | Nashville now | Metro worst | Global best-in-class | Why it matters |
+|---|---|---|---|---|
+| 1.02M Tennesseans (13.2%) across 37 utilities over federal PFAS limits, led by Jackson (20.0 ppt PFOS / 16.3 ppt PFHxS) | Nashville, Memphis, Knoxville & Chattanooga: non-detect regulated PFAS (KUB 3.7 ppt & Chattanooga 9.5 ppt PFBS); statewide: 1,016,845 residents across 37 utilities > EPA 4 ppt | Jackson, TN (91k): 20.0 ppt PFOS (5x EPA MCL) & 16.3 ppt PFHxS; Fort Campbell (33.6 ppt PFHxS / 27.3 ppt PFOS); Savannah Valley UD (35.0 ppt PFOA / 18.0 ppt PFOS) | **2.0 ppt legal PFAS limit & 97 L/day home water use** (Denmark) | Industrial, military AFFF, and river-corridor PFAS plumes push 37 Tennessee utilities above federal MCLs across Middle, West, and East Tennessee, while household use averages 307 L/day (3.2x Denmark). [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip) |
+| 81,796 lead/GRR pipes (11.2 per 1,000), Memphis near 5 ppb cap & $15.4B 20-year backlog | Nashville: 0.8 ppb lead (2025); Knoxville: 0.6 ppb; Chattanooga: 1.0 ppb; Jackson: 0.5 ppb | Memphis (MLGW, 660k): 4.73 ppb lead (2025, down from 5.7 ppb in 2022 and 8.75 ppb in 2019); statewide: 81,796 lead/GRR lines & 12 EPA Serious Violators | **5.0 ppb legal lead cap, near-zero buried lead pipes & 99.83% compliance across 10 regional utilities** (Netherlands) | While Tennessee's major river utilities hold low tap lead, 81,796 legacy lead/GRR service lines (29,357 lead + 52,439 GRR) and 454 separate community systems leave a $15.4B 20-year capital need. [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx) |
+
+## City comparison matrix
+
+`FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
+
+| Contaminant | Chattanooga (Tennessee American Water) | Jackson, TN | Knoxville | Memphis | Nashville |
+|---|---|---|---|---|---|
+| Lead | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** |
+| Copper | — | — | — | — | — |
+| PFOA (PFAS) | — | — | — | — | — |
+| PFOS (PFAS) | — | **FAILS LEGAL** | — | — | — |
+| PFHxS (PFAS) | — | **FAILS LEGAL** | — | — | — |
+| Arsenic | — | — | — | — | — |
+| Nitrate (as N) | — | — | — | — | — |
+| Manganese | — | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — | — |
+| Gross Alpha Particle Activity | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | — | — | — |
+| Haloacetic Acids (HAA5) | — | — | — | — | — |
+
+## Chattanooga (Tennessee American Water) (Tennessee American Water, 2025)
+
+PWSID `TN0000107` · ~207,046 people · Surface water (Tennessee River — Citico WTP). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/TN0000107/JSON)
+
+Serves 207k Chattanooga-area residents as Tennessee's largest investor-owned utility (rate-regulated by TPUC). EPA SDWIS records 0 health-based violations since 2020 and 1.0 ppb 90th-percentile tap lead (2025, down from 2.0 ppb in 2022); EPA UCMR 5 detected 9.5 ppt PFBS with non-detect PFOA, PFOS, and PFHxS.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 2.0 ppb in 2022); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Dec 2024 (9.5 ppt PFBS detected along the Tennessee River corridor).
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits through Dec 2024.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits through Dec 2024.
+
+## Jackson, TN (Jackson Energy Authority (Jackson Water System), 2025)
+
+PWSID `TN0000299` · ~91,111 people · Groundwater (Fort Pillow & Memphis Sand wellfields). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+West Tennessee regional hub (91k residents) and one of Tennessee's largest UCMR 5 PFAS exceedances: entry-point groundwater samples hit 20.0 ppt PFOS (5x EPA's 4 ppt MCL) and 16.3 ppt PFHxS (above EPA's 10 ppt MCL) through Nov 2024. Tap lead is low (0.5 ppb in 2025) with 0 SDWIS health violations since 2020.
+
+**Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0.5 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | 20 ppt, EPA UCMR 5 peak entry-point sample (through Nov 2024) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | 16.3 ppt, EPA UCMR 5 peak entry-point sample (through Nov 2024) | 10 ppt | 10 ppt | **fails legal limit** |
+
+### City notes
+- **Lead**: 0.0005 mg/L (0.5 ppb) 90th-percentile tap lead in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Nov 2024 (3.7 ppt PFBS also detected).
+- **PFOS (PFAS)**: 20.0 ppt PFOS peak in EPA UCMR 5 (5x EPA's 4 ppt MCL effective 2029 and 10x Denmark's 2 ppt sum-of-4-PFAS legal cap).
+- **PFHxS (PFAS)**: 16.3 ppt PFHxS peak in EPA UCMR 5 — exceeds EPA's 10 ppt PFHxS MCL and MCLG.
+
+## Knoxville (Knoxville Utilities Board (KUB), 2025)
+
+PWSID `TN0000366` · ~254,671 people · Surface water (Tennessee River — Mark B. Whitaker WTP). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/TN0000366/JSON)
+
+East Tennessee's largest municipal water utility (255k residents). EPA SDWIS records 0 health-based violations since 2020 and 0.6 ppb 90th-percentile tap lead (2025); EPA UCMR 5 detected trace PFBS (3.7 ppt, well below EPA's 2,000 ppt health advisory) with non-detect PFOA, PFOS, and PFHxS.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0.6 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.0006 mg/L (0.6 ppb) 90th-percentile tap lead in EPA SDWIS (down from 1.0 ppb in 2022); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Oct 2024 (trace 3.7 ppt PFBS detected).
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits through Oct 2024.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits through Oct 2024.
+
+## Memphis (Memphis Light, Gas and Water (MLGW), 2025)
+
+PWSID `TN0000450` · ~659,500 people · Groundwater (Memphis Sand Aquifer — 175+ deep artesian wells). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/TN0000450/JSON)
+
+Serves 660k residents across Shelby County from the deep Memphis Sand Aquifer. EPA SDWIS records 0 health-based violations since 2020 and UCMR 5 PFAS was non-detect, while 90th-percentile tap lead dropped from 8.75 ppb (2019) and 5.7 ppb (2022) to 4.73 ppb (2025) — just below the Netherlands' 5 ppb cap.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 4.73 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.00473 mg/L (4.73 ppb) 90th-percentile tap lead in EPA SDWIS (improved from 5.7 ppb in 2022 and 8.75 ppb in 2019); meets EPA's 15 ppb Action Level and sits just under Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2024.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2024.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2024.
+
+## Nashville (Metro Water Services (Nashville & Davidson County), 2025)
+
+PWSID `TN0000494` · ~789,969 people · Surface water (Cumberland River — Omohundro & K.R. Harrington WTPs). [Water quality report](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/TN0000494/JSON)
+
+Tennessee's largest public water utility (790k residents across Davidson County and wholesale customers). EPA SDWIS records 0 health-based violations since 2020 and 0.8 ppb 90th-percentile tap lead (2025, down from 1.0 ppb in 2022 and 1.6 ppb in 2019), while EPA UCMR 5 recorded non-detect regulated PFAS.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 0.8 ppb, 90th percentile (EPA SDWIS LCR, period ending 2025-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: 0.0008 mg/L (0.8 ppb) 90th-percentile tap lead in EPA SDWIS (down from 1.0 ppb in 2022 and 1.6 ppb in 2019); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
+- **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2023.
+- **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2023.
+- **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2023.
+
 ## Standards notes and sources
 
 **Lead** (`lead`)

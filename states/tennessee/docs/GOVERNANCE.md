@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Tennessee's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Tennessee bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Tennessee bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Tennessee | Tennessee Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Tennessee agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Tennessee statutory limits). |
-| Tennessee | Tennessee Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Tennessee | Tennessee Department of Environment and Conservation (TDEC — Division of Water Resources) | regulator | Holds SDWA primacy over 1,999 active public water systems (454 community systems), administers Tennessee's DWSRF and CWSRF loan/grant programs, oversees lead service line inventories, and tracks statewide PFAS occurrence. | Cannot mandate testing on 594,482 Tennesseans using private domestic wells and does not set utility rates. |
+| Tennessee | Tennessee Board of Utility Regulation (TBUR — Comptroller of the Treasury) | regulator | Monitors financial solvency, water-loss audits, and forced/voluntary mergers for distressed municipal water systems and Tennessee utility districts. | Does not hold SDWA health enforcement primacy (TDEC does) or directly operate treatment plants. |
+| Tennessee | Tennessee Public Utility Commission (TPUC) | regulator | Regulates rates, capital recovery, and service quality for private investor-owned water utilities in Tennessee, including Tennessee American Water serving Chattanooga (207k residents). | Does not regulate municipal utilities or public utility districts (Nashville, Memphis MLGW, Knoxville KUB, Jackson), which serve most Tennesseans. |
+| Tennessee | Tennessee Department of Health (TDH) | planner | Issues public-health guidance on PFAS, lead exposure, and private-well contaminants across rural counties. | Does not enforce Safe Drinking Water Act rules or fund municipal water treatment plants. |
+| Tennessee | Tennessee Municipal Utilities, Utility Districts & Private Systems (454 Community Systems) | operator | Major city utilities (Nashville 790k, Memphis MLGW 660k, Knoxville KUB 255k, Chattanooga TAW 207k, Jackson 91k) and hundreds of county utility districts run intakes, aquifers, and mains. | Dozens of rural utility districts struggle with high non-revenue water loss, PFAS plumes, and capital costs without TDEC SRF grants or regional mergers. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Tennessee Local Water Rates & Municipal Bonds (Placeholder) | Tennessee Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Tennessee's real DWSRF, CWSRF, and state grant annual capacities. |
+| Tennessee Utility Rates & TDEC DWSRF/CWSRF Loans (Full Annual Grants Not Yet Cataloged) | Tennessee Municipal Utilities, Utility Districts & Private Systems (454 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable TDEC SRF loans carry most of Tennessee's $15.4B 20-year water and wastewater backlog ($11.53B drinking water + $3.85B clean water), including PFAS filtration across 37 utilities and 81,796 lead/GRR pipes. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 1.02M Tennesseans (13.2%) across 37 utilities tested above federal PFAS limits
 
-- **Bodies involved:** Tennessee Drinking Water Primacy Agency; Tennessee Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Tennessee lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Tennessee statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Tennessee Department of Environment and Conservation (TDEC — Division of Water Resources); Tennessee Department of Health (TDH); Tennessee Municipal Utilities, Utility Districts & Private Systems (454 Community Systems)
+- **Visible right now in:** Jackson, TN, Chattanooga (Tennessee American Water), Knoxville
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
+- **What drops through the seam:** EPA UCMR 5 detected 37 of 277 tested Tennessee systems (1,016,845 residents) over 2024 EPA PFAS MCLs — led by Jackson (20.0 ppt PFOS / 16.3 ppt PFHxS), Fort Campbell (33.6 ppt PFHxS / 27.3 ppt PFOS), Savannah Valley UD (35.0 ppt PFOA), Murfreesboro (6.0 ppt PFOA), and Kingsport (5.9 ppt PFOS).
+- **Concrete Tennessee lever:** Target TDEC BIL Emerging Contaminants principal-forgiveness grants to the 37 affected utilities and enforce upstream industrial/AFFF source controls along the Tennessee, Duck, and Stones Rivers.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater systems.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 81,796 lead/GRR service lines (11.2 per 1,000) keep Memphis near the 5 ppb Dutch cap
+
+- **Bodies involved:** Tennessee Department of Environment and Conservation (TDEC — Division of Water Resources); Tennessee Municipal Utilities, Utility Districts & Private Systems (454 Community Systems)
+- **Visible right now in:** Memphis, Nashville
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** EPA projects 29,357 lead + 52,439 GRR service lines across Tennessee; Memphis MLGW dropped from 8.75 ppb (2019) to 4.73 ppb (2025) but still sits right under the Netherlands' 5 ppb cap.
+- **Concrete Tennessee lever:** Use TDEC BIL Lead Service Line Replacement grants to accelerate full public-plus-private removal in Memphis and older Tennessee cities before EPA's 2037 deadline.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+
+### 454 separate community utilities, 12 Serious Violators & high utility-district water loss
+
+- **Bodies involved:** Tennessee Board of Utility Regulation (TBUR — Comptroller of the Treasury); Tennessee Department of Environment and Conservation (TDEC — Division of Water Resources); Tennessee Public Utility Commission (TPUC); Tennessee Municipal Utilities, Utility Districts & Private Systems (454 Community Systems)
+- **Visible right now in:** Nashville, Knoxville, Chattanooga (Tennessee American Water)
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems; Water used at home, per person per day
+- **What drops through the seam:** Tennessee splits water service across 454 municipal systems, county utility districts, and private companies (1,999 total PWS) with 12 EPA Serious Violators, 307 L/day household use, and recurring rural leak/water-loss distress monitored by TBUR.
+- **Concrete Tennessee lever:** Pair TBUR's statutory merger authority with TDEC SRF grant incentives to consolidate distressed rural utility districts into regional hubs and enforce sub-10% water-loss ceilings.
+- **Global benchmark contrast:** Denmark uses a >10% water-loss penalty tax to keep leaks at 6.9% and home use at 97 L/day, while the Netherlands consolidated >200 utilities into 10 regional companies.
+- [source](https://comptroller.tn.gov/boards/tennessee-board-of-utility-regulation.html)
+
+### 594k Tennesseans on unregulated private wells & long-term protection of the Memphis Sand Aquifer
+
+- **Bodies involved:** Tennessee Department of Environment and Conservation (TDEC — Division of Water Resources); Tennessee Department of Health (TDH)
+- **Visible right now in:** Memphis, Jackson, TN
+- **Hazards affected:** Nitrate (as N), Arsenic, PFOA (PFAS)
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** 594,482 rural Tennesseans rely on private domestic wells outside SDWA testing, while industrial clay-breach plumes and heavy pumping threaten recharge zones of the Memphis Sand Aquifer.
+- **Concrete Tennessee lever:** Fund wellhead-protection buffer rules over the Memphis Sand recharge belt and offer TDEC/TDH subsidized nitrate, bacteria, and PFAS testing for rural private wells.
+- **Global benchmark contrast:** Denmark maps national aquifers and enforces binding recharge-zone protections over 99% groundwater supplies.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**Tennessee Drinking Water Primacy Agency** (`state_primacy_agency`) — Tennessee
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Tennessee agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Tennessee statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Tennessee Department of Environment and Conservation (TDEC — Division of Water Resources)** (`tn_tdec`) — Tennessee
+  - Owns: Holds SDWA primacy over 1,999 active public water systems (454 community systems), administers Tennessee's DWSRF and CWSRF loan/grant programs, oversees lead service line inventories, and tracks statewide PFAS occurrence.
+  - Limit: Cannot mandate testing on 594,482 Tennesseans using private domestic wells and does not set utility rates. [source](https://www.tn.gov/environment/program-areas/wr-water-resources/water-quality/drinking-water-redirect.html)
 
-**Tennessee Local Public Water Systems** (`local_utilities`) — Tennessee
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Tennessee Board of Utility Regulation (TBUR — Comptroller of the Treasury)** (`tn_tbur`) — Tennessee
+  - Owns: Monitors financial solvency, water-loss audits, and forced/voluntary mergers for distressed municipal water systems and Tennessee utility districts.
+  - Limit: Does not hold SDWA health enforcement primacy (TDEC does) or directly operate treatment plants. [source](https://comptroller.tn.gov/boards/tennessee-board-of-utility-regulation.html)
+
+**Tennessee Public Utility Commission (TPUC)** (`tn_tpuc`) — Tennessee
+  - Owns: Regulates rates, capital recovery, and service quality for private investor-owned water utilities in Tennessee, including Tennessee American Water serving Chattanooga (207k residents).
+  - Limit: Does not regulate municipal utilities or public utility districts (Nashville, Memphis MLGW, Knoxville KUB, Jackson), which serve most Tennesseans. [source](https://www.tn.gov/tpuc.html)
+
+**Tennessee Department of Health (TDH)** (`tn_tdh`) — Tennessee
+  - Owns: Issues public-health guidance on PFAS, lead exposure, and private-well contaminants across rural counties.
+  - Limit: Does not enforce Safe Drinking Water Act rules or fund municipal water treatment plants. [source](https://www.tn.gov/health.html)
+
+**Tennessee Municipal Utilities, Utility Districts & Private Systems (454 Community Systems)** (`local_utilities`) — Tennessee
+  - Owns: Major city utilities (Nashville 790k, Memphis MLGW 660k, Knoxville KUB 255k, Chattanooga TAW 207k, Jackson 91k) and hundreds of county utility districts run intakes, aquifers, and mains.
+  - Limit: Dozens of rural utility districts struggle with high non-revenue water loss, PFAS plumes, and capital costs without TDEC SRF grants or regional mergers. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=TN&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Tennessee Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Tennessee Utility Rates & TDEC DWSRF/CWSRF Loans (Full Annual Grants Not Yet Cataloged)** (`tn_local_rates_and_tdec_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Tennessee's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable TDEC SRF loans carry most of Tennessee's $15.4B 20-year water and wastewater backlog ($11.53B drinking water + $3.85B clean water), including PFAS filtration across 37 utilities and 81,796 lead/GRR pipes. [source](https://www.tn.gov/environment/program-areas/wr-water-resources/water-quality/srf-state-revolving-fund.html)

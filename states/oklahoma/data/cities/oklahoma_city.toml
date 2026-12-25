@@ -1,0 +1,39 @@
+# Oklahoma City tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "oklahoma_city"
+name = "Oklahoma City"
+utility = "Oklahoma City Utilities Department"
+pwsid = "OK1020902"
+population = 644000
+source_water = "Surface water (Lakes Hefner, Overholser, Atoka, Stanley Draper & McGee Creek)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OK1020902/JSON"
+note = "Oklahoma's largest municipal water utility (644k residents served via multi-reservoir pipelines across central and southeastern Oklahoma). EPA SDWIS records 0 health-based violations since 2020 and 0.0 ppb 90th-percentile tap lead (2025, down from 4.1 ppb in 2024), while EPA UCMR 5 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.0 mg/L (non-detect 90th percentile) in EPA SDWIS (down from 4.1 ppb in 2024); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2024."

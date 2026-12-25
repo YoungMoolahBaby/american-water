@@ -47,10 +47,12 @@
               <option value="new_york/index.html">NY · New York [L3]</option>
               <option value="north_carolina/index.html">NC · North Carolina [L3]</option>
               <option value="ohio/index.html">OH · Ohio [L3]</option>
+              <option value="oklahoma/index.html">OK · Oklahoma [L3]</option>
               <option value="oregon/index.html">OR · Oregon [L3]</option>
               <option value="pennsylvania/index.html">PA · Pennsylvania [L3]</option>
               <option value="rhode_island/index.html">RI · Rhode Island [L3]</option>
               <option value="south_carolina/index.html">SC · South Carolina [L3]</option>
+              <option value="tennessee/index.html">TN · Tennessee [L3]</option>
               <option value="texas/index.html">TX · Texas [L3]</option>
               <option value="virginia/index.html">VA · Virginia [L3]</option>
               <option value="washington/index.html">WA · Washington [L3]</option>
@@ -58,14 +60,12 @@
               <option value="wisconsin/index.html">WI · Wisconsin [L3]</option>
               <option value="wyoming/index.html">WY · Wyoming [L3]</option>
             </optgroup>
-            <optgroup label="Federal Baseline States (L1–L2, 9 A–Z)">
+            <optgroup label="Federal Baseline States (L1–L2, 7 A–Z)">
               <option value="kentucky/index.html">KY · Kentucky [L1]</option>
               <option value="nebraska/index.html">NE · Nebraska [L1]</option>
               <option value="nevada/index.html">NV · Nevada [L1]</option>
               <option value="north_dakota/index.html">ND · North Dakota [L1]</option>
-              <option value="oklahoma/index.html">OK · Oklahoma [L1]</option>
               <option value="south_dakota/index.html">SD · South Dakota [L1]</option>
-              <option value="tennessee/index.html">TN · Tennessee [L1]</option>
               <option value="utah/index.html">UT · Utah [L1]</option>
               <option value="vermont/index.html">VT · Vermont [L1]</option>
             </optgroup>
@@ -82,8 +82,8 @@
       <div class="meta-pills mono">
         <span>48 states</span>
         <span>1 L4 blueprint</span>
-        <span>38 L3 metro taps</span>
-        <span>197 cities checked</span>
+        <span>40 L3 metro taps</span>
+        <span>207 cities checked</span>
       </div>
     </div>
   </header>
@@ -120,24 +120,6 @@
         </div>
       </div>
       <div class="triage-queue-grid">
-        <a class="triage-queue-item" href="tennessee/index.html">
-          <div class="tq-top">
-            <span class="tq-rank mono">#38</span>
-            <strong>Tennessee</strong>
-            <span class="score-pill score-high mono">43.3</span>
-          </div>
-          <div class="tq-driver"><span class="pill pill-fail">Top driver: Lead/1k</span> <span class="tier-badge tier-1 mono">L1 &rarr; next</span></div>
-          <div class="tq-facts mono">0.9% CWS vio · 13.2% PFAS<br>$2,105/p backlog · 11.2 lead/1k</div>
-        </a>
-        <a class="triage-queue-item" href="oklahoma/index.html">
-          <div class="tq-top">
-            <span class="tq-rank mono">#39</span>
-            <strong>Oklahoma</strong>
-            <span class="score-pill score-high mono">42.9</span>
-          </div>
-          <div class="tq-driver"><span class="pill pill-fail">Top driver: Health Vio</span> <span class="tier-badge tier-1 mono">L1 &rarr; next</span></div>
-          <div class="tq-facts mono">11.2% CWS vio · 12.1% PFAS<br>$3,177/p backlog · 4.0 lead/1k</div>
-        </a>
         <a class="triage-queue-item" href="nevada/index.html">
           <div class="tq-top">
             <span class="tq-rank mono">#40</span>
@@ -173,6 +155,24 @@
           </div>
           <div class="tq-driver"><span class="pill pill-fail">Top driver: Backlog/p</span> <span class="tier-badge tier-1 mono">L1 &rarr; next</span></div>
           <div class="tq-facts mono">0.6% CWS vio · 0.0% PFAS<br>$7,256/p backlog · 12.6 lead/1k</div>
+        </a>
+        <a class="triage-queue-item" href="utah/index.html">
+          <div class="tq-top">
+            <span class="tq-rank mono">#46</span>
+            <strong>Utah</strong>
+            <span class="score-pill score-high mono">39.4</span>
+          </div>
+          <div class="tq-driver"><span class="pill pill-fail">Top driver: Home Use</span> <span class="tier-badge tier-1 mono">L1 &rarr; next</span></div>
+          <div class="tq-facts mono">2.3% CWS vio · 11.7% PFAS<br>$4,239/p backlog · 0.3 lead/1k</div>
+        </a>
+        <a class="triage-queue-item" href="nebraska/index.html">
+          <div class="tq-top">
+            <span class="tq-rank mono">#47</span>
+            <strong>Nebraska</strong>
+            <span class="score-pill score-high mono">36.9</span>
+          </div>
+          <div class="tq-driver"><span class="pill pill-fail">Top driver: Lead/1k</span> <span class="tier-badge tier-1 mono">L1 &rarr; next</span></div>
+          <div class="tq-facts mono">0.5% CWS vio · 7.6% PFAS<br>$3,171/p backlog · 27.6 lead/1k</div>
         </a>
       </div>
       <div class="pillar-strip">
@@ -229,7 +229,7 @@
         <button type="button" class="pyr-band pyr-l3" data-dir-tier="3">
           <span class="pyr-code mono">L3 · METROS</span>
           <strong>City CCR Tap Checks &amp; State Policy Seams</strong>
-          <span class="pyr-meta mono">38 states · utility tap verdicts + auto-matched fix plans</span>
+          <span class="pyr-meta mono">40 states · utility tap verdicts + auto-matched fix plans</span>
         </button>
         <button type="button" class="pyr-band pyr-l2" data-dir-tier="2">
           <span class="pyr-code mono">L2 · STATE RULES</span>
@@ -239,7 +239,7 @@
         <button type="button" class="pyr-band pyr-l1" data-dir-tier="1">
           <span class="pyr-code mono">L1 · FOUNDATION</span>
           <strong>National Federal Baseline (EPA DWINSA · CWNS · ECHO · UCMR 5 · USGS)</strong>
-          <span class="pyr-meta mono">9 baseline-only (48 total covered) · uniform federal tables</span>
+          <span class="pyr-meta mono">7 baseline-only (48 total covered) · uniform federal tables</span>
         </button>
       </div>
     </div>
@@ -253,9 +253,9 @@
       <div class="filter-group" role="group" aria-label="Filter by pyramid tier">
         <button class="chip active" data-dir-tier-chip="all">All <span class="mono">48</span></button>
         <button class="chip" data-dir-tier-chip="4">L4 <span class="mono">1</span></button>
-        <button class="chip" data-dir-tier-chip="3">L3 <span class="mono">38</span></button>
+        <button class="chip" data-dir-tier-chip="3">L3 <span class="mono">40</span></button>
         <button class="chip" data-dir-tier-chip="2">L2 <span class="mono">0</span></button>
-        <button class="chip" data-dir-tier-chip="1">L1 <span class="mono">9</span></button>
+        <button class="chip" data-dir-tier-chip="1">L1 <span class="mono">7</span></button>
       </div>
       <div class="filter-group" role="group" aria-label="Filter by climate">
         <button class="chip active" data-dir-climate="all">All climates</button>
@@ -320,8 +320,8 @@
           <tr data-dir-row data-tier="3" data-climate="water_rich" data-search="michigan mi michigan wells %" data-sort-severity="44.681" data-sort-scale="72.340" data-sort-tier="3" data-sort-name="michigan" data-sort-health="2.444" data-sort-pfas="3.526" data-sort-lead="29.067" data-sort-need="3090.48" data-sort-wells="25.672" data-sort-home="248.00"><td class="mono"><span class="rank-num">#35</span> <span class="score-pill score-low">44.7</span></td><td><a class="state-row-link" href="michigan/index.html"><span class="mono state-code-box">MI</span> <strong>Michigan</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Wells %</span></div></td><td class="num mono"><div>2.4%</div><div class="cell-sub">34 CWS · 12 SV</div></td><td class="num mono"><div>3.5%</div><div class="cell-sub">239k ppl</div></td><td class="num mono"><div>29.1</div><div class="cell-sub">294k lines</div></td><td class="num mono"><div>$3,090</div><div class="cell-sub">$31.3B total</div></td><td class="num mono"><div>25.7%</div><div class="cell-sub">2.6M ppl</div></td><td class="num mono">248 L/d</td></tr>
           <tr data-dir-row data-tier="3" data-climate="mixed" data-search="kansas ks kansas lead/1k" data-sort-severity="44.326" data-sort-scale="32.766" data-sort-tier="3" data-sort-name="kansas" data-sort-health="1.636" data-sort-pfas="4.448" data-sort-lead="32.722" data-sort-need="3795.49" data-sort-wells="5.014" data-sort-home="239.00"><td class="mono"><span class="rank-num">#36</span> <span class="score-pill score-low">44.3</span></td><td><a class="state-row-link" href="kansas/index.html"><span class="mono state-code-box">KS</span> <strong>Kansas</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Lead/1k</span></div></td><td class="num mono"><div>1.6%</div><div class="cell-sub">14 CWS · 41 SV</div></td><td class="num mono"><div>4.4%</div><div class="cell-sub">104k ppl</div></td><td class="num mono"><div>32.7</div><div class="cell-sub">97k lines</div></td><td class="num mono"><div>$3,795</div><div class="cell-sub">$11.3B total</div></td><td class="num mono"><div>5.0%</div><div class="cell-sub">149k ppl</div></td><td class="num mono">239 L/d</td></tr>
           <tr data-dir-row data-tier="3" data-climate="water_rich" data-search="maryland md maryland wells %" data-sort-severity="43.972" data-sort-scale="38.723" data-sort-tier="3" data-sort-name="maryland" data-sort-health="1.304" data-sort-pfas="3.155" data-sort-lead="0.806" data-sort-need="4038.08" data-sort-wells="22.727" data-sort-home="264.00"><td class="mono"><span class="rank-num">#37</span> <span class="score-pill score-low">44.0</span></td><td><a class="state-row-link" href="maryland/index.html"><span class="mono state-code-box">MD</span> <strong>Maryland</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Wells %</span></div></td><td class="num mono"><div>1.3%</div><div class="cell-sub">6 CWS · 3 SV</div></td><td class="num mono"><div>3.2%</div><div class="cell-sub">168k ppl</div></td><td class="num mono"><div>0.8</div><div class="cell-sub">5k lines</div></td><td class="num mono"><div>$4,038</div><div class="cell-sub">$25.3B total</div></td><td class="num mono"><div>22.7%</div><div class="cell-sub">1.4M ppl</div></td><td class="num mono">264 L/d</td></tr>
-          <tr data-dir-row data-tier="1" data-climate="water_rich" data-search="tennessee tn tennessee lead/1k" data-sort-severity="43.262" data-sort-scale="53.191" data-sort-tier="1" data-sort-name="tennessee" data-sort-health="0.899" data-sort-pfas="13.237" data-sort-lead="11.182" data-sort-need="2105.24" data-sort-wells="8.127" data-sort-home="307.00"><td class="mono"><span class="rank-num">#38</span> <span class="score-pill score-low">43.3</span></td><td><a class="state-row-link" href="tennessee/index.html"><span class="mono state-code-box">TN</span> <strong>Tennessee</strong></a><div class="state-sub-tags"><span class="tier-badge tier-1 mono">L1</span> <span class="driver-tag">Lead/1k</span></div></td><td class="num mono"><div>0.9%</div><div class="cell-sub">4 CWS · 12 SV</div></td><td class="num mono"><div>13.2%</div><div class="cell-sub">1.0M ppl</div></td><td class="num mono"><div>11.2</div><div class="cell-sub">82k lines</div></td><td class="num mono"><div>$2,105</div><div class="cell-sub">$15.4B total</div></td><td class="num mono"><div>8.1%</div><div class="cell-sub">594k ppl</div></td><td class="num mono">307 L/d</td></tr>
-          <tr data-dir-row data-tier="1" data-climate="mixed" data-search="oklahoma ok oklahoma health vio" data-sort-severity="42.908" data-sort-scale="44.043" data-sort-tier="1" data-sort-name="oklahoma" data-sort-health="11.210" data-sort-pfas="12.110" data-sort-lead="3.991" data-sort-need="3177.08" data-sort-wells="8.655" data-sort-home="263.00"><td class="mono"><span class="rank-num">#39</span> <span class="score-pill score-low">42.9</span></td><td><a class="state-row-link" href="oklahoma/index.html"><span class="mono state-code-box">OK</span> <strong>Oklahoma</strong></a><div class="state-sub-tags"><span class="tier-badge tier-1 mono">L1</span> <span class="driver-tag">Health Vio</span></div></td><td class="num mono"><div>11.2%</div><div class="cell-sub">101 CWS · 46 SV</div></td><td class="num mono"><div>12.1%</div><div class="cell-sub">367k ppl</div></td><td class="num mono"><div>4.0</div><div class="cell-sub">16k lines</div></td><td class="num mono"><div>$3,177</div><div class="cell-sub">$13.1B total</div></td><td class="num mono"><div>8.7%</div><div class="cell-sub">357k ppl</div></td><td class="num mono">263 L/d</td></tr>
+          <tr data-dir-row data-tier="3" data-climate="water_rich" data-search="tennessee tn tennessee lead/1k" data-sort-severity="43.262" data-sort-scale="53.191" data-sort-tier="3" data-sort-name="tennessee" data-sort-health="0.899" data-sort-pfas="13.237" data-sort-lead="11.182" data-sort-need="2105.24" data-sort-wells="8.127" data-sort-home="307.00"><td class="mono"><span class="rank-num">#38</span> <span class="score-pill score-low">43.3</span></td><td><a class="state-row-link" href="tennessee/index.html"><span class="mono state-code-box">TN</span> <strong>Tennessee</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Lead/1k</span></div></td><td class="num mono"><div>0.9%</div><div class="cell-sub">4 CWS · 12 SV</div></td><td class="num mono"><div>13.2%</div><div class="cell-sub">1.0M ppl</div></td><td class="num mono"><div>11.2</div><div class="cell-sub">82k lines</div></td><td class="num mono"><div>$2,105</div><div class="cell-sub">$15.4B total</div></td><td class="num mono"><div>8.1%</div><div class="cell-sub">594k ppl</div></td><td class="num mono">307 L/d</td></tr>
+          <tr data-dir-row data-tier="3" data-climate="mixed" data-search="oklahoma ok oklahoma health vio" data-sort-severity="42.908" data-sort-scale="44.043" data-sort-tier="3" data-sort-name="oklahoma" data-sort-health="11.210" data-sort-pfas="12.110" data-sort-lead="3.991" data-sort-need="3177.08" data-sort-wells="8.655" data-sort-home="263.00"><td class="mono"><span class="rank-num">#39</span> <span class="score-pill score-low">42.9</span></td><td><a class="state-row-link" href="oklahoma/index.html"><span class="mono state-code-box">OK</span> <strong>Oklahoma</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Health Vio</span></div></td><td class="num mono"><div>11.2%</div><div class="cell-sub">101 CWS · 46 SV</div></td><td class="num mono"><div>12.1%</div><div class="cell-sub">367k ppl</div></td><td class="num mono"><div>4.0</div><div class="cell-sub">16k lines</div></td><td class="num mono"><div>$3,177</div><div class="cell-sub">$13.1B total</div></td><td class="num mono"><div>8.7%</div><div class="cell-sub">357k ppl</div></td><td class="num mono">263 L/d</td></tr>
           <tr data-dir-row data-tier="1" data-climate="arid" data-search="nevada nv nevada health vio" data-sort-severity="42.199" data-sort-scale="29.787" data-sort-tier="1" data-sort-name="nevada" data-sort-health="12.322" data-sort-pfas="16.006" data-sort-lead="0.387" data-sort-need="2102.26" data-sort-wells="5.867" data-sort-home="463.00"><td class="mono"><span class="rank-num">#40</span> <span class="score-pill score-low">42.2</span></td><td><a class="state-row-link" href="nevada/index.html"><span class="mono state-code-box">NV</span> <strong>Nevada</strong></a><div class="state-sub-tags"><span class="tier-badge tier-1 mono">L1</span> <span class="driver-tag">Health Vio</span></div></td><td class="num mono"><div>12.3%</div><div class="cell-sub">26 CWS · 19 SV</div></td><td class="num mono"><div>16.0%</div><div class="cell-sub">488k ppl</div></td><td class="num mono"><div>0.4</div><div class="cell-sub">1k lines</div></td><td class="num mono"><div>$2,102</div><div class="cell-sub">$6.9B total</div></td><td class="num mono"><div>5.9%</div><div class="cell-sub">193k ppl</div></td><td class="num mono">463 L/d</td></tr>
           <tr data-dir-row data-tier="1" data-climate="water_rich" data-search="vermont vt vermont wells %" data-sort-severity="41.844" data-sort-scale="11.702" data-sort-tier="1" data-sort-name="vermont" data-sort-health="2.228" data-sort-pfas="0.000" data-sort-lead="2.462" data-sort-need="6049.67" data-sort-wells="37.818" data-sort-home="164.00"><td class="mono"><span class="rank-num">#41</span> <span class="score-pill score-low">41.8</span></td><td><a class="state-row-link" href="vermont/index.html"><span class="mono state-code-box">VT</span> <strong>Vermont</strong></a><div class="state-sub-tags"><span class="tier-badge tier-1 mono">L1</span> <span class="driver-tag">Wells %</span></div></td><td class="num mono"><div>2.2%</div><div class="cell-sub">9 CWS · 4 SV</div></td><td class="num mono"><div>0.0%</div><div class="cell-sub">0 ppl</div></td><td class="num mono"><div>2.5</div><div class="cell-sub">2k lines</div></td><td class="num mono"><div>$6,050</div><div class="cell-sub">$3.9B total</div></td><td class="num mono"><div>37.8%</div><div class="cell-sub">244k ppl</div></td><td class="num mono">164 L/d</td></tr>
           <tr data-dir-row data-tier="3" data-climate="arid" data-search="arizona az arizona home use" data-sort-severity="41.844" data-sort-scale="46.383" data-sort-tier="3" data-sort-name="arizona" data-sort-health="7.609" data-sort-pfas="15.371" data-sort-lead="0.400" data-sort-need="2203.62" data-sort-wells="2.862" data-sort-home="553.00"><td class="mono"><span class="rank-num">#42</span> <span class="score-pill score-low">41.8</span></td><td><a class="state-row-link" href="arizona/index.html"><span class="mono state-code-box">AZ</span> <strong>Arizona</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Home Use</span></div></td><td class="num mono"><div>7.6%</div><div class="cell-sub">70 CWS · 48 SV</div></td><td class="num mono"><div>15.4%</div><div class="cell-sub">1.0M ppl</div></td><td class="num mono"><div>0.4</div><div class="cell-sub">3k lines</div></td><td class="num mono"><div>$2,204</div><div class="cell-sub">$16.8B total</div></td><td class="num mono"><div>2.9%</div><div class="cell-sub">218k ppl</div></td><td class="num mono">553 L/d</td></tr>

@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Tennessee."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://www.tn.gov/environment/program-areas/wr-water-resources/water-quality/drinking-water-redirect.html"
+note = "Four state bodies split Tennessee water: TDEC Division of Water Resources (SDWA primacy & DWSRF/CWSRF), Tennessee Board of Utility Regulation (TBUR/Comptroller — utility-district water-loss & financial oversight), Tennessee Public Utility Commission (TPUC — investor-owned utilities like Tennessee American Water), and TDH (health advisories) — alongside 454 community systems."
 [metric.benchmarks.israel]
 value = 1
 low = 1

@@ -1,0 +1,39 @@
+# Tulsa tap check from EPA SDWIS & UCMR 5 (2023-2026).
+
+id = "tulsa"
+name = "Tulsa"
+utility = "City of Tulsa Water and Sewer Department"
+pwsid = "OK1020418"
+population = 413000
+source_water = "Surface water (Lakes Spavinaw, Eucha & Oologah — Mohawk & A.B. Jewell WTPs)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OK1020418/JSON"
+note = "Oklahoma's second-largest water utility (413k residents, plus wholesale regional suburbs). EPA SDWIS records 0 health-based violations since 2020 and 1.53 ppb 90th-percentile tap lead (2026, 1.2 ppb in 2025), while EPA UCMR 5 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 1.53
+low = 1.53
+high = 1.53
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0.00153 mg/L (1.53 ppb) 90th-percentile tap lead in EPA SDWIS (1.2 ppb in 2025); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2023."

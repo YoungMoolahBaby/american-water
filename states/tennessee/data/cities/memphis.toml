@@ -1,0 +1,39 @@
+# Memphis tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "memphis"
+name = "Memphis"
+utility = "Memphis Light, Gas and Water (MLGW)"
+pwsid = "TN0000450"
+population = 659500
+source_water = "Groundwater (Memphis Sand Aquifer — 175+ deep artesian wells)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/TN0000450/JSON"
+note = "Serves 660k residents across Shelby County from the deep Memphis Sand Aquifer. EPA SDWIS records 0 health-based violations since 2020 and UCMR 5 PFAS was non-detect, while 90th-percentile tap lead dropped from 8.75 ppb (2019) and 5.7 ppb (2022) to 4.73 ppb (2025) — just below the Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "lead"
+value = 4.73
+low = 4.73
+high = 4.73
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.00473 mg/L (4.73 ppb) 90th-percentile tap lead in EPA SDWIS (improved from 5.7 ppb in 2022 and 8.75 ppb in 2019); meets EPA's 15 ppb Action Level and sits just under Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Oct 2024."

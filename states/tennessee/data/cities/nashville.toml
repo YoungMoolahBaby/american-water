@@ -1,0 +1,39 @@
+# Nashville tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "nashville"
+name = "Nashville"
+utility = "Metro Water Services (Nashville & Davidson County)"
+pwsid = "TN0000494"
+population = 789969
+source_water = "Surface water (Cumberland River — Omohundro & K.R. Harrington WTPs)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/TN0000494/JSON"
+note = "Tennessee's largest public water utility (790k residents across Davidson County and wholesale customers). EPA SDWIS records 0 health-based violations since 2020 and 0.8 ppb 90th-percentile tap lead (2025, down from 1.0 ppb in 2022 and 1.6 ppb in 2019), while EPA UCMR 5 recorded non-detect regulated PFAS."
+
+[[reading]]
+standard = "lead"
+value = 0.8
+low = 0.8
+high = 0.8
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31)"
+note = "0.0008 mg/L (0.8 ppb) 90th-percentile tap lead in EPA SDWIS (down from 1.0 ppb in 2022 and 1.6 ppb in 2019); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Nov 2023."

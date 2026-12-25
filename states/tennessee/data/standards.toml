@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "tn_1m_pfas_jackson_and_37_utilities_vs_denmark"
+topic = "1.02M Tennesseans (13.2%) across 37 utilities over federal PFAS limits, led by Jackson (20.0 ppt PFOS / 16.3 ppt PFHxS)"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Nashville, Memphis, Knoxville & Chattanooga: non-detect regulated PFAS (KUB 3.7 ppt & Chattanooga 9.5 ppt PFBS); statewide: 1,016,845 residents across 37 utilities > EPA 4 ppt"
+metro_worst = "Jackson, TN (91k): 20.0 ppt PFOS (5x EPA MCL) & 16.3 ppt PFHxS; Fort Campbell (33.6 ppt PFHxS / 27.3 ppt PFOS); Savannah Valley UD (35.0 ppt PFOA / 18.0 ppt PFOS)"
+global_best = "2.0 ppt legal PFAS limit & 97 L/day home water use"
+global_place = "Denmark"
+why_gap = "Industrial, military AFFF, and river-corridor PFAS plumes push 37 Tennessee utilities above federal MCLs across Middle, West, and East Tennessee, while household use averages 307 L/day (3.2x Denmark)."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "tn_82k_lead_lines_memphis_and_15b_backlog_vs_netherlands"
+topic = "81,796 lead/GRR pipes (11.2 per 1,000), Memphis near 5 ppb cap & $15.4B 20-year backlog"
+standard_ids = ["lead"]
+flagship_now = "Nashville: 0.8 ppb lead (2025); Knoxville: 0.6 ppb; Chattanooga: 1.0 ppb; Jackson: 0.5 ppb"
+metro_worst = "Memphis (MLGW, 660k): 4.73 ppb lead (2025, down from 5.7 ppb in 2022 and 8.75 ppb in 2019); statewide: 81,796 lead/GRR lines & 12 EPA Serious Violators"
+global_best = "5.0 ppb legal lead cap, near-zero buried lead pipes & 99.83% compliance across 10 regional utilities"
+global_place = "Netherlands"
+why_gap = "While Tennessee's major river utilities hold low tap lead, 81,796 legacy lead/GRR service lines (29,357 lead + 52,439 GRR) and 454 separate community systems leave a $15.4B 20-year capital need."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"

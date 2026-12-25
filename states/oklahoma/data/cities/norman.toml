@@ -1,0 +1,39 @@
+# Norman tap check from EPA SDWIS & UCMR 5 (2024-2026).
+
+id = "norman"
+name = "Norman"
+utility = "Norman Utilities Authority"
+pwsid = "OK1020801"
+population = 104868
+source_water = "Surface water & groundwater (Lake Thunderbird, Garber-Wellington Aquifer & OKC supplemental)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OK1020801/JSON"
+note = "Serves 105k residents south of Oklahoma City from Lake Thunderbird and Garber-Wellington groundwater wells. EPA SDWIS records 0.0 ppb 90th-percentile tap lead (2026, 0.55 ppb in 2025) and one Oct 2024 LCRR health-based violation (code 2E/351), while EPA UCMR 5 detected trace PFBS (3.0 ppt) with non-detect PFOA, PFOS, and PFHxS."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0.0 mg/L (non-detect 90th percentile) in EPA SDWIS (0.55 ppb in 2025); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Apr 2024 (trace 3.0 ppt PFBS detected)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Apr 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Apr 2024."

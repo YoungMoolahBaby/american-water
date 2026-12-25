@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Oklahoma's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Oklahoma bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Oklahoma bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Oklahoma | Oklahoma Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Oklahoma agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Oklahoma statutory limits). |
-| Oklahoma | Oklahoma Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Oklahoma | Oklahoma Department of Environmental Quality (ODEQ — Water Quality Division) | regulator | Holds SDWA primacy over 1,290 active public water systems (885 community systems), issues treatment permits and enforcement orders, certifies water operators, and co-administers DWSRF project priority lists with OWRB. | Cannot enforce SDWA testing on 356,860 Oklahomans using private domestic wells and does not allocate surface or groundwater rights (OWRB does). |
+| Oklahoma | Oklahoma Water Resources Board (OWRB) | funder | Issues surface-water and groundwater appropriation permits, updates the Oklahoma Comprehensive Water Plan, licenses well drillers, and manages bond financing for Oklahoma's DWSRF (with ODEQ) and CWSRF. | Does not enforce Safe Drinking Water Act health compliance (ODEQ does) and relies mostly on repayable loan funds to address a $13.1B backlog. |
+| Oklahoma | Oklahoma Corporation Commission (OCC) | regulator | Regulates investor-owned water utilities and protects freshwater aquifers from oil and gas drilling and saltwater/brine disposal injection wells. | Does not regulate municipal utilities or rural water districts (OKC, Tulsa, Broken Arrow, Norman, Stillwater), which serve almost all Oklahomans. |
+| Oklahoma | Oklahoma State Department of Health (OSDH) | planner | Publishes public-health advisories on childhood lead exposure, nitrate, arsenic, and rural private-well safety. | Does not hold SDWA enforcement authority or water-infrastructure financing authority. |
+| Oklahoma | Oklahoma Municipal Authorities & Rural Water Districts (885 Community Systems) | operator | Major metro systems (Oklahoma City 644k, Tulsa 413k, Broken Arrow 116k, Norman 105k, Stillwater 53k) and ~880 small towns and Rural Water Districts (RWDs) operate reservoirs, wells, and distribution lines. | Hundreds of tiny towns and RWDs struggle with disinfection byproducts (TTHM/HAA5), nitrate, arsenic, and aging pipes, producing 101 health-violating CWS and 46 EPA Serious Violators. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Oklahoma Local Water Rates & Municipal Bonds (Placeholder) | Oklahoma Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Oklahoma's real DWSRF, CWSRF, and state grant annual capacities. |
+| Oklahoma Utility Rates & OWRB/ODEQ DWSRF/CWSRF Loans (Full Annual Grants Not Yet Cataloged) | Oklahoma Municipal Authorities & Rural Water Districts (885 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable OWRB/ODEQ SRF loans carry most of Oklahoma's $13.1B 20-year water and wastewater backlog ($9.71B drinking water + $3.44B clean water), while 101 small CWS breach federal health standards. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 101 health-violating utilities (11.2% of CWS) & 46 EPA Serious Violators expose rural fragmentation
 
-- **Bodies involved:** Oklahoma Drinking Water Primacy Agency; Oklahoma Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Oklahoma lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Oklahoma statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Oklahoma Department of Environmental Quality (ODEQ — Water Quality Division); Oklahoma Water Resources Board (OWRB); Oklahoma Municipal Authorities & Rural Water Districts (885 Community Systems)
+- **Visible right now in:** Stillwater, Norman, Oklahoma City
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5), Nitrate (as N), Arsenic
+- **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Oklahoma operates 885 community systems (1,290 total PWS), producing 101 health-violating CWS (11.2%, 102,629 residents) and 46 EPA Serious Violators — mostly small towns and Rural Water Districts hit by TTHM/HAA5, TOC, nitrate, and arsenic.
+- **Concrete Oklahoma lever:** Tie OWRB/ODEQ principal-forgiveness grants to regional wholesale interconnections (linking distressed RWDs to OKC, Tulsa, and regional plants) and shared certified-operator pools.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance.
+- [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=OK&p_systyp=CWS&p_act=Y)
+
+### Broken Arrow (51.3 ppt PFOS / 15.2 ppt PFHxS) & Verdigris River utilities drive 367k-resident PFAS gap
+
+- **Bodies involved:** Oklahoma Department of Environmental Quality (ODEQ — Water Quality Division); Oklahoma Water Resources Board (OWRB); Oklahoma Municipal Authorities & Rural Water Districts (885 Community Systems)
+- **Visible right now in:** Broken Arrow, Stillwater, Tulsa
+- **Hazards affected:** PFOS (PFAS), PFHxS (PFAS), PFOA (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
+- **What drops through the seam:** EPA UCMR 5 identified 13 of 166 tested Oklahoma systems (367,204 residents, 12.1%) above 2024 EPA PFAS MCLs — led by Verdigris River utilities Broken Arrow (51.3 ppt PFOS / 15.2 ppt PFHxS) and Wagoner Co. RWDs #4/#5 (29.5-34.0 ppt PFOS), plus Stillwater (8.6 ppt PFOS) and Edmond (6.4 ppt PFOS).
+- **Concrete Oklahoma lever:** Trace and enforce upstream Verdigris River/airfield PFAS discharge controls while targeting ODEQ/OWRB BIL Emerging Contaminants grants toward regional GAC/ion-exchange upgrades.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water systems.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### Water quality (ODEQ), allocation/financing (OWRB), and oilfield brine protection (OCC) split across three agencies
+
+- **Bodies involved:** Oklahoma Department of Environmental Quality (ODEQ — Water Quality Division); Oklahoma Water Resources Board (OWRB); Oklahoma Corporation Commission (OCC)
+- **Visible right now in:** Oklahoma City, Norman, Tulsa
+- **Hazards affected:** Arsenic, Nitrate (as N)
+- **Scorecard measures:** State and regional bodies that share responsibility for water; Water used at home, per person per day
+- **What drops through the seam:** ODEQ regulates tap safety, OWRB permits groundwater/surface withdrawals and runs SRF bonds, and OCC polices oilfield saltwater injection — leaving drought allocation, Arbuckle-Simpson/Ogallala overdraft, and aquifer quality fragmented.
+- **Concrete Oklahoma lever:** Integrate ODEQ source-water quality data directly into OWRB drought/allocation permits and OCC injection-well reviews under a unified Comprehensive Water Plan.
+- **Global benchmark contrast:** Singapore's PUB and Israel's Water Authority integrate allocation, aquifer protection, treatment, and financing under one statutory body.
+- [source](https://oklahoma.gov/owrb.html)
+
+### 357k residents on unregulated private wells & 16,457 projected lead/GRR pipes
+
+- **Bodies involved:** Oklahoma Department of Environmental Quality (ODEQ — Water Quality Division); Oklahoma State Department of Health (OSDH); Oklahoma Municipal Authorities & Rural Water Districts (885 Community Systems)
+- **Visible right now in:** Norman, Stillwater, Tulsa
+- **Hazards affected:** Lead, Nitrate (as N), Arsenic
+- **Scorecard measures:** People drinking from private wells; Lead service lines still in the ground
+- **What drops through the seam:** 356,860 rural Oklahomans draw from private domestic wells outside SDWA monitoring (vulnerable to naturally occurring arsenic, hexavalent chromium in Garber-Wellington aquifers, and nitrate), alongside 16,457 projected lead/GRR service lines.
+- **Concrete Oklahoma lever:** Deploy ODEQ/OWRB BIL LSLR grants to close service-line inventories and replace lead/GRR pipes before 2037, and expand OSDH rural well testing.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap with near-zero lead pipes, while Denmark maps aquifers nationwide.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
 
 ## Notes and sources
 
-**Oklahoma Drinking Water Primacy Agency** (`state_primacy_agency`) — Oklahoma
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Oklahoma agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Oklahoma statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Oklahoma Department of Environmental Quality (ODEQ — Water Quality Division)** (`ok_odeq`) — Oklahoma
+  - Owns: Holds SDWA primacy over 1,290 active public water systems (885 community systems), issues treatment permits and enforcement orders, certifies water operators, and co-administers DWSRF project priority lists with OWRB.
+  - Limit: Cannot enforce SDWA testing on 356,860 Oklahomans using private domestic wells and does not allocate surface or groundwater rights (OWRB does). [source](https://www.deq.ok.gov/water-quality-division/)
 
-**Oklahoma Local Public Water Systems** (`local_utilities`) — Oklahoma
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Oklahoma Water Resources Board (OWRB)** (`ok_owrb`) — Oklahoma
+  - Owns: Issues surface-water and groundwater appropriation permits, updates the Oklahoma Comprehensive Water Plan, licenses well drillers, and manages bond financing for Oklahoma's DWSRF (with ODEQ) and CWSRF.
+  - Limit: Does not enforce Safe Drinking Water Act health compliance (ODEQ does) and relies mostly on repayable loan funds to address a $13.1B backlog. [source](https://oklahoma.gov/owrb.html)
+
+**Oklahoma Corporation Commission (OCC)** (`ok_occ`) — Oklahoma
+  - Owns: Regulates investor-owned water utilities and protects freshwater aquifers from oil and gas drilling and saltwater/brine disposal injection wells.
+  - Limit: Does not regulate municipal utilities or rural water districts (OKC, Tulsa, Broken Arrow, Norman, Stillwater), which serve almost all Oklahomans. [source](https://oklahoma.gov/occ.html)
+
+**Oklahoma State Department of Health (OSDH)** (`ok_osdh`) — Oklahoma
+  - Owns: Publishes public-health advisories on childhood lead exposure, nitrate, arsenic, and rural private-well safety.
+  - Limit: Does not hold SDWA enforcement authority or water-infrastructure financing authority. [source](https://oklahoma.gov/health.html)
+
+**Oklahoma Municipal Authorities & Rural Water Districts (885 Community Systems)** (`local_utilities`) — Oklahoma
+  - Owns: Major metro systems (Oklahoma City 644k, Tulsa 413k, Broken Arrow 116k, Norman 105k, Stillwater 53k) and ~880 small towns and Rural Water Districts (RWDs) operate reservoirs, wells, and distribution lines.
+  - Limit: Hundreds of tiny towns and RWDs struggle with disinfection byproducts (TTHM/HAA5), nitrate, arsenic, and aging pipes, producing 101 health-violating CWS and 46 EPA Serious Violators. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=OK&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Oklahoma Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Oklahoma Utility Rates & OWRB/ODEQ DWSRF/CWSRF Loans (Full Annual Grants Not Yet Cataloged)** (`ok_local_rates_and_owrb_odeq_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Oklahoma's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable OWRB/ODEQ SRF loans carry most of Oklahoma's $13.1B 20-year water and wastewater backlog ($9.71B drinking water + $3.44B clean water), while 101 small CWS breach federal health standards. [source](https://oklahoma.gov/owrb/financing/dwsrf.html)

@@ -1,0 +1,47 @@
+# Broken Arrow tap check from EPA SDWIS & UCMR 5 (2023-2026).
+
+id = "broken_arrow"
+name = "Broken Arrow"
+utility = "Broken Arrow Municipal Authority"
+pwsid = "OK1021508"
+population = 116330
+source_water = "Surface water (Verdigris River — Verdigris River WTP)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Oklahoma's third-largest municipal utility (116k residents in the Tulsa metro) and the state's largest PFAS hotspot: EPA UCMR 5 entry-point samples from the Verdigris River plant hit 51.3 ppt PFOS (12.8x EPA's 4 ppt MCL) and 15.2 ppt PFHxS (above EPA's 10 ppt MCL). Tap lead is 0.0 ppb (2026) with 0 SDWIS health violations since 2020."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0.0 mg/L (non-detect 90th percentile) in EPA SDWIS (down from 2.0 ppb in 2025); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through Dec 2023 (4.5 ppt PFBS also detected)."
+
+[[reading]]
+standard = "pfos"
+value = 51.3
+low = 51.3
+high = 51.3
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 peak entry-point sample (through Dec 2023)"
+note = "51.3 ppt PFOS peak in EPA UCMR 5 — 12.8x EPA's 4 ppt MCL (effective 2029) and 25x Denmark's 2 ppt sum-of-4-PFAS legal cap."
+
+[[reading]]
+standard = "pfhxs"
+value = 15.2
+low = 15.2
+high = 15.2
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 peak entry-point sample (through Dec 2023)"
+note = "15.2 ppt PFHxS peak in EPA UCMR 5 — exceeds EPA's 10 ppt PFHxS MCL and MCLG."
