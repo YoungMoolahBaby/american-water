@@ -1,0 +1,37 @@
+id = "pawtucket"
+name = "Pawtucket"
+utility = "Pawtucket Water Supply Board"
+pwsid = "RI1592021"
+population = 98130
+source_water = "Diamond Hill & Arnold Mills surface reservoirs"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/RI1592021/JSON"
+note = "Rhode Island's second-largest water system (~98k residents). Zero recent EPA health-based violations, 2.0 ppb 90th-percentile tap lead (0–2.0 ppb across recent SDWIS cycles), and non-detect PFAS in EPA UCMR 5."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 0.0
+high = 2.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (2.0 ppb latest; 0.0–2.0 ppb across last 3 cycles)"
+note = "Passes EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

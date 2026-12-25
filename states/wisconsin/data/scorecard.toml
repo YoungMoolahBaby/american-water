@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Wisconsin."
+value = 3
+low = 3
+high = 4
+year = 2026
+conf = "high"
+source = "https://dnr.wisconsin.gov/topic/DrinkingWater"
+note = "Three core state agencies split drinking-water primacy, financing, and rate approval: WI DNR (SDWA primacy, ch. NR 809 MCLs, private-well code, and SDWLP project ranking), the Public Service Commission of Wisconsin (PSC, regulating rates and major capital authorizations for both municipal and private water utilities), and the WI Department of Administration (DOA, administering Safe Drinking Water Loan Program bond financing), alongside WI DHS health advisories (high end 4)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

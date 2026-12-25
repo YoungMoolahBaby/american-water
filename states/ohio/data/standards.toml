@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "oh_pfas_vs_denmark"
+topic = "PFAS in major river & reservoir metros"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Columbus: 5.3 ppt PFOA (2024); 3.83M Ohioans (38.7% tested) > EPA 4 ppt MCL"
+metro_worst = "Akron: 7.3 ppt PFOA; Cincinnati: 6.1 ppt PFOS; Columbus: 5.3 ppt PFOA"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Three of Ohio's five largest metro utilities (Columbus, Cincinnati, Akron) recorded UCMR 5 PFAS peaks above EPA's 2024 4 ppt MCL — 2.6x to 3.7x Denmark's 2 ppt sum-of-4-PFAS legal limit — while Lake Erie hubs (Cleveland, Toledo) tested non-detect."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "oh_lead_lines_vs_netherlands"
+topic = "Buried lead service line inventory"
+standard_ids = ["lead"]
+flagship_now = "Columbus: 1.2 ppb 90th pct; 406,565 projected OH lead/GRR lines (34.2/1k)"
+metro_worst = "Akron: 2.67 ppb; Cincinnati: 2.05 ppb (406,565 buried lines statewide — top 3 U.S. density)"
+global_best = "5.0 ppb legal cap; near-zero lead service lines"
+global_place = "Netherlands"
+why_gap = "Strong orthophosphate corrosion control keeps 90th-percentile tap lead low across Ohio's five largest cities (0.0–2.67 ppb), masking 406,565 buried lead/GRR pipes (34.2 per 1,000 residents) that still risk disturbance spikes until physically removed."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"

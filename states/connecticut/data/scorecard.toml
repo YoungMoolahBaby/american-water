@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Connecticut."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://portal.ct.gov/dph"
+note = "Four state bodies coordinate Connecticut drinking water, source protection, utility rates, and financing: CT Department of Public Health (DPH — SDWA primacy, Action Levels & DWSRF), CT DEEP (Clean Water Fund, remediation & PFAS release reporting), CT PURA (investor-owned utility rates like Aquarion & CT Water), and Office of the State Treasurer / Water Planning Council (bond financing & state water plan)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

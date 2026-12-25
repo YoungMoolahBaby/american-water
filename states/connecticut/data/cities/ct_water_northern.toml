@@ -1,0 +1,39 @@
+id = "ct_water_northern"
+name = "Northern CT (CT Water Co.)"
+utility = "Connecticut Water Company — Northern Region Western System"
+pwsid = "CT0473011"
+population = 101313
+source_water = "Shenipsit Lake reservoir and northern CT groundwater wells"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Major investor-owned regional system serving ~101k residents in north-central Connecticut. EPA UCMR 5 July 2026 lab data show PFOA averaging 5.3 ppt (peak 8.0 ppt), PFOS averaging 4.8 ppt (peak 6.0 ppt), and PFHxS at 3.0 ppt — failing EPA's 2029 4.0 ppt federal MCLs for both PFOA and PFOS."
+
+[[reading]]
+standard = "pfoa"
+value = 5.3
+low = 4.0
+high = 8.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (8 detections: 4.0–8.0 ppt)"
+note = "Exceeds EPA's 4.0 ppt 2029 federal MCL (peak 8.0 ppt)."
+
+[[reading]]
+standard = "pfos"
+value = 4.8
+low = 4.0
+high = 6.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (4 detections: 4.0–6.0 ppt)"
+note = "Exceeds EPA's 4.0 ppt 2029 federal MCL (peak 6.0 ppt)."
+
+[[reading]]
+standard = "pfhxs"
+value = 3.0
+low = 3.0
+high = 3.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point sample (1 detection at 3.0 ppt)"
+note = "Below EPA's 10 ppt MCL/MCLG."

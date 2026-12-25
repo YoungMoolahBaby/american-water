@@ -1,0 +1,37 @@
+id = "toledo"
+name = "Toledo"
+utility = "City of Toledo Division of Water Treatment"
+pwsid = "OH4801411"
+population = 360000
+source_water = "Surface water (Western Basin of Lake Erie — Collins Park Water Treatment Plant)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OH4801411/JSON"
+note = "Western Lake Erie tests non-detect for regulated PFAS (only 5.0 ppt PFBA in UCMR 5) and holds 90th-percentile tap lead at 0.0 ppb, while Toledo's primary threat remains summer cyanotoxin blooms from agricultural phosphorus runoff."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb across 2024, 2025, and 2026 compliance windows)"
+note = "Passes EPA and Dutch tap-lead limits; EPA SDWIS logged one 2023 Surface Water Treatment Rule turbidity treatment-technique notice (code 0300)."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (120 records through Mar 2025; only unregulated PFBA detected at 5.0 ppt in Jun 2024)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (120 records through Mar 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (120 records through Mar 2025; all below 3.0 ppt MRL)."

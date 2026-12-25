@@ -4,13 +4,15 @@
 id = "indiana"
 name = "Indiana"
 short_name = "IN"
-metro_name = "Indianapolis Metro"
+metro_name = "Indianapolis · Fort Wayne · NW Indiana · South Bend"
+metro_tap_label = "Indianapolis · Fort Wayne · NW Indiana · Evansville · South Bend"
 flagship_city = "Indianapolis"
 flagship_city_id = "indianapolis"
-secondary_city_ids = []
+secondary_city_ids = ["fort_wayne", "northwest_indiana", "evansville", "south_bend"]
 climate = "water_rich"
+health_agency = "Indiana Department of Environmental Management (IDEM)"
 has_wasm_sandbox = false
-utilities_label = "711 community utilities"
+utilities_label = "767 community utilities"
 
 [federal_triage]
 population = 6973333

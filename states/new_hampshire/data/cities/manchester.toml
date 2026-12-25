@@ -1,0 +1,47 @@
+id = "manchester"
+name = "Manchester"
+utility = "Manchester Water Works"
+pwsid = "NH1471010"
+population = 123500
+source_water = "Lake Massabesic (surface water)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "New Hampshire's largest public water utility (~124k residents). Zero recent EPA health violations and 0.0 ppb 90th-percentile tap lead across the last 3 EPA SDWIS cycles, yet EPA UCMR 5 July 2026 testing detected PFOA averaging 4.5 ppt (4.0–5.0 ppt) — passing NHDES's 12 ppt state MCL while exceeding EPA's 2029 4.0 ppt federal limit."
+
+[[reading]]
+standard = "pfoa"
+value = 4.5
+low = 4.0
+high = 5.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (4 detections: 4.0–5.0 ppt)"
+note = "Passes NHDES's 12 ppt state MCL, but exceeds EPA's 4.0 ppt 2029 federal MCL and Denmark's 2 ppt limit."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb across last 3 compliance cycles)"
+note = "Meets EPA's 0 ppb health goal, EPA's 15 ppb Action Level, and the Dutch 5 ppb bar at the 90th percentile."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."

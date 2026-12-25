@@ -1,0 +1,37 @@
+id = "cheyenne"
+name = "Cheyenne"
+utility = "Cheyenne Board of Public Utilities (BOPU)"
+pwsid = "WY5600011"
+population = 64165
+source_water = "Medicine Bow / Sierra Madre mountain snowpack reservoirs & groundwater wellfields"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WY5600011/JSON"
+note = "Wyoming's capital and largest water utility (~64k residents), regulated directly by EPA Region 8. Non-detect for PFAS in UCMR 5, but EPA SDWIS 90th-percentile tap lead hit 15.0 ppb (9.0–15.0 ppb across recent cycles) — right on EPA's 15 ppb Action Level, 3x the Dutch 5 ppb bar, and above EPA's Nov 2027 10 ppb LCRI threshold."
+
+[[reading]]
+standard = "lead"
+value = 15.0
+low = 9.0
+high = 15.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (15.0 ppb latest; 9.0–10.0 ppb in prior cycles)"
+note = "Sits right at EPA's 15 ppb Action Level, exceeds EPA's 0 ppb health goal and Nov 2027 10 ppb LCRI bar, and is 3x the Dutch 5 ppb legal limit."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

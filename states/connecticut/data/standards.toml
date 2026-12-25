@@ -39,11 +39,11 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if Connecticut enforces a stricter or earlier state MCL."
+why_gap = "CT DPH issued a non-enforceable 16 ppt health-based Action Level, while EPA's 2024 federal legal limit drops to 4 ppt by 2029 against a 0 ppt health goal — leaving 35 of 63 tested CT utilities (65.7% of tested residents) facing PFAS retrofits."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
-source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+label = "EPA MCL, effective 2029 (CT DPH Action Level: 16 ppt)"
+source = "https://portal.ct.gov/dph"
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,11 +53,11 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "CT DPH issued a 10 ppt Action Level, while EPA's 2024 federal legal limit drops to 4 ppt by 2029 against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
-source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+label = "EPA MCL, effective 2029 (CT DPH Action Level: 10 ppt)"
+source = "https://portal.ct.gov/dph"
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -165,3 +165,38 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ---------------------------------------------- Global best-in-class comparison
+
+[[global_benchmark]]
+id = "ct_pfas_vs_denmark"
+topic = "PFAS (Forever Chemicals)"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Hartford MDC non-detect (protected watershed reservoirs)"
+metro_worst = "Aquarion Bridgeport 7.7 ppt PFOA (10.9 peak) / 6.3 PFOS; New Haven RWA 5.7 PFOA / 5.7 PFOS (10.7 peak)"
+global_best = "Denmark 2 ppt legal limit (sum of 4 PFAS); Netherlands 4.4 ppt PEQ advisory"
+global_place = "Denmark & Netherlands"
+why_gap = "65.7% of Connecticut's UCMR 5 tested population (1.70M residents across 35/63 utilities — #3 in the Lower 48) exceeds EPA's 2029 4 ppt PFOA/PFOS limits, while CT DPH's 10–16 ppt Action Levels are not enforceable MCLs."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "ct_lead_vs_netherlands"
+topic = "Lead at the Tap (Large Metros vs. Legacy Lines)"
+standard_ids = ["lead"]
+flagship_now = "Hartford MDC, New Haven RWA, Bridgeport & Stamford all at 0 ppb 90th pct"
+metro_worst = "11,481 projected lead/GRR lines still remain statewide across older CT neighborhoods"
+global_best = "Netherlands 5 ppb legal limit (nearly zero lead pipes remaining)"
+global_place = "Netherlands"
+why_gap = "Connecticut's largest utilities achieve 0 ppb 90th-percentile tap lead through corrosion control, yet 11,481 buried lead/GRR lines remain to be excavated by EPA's 2037 deadline."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/CT0640011/JSON"
+
+[[global_benchmark]]
+id = "ct_micro_systems_vs_netherlands"
+topic = "Small-System Fragmentation & Private Wells"
+standard_ids = ["arsenic", "manganese"]
+flagship_now = "4 large metro utilities serve 1.28M residents with zero 3-yr health violations"
+metro_worst = "125 tiny CWS (26.3% of CT utilities) logged 3-yr health/TT violations + 862,553 people on private bedrock wells"
+global_best = "Netherlands consolidated >200 utilities into 10 regional public companies (99.83% compliance, ~100% piped)"
+global_place = "Netherlands"
+why_gap = "Connecticut's public water works well in major metros, but tiny isolated community systems fail federal compliance at the highest percentage rate in the U.S., and 23.4% of residents rely on untested bedrock wells."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CT&p_systyp=CWS&p_act=Y"

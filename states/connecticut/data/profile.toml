@@ -4,13 +4,15 @@
 id = "connecticut"
 name = "Connecticut"
 short_name = "CT"
-metro_name = "Hartford Metro"
+metro_name = "Hartford · New Haven · Fairfield County"
+metro_tap_label = "Hartford · New Haven · Bridgeport · Stamford · Northern CT"
 flagship_city = "Hartford"
 flagship_city_id = "hartford"
-secondary_city_ids = []
+secondary_city_ids = ["new_haven_rwa", "bridgeport_aquarion", "stamford_aquarion", "ct_water_northern"]
 climate = "water_rich"
+health_agency = "Connecticut Department of Public Health (DPH)"
 has_wasm_sandbox = false
-utilities_label = "504 community utilities"
+utilities_label = "476 community utilities"
 
 [federal_triage]
 population = 3688496

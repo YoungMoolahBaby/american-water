@@ -39,11 +39,11 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if Rhode Island enforces a stricter or earlier state MCL."
+why_gap = "Rhode Island's PFAS Act established a 20 ppt state MCL for the sum of 6 PFAS (PFAS6), while EPA's 2024 federal legal limit drops PFOA to 4 ppt by 2029 against a 0 ppt health goal — hitting 11 of 29 tested RI utilities (26.0% of tested residents)."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
-source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+label = "EPA MCL (2029); RI PFAS6 20 ppt sum active now"
+source = "https://health.ri.gov/water/about/pfas/"
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,11 +53,11 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "Covered under Rhode Island's 20 ppt PFAS6 sum MCL now, dropping to EPA's 4 ppt individual MCL by 2029 against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
-source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+label = "EPA MCL (2029); RI PFAS6 20 ppt sum active now"
+source = "https://health.ri.gov/water/about/pfas/"
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ---------------------------------------------- Global best-in-class comparison
+
+[[global_benchmark]]
+id = "ri_lead_vs_netherlands"
+topic = "Buried Lead Pipe Density (#2 Worst in U.S.)"
+standard_ids = ["lead"]
+flagship_now = "Providence Water cut 2025 90th-pct lead to 2.0 ppb (was 10–22 ppb in prior SDWIS cycles)"
+metro_worst = "38,998 projected RI lead/GRR lines (35.0 per 1,000 residents — #2 in Lower 48); Kent County 7.6 ppb"
+global_best = "Netherlands 5 ppb legal limit (nearly zero lead pipes remaining)"
+global_place = "Netherlands"
+why_gap = "Rhode Island carries one of the densest legacy lead-pipe burdens in America; Providence Water targets 100% replacement by 2033, yet Kent County (7.6 ppb) still exceeds the Dutch 5 ppb legal bar."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+
+[[global_benchmark]]
+id = "ri_pfas_vs_denmark"
+topic = "PFAS (Forever Chemicals)"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Providence Water non-detect for PFAS (Scituate Reservoir)"
+metro_worst = "Kent County 6.3 ppt PFOA (7.5 peak); Woonsocket 5.8 ppt PFOA; 26.0% of tested RI residents > EPA 4 ppt"
+global_best = "Denmark 2 ppt legal limit (sum of 4 PFAS); Netherlands 4.4 ppt PEQ advisory"
+global_place = "Denmark & Netherlands"
+why_gap = "Rhode Island's 20 ppt PFAS6 sum MCL is 5x looser than EPA's 2029 4 ppt PFOA/PFOS limits — leaving 11 of 29 tested RI utilities (267,093 residents) needing treatment upgrades."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Wisconsin's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Wisconsin bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**4 Wisconsin bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,10 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Wisconsin | Wisconsin Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Wisconsin agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Wisconsin statutory limits). |
-| Wisconsin | Wisconsin Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Wisconsin | Wisconsin Department of Natural Resources (WI DNR) | regulator | Holds federal Safe Drinking Water Act primacy over 10,619 active public water systems (1,051 community systems), enforces ch. NR 809 drinking-water MCLs and ch. NR 812 well-drilling codes, and ranks Safe Drinking Water Loan Program projects. | Cannot enforce public drinking-water MCLs on private domestic wells serving 1.60 million residents and cannot unilaterally raise utility rates to fund lead or PFAS treatment. |
+| Wisconsin | Public Service Commission of Wisconsin (PSC) | regulator | Uniquely regulates water rates, service rules, and major capital construction authorizations for both municipal and investor-owned water utilities across Wisconsin. | Does not set drinking-water health standards or run municipal water plants, and its rate-case reviews add a separate approval layer for capital upgrades. |
+| Wisconsin | Wisconsin Department of Administration (DOA — Environmental Improvement Fund) | funder | Co-administers bond financing and loan disbursements for the Safe Drinking Water Loan Program (SDWLP) and Clean Water Fund Program alongside WI DNR. | Provides repayable loans and limited principal forgiveness rather than a unified statewide grant pool sized to Wisconsin's $23.8B 20-year backlog. |
+| Wisconsin | Wisconsin Local Public Water Systems (1,051 Community Systems) | operator | Municipal utilities from Milwaukee Water Works (626k) and Madison Water Utility (272k) down to rural village groundwater systems operate plants, maintain mains, and fund local lead-line and PFAS upgrades. | Small and mid-size utilities lack regional economies of scale, cannot regulate upstream farm nitrate or industrial PFAS plumes, and face PSC rate scrutiny on large capital builds. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +40,71 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Wisconsin Local Water Rates & Municipal Bonds (Placeholder) | Wisconsin Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Wisconsin's real DWSRF, CWSRF, and state grant annual capacities. |
+| Wisconsin PSC-Regulated Local Rates & SDWLP Financing (Annual State Grants Not Yet Cataloged) | Wisconsin Local Public Water Systems (1,051 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and Safe Drinking Water Loan Program (SDWLP) debt carry most of Wisconsin's $23.8B 20-year backlog ($3,985/resident); municipal utilities must obtain PSC approval for rate hikes and major capital authorizations. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 193,389 projected lead/GRR lines (32.4 per 1,000 residents) concentrate in legacy cities like Milwaukee
 
-- **Bodies involved:** Wisconsin Drinking Water Primacy Agency; Wisconsin Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Wisconsin lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Wisconsin statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Wisconsin Department of Natural Resources (WI DNR); Public Service Commission of Wisconsin (PSC); Wisconsin Department of Administration (DOA — Environmental Improvement Fund); Wisconsin Local Public Water Systems (1,051 Community Systems)
+- **Visible right now in:** Milwaukee, Madison, Green Bay
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Wisconsin carries 193,389 projected lead and GRR service lines (32.4 per 1,000 people — top 5 worst density in the U.S.). Milwaukee passes EPA's 15 ppb rule at 5.3 ppb while failing the Dutch 5 ppb bar with ~65,000 lead pipes still in the ground; Madison proved full removal works (1.8 ppb).
+- **Concrete Wisconsin lever:** Pair DNR/DOA principal-forgiveness SDWLP allocations with streamlined PSC private-side LSLR tariff authority so cities can replace curb-to-tap lines at full speed ahead of the 2037 LCRI deadline.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb tap-lead cap and eliminated nearly all lead service lines across 10 consolidated regional utilities.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+
+### Groundwater cities jump from Wisconsin's 2022 70 ppt PFAS ceiling to EPA's 4 ppt / 10 ppt rules
+
+- **Bodies involved:** Wisconsin Department of Natural Resources (WI DNR); Public Service Commission of Wisconsin (PSC); Wisconsin Local Public Water Systems (1,051 Community Systems)
+- **Visible right now in:** Eau Claire, La Crosse, Madison
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** While Lake Michigan cities (Milwaukee, Green Bay) show non-detect PFAS in UCMR 5, groundwater systems like Eau Claire (11.0 ppt PFHxS), La Crosse (5.5 ppt PFOS / 5.1 ppt PFOA), and Madison (7.3 ppt PFHxS, 46.5 ppt PFBA) all passed WI's 2022 70 ppt ceiling yet face federal MCL exceedances or Denmark-gap exposures.
+- **Concrete Wisconsin lever:** Complete ch. NR 809 alignment with federal 4 ppt / 10 ppt PFAS MCLs, expand SDW-EC emerging-contaminant grants for municipal GAC/IX wellhead plants, and accelerate source-water protection around AFFF and industrial plumes.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater utilities backed by national aquifer mapping.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 1.60 million Wisconsin residents (26.8%) drink from private wells outside SDWA protection
+
+- **Bodies involved:** Wisconsin Department of Natural Resources (WI DNR)
+- **Visible right now in:** Madison, Eau Claire, La Crosse
+- **Hazards affected:** Nitrate (as N), Arsenic, PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** More than one in four Wisconsinites relies on a private domestic well exempt from ch. NR 809 testing and MCL enforcement, exposing rural households to agricultural nitrate, naturally occurring bedrock arsenic, and localized PFAS plumes.
+- **Concrete Wisconsin lever:** Require certified nitrate, arsenic, and PFAS testing at property transfer and expand state well-compensation grants to fund point-of-use reverse osmosis or replacement wells for contaminated rural homes.
+- **Global benchmark contrast:** Singapore and the Netherlands connect >99.9% of households to audited, regulated public networks.
+- [source](https://doi.org/10.5066/F7TB15V5)
+
+### 1,051 community systems face a $23.8B ($3,985/person) 20-year capital backlog under dual DNR/PSC oversight
+
+- **Bodies involved:** Wisconsin Department of Natural Resources (WI DNR); Public Service Commission of Wisconsin (PSC); Wisconsin Department of Administration (DOA — Environmental Improvement Fund); Wisconsin Local Public Water Systems (1,051 Community Systems)
+- **Visible right now in:** Milwaukee, Eau Claire, La Crosse
+- **Hazards affected:** Lead, Combined Radium (226 + 228), PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** Separate public water systems; State and regional bodies that share responsibility for water; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Wisconsin has 10,619 active public water systems (1,051 community systems) and a $3,985-per-resident 20-year EPA backlog, yet 29 CWS (15 EPA Serious Violators) still posted recent health-based violations while small utilities struggle to finance treatment plants.
+- **Concrete Wisconsin lever:** Use SDWLP prioritization and PSC regional-rate incentives to encourage shared Great Lakes / regional treatment hubs and consolidate chronically failing small community systems.
+- **Global benchmark contrast:** The Netherlands consolidated more than 200 local utilities into 10 publicly owned regional companies achieving 99.83% statutory compliance.
+- [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
 
 ## Notes and sources
 
-**Wisconsin Drinking Water Primacy Agency** (`state_primacy_agency`) — Wisconsin
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Wisconsin agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Wisconsin statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Wisconsin Department of Natural Resources (WI DNR)** (`wi_dnr`) — Wisconsin
+  - Owns: Holds federal Safe Drinking Water Act primacy over 10,619 active public water systems (1,051 community systems), enforces ch. NR 809 drinking-water MCLs and ch. NR 812 well-drilling codes, and ranks Safe Drinking Water Loan Program projects.
+  - Limit: Cannot enforce public drinking-water MCLs on private domestic wells serving 1.60 million residents and cannot unilaterally raise utility rates to fund lead or PFAS treatment. [source](https://dnr.wisconsin.gov/topic/DrinkingWater)
 
-**Wisconsin Local Public Water Systems** (`local_utilities`) — Wisconsin
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Public Service Commission of Wisconsin (PSC)** (`wi_psc`) — Wisconsin
+  - Owns: Uniquely regulates water rates, service rules, and major capital construction authorizations for both municipal and investor-owned water utilities across Wisconsin.
+  - Limit: Does not set drinking-water health standards or run municipal water plants, and its rate-case reviews add a separate approval layer for capital upgrades. [source](https://psc.wi.gov/Pages/ForUtilities/Water.aspx)
+
+**Wisconsin Department of Administration (DOA — Environmental Improvement Fund)** (`wi_doa`) — Wisconsin
+  - Owns: Co-administers bond financing and loan disbursements for the Safe Drinking Water Loan Program (SDWLP) and Clean Water Fund Program alongside WI DNR.
+  - Limit: Provides repayable loans and limited principal forgiveness rather than a unified statewide grant pool sized to Wisconsin's $23.8B 20-year backlog. [source](https://dnr.wisconsin.gov/aid/EIF.html)
+
+**Wisconsin Local Public Water Systems (1,051 Community Systems)** (`local_utilities`) — Wisconsin
+  - Owns: Municipal utilities from Milwaukee Water Works (626k) and Madison Water Utility (272k) down to rural village groundwater systems operate plants, maintain mains, and fund local lead-line and PFAS upgrades.
+  - Limit: Small and mid-size utilities lack regional economies of scale, cannot regulate upstream farm nitrate or industrial PFAS plumes, and face PSC rate scrutiny on large capital builds. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=WI&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +130,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Wisconsin Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Wisconsin PSC-Regulated Local Rates & SDWLP Financing (Annual State Grants Not Yet Cataloged)** (`wi_local_rates_and_sdwlp`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Wisconsin's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and Safe Drinking Water Loan Program (SDWLP) debt carry most of Wisconsin's $23.8B 20-year backlog ($3,985/resident); municipal utilities must obtain PSC approval for rate hikes and major capital authorizations. [source](https://dnr.wisconsin.gov/aid/SDWLP.html)

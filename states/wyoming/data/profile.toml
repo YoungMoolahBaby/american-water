@@ -4,13 +4,15 @@
 id = "wyoming"
 name = "Wyoming"
 short_name = "WY"
-metro_name = "Cheyenne Metro"
+metro_name = "Cheyenne · Casper · Laramie · Riverton"
+metro_tap_label = "Cheyenne · Casper · Laramie · Gillette · Riverton"
 flagship_city = "Cheyenne"
 flagship_city_id = "cheyenne"
-secondary_city_ids = []
+secondary_city_ids = ["casper", "laramie", "gillette", "riverton"]
 climate = "arid"
+health_agency = "U.S. EPA Region 8 (Direct SDWA Primacy) & Wyoming DEQ"
 has_wasm_sandbox = false
-utilities_label = "316 community utilities"
+utilities_label = "327 community utilities"
 
 [federal_triage]
 population = 588753

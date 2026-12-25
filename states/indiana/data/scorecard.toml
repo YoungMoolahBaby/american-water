@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Indiana."
+value = 3
+low = 3
+high = 3
+year = 2026
+conf = "high"
+source = "https://www.in.gov/ifa/srf/"
+note = "Three core state agencies split drinking-water primacy, infrastructure financing, and utility rate regulation: Indiana Dept. of Environmental Management (IDEM — SDWA & CWA primacy), Indiana Finance Authority (IFA — DWSRF/CWSRF loans, BIL LSLR principal forgiveness & LITAP), and Indiana Utility Regulatory Commission (IURC — rate and LSLR cost-recovery oversight for investor-owned & regulated utilities)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

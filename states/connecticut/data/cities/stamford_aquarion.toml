@@ -1,0 +1,41 @@
+id = "stamford_aquarion"
+name = "Stamford (Aquarion)"
+utility = "Aquarion Water Company of CT — Stamford System"
+pwsid = "CT1350011"
+population = 119214
+source_water = "Laurel & North Stamford Reservoirs (surface water)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Southwest Connecticut's major coastal metro system (~119k residents). Achieves 0 ppb 90th-percentile tap lead and zero SDWIS health violations, while EPA UCMR 5 July 2026 lab data show PFOA at 4.2 ppt (4.2–4.3 ppt) — narrowly exceeding EPA's 2029 4.0 ppt federal MCL."
+
+[[reading]]
+standard = "pfoa"
+value = 4.2
+low = 4.2
+high = 4.3
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (3 detections: 4.2–4.3 ppt)"
+note = "Narrowly exceeds EPA's 4.0 ppt 2029 federal MCL and Denmark's 2 ppt legal limit."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb across last 4 compliance cycles)"
+note = "Meets EPA's 0 ppb health goal and 15 ppb Action Level at the 90th percentile."

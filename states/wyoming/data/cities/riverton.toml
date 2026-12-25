@@ -1,0 +1,35 @@
+id = "riverton"
+name = "Riverton"
+utility = "City of Riverton Water System"
+pwsid = "WY5600047"
+population = 10330
+source_water = "Wind River & Wind River Formation groundwater wells"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Wyoming's standout PFAS hotspot in EPA UCMR 5 July 2026 testing: Riverton recorded 37.0 ppt PFHxS (3.7x EPA's 10 ppt federal MCL) and 7.0 ppt PFOS (1.75x EPA's 4.0 ppt MCL) — accounting for all 10,330 Wyoming residents on UCMR 5 PFAS-exceeding systems."
+
+[[reading]]
+standard = "pfhxs"
+value = 37.0
+low = 37.0
+high = 37.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point sample (37.0 ppt)"
+note = "Fails EPA's 10.0 ppt 2029 federal MCL and health goal by 3.7x."
+
+[[reading]]
+standard = "pfos"
+value = 7.0
+low = 7.0
+high = 7.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point sample (7.0 ppt)"
+note = "Fails EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."

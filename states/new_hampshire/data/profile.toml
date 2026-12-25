@@ -4,13 +4,15 @@
 id = "new_hampshire"
 name = "New Hampshire"
 short_name = "NH"
-metro_name = "Manchester Metro"
+metro_name = "Manchester · Nashua · Concord · Seacoast"
+metro_tap_label = "Manchester · Nashua · Concord · Seacoast · Portsmouth"
 flagship_city = "Manchester"
 flagship_city_id = "manchester"
-secondary_city_ids = []
+secondary_city_ids = ["nashua_pennichuck", "concord", "seacoast_aquarion", "portsmouth"]
 climate = "water_rich"
+health_agency = "New Hampshire Department of Environmental Services (NHDES)"
 has_wasm_sandbox = false
-utilities_label = "681 community utilities"
+utilities_label = "706 community utilities"
 
 [federal_triage]
 population = 1415342

@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Rhode Island."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://www.riib.org/"
+note = "Four state bodies split drinking-water primacy, source protection, financing, and rate oversight: RI Department of Health (RIDOH — SDWA primacy, PFAS6 20 ppt MCL & 2033 lead-line rules), RIDEM (ambient watersheds & CWSRF), RI Infrastructure Bank (RIIB — DWSRF/CWSRF financing & 0% BIL LSLR loans), and RI Public Utilities Commission / Water Resources Board (rates & supply allocation)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

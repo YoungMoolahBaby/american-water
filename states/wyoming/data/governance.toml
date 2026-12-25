@@ -1,29 +1,56 @@
 # Wyoming water: governance, funding streams, and structural seams.
 #
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Wyoming's real
-# agencies, annual SRF/grant numbers, and statutory levers.
+# Anchored to Wyoming's unique non-primacy structure (the ONLY U.S. state where
+# U.S. EPA Region 8 directly enforces the Safe Drinking Water Act), four state
+# water bodies, 327 community systems, and the four seams driving Wyoming's #5
+# national federal triage rank.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "epa_region8_wy"
 jurisdiction = "wyoming"
-name = "Wyoming Drinking Water Primacy Agency"
+name = "U.S. EPA Region 8 — Wyoming Drinking Water Program (Direct Federal Primacy)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Wyoming agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Wyoming statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Directly enforces the federal Safe Drinking Water Act across all 327 active Wyoming community systems (Wyoming is the only U.S. state that never assumed SDWA primacy) — conducting sanitary surveys, monitoring compliance, and enforcement."
+cannot_do = "Operates out of Denver with limited local field presence across rural Wyoming, cannot regulate 118,865 private domestic well residents, and does not allocate state water rights or capital grants."
+source = "https://www.epa.gov/region8-waterops/wyoming-drinking-water-program"
+
+[[body]]
+id = "wy_deq"
+jurisdiction = "wyoming"
+name = "Wyoming Department of Environmental Quality (WDEQ — Water Quality Division)"
+role = "regulator"
+owns = "Reviews drinking-water construction plans and specifications, certifies water operators, runs wellhead/source-water protection and Clean Water Act permitting, and provides technical oversight for DWSRF/CWSRF."
+cannot_do = "Does not hold federal Safe Drinking Water Act enforcement primacy (handled by EPA Region 8)."
+source = "https://deq.wyoming.gov/water-quality/"
+
+[[body]]
+id = "wy_seo"
+jurisdiction = "wyoming"
+name = "Wyoming State Engineer's Office (SEO)"
+role = "regulator"
+owns = "Administers prior-appropriation surface-water and groundwater rights, interstate river compacts (Colorado, North Platte, Yellowstone), and well-drilling permits."
+cannot_do = "Does not enforce drinking-water quality standards or mandate municipal conservation tiers."
+source = "https://seo.wyo.gov/"
+
+[[body]]
+id = "wy_wwdc_osli"
+jurisdiction = "wyoming"
+name = "Wyoming Water Development Commission (WWDC) & Office of State Lands & Investments (OSLI)"
+role = "funder"
+owns = "WWDC plans and funds municipal/regional water supply projects via state mineral-severance grants, while OSLI administers DWSRF and CWSRF low-interest loans and federal principal forgiveness."
+cannot_do = "Fragmented between WWDC supply grants and OSLI SRF loans, with no unified statewide water-loss or conservation mandate tied to funding."
+source = "https://wwdc.state.wy.us/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "wyoming"
-name = "Wyoming Local Public Water Systems"
+name = "327 Community Water Systems (Municipal Utilities & Rural Water Districts)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Operate snowpack surface plants and groundwater wellfields across Cheyenne, Casper, Laramie, Gillette, Riverton, and hundreds of small rural towns and districts."
+cannot_do = "20 of 327 active CWS (6.1%, 9,711 residents, 7 EPA Serious Violators) logged 3-year health violations, while Cheyenne's 90th-pct lead hit 15 ppb and Riverton's PFHxS hit 37 ppt."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=WY&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +109,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
 id = "local_utility_rates"
-name = "Wyoming Local Water Rates & Municipal Bonds (Placeholder)"
+name = "Wyoming Local Water Rates, WWDC Grants & OSLI SRF Loans (Uncataloged Split)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Wyoming's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Wyoming faces $2.3B in 20-year EPA pipe and plant need ($115M/yr, $3,907/resident); annual WWDC grant and OSLI DWSRF/CWSRF capacities are left unfabricated until extracted from Wyoming legislative biennial budgets."
+source = "https://wwdc.state.wy.us/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
+id = "wy_no_sdwa_primacy_split"
+title = "Only U.S. state without SDWA primacy — federal/state split leaves 20 CWS failing health rules"
+bodies = ["epa_region8_wy", "wy_deq", "wy_wwdc_osli", "local_utilities"]
+metrics = ["meets_standards", "state_agencies", "water_systems"]
+standards = ["lead", "pfos", "pfhxs"]
+fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration"]
+cities = ["cheyenne", "riverton"]
+what_drops = "EPA Region 8 enforces tap compliance from Denver while WDEQ reviews plant designs and OSLI/WWDC control funding — leaving 20 of 327 active CWS (6.1%, 7 EPA Serious Violators) with 3-year health violations, Cheyenne at 15 ppb 90th-pct lead, and Riverton at 37 ppt PFHxS."
+state_lever = "Create a unified state drinking-water enforcement and funding desk (or formal EPA Region 8–WDEQ–OSLI joint priority trigger) linking compliance failures automatically to WWDC/DWSRF grant-loan packages."
+benchmark_contrast = "Israel and Singapore unify water quality enforcement, allocation, and capital planning under a single authority."
+source = "https://www.epa.gov/region8-waterops/wyoming-drinking-water-program"
+
+[[seam]]
+id = "wy_arid_home_use_667l"
+title = "667 L/day arid home water use (4.7x Singapore) strains snowpack and interstate compacts"
+bodies = ["wy_seo", "wy_wwdc_osli", "local_utilities"]
+metrics = ["home_use", "wastewater_reuse"]
+standards = ["nitrate"]
+fixes = ["source_protection"]
+cities = ["cheyenne", "casper", "laramie", "gillette"]
+what_drops = "Wyoming public-supply domestic deliveries average 667 L/person/day (176 GPCD — among the highest in the U.S.) in an arid high-plains climate facing declining snowpack and Colorado/Platte River compact pressure."
+state_lever = "Condition WWDC supply grants on tiered volumetric pricing, universal metering, turf-replacement rebates, and municipal non-potable reuse."
+benchmark_contrast = "Arid Israel (152 L/day, 87% wastewater reuse) and Singapore (141 L/day) run on less than a quarter of Wyoming's per-person home water demand."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[seam]]
+id = "wy_cheyenne_lead_and_riverton_pfas"
+title = "Cheyenne 15 ppb lead hits the federal action ceiling & Riverton PFHxS reaches 37 ppt"
+bodies = ["epa_region8_wy", "wy_deq", "local_utilities"]
+metrics = ["lead_lines", "pfas"]
+standards = ["lead", "pfhxs", "pfos"]
+fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange"]
+cities = ["cheyenne", "riverton"]
+what_drops = "Cheyenne's 90th-percentile tap lead hit 15.0 ppb in EPA SDWIS (3x the Dutch 5 ppb limit and over EPA's Nov 2027 10 ppb Action Level, with 5,326 lead/GRR lines statewide), while Riverton's UCMR 5 test hit 37.0 ppt PFHxS (3.7x EPA's 10 ppt MCL) and 7.0 ppt PFOS."
+state_lever = "Target OSLI BIL Lead Service Line and Emerging Contaminants principal forgiveness directly to Cheyenne full-line excavation and Riverton GAC/ion-exchange treatment before 2027–2029."
+benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WY5600011/JSON"
+
+[[seam]]
+id = "wy_rural_private_wells"
+title = "118,865 Wyomingites (20.2%) drink from unregulated private wells near energy basins"
+bodies = ["wy_deq", "wy_seo"]
+metrics = ["private_well_people"]
+standards = ["arsenic", "radium", "nitrate", "manganese"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
 cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Wyoming statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+what_drops = "More than 1 in 5 Wyoming residents rely on private domestic wells exempt from EPA Region 8 SDWA enforcement — exposed to natural arsenic, radionuclides, and oil/gas/coal-bed methane basin impacts with no required periodic testing."
+state_lever = "Fund county-level free private-well testing clinics and baseline testing near energy extraction basins via WDEQ."
+benchmark_contrast = "Denmark maps and protects 100% of groundwater aquifers with monitored community waterworks."
+source = "https://doi.org/10.5066/F7TB15V5"

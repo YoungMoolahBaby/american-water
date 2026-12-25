@@ -1,0 +1,37 @@
+id = "gillette"
+name = "Gillette"
+utility = "City of Gillette Utilities"
+pwsid = "WY5600019"
+population = 32222
+source_water = "Madison, Fort Union & Lance/Fox Hills deep groundwater aquifers (regional pipeline)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WY5600019/JSON"
+note = "Powder River Basin energy hub (~32k residents) served via a long-distance regional Madison Aquifer pipeline. Zero recent EPA Region 8 health violations, 2.0 ppb 90th-percentile tap lead, and non-detect PFAS in EPA UCMR 5."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 2.0
+high = 4.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (2.0 ppb latest; 3.0–4.0 ppb in prior cycles)"
+note = "Well below EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

@@ -1,0 +1,45 @@
+id = "new_haven_rwa"
+name = "New Haven (Regional Water Authority)"
+utility = "South Central Connecticut Regional Water Authority (RWA)"
+pwsid = "CT0930011"
+population = 418900
+source_water = "Surface reservoirs and groundwater wellfields across South Central CT"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Connecticut's largest drinking-water utility (~419k residents in Greater New Haven). Achieves 0 ppb 90th-percentile tap lead and zero recent SDWIS health violations, yet EPA UCMR 5 July 2026 lab data show both PFOA (5.7 ppt avg, peak 7.1 ppt) and PFOS (5.7 ppt avg, peak 10.7 ppt) exceeding EPA's 2029 4.0 ppt federal MCLs."
+
+[[reading]]
+standard = "pfoa"
+value = 5.7
+low = 4.3
+high = 7.1
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (4 detections: 4.3–7.1 ppt)"
+note = "Exceeds EPA's 4.0 ppt 2029 federal MCL and Denmark's 2 ppt legal limit."
+
+[[reading]]
+standard = "pfos"
+value = 5.7
+low = 4.0
+high = 10.7
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (7 detections: 4.0–10.7 ppt)"
+note = "Exceeds EPA's 4.0 ppt 2029 federal MCL (peak 10.7 ppt also exceeds CT DPH's 10 ppt Action Level)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb across last 4 compliance cycles)"
+note = "Meets EPA's 0 ppb health goal and 15 ppb Action Level at the 90th percentile."

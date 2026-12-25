@@ -1,0 +1,37 @@
+id = "providence"
+name = "Providence (Providence Water)"
+utility = "Providence Water Supply Board"
+pwsid = "RI1592024"
+population = 333142
+source_water = "Scituate Reservoir protected watershed (surface water)"
+year = 2025
+source = "https://www.provwater.com/water-quality/lead"
+note = "Rhode Island's anchor utility (~333k retail residents plus wholesale suburbs, >50% of the state). Protected Scituate Reservoir water is non-detect for PFAS in EPA UCMR 5, and optimized corrosion control plus free lead-line replacements cut Providence Water's 2025 90th-percentile tap lead to 2.0 ppb (down from 10–22 ppb in earlier EPA SDWIS cycles), while full lead-line removal runs through 2033."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 2.0
+high = 22.0
+unit = "ppb"
+year = 2025
+basis = "2025 Providence Water 90th percentile (2.0 ppb in both S1 & S2 2025; earlier EPA SDWIS cycles hit 10–22 ppb)"
+note = "Corrosion control and accelerated free replacements brought 2025 tap lead well below EPA's 15 ppb AL and Dutch 5 ppb bar, though buried lead lines remain scheduled for removal through 2033."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling — Scituate Reservoir watershed remains PFAS-free."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

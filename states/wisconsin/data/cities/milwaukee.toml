@@ -1,0 +1,37 @@
+id = "milwaukee"
+name = "Milwaukee"
+utility = "Milwaukee Water Works"
+pwsid = "WI2410100"
+population = 626000
+source_water = "Surface water (Lake Michigan — Linnwood and Howard Avenue treatment plants)"
+year = 2023
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WI2410100/JSON"
+note = "Lake Michigan water tests non-detect for PFAS in EPA UCMR 5, but Milwaukee's 5.3 ppb 90th-percentile lead (2023) fails the Netherlands' 5 ppb cap while ~65,000 lead service lines remain in the ground."
+
+[[reading]]
+standard = "lead"
+value = 5.3
+low = 5.3
+high = 7.2
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (period ending Sep 2023; 6.2 ppb in 2020, 7.2 ppb in 2017)"
+note = "Passes EPA's 15 ppb action level via orthophosphate corrosion control, but exceeds the Dutch 5 ppb cap while ~65,000 lead service lines remain slated for removal by 2037."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (240 records through Nov 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (240 records through Nov 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (240 records through Nov 2023; all below 3.0 ppt MRL)."

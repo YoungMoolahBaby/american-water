@@ -1,0 +1,37 @@
+id = "northwest_indiana"
+name = "Northwest Indiana / Gary (INAW)"
+utility = "Indiana American Water — Northwest Operations"
+pwsid = "IN5245015"
+population = 210510
+source_water = "Lake Michigan (surface water)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/IN5245015/JSON"
+note = "Serves Gary and Northwest Indiana (~211k residents) from Lake Michigan. Non-detect for PFAS in EPA UCMR 5 and zero recent health violations; EPA SDWIS 90th-percentile tap lead fell from 6.0 ppb to 3.0 ppb alongside IFA SRF-backed lead service line replacements."
+
+[[reading]]
+standard = "lead"
+value = 3.0
+low = 3.0
+high = 6.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (3.0 ppb latest; 5.0–6.0 ppb in prior cycles)"
+note = "Passes EPA's 15 ppb Action Level and Dutch 5 ppb bar in latest cycle (earlier cycle hit 6.0 ppb), above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for New Hampshire."
+value = 3
+low = 3
+high = 3
+year = 2026
+conf = "high"
+source = "https://www.des.nh.gov/water/drinking-water"
+note = "Three core state bodies split drinking-water primacy, financing, and private utility rates: NH Dept. of Environmental Services (NHDES — SDWA primacy, 5 ppb arsenic & 4 binding PFAS MCLs, DWSRF/CWSRF & PFAS Remediation Grant/Loan Fund), NH Drinking Water & Groundwater Trust Fund Advisory Commission (MtBE settlement trust grants), and NH Public Utilities Commission (investor-owned utility rates like Aquarion NH & Pennichuck)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

@@ -1,0 +1,37 @@
+id = "green_bay"
+name = "Green Bay"
+utility = "Green Bay Water Utility"
+pwsid = "WI4050356"
+population = 107369
+source_water = "Surface water (Lake Michigan intake)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WI4050356/JSON"
+note = "Lake Michigan supply tests non-detect for PFAS in EPA UCMR 5 and holds tap lead at 2.5 ppb (2023), passing both federal and Dutch tap-lead limits while clearing remaining galvanized lines."
+
+[[reading]]
+standard = "lead"
+value = 2.5
+low = 2.5
+high = 3.3
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (period ending Sep 2023; down from 3.3 ppb in 2021)"
+note = "Passes both EPA's 15 ppb action level and the Dutch 5 ppb cap; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (120 records through Oct 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (120 records through Oct 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (120 records through Oct 2024; all below 3.0 ppt MRL)."

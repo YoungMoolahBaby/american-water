@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Ohio."
+value = 3
+low = 3
+high = 4
+year = 2026
+conf = "high"
+source = "https://epa.ohio.gov/divisions-and-offices/drinking-and-ground-waters"
+note = "Three core state bodies split Ohio drinking-water regulation, financing, and private-utility rate oversight: Ohio EPA (SDWA primacy, WSRLA project ranking, and H2Ohio lead grants), the Ohio Water Development Authority (OWDA, bond issuance and financial administration of WSRLA loans), and the Public Utilities Commission of Ohio (PUCO, rates for investor-owned water utilities), alongside the Ohio Department of Health (ODH) private-well rules (high end 4)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Connecticut capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Connecticut projects anchored, 0 cities analyzed.**
+**10 fixes cataloged, 0 real Connecticut projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -24,6 +24,39 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
+
+### Bridgeport / E. Fairfield (Aquarion) (351,756 people)
+
+- **Open health/legal gaps (3):** PFOA (PFAS), PFOS (PFAS), Lead
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Northern CT (CT Water Co.) (101,313 people)
+
+- **Open health/legal gaps (2):** PFOA (PFAS), PFOS (PFAS)
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Hartford (MDC) (390,887 people)
+
+- **Open health/legal gaps (0):** none
+- **Anchored capital projects in this dataset:** none yet.
+
+### New Haven (Regional Water Authority) (418,900 people)
+
+- **Open health/legal gaps (2):** PFOA (PFAS), PFOS (PFAS)
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
+
+### Stamford (Aquarion) (119,214 people)
+
+- **Open health/legal gaps (1):** PFOA (PFAS)
+- **Anchored capital projects in this dataset:** none yet.
+- **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ## Notes and sources
 

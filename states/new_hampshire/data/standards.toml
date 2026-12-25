@@ -39,11 +39,11 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if New Hampshire enforces a stricter or earlier state MCL."
+why_gap = "New Hampshire enacted a binding 12 ppt state PFOA MCL in 2019–2020 ahead of EPA, now superseded downward by EPA's 4 ppt federal limit (effective 2029) against a 0 ppt health goal — hitting 16 of 51 tested NH utilities (42.8% of tested residents)."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
-source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+label = "EPA MCL (2029); NHDES 12 ppt active now"
+source = "https://www.des.nh.gov/water/drinking-water/public-water-systems/pfas-and-drinking-water"
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,11 +53,11 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "NHDES enacted a binding 15 ppt state PFOS MCL in 2019–2020, now dropping to EPA's 4 ppt federal limit (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
-source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+label = "EPA MCL (2029); NHDES 15 ppt active now"
+source = "https://www.des.nh.gov/water/drinking-water/public-water-systems/pfas-and-drinking-water"
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -67,11 +67,25 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfhxs"
 name = "PFHxS (PFAS)"
 unit = "ppt"
-why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025). Some states enforce stricter state PFHxS MCLs."
+why_gap = "NHDES enacted a binding 18 ppt state PFHxS MCL in 2019–2020; EPA finalized a stricter 10 ppt MCL and MCLG in 2024."
 [standard.legal]
 value = 10.0
-label = "EPA MCL, effective 2029"
-source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+label = "EPA MCL (2029); NHDES 18 ppt active now"
+source = "https://www.des.nh.gov/water/drinking-water/public-water-systems/pfas-and-drinking-water"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfna"
+name = "PFNA (PFAS)"
+unit = "ppt"
+why_gap = "NHDES enacted a binding 11 ppt state PFNA MCL in 2019–2020; EPA finalized a 10 ppt federal MCL and health goal in 2024."
+[standard.legal]
+value = 10.0
+label = "EPA MCL (2029); NHDES 11 ppt active now"
+source = "https://www.des.nh.gov/water/drinking-water/public-water-systems/pfas-and-drinking-water"
 [standard.health]
 value = 10.0
 label = "EPA health goal (MCLG)"
@@ -81,11 +95,11 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "arsenic"
 name = "Arsenic"
 unit = "ppb"
-why_gap = "EPA's health goal is 0 ppb (cancer risk), but the federal legal limit is 10 ppb as a cost-and-feasibility compromise."
+why_gap = "New Hampshire tightened its state arsenic MCL to 5 ppb in July 2021 — twice as strict as EPA's 10 ppb federal limit — to confront natural granite-bedrock arsenic across NH groundwater, though EPA's cancer health goal remains 0 ppb."
 [standard.legal]
-value = 10.0
-label = "EPA MCL"
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+value = 5.0
+label = "NHDES MCL (2x stricter than EPA 10 ppb)"
+source = "https://www.des.nh.gov/water/drinking-water"
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -165,3 +179,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ---------------------------------------------- Global best-in-class comparison
+
+[[global_benchmark]]
+id = "nh_pfas_vs_denmark"
+topic = "PFAS (Forever Chemicals)"
+standard_ids = ["pfoa", "pfos", "pfhxs", "pfna"]
+flagship_now = "Manchester 4.5 ppt PFOA (5.0 peak); Nashua/Pennichuck & Concord non-detect"
+metro_worst = "Portsmouth 5.4 ppt PFOA (7.0 peak) / 4.3 PFOS; Aquarion Seacoast 4.7 PFOA / 4.5 PFOS (42.8% of tested NH > 4 ppt)"
+global_best = "Denmark 2 ppt legal limit (sum of 4 PFAS); Netherlands 4.4 ppt PEQ advisory"
+global_place = "Denmark & Netherlands"
+why_gap = "NHDES adopted binding 11–18 ppt state PFAS MCLs early, yet EPA's stricter 4 ppt 2029 federal bar leaves 16 of 51 tested NH utilities (313,322 residents) needing additional polishing."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "nh_private_wells_vs_denmark"
+topic = "Unregulated Bedrock Private Wells (#2 Highest Share in U.S.)"
+standard_ids = ["arsenic", "radium", "manganese"]
+flagship_now = "496,874 New Hampshire residents (35.1% of state) rely on private domestic wells"
+metro_worst = "Granite bedrock exposes private wells to natural arsenic (NHDES 5 ppb public MCL does not bind private wells), radon, uranium & PFAS"
+global_best = "Denmark maps 100% of aquifers and connects nearly all rural homes to monitored waterworks"
+global_place = "Denmark"
+why_gap = "New Hampshire tightened its public arsenic MCL to 5 ppb in 2021, but over one-third of residents drink from private wells outside public-water enforcement."
+source = "https://doi.org/10.5066/F7TB15V5"

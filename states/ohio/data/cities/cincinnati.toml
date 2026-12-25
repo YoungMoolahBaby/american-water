@@ -1,0 +1,41 @@
+id = "cincinnati"
+name = "Cincinnati"
+utility = "Greater Cincinnati Water Works"
+pwsid = "OH3102612"
+population = 800000
+source_water = "Surface water (Ohio River — Miller GAC Plant) & Great Miami Aquifer groundwater (Bolton Plant)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Despite pioneering large-scale GAC filtration on the Ohio River and holding tap lead to 2.05 ppb (2026), Cincinnati logged a 6.1 ppt PFOS peak in EPA UCMR 5 — exceeding EPA's 4 ppt federal MCL."
+
+[[reading]]
+standard = "lead"
+value = 2.05
+low = 1.4
+high = 2.05
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (period ending Jun 2026; 1.9 ppb in Dec 2025, 1.4 ppb in Jun 2025)"
+note = "Zero health-based SDWA violations since 2020; active HELP program targets remaining lead service lines."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (180 records through Nov 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+value = 6.1
+low = 0.0
+high = 6.1
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Nov 2023; alongside 5.2 ppt PFBA and 4.1 ppt PFBS)"
+note = "Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029) and is 3.0x Denmark's 2 ppt sum-of-4-PFAS cap."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (180 records through Nov 2023; all below 3.0 ppt MRL)."

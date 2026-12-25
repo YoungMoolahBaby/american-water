@@ -1,0 +1,45 @@
+id = "bridgeport_aquarion"
+name = "Bridgeport / E. Fairfield (Aquarion)"
+utility = "Aquarion Water Company of CT — Eastern Fairfield County"
+pwsid = "CT0150011"
+population = 351756
+source_water = "Surface reservoirs and Fairfield County groundwater wellfields"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Connecticut's third-largest water system (~352k residents across Bridgeport and Eastern Fairfield County). EPA SDWIS shows 0 ppb 90th-percentile tap lead across the last three cycles, but EPA UCMR 5 July 2026 lab data show PFOA averaging 7.7 ppt (peak 10.9 ppt) and PFOS averaging 6.3 ppt (peak 6.6 ppt) — both failing EPA's 2029 4.0 ppt MCLs."
+
+[[reading]]
+standard = "pfoa"
+value = 7.7
+low = 4.2
+high = 10.9
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (3 detections: 4.2–10.9 ppt)"
+note = "Nearly 2x EPA's 4.0 ppt 2029 federal MCL on average (peak 10.9 ppt)."
+
+[[reading]]
+standard = "pfos"
+value = 6.3
+low = 5.9
+high = 6.6
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (2 detections: 5.9–6.6 ppt)"
+note = "Exceeds EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 1.7
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb in last 3 cycles; 1.7 ppb prior)"
+note = "Meets EPA's 0 ppb health goal and 15 ppb Action Level in recent 90th-percentile testing."

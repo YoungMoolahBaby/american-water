@@ -1,29 +1,42 @@
 # Wisconsin water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Wisconsin's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "wi_dnr"
 jurisdiction = "wisconsin"
-name = "Wisconsin Drinking Water Primacy Agency"
+name = "Wisconsin Department of Natural Resources (WI DNR)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Wisconsin agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Wisconsin statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds federal Safe Drinking Water Act primacy over 10,619 active public water systems (1,051 community systems), enforces ch. NR 809 drinking-water MCLs and ch. NR 812 well-drilling codes, and ranks Safe Drinking Water Loan Program projects."
+cannot_do = "Cannot enforce public drinking-water MCLs on private domestic wells serving 1.60 million residents and cannot unilaterally raise utility rates to fund lead or PFAS treatment."
+source = "https://dnr.wisconsin.gov/topic/DrinkingWater"
+
+[[body]]
+id = "wi_psc"
+jurisdiction = "wisconsin"
+name = "Public Service Commission of Wisconsin (PSC)"
+role = "regulator"
+owns = "Uniquely regulates water rates, service rules, and major capital construction authorizations for both municipal and investor-owned water utilities across Wisconsin."
+cannot_do = "Does not set drinking-water health standards or run municipal water plants, and its rate-case reviews add a separate approval layer for capital upgrades."
+source = "https://psc.wi.gov/Pages/ForUtilities/Water.aspx"
+
+[[body]]
+id = "wi_doa"
+jurisdiction = "wisconsin"
+name = "Wisconsin Department of Administration (DOA — Environmental Improvement Fund)"
+role = "funder"
+owns = "Co-administers bond financing and loan disbursements for the Safe Drinking Water Loan Program (SDWLP) and Clean Water Fund Program alongside WI DNR."
+cannot_do = "Provides repayable loans and limited principal forgiveness rather than a unified statewide grant pool sized to Wisconsin's $23.8B 20-year backlog."
+source = "https://dnr.wisconsin.gov/aid/EIF.html"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "wisconsin"
-name = "Wisconsin Local Public Water Systems"
+name = "Wisconsin Local Public Water Systems (1,051 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Municipal utilities from Milwaukee Water Works (626k) and Madison Water Utility (272k) down to rural village groundwater systems operate plants, maintain mains, and fund local lead-line and PFAS upgrades."
+cannot_do = "Small and mid-size utilities lack regional economies of scale, cannot regulate upstream farm nitrate or industrial PFAS plumes, and face PSC rate scrutiny on large capital builds."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=WI&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +95,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Wisconsin Local Water Rates & Municipal Bonds (Placeholder)"
+id = "wi_local_rates_and_sdwlp"
+name = "Wisconsin PSC-Regulated Local Rates & SDWLP Financing (Annual State Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Wisconsin's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers and Safe Drinking Water Loan Program (SDWLP) debt carry most of Wisconsin's $23.8B 20-year backlog ($3,985/resident); municipal utilities must obtain PSC approval for rate hikes and major capital authorizations."
+source = "https://dnr.wisconsin.gov/aid/SDWLP.html"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Wisconsin statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "wi_lead_density_and_milwaukee_tail"
+title = "193,389 projected lead/GRR lines (32.4 per 1,000 residents) concentrate in legacy cities like Milwaukee"
+bodies = ["wi_dnr", "wi_psc", "wi_doa", "local_utilities"]
+metrics = ["lead_lines", "funding_need"]
+standards = ["lead"]
+fixes = ["lead_line_replacement", "corrosion_control"]
+cities = ["milwaukee", "madison", "green_bay"]
+what_drops = "Wisconsin carries 193,389 projected lead and GRR service lines (32.4 per 1,000 people — top 5 worst density in the U.S.). Milwaukee passes EPA's 15 ppb rule at 5.3 ppb while failing the Dutch 5 ppb bar with ~65,000 lead pipes still in the ground; Madison proved full removal works (1.8 ppb)."
+state_lever = "Pair DNR/DOA principal-forgiveness SDWLP allocations with streamlined PSC private-side LSLR tariff authority so cities can replace curb-to-tap lines at full speed ahead of the 2037 LCRI deadline."
+benchmark_contrast = "The Netherlands enforces a 5 ppb tap-lead cap and eliminated nearly all lead service lines across 10 consolidated regional utilities."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+
+[[seam]]
+id = "wi_groundwater_pfas_cliff"
+title = "Groundwater cities jump from Wisconsin's 2022 70 ppt PFAS ceiling to EPA's 4 ppt / 10 ppt rules"
+bodies = ["wi_dnr", "wi_psc", "local_utilities"]
+metrics = ["pfas", "meets_standards"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["eau_claire", "la_crosse", "madison"]
+what_drops = "While Lake Michigan cities (Milwaukee, Green Bay) show non-detect PFAS in UCMR 5, groundwater systems like Eau Claire (11.0 ppt PFHxS), La Crosse (5.5 ppt PFOS / 5.1 ppt PFOA), and Madison (7.3 ppt PFHxS, 46.5 ppt PFBA) all passed WI's 2022 70 ppt ceiling yet face federal MCL exceedances or Denmark-gap exposures."
+state_lever = "Complete ch. NR 809 alignment with federal 4 ppt / 10 ppt PFAS MCLs, expand SDW-EC emerging-contaminant grants for municipal GAC/IX wellhead plants, and accelerate source-water protection around AFFF and industrial plumes."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater utilities backed by national aquifer mapping."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "wi_private_wells_27pct"
+title = "1.60 million Wisconsin residents (26.8%) drink from private wells outside SDWA protection"
+bodies = ["wi_dnr"]
+metrics = ["private_well_people"]
+standards = ["nitrate", "arsenic", "pfoa", "pfos"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["madison", "eau_claire", "la_crosse"]
+what_drops = "More than one in four Wisconsinites relies on a private domestic well exempt from ch. NR 809 testing and MCL enforcement, exposing rural households to agricultural nitrate, naturally occurring bedrock arsenic, and localized PFAS plumes."
+state_lever = "Require certified nitrate, arsenic, and PFAS testing at property transfer and expand state well-compensation grants to fund point-of-use reverse osmosis or replacement wells for contaminated rural homes."
+benchmark_contrast = "Singapore and the Netherlands connect >99.9% of households to audited, regulated public networks."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[seam]]
+id = "wi_fragmented_systems_and_backlog"
+title = "1,051 community systems face a $23.8B ($3,985/person) 20-year capital backlog under dual DNR/PSC oversight"
+bodies = ["wi_dnr", "wi_psc", "wi_doa", "local_utilities"]
+metrics = ["water_systems", "state_agencies", "funding_need"]
+standards = ["lead", "radium", "pfoa", "pfos"]
+fixes = ["lead_line_replacement", "gac_filtration", "radium_softening_hmo"]
+cities = ["milwaukee", "eau_claire", "la_crosse"]
+what_drops = "Wisconsin has 10,619 active public water systems (1,051 community systems) and a $3,985-per-resident 20-year EPA backlog, yet 29 CWS (15 EPA Serious Violators) still posted recent health-based violations while small utilities struggle to finance treatment plants."
+state_lever = "Use SDWLP prioritization and PSC regional-rate incentives to encourage shared Great Lakes / regional treatment hubs and consolidate chronically failing small community systems."
+benchmark_contrast = "The Netherlands consolidated more than 200 local utilities into 10 publicly owned regional companies achieving 99.83% statutory compliance."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"

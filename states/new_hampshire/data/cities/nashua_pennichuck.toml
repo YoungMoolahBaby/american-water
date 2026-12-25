@@ -1,0 +1,43 @@
+id = "nashua_pennichuck"
+name = "Nashua (Pennichuck)"
+utility = "Pennichuck Water Works"
+pwsid = "NH1621010"
+population = 88853
+source_water = "Pennichuck Brook ponds & Merrimack River (surface water)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NH1621010/JSON"
+note = "New Hampshire's second-largest water utility (~89k residents in Greater Nashua). Zero recent EPA health violations, 0.0 ppb latest 90th-percentile tap lead (2.0 ppb prior), and non-detect PFAS in EPA UCMR 5."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 2.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb in last 2 cycles; 2.0 ppb prior)"
+note = "Meets EPA's 0 ppb health goal and Dutch 5 ppb bar in recent 90th-percentile testing."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."

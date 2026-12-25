@@ -1,29 +1,46 @@
 # New Hampshire water: governance, funding streams, and structural seams.
 #
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with New Hampshire's real
-# agencies, annual SRF/grant numbers, and statutory levers.
+# Anchored to New Hampshire's three core state water bodies (NHDES, DWGTF,
+# NHPUC), 706 active community systems, binding 5 ppb arsenic & 4 PFAS state
+# MCLs, and the four structural seams driving NH's #8 national triage rank.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "nh_des"
 jurisdiction = "new_hampshire"
-name = "New Hampshire Drinking Water Primacy Agency"
+name = "New Hampshire Department of Environmental Services (NHDES — Water Division)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact New Hampshire agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact New Hampshire statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds Safe Drinking Water Act and Clean Water Act primacy across 706 active community systems; enforces New Hampshire's stricter 5 ppb arsenic MCL (effective 2021) and 4 binding state PFAS MCLs (PFOA 12, PFOS 15, PFHxS 18, PFNA 11 ppt), and administers DWSRF, CWSRF, and PFAS remediation grants."
+cannot_do = "Cannot enforce public drinking-water MCLs on New Hampshire's 496,874 private bedrock well residents (35.1% of the state)."
+source = "https://www.des.nh.gov/water/drinking-water"
+
+[[body]]
+id = "nh_dwgtf"
+jurisdiction = "new_hampshire"
+name = "NH Drinking Water & Groundwater Trust Fund (DWGTF)"
+role = "funder"
+owns = "Administers permanent trust grants and low-interest loans capitalized from New Hampshire's MtBE litigation settlement to interconnect contaminated communities, expand PFAS treatment, and protect drinking-water sources."
+cannot_do = "Annual trust earnings alone cannot cover New Hampshire's $6.7B 20-year pipe and plant backlog ($335M/yr, $4,734/resident)."
+source = "https://www4.des.state.nh.us/nh-dwg-trust/"
+
+[[body]]
+id = "nh_puc"
+jurisdiction = "new_hampshire"
+name = "New Hampshire Public Utilities Commission (NHPUC)"
+role = "regulator"
+owns = "Regulates rates and capital cost recovery for private and special-charter water utilities (including Aquarion Water/NH and Pennichuck Water Works)."
+cannot_do = "Does not regulate rates or budgets of municipal water departments (Manchester, Concord, Portsmouth, Keene, Dover)."
+source = "https://www.puc.nh.gov/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "new_hampshire"
-name = "New Hampshire Local Public Water Systems"
+name = "706 Community Utilities (Manchester, Pennichuck, Municipal & Micro-Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Operate surface-water reservoirs and granite/glacial-drift groundwater wells across New Hampshire — achieving 0–1 ppb 90th-pct tap lead and high 3-year compliance (99.2% of CWS) across major cities."
+cannot_do = "16 of 51 UCMR 5 tested utilities (313,322 residents, 42.8% of tested population) still exceed EPA's stricter 2029 4 ppt PFOA/PFOS rules, and hundreds of tiny rural water systems lack capital scale."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NH&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +99,55 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
 id = "local_utility_rates"
-name = "New Hampshire Local Water Rates & Municipal Bonds (Placeholder)"
+name = "New Hampshire Local Water Rates, DWGTF & NHDES SRF Loans (Uncataloged Split)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with New Hampshire's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "New Hampshire faces $6.7B in 20-year EPA pipe and plant need ($335M/yr, $4,734/resident — top 10 highest per capita in the Lower 48); annual DWGTF grant and NHDES SRF capacities are left unfabricated until extracted from NHDES annual reports."
+source = "https://www.des.nh.gov/water/drinking-water"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
+id = "nh_private_wells_35pct"
+title = "496,874 residents (35.1% — #2 highest share in U.S.) on unregulated granite-bedrock wells"
+bodies = ["nh_des", "nh_dwgtf"]
+metrics = ["private_well_people"]
+standards = ["arsenic", "pfoa", "radium", "manganese"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
 cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to New Hampshire statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+what_drops = "Over one-third of New Hampshire relies on private domestic wells outside public drinking-water enforcement — sitting in crystalline granite bedrock with high natural arsenic, uranium, and radon plus industrial PFAS plumes (southern NH & Seacoast) where NHDES's stricter 5 ppb arsenic MCL does not apply."
+state_lever = "Expand NHDES PFAS/arsenic private-well treatment rebates and require certified arsenic + PFAS testing on all residential well property transfers."
+benchmark_contrast = "Denmark maps 100% of groundwater aquifers and connects nearly all rural households to monitored waterworks."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[seam]]
+id = "nh_pfas_12ppt_to_4ppt_cliff"
+title = "42.8% of tested NH residents (313k across 16 utilities) exceed EPA's 2029 4 ppt PFAS bar"
+bodies = ["nh_des", "nh_dwgtf", "nh_puc", "local_utilities"]
+metrics = ["pfas", "funding_need"]
+standards = ["pfoa", "pfos", "pfhxs", "pfna"]
+fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro", "pou_nsf53_carbon"]
+cities = ["manchester", "portsmouth", "seacoast_aquarion"]
+what_drops = "NHDES set pioneering 11–18 ppt state PFAS MCLs in 2019–2020, yet EPA UCMR 5 July 2026 testing shows 16 of 51 tested NH utilities — including Manchester (4.5 ppt PFOA), Portsmouth (5.4 PFOA / 4.3 PFOS), and Aquarion Seacoast (4.7 PFOA / 4.5 PFOS) — still sitting above EPA's 4.0 ppt 2029 federal legal limit."
+state_lever = "Deploy DWGTF regional interconnection grants and NHDES BIL Emerging Contaminants principal forgiveness to upgrade Manchester, Seacoast, and southern NH wellfields well before 2029."
+benchmark_contrast = "Denmark already enforces a binding 2 ppt sum-of-4-PFAS legal limit nationwide."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "nh_high_per_capita_backlog"
+title = "$4,734/resident 20-year capital need ($6.7B) spread across 706 small systems"
+bodies = ["nh_des", "nh_dwgtf", "local_utilities"]
+metrics = ["funding_need", "water_systems", "lead_lines"]
+standards = ["lead", "pfoa", "arsenic"]
+fixes = ["gac_filtration", "lead_line_replacement", "anion_ion_exchange"]
+cities = ["nashua_pennichuck", "concord"]
+what_drops = "New Hampshire's 706 community utilities average under 1,300 piped residents each — amplifying per-resident compliance costs ($4,734/person 20-year EPA backlog plus 9,296 remaining lead/GRR lines) even though major cities maintain strong 0–1 ppb tap lead and 99.2% statewide compliance."
+state_lever = "Prioritize DWGTF regional pipeline interconnections linking small rural wellfields into regional hubs (Manchester, Pennichuck, Concord, Portsmouth) to capture economies of scale."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public water companies."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"

@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ---------------------------------------------- Global best-in-class comparison
+
+[[global_benchmark]]
+id = "in_lead_density_vs_netherlands"
+topic = "Lead Service Line Density (#1 Worst in U.S.)"
+standard_ids = ["lead"]
+flagship_now = "Indianapolis 3.4 ppb (was 5.2 ppb); NW Indiana 3.0 ppb (was 6.0 ppb); South Bend 4.7 ppb"
+metro_worst = "262,135 projected Indiana lead/GRR lines (37.6 per 1,000 residents — #1 highest density in Lower 48)"
+global_best = "Netherlands 5 ppb legal limit (nearly zero lead pipes remaining)"
+global_place = "Netherlands"
+why_gap = "Indiana has the highest per-capita concentration of buried lead and galvanized-requiring-replacement lines in the contiguous United States (~$2.6B–$3.9B to excavate by EPA's 2037 deadline)."
+source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
+
+[[global_benchmark]]
+id = "in_pfas_vs_denmark"
+topic = "PFAS Plumes (South Bend & 19 Utilities)"
+standard_ids = ["pfoa", "pfhxs"]
+flagship_now = "Indianapolis, Fort Wayne, NW Indiana & Evansville non-detect in UCMR 5"
+metro_worst = "South Bend 8.3 ppt PFHxS (25.6 ppt peak — 2.6x EPA MCL) & 7.4 ppt PFOA (10.0 ppt peak); 458k IN residents > MCL"
+global_best = "Denmark 2 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Indiana has no state PFAS MCL ahead of EPA's 2029 deadline; industrial groundwater wellfields like South Bend exceed federal PFOA and PFHxS limits sharply."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

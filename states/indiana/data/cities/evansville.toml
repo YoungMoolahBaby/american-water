@@ -1,0 +1,37 @@
+id = "evansville"
+name = "Evansville"
+utility = "Evansville Water and Sewer Utility"
+pwsid = "IN5282002"
+population = 182444
+source_water = "Ohio River (surface water)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/IN5282002/JSON"
+note = "Southwest Indiana's anchor Ohio River utility (~182k residents). Zero recent EPA health violations, low tap lead (1.0 ppb 90th pct; 0 ppb in prior cycles), and non-detect PFAS in EPA UCMR 5."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 0.0
+high = 1.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (1.0 ppb latest; 0.0 ppb in prior cycles)"
+note = "Well below EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

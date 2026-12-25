@@ -1,0 +1,41 @@
+id = "columbus"
+name = "Columbus"
+utility = "Columbus Water & Power"
+pwsid = "OH2504412"
+population = 1309468
+source_water = "Surface water (Scioto River, Big Walnut Creek reservoirs) & South Wellfield groundwater"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Serving 1.31 million central Ohioans, Columbus holds tap lead at 1.2 ppb (2023) while starting full lead-line removal in 2025, but EPA UCMR 5 detected 5.3 ppt PFOA (above EPA's 4 ppt federal MCL) plus 18.2 ppt PFHxA and 17.0 ppt PFBA."
+
+[[reading]]
+standard = "lead"
+value = 1.2
+low = 0.0
+high = 1.2
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (period ending Dec 2023; 0.0 ppb in 2020 and 2017)"
+note = "Zero health-based SDWA violations since 2020; accelerated WSRLA-backed curb-to-tap lead line replacement began in 2025."
+
+[[reading]]
+standard = "pfoa"
+value = 5.3
+low = 0.0
+high = 5.3
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Nov 2024; 300 records, alongside 18.2 ppt PFHxA, 17.0 ppt PFBA, 14.2 ppt PFPeA, 11.1 ppt PFBS)"
+note = "Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029) and is 2.6x Denmark's 2 ppt sum-of-4-PFAS cap."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (300 records through Nov 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (300 records through Nov 2024; all below 3.0 ppt MRL)."

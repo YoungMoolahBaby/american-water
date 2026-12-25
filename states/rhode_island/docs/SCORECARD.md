@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 4 behind, 5 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 5 behind, 4 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -34,7 +34,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | Rhode Island | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| State and regional bodies that share responsibility for water | no number | 1 agency (2007) | 1 agency (2025) | n/a | n/a | 1 agency | **not measured** |
+| State and regional bodies that share responsibility for water | 4 agencies (2026) | 1 agency (2007) | 1 agency (2025) | n/a | n/a | 1 agency | **behind** by 3 agencies |
 | Separate public water systems | 436 systems (2026) | 56 systems (2021) | 1 system (2025) | 10 systems (2024) | 2,300 systems (2025) | none yet | no target yet |
 | Drinking water and wastewater work needed over 20 years | $4.3 bn (2022) | n/a | n/a | n/a | n/a | none yet | no target yet |
 
@@ -101,7 +101,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **State and regional bodies that share responsibility for water** (`state_agencies`)
   - Count distinct state agencies and regional authorities splitting water quality, allocation, and financing.
   - Target: Singapore's PUB runs the full water loop under one statutory agency.
-  - Rhode Island: Not yet researched for Rhode Island.
+  - Rhode Island: 4, confidence high. Four state bodies split drinking-water primacy, source protection, financing, and rate oversight: RI Department of Health (RIDOH — SDWA primacy, PFAS6 20 ppt MCL & 2033 lead-line rules), RIDEM (ambient watersheds & CWSRF), RI Infrastructure Bank (RIIB — DWSRF/CWSRF financing & 0% BIL LSLR loans), and RI Public Utilities Commission / Water Resources Board (rates & supply allocation). [source](https://www.riib.org/)
   - Israel: 1, confidence medium. Single Israel Water Authority since 2007. [source](https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf)
   - Singapore: 1, confidence high. PUB runs catchments, treatment, taps, sewers, recycling, and desalination. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 

@@ -1,0 +1,45 @@
+id = "south_bend"
+name = "South Bend"
+utility = "South Bend Water Works"
+pwsid = "IN5271014"
+population = 115000
+source_water = "St. Joseph Aquifer groundwater wellfields"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Northern Indiana's major groundwater utility (~115k residents). EPA UCMR 5 July 2026 lab data show PFHxS averaging 8.3 ppt (peak 25.6 ppt — 2.56x EPA's 10 ppt MCL) and PFOA averaging 7.4 ppt (peak 10.0 ppt — 2.5x EPA's 4 ppt MCL), while EPA SDWIS 90th-percentile tap lead sits at 4.7 ppb (just under the Dutch 5 ppb bar)."
+
+[[reading]]
+standard = "pfhxs"
+value = 8.3
+low = 3.2
+high = 25.6
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (5 detections: 3.2–25.6 ppt)"
+note = "Peak sample (25.6 ppt) exceeds EPA's 10.0 ppt 2029 federal MCL and health goal by more than 2.5x."
+
+[[reading]]
+standard = "pfoa"
+value = 7.4
+low = 4.8
+high = 10.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (2 detections: 4.8–10.0 ppt)"
+note = "Nearly 2x EPA's 4.0 ppt 2029 federal MCL on average (peak 10.0 ppt)."
+
+[[reading]]
+standard = "lead"
+value = 4.7
+low = 2.6
+high = 4.7
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (4.7 ppb latest; 2.6–4.1 ppb in prior cycles)"
+note = "Passes EPA's 15 ppb Action Level, sits right under the Dutch 5 ppb bar, and exceeds EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."

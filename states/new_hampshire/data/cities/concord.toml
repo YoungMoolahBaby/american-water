@@ -1,0 +1,43 @@
+id = "concord"
+name = "Concord"
+utility = "Concord Water Department"
+pwsid = "NH0501010"
+population = 44215
+source_water = "Penacook Lake & Contoocook River (surface water)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NH0501010/JSON"
+note = "New Hampshire's state capital (~44k residents). Zero recent EPA health violations, low tap lead (1.0 ppb latest 90th pct; 3.0–5.0 ppb prior), and non-detect PFAS in EPA UCMR 5."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 1.0
+high = 5.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (1.0 ppb latest; 3.0–5.0 ppb in prior cycles)"
+note = "Passes EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."

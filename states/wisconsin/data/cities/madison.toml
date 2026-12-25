@@ -1,0 +1,41 @@
+id = "madison"
+name = "Madison"
+utility = "Madison Water Utility"
+pwsid = "WI1130224"
+population = 272000
+source_water = "Deep municipal groundwater wells (Cambrian-Ordovician sandstone aquifer)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WI1130224/JSON"
+note = "Early full lead-line removal keeps Madison's tap lead down at 1.8 ppb, but EPA UCMR 5 detected 7.3 ppt PFHxS (and 46.5 ppt PFBA) in municipal groundwater — below EPA's 10 ppt limit yet well above Denmark's 2 ppt sum-of-4-PFAS bar."
+
+[[reading]]
+standard = "lead"
+value = 1.8
+low = 1.8
+high = 3.24
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (period ending Sep 2023; down from 3.24 ppb in 2020)"
+note = "Madison became an early national pioneer by replacing nearly all utility- and private-side lead service lines in the 2000s."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (1,200 records through Apr 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (1,200 records through Apr 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+value = 7.3
+low = 0.0
+high = 7.3
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Apr 2024; alongside 46.5 ppt PFBA)"
+note = "Below EPA's 10.0 ppt PFHxS MCL, but 3.6x Denmark's 2 ppt sum-of-4-PFAS legal limit."

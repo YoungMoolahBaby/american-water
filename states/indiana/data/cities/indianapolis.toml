@@ -1,0 +1,37 @@
+id = "indianapolis"
+name = "Indianapolis (Citizens Water)"
+utility = "Citizens Water (Citizens Energy Group)"
+pwsid = "IN5249004"
+population = 880345
+source_water = "White River, Geist/Morse/Eagle Creek Reservoirs, and groundwater wells"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/IN5249004/JSON"
+note = "Indiana's largest drinking-water utility (~880k residents). Zero recent EPA health violations and non-detect PFAS in UCMR 5; EPA SDWIS 90th-percentile tap lead declined from 5.18 ppb to 3.44 ppb as Citizens Water mobilizes IFA SRF-funded full lead service line replacements."
+
+[[reading]]
+standard = "lead"
+value = 3.4
+low = 3.4
+high = 5.2
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (3.44 ppb latest; 4.67–5.18 ppb in prior cycles)"
+note = "Passes EPA's 15 ppb Action Level and Dutch 5 ppb bar in latest cycle (prior cycle exceeded 5 ppb), above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

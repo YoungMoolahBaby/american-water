@@ -1,0 +1,37 @@
+id = "fort_wayne"
+name = "Fort Wayne"
+utility = "Fort Wayne City Utilities — Three Rivers Filtration Plant"
+pwsid = "IN5202020"
+population = 269994
+source_water = "St. Joseph River (surface water)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/IN5202020/JSON"
+note = "Indiana's second-largest water system (~270k residents). Non-detect for PFAS in EPA UCMR 5, with EPA SDWIS 90th-percentile tap lead reduced from 4.26 ppb down to 2.62 ppb."
+
+[[reading]]
+standard = "lead"
+value = 2.6
+low = 2.6
+high = 4.3
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (2.62 ppb latest; 2.61–4.26 ppb in prior cycles)"
+note = "Passes EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

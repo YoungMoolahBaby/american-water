@@ -1,0 +1,55 @@
+id = "portsmouth"
+name = "Portsmouth"
+utility = "Portsmouth Water Works"
+pwsid = "NH1951010"
+population = 33000
+source_water = "Bellamy Reservoir & Seacoast groundwater wells (near Pease AFFF corridor)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Seacoast regional hub (~33k residents; adjacent to the historic Pease Air Force Base AFFF PFAS site). Achieves 0.0 ppb latest 90th-percentile tap lead, while EPA UCMR 5 July 2026 lab data show PFOA averaging 5.4 ppt (peak 7.0 ppt), PFOS averaging 4.3 ppt (peak 5.0 ppt), and PFHxS at 4.3 ppt — exceeding EPA's 2029 4.0 ppt PFOA/PFOS MCLs."
+
+[[reading]]
+standard = "pfoa"
+value = 5.4
+low = 4.0
+high = 7.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (5 detections: 4.0–7.0 ppt)"
+note = "Exceeds EPA's 4.0 ppt 2029 federal MCL (peak 7.0 ppt) and Denmark's 2 ppt bar."
+
+[[reading]]
+standard = "pfos"
+value = 4.3
+low = 4.0
+high = 5.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (3 detections: 4.0–5.0 ppt)"
+note = "Exceeds EPA's 4.0 ppt 2029 federal MCL (peak 5.0 ppt)."
+
+[[reading]]
+standard = "pfhxs"
+value = 4.3
+low = 4.0
+high = 5.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (3 detections: 4.0–5.0 ppt)"
+note = "Below EPA's 10 ppt MCL/MCLG, reflects legacy AFFF mixture."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 1.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb latest; 1.0 ppb in prior cycles)"
+note = "Meets EPA's 0 ppb health goal and Dutch 5 ppb bar in latest 90th-percentile testing."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."

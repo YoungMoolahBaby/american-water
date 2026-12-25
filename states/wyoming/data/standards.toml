@@ -165,3 +165,38 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ---------------------------------------------- Global best-in-class comparison
+
+[[global_benchmark]]
+id = "wy_home_use_vs_singapore"
+topic = "Arid Household Water Use"
+standard_ids = ["nitrate"]
+flagship_now = "Wyoming statewide home use: 667 L/person/day (176 GPCD — arid high-plains lawn irrigation)"
+metro_worst = "4.7x Singapore's 141 L/day and 4.4x Israel's 152 L/day"
+global_best = "Singapore 141 L/day; Israel 152 L/day (arid peer benchmarks)"
+global_place = "Singapore & Israel"
+why_gap = "High-plains outdoor irrigation and low volumetric price signals drive one of the highest household water consumption rates in the U.S. despite arid snowpack constraints."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[global_benchmark]]
+id = "wy_lead_vs_netherlands"
+topic = "Lead at the Tap (Cheyenne vs. LCRI 2027)"
+standard_ids = ["lead"]
+flagship_now = "Cheyenne 15.0 ppb 90th pct (9–15 ppb recent EPA SDWIS cycles)"
+metro_worst = "Cheyenne sits right on EPA's 15 ppb AL (over EPA's Nov 2027 10 ppb AL); 5,326 WY lead/GRR lines left"
+global_best = "Netherlands 5 ppb legal limit (nearly zero lead pipes remaining)"
+global_place = "Netherlands"
+why_gap = "Wyoming's capital city sits at 3x the Dutch 5 ppb legal limit and already exceeds EPA's upcoming 10 ppb LCRI Action Level."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WY5600011/JSON"
+
+[[global_benchmark]]
+id = "wy_pfas_vs_denmark"
+topic = "Localized PFAS Plumes (Riverton)"
+standard_ids = ["pfos", "pfhxs"]
+flagship_now = "Cheyenne, Casper, Laramie & Gillette non-detect for PFAS in UCMR 5"
+metro_worst = "Riverton 37.0 ppt PFHxS (3.7x EPA 10 ppt MCL) & 7.0 ppt PFOS (1.75x EPA 4 ppt MCL)"
+global_best = "Denmark 2 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Most Wyoming snowpack/deep-aquifer cities are PFAS-free, but localized AFFF plumes like Riverton exceed federal limits sharply."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

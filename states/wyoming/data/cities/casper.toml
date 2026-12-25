@@ -1,0 +1,37 @@
+id = "casper"
+name = "Casper"
+utility = "City of Casper Public Utilities"
+pwsid = "WY5601415"
+population = 59000
+source_water = "North Platte River & alluvial groundwater wellfield"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WY5601415/JSON"
+note = "Wyoming's second-largest utility (~59k residents). Zero recent EPA Region 8 health violations, 1.0 ppb 90th-percentile tap lead, and non-detect PFAS in UCMR 5 (naturally occurring lithium averaged 38.6 ppb, peak 56.7 ppb across 8 UCMR 5 samples)."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 1.0
+high = 1.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (1.0 ppb across last 3 compliance cycles)"
+note = "Well below EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

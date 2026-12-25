@@ -1,0 +1,37 @@
+id = "hartford"
+name = "Hartford (MDC)"
+utility = "Metropolitan District Commission (MDC)"
+pwsid = "CT0640011"
+population = 390887
+source_water = "Barkhamsted & Nepaug protected forested reservoirs (surface water)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/CT0640011/JSON"
+note = "Connecticut's cleanest major metro supply (~391k residents in Greater Hartford). Protected forested watersheds keep MDC non-detect for PFOA, PFOS, and PFHxS in EPA UCMR 5 July 2026 testing, with 0 ppb 90th-percentile tap lead across recent EPA SDWIS cycles and zero 3-year health violations."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb across last 4 compliance cycles)"
+note = "Meets EPA's 0 ppb health goal, EPA's 15 ppb Action Level, and the Dutch 5 ppb legal bar at the 90th percentile."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling — protected Barkhamsted/Nepaug reservoirs avoid urban PFAS plumes."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

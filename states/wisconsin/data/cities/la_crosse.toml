@@ -1,0 +1,45 @@
+id = "la_crosse"
+name = "La Crosse"
+utility = "La Crosse Waterworks"
+pwsid = "WI6320309"
+population = 53000
+source_water = "Municipal groundwater wells (Mississippi River valley sand-and-gravel aquifer)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "EPA UCMR 5 detected both PFOA (5.1 ppt) and PFOS (5.5 ppt) above EPA's 4 ppt federal MCLs in La Crosse's municipal groundwater; tap lead spiked to 10.9 ppb in Sep 2025 before dropping back to 1.34 ppb in Jun 2026."
+
+[[reading]]
+standard = "lead"
+value = 1.34
+low = 1.34
+high = 10.9
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (period ending Jun 2026; spiked to 10.9 ppb in Sep 2025)"
+note = "Rebounded to 1.34 ppb in Jun 2026 after a 10.9 ppb spike in Sep 2025 (above EPA's upcoming 2027 10 ppb action level)."
+
+[[reading]]
+standard = "pfoa"
+value = 5.1
+low = 0.0
+high = 5.1
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Nov 2023; 4.4–4.8 ppt in May 2023)"
+note = "Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029) and Denmark's 2 ppt sum-of-4-PFAS cap."
+
+[[reading]]
+standard = "pfos"
+value = 5.5
+low = 0.0
+high = 5.5
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Nov 2023; 4.3 ppt in May 2023)"
+note = "Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (all below 3.0 ppt MRL)."

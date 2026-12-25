@@ -1,0 +1,37 @@
+id = "cleveland"
+name = "Cleveland"
+utility = "Cleveland Water Department"
+pwsid = "OH1801212"
+population = 1308955
+source_water = "Surface water (Lake Erie — four offshore intakes and treatment plants)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OH1801212/JSON"
+note = "Lake Erie intakes keep Cleveland non-detect for PFAS across 480 UCMR 5 samples and orthophosphate holds 90th-percentile tap lead at 0.0 ppb (2024), though legacy 1856–1953 lead service lines still require multi-year WSRLA removal."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 1.73
+unit = "ppb"
+year = 2024
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb in Dec 2024 and Dec 2021; down from 1.73 ppb in 2018)"
+note = "Zero health-based SDWA violations since 2020, though pre-1954 lead connections remain under multi-phase WSRLA replacement."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (480 records through Jun 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (480 records through Jun 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (480 records through Jun 2025; all below 3.0 ppt MRL)."

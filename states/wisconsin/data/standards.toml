@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "wi_lead_vs_netherlands"
+topic = "Lead at the tap & lead service lines"
+standard_ids = ["lead"]
+flagship_now = "Milwaukee: 5.3 ppb 90th pct (2023), ~65,000 lead lines remaining"
+metro_worst = "Milwaukee: 5.3 ppb (193,389 projected WI lead/GRR lines = 32.4/1k residents)"
+global_best = "5.0 ppb legal cap; near-zero lead service lines"
+global_place = "Netherlands"
+why_gap = "Milwaukee passes EPA's 15 ppb action level while exceeding the Netherlands' 5 ppb cap and carrying ~65,000 lead pipes; Madison proves full removal works (1.8 ppb after early replacement)."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WI2410100/JSON"
+
+[[global_benchmark]]
+id = "wi_pfas_vs_denmark"
+topic = "PFAS in groundwater systems"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Milwaukee (Lake Michigan): non-detect (<4 ppt); Madison (GW): 7.3 ppt PFHxS"
+metro_worst = "Eau Claire: 11.0 ppt PFHxS; La Crosse: 5.5 ppt PFOS / 5.1 ppt PFOA"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "Wisconsin's 2022 ch. NR 809 rule set a 70 ppt combined PFOA/PFOS ceiling before federal 4 ppt / 10 ppt limits, leaving groundwater hubs like Eau Claire, La Crosse, and Madison far above Denmark's 2 ppt sum-of-4-PFAS standard."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

@@ -1,0 +1,37 @@
+id = "newport"
+name = "Newport"
+utility = "City of Newport Water Division"
+pwsid = "RI1592010"
+population = 42155
+source_water = "Aquidneck Island & Sakonnet surface reservoirs"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/RI1592010/JSON"
+note = "Coastal Aquidneck Island utility (~42k residents). Non-detect for PFAS in EPA UCMR 5 and zero recent SDWIS health violations, with EPA SDWIS 90th-percentile tap lead at 4.8 ppb (4.4–8.3 ppb across recent cycles — hovering right at the Dutch 5 ppb legal bar)."
+
+[[reading]]
+standard = "lead"
+value = 4.8
+low = 4.4
+high = 8.3
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (4.8 ppb latest; 8.3 ppb in prior cycle)"
+note = "Passes EPA's 15 ppb Action Level, sits just under the Dutch 5 ppb bar, and exceeds EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

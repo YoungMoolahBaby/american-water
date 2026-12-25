@@ -4,13 +4,15 @@
 id = "rhode_island"
 name = "Rhode Island"
 short_name = "RI"
-metro_name = "Providence Metro"
+metro_name = "Providence · Kent County · Pawtucket · Newport"
+metro_tap_label = "Providence · Pawtucket · Kent County · Woonsocket · Newport"
 flagship_city = "Providence"
 flagship_city_id = "providence"
-secondary_city_ids = []
+secondary_city_ids = ["pawtucket", "kent_county", "woonsocket", "newport"]
 climate = "water_rich"
+health_agency = "Rhode Island Department of Health (RIDOH)"
 has_wasm_sandbox = false
-utilities_label = "93 community utilities"
+utilities_label = "88 community utilities"
 
 [federal_triage]
 population = 1114521
