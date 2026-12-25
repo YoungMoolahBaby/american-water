@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Oregon."
+value = 4
+low = 4
+high = 5
+year = 2026
+conf = "high"
+source = "https://www.oregon.gov/oha/ph/healthyenvironments/drinkingwater/"
+note = "Four core state agencies split Oregon drinking-water oversight: OHA Drinking Water Services (SDWA primacy and lead/filtration compliance), Oregon DEQ (source-water quality, wastewater, and PFAS plumes), Oregon Water Resources Department (OWRD, water rights and groundwater allocation), and Business Oregon (Safe Drinking Water Revolving Loan Fund financing), alongside OPUC private-utility rate oversight (high end 5)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

@@ -1,0 +1,37 @@
+id = "tualatin_valley"
+name = "Tualatin Valley (Beaverton / Aloha)"
+utility = "Tualatin Valley Water District (TVWD)"
+pwsid = "OR4100665"
+population = 224600
+source_water = "Purchased Bull Run surface water, Joint Water Commission (Tualatin River) & Willamette Water Supply"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OR4100665/JSON"
+note = "Serving 225k western Portland-metro residents with non-detect PFAS across 300 UCMR 5 records and zero recent EPA health violations, TVWD's 90th-percentile tap lead climbed from 3.7 ppb (2024) to 5.3 ppb (2026) — exceeding the Dutch 5 ppb cap despite zero lead service lines."
+
+[[reading]]
+standard = "lead"
+value = 5.3
+low = 3.7
+high = 5.3
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (5.3 ppb in 2026; up from 4.5 ppb in 2025 and 3.7 ppb in 2024)"
+note = "Passes EPA's 15 ppb action level, but exceeds the Netherlands' 5.0 ppb legal cap in the latest 2026 round."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (300 records through Apr 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (300 records through Apr 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (300 records through Apr 2024; all below 3.0 ppt MRL)."

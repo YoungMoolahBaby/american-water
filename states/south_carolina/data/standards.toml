@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "sc_pfas_54pct_vs_denmark"
+topic = "PFAS across Midlands & Coastal rivers (#5 worst rate in U.S.)"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Columbia: 8.6 ppt PFOS / 6.9 ppt PFOA / 9.2 ppt GenX; 2.44M SC residents (53.9% tested) > EPA 4 ppt"
+metro_worst = "Grand Strand (Myrtle Beach): 11.5 ppt PFOS / 11.4 ppt PFOA; Charleston: 6.5/4.7 ppt; Beaufort-Jasper: 5.6/5.3 ppt"
+global_best = "2.0 ppt legal limit (sum of 4 PFAS)"
+global_place = "Denmark"
+why_gap = "While Greenville's protected mountain reservoirs test non-detect, every major Midlands and Coastal river system (Columbia, Grand Strand, Charleston, Beaufort-Jasper) exceeds EPA's 4 ppt PFOA and PFOS MCLs — up to 11.4x Denmark's 2 ppt sum-of-4-PFAS cap."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "sc_lead_and_wells_vs_netherlands"
+topic = "Tap lead, 378 L/day home use & 1.18M private wells"
+standard_ids = ["lead", "haa5"]
+flagship_now = "Columbia: 5.0 ppb lead (7.0 ppb in 2020); SC home use: 378 L/person/day (3.9x Denmark)"
+metro_worst = "Columbia: 5.0 ppb lead & Dec 2024 chlorite MCL vio; Charleston: 2025 LCR treatment violations (Serious Violator)"
+global_best = "5.0 ppb legal cap; 97–123 L/day home use; >99.9% on public networks"
+global_place = "Netherlands & Denmark"
+why_gap = "South Carolina combines heavy coastal-river disinfection/corrosion challenges with 1.18 million unregulated private-well residents (21.2%) and 378 L/person/day domestic water use."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/SC4010001/JSON"

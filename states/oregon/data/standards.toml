@@ -165,3 +165,27 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "or_lead_soft_water_vs_netherlands"
+topic = "Tap lead from soft mountain water & indoor solder (0 lead service lines)"
+standard_ids = ["lead"]
+flagship_now = "Portland: 5.01 ppb 90th pct (2026, 0 lead service lines); Tualatin Valley: 5.3 ppb"
+metro_worst = "Tualatin Valley: 5.3 ppb; Portland: 5.01 ppb; Eugene: 4.5 ppb (all fail or near Dutch 5 ppb cap)"
+global_best = "5.0 ppb legal cap; mineralized non-corrosive distribution"
+global_place = "Netherlands"
+why_gap = "Even with zero projected lead service lines statewide, naturally soft Bull Run mountain water still leaches indoor pre-1985 lead solder and brass — pushing Portland (5.01 ppb) and Tualatin Valley (5.3 ppb) slightly over the Netherlands' 5 ppb cap despite Portland's Improved Corrosion Control plant."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OR4100657/JSON"
+
+[[global_benchmark]]
+id = "or_pfas_and_use_vs_denmark"
+topic = "Central Oregon PFAS, 396 L/day home use & 60 rural Serious Violators"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Portland: non-detect PFAS; OR home use: 396 L/person/day (4.1x Denmark)"
+metro_worst = "Bend: 7.9 ppt PFOA (nearly 2x EPA 4 ppt MCL & 4x Denmark 2 ppt cap); 60 rural Serious Violators"
+global_best = "2.0 ppt PFAS cap; 97 L/day home use; 99.83% compliance (Netherlands)"
+global_place = "Denmark & Netherlands"
+why_gap = "Cascade snowmelt watersheds keep Willamette Valley cities non-detect for PFAS, yet Bend hit 7.9 ppt PFOA, 60 rural systems sit on EPA's Serious Violator list, and statewide home water use averages 396 L/day."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

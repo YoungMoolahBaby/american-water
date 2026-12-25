@@ -1,29 +1,51 @@
 # Oregon water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with Oregon's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "oha_dws"
 jurisdiction = "oregon"
-name = "Oregon Drinking Water Primacy Agency"
+name = "Oregon Health Authority (OHA — Drinking Water Services)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Oregon agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Oregon statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Holds Safe Drinking Water Act primacy over 2,537 active public water systems (948 community systems), enforces lead corrosion-control and surface-water filtration orders (including Portland's Bull Run filtration mandate), and prioritizes SDWRLF projects."
+cannot_do = "Cannot enforce public drinking-water MCLs on private domestic wells serving 632k rural Oregonians and does not allocate surface/groundwater rights."
+source = "https://www.oregon.gov/oha/ph/healthyenvironments/drinkingwater/"
+
+[[body]]
+id = "oregon_deq"
+jurisdiction = "oregon"
+name = "Oregon Department of Environmental Quality (Oregon DEQ)"
+role = "regulator"
+owns = "Protects rivers, lakes, and groundwater quality, runs Oregon's Clean Water SRF, and investigates industrial PFAS and agricultural nitrate contamination (such as the Lower Umatilla Basin)."
+cannot_do = "Does not hold SDWA tap-water primacy (OHA does) and cannot directly mandate municipal drinking-water treatment upgrades."
+source = "https://www.oregon.gov/deq/wq/"
+
+[[body]]
+id = "oregon_owrd"
+jurisdiction = "oregon"
+name = "Oregon Water Resources Department (OWRD)"
+role = "regulator"
+owns = "Administers Oregon's prior-appropriation water-rights code, well-drilling rules, and groundwater curtailment in over-appropriated eastern and central Oregon basins."
+cannot_do = "Regulates water quantity and legal priority rather than municipal tap-water quality or utility capital financing."
+source = "https://www.oregon.gov/owrd/"
+
+[[body]]
+id = "business_oregon"
+jurisdiction = "oregon"
+name = "Business Oregon (Safe Drinking Water Revolving Loan Fund)"
+role = "funder"
+owns = "Administers financial underwriting, low-interest loans, and principal-forgiveness awards for Oregon's Safe Drinking Water Revolving Loan Fund (SDWRLF) in partnership with OHA."
+cannot_do = "Provides primarily repayable debt rather than recurring grants sized to Oregon's $15.7B ($3,674/person) 20-year water and wastewater backlog."
+source = "https://www.oregon.gov/biz/programs/SDWRLF/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "oregon"
-name = "Oregon Local Public Water Systems"
+name = "Oregon Public Water Utilities & Districts (948 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Regional municipal hubs (Portland 666k, Tualatin Valley 225k, Salem 200k, Eugene 176k, Bend 78k) plus hundreds of small rural districts operate mountain watersheds, filtration plants, and seismic pipe upgrades."
+cannot_do = "Small rural systems face high non-compliance rates (60 EPA Serious Violators = 6.3% of CWS), while major Cascade utilities face multi-billion-dollar filtration and seismic-resilience mandates."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=OR&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +104,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "Oregon Local Water Rates & Municipal Bonds (Placeholder)"
+id = "or_local_rates_and_sdwrlf"
+name = "Oregon Local Water Rates & Business Oregon SDWRLF Loans (Annual State Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Oregon's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers and repayable SDWRLF/WIFIA debt shoulder Oregon's $15.7B 20-year backlog ($3,674/resident), including multi-billion-dollar filtration (Bull Run), seismic transmission upgrades, and small-system compliance."
+source = "https://www.oregon.gov/biz/programs/SDWRLF/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Oregon statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "or_soft_water_lead_and_filtration"
+title = "Soft mountain water still pushes Portland (5.01 ppb) and Tualatin Valley (5.3 ppb) over the Dutch 5 ppb lead cap"
+bodies = ["oha_dws", "business_oregon", "local_utilities"]
+metrics = ["meets_standards", "funding_need"]
+standards = ["lead"]
+fixes = ["corrosion_control", "pou_nsf53_carbon"]
+cities = ["portland", "tualatin_valley", "eugene"]
+what_drops = "Oregon has virtually zero buried lead service lines (0 projected lead + 60 GRR), yet naturally soft, low-mineral Bull Run water still leaches indoor pre-1985 lead solder — keeping Portland (5.01 ppb) and Tualatin Valley (5.3 ppb) just over the Dutch 5 ppb cap while Portland builds a >$2B Bull Run Cryptosporidium filtration facility under OHA/EPA compliance order."
+state_lever = "Pair OHA corrosion-control optimization with targeted point-of-use NSF-53 filter distributions for pre-1985 homes and WIFIA/SDWRLF financing for shared regional filtration."
+benchmark_contrast = "The Netherlands maintains <5 ppb tap lead across 10 regional utilities with stabilized, non-corrosive water chemistry."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OR4100657/JSON"
+
+[[seam]]
+id = "or_60_serious_violators_rural_tail"
+title = "60 EPA Serious Violators (6.3% of CWS) and 33 health-violating systems expose rural small-system distress"
+bodies = ["oha_dws", "business_oregon", "local_utilities"]
+metrics = ["meets_standards", "water_systems"]
+standards = ["arsenic", "nitrate", "tthm", "haa5"]
+fixes = ["anion_ion_exchange", "gac_filtration", "iron_manganese_biofiltration"]
+cities = ["salem", "bend"]
+what_drops = "Outside the large Willamette Valley hubs, 60 of Oregon's 948 active community systems sit on EPA's Serious Violator list and 33 posted recent health-based violations (689,933 residents including Portland's Bull Run filtration order), while smaller eastern/coastal towns struggle with wildfire turbidity, cyanotoxins, and arsenic."
+state_lever = "Expand Business Oregon SDWRLF principal forgiveness and OHA circuit-rider regional consolidation grants for distressed rural water districts."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=OR&p_systyp=CWS&p_act=Y"
+
+[[seam]]
+id = "or_bend_pfas_and_396l_use"
+title = "Bend's 7.9 ppt PFOA and 396 L/person/day statewide home use (4.1x Denmark) press Central & Western Oregon basins"
+bodies = ["oha_dws", "oregon_deq", "oregon_owrd", "local_utilities"]
+metrics = ["pfas", "home_use"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["bend", "portland", "eugene"]
+what_drops = "EPA UCMR 5 detected 7.9 ppt PFOA in Bend (nearly 2x EPA's 4 ppt MCL) and 288,233 Oregonians (8.4% tested across 11 utilities) above federal PFAS limits, while statewide public-supply domestic deliveries average 396 L/day (104.6 GPCD) despite summer drought and declining Cascade snowpack."
+state_lever = "Direct BIL Emerging Contaminants SDWRLF grants to affected systems like Bend and adopt seasonal inclining-block conservation tariffs in arid Central/Eastern Oregon basins."
+benchmark_contrast = "Denmark holds home use to 97 L/day and enforces a 2 ppt sum-of-4-PFAS legal limit."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "or_private_wells_632k_umatilla_nitrate"
+title = "631,538 rural Oregonians (14.8%) drink from private wells outside SDWA protection — highlighted by Lower Umatilla nitrate"
+bodies = ["oha_dws", "oregon_deq", "oregon_owrd"]
+metrics = ["private_well_people"]
+standards = ["nitrate", "arsenic", "pfoa", "pfos"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["bend", "salem"]
+what_drops = "Over 630k Oregonians rely on private domestic wells exempt from SDWA testing, including thousands of rural Morrow and Umatilla County households exposed to chronic agricultural/industrial groundwater nitrate far above 10 ppm."
+state_lever = "Enforce Oregon DEQ Groundwater Management Area nitrate limits on irrigated agriculture and food-processing land application while sustaining state-funded free well testing and point-of-use RO installations."
+benchmark_contrast = "Singapore and the Netherlands connect >99.9% of households to continuously audited public networks."
+source = "https://doi.org/10.5066/F7TB15V5"

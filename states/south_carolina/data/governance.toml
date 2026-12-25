@@ -1,29 +1,42 @@
 # South Carolina water: governance, funding streams, and structural seams.
-#
-# Pre-populated with global benchmark water authorities (Israel, Singapore,
-# Netherlands, Denmark) plus starter state placeholders. Replace the starter
-# state bodies, SRF funding streams, and seams with South Carolina's real
-# agencies, annual SRF/grant numbers, and statutory levers.
 
 # ----------------------------------------------------------------- State bodies
 
 [[body]]
-id = "state_primacy_agency"
+id = "scdes"
 jurisdiction = "south_carolina"
-name = "South Carolina Drinking Water Primacy Agency"
+name = "South Carolina Department of Environmental Services (SCDES — Bureau of Water)"
 role = "regulator"
-owns = "Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact South Carolina agency scope)."
-cannot_do = "Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact South Carolina statutory limits)."
-source = "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+owns = "Created from DHEC's July 2024 split, SCDES holds Safe Drinking Water Act primacy over 1,165 active public water systems (559 community systems), runs statewide PFAS surface-water and tap sampling, and ranks SRF drinking-water projects."
+cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 1.18 million South Carolinians and relies on RIA for SRF loan administration."
+source = "https://des.sc.gov/programs/bureau-water/drinking-water"
+
+[[body]]
+id = "sc_ria"
+jurisdiction = "south_carolina"
+name = "South Carolina Rural Infrastructure Authority (RIA — Office of Local Government)"
+role = "funder"
+owns = "Financially administers South Carolina's Drinking Water and Clean Water State Revolving Funds (DWSRF/CWSRF) and state water/sewer infrastructure grants for municipalities and special-purpose districts."
+cannot_do = "Relies largely on repayable SRF loans and periodic state/ARPA appropriations rather than a permanent grant pool sized to South Carolina's $15.5B 20-year backlog."
+source = "https://ria.sc.gov/"
+
+[[body]]
+id = "sc_psc"
+jurisdiction = "south_carolina"
+name = "Public Service Commission of South Carolina (SC PSC)"
+role = "regulator"
+owns = "Regulates rates, service territories, and capital cost recovery for investor-owned water and wastewater utilities operating in South Carolina."
+cannot_do = "Does not regulate rates of municipal water systems or public authorities (Columbia, Greenville, Charleston, Grand Strand, BJWSA) and does not set drinking-water health standards."
+source = "https://psc.sc.gov/"
 
 [[body]]
 id = "local_utilities"
 jurisdiction = "south_carolina"
-name = "South Carolina Local Public Water Systems"
+name = "South Carolina Public Water Utilities (559 Community Systems)"
 role = "operator"
-owns = "Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt."
-cannot_do = "Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping."
-source = "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting"
+owns = "Regional authorities and municipal utilities (Greenville 426k, Columbia 354k, Charleston 279k, Grand Strand 253k, Beaufort-Jasper 165k) plus hundreds of rural water districts operate plants and distribution mains."
+cannot_do = "Downstream river utilities cannot regulate upstream textile, chemical, and AFFF PFAS discharges flowing down the Pee Dee, Congaree, Edisto, and Savannah rivers."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=SC&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
 
@@ -82,31 +95,68 @@ cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitiv
 source = "https://www.danva.dk/vandital"
 
 # -------------------------------------------------------------- Funding streams
-# Starter placeholder uses `mechanism = "rates"` (no guessed numbers). Add real
-# DWSRF, CWSRF, state grant, and one-time IIJA streams with sourced $M figures.
 
 [[funding_stream]]
-id = "local_utility_rates"
-name = "South Carolina Local Water Rates & Municipal Bonds (Placeholder)"
+id = "sc_local_rates_and_ria"
+name = "South Carolina Utility Rates & SCDES/RIA SRF Loans (Annual State Grants Not Yet Cataloged)"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with South Carolina's real DWSRF, CWSRF, and state grant annual capacities."
-source = "https://www.epa.gov/dwsrf"
+bottleneck = "Local ratepayers and RIA-administered SRF loans carry most of South Carolina's $15.5B 20-year backlog ($2,783/resident), now compounded by statewide PFAS treatment retrofits across 69 affected utilities."
+source = "https://ria.sc.gov/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
-id = "federal_floor_vs_health_bar"
-title = "Federal legal floor allows tap levels above EPA's own health goals"
-bodies = ["state_primacy_agency", "local_utilities"]
-metrics = ["meets_standards", "lead_lines", "pfas"]
-standards = ["lead", "pfoa", "arsenic", "manganese"]
-fixes = ["lead_line_replacement", "gac_filtration"]
-cities = []
-what_drops = "A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance."
-state_lever = "Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to South Carolina statutes)."
-benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems."
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+id = "sc_pfas_54pct_river_corridors"
+title = "2.44 million South Carolinians (53.9% tested — #5 worst in U.S.) drink from rivers exceeding EPA's 4 ppt PFAS limits"
+bodies = ["scdes", "sc_ria", "local_utilities"]
+metrics = ["pfas", "meets_standards"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
+cities = ["columbia", "grand_strand", "charleston", "beaufort_jasper"]
+what_drops = "EPA UCMR 5 detected PFAS above 4 ppt at 69 of 165 tested SC utilities — hitting every major Midlands and Coastal river system: Grand Strand/Myrtle Beach (11.5 ppt PFOS / 11.4 ppt PFOA), Columbia (8.6 ppt PFOS / 6.9 ppt PFOA / 9.2 ppt GenX), Charleston (6.5 ppt PFOS / 4.7 ppt PFOA), and Beaufort-Jasper (5.6 ppt PFOA / 5.3 ppt PFOS), while Upstate mountain reservoirs (Greenville) test non-detect."
+state_lever = "Pair SCDES industrial NPDES PFAS discharge limits across the textile-heavy Upstate/Midlands river basins with RIA Emerging Contaminants grants for municipal GAC and ion-exchange plants."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across all public water systems."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "sc_coastal_treatment_and_corrosion_seams"
+title = "Warm, organic-rich coastal rivers trigger disinfection-byproduct and corrosion-control violations in major cities"
+bodies = ["scdes", "sc_ria", "local_utilities"]
+metrics = ["meets_standards", "lead_lines"]
+standards = ["lead", "haa5", "tthm"]
+fixes = ["gac_filtration", "corrosion_control", "lead_line_replacement"]
+cities = ["columbia", "charleston", "beaufort_jasper"]
+what_drops = "Even though South Carolina's 3-year ECHO health-violation flag reads 0, individual SDWIS logs show Columbia at 5.0 ppb lead (7.0 ppb in 2020) plus a Dec 2024 chlorite MCL violation, Charleston flagged as an EPA Serious Violator for two 2025 LCR corrosion-control violations, and Beaufort-Jasper with an Oct 2023 HAA5 MCL violation (69 ppb)."
+state_lever = "Finance advanced organic-carbon removal (GAC/ozone) alongside PFAS upgrades so coastal plants simultaneously cut disinfection byproducts and stabilize corrosion control."
+benchmark_contrast = "The Netherlands delivers chlorine-free drinking water across 10 consolidated regional utilities with 99.83% compliance and a 5 ppb lead cap."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/SC1010001/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[seam]]
+id = "sc_private_wells_118m"
+title = "1.18 million South Carolinians (21.2%) drink from private wells outside SDWA protection"
+bodies = ["scdes"]
+metrics = ["private_well_people"]
+standards = ["nitrate", "arsenic", "pfoa", "pfos"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["columbia", "grand_strand"]
+what_drops = "More than one in five South Carolina residents relies on a private domestic well exempt from SCDES public-system monitoring, exposing rural Midlands and Lowcountry families to unmonitored PFAS, agricultural nitrate, and shallow groundwater bacteria."
+state_lever = "Require certified water-quality testing at rural property transfer and subsidize private-well PFAS testing and point-of-use reverse osmosis near industrial/military plumes."
+benchmark_contrast = "Singapore and the Netherlands connect >99.9% of households to continuously audited public networks."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[seam]]
+id = "sc_378l_home_use_and_growth"
+title = "378 L/person/day household water use (3.9x Denmark) strains rapidly growing coastal aquifers and Piedmont rivers"
+bodies = ["scdes", "sc_psc", "local_utilities"]
+metrics = ["home_use", "funding_need"]
+standards = ["pfoa", "pfos"]
+fixes = ["source_protection"]
+cities = ["charleston", "grand_strand", "greenville"]
+what_drops = "Domestic public-supply deliveries average 100 GPCD (378 L/day) while explosive coastal and Upstate population growth pressures Lowcountry aquifers toward saltwater intrusion and stretches a $15.5B 20-year capital backlog."
+state_lever = "Adopt inclining-block outdoor irrigation tariffs and regional water-loss auditing across all 559 community systems."
+benchmark_contrast = "Denmark holds home water use to 97 L/person/day and water loss to 6.9% through volumetric pricing and a >10% leak penalty tax."
+source = "https://doi.org/10.5066/F7TB15V5"

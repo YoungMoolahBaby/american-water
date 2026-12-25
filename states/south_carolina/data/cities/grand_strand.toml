@@ -1,0 +1,45 @@
+id = "grand_strand"
+name = "Myrtle Beach / Grand Strand (GSWSA)"
+utility = "Grand Strand Water & Sewer Authority (Bull Creek System)"
+pwsid = "SC2620004"
+population = 252840
+source_water = "Surface water (Pee Dee River / Bull Creek — Myrtle Beach & Horry County)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Serving 253k coastal Myrtle Beach and Horry County residents with ultra-low tap lead (0.51 ppb, 2026) and zero recent EPA health violations, Grand Strand recorded 11.5 ppt PFOS and 11.4 ppt PFOA in EPA UCMR 5 — nearly 3x EPA's 4 ppt federal MCLs."
+
+[[reading]]
+standard = "lead"
+value = 0.51
+low = 0.51
+high = 0.64
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (0.51 ppb in 2026; 0.56 ppb in 2023; 0.64 ppb in 2020)"
+note = "Well below EPA and Dutch tap-lead limits; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+value = 11.4
+low = 0.0
+high = 11.4
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Oct 2023; 615 records through Jan 2024)"
+note = "Nearly 3x EPA's 4.0 ppt federal PFOA MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 11.5
+low = 0.0
+high = 11.5
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Jul 2023; alongside 11.8 ppt PFPeA, 7.2 ppt PFBA, 7.2 ppt PFHxA, 5.6 ppt PFBS, 30.1 ug/L lithium)"
+note = "Nearly 3x EPA's 4.0 ppt federal PFOS MCL and drives a 22.9 ppt combined PFOA+PFOS peak (11.4x Denmark's 2 ppt sum-of-4-PFAS cap)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (615 records through Jan 2024; all below 3.0 ppt MRL)."

@@ -1,0 +1,37 @@
+id = "salem"
+name = "Salem"
+utility = "City of Salem Public Works"
+pwsid = "OR4100731"
+population = 199820
+source_water = "Surface water (North Santiam River — Geren Island ozone & slow-sand filtration plant)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OR4100731/JSON"
+note = "Following its 2018 cyanotoxin advisory, Salem added ozone treatment at Geren Island; tap lead fell from 5.6 ppb (2023) down to 2.0 ppb (Dec 2025) alongside non-detect PFAS across 180 UCMR 5 records and zero recent EPA health violations."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 2.0
+high = 5.6
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (2.0 ppb in Dec 2025; down from 2.4 ppb in 2024 and 5.6 ppb in 2023)"
+note = "Dropped cleanly below the Dutch 5 ppb cap after 2023; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (180 records through May 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (180 records through May 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (180 records through May 2024; all below 3.0 ppt MRL)."

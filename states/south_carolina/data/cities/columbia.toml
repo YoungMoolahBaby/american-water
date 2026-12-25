@@ -1,0 +1,45 @@
+id = "columbia"
+name = "Columbia"
+utility = "City of Columbia Water (Columbia Water)"
+pwsid = "SC4010001"
+population = 354068
+source_water = "Surface water (Broad River Canal Plant & Lake Murray Plant)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "South Carolina's capital sits right at the Dutch 5.0 ppb lead cap (down from 7.0 ppb in 2020), logged a Dec 2024 chlorite MCL violation (1.33 mg/L), and recorded 8.6 ppt PFOS, 6.9 ppt PFOA, and 9.2 ppt HFPO-DA (GenX) in EPA UCMR 5."
+
+[[reading]]
+standard = "lead"
+value = 5.0
+low = 3.8
+high = 7.0
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (5.0 ppb in Dec 2023; down from 7.0 ppb in 2020; 3.8 ppb in 2017)"
+note = "Sits right at the Netherlands' 5.0 ppb legal cap; note EPA SDWIS also logged a Dec 2024 chlorite MCL violation (1.33 mg/L, code 1009)."
+
+[[reading]]
+standard = "pfoa"
+value = 6.9
+low = 0.0
+high = 6.9
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Sep 2025; 240 records, alongside 9.2 ppt HFPO-DA/GenX in Dec 2024)"
+note = "Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 8.6
+low = 0.0
+high = 8.6
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Sep 2025; alongside 6.8 ppt PFPeA, 5.7 ppt PFHxA, 5.2 ppt PFBS)"
+note = "More than 2x EPA's 4.0 ppt federal PFOS MCL (effective 2029) and drives a 15.5 ppt combined PFOA+PFOS peak (7.7x Denmark's 2 ppt cap)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (240 records through Sep 2025; all below 3.0 ppt MRL)."

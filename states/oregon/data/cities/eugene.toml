@@ -1,0 +1,37 @@
+id = "eugene"
+name = "Eugene (EWEB)"
+utility = "Eugene Water & Electric Board (EWEB)"
+pwsid = "OR4100287"
+population = 176000
+source_water = "Surface water (McKenzie River — Hayden Bridge Filtration Plant)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OR4100287/JSON"
+note = "McKenzie River water tests non-detect for PFAS across 120 UCMR 5 records with zero recent EPA health violations, while soft Cascade water keeps 90th-percentile tap lead at 4.5 ppb (Dec 2024; 5.11 ppb in 2018)."
+
+[[reading]]
+standard = "lead"
+value = 4.5
+low = 2.8
+high = 5.11
+unit = "ppb"
+year = 2024
+basis = "EPA SDWIS LCR 90th percentile (4.5 ppb in Dec 2024; 2.8 ppb in 2021; 5.11 ppb in 2018)"
+note = "Passes EPA and Dutch 5 ppb caps in the latest cycle; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (120 records through Nov 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (120 records through Nov 2023; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected in EPA UCMR 5 sampling (120 records through Nov 2023; all below 3.0 ppt MRL)."

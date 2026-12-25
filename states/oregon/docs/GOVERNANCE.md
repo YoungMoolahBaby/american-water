@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Oregon's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Oregon bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Oregon bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -25,8 +25,11 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Oregon | Oregon Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Oregon agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Oregon statutory limits). |
-| Oregon | Oregon Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Oregon | Oregon Health Authority (OHA — Drinking Water Services) | regulator | Holds Safe Drinking Water Act primacy over 2,537 active public water systems (948 community systems), enforces lead corrosion-control and surface-water filtration orders (including Portland's Bull Run filtration mandate), and prioritizes SDWRLF projects. | Cannot enforce public drinking-water MCLs on private domestic wells serving 632k rural Oregonians and does not allocate surface/groundwater rights. |
+| Oregon | Oregon Department of Environmental Quality (Oregon DEQ) | regulator | Protects rivers, lakes, and groundwater quality, runs Oregon's Clean Water SRF, and investigates industrial PFAS and agricultural nitrate contamination (such as the Lower Umatilla Basin). | Does not hold SDWA tap-water primacy (OHA does) and cannot directly mandate municipal drinking-water treatment upgrades. |
+| Oregon | Oregon Water Resources Department (OWRD) | regulator | Administers Oregon's prior-appropriation water-rights code, well-drilling rules, and groundwater curtailment in over-appropriated eastern and central Oregon basins. | Regulates water quantity and legal priority rather than municipal tap-water quality or utility capital financing. |
+| Oregon | Business Oregon (Safe Drinking Water Revolving Loan Fund) | funder | Administers financial underwriting, low-interest loans, and principal-forgiveness awards for Oregon's Safe Drinking Water Revolving Loan Fund (SDWRLF) in partnership with OHA. | Provides primarily repayable debt rather than recurring grants sized to Oregon's $15.7B ($3,674/person) 20-year water and wastewater backlog. |
+| Oregon | Oregon Public Water Utilities & Districts (948 Community Systems) | operator | Regional municipal hubs (Portland 666k, Tualatin Valley 225k, Salem 200k, Eugene 176k, Bend 78k) plus hundreds of small rural districts operate mountain watersheds, filtration plants, and seismic pipe upgrades. | Small rural systems face high non-compliance rates (60 EPA Serious Violators = 6.3% of CWS), while major Cascade utilities face multi-billion-dollar filtration and seismic-resilience mandates. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,75 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Oregon Local Water Rates & Municipal Bonds (Placeholder) | Oregon Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Oregon's real DWSRF, CWSRF, and state grant annual capacities. |
+| Oregon Local Water Rates & Business Oregon SDWRLF Loans (Annual State Grants Not Yet Cataloged) | Oregon Public Water Utilities & Districts (948 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable SDWRLF/WIFIA debt shoulder Oregon's $15.7B 20-year backlog ($3,674/resident), including multi-billion-dollar filtration (Bull Run), seismic transmission upgrades, and small-system compliance. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### Soft mountain water still pushes Portland (5.01 ppb) and Tualatin Valley (5.3 ppb) over the Dutch 5 ppb lead cap
 
-- **Bodies involved:** Oregon Drinking Water Primacy Agency; Oregon Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Oregon lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Oregon statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Oregon Health Authority (OHA — Drinking Water Services); Business Oregon (Safe Drinking Water Revolving Loan Fund); Oregon Public Water Utilities & Districts (948 Community Systems)
+- **Visible right now in:** Portland, Tualatin Valley (Beaverton / Aloha), Eugene (EWEB)
+- **Hazards affected:** Lead
+- **Scorecard measures:** Public water systems meeting every federal health standard; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Oregon has virtually zero buried lead service lines (0 projected lead + 60 GRR), yet naturally soft, low-mineral Bull Run water still leaches indoor pre-1985 lead solder — keeping Portland (5.01 ppb) and Tualatin Valley (5.3 ppb) just over the Dutch 5 ppb cap while Portland builds a >$2B Bull Run Cryptosporidium filtration facility under OHA/EPA compliance order.
+- **Concrete Oregon lever:** Pair OHA corrosion-control optimization with targeted point-of-use NSF-53 filter distributions for pre-1985 homes and WIFIA/SDWRLF financing for shared regional filtration.
+- **Global benchmark contrast:** The Netherlands maintains <5 ppb tap lead across 10 regional utilities with stabilized, non-corrosive water chemistry.
+- [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OR4100657/JSON)
+
+### 60 EPA Serious Violators (6.3% of CWS) and 33 health-violating systems expose rural small-system distress
+
+- **Bodies involved:** Oregon Health Authority (OHA — Drinking Water Services); Business Oregon (Safe Drinking Water Revolving Loan Fund); Oregon Public Water Utilities & Districts (948 Community Systems)
+- **Visible right now in:** Salem, Bend
+- **Hazards affected:** Arsenic, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems
+- **What drops through the seam:** Outside the large Willamette Valley hubs, 60 of Oregon's 948 active community systems sit on EPA's Serious Violator list and 33 posted recent health-based violations (689,933 residents including Portland's Bull Run filtration order), while smaller eastern/coastal towns struggle with wildfire turbidity, cyanotoxins, and arsenic.
+- **Concrete Oregon lever:** Expand Business Oregon SDWRLF principal forgiveness and OHA circuit-rider regional consolidation grants for distressed rural water districts.
+- **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance.
+- [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=OR&p_systyp=CWS&p_act=Y)
+
+### Bend's 7.9 ppt PFOA and 396 L/person/day statewide home use (4.1x Denmark) press Central & Western Oregon basins
+
+- **Bodies involved:** Oregon Health Authority (OHA — Drinking Water Services); Oregon Department of Environmental Quality (Oregon DEQ); Oregon Water Resources Department (OWRD); Oregon Public Water Utilities & Districts (948 Community Systems)
+- **Visible right now in:** Bend, Portland, Eugene (EWEB)
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Water used at home, per person per day
+- **What drops through the seam:** EPA UCMR 5 detected 7.9 ppt PFOA in Bend (nearly 2x EPA's 4 ppt MCL) and 288,233 Oregonians (8.4% tested across 11 utilities) above federal PFAS limits, while statewide public-supply domestic deliveries average 396 L/day (104.6 GPCD) despite summer drought and declining Cascade snowpack.
+- **Concrete Oregon lever:** Direct BIL Emerging Contaminants SDWRLF grants to affected systems like Bend and adopt seasonal inclining-block conservation tariffs in arid Central/Eastern Oregon basins.
+- **Global benchmark contrast:** Denmark holds home use to 97 L/day and enforces a 2 ppt sum-of-4-PFAS legal limit.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 631,538 rural Oregonians (14.8%) drink from private wells outside SDWA protection — highlighted by Lower Umatilla nitrate
+
+- **Bodies involved:** Oregon Health Authority (OHA — Drinking Water Services); Oregon Department of Environmental Quality (Oregon DEQ); Oregon Water Resources Department (OWRD)
+- **Visible right now in:** Bend, Salem
+- **Hazards affected:** Nitrate (as N), Arsenic, PFOA (PFAS), PFOS (PFAS)
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** Over 630k Oregonians rely on private domestic wells exempt from SDWA testing, including thousands of rural Morrow and Umatilla County households exposed to chronic agricultural/industrial groundwater nitrate far above 10 ppm.
+- **Concrete Oregon lever:** Enforce Oregon DEQ Groundwater Management Area nitrate limits on irrigated agriculture and food-processing land application while sustaining state-funded free well testing and point-of-use RO installations.
+- **Global benchmark contrast:** Singapore and the Netherlands connect >99.9% of households to continuously audited public networks.
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**Oregon Drinking Water Primacy Agency** (`state_primacy_agency`) — Oregon
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Oregon agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Oregon statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Oregon Health Authority (OHA — Drinking Water Services)** (`oha_dws`) — Oregon
+  - Owns: Holds Safe Drinking Water Act primacy over 2,537 active public water systems (948 community systems), enforces lead corrosion-control and surface-water filtration orders (including Portland's Bull Run filtration mandate), and prioritizes SDWRLF projects.
+  - Limit: Cannot enforce public drinking-water MCLs on private domestic wells serving 632k rural Oregonians and does not allocate surface/groundwater rights. [source](https://www.oregon.gov/oha/ph/healthyenvironments/drinkingwater/)
 
-**Oregon Local Public Water Systems** (`local_utilities`) — Oregon
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Oregon Department of Environmental Quality (Oregon DEQ)** (`oregon_deq`) — Oregon
+  - Owns: Protects rivers, lakes, and groundwater quality, runs Oregon's Clean Water SRF, and investigates industrial PFAS and agricultural nitrate contamination (such as the Lower Umatilla Basin).
+  - Limit: Does not hold SDWA tap-water primacy (OHA does) and cannot directly mandate municipal drinking-water treatment upgrades. [source](https://www.oregon.gov/deq/wq/)
+
+**Oregon Water Resources Department (OWRD)** (`oregon_owrd`) — Oregon
+  - Owns: Administers Oregon's prior-appropriation water-rights code, well-drilling rules, and groundwater curtailment in over-appropriated eastern and central Oregon basins.
+  - Limit: Regulates water quantity and legal priority rather than municipal tap-water quality or utility capital financing. [source](https://www.oregon.gov/owrd/)
+
+**Business Oregon (Safe Drinking Water Revolving Loan Fund)** (`business_oregon`) — Oregon
+  - Owns: Administers financial underwriting, low-interest loans, and principal-forgiveness awards for Oregon's Safe Drinking Water Revolving Loan Fund (SDWRLF) in partnership with OHA.
+  - Limit: Provides primarily repayable debt rather than recurring grants sized to Oregon's $15.7B ($3,674/person) 20-year water and wastewater backlog. [source](https://www.oregon.gov/biz/programs/SDWRLF/)
+
+**Oregon Public Water Utilities & Districts (948 Community Systems)** (`local_utilities`) — Oregon
+  - Owns: Regional municipal hubs (Portland 666k, Tualatin Valley 225k, Salem 200k, Eugene 176k, Bend 78k) plus hundreds of small rural districts operate mountain watersheds, filtration plants, and seismic pipe upgrades.
+  - Limit: Small rural systems face high non-compliance rates (60 EPA Serious Violators = 6.3% of CWS), while major Cascade utilities face multi-billion-dollar filtration and seismic-resilience mandates. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=OR&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +135,6 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Oregon Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Oregon Local Water Rates & Business Oregon SDWRLF Loans (Annual State Grants Not Yet Cataloged)** (`or_local_rates_and_sdwrlf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Oregon's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Local ratepayers and repayable SDWRLF/WIFIA debt shoulder Oregon's $15.7B 20-year backlog ($3,674/resident), including multi-billion-dollar filtration (Bull Run), seismic transmission upgrades, and small-system compliance. [source](https://www.oregon.gov/biz/programs/SDWRLF/)

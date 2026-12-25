@@ -1,0 +1,45 @@
+id = "charleston"
+name = "Charleston"
+utility = "Charleston Water System"
+pwsid = "SC1010001"
+population = 278771
+source_water = "Surface water (Edisto River & Bushy Park / Cooper River Reservoir — Hanahan Plant)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Charleston holds tap lead at 3.5 ppb (Dec 2024) but is flagged as an EPA Serious Violator following two 2025 Lead and Copper Rule treatment-technique violations, while EPA UCMR 5 detected 6.5 ppt PFOS and 4.7 ppt PFOA (both above EPA's 4 ppt MCLs)."
+
+[[reading]]
+standard = "lead"
+value = 3.5
+low = 2.1
+high = 3.5
+unit = "ppb"
+year = 2024
+basis = "EPA SDWIS LCR 90th percentile (3.5 ppb in Dec 2024; up from 2.1 ppb in 2021 and 2.3 ppb in 2018)"
+note = "Passes EPA and Dutch tap-lead caps, but EPA ECHO flags Charleston as a Serious Violator due to two 2025 LCR treatment-technique violations (code 5000 / 59)."
+
+[[reading]]
+standard = "pfoa"
+value = 4.7
+low = 0.0
+high = 4.7
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Dec 2025; 120 records)"
+note = "Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 6.5
+low = 0.0
+high = 6.5
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (Sep 2025; alongside 5.0 ppt PFPeA, 4.6 ppt PFHxA, 4.3 ppt PFBS)"
+note = "Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029) and puts combined PFOA+PFOS at 11.2 ppt (5.6x Denmark's 2 ppt cap)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (120 records through Dec 2025; all below 3.0 ppt MRL)."

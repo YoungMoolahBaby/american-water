@@ -1,0 +1,41 @@
+id = "bend"
+name = "Bend"
+utility = "City of Bend Water Utility"
+pwsid = "OR4100100"
+population = 77704
+source_water = "Surface water (Bridge Creek / Cascade snowmelt) & Deschutes Basin groundwater wells"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Central Oregon's fast-growing hub holds 90th-percentile tap lead at 0.0 ppb (2017–2023) with zero recent SDWA health violations, but EPA UCMR 5 detected 7.9 ppt PFOA (nearly 2x EPA's 4.0 ppt federal MCL) plus 8.7 ppt PFPeA."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb across 2017, 2020, and 2023 compliance cycles)"
+note = "Meets EPA's 0 ppb health goal at the 90th percentile; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+value = 7.9
+low = 0.0
+high = 7.9
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 July 2026 archive entry-point peak (May 2023; 600 records through May 2024, alongside 8.7 ppt PFPeA, 4.7 ppt PFHxA, 4.2 ppt PFHpA)"
+note = "Nearly 2x EPA's 4.0 ppt federal PFOA MCL (effective 2029) and 4x Denmark's 2 ppt sum-of-4-PFAS cap."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (600 records through May 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (600 records through May 2024; all below 3.0 ppt MRL)."

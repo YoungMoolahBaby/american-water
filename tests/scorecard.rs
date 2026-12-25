@@ -1287,6 +1287,8 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     let co_html = std::fs::read_to_string(repo_root().join("site").join("colorado").join("index.html")).unwrap();
     let id_html = std::fs::read_to_string(repo_root().join("site").join("idaho").join("index.html")).unwrap();
     let va_html = std::fs::read_to_string(repo_root().join("site").join("virginia").join("index.html")).unwrap();
+    let sc_html = std::fs::read_to_string(repo_root().join("site").join("south_carolina").join("index.html")).unwrap();
+    let or_html = std::fs::read_to_string(repo_root().join("site").join("oregon").join("index.html")).unwrap();
     let ca_html = std::fs::read_to_string(repo_root().join("site").join("california").join("index.html")).unwrap();
 
     // All 48 contiguous U.S. states present in the National Pyramid Directory & Priority Triage
@@ -1294,7 +1296,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert_eq!(dir_row_count, 48, "expected all 48 lower states in site/states.html");
     assert!(dir_html.contains("All 48 States"));
     assert!(dir_html.contains("1 L4 blueprint"));
-    assert!(dir_html.contains("20 L3 metro taps"));
+    assert!(dir_html.contains("22 L3 metro taps"));
     assert!(dir_html.contains("Priority Triage: Worst L1 States Next in Queue"));
     assert!(dir_html.contains("data-dir-lens=\"scale\""));
     assert!(dir_html.contains("$149.0B total"), "EPA need total should align to one decimal place");
@@ -1470,6 +1472,20 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(va_html.contains("8.9 ppt"));
     assert!(va_html.contains("7.4 ppt"));
     assert!(!va_html.contains("$0M/yr"), "Virginia must never fabricate $0M/yr");
+    assert!(sc_html.contains("South Carolina Water"));
+    assert!(sc_html.contains("Columbia"));
+    assert!(sc_html.contains("Myrtle Beach / Grand Strand (GSWSA)"));
+    assert!(sc_html.contains("Charleston"));
+    assert!(sc_html.contains("11.5 ppt"));
+    assert!(sc_html.contains("8.6 ppt"));
+    assert!(!sc_html.contains("$0M/yr"), "South Carolina must never fabricate $0M/yr");
+    assert!(or_html.contains("Oregon Water"));
+    assert!(or_html.contains("Portland"));
+    assert!(or_html.contains("Tualatin Valley (Beaverton / Aloha)"));
+    assert!(or_html.contains("Bend"));
+    assert!(or_html.contains("5.3 ppb"));
+    assert!(or_html.contains("7.9 ppt"));
+    assert!(!or_html.contains("$0M/yr"), "Oregon must never fabricate $0M/yr");
 
     // CLI `verify` passes across root + all 47 child states
     let bin = env!("CARGO_BIN_EXE_mnwater");

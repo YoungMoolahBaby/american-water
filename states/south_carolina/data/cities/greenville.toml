@@ -1,0 +1,37 @@
+id = "greenville"
+name = "Greenville"
+utility = "Greenville Water"
+pwsid = "SC2310001"
+population = 426057
+source_water = "Protected mountain surface reservoirs (Table Rock, North Saluda & Lake Keowee)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/SC2310001/JSON"
+note = "South Carolina's largest utility proves the value of protected headwater watersheds: Greenville Water holds 90th-percentile tap lead at 0.0 ppb (2018–2024), zero recent EPA health violations, and non-detect PFAS across 240 UCMR 5 records."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2024
+basis = "EPA SDWIS LCR 90th percentile (0.0 ppb across 2018, 2021, and 2024 compliance cycles)"
+note = "Meets EPA's 0 ppb health goal at the 90th percentile; zero health-based SDWA violations since 2020."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (240 records through Jun 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (240 records through Jun 2025; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected in EPA UCMR 5 sampling (240 records through Jun 2025; all below 3.0 ppt MRL)."

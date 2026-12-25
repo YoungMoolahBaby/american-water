@@ -1,0 +1,37 @@
+id = "portland"
+name = "Portland"
+utility = "Portland Water Bureau"
+pwsid = "OR4100657"
+population = 666200
+source_water = "Protected mountain watershed (Bull Run Watershed — unfiltered, filtration plant under construction) & Columbia South Shore Well Field"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OR4100657/JSON"
+note = "Protected Bull Run water tests non-detect for PFAS across 180 UCMR 5 records and Portland has zero buried lead service lines, yet naturally soft water leaching indoor pre-1985 solder keeps 90th-percentile tap lead at 5.01 ppb (2026 — just over the Dutch 5 ppb cap) while Portland builds a >$2B filtration plant under federal Cryptosporidium compliance order."
+
+[[reading]]
+standard = "lead"
+value = 5.01
+low = 4.4
+high = 5.01
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (5.01 ppb in 2026; 4.89 ppb in 2025; 4.4 ppb in 2024)"
+note = "Passes EPA's 15 ppb action level (and Improved Corrosion Control sharply cut historic >15 ppb peaks), yet sits just above the Netherlands' 5.0 ppb legal cap purely from indoor plumbing corrosion despite zero lead service lines."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (180 records through Oct 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (180 records through Oct 2024; all below 4.0 ppt MRL)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected in EPA UCMR 5 sampling (180 records through Oct 2024; all below 3.0 ppt MRL)."
