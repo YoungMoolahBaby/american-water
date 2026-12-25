@@ -1,0 +1,55 @@
+id = "hackensack_veolia"
+name = "Hackensack / Bergen (Veolia NJ)"
+utility = "Veolia Water New Jersey — Hackensack System"
+pwsid = "NJ0238001"
+population = 792713
+source_water = "Oradell Reservoir / Hackensack River & Wanaque Reservoir (surface water)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "New Jersey's largest single drinking-water system (~793k residents across Bergen & Hudson counties). EPA UCMR 5 July 2026 primary lab data show PFOA averaging 9.3 ppt (peak 14.0 ppt — right at NJDEP's 14 ppt MCL and 3.5x EPA's 4 ppt 2029 MCL) and PFOS averaging 6.3 ppt (peak 8.1 ppt). EPA SDWIS 90th-percentile tap lead sits at 5.8 ppb (down from 11.0 ppb, still above the Dutch 5 ppb bar)."
+
+[[reading]]
+standard = "pfoa"
+value = 9.3
+low = 5.1
+high = 14.0
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (12 detections: 5.1–14.0 ppt)"
+note = "More than double EPA's 4.0 ppt 2029 federal MCL on average (peak 14.0 ppt hits NJ's 2020 state limit); requires major PFAS treatment expansion."
+
+[[reading]]
+standard = "pfos"
+value = 6.3
+low = 5.0
+high = 8.1
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (8 detections: 5.0–8.1 ppt)"
+note = "Exceeds EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal."
+
+[[reading]]
+standard = "pfhxs"
+value = 3.9
+low = 3.3
+high = 4.7
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (7 detections: 3.3–4.7 ppt)"
+note = "Below EPA's 10 ppt MCL/MCLG, adds to cumulative PFAS mixture."
+
+[[reading]]
+standard = "lead"
+value = 5.8
+low = 5.8
+high = 11.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (5.8 ppb latest; 7.1–11.0 ppb in prior cycles)"
+note = "Passes EPA's 15 ppb Action Level, but exceeds EPA's 0 ppb health goal and the Dutch 5 ppb legal limit."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."

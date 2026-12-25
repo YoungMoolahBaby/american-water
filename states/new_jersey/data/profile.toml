@@ -4,13 +4,22 @@
 id = "new_jersey"
 name = "New Jersey"
 short_name = "NJ"
-metro_name = "Newark Metro"
+metro_name = "North & Central NJ · Trenton"
+metro_tap_label = "Newark · Hackensack · Raritan · Passaic Valley · Trenton"
 flagship_city = "Newark"
 flagship_city_id = "newark"
-secondary_city_ids = []
+secondary_city_ids = ["hackensack_veolia", "raritan_njaw", "passaic_valley", "trenton"]
 climate = "water_rich"
+health_agency = "New Jersey Department of Environmental Protection (NJDEP)"
 has_wasm_sandbox = false
-utilities_label = "625 community utilities"
+utilities_label = "555 community utilities"
+loans_label = "NJ Water Bank SRF loans (DWSRF + CWSRF)"
+loans_report_label = "Recurring NJ Water Bank low-interest loans (FY21–FY24: $770M–$1,078M/yr)"
+loans_short_label = "NJ Water Bank SRF loans"
+one_time_title = "Finite Federal BIL Lead Service Line Pot (SFY 2022–2027)"
+one_time_report_label = "*Separate:* Finite federal BIL LSLR pot ($500M total; 49% principal forgiveness)"
+one_time_note = "Federal Bipartisan Infrastructure Law LSLR funds (~$500M through SFY 2027, 49% principal forgiveness for disadvantaged communities) supporting NJ's 2031 lead-line deadline — kept separate from recurring annual capacity."
+one_time_payer = "Federal BIL / IIJA"
 
 [federal_triage]
 population = 9548215

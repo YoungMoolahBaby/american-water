@@ -1271,6 +1271,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     let mi_html = std::fs::read_to_string(repo_root().join("site").join("michigan").join("index.html")).unwrap();
     let wv_html = std::fs::read_to_string(repo_root().join("site").join("west_virginia").join("index.html")).unwrap();
     let la_html = std::fs::read_to_string(repo_root().join("site").join("louisiana").join("index.html")).unwrap();
+    let nj_html = std::fs::read_to_string(repo_root().join("site").join("new_jersey").join("index.html")).unwrap();
     let ca_html = std::fs::read_to_string(repo_root().join("site").join("california").join("index.html")).unwrap();
 
     // All 48 contiguous U.S. states present in the National Pyramid Directory & Priority Triage
@@ -1278,7 +1279,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert_eq!(dir_row_count, 48, "expected all 48 lower states in site/states.html");
     assert!(dir_html.contains("All 48 States"));
     assert!(dir_html.contains("1 L4 blueprint"));
-    assert!(dir_html.contains("4 L3 metro taps"));
+    assert!(dir_html.contains("5 L3 metro taps"));
     assert!(dir_html.contains("Priority Triage: Worst L1 States Next in Queue"));
     assert!(dir_html.contains("data-dir-lens=\"scale\""));
     assert!(dir_html.contains("$149.0B total"), "EPA need total should align to one decimal place");
@@ -1344,6 +1345,16 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(la_html.contains("4.1 ppt"));
     assert!(la_html.contains("$75M/yr"));
     assert!(!la_html.contains("$0M/yr"), "Louisiana must never fabricate $0M/yr");
+    assert!(nj_html.contains("New Jersey Water"));
+    assert!(nj_html.contains("Newark"));
+    assert!(nj_html.contains("Hackensack / Bergen (Veolia NJ)"));
+    assert!(nj_html.contains("Raritan / Central NJ (NJAW)"));
+    assert!(nj_html.contains("Passaic Valley (Paterson / Clifton)"));
+    assert!(nj_html.contains("Trenton (Trenton Water Works)"));
+    assert!(nj_html.contains("NJDEP MCL (2x stricter than EPA 10 ppb)"));
+    assert!(nj_html.contains("9.9 ppt"));
+    assert!(nj_html.contains("99 ppm"));
+    assert!(!nj_html.contains("$0M/yr"), "New Jersey must never fabricate $0M/yr");
 
     // CLI `verify` passes across root + all 47 child states
     let bin = env!("CARGO_BIN_EXE_mnwater");

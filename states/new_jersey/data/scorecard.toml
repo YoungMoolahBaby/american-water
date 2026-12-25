@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for New Jersey."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://www.njib.gov/"
+note = "Four state bodies split drinking-water regulation, financing, and utility governance: NJDEP (SDWA primacy, stricter state MCLs & enforcement orders), NJ Infrastructure Bank (NJ Water Bank SRF financing), NJ Board of Public Utilities (investor-owned water utility rates), and NJ Dept. of Community Affairs (municipal utility budgets & WQAA compliance)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

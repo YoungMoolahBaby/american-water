@@ -1,0 +1,55 @@
+id = "passaic_valley"
+name = "Passaic Valley (Paterson / Clifton)"
+utility = "Passaic Valley Water Commission (PVWC)"
+pwsid = "NJ1605002"
+population = 310483
+source_water = "Passaic River & Wanaque Reservoir (surface water)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Major northern NJ regional public water commission serving Paterson, Passaic, and Clifton. EPA UCMR 5 July 2026 lab data show PFOA averaging 9.9 ppt (peak 11.5 ppt — nearly 3x EPA's 4.0 ppt 2029 MCL) and PFOS averaging 6.9 ppt (peak 7.7 ppt) from urban Passaic River intakes, while tap lead stays low (1.62 ppb 90th pct)."
+
+[[reading]]
+standard = "pfoa"
+value = 9.9
+low = 6.3
+high = 11.5
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (4 detections: 6.3–11.5 ppt)"
+note = "Passes NJDEP's 14 ppt state MCL, but fails EPA's 4.0 ppt 2029 federal MCL by ~2.5x on average."
+
+[[reading]]
+standard = "pfos"
+value = 6.9
+low = 5.8
+high = 7.7
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (3 detections: 5.8–7.7 ppt)"
+note = "Passes NJDEP's 13 ppt state MCL, but fails EPA's 4.0 ppt 2029 federal MCL."
+
+[[reading]]
+standard = "pfhxs"
+value = 3.2
+low = 3.1
+high = 3.2
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (2 detections: 3.1–3.2 ppt)"
+note = "Below EPA's 10 ppt MCL/MCLG."
+
+[[reading]]
+standard = "lead"
+value = 1.6
+low = 1.6
+high = 4.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (1.62 ppb latest; 2.4–4.0 ppb in prior cycles)"
+note = "Passes EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."

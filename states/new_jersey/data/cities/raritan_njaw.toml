@@ -1,0 +1,145 @@
+id = "raritan_njaw"
+name = "Raritan / Central NJ (NJAW)"
+utility = "New Jersey American Water — Raritan System"
+pwsid = "NJ2004002"
+population = 615430
+source_water = "Raritan & Millstone Rivers, D&R Canal, and groundwater wells"
+year = 2025
+source = "https://www.amwater.com/ccr/raritan.pdf"
+note = "New Jersey's second-largest water system (~615k residents across central NJ). Met NJDEP's 2025 state rules, but its 2025 CCR shows PFOA at 7.0 ppt and PFOS at 6.0 ppt (both failing EPA's 2029 4.0 ppt federal MCLs) and road-salt-driven sodium spiking to 99 ppm — nearly double NJDEP's 50 ppm secondary limit and 5x EPA's 20 ppm low-sodium advisory."
+
+[[reading]]
+standard = "pfoa"
+value = 7.0
+low = 0.0
+high = 7.0
+unit = "ppt"
+year = 2025
+basis = "2025 CCR highest compliance result at treatment plant (range ND–7.0 ppt; UCMR 5 peak 7.5 ppt)"
+note = "Passes NJDEP's 14 ppt state MCL, but fails EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal."
+
+[[reading]]
+standard = "pfos"
+value = 6.0
+low = 0.0
+high = 6.0
+unit = "ppt"
+year = 2025
+basis = "2025 CCR highest compliance result at treatment plant (range ND–6.0 ppt; UCMR 5 peak 6.8 ppt)"
+note = "Passes NJDEP's 13 ppt state MCL, but fails EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal."
+
+[[reading]]
+standard = "pfhxs"
+value = 3.6
+low = 3.5
+high = 3.6
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (2 detections: 3.5–3.6 ppt)"
+note = "Below EPA's 10 ppt MCL/MCLG."
+
+[[reading]]
+standard = "sodium"
+value = 99.0
+low = 32.0
+high = 99.0
+unit = "ppm"
+year = 2025
+basis = "2025 CCR treatment plant highest result (range 32–99 ppm)"
+note = "Unregulated federally, but nearly 2x NJDEP's 50 ppm secondary Recommended Upper Limit and nearly 5x EPA's 20 ppm low-sodium diet advisory."
+
+[[reading]]
+standard = "tthm"
+value = 46.0
+low = 6.0
+high = 67.0
+unit = "ppb"
+year = 2025
+basis = "2025 CCR highest LRAA across 14 distribution sites (DBP2-2: 46 ppb; range 6–67 ppb)"
+note = "Passes EPA's 80 ppb group MCL."
+
+[[reading]]
+standard = "haa5"
+value = 35.0
+low = 2.0
+high = 53.0
+unit = "ppb"
+year = 2025
+basis = "2025 CCR highest LRAA across 14 distribution sites (Site 5: 35 ppb; range 2–53 ppb)"
+note = "Passes EPA's 60 ppb group MCL."
+
+[[reading]]
+standard = "lead"
+value = 2.0
+low = 0.0
+high = 15.0
+unit = "ppb"
+year = 2025
+basis = "2025 CCR 90th percentile across 54 homes (range ND–15 ppb; 0 above AL)"
+note = "Passes EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "copper"
+value = 300.0
+low = 0.0
+high = 350.0
+unit = "ppb"
+year = 2025
+basis = "2025 CCR 90th percentile (0.30 ppm across 54 homes; range ND–0.35 ppm)"
+note = "Well below EPA's 1,300 ppb Action Level and health goal."
+
+[[reading]]
+standard = "arsenic"
+value = 1.0
+low = 0.0
+high = 1.0
+unit = "ppb"
+year = 2023
+basis = "2025 CCR treatment plant compliance sample (range ND–1.0 ppb)"
+note = "Passes NJDEP's stricter 5 ppb state MCL, above EPA's 0 ppb cancer health goal."
+
+[[reading]]
+standard = "gross_alpha"
+value = 4.0
+low = 0.0
+high = 4.0
+unit = "pCi/L"
+year = 2023
+basis = "2025 CCR treatment plant compliance sample (range ND–4.0 pCi/L)"
+note = "Passes EPA's 15 pCi/L legal limit, above EPA's 0 pCi/L health goal."
+
+[[reading]]
+standard = "radium"
+value = 1.0
+low = 0.0
+high = 1.0
+unit = "pCi/L"
+year = 2023
+basis = "2025 CCR combined radium 226+228 compliance sample (range ND–1.0 pCi/L)"
+note = "Passes EPA's 5 pCi/L legal limit, above EPA's 0 pCi/L health goal."
+
+[[reading]]
+standard = "manganese"
+value = 50.0
+low = 0.0
+high = 50.0
+unit = "ppb"
+year = 2025
+basis = "2025 CCR treatment plant highest result (0.05 ppm; range ND–0.05 ppm)"
+note = "At EPA's 50 ppb secondary staining threshold; well below EPA's 300 ppb lifetime health advisory."
+
+[[reading]]
+standard = "nitrate"
+value = 2.0
+low = 0.6
+high = 2.0
+unit = "ppm"
+year = 2025
+basis = "2025 CCR treatment plant compliance sample (range 0.6–2.0 ppm)"
+note = "Well below the 10 ppm legal and health bar."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."

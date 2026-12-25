@@ -1,0 +1,47 @@
+id = "newark"
+name = "Newark"
+utility = "Newark Department of Water and Sewer Utilities"
+pwsid = "NJ0714001"
+population = 294274
+source_water = "Pequannock Watershed & Wanaque Reservoir (surface water)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NJ0714001/JSON"
+note = "National proof-of-concept for lead removal: Newark replaced ~23,000 lead service lines block-by-block and cut 90th-percentile tap lead to 0–4.03 ppb (passing both EPA's 15 ppb AL and the Dutch 5 ppb legal bar). However, EPA UCMR 5 July 2026 lab data show Newark's PFOA averaging 4.8 ppt (4.3–5.3 ppt) — exceeding EPA's 2029 4.0 ppt federal MCL."
+
+[[reading]]
+standard = "pfoa"
+value = 4.8
+low = 4.3
+high = 5.3
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (4 detections: 4.3–5.3 ppt)"
+note = "Passes NJDEP's 2020 14 ppt state MCL, but exceeds EPA's 4.0 ppt 2029 federal MCL and Denmark's 2 ppt legal limit."
+
+[[reading]]
+standard = "lead"
+value = 4.0
+low = 0.0
+high = 4.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0.0–4.03 ppb across recent post-replacement cycles)"
+note = "Dramatically reduced after replacing ~23,000 lead lines; passes EPA's 15 ppb AL and Dutch 5 ppb bar, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfna"
+unit = "ppt"
+year = 2026
+note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."

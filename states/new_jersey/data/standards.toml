@@ -39,11 +39,11 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if New Jersey enforces a stricter or earlier state MCL."
+why_gap = "NJDEP enacted a binding 14 ppt state PFOA MCL in 2020 (ahead of EPA), but EPA's 2024 federal limit drops the bar to 4 ppt by 2029 against a 0 ppt health goal — leaving 156 of 265 tested NJ utilities in a steep compliance cliff."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
-source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+label = "EPA MCL (2029); NJDEP 14 ppt active now"
+source = "https://www.nj.gov/dep/watersupply/pfas/"
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,13 +53,27 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "NJDEP enacted a binding 13 ppt state PFOS MCL in 2020, now superseded downward by EPA's 4 ppt federal limit (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
-source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+label = "EPA MCL (2029); NJDEP 13 ppt active now"
+source = "https://www.nj.gov/dep/watersupply/pfas/"
 [standard.health]
 value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfna"
+name = "PFNA (PFAS)"
+unit = "ppt"
+why_gap = "New Jersey became the first U.S. state to adopt a binding PFNA MCL (13 ppt in 2018); EPA finalized a stricter 10 ppt federal MCL and health goal in 2024."
+[standard.legal]
+value = 10.0
+label = "EPA MCL (2029); NJDEP 13 ppt active since 2018"
+source = "https://www.nj.gov/dep/watersupply/pfas/"
+[standard.health]
+value = 10.0
 label = "EPA health goal (MCLG)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
 
@@ -81,11 +95,11 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "arsenic"
 name = "Arsenic"
 unit = "ppb"
-why_gap = "EPA's health goal is 0 ppb (cancer risk), but the federal legal limit is 10 ppb as a cost-and-feasibility compromise."
+why_gap = "New Jersey enforces a 5 ppb state arsenic MCL — twice as strict as EPA's 10 ppb federal limit — though EPA's cancer health goal remains 0 ppb."
 [standard.legal]
-value = 10.0
-label = "EPA MCL"
-source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+value = 5.0
+label = "NJDEP MCL (2x stricter than EPA 10 ppb)"
+source = "https://www.nj.gov/dep/watersupply/dw-standards.html"
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -165,3 +179,48 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "sodium"
+name = "Sodium"
+unit = "ppm"
+why_gap = "NJDEP sets a 50 ppm secondary Recommended Upper Limit (not federally enforceable), while EPA advises 20 ppm for people on physician-prescribed low-sodium diets. Winter road salt drives urban NJ water supplies well above both."
+[standard.health]
+value = 20.0
+label = "EPA low-sodium diet advisory (NJDEP secondary RUL: 50 ppm)"
+source = "https://www.epa.gov/sdwa/drinking-water-health-advisories-has"
+
+# ---------------------------------------------- Global best-in-class comparison
+
+[[global_benchmark]]
+id = "nj_pfas_vs_denmark"
+topic = "PFAS (Forever Chemicals)"
+standard_ids = ["pfoa", "pfos", "pfhxs", "pfna"]
+flagship_now = "Newark 4.8 ppt PFOA; NJAW Raritan 7.0 ppt PFOA / 6.0 ppt PFOS"
+metro_worst = "Passaic Valley 9.9 ppt PFOA / 6.9 ppt PFOS; Veolia Hackensack 9.3 ppt PFOA (14.0 ppt peak)"
+global_best = "Denmark 2 ppt legal limit (sum of 4 PFAS); Netherlands 4.4 ppt PEQ advisory"
+global_place = "Denmark & Netherlands"
+why_gap = "78.5% of NJ's UCMR 5 tested population (6.81M residents across 156/265 utilities — #1 in the Lower 48) exceeds EPA's 2029 4 ppt PFOA/PFOS limits, sitting between NJ's 2020 13–14 ppt bar and EPA's 4 ppt rule."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "nj_lead_vs_netherlands"
+topic = "Lead at the Tap & 2031 Removal Mandate"
+standard_ids = ["lead"]
+flagship_now = "Newark cut 90th-pct lead to 4.0 ppb (0–4.0) after replacing ~23,000 lead lines"
+metro_worst = "Veolia Hackensack 5.8 ppb (was 11.0 ppb); Trenton Water Works 6.0 ppb (205,771 NJ lines left)"
+global_best = "Netherlands 5 ppb legal limit (nearly zero lead pipes remaining)"
+global_place = "Netherlands"
+why_gap = "New Jersey's 2021 law mandates 100% lead-line removal by 2031 (6 years ahead of EPA), yet 205,771 lead/GRR lines remain statewide and major utilities still exceed the Dutch 5 ppb legal bar."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NJ0238001/JSON"
+
+[[global_benchmark]]
+id = "nj_dbp_vs_netherlands"
+topic = "Disinfection Byproducts & Governance"
+standard_ids = ["tthm", "haa5"]
+flagship_now = "NJAW Raritan 46 ppb TTHM / 35 ppb HAA5"
+metro_worst = "Trenton Water Works 81.0 ppb TTHM LRAA violation (Q4 2024; NJDEP UAO & voided lab data)"
+global_best = "Netherlands distributes chlorine-free water (~0 ppb TTHM) with 99.83% ILT audit compliance"
+global_place = "Netherlands"
+why_gap = "Municipal governance breakdowns like Trenton Water Works (8 rules violated in 3 years, >2,100 falsified samples voided) contrast starkly with audited regional water companies."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1111001/IS_HEALTH_BASED_IND/Y/JSON"

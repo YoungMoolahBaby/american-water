@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of New Jersey's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 New Jersey bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 New Jersey bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 3 funding streams tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -17,16 +17,19 @@ Three accounting rules keep this table honest:
 |---|---|---|---|
 | **EPA 20-year pipe & plant need (annualized)** | **$1,580M/yr** ($31.6B / 20 yrs) | **Baseline need** | Utilities, state, federal |
 | Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
-| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
+| Recurring NJ Water Bank low-interest loans (FY21–FY24: $770M–$1,078M/yr) | $769.5M–$1,078M/yr | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |
-| *Separate:* Finite one-time infrastructure pots | not yet cataloged | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
+| *Separate:* Finite federal BIL LSLR pot ($500M total; 49% principal forgiveness) | $245M–$500M total | **Temporary** — expires or restricted by geography | Federal BIL / IIJA |
 
 ## Who owns what: New Jersey vs. Israel, Singapore, Netherlands, and Denmark
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| New Jersey | New Jersey Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact New Jersey agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact New Jersey statutory limits). |
-| New Jersey | New Jersey Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| New Jersey | New Jersey Department of Environmental Protection (NJDEP) | regulator | Holds Safe Drinking Water Act primacy for 555 community systems; enforces stricter state MCLs (Arsenic 5 ppb, PFNA 13 ppt, PFOA 14 ppt, PFOS 13 ppt), the 2021 Lead Service Line Replacement Law (2031 deadline), Unilateral Administrative Orders (Trenton Water Works), and co-manages the NJ Water Bank. | Cannot directly set water utility rates or take permanent ownership of chronically failing municipal water systems without legislative/local action, and does not enforce SDWA MCLs on ~967,853 private domestic well residents (outside real-estate transfer tests). |
+| New Jersey | New Jersey Infrastructure Bank (NJ I-Bank / NJ Water Bank) | funder | Financing partner to NJDEP in the New Jersey Water Bank — issued a record $1.078 billion in FY 2024 ($838M CWSRF + $240M DWSRF) in low-interest loans and disadvantaged-community principal forgiveness. | Most Water Bank financing is repayable low-interest debt (not permanent state grants); local ratepayers still repay principal over 20–30 years. |
+| New Jersey | New Jersey Board of Public Utilities (NJBPU) | regulator | Regulates water rates, capital recovery surcharges (DSIC), and service quality for investor-owned utilities (including Veolia Water NJ and NJ American Water, which serve over 40% of NJ residents). | Has no rate or governance oversight over municipal water departments (such as Newark or Trenton Water Works) or municipal utilities authorities (Passaic Valley, Jersey City MUA). |
+| New Jersey | NJ Department of Community Affairs (DCA — Local Government Services) | regulator | Reviews municipal water utility budgets, municipal bond ordinances, and local compliance under New Jersey's Water Quality Accountability Act (WQAA). | Does not operate treatment plants or directly fund multi-hundred-million-dollar PFAS or lead-line retrofits. |
+| New Jersey | 555 Community Utilities (Investor-Owned Utilities, MUAs, & Municipal Boards) | operator | Operate surface-water plants and dense urban/suburban distribution networks — ranging from NJ American Water (investing >$780M/yr statewide) and Newark (which replaced ~23,000 lead lines) to troubled municipal systems like Trenton Water Works. | 156 of 265 UCMR 5 tested utilities (serving 6.81M people) now face a massive capital cliff to drop PFOA/PFOS below 4 ppt by 2029 while simultaneously removing 205,771 lead/GRR lines by 2031. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +41,77 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| New Jersey Local Water Rates & Municipal Bonds (Placeholder) | New Jersey Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with New Jersey's real DWSRF, CWSRF, and state grant annual capacities. |
+| New Jersey Water Bank SRF Financing (CWSRF + DWSRF Loans) | New Jersey Infrastructure Bank (NJ I-Bank / NJ Water Bank) | pipes & plants | revolving loan (repaid) | $769.5M–$1,078M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | NJ Water Bank reached a record $1.078B in FY 2024 ($838M CWSRF + $240M DWSRF, up from $769.5M in FY 2021) — one of the strongest state SRF engines in the U.S., yet still repayable debt against $1,580M/yr in 20-year EPA need (excluding recurring state grant baselines not yet separately cataloged). |
+| Federal BIL Lead Service Line Replacement Allotment (49% Principal Forgiveness) | New Jersey Department of Environmental Protection (NJDEP) | pipes & plants | grant / settlement | $245M–$500M total (Federal BIL/IIJA SFY 2022–2027) | Full lead service line replacement | Roughly $500M total BIL LSLR allotment through SFY 2027 (with 49% / ~$245M reserved as grant-like principal forgiveness for disadvantaged communities) — finite federal aid that covers only a fraction of NJ's 205,771 remaining lead/GRR lines ($2B–$3B+). |
+| New Jersey Local Utility Water Rates & Investor-Owned Capex | 555 Community Utilities (Investor-Owned Utilities, MUAs, & Municipal Boards) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Ratepayers ultimately repay both NJ Water Bank loans and investor-owned capital investments (e.g., NJAW's $780M/yr capex) as simultaneous 2029 PFAS and 2031 LSLR deadlines converge. |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### Nation's #1 PFAS exposure: 6.81M residents (78.5%) over EPA's 2029 4 ppt limits
 
-- **Bodies involved:** New Jersey Drinking Water Primacy Agency; New Jersey Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete New Jersey lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to New Jersey statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** New Jersey Department of Environmental Protection (NJDEP); New Jersey Infrastructure Bank (NJ I-Bank / NJ Water Bank); 555 Community Utilities (Investor-Owned Utilities, MUAs, & Municipal Boards)
+- **Visible right now in:** Hackensack / Bergen (Veolia NJ), Raritan / Central NJ (NJAW), Passaic Valley (Paterson / Clifton), Newark
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), PFNA (PFAS)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** New Jersey enacted pioneering 13–14 ppt state PFAS MCLs in 2020, but EPA UCMR 5 July 2026 lab data show 156 of 265 tested NJ utilities (6,809,251 residents — 78.5% of tested population, #1 in the Lower 48) still exceed EPA's 2029 4.0 ppt PFOA/PFOS limits, including Veolia Hackensack (9.3 ppt PFOA), Passaic Valley (9.9 ppt), NJAW Raritan (7.0 ppt), and Newark (4.8 ppt).
+- **Concrete New Jersey lever:** Expand NJ Water Bank DWSRF principal forgiveness and NJDEP Natural Resource Damages PFAS settlements specifically for regional GAC/anion-exchange retrofits ahead of April 2029 so bills do not spike.
+- **Global benchmark contrast:** Denmark already enforces a binding 2 ppt sum-of-4-PFAS legal limit nationwide; NJ's largest utilities currently run 5–17 ppt combined PFOA+PFOS.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### 205,771 projected lead/GRR lines under NJ's 2031 deadline (6 years ahead of EPA)
+
+- **Bodies involved:** New Jersey Department of Environmental Protection (NJDEP); New Jersey Infrastructure Bank (NJ I-Bank / NJ Water Bank); New Jersey Board of Public Utilities (NJBPU); 555 Community Utilities (Investor-Owned Utilities, MUAs, & Municipal Boards)
+- **Visible right now in:** Newark, Hackensack / Bergen (Veolia NJ), Trenton (Trenton Water Works)
+- **Hazards affected:** Lead
+- **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Newark proved block-by-block removal works (~23,000 lead lines replaced, cutting 90th-pct lead to 4.0 ppb), yet 205,771 projected lead/GRR lines remain statewide (21.6 per 1,000 residents) and major systems like Veolia Hackensack (5.8 ppb; was 11.0 ppb) and Trenton Water Works (6.0 ppb) still exceed the Dutch 5 ppb legal bar.
+- **Concrete New Jersey lever:** Replicate Newark's mandatory full public+private block-by-block ordinance statewide with NJ Water Bank principal forgiveness so disadvantaged cities meet New Jersey's 2031 statutory deadline.
+- **Global benchmark contrast:** The Netherlands enforces a 5 ppb legal lead limit with nearly zero remaining lead service lines.
+- [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+
+### Municipal governance failure at Trenton Water Works (TTHM violation, UAO & falsified lab data)
+
+- **Bodies involved:** New Jersey Department of Environmental Protection (NJDEP); NJ Department of Community Affairs (DCA — Local Government Services); 555 Community Utilities (Investor-Owned Utilities, MUAs, & Municipal Boards)
+- **Visible right now in:** Trenton (Trenton Water Works)
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5), Lead
+- **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems
+- **What drops through the seam:** Trenton Water Works (217,000 residents across 5 municipalities) logged 8 rule violations in 3 years — including an 81 ppb TTHM MCL violation in Q4 2024, open-air reservoir Legionella risks, and a late-2024 scandal where NJDEP voided >2,100 falsified water samples and issued a $235,000 fine while enforcing a 2022 Unilateral Administrative Order.
+- **Concrete New Jersey lever:** Convert Trenton Water Works into an independent regional public water authority with multi-municipality board representation and NJDEP/DCA operational receivership triggers under the Water Quality Accountability Act.
+- **Global benchmark contrast:** The Netherlands consolidated >200 municipal water departments into 10 professionally governed regional public companies audited to 99.83% compliance by ILT.
+- [source](https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1111001/IS_HEALTH_BASED_IND/Y/JSON)
+
+### Winter road-salt sodium spikes (99 ppm in Raritan) and 967,853 private-well residents
+
+- **Bodies involved:** New Jersey Department of Environmental Protection (NJDEP); 555 Community Utilities (Investor-Owned Utilities, MUAs, & Municipal Boards)
+- **Visible right now in:** Raritan / Central NJ (NJAW)
+- **Hazards affected:** Sodium, Arsenic, Nitrate (as N), Manganese
+- **Scorecard measures:** People drinking from private wells
+- **What drops through the seam:** NJAW Raritan's 2025 CCR recorded sodium up to 99 ppm — nearly double NJDEP's 50 ppm secondary limit and 5x EPA's 20 ppm low-sodium advisory — driven by urban road-salt runoff, while 967,853 residents (10.1% of NJ) drink from private wells (where NJ's Private Well Testing Act only triggers at home sale/lease, leaving owner-occupied wells untested for decades against NJ's 5 ppb arsenic geology).
+- **Concrete New Jersey lever:** Require watershed salt-reduction plans across NJDOT/county highways feeding Raritan and Passaic intakes, and expand periodic NJDEP Private Well Testing Act outreach & arsenic/PFAS filter rebates.
+- **Global benchmark contrast:** Denmark maps and protects 100% of drinking-water catchments and delivers low-sodium groundwater without road-salt contamination.
+- [source](https://www.amwater.com/ccr/raritan.pdf)
 
 ## Notes and sources
 
-**New Jersey Drinking Water Primacy Agency** (`state_primacy_agency`) — New Jersey
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact New Jersey agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact New Jersey statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**New Jersey Department of Environmental Protection (NJDEP)** (`nj_dep`) — New Jersey
+  - Owns: Holds Safe Drinking Water Act primacy for 555 community systems; enforces stricter state MCLs (Arsenic 5 ppb, PFNA 13 ppt, PFOA 14 ppt, PFOS 13 ppt), the 2021 Lead Service Line Replacement Law (2031 deadline), Unilateral Administrative Orders (Trenton Water Works), and co-manages the NJ Water Bank.
+  - Limit: Cannot directly set water utility rates or take permanent ownership of chronically failing municipal water systems without legislative/local action, and does not enforce SDWA MCLs on ~967,853 private domestic well residents (outside real-estate transfer tests). [source](https://www.nj.gov/dep/watersupply/)
 
-**New Jersey Local Public Water Systems** (`local_utilities`) — New Jersey
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**New Jersey Infrastructure Bank (NJ I-Bank / NJ Water Bank)** (`nj_ibank`) — New Jersey
+  - Owns: Financing partner to NJDEP in the New Jersey Water Bank — issued a record $1.078 billion in FY 2024 ($838M CWSRF + $240M DWSRF) in low-interest loans and disadvantaged-community principal forgiveness.
+  - Limit: Most Water Bank financing is repayable low-interest debt (not permanent state grants); local ratepayers still repay principal over 20–30 years. [source](https://www.njib.gov/)
+
+**New Jersey Board of Public Utilities (NJBPU)** (`nj_bpu`) — New Jersey
+  - Owns: Regulates water rates, capital recovery surcharges (DSIC), and service quality for investor-owned utilities (including Veolia Water NJ and NJ American Water, which serve over 40% of NJ residents).
+  - Limit: Has no rate or governance oversight over municipal water departments (such as Newark or Trenton Water Works) or municipal utilities authorities (Passaic Valley, Jersey City MUA). [source](https://www.nj.gov/bpu/)
+
+**NJ Department of Community Affairs (DCA — Local Government Services)** (`nj_dca`) — New Jersey
+  - Owns: Reviews municipal water utility budgets, municipal bond ordinances, and local compliance under New Jersey's Water Quality Accountability Act (WQAA).
+  - Limit: Does not operate treatment plants or directly fund multi-hundred-million-dollar PFAS or lead-line retrofits. [source](https://www.nj.gov/dca/dlgs/)
+
+**555 Community Utilities (Investor-Owned Utilities, MUAs, & Municipal Boards)** (`local_utilities`) — New Jersey
+  - Owns: Operate surface-water plants and dense urban/suburban distribution networks — ranging from NJ American Water (investing >$780M/yr statewide) and Newark (which replaced ~23,000 lead lines) to troubled municipal systems like Trenton Water Works.
+  - Limit: 156 of 265 UCMR 5 tested utilities (serving 6.81M people) now face a massive capital cliff to drop PFOA/PFOS below 4 ppt by 2029 while simultaneously removing 205,771 lead/GRR lines by 2031. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NJ&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +137,14 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**New Jersey Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**New Jersey Water Bank SRF Financing (CWSRF + DWSRF Loans)** (`nj_water_bank_loans`)
+  - pipes & plants · revolving loan (repaid) · recurring / yr · $769.5M–$1,078M/yr
+  - Bottleneck: NJ Water Bank reached a record $1.078B in FY 2024 ($838M CWSRF + $240M DWSRF, up from $769.5M in FY 2021) — one of the strongest state SRF engines in the U.S., yet still repayable debt against $1,580M/yr in 20-year EPA need (excluding recurring state grant baselines not yet separately cataloged). [source](https://www.njib.gov/)
+
+**Federal BIL Lead Service Line Replacement Allotment (49% Principal Forgiveness)** (`nj_bil_lslr_pot`)
+  - pipes & plants · grant / settlement · one-time / finite pot · $245M–$500M total (Federal BIL/IIJA SFY 2022–2027)
+  - Bottleneck: Roughly $500M total BIL LSLR allotment through SFY 2027 (with 49% / ~$245M reserved as grant-like principal forgiveness for disadvantaged communities) — finite federal aid that covers only a fraction of NJ's 205,771 remaining lead/GRR lines ($2B–$3B+). [source](https://www.nj.gov/dep/watersupply/dws-lead.html)
+
+**New Jersey Local Utility Water Rates & Investor-Owned Capex** (`local_utility_rates`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with New Jersey's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Ratepayers ultimately repay both NJ Water Bank loans and investor-owned capital investments (e.g., NJAW's $780M/yr capex) as simultaneous 2029 PFAS and 2031 LSLR deadlines converge. [source](https://www.nj.gov/bpu/)

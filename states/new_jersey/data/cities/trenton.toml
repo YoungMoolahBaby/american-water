@@ -1,0 +1,29 @@
+id = "trenton"
+name = "Trenton (Trenton Water Works)"
+utility = "Trenton Water Works (TWW)"
+pwsid = "NJ1111001"
+population = 217000
+source_water = "Delaware River (surface water)"
+year = 2025
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1111001/IS_HEALTH_BASED_IND/Y/JSON"
+note = "New Jersey's capital utility (serving Trenton, Ewing, Hamilton, Lawrence, and Hopewell) — operating under an NJDEP Unilateral Administrative Order since Oct 2022 with 8 rules violated in 3 years. EPA SDWIS logged an 81.0 ppb TTHM MCL violation in Q4 2024 (failing the 80 ppb federal limit) and 6.0 ppb 90th-percentile tap lead, alongside a late-2024 scandal in which NJDEP voided >2,100 falsified samples and levied a $235,000 fine."
+
+[[reading]]
+standard = "tthm"
+value = 81.0
+low = 81.0
+high = 81.0
+unit = "ppb"
+year = 2024
+basis = "EPA SDWIS Stage 2 DBP MCL violation (Q4 2024 LRAA = 81.0 ppb vs. 80 ppb limit)"
+note = "Failed EPA's 80 ppb federal legal MCL in dead-end distribution mains."
+
+[[reading]]
+standard = "lead"
+value = 6.0
+low = 3.3
+high = 6.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (6.0 ppb latest; 3.3–4.4 ppb in prior cycles)"
+note = "Passes EPA's 15 ppb Action Level, but exceeds EPA's 0 ppb health goal and the Dutch 5 ppb legal limit."
