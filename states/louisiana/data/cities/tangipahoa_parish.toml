@@ -1,0 +1,37 @@
+id = "tangipahoa_parish"
+name = "Tangipahoa Parish"
+utility = "Tangipahoa Parish Water District"
+pwsid = "LA1105008"
+population = 75873
+source_water = "Southern Hills Aquifer (parish groundwater wells)"
+year = 2026
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/LA1105008/IS_HEALTH_BASED_IND/Y/JSON"
+note = "Louisiana's largest community water system flagged with active 3-year health-based SDWA violations in EPA ECHO (5 health-based violations logged 2024–2026 under EPA Groundwater Rule 140 and Rule 351). Illustrates compliance breakdown across rapidly growing parish groundwater districts."
+
+[[reading]]
+standard = "lead"
+value = 4.0
+low = 1.0
+high = 4.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (1.0–4.0 ppb across recent compliance cycles)"
+note = "Passes EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling (lithium averaged 16.1 ppb, peak 28.5 ppb across 22 samples)."

@@ -320,7 +320,13 @@ value = 1
 from = "singapore"
 why = "Singapore's PUB runs the full water loop under one statutory agency."
 [metric.state]
-note = "Not yet researched for Louisiana."
+value = 4
+low = 4
+high = 4
+year = 2026
+conf = "high"
+source = "https://ldh.la.gov/page/4815"
+note = "Four state bodies split drinking-water primacy, source-water permits, grant financing, and private-utility rate regulation: Louisiana Dept. of Health (LDH/OPH, SDWA primacy, Act 98 A–F Water Grades & DWRLF), LDEQ (CWA/NPDES & CWSRF), Office of Community Development (Water Sector Program & CWEF grants), and Louisiana Public Service Commission (private utilities only)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

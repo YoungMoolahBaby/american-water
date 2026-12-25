@@ -165,3 +165,38 @@ health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 
 value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ---------------------------------------------- Global best-in-class comparison
+
+[[global_benchmark]]
+id = "la_pfas_vs_denmark"
+topic = "PFAS (Forever Chemicals)"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "New Orleans (SWBNO) 4.1 ppt PFOA & 4.2 ppt PFOS (both over EPA 4 ppt MCL)"
+metro_worst = "New Orleans Carrollton WW (334,903 residents): 8.3 ppt combined PFOA+PFOS + 5.4 ppt GenX"
+global_best = "Denmark 2 ppt legal limit (sum of 4 PFAS); Netherlands 4.4 ppt PEQ advisory"
+global_place = "Denmark & Netherlands"
+why_gap = "Mississippi River intakes at New Orleans exceed both EPA's 2029 4 ppt PFOA/PFOS limits and Denmark's 2 ppt sum-of-4 bar, while Louisiana has no state PFAS MCL."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[global_benchmark]]
+id = "la_lead_vs_netherlands"
+topic = "Lead at the Tap & Buried Pipes"
+standard_ids = ["lead"]
+flagship_now = "New Orleans 6.0 ppb 90th pct (5–9 ppb recent cycles; ~85,000 lead lines)"
+metro_worst = "New Orleans (~$1B replacement estimate) and Tangipahoa Parish (4.0 ppb)"
+global_best = "Netherlands 5 ppb legal limit (nearly zero lead pipes remaining)"
+global_place = "Netherlands"
+why_gap = "New Orleans passes EPA's 15 ppb Action Level while failing both EPA's 0 ppb health goal and the Dutch 5 ppb legal limit — compounded by 71.7%–75.1% distribution water loss."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/LA1071009/JSON"
+
+[[global_benchmark]]
+id = "la_dbp_vs_netherlands"
+topic = "Disinfection Byproducts (TTHM)"
+standard_ids = ["tthm", "haa5"]
+flagship_now = "New Orleans 29.0 ppb TTHM / 23.0 ppb HAA5 LRAA"
+metro_worst = "Shreveport 95.0 ppb TTHM LRAA (three consecutive EPA MCL violations in 2023)"
+global_best = "Netherlands distributes chlorine-free drinking water (~0 ppb TTHM)"
+global_place = "Netherlands"
+why_gap = "Warm, organic-rich Gulf surface water combined with high chlorine residuals drives repeated Stage 2 DBP legal violations across Louisiana utilities."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON"

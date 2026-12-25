@@ -1,0 +1,37 @@
+id = "baton_rouge"
+name = "Baton Rouge"
+utility = "Baton Rouge Water Company"
+pwsid = "LA1033005"
+population = 596844
+source_water = "Southern Hills Aquifer System (101 deep groundwater wells)"
+year = 2025
+source = "https://brwater.com/water-quality/"
+note = "Louisiana's largest public water utility. Drawing from deep Southern Hills Aquifer wells gives Baton Rouge zero EPA SDWIS health violations, non-detect PFAS in UCMR 5, and 1.0 ppb 90th-percentile tap lead — though overpumping threatens saltwater encroachment across the Baton Rouge Fault. Full CCR secondary/DBP tables pending direct PDF extraction."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 1.0
+high = 2.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (1–2 ppb across recent compliance cycles)"
+note = "Well below EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling (lithium detected across 72 wellfield samples averaging 14.9 ppb, peak 45.6 ppb)."

@@ -1,0 +1,47 @@
+id = "shreveport"
+name = "Shreveport"
+utility = "City of Shreveport Water System"
+pwsid = "LA1017031"
+population = 192378
+source_water = "Cross Lake (surface water, supplemented by Twelve Mile Bayou)"
+year = 2025
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON"
+note = "Northwest Louisiana's largest system. EPA SDWIS logged 8 health-based violations since late 2022, including three consecutive Stage 2 DBP TTHM MCL violations (85–95 ppb LRAA vs. 80 ppb legal limit) and recurring surface-water turbidity/filtration treatment-technique violations through May 2024."
+
+[[reading]]
+standard = "tthm"
+value = 95.0
+low = 85.0
+high = 95.0
+unit = "ppb"
+year = 2023
+basis = "EPA SDWIS Stage 2 DBP MCL violations (LRAA 95, 94, and 85 ppb across Q2–Q4 2023)"
+note = "Failed EPA's 80 ppb federal legal MCL across three consecutive quarters in EPA SDWIS records."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 0.0
+high = 1.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (0–1.0 ppb across recent compliance cycles)"
+note = "Well below EPA's 15 ppb Action Level, above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 July 2026 sampling."

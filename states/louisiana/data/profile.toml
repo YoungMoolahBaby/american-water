@@ -4,13 +4,21 @@
 id = "louisiana"
 name = "Louisiana"
 short_name = "LA"
-metro_name = "New Orleans Metro"
+metro_name = "New Orleans, Baton Rouge & Shreveport"
+metro_tap_label = "New Orleans · Baton Rouge · Shreveport · Tangipahoa"
 flagship_city = "New Orleans"
 flagship_city_id = "new_orleans"
-secondary_city_ids = []
+secondary_city_ids = ["baton_rouge", "shreveport", "tangipahoa_parish"]
 climate = "water_rich"
+health_agency = "Louisiana Department of Health (Office of Public Health)"
 has_wasm_sandbox = false
-utilities_label = "805 community utilities"
+utilities_label = "898 community utilities"
+grants_label = "Recurring grants (Act 497 Water Sector Phase II)"
+grants_report_label = "Recurring state grants (Act 497 Water Sector Phase II + Emergency Fund)"
+one_time_title = "Finite One-Time Federal ARPA Pot (Water Sector Program Phase I)"
+one_time_report_label = "*Separate:* Finite one-time infrastructure pot (ARPA Water Sector Program Phase I)"
+one_time_note = "Historic $750M federal ARPA allocation (>$1.1B with local/state match) for failing Louisiana water and sewer systems — kept separate from permanent annual capacity."
+one_time_payer = "Federal ARPA & local/state match"
 
 [federal_triage]
 population = 4618189

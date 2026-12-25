@@ -1,0 +1,65 @@
+id = "new_orleans"
+name = "New Orleans (SWBNO)"
+utility = "Sewerage and Water Board of New Orleans — Carrollton Water Works"
+pwsid = "LA1071009"
+population = 334903
+source_water = "Mississippi River (surface water)"
+year = 2025
+source = "https://www.swbno.org"
+note = "Louisiana's flagship river-water utility. EPA UCMR 5 July 2026 testing detected both PFOA (4.1 ppt) and PFOS (4.2 ppt) above EPA's 2029 4.0 ppt MCLs (plus 5.4 ppt HFPO-DA/GenX). EPA SDWIS shows 90th-percentile tap lead at 6.0 ppb (5–9 ppb across recent cycles; ~85,000 estimated lead lines) and a 2025 surface-water turbidity TT violation — alongside 71.7%–75.1% non-revenue water loss."
+
+[[reading]]
+standard = "pfoa"
+value = 4.1
+low = 4.1
+high = 4.1
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (2 detections at 4.1 ppt)"
+note = "Exceeds EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal."
+
+[[reading]]
+standard = "pfos"
+value = 4.2
+low = 4.2
+high = 4.2
+unit = "ppt"
+year = 2026
+basis = "EPA UCMR 5 July 2026 entry-point samples (2 detections at 4.2 ppt)"
+note = "Exceeds EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2026
+note = "Not detected in EPA UCMR 5 sampling (HFPO-DA/GenX detected at 5.4 ppt)."
+
+[[reading]]
+standard = "lead"
+value = 6.0
+low = 5.0
+high = 9.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS LCR 90th percentile (5–9 ppb across recent cycles; ~85,000 lead service lines)"
+note = "Passes EPA's 15 ppb Action Level, but exceeds both EPA's 0 ppb health goal and the Dutch 5 ppb legal limit."
+
+[[reading]]
+standard = "tthm"
+value = 29.0
+low = 13.0
+high = 54.0
+unit = "ppb"
+year = 2025
+basis = "SWBNO Eastbank CCR highest LRAA (range 13–54 ppb)"
+note = "Passes EPA's 80 ppb group legal limit."
+
+[[reading]]
+standard = "haa5"
+value = 23.0
+low = 5.0
+high = 37.0
+unit = "ppb"
+year = 2025
+basis = "SWBNO Eastbank CCR highest LRAA (range 5–37 ppb)"
+note = "Passes EPA's 60 ppb group legal limit."

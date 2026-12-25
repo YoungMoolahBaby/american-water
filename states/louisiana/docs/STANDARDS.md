@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/standards.toml` and `data/cities/*.toml`. Do not edit by hand.
 
-Passing every federal drinking water test does not mean water meets health-based goals. Federal limits (MCLs and action levels) balance health against cost and lab detection limits; health goals (EPA MCLGs and Louisiana state health/environmental agency guidance values) are based on health alone.
+Passing every federal drinking water test does not mean water meets health-based goals. Federal limits (MCLs and action levels) balance health against cost and lab detection limits; health goals (EPA MCLGs and Louisiana Department of Health (Office of Public Health) guidance values) are based on health alone.
 
 **12 hazards tracked: 1 has no legal limit at all, 6 have a legal limit looser than the health bar.**
 
@@ -22,6 +22,123 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | 15 pCi/L (EPA MCL) | 0 pCi/L (EPA health goal (MCLG)) | **legal allows 15 pCi/L**, health goal is 0 |
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
+
+## New Orleans, Baton Rouge & Shreveport vs. global best-in-class
+
+| Dimension | New Orleans now | Metro worst | Global best-in-class | Why it matters |
+|---|---|---|---|---|
+| PFAS (Forever Chemicals) | New Orleans (SWBNO) 4.1 ppt PFOA & 4.2 ppt PFOS (both over EPA 4 ppt MCL) | New Orleans Carrollton WW (334,903 residents): 8.3 ppt combined PFOA+PFOS + 5.4 ppt GenX | **Denmark 2 ppt legal limit (sum of 4 PFAS); Netherlands 4.4 ppt PEQ advisory** (Denmark & Netherlands) | Mississippi River intakes at New Orleans exceed both EPA's 2029 4 ppt PFOA/PFOS limits and Denmark's 2 ppt sum-of-4 bar, while Louisiana has no state PFAS MCL. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip) |
+| Lead at the Tap & Buried Pipes | New Orleans 6.0 ppb 90th pct (5–9 ppb recent cycles; ~85,000 lead lines) | New Orleans (~$1B replacement estimate) and Tangipahoa Parish (4.0 ppb) | **Netherlands 5 ppb legal limit (nearly zero lead pipes remaining)** (Netherlands) | New Orleans passes EPA's 15 ppb Action Level while failing both EPA's 0 ppb health goal and the Dutch 5 ppb legal limit — compounded by 71.7%–75.1% distribution water loss. [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/LA1071009/JSON) |
+| Disinfection Byproducts (TTHM) | New Orleans 29.0 ppb TTHM / 23.0 ppb HAA5 LRAA | Shreveport 95.0 ppb TTHM LRAA (three consecutive EPA MCL violations in 2023) | **Netherlands distributes chlorine-free drinking water (~0 ppb TTHM)** (Netherlands) | Warm, organic-rich Gulf surface water combined with high chlorine residuals drives repeated Stage 2 DBP legal violations across Louisiana utilities. [source](https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON) |
+
+## City comparison matrix
+
+`FAILS LEGAL` = exceeds federal MCL (including pending 2029 PFAS limits). `fails health` = passes legal limit, fails health goal. `unreg > health` = no legal limit, above health guidance. `peak > health` = average passes, peak sample exceeds health guidance. `legal (group)` = meets group limit where some compounds have goal 0. `ok` = passes both. `—` = not detected/reported.
+
+| Contaminant | Baton Rouge | New Orleans (SWBNO) | Shreveport | Tangipahoa Parish |
+|---|---|---|---|---|
+| Lead | **fails health** | **fails health** | **fails health** | **fails health** |
+| Copper | — | — | — | — |
+| PFOA (PFAS) | — | **FAILS LEGAL** | — | — |
+| PFOS (PFAS) | — | **FAILS LEGAL** | — | — |
+| PFHxS (PFAS) | — | — | — | — |
+| Arsenic | — | — | — | — |
+| Nitrate (as N) | — | — | — | — |
+| Manganese | — | — | — | — |
+| Combined Radium (226 + 228) | — | — | — | — |
+| Gross Alpha Particle Activity | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | legal (group) | **FAILS LEGAL** | — |
+| Haloacetic Acids (HAA5) | — | legal (group) | — | — |
+
+## Baton Rouge (Baton Rouge Water Company, 2025)
+
+PWSID `LA1033005` · ~596,844 people · Southern Hills Aquifer System (101 deep groundwater wells). [Water quality report](https://brwater.com/water-quality/)
+
+Louisiana's largest public water utility. Drawing from deep Southern Hills Aquifer wells gives Baton Rouge zero EPA SDWIS health violations, non-detect PFAS in UCMR 5, and 1.0 ppb 90th-percentile tap lead — though overpumping threatens saltwater encroachment across the Baton Rouge Fault. Full CCR secondary/DBP tables pending direct PDF extraction.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 1 ppb (range 1–2), EPA SDWIS LCR 90th percentile (1–2 ppb across recent compliance cycles) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: Well below EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal.
+- **PFOA (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.
+- **PFOS (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.
+- **PFHxS (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling (lithium detected across 72 wellfield samples averaging 14.9 ppb, peak 45.6 ppb).
+
+## New Orleans (SWBNO) (Sewerage and Water Board of New Orleans — Carrollton Water Works, 2025)
+
+PWSID `LA1071009` · ~334,903 people · Mississippi River (surface water). [Water quality report](https://www.swbno.org)
+
+Louisiana's flagship river-water utility. EPA UCMR 5 July 2026 testing detected both PFOA (4.1 ppt) and PFOS (4.2 ppt) above EPA's 2029 4.0 ppt MCLs (plus 5.4 ppt HFPO-DA/GenX). EPA SDWIS shows 90th-percentile tap lead at 6.0 ppb (5–9 ppb across recent cycles; ~85,000 estimated lead lines) and a 2025 surface-water turbidity TT violation — alongside 71.7%–75.1% non-revenue water loss.
+
+**Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| PFOA (PFAS) | 4.1 ppt, EPA UCMR 5 July 2026 entry-point samples (2 detections at 4.1 ppt) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFOS (PFAS) | 4.2 ppt, EPA UCMR 5 July 2026 entry-point samples (2 detections at 4.2 ppt) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Lead | 6 ppb (range 5–9), EPA SDWIS LCR 90th percentile (5–9 ppb across recent cycles; ~85,000 lead service lines) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| Total Trihalomethanes (TTHM) | 29 ppb (range 13–54), SWBNO Eastbank CCR highest LRAA (range 13–54 ppb) | 80 ppb | group (down to 0) | passes legal (group limit) |
+| Haloacetic Acids (HAA5) | 23 ppb (range 5–37), SWBNO Eastbank CCR highest LRAA (range 5–37 ppb) | 60 ppb | group (down to 0) | passes legal (group limit) |
+
+### City notes
+- **PFOA (PFAS)**: Exceeds EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal.
+- **PFOS (PFAS)**: Exceeds EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal.
+- **PFHxS (PFAS)**: Not detected in EPA UCMR 5 sampling (HFPO-DA/GenX detected at 5.4 ppt).
+- **Lead**: Passes EPA's 15 ppb Action Level, but exceeds both EPA's 0 ppb health goal and the Dutch 5 ppb legal limit.
+- **Total Trihalomethanes (TTHM)**: Passes EPA's 80 ppb group legal limit.
+- **Haloacetic Acids (HAA5)**: Passes EPA's 60 ppb group legal limit.
+
+## Shreveport (City of Shreveport Water System, 2025)
+
+PWSID `LA1017031` · ~192,378 people · Cross Lake (surface water, supplemented by Twelve Mile Bayou). [Water quality report](https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON)
+
+Northwest Louisiana's largest system. EPA SDWIS logged 8 health-based violations since late 2022, including three consecutive Stage 2 DBP TTHM MCL violations (85–95 ppb LRAA vs. 80 ppb legal limit) and recurring surface-water turbidity/filtration treatment-technique violations through May 2024.
+
+**Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Total Trihalomethanes (TTHM) | 95 ppb (range 85–95), EPA SDWIS Stage 2 DBP MCL violations (LRAA 95, 94, and 85 ppb across Q2–Q4 2023) | 80 ppb | group (down to 0) | **fails legal limit** |
+| Lead | 1 ppb (range 0–1), EPA SDWIS LCR 90th percentile (0–1.0 ppb across recent compliance cycles) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Total Trihalomethanes (TTHM)**: Failed EPA's 80 ppb federal legal MCL across three consecutive quarters in EPA SDWIS records.
+- **Lead**: Well below EPA's 15 ppb Action Level, above EPA's 0 ppb health goal.
+- **PFOA (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.
+- **PFOS (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.
+- **PFHxS (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.
+
+## Tangipahoa Parish (Tangipahoa Parish Water District, 2026)
+
+PWSID `LA1105008` · ~75,873 people · Southern Hills Aquifer (parish groundwater wells). [Water quality report](https://data.epa.gov/efservice/VIOLATION/PWSID/LA1105008/IS_HEALTH_BASED_IND/Y/JSON)
+
+Louisiana's largest community water system flagged with active 3-year health-based SDWA violations in EPA ECHO (5 health-based violations logged 2024–2026 under EPA Groundwater Rule 140 and Rule 351). Illustrates compliance breakdown across rapidly growing parish groundwater districts.
+
+**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+
+| Contaminant | City tap result | Legal bar | Health bar | Verdict |
+|---|---|---|---|---|
+| Lead | 4 ppb (range 1–4), EPA SDWIS LCR 90th percentile (1.0–4.0 ppb across recent compliance cycles) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### City notes
+- **Lead**: Passes EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal.
+- **PFOA (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.
+- **PFOS (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.
+- **PFHxS (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling (lithium averaged 16.1 ppb, peak 28.5 ppb across 22 samples).
 
 ## Standards notes and sources
 

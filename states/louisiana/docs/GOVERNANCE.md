@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Louisiana's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**2 Louisiana bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 1 structural seam identified.**
+**5 Louisiana bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 3 funding streams tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -16,17 +16,21 @@ Three accounting rules keep this table honest:
 | Bucket | Amount | Counts against $35.9B pipe/plant need? | Who actually pays |
 |---|---|---|---|
 | **EPA 20-year pipe & plant need (annualized)** | **$1,795M/yr** ($35.9B / 20 yrs) | **Baseline need** | Utilities, state, federal |
-| Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
+| Recurring state grants (Act 497 Water Sector Phase II + Emergency Fund) | $75M/yr | Yes — directly lowers local bills | State appropriations & grants |
 | Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
+| **Remaining annual capital burden after recurring grants** | **$1,720M/yr** | **Carried by local bills, municipal debt, or one-time aid** | Local ratepayers |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |
-| *Separate:* Finite one-time infrastructure pots | not yet cataloged | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
+| *Separate:* Finite one-time infrastructure pot (ARPA Water Sector Program Phase I) | $750M–$1,100M total | **Temporary** — expires or restricted by geography | Federal ARPA & local/state match |
 
 ## Who owns what: Louisiana vs. Israel, Singapore, Netherlands, and Denmark
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Louisiana | Louisiana Drinking Water Primacy Agency | regulator | Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Louisiana agency scope). | Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Louisiana statutory limits). |
-| Louisiana | Louisiana Local Public Water Systems | operator | Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt. | Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. |
+| Louisiana | Louisiana Department of Health — Office of Public Health (LDH/OPH) | regulator | Holds federal Safe Drinking Water Act primacy for 898 active community water systems; publishes annual Act 98 A–F Community Drinking Water Accountability Grades and administers the Drinking Water Revolving Loan Fund (DWRLF). | Cannot directly set local utility rates or take over failing municipal/parish water boards without court-appointed receivership, and does not regulate ~489,909 private domestic well residents. |
+| Louisiana | Louisiana Department of Environmental Quality (LDEQ) | regulator | Administers Clean Water Act NPDES discharge permits along the Mississippi River industrial corridor and statewide, manages the Clean Water State Revolving Fund (CWSRF), and monitors ambient rivers and aquifers. | Does not regulate finished drinking water at customer taps (LDH jurisdiction) and has not enacted state drinking-water PFAS MCLs ahead of EPA's 2029 deadline. |
+| Louisiana | Louisiana Office of Community Development (Water Sector Program & CWEF) | funder | Administers Louisiana's flagship water/sewer grant clearinghouse: the $750M federal ARPA Water Sector Program Phase I, the Act 497 Water Sector Phase II ($70M/yr) and Emergency Fund ($5M/yr), and Community Water Enrichment Fund (CWEF) small-system grants. | Annual state grant appropriations ($75M/yr) cover less than 5% of Louisiana's $1,790M/yr 20-year EPA pipe and plant capital need ($35.8B total, $7,774/resident). |
+| Louisiana | Louisiana Public Service Commission (LPSC) | regulator | Regulates rates and service standards for private investor-owned water utilities (including Baton Rouge Water Company, serving ~597k residents). | Has no rate or water-loss enforcement jurisdiction over municipal utilities (such as New Orleans SWBNO or Shreveport) or parish water districts. |
+| Louisiana | 898 Community Utilities (SWBNO, Parish Districts, Towns, & Private Water Companies) | operator | Run treatment plants, distribution mains, and local billing across 64 parishes — ranging from Baton Rouge Water Company's clean deep-aquifer system to New Orleans SWBNO (71.7%–75.1% water loss) and hundreds of small parish water districts. | 204 active community systems (22.7%, serving 580,211 people) logged 3-year federal health violations with 98 EPA Serious Violators; small rural boards lack capital reserves and technical scale. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
 | Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
@@ -38,29 +42,77 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Louisiana Local Water Rates & Municipal Bonds (Placeholder) | Louisiana Local Public Water Systems | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Louisiana's real DWSRF, CWSRF, and state grant annual capacities. |
+| Louisiana Water Sector Program Phase II & Emergency Fund (Act 497) | Louisiana Office of Community Development (Water Sector Program & CWEF) | pipes & plants | grant / settlement | $75M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | State legislature appropriated $70M/yr for Phase II grants plus $5M/yr for emergencies across FY 2024–25 and FY 2025–26 — vital for distressed parish systems, but covers only ~4% of Louisiana's $1,790M/yr 20-year pipe and plant need. |
+| Louisiana Water Sector Program Phase I (Federal ARPA + Match) | Louisiana Office of Community Development (Water Sector Program & CWEF) | pipes & plants | grant / settlement | $750M–$1,100M total (Federal ARPA obligation window (2021–2026)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Finite federal ARPA relief ($750M base, >$1.1B with local/state match); once obligated, cannot substitute for permanent annual capital funding. |
+| Louisiana Local Utility Water Rates & Revenue Bonds | 898 Community Utilities (SWBNO, Parish Districts, Towns, & Private Water Companies) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Leaves ~$1,715M/yr of Louisiana's $1,790M/yr 20-year EPA capital need on local ratepayers and repayable DWRLF/CWSRF debt (annual SRF loan capacities not yet separately cataloged). |
 
 ## Structural seams (where problems fall through)
 
-### Federal legal floor allows tap levels above EPA's own health goals
+### 204 failing community utilities (22.7%) and 98 EPA Serious Violators across 898 systems
 
-- **Bodies involved:** Louisiana Drinking Water Primacy Agency; Louisiana Local Public Water Systems
-- **Hazards affected:** Lead, PFOA (PFAS), Arsenic, Manganese
-- **Scorecard measures:** Public water systems meeting every federal health standard; Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** A utility can report 100% federal compliance while still delivering lead below the 15 ppb action level, arsenic up to 10 ppb, or unregulated manganese above health guidance.
-- **Concrete Louisiana lever:** Adopt state health-based MCLs (where stricter than EPA) and publish annual utility scorecards against health goals, not just federal minimums (tailor to Louisiana statutes).
-- **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems.
-- [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+- **Bodies involved:** Louisiana Department of Health — Office of Public Health (LDH/OPH); Louisiana Office of Community Development (Water Sector Program & CWEF); 898 Community Utilities (SWBNO, Parish Districts, Towns, & Private Water Companies)
+- **Visible right now in:** Shreveport, Tangipahoa Parish
+- **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5), Lead
+- **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** Nearly 1 in 4 active Louisiana community water systems (204 of 898, serving 580,211 residents) logged 3-year federal health violations and 98 are EPA Serious Violators — including Tangipahoa Parish (75,873 people, 5 recent violations) and Shreveport (repeated TTHM MCL and turbidity violations). Act 98 grades expose failing D/F utilities, but LDH lacks automatic consolidation power.
+- **Concrete Louisiana lever:** Tie Act 497 Water Sector Phase II grants and DWRLF principal forgiveness directly to mandatory parish-scale consolidation for repeat D/F-graded and Serious Violator utilities.
+- **Global benchmark contrast:** The Netherlands consolidated over 200 local utilities into 10 publicly owned regional water companies achieving 99.83% compliance; Singapore runs 1 national agency at 100%.
+- [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=LA&p_systyp=CWS&p_act=Y)
+
+### 71.7%–75.1% water loss and ~85,000 lead service lines in New Orleans (SWBNO)
+
+- **Bodies involved:** Louisiana Department of Health — Office of Public Health (LDH/OPH); Louisiana Office of Community Development (Water Sector Program & CWEF); 898 Community Utilities (SWBNO, Parish Districts, Towns, & Private Water Companies)
+- **Visible right now in:** New Orleans (SWBNO)
+- **Hazards affected:** Lead
+- **Scorecard measures:** Treated water lost between the plant and the customer; Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** New Orleans SWBNO lost 71.7% of treated water in 2024 and 75.1% in Q1 2025 (10.7B of 14.2B gallons produced) through leaking pipes and unbilled losses — more than 10x the Netherlands' 6.5% rate — while ~85,000 lead service lines (~$1B estimated replacement cost) keep 90th-percentile tap lead at 6 ppb (over the Dutch 5 ppb legal limit).
+- **Concrete Louisiana lever:** Pair full smart-meter & DMA leak auditing at SWBNO with dedicated multi-year LSLR grant packages (using Louisiana's constitutional amendment allowing free private-side lead replacements) rather than pushing $1B onto bills.
+- **Global benchmark contrast:** Denmark enforces a financial penalty tax above 10% water loss (holding national leaks to 6.9%), and the Netherlands maintains 6.5% loss with nearly zero lead pipes.
+- [source](https://www.swbno.org)
+
+### Mississippi River PFAS exceedances (New Orleans) and surface-water TTHM MCL violations (Shreveport)
+
+- **Bodies involved:** Louisiana Department of Health — Office of Public Health (LDH/OPH); Louisiana Department of Environmental Quality (LDEQ); 898 Community Utilities (SWBNO, Parish Districts, Towns, & Private Water Companies)
+- **Visible right now in:** New Orleans (SWBNO), Shreveport
+- **Hazards affected:** PFOA (PFAS), PFOS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
+- **What drops through the seam:** EPA UCMR 5 July 2026 lab data show New Orleans Carrollton WW exceeding EPA's 2029 4.0 ppt limits for both PFOA (4.1 ppt) and PFOS (4.2 ppt) plus 5.4 ppt GenX — accounting for over three-quarters of Louisiana's 440,926 residents on PFAS-exceeding systems — while Cross Lake surface water drove Shreveport's TTHMs to 95 ppb (above the 80 ppb legal MCL).
+- **Concrete Louisiana lever:** Fund GAC precursor and PFAS polishing at major Louisiana surface-water plants before April 2029 while tightening LDEQ NPDES industrial PFAS permits along the lower Mississippi corridor.
+- **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit nationwide, and the Netherlands delivers chlorine-free water with near-zero TTHMs.
+- [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+
+### Southern Hills Aquifer saltwater encroachment and 489,909 unregulated private-well residents
+
+- **Bodies involved:** Louisiana Department of Health — Office of Public Health (LDH/OPH); Louisiana Department of Environmental Quality (LDEQ); Louisiana Public Service Commission (LPSC); 898 Community Utilities (SWBNO, Parish Districts, Towns, & Private Water Companies)
+- **Visible right now in:** Baton Rouge
+- **Hazards affected:** Arsenic, Nitrate (as N), Manganese
+- **Scorecard measures:** People drinking from private wells; Water used at home, per person per day
+- **What drops through the seam:** Baton Rouge's deep Southern Hills Aquifer provides clean, PFAS-free water to ~597k residents today, but heavy industrial and municipal pumping (450 L/day statewide home use) is pulling saltwater across the Baton Rouge Fault — while 489,909 rural Louisianans (10.6%) rely on unregulated private domestic wells outside the Safe Drinking Water Act.
+- **Concrete Louisiana lever:** Shift industrial cooling/process users off drinking-water aquifers onto treated Mississippi River surface water, adopt volumetric conservation pricing, and expand free LDH private-well testing.
+- **Global benchmark contrast:** Denmark maps and protects 100% of groundwater aquifers with volumetric tariffs holding home water use to 97 L/day (less than a quarter of Louisiana's 450 L/day).
+- [source](https://doi.org/10.5066/F7TB15V5)
 
 ## Notes and sources
 
-**Louisiana Drinking Water Primacy Agency** (`state_primacy_agency`) — Louisiana
-  - Owns: Enforces federal Safe Drinking Water Act rules for public water systems and ranks drinking-water infrastructure projects (replace with exact Louisiana agency scope).
-  - Limit: Cannot enforce federal limits on private domestic wells and does not directly own or operate municipal water plants (replace with exact Louisiana statutory limits). [source](https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems)
+**Louisiana Department of Health — Office of Public Health (LDH/OPH)** (`la_ldh_oph`) — Louisiana
+  - Owns: Holds federal Safe Drinking Water Act primacy for 898 active community water systems; publishes annual Act 98 A–F Community Drinking Water Accountability Grades and administers the Drinking Water Revolving Loan Fund (DWRLF).
+  - Limit: Cannot directly set local utility rates or take over failing municipal/parish water boards without court-appointed receivership, and does not regulate ~489,909 private domestic well residents. [source](https://ldh.la.gov/page/4815)
 
-**Louisiana Local Public Water Systems** (`local_utilities`) — Louisiana
-  - Owns: Municipal utilities and water districts drill wells, operate treatment plants, maintain distribution pipes, set water rates, and repay capital debt.
-  - Limit: Small and mid-size utilities lack regional economies of scale and cannot directly regulate upstream pollution or regional groundwater pumping. [source](https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting)
+**Louisiana Department of Environmental Quality (LDEQ)** (`la_deq`) — Louisiana
+  - Owns: Administers Clean Water Act NPDES discharge permits along the Mississippi River industrial corridor and statewide, manages the Clean Water State Revolving Fund (CWSRF), and monitors ambient rivers and aquifers.
+  - Limit: Does not regulate finished drinking water at customer taps (LDH jurisdiction) and has not enacted state drinking-water PFAS MCLs ahead of EPA's 2029 deadline. [source](https://www.deq.louisiana.gov/)
+
+**Louisiana Office of Community Development (Water Sector Program & CWEF)** (`la_ocd_wsp`) — Louisiana
+  - Owns: Administers Louisiana's flagship water/sewer grant clearinghouse: the $750M federal ARPA Water Sector Program Phase I, the Act 497 Water Sector Phase II ($70M/yr) and Emergency Fund ($5M/yr), and Community Water Enrichment Fund (CWEF) small-system grants.
+  - Limit: Annual state grant appropriations ($75M/yr) cover less than 5% of Louisiana's $1,790M/yr 20-year EPA pipe and plant capital need ($35.8B total, $7,774/resident). [source](https://www.doa.la.gov/doa/ocd/water-sector-program/)
+
+**Louisiana Public Service Commission (LPSC)** (`la_psc`) — Louisiana
+  - Owns: Regulates rates and service standards for private investor-owned water utilities (including Baton Rouge Water Company, serving ~597k residents).
+  - Limit: Has no rate or water-loss enforcement jurisdiction over municipal utilities (such as New Orleans SWBNO or Shreveport) or parish water districts. [source](https://www.lpsc.louisiana.gov/)
+
+**898 Community Utilities (SWBNO, Parish Districts, Towns, & Private Water Companies)** (`local_utilities`) — Louisiana
+  - Owns: Run treatment plants, distribution mains, and local billing across 64 parishes — ranging from Baton Rouge Water Company's clean deep-aquifer system to New Orleans SWBNO (71.7%–75.1% water loss) and hundreds of small parish water districts.
+  - Limit: 204 active community systems (22.7%, serving 580,211 people) logged 3-year federal health violations with 98 EPA Serious Violators; small rural boards lack capital reserves and technical scale. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=LA&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
   - Owns: Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations.
@@ -86,6 +138,14 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Louisiana Local Water Rates & Municipal Bonds (Placeholder)** (`local_utility_rates`)
+**Louisiana Water Sector Program Phase II & Emergency Fund (Act 497)** (`la_wsp_phase2_grants`)
+  - pipes & plants · grant / settlement · recurring / yr · $75M/yr
+  - Bottleneck: State legislature appropriated $70M/yr for Phase II grants plus $5M/yr for emergencies across FY 2024–25 and FY 2025–26 — vital for distressed parish systems, but covers only ~4% of Louisiana's $1,790M/yr 20-year pipe and plant need. [source](https://www.doa.la.gov/doa/ocd/water-sector-program/)
+
+**Louisiana Water Sector Program Phase I (Federal ARPA + Match)** (`la_wsp_phase1_arpa`)
+  - pipes & plants · grant / settlement · one-time / finite pot · $750M–$1,100M total (Federal ARPA obligation window (2021–2026))
+  - Bottleneck: Finite federal ARPA relief ($750M base, >$1.1B with local/state match); once obligated, cannot substitute for permanent annual capital funding. [source](https://www.doa.la.gov/doa/ocd/water-sector-program/)
+
+**Louisiana Local Utility Water Rates & Revenue Bonds** (`local_utility_rates`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers ultimately carry capital costs not covered by state grants; replace/expand this section with Louisiana's real DWSRF, CWSRF, and state grant annual capacities. [source](https://www.epa.gov/dwsrf)
+  - Bottleneck: Leaves ~$1,715M/yr of Louisiana's $1,790M/yr 20-year EPA capital need on local ratepayers and repayable DWRLF/CWSRF debt (annual SRF loan capacities not yet separately cataloged). [source](https://ldh.la.gov/page/4815)
