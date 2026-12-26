@@ -104,4 +104,4 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Honolulu BWS / NAVFAC — Red Hill Aquifer Mitigation & P-716 Drinking Water Treatment Plant** (`honolulu_red_hill_remediation`)
   - NAVFAC's $309.65M Red Hill 10-MGD drinking water treatment plant contract (completion 2029) within Honolulu BWS's $1.2B aquifer protection, replacement-well, and remediation claim after the 2021 Navy fuel/AFFF spills.
-  - Funding: Federal NAVFAC contract ($309.65M Project P-716 10-MGD WTP) & Honolulu BWS $1.2B federal cost-recovery claim. [source](https://www.boardofwatersupply.com/redhill)
+  - Funding: Federal NAVFAC contract ($309.65M Project P-716 10-MGD WTP) & Honolulu BWS $1.2B federal cost-recovery claim. [source](https://www.boardofwatersupply.com/)

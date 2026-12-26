@@ -171,12 +171,12 @@ Lake Michigan water tests non-detect for PFAS in EPA UCMR 5, but Milwaukee's 5.3
 
 **PFOA (PFAS)** (`pfoa`)
   - Wisconsin DNR enacted a binding 70 ppt combined PFOA+PFOS state MCL in 2022, now superseded downward by EPA's 4 ppt federal PFOA limit (effective 2029) against a 0 ppt health goal.
-  - Legal (EPA MCL (2029); WI DNR 70 ppt PFOA+PFOS active now): 4 ppt. [source](https://dnr.wisconsin.gov/topic/PFAS/Standards.html)
+  - Legal (EPA MCL (2029); WI DNR 70 ppt PFOA+PFOS active now): 4 ppt. [source](https://dnr.wisconsin.gov/topic/PFAS)
   - Health (EPA health goal (MCLG)): 0 ppt. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
 
 **PFOS (PFAS)** (`pfos`)
   - Wisconsin DNR's 70 ppt combined PFOA+PFOS state MCL is active today, dropping to EPA's stricter 4 ppt individual PFOS limit in 2029 against a 0 ppt health goal.
-  - Legal (EPA MCL (2029); WI DNR 70 ppt PFOA+PFOS active now): 4 ppt. [source](https://dnr.wisconsin.gov/topic/PFAS/Standards.html)
+  - Legal (EPA MCL (2029); WI DNR 70 ppt PFOA+PFOS active now): 4 ppt. [source](https://dnr.wisconsin.gov/topic/PFAS)
   - Health (EPA health goal (MCLG)): 0 ppt. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
 
 **PFHxS (PFAS)** (`pfhxs`)

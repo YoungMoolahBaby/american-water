@@ -117,7 +117,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **New Orleans (SWBNO) — Citywide Lead Service Line Replacement (~85,000 lines)** (`new_orleans_lslr_program`)
   - 10-year program targeting ~85,000 public and private lead service lines across Orleans Parish to meet EPA's 2037 deadline; $1B total estimate vs. $152M secured so far.
-  - Funding: Initial $152M federal SRF loans (partially forgivable) + $848M unfunded gap. [source](https://www.swbno.org/Projects/LeadServiceLine)
+  - Funding: Initial $152M federal SRF loans (partially forgivable) + $848M unfunded gap. [source](https://www.swbno.org/)
 
 **Shreveport — T.L. Amiss Water Treatment Plant Ozone & DBP Reduction Upgrades** (`shreveport_amiss_ozone`)
   - $36.5M ozone disinfection and organic-carbon removal upgrade at the T.L. Amiss WTP targeting recurring Cross Lake TTHM spikes (which reached 140–157 ppb in 2025–2026 EPA SDWIS compliance quarters during operational/disinfectant disruptions).

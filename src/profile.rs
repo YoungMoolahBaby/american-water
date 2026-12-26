@@ -92,7 +92,7 @@ impl ClimateProfile {
     }
 }
 
-/// Uniform federal baseline indicators used for apples-to-apples 48-state
+/// Uniform federal baseline indicators used for apples-to-apples 52-jurisdiction
 /// priority triage ranking (Census Vintage 2025 + EPA ECHO/SDWIS + EPA UCMR 5).
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]

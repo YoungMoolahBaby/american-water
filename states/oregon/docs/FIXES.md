@@ -114,4 +114,4 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Portland Water Bureau — Bull Run 135-MGD Filtration Facility** (`portland_bull_run_filtration`)
   - 135-MGD filtration plant mandated under EPA's LT2ESWTR Cryptosporidium rule serving nearly 1 million Portland metro residents, protecting against wildfire ash, turbidity, and pathogen spikes.
-  - Funding: EPA WIFIA federal loan, Oregon Safe Drinking Water Revolving Loan Fund & Portland water revenue bonds. [source](https://www.portland.gov/water/improvements/bull-run-filtration)
+  - Funding: EPA WIFIA federal loan, Oregon Safe Drinking Water Revolving Loan Fund & Portland water revenue bonds. [source](https://www.portland.gov/water)

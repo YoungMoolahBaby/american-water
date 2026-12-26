@@ -119,4 +119,4 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Cleveland Water — Citywide Lead Service Line Replacement Program** (`cleveland_water_lslr`)
   - Multi-decade city and suburban lead service line replacement effort leveraging initial $61M+ federal BIL awards toward a $600M–$700M system-wide replacement need.
-  - Funding: Ohio EPA WSRLA / IIJA Lead Service Line grants & principal forgiveness ($61M+ awarded to date) & utility capital. [source](https://www.clevelandwater.com/your-water/water-quality-and-treatment/lead)
+  - Funding: Ohio EPA WSRLA / IIJA Lead Service Line grants & principal forgiveness ($61M+ awarded to date) & utility capital. [source](https://www.clevelandwater.com/)

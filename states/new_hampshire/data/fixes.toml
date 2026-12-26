@@ -136,18 +136,6 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # --------------------------------------------------------- State project anchors
 # Add real capital projects here once matching cities exist in `data/cities/`:
 #
-# [[project]]
-# id = "example_pfas_plant"
-# city = "manchester"
-# name = "Example PFAS Treatment Plant"
-# fixes = ["gac_filtration"]
-# cost_million_low = 50.0
-# cost_million_high = 65.0
-# target_year = 2028
-# status = "design"
-# funding = "DWSRF loan + local water rates"
-# source = "https://example.gov/water-project"
-
 
 [[project]]
 id = "portsmouth_pease_pfas"
@@ -159,5 +147,5 @@ cost_million_high = 30.0
 target_year = 2021
 status = "operating"
 funding = "U.S. Air Force reimbursement ($14.3M treatment plant construction; up to $30M total Pease remediation)"
-source = "https://www.cityofportsmouth.com/publicworks/water/pease-water-system"
+source = "https://www.cityofportsmouth.com/publicworks/water"
 note = "Operating dual-train anion-exchange resin + GAC PFAS treatment plant built for the former Pease AFB wellfield, cutting legacy AFFF PFAS levels to non-detect."

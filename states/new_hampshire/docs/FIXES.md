@@ -114,4 +114,4 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Portsmouth — Pease Tradeport / Grafton Rd Dual Ion-Exchange & GAC PFAS Plant** (`portsmouth_pease_pfas`)
   - Operating dual-train anion-exchange resin + GAC PFAS treatment plant built for the former Pease AFB wellfield, cutting legacy AFFF PFAS levels to non-detect.
-  - Funding: U.S. Air Force reimbursement ($14.3M treatment plant construction; up to $30M total Pease remediation). [source](https://www.cityofportsmouth.com/publicworks/water/pease-water-system)
+  - Funding: U.S. Air Force reimbursement ($14.3M treatment plant construction; up to $30M total Pease remediation). [source](https://www.cityofportsmouth.com/publicworks/water)

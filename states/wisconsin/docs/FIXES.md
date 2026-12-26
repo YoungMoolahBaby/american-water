@@ -114,4 +114,4 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Milwaukee Water Works — Citywide Lead Service Line Replacement Program** (`milwaukee_lslr_program`)
   - Accelerated full-replacement program targeting ~65,000 remaining lead service lines across Milwaukee on a 2037 completion schedule.
-  - Funding: WI DNR Safe Drinking Water Loan Program (IIJA LSL principal forgiveness), ARPA & municipal water bonds. [source](https://city.milwaukee.gov/water/WaterQuality/LeadandWater)
+  - Funding: WI DNR Safe Drinking Water Loan Program (IIJA LSL principal forgiveness), ARPA & municipal water bonds. [source](https://city.milwaukee.gov/water)

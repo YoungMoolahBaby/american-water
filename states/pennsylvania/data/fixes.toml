@@ -136,18 +136,6 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # --------------------------------------------------------- State project anchors
 # Add real capital projects here once matching cities exist in `data/cities/`:
 #
-# [[project]]
-# id = "example_pfas_plant"
-# city = "philadelphia"
-# name = "Example PFAS Treatment Plant"
-# fixes = ["gac_filtration"]
-# cost_million_low = 50.0
-# cost_million_high = 65.0
-# target_year = 2028
-# status = "design"
-# funding = "DWSRF loan + local water rates"
-# source = "https://example.gov/water-project"
-
 
 [[project]]
 id = "philadelphia_lslr_wifia"
@@ -172,5 +160,5 @@ cost_million_high = 150.0
 target_year = 2026
 status = "under_construction"
 funding = "PENNVEST grants & low-interest DWSRF loans plus PWSA capital bonds"
-source = "https://www.pgh2o.com/your-water/water-quality/lead"
+source = "https://www.pgh2o.com/"
 note = "Flagship public+private lead line removal program that has already replaced over 10,000 lead lines across Pittsburgh at no direct cost to residents."

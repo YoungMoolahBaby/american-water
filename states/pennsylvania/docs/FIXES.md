@@ -121,4 +121,4 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **PWSA — Community Lead Response Program** (`pittsburgh_pwsa_lslr`)
   - Flagship public+private lead line removal program that has already replaced over 10,000 lead lines across Pittsburgh at no direct cost to residents.
-  - Funding: PENNVEST grants & low-interest DWSRF loans plus PWSA capital bonds. [source](https://www.pgh2o.com/your-water/water-quality/lead)
+  - Funding: PENNVEST grants & low-interest DWSRF loans plus PWSA capital bonds. [source](https://www.pgh2o.com/)

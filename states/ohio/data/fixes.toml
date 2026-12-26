@@ -136,18 +136,6 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # --------------------------------------------------------- State project anchors
 # Add real capital projects here once matching cities exist in `data/cities/`:
 #
-# [[project]]
-# id = "example_pfas_plant"
-# city = "columbus"
-# name = "Example PFAS Treatment Plant"
-# fixes = ["gac_filtration"]
-# cost_million_low = 50.0
-# cost_million_high = 65.0
-# target_year = 2028
-# status = "design"
-# funding = "DWSRF loan + local water rates"
-# source = "https://example.gov/water-project"
-
 
 [[project]]
 id = "columbus_home_road_wtp"
@@ -172,5 +160,5 @@ cost_million_high = 700.0
 target_year = 2037
 status = "under_construction"
 funding = "Ohio EPA WSRLA / IIJA Lead Service Line grants & principal forgiveness ($61M+ awarded to date) & utility capital"
-source = "https://www.clevelandwater.com/your-water/water-quality-and-treatment/lead"
+source = "https://www.clevelandwater.com/"
 note = "Multi-decade city and suburban lead service line replacement effort leveraging initial $61M+ federal BIL awards toward a $600M–$700M system-wide replacement need."

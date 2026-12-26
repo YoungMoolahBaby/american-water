@@ -115,8 +115,8 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Aquarion Water Co. — Multi-Site PFAS Groundwater Treatment Program** (`aquarion_pfas_program`)
   - Aquarion's system-wide capital compliance program deploying GAC and anion-exchange PFAS treatment across affected Connecticut wellfields ahead of EPA's 2029 4 ppt PFOA/PFOS MCL.
-  - Funding: Utility rate base, Connecticut DWSRF Emerging Contaminants funding & PFAS litigation recoveries. [source](https://www.aquarionwater.com/water-quality/pfas)
+  - Funding: Utility rate base, Connecticut DWSRF Emerging Contaminants funding & PFAS litigation recoveries. [source](https://www.aquarionwater.com/)
 
 **Connecticut Water Co. — Statewide PFAS Filtration Compliance Program** (`ctwater_pfas_program`)
   - Connecticut Water's published $190M–$200M multi-site GAC filtration buildout to bring Northern and shoreline groundwater sources below EPA's 4 ppt federal PFAS limits.
-  - Funding: Utility capital plan, CT DPH DWSRF Emerging Contaminants grants/loans & chemical-maker settlements. [source](https://www.ctwater.com/water-quality/pfas)
+  - Funding: Utility capital plan, CT DPH DWSRF Emerging Contaminants grants/loans & chemical-maker settlements. [source](https://www.ctwater.com/)

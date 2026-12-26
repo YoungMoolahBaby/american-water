@@ -114,4 +114,4 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Citizens Energy Group — Citywide Lead Service Line Replacement Program** (`indianapolis_citizens_lslr`)
   - Multi-year replacement program targeting an estimated 55,000–75,000 remaining lead and galvanized service lines across Indianapolis and Marion County.
-  - Funding: Indiana Finance Authority DWSRF / IIJA Lead allotments, municipal bonds & utility rates. [source](https://info.citizensenergygroup.com/lead)
+  - Funding: Indiana Finance Authority DWSRF / IIJA Lead allotments, municipal bonds & utility rates. [source](https://www.citizensenergygroup.com/)

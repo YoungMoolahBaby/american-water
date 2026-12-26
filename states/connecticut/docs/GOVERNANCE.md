@@ -70,7 +70,7 @@ Three accounting rules keep this table honest:
 - **Global benchmark contrast:** The Netherlands consolidated >200 local utilities into 10 regional public water companies, eliminating micro-system administrative and technical failures.
 - [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CT&p_systyp=CWS&p_act=Y)
 
-### 862,553 Connecticuts (23.4%) drink from unregulated private bedrock wells
+### 862,553 Connecticut residents (23.4%) drink from unregulated private bedrock wells
 
 - **Bodies involved:** Connecticut Department of Public Health — Drinking Water Section (DPH); CT Department of Energy and Environmental Protection (DEEP)
 - **Hazards affected:** Arsenic, Manganese, Combined Radium (226 + 228), PFOA (PFAS)

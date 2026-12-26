@@ -142,4 +142,4 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Hopi Arsenic Mitigation Project (HAMP — EPA / IHS / BIA)** (`hopi_arsenic_mitigation_project`)
   - Multi-phase new wells, pipelines, and treatment infrastructure to end chronic >10 ppb arsenic MCL exceedances across Hopi villages including Polacca.
-  - Funding: Federal EPA DWIG-TSA, IHS Sanitation Facilities Construction & BIA grants. [source](https://www.epa.gov/tribal/drinking-water-grants-tribes)
+  - Funding: Federal EPA DWIG-TSA, IHS Sanitation Facilities Construction & BIA grants. [source](https://www.epa.gov/tribaldrinkingwater)
