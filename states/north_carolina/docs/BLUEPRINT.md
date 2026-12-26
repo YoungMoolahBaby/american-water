@@ -39,7 +39,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **North Carolina statutory / board lever:** NC Viable Utility Reserve (HB 1087 / G.S. 159G) + Jordan Lake Regional Partnership + SWIA Merger Grants.
 - **Cities anchored:** Charlotte (Charlotte Water), Raleigh, Durham
 - **Structural seams closed:** 1,960 separate community utilities split a $41.1B ($3,670/person) backlog with 49 health-violating CWS; 265 L/person/day home water use (2.7x Denmark) & 15,260 projected lead/GRR lines amid rapid metro growth
-- **CortenForge model:** `nc_piedmont_viable_utility` · [primary source](https://www.deq.nc.gov/about/divisions/water-infrastructure/viable-utility-program)
+- **CortenForge model:** `nc_piedmont_viable_utility` · [primary source](https://www.deq.nc.gov/about/divisions/water-infrastructure)
 
 ### 03. Enforce Upstream Polluter-Pays Pretreatment & Pool Media Across All 117 CWS (Years 2–5 · Protect 4.15M North Carolinians Across 117 PFAS-Exceeding Utilities)
 
@@ -63,7 +63,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **North Carolina statutory / board lever:** Recurring NC Viable Utility Reserve Appropriations + SWIA Distressed-Unit Merger Grants + BIL LSLR.
 - **Cities anchored:** Charlotte (Charlotte Water), Fayetteville (PWC — Cape Fear River), Greensboro
 - **Structural seams closed:** 1,960 separate community utilities split a $41.1B ($3,670/person) backlog with 49 health-violating CWS
-- **CortenForge model:** `nc_piedmont_viable_utility` · [primary source](https://www.deq.nc.gov/about/divisions/water-infrastructure/viable-utility-program)
+- **CortenForge model:** `nc_piedmont_viable_utility` · [primary source](https://www.deq.nc.gov/about/divisions/water-infrastructure)
 
 ### 05. Fund Free Private-Well PFAS/Arsenic Testing, Free POU RO & Piedmont AMI Tiers (Years 5–10 · Protect 2.41M Private Wells (GenX/PFAS/Nitrate) & Curb 265 L/d Growth Use)
 

@@ -51,7 +51,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**19/19 checks passin
 - **Wisconsin statutory / board lever:** WI Stat. § 196.372 (PSC customer-side LSLR financial assistance) + WI DNR ch. NR 809 rulemaking + SDWLP IIJA forgiveness.
 - **Cities anchored:** Milwaukee, Madison, Green Bay, Eau Claire, La Crosse
 - **Structural seams closed:** 193,389 projected lead/GRR lines (32.4 per 1,000 residents) concentrate in legacy cities like Milwaukee; Groundwater cities jump from Wisconsin's 2022 70 ppt PFAS ceiling to EPA's 4 ppt / 10 ppt rules
-- **CortenForge model:** `wi_milwaukee_great_lakes` · [primary source](https://psc.wi.gov/Pages/ForUtilities/Water.aspx)
+- **CortenForge model:** `wi_milwaukee_great_lakes` · [primary source](https://psc.wi.gov/)
 
 ### 04. Fold 29 Failing Small Wisconsin CWS into Regional Hubs & Streamline Dual DNR/PSC Approvals (Years 2–6 · Cure 29 Failing CWS (15 Serious Violators) & Dual Oversight)
 

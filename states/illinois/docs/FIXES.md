@@ -109,11 +109,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Under-sink Reverse Osmosis (NSF/ANSI 58)** (`pou_reverse_osmosis`)
   - Tradeoffs: Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Chicago — Citywide Lead Service Line Replacement Program** (`chicago_citywide_lslr`)
   - America's largest municipal lead pipe backlog (>400,000 lines at ~$31k–$34k per replacement), highlighting the massive financing gap between federal IIJA grants and full LSLR cost.

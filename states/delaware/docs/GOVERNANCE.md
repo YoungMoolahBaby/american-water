@@ -104,7 +104,7 @@ Three accounting rules keep this table honest:
 
 **Delaware Water Infrastructure Advisory Council (WIAC)** (`de_wiac`) — Delaware
   - Owns: Reviews and recommends drinking-water, wastewater, and stormwater infrastructure grants and low-interest SRF loans to the General Assembly, DHSS, and DNREC.
-  - Limit: Advisory and financing review body only; relies on federal BIL/SRF allotments and legislative appropriations against Delaware's $3.1B 20-year backlog. [source](https://dnrec.delaware.gov/environmental-finance/wiac/)
+  - Limit: Advisory and financing review body only; relies on federal BIL/SRF allotments and legislative appropriations against Delaware's $3.1B 20-year backlog. [source](https://dnrec.delaware.gov/environmental-finance/)
 
 **Delaware Public Service Commission (PSC)** (`de_psc`) — Delaware
   - Owns: Regulates rates, service territories, and capital cost recovery for investor-owned water utilities (Artesian Water, Veolia Water Delaware, Tidewater Utilities) serving more than half of Delaware's public-water customers.

@@ -95,7 +95,7 @@ Three accounting rules keep this table honest:
 
 **Kentucky Energy & Environment Cabinet — Division of Water (EEC/DOW)** (`ky_dow`) — Kentucky
   - Owns: Holds SDWA primacy over 446 active public water systems (375 community systems), enforces drinking-water compliance and PFAS monitoring, and ranks technical priority lists for DWSRF/CWSRF.
-  - Limit: Cannot enforce SDWA testing on 440,663 Kentuckians using private domestic wells and does not regulate utility water rates (KPSC does for jurisdictional systems). [source](https://eec.ky.gov/Environmental-Protection/Water/Drinking/Pages/default.aspx)
+  - Limit: Cannot enforce SDWA testing on 440,663 Kentuckians using private domestic wells and does not regulate utility water rates (KPSC does for jurisdictional systems). [source](https://eec.ky.gov/Environmental-Protection/Water/Pages/default.aspx)
 
 **Kentucky Infrastructure Authority (KIA)** (`ky_kia`) — Kentucky
   - Owns: Administers Kentucky's DWSRF and CWSRF revolving loans, Cleaner Water Program grants, and regional Area Development District (ADD) project pipelines.

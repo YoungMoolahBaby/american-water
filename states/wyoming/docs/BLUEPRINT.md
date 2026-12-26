@@ -51,7 +51,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**19/19 checks passin
 - **Wyoming statutory / board lever:** Wyoming Executive Order / Interagency MOU + WDEQ operator certification + OSLI DWSRF Intended Use Plan priority scoring.
 - **Cities anchored:** Cheyenne, Riverton
 - **Structural seams closed:** Only U.S. state without SDWA primacy — federal/state split leaves 20 CWS failing health rules
-- **CortenForge model:** `wy_central_basin_jpa` · [primary source](https://www.epa.gov/region8-waterops/wyoming-drinking-water-program)
+- **CortenForge model:** `wy_central_basin_jpa` · [primary source](https://www.epa.gov/region8-waterops)
 
 ### 04. Tie WWDC Mineral-Severance Grants to Tiered Volumetric Pricing, Reuse & AWWA M36 Leak Audits (Years 2–6 · Statewide Arid Water Efficiency & Reuse)
 

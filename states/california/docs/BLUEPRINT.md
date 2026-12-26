@@ -51,7 +51,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **California statutory / board lever:** SWRCB DDW Binding PFAS MCLs + CPUC Settlement Rate-Base Credits + Regional Watermaster PFAS Pooling.
 - **Cities anchored:** Sacramento, Fresno, San Jose (San Jose Water), Los Angeles (LADWP)
 - **Structural seams closed:** 11.14 million Californians (28.7% tested across 166 utilities) exceed EPA's 4 ppt PFAS MCLs
-- **CortenForge model:** `ca_central_valley_bay_pfas` · [primary source](https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/PFAS.html)
+- **CortenForge model:** `ca_central_valley_bay_pfas` · [primary source](https://www.waterboards.ca.gov/pfas/)
 
 ### 04. Make the SAFER Fund Permanent Beyond 2030 & Consolidate Failing Small CWS (Years 2–8 · Bridge #1 U.S. Backlog ($149.0B) & Extend SAFER Beyond 2030 Sunset)
 

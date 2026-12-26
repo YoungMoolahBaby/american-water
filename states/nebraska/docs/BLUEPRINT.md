@@ -75,4 +75,4 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Nebraska statutory / board lever:** Permanent Nebraska Private-Well RO Rebate Fund + NDEE Circuit-Rider Consolidation + Urban AMI Tiers.
 - **Cities anchored:** Hastings, NE, Grand Island, Omaha (M.U.D.)
 - **Structural seams closed:** 592 separate community systems & 283 L/day home use across the Ogallala / Platte corridor; Agricultural nitrate leaching & uranium mobilization hit Hastings (2024 Nitrate MCL) & Grand Island (2025 Uranium MCLs)
-- **CortenForge model:** `ne_omaha_lincoln_i80_lslr` · [primary source](https://dhhs.ne.gov/Pages/Drinking-Water.aspx)
+- **CortenForge model:** `ne_omaha_lincoln_i80_lslr` · [primary source](https://dhhs.ne.gov/Pages/Public-Health.aspx)

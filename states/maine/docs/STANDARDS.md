@@ -223,5 +223,5 @@ Central Maine regional district serving 22.1k residents across Waterville, Winsl
 
 **Sum of 6 PFAS (ME State MCL)** (`pfas6_me`)
   - Maine enacted a 20 ppt interim combined PFAS6 standard in 2021 (LD 129) ahead of EPA's 2024 4 ppt PFOA/PFOS rules while investigating >1,000 rural biosolids land-spreading sites.
-  - Legal (Maine CDC Ch. 231 Interim MCL (PFAS6)): 20 ppt. [source](https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/pws/pfas.shtml)
+  - Legal (Maine CDC Ch. 231 Interim MCL (PFAS6)): 20 ppt. [source](https://www.maine.gov/dhhs/mecdc/pws/pfas.shtml)
   - Health (EPA health goal (PFOA/PFOS MCLG)): 0 ppt. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)

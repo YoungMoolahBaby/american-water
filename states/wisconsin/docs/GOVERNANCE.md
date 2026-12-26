@@ -99,7 +99,7 @@ Three accounting rules keep this table honest:
 
 **Public Service Commission of Wisconsin (PSC)** (`wi_psc`) — Wisconsin
   - Owns: Uniquely regulates water rates, service rules, and major capital construction authorizations for both municipal and investor-owned water utilities across Wisconsin.
-  - Limit: Does not set drinking-water health standards or run municipal water plants, and its rate-case reviews add a separate approval layer for capital upgrades. [source](https://psc.wi.gov/Pages/ForUtilities/Water.aspx)
+  - Limit: Does not set drinking-water health standards or run municipal water plants, and its rate-case reviews add a separate approval layer for capital upgrades. [source](https://psc.wi.gov/)
 
 **Wisconsin Department of Administration (DOA — Environmental Improvement Fund)** (`wi_doa`) — Wisconsin
   - Owns: Co-administers bond financing and loan disbursements for the Safe Drinking Water Loan Program (SDWLP) and Clean Water Fund Program alongside WI DNR.
@@ -147,4 +147,4 @@ Three accounting rules keep this table honest:
 
 **Wisconsin PSC-Regulated Local Rates & SDWLP Financing** (`wi_local_rates_and_sdwlp`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers and Safe Drinking Water Loan Program (SDWLP) debt carry most of Wisconsin's $23.8B 20-year backlog ($3,985/resident); municipal utilities must obtain PSC approval for rate hikes and major capital authorizations. [source](https://dnr.wisconsin.gov/aid/SDWLP.html)
+  - Bottleneck: Local ratepayers and Safe Drinking Water Loan Program (SDWLP) debt carry most of Wisconsin's $23.8B 20-year backlog ($3,985/resident); municipal utilities must obtain PSC approval for rate hikes and major capital authorizations. [source](https://dnr.wisconsin.gov/aid/EIF.html)

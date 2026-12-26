@@ -93,11 +93,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Under-sink Reverse Osmosis (NSF/ANSI 58)** (`pou_reverse_osmosis`)
   - Tradeoffs: Immediate point-of-use protection for lead and TTHMs, though shifting upkeep onto households.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for homes with remaining lead service lines or elevated TTHMs when cartridges are replaced on schedule.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **DC Water — Lead Free DC Program (42,000+ lead, galvanized & brass lines)** (`dc_lead_free_dc`)
   - Initial 2023 estimate of $1.5B rose to $1.8B after adding ~9,000 brass lines and updated urban excavation/restoration bid costs.

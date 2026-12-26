@@ -99,7 +99,7 @@ Three accounting rules keep this table honest:
 
 **Missouri Public Service Commission (MoPSC)** (`mo_psc`) — Missouri
   - Owns: Regulates rates, service territories, and lead/infrastructure surcharges for investor-owned utilities—led by Missouri American Water serving 1.11M St. Louis/St. Charles County residents plus St. Joseph and Joplin.
-  - Limit: Does not regulate municipal utilities or public water supply districts (Kansas City, St. Louis City, Springfield, Columbia). [source](https://psc.mo.gov/Water/)
+  - Limit: Does not regulate municipal utilities or public water supply districts (Kansas City, St. Louis City, Springfield, Columbia). [source](https://psc.mo.gov/)
 
 **Missouri Department of Health and Senior Services (DHSS)** (`mo_dhss`) — Missouri
   - Owns: Provides private domestic well water-testing guidance, childhood blood-lead surveillance, and public-health advisories for rural households outside SDWA coverage.

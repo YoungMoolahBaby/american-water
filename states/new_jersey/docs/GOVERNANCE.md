@@ -158,7 +158,7 @@ Three accounting rules keep this table honest:
 
 **Federal BIL Lead Service Line Replacement Allotment (49% Principal Forgiveness)** (`nj_bil_lslr_pot`)
   - pipes & plants · grant / settlement · one-time / finite pot · $245M–$500M total (Federal BIL/IIJA SFY 2022–2027)
-  - Bottleneck: Roughly $500M total BIL LSLR allotment through SFY 2027 (with 49% / ~$245M reserved as grant-like principal forgiveness for disadvantaged communities) — finite federal aid that covers only a fraction of NJ's 206,711 remaining lead/GRR lines ($2B–$3B+). [source](https://www.nj.gov/dep/watersupply/dws-lead.html)
+  - Bottleneck: Roughly $500M total BIL LSLR allotment through SFY 2027 (with 49% / ~$245M reserved as grant-like principal forgiveness for disadvantaged communities) — finite federal aid that covers only a fraction of NJ's 206,711 remaining lead/GRR lines ($2B–$3B+). [source](https://www.nj.gov/dep/watersupply/dwc-lead.html)
 
 **New Jersey Local Utility Water Rates & Investor-Owned Capex** (`local_utility_rates`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)

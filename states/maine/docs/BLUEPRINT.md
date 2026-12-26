@@ -27,7 +27,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Maine statutory / board lever:** Maine CDC DWP 4.0 ppt PFAS Rule Alignment + BIL EC Principal Forgiveness + MMBB Pooled Debt.
 - **Cities anchored:** Portland, ME, Biddeford & Saco (Maine Water Co.), Sanford
 - **Structural seams closed:** Public groundwater & lake districts (Sanford 7.1/6.8 ppt; Kennebec 6.4 ppt) face the 20 ppt to 4 ppt PFAS cliff
-- **CortenForge model:** `me_southern_sebago_pfas` · [primary source](https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/pws/pfas.shtml)
+- **CortenForge model:** `me_southern_sebago_pfas` · [primary source](https://www.maine.gov/dhhs/mecdc/pws/pfas.shtml)
 
 ### 02. Pool Bangor & Kennebec Districts for 9.4-Yr Full-LSLR, Soft-Water OCCT & 7 MGD Backup (Years 1–6 · Bangor 7.45 ppb Lead, Waterville 6.4 ppt PFOA & Soft-Water OCCT)
 
@@ -39,7 +39,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Maine statutory / board lever:** Maine CDC DWP BIL LSLR Grants + MPUC Regional Shared-Services Tariffs + MMBB Forgivable Loans.
 - **Cities anchored:** Bangor, Waterville (Kennebec Water District)
 - **Structural seams closed:** Bangor hit 7.45 ppb tap lead (above Dutch 5 ppb cap) as soft New England water corrodes aging plumbing; $6.0B ($4,241/person) water & wastewater backlog weighs on 360 small community water systems
-- **CortenForge model:** `me_central_north_districts` · [primary source](https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/)
+- **CortenForge model:** `me_central_north_districts` · [primary source](https://www.maine.gov/dhhs/mecdc/)
 
 ### 03. Upgrade All 5 UCMR 5 Exceeding CWS & Enforce Maine's Biosolids PFAS Ban (Years 2–5 · Close Maine's 20 ppt Interim PFAS Gap to EPA's Binding 4.0 ppt MCL)
 
@@ -63,7 +63,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Maine statutory / board lever:** Maine Point-of-Sale Private-Well Testing Act + Maine CDC Arsenic Rebate Program + DEP PFAS Well Fund.
 - **Cities anchored:** Sanford, Bangor, Waterville (Kennebec Water District)
 - **Structural seams closed:** 660,497 Mainers (46.7% — #1 in U.S.) rely on unregulated private wells amid bedrock arsenic & sludge PFAS
-- **CortenForge model:** `me_southern_sebago_pfas` · [primary source](https://www.maine.gov/dhhs/mecdc/environmental-health/eohp/wells/)
+- **CortenForge model:** `me_southern_sebago_pfas` · [primary source](https://www.maine.gov/dhhs/mecdc/)
 
 ### 05. Create County Shared-Operator Hubs & Cure All 7 Serious-Violator Rural Systems (Years 5–10 · Pool 386 Small Districts Against $4,241/Person Backlog & 7 Serious Violators)
 

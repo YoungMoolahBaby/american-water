@@ -27,7 +27,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Alabama statutory / board lever:** ADEM BIL Emerging Contaminants Grants + Industrial NPDES PFAS Pretreatment + Settlement Rate-Base Credits.
 - **Cities anchored:** Huntsville, Florence (Tennessee River)
 - **Structural seams closed:** 1.97 million Alabamians (32.3% tested across 81 utilities) exceed EPA's 4 ppt PFAS MCLs
-- **CortenForge model:** `al_tennessee_valley_pfas` · [primary source](https://adem.alabama.gov/programs/water/pfas.cnt)
+- **CortenForge model:** `al_tennessee_valley_pfas` · [primary source](https://adem.alabama.gov/programs/water/drinkingwater.cnt)
 
 ### 02. Upgrade Mobile DBP Treatment, Cut Birmingham Losses & Add 60-Hr Gulf Storage (Years 1–6 · Mobile 81.0 ppb TTHM Violation, Birmingham Leaks & Hurricane Resilience)
 
@@ -51,7 +51,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Alabama statutory / board lever:** ADEM Industrial NPDES PFAS Limits + Coosa/Tennessee Regional Media Purchasing Pool + BIL EC Principal Forgiveness.
 - **Cities anchored:** Florence (Tennessee River), Huntsville, Birmingham (Central Alabama Water)
 - **Structural seams closed:** 1.97 million Alabamians (32.3% tested across 81 utilities) exceed EPA's 4 ppt PFAS MCLs
-- **CortenForge model:** `al_tennessee_valley_pfas` · [primary source](https://adem.alabama.gov/programs/water/pfas.cnt)
+- **CortenForge model:** `al_tennessee_valley_pfas` · [primary source](https://adem.alabama.gov/programs/water/drinkingwater.cnt)
 
 ### 04. Deploy 100% Free Full-LSLR & Consolidate 6 Serious-Violator Rural Systems (Years 2–8 · Retire 67,963 Lead/GRR Lines & Bridge Alabama's $16.2B Backlog)
 
@@ -63,7 +63,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Alabama statutory / board lever:** ADEM 100% Full-LSLR Ordinance Support + BIL LSLR Principal Forgiveness + Regional Consolidation Receivership.
 - **Cities anchored:** Birmingham (Central Alabama Water), Florence (Tennessee River), Mobile (MAWSS), Montgomery
 - **Structural seams closed:** 67,963 projected lead/GRR service lines (13.1 per 1,000) & $16.2B backlog across 545 utilities; Utility governance battles & high distribution leaks strain metro water investment
-- **CortenForge model:** `al_central_gulf_consolidation` · [primary source](https://www.epa.gov/dwsrf/allotments-drinking-water-state-revolving-fund)
+- **CortenForge model:** `al_central_gulf_consolidation` · [primary source](https://www.epa.gov/dwsrf/how-drinking-water-state-revolving-fund-works)
 
 ### 05. Fund Black Belt Water/Wastewater Connections, Free Well Testing & AMI Metering (Years 5–10 · Black Belt Sanitation/Well Access, 539k Private Wells & 281 L/d Home Use)
 

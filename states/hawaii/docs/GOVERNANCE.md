@@ -136,4 +136,4 @@ Three accounting rules keep this table honest:
 
 **Hawaii County Water/Sewer Rates, DOH SRF & Cesspool Financing** (`hi_county_rates_and_doh_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: County ratepayers and DOH SRF loans carry Hawaii's $5.6B 20-year backlog ($3,908/resident: $3.34B clean water + $2.31B drinking water), compounded by homeowner cesspool-conversion costs and post-Red Hill OÊ»ahu supply replacement. [source](https://health.hawaii.gov/wastewater/financial-support-programs/)
+  - Bottleneck: County ratepayers and DOH SRF loans carry Hawaii's $5.6B 20-year backlog ($3,908/resident: $3.34B clean water + $2.31B drinking water), compounded by homeowner cesspool-conversion costs and post-Red Hill OÊ»ahu supply replacement. [source](https://health.hawaii.gov/wastewater/)

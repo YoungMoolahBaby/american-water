@@ -63,7 +63,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Vermont statutory / board lever:** VT DEC 100% Forgivable BIL LSLR Grants + Small-System Consolidation Receivership.
 - **Cities anchored:** Bennington, Burlington, Barre
 - **Structural seams closed:** Bennington's drop from 13.2 ppb (2023) to 1.2 ppb (2026) shows corrosion/pipe discipline across 1,587 GRR lines; $6,050/resident backlog ($3.9B) across 377 tiny rural systems & recurring flood damage
-- **CortenForge model:** `vt_champlain_rural_districts` · [primary source](https://dec.vermont.gov/water/drinking-water/water-quality-monitoring/lead)
+- **CortenForge model:** `vt_champlain_rural_districts` · [primary source](https://dec.vermont.gov/water/drinking-water)
 
 ### 05. Lock In Vermont's #1 Lean 164 L/d Home Use & Cut Lake Champlain Algal Blooms (Years 5–10 · Bridge $3.9B ($6,050/p) Backlog & Protect Lake Champlain Source Water)
 

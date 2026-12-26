@@ -39,7 +39,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Tennessee statutory / board lever:** Tennessee Board of Utility Regulation (TBUR) Water-Loss Triggers + TDEC ARP/BIL Regionalization Grants.
 - **Cities anchored:** Nashville
 - **Structural seams closed:** 454 separate community utilities, 12 Serious Violators & high utility-district water loss; 81,796 lead/GRR service lines (11.2 per 1,000) keep Memphis near the 5 ppb Dutch cap
-- **CortenForge model:** `tn_middle_cumberland_hub` · [primary source](https://comptroller.tn.gov/boards/tennessee-board-of-utility-regulation.html)
+- **CortenForge model:** `tn_middle_cumberland_hub` · [primary source](https://comptroller.tn.gov/)
 
 ### 03. Enforce Tennessee River Industrial Pretreatment & Pool Media Across 37 Utilities (Years 2–5 · Upgrade All 37 PFAS-Exceeding Utilities (1.02M Tennesseans) by 2029)
 
@@ -51,7 +51,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Tennessee statutory / board lever:** TDEC Industrial NPDES PFAS Pretreatment + BIL EC Small-System Grants + Settlement Rate-Base Credits.
 - **Cities anchored:** Jackson, TN, Chattanooga (Tennessee American Water), Knoxville
 - **Structural seams closed:** 1.02M Tennesseans (13.2%) across 37 utilities tested above federal PFAS limits
-- **CortenForge model:** `tn_west_east_pfas_aquifer` · [primary source](https://www.tn.gov/environment/program-areas/wr-water-resources/water-quality/pfas.html)
+- **CortenForge model:** `tn_west_east_pfas_aquifer` · [primary source](https://www.tn.gov/environment/program-areas/wr-water-resources/water-quality.html)
 
 ### 04. Deploy Zero-Fee Full-LSLR Statewide & Cut Memphis Tap Lead Well Below 5.0 ppb (Years 2–8 · Retire 81,796 Lead/GRR Lines & Optimize Memphis Corrosion (4.73 ppb Lead))
 

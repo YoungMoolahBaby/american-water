@@ -63,4 +63,4 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Oregon statutory / board lever:** Oregon ORS 448.271 Expanded Well Testing + Lower Umatilla GWMA Safe Drinking Water Fund + OWRD Conservation.
 - **Cities anchored:** Bend, Salem
 - **Structural seams closed:** 631,538 rural Oregonians (14.8%) drink from private wells outside SDWA protection — highlighted by Lower Umatilla nitrate; Bend's 7.9 ppt PFOA and 396 L/person/day statewide home use (4.1x Denmark) press Central & Western Oregon basins
-- **CortenForge model:** `or_willamette_deschutes_resilience` · [primary source](https://www.oregon.gov/deq/wq/programs/pages/groundwater.aspx)
+- **CortenForge model:** `or_willamette_deschutes_resilience` · [primary source](https://www.oregon.gov/deq/wq/Pages/default.aspx)

@@ -240,7 +240,7 @@ New Jersey's capital utility (serving Trenton, Ewing, Hamilton, Lawrence, and Ho
 
 **Arsenic** (`arsenic`)
   - New Jersey enforces a 5 ppb state arsenic MCL — twice as strict as EPA's 10 ppb federal limit — though EPA's cancer health goal remains 0 ppb.
-  - Legal (NJDEP MCL (2x stricter than EPA 10 ppb)): 5 ppb. [source](https://www.nj.gov/dep/watersupply/dw-standards.html)
+  - Legal (NJDEP MCL (2x stricter than EPA 10 ppb)): 5 ppb. [source](https://www.nj.gov/dep/watersupply/)
   - Health (EPA health goal (MCLG)): 0 ppb. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
 
 **Nitrate (as N)** (`nitrate`)

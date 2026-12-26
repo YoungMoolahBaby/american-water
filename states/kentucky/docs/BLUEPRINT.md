@@ -51,7 +51,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Kentucky statutory / board lever:** ORSANCO Interstate Ohio River PFAS Pretreatment + KY PSC Settlement Rate Credits + BIL EC Grants.
 - **Cities anchored:** Georgetown, KY, Louisville (Louisville Water Co.), Elizabethtown (Hardin County WD #2)
 - **Structural seams closed:** 1.34M Kentuckians (27.7%) across 32 utilities tested above federal PFAS limits
-- **CortenForge model:** `ky_golden_triangle_ohio_pfas` · [primary source](https://eec.ky.gov/Environmental-Protection/Water/Pages/PFAS.aspx)
+- **CortenForge model:** `ky_golden_triangle_ohio_pfas` · [primary source](https://eec.ky.gov/Environmental-Protection/Water/Pages/default.aspx)
 
 ### 04. Deploy 100% Free Full-LSLR Statewide & Cure All 3 Remaining Serious Violators (Years 2–8 · Retire All 36,093 Lead/GRR Lines & Fix Hardin (6.0 ppb) & Georgetown (5.0 ppb))
 
@@ -63,7 +63,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Kentucky statutory / board lever:** KY KIA 100% Forgivable BIL LSLR Grants + Recurring Cleaner Water Program + PSC Consolidation Reviews.
 - **Cities anchored:** Elizabethtown (Hardin County WD #2), Georgetown, KY, Louisville (Louisville Water Co.)
 - **Structural seams closed:** 36,093 lead/GRR service lines & Elizabethtown (Hardin Co. WD #2) rising to 6.0 ppb lead; Severe rural water loss across KPSC-regulated districts & $15.3B 20-year backlog
-- **CortenForge model:** `ky_golden_triangle_ohio_pfas` · [primary source](https://kia.ky.gov/Funding/Pages/Cleaner-Water-Program.aspx)
+- **CortenForge model:** `ky_golden_triangle_ohio_pfas` · [primary source](https://kia.ky.gov/)
 
 ### 05. Fund Karst Private-Well Testing, Straight-Pipe Sewer Fixes & 265 L/d AMI Metering (Years 5–10 · Protect 440,663 Karst/Rural Private Wells & Cut 68.1% Impaired Streams)
 

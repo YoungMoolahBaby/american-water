@@ -112,11 +112,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Under-sink Reverse Osmosis (NSF/ANSI 58)** (`pou_reverse_osmosis`)
   - Tradeoffs: Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Lincoln Water System — Water 2.0 Missouri River Second Water Source** (`lincoln_water_2_0_second_source`)
   - Generational drought-resiliency program building a secondary Missouri River supply to supplement Lincoln's single-point Platte River wellfield near Ashland.

@@ -18,7 +18,7 @@ name = "Public Service Commission of Wisconsin (PSC)"
 role = "regulator"
 owns = "Uniquely regulates water rates, service rules, and major capital construction authorizations for both municipal and investor-owned water utilities across Wisconsin."
 cannot_do = "Does not set drinking-water health standards or run municipal water plants, and its rate-case reviews add a separate approval layer for capital upgrades."
-source = "https://psc.wi.gov/Pages/ForUtilities/Water.aspx"
+source = "https://psc.wi.gov/"
 
 [[body]]
 id = "wi_doa"
@@ -146,7 +146,7 @@ mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
 bottleneck = "Local ratepayers and Safe Drinking Water Loan Program (SDWLP) debt carry most of Wisconsin's $23.8B 20-year backlog ($3,985/resident); municipal utilities must obtain PSC approval for rate hikes and major capital authorizations."
-source = "https://dnr.wisconsin.gov/aid/SDWLP.html"
+source = "https://dnr.wisconsin.gov/aid/EIF.html"
 
 # ------------------------------------------------------------- Structural seams
 

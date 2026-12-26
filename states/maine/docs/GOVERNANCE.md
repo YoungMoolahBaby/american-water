@@ -96,7 +96,7 @@ Three accounting rules keep this table honest:
 
 **Maine CDC Drinking Water Program (DHSS)** (`me_cdc_dwp`) — Maine
   - Owns: Holds SDWA primacy over 1,757 active public water systems (360 community systems), enforces Maine's interim 20 ppt Maine-6 PFAS bridge and Chapter 231 EPA PFAS rules, and ranks DWSRF drinking-water projects.
-  - Limit: Cannot enforce SDWA testing or treatment limits on the 660,497 Mainers (46.7% of the state) who drink from private domestic wells. [source](https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/)
+  - Limit: Cannot enforce SDWA testing or treatment limits on the 660,497 Mainers (46.7% of the state) who drink from private domestic wells. [source](https://www.maine.gov/dhhs/mecdc/)
 
 **Maine Department of Environmental Protection (Maine DEP)** (`me_dep`) — Maine
   - Owns: Investigates >1,000 historical municipal sludge/biosolids land-application sites for PFAS under P.L. 2021 c. 478, provides bottled water and home filtration for impacted rural wells, and runs Clean Water SRF wastewater financing.
@@ -152,4 +152,4 @@ Three accounting rules keep this table honest:
 
 **Maine Utility Rates, CDC/MMBB DWSRF & DEP CWSRF Loans** (`me_local_rates_and_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Maine ratepayers and repayable MMBB SRF loans carry most of the state's $6.0B 20-year water and wastewater backlog ($4,241/resident — $1.96B drinking water + $4.00B clean water), while rural private-well PFAS/arsenic remediation relies on dedicated DEP appropriations. [source](https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/pws/dwsrf.shtml)
+  - Bottleneck: Maine ratepayers and repayable MMBB SRF loans carry most of the state's $6.0B 20-year water and wastewater backlog ($4,241/resident — $1.96B drinking water + $4.00B clean water), while rural private-well PFAS/arsenic remediation relies on dedicated DEP appropriations. [source](https://www.maine.gov/dhhs/mecdc/pws/dwsrf.shtml)

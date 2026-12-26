@@ -118,7 +118,7 @@ cost_unit = "per home upfront (+$100–$200/yr)"
 years_low = 0.0
 years_high = 0.1
 tradeoffs = "Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water."
-source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+source = "https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models"
 
 [[fix]]
 id = "pou_nsf53_carbon"
@@ -131,7 +131,7 @@ cost_unit = "per home upfront (+$60–$150/yr)"
 years_low = 0.0
 years_high = 0.1
 tradeoffs = "Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule."
-source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+source = "https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models"
 
 # --------------------------------------------------------- State project anchors
 # Add real capital projects here once matching cities exist in `data/cities/`:

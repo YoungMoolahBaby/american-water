@@ -63,7 +63,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **South Dakota statutory / board lever:** SD BWNR Regionalization Bonus Scoring + SDARWS Circuit Riders + USBR Rural Water Co-Funding.
 - **Cities anchored:** Aberdeen, SD, Brookings, Rapid City
 - **Structural seams closed:** Aberdeen's 7 IESWTR turbidity violations (2022-2026) & 14 health-violating small CWS across 512 utilities; 128,711 South Dakotans (13.8%) on unregulated private wells & rural/tribal safe-water gaps
-- **CortenForge model:** `sd_west_river_black_hills` · [primary source](https://danr.sd.gov/Funding/StateWaterPlan/)
+- **CortenForge model:** `sd_west_river_black_hills` · [primary source](https://danr.sd.gov/Funding/default.aspx)
 
 ### 05. Expand Rural-Water Hookup Subsidies, Free Well Testing & Big Sioux/James Buffers (Years 5–10 · Protect 128,711 Private-Well Residents & Cut 73.7% Impaired Surface Waters)
 

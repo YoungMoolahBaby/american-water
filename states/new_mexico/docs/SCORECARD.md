@@ -77,7 +77,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Treated water lost between the plant and the customer** (`water_loss`)
   - Real physical leaks plus meter error and unbilled consumption.
   - Target: Singapore's audited 7.2% drinking-water distribution loss (Netherlands reaches 6.5%).
-  - New Mexico: New Mexico Office of the State Engineer sets a <=10% unaccounted-for water conservation target for public suppliers, but does not publish a single statewide audited loss percentage; left blank rather than guessed. [source](https://www.ose.nm.gov/WUC/wuc_guides.php)
+  - New Mexico: New Mexico Office of the State Engineer sets a <=10% unaccounted-for water conservation target for public suppliers, but does not publish a single statewide audited loss percentage; left blank rather than guessed. [source](https://www.ose.nm.gov/WUC/index.php)
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)

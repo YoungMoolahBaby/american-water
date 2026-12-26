@@ -78,7 +78,7 @@ Three accounting rules keep this table honest:
 - **What drops through the seam:** DC Water's FY 2025 ACFR Exhibit 18 shows 36,758 MG treated water pumped vs. 24,691 MG billed (32.83% unbilled/non-revenue water, up from 27.6% in FY 2016) across 1,300 miles of aging distribution mains, while the U.S. Army Corps of Engineers' Washington Aqueduct owns and runs Potomac raw-water treatment separately from DC Water's retail distribution grid.
 - **Concrete District of Columbia lever:** Pair DC Water's AWWA M36 digital-twin leak detection and AMI meter-to-cash remediation with unified Washington Aqueduct / DC Water capital governance and Secure the Source backup storage.
 - **Global benchmark contrast:** The Netherlands (6.5% NRW) and Singapore PUB (7.2% distribution loss) integrate treatment and distribution under unified asset accountability.
-- [source](https://www.dcwater.com/fy-2025-acfr)
+- [source](https://www.dcwater.com/about-dc-water/finance)
 
 ## Notes and sources
 

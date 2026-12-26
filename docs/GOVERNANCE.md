@@ -147,7 +147,7 @@ Three accounting rules keep this table honest:
 
 **Minnesota Department of Natural Resources (DNR)** (`dnr`) — Minnesota
   - Owns: Issues groundwater and surface-water appropriation permits (over 10,000 gal/day or 1M gal/yr), tracks municipal water loss and conservation plans, manages lake/stream levels, and co-manages the 3M PFAS settlement.
-  - Limit: Does not enforce drinking-water quality standards or finance municipal water plants; about a third of large utilities still report questionable water-loss figures. [source](https://files.dnr.state.mn.us/waters/watermgmt_section/appropriations/water-loss-2024.pdf)
+  - Limit: Does not enforce drinking-water quality standards or finance municipal water plants; about a third of large utilities still report questionable water-loss figures. [source](https://files.dnr.state.mn.us/waters/watermgmt_section/water_conservation/statewide-report.pdf)
 
 **Minnesota Department of Agriculture (MDA)** (`mda`) — Minnesota
   - Owns: Regulates agricultural fertilizers and pesticides, implements the Groundwater Protection Rule for nitrogen fertilizer, and runs voluntary private-well nitrate testing in agricultural townships.

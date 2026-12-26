@@ -109,11 +109,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Under-sink Reverse Osmosis (NSF/ANSI 58)** (`pou_reverse_osmosis`)
   - Tradeoffs: Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Veolia Water Delaware — Stanton WTP Granular Activated Carbon PFAS Plant** (`veolia_stanton_pfas_gac`)
   - Operating $35M GAC PFAS removal facility at the Stanton WTP filtering Red Clay and White Clay Creek surface water for >100,000 New Castle County residents.

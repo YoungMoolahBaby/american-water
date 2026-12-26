@@ -152,4 +152,4 @@ Three accounting rules keep this table honest:
 
 **Oklahoma Utility Rates & OWRB/ODEQ DWSRF/CWSRF Loans** (`ok_local_rates_and_owrb_odeq_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers and repayable OWRB/ODEQ SRF loans carry most of Oklahoma's $13.1B 20-year water and wastewater backlog ($9.71B drinking water + $3.44B clean water), while 101 small CWS breach federal health standards. [source](https://oklahoma.gov/owrb/financing/dwsrf.html)
+  - Bottleneck: Local ratepayers and repayable OWRB/ODEQ SRF loans carry most of Oklahoma's $13.1B 20-year water and wastewater backlog ($9.71B drinking water + $3.44B clean water), while 101 small CWS breach federal health standards. [source](https://oklahoma.gov/owrb/financing.html)

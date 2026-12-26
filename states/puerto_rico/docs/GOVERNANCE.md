@@ -84,7 +84,7 @@ Three accounting rules keep this table honest:
 
 **Puerto Rico Department of Health (Departamento de Salud — Safe Drinking Water Program)** (`pr_doh`) — Puerto Rico
   - Owns: Holds SDWA primacy over 464 active public water systems (404 community water systems: 196 PRASA networks plus 208 rural non-PRASA systems) and administers Puerto Rico's Drinking Water SRF.
-  - Limit: Lacks staffing and capital authority to directly rebuild 208 chronically non-compliant rural non-PRASA mountain systems or repair Puerto Rico's electrical grid. [source](https://www.salud.gov.pr)
+  - Limit: Lacks staffing and capital authority to directly rebuild 208 chronically non-compliant rural non-PRASA mountain systems or repair Puerto Rico's electrical grid. [source](https://www.salud.pr.gov/)
 
 **U.S. EPA Region 2 (Federal Enforcement & PRASA Consent Decree)** (`pr_epa_r2`) — Puerto Rico
   - Owns: Enforces the federal Clean Water Act and Safe Drinking Water Act consent decrees over PRASA, oversees federal IIJA/FEMA drinking-water investments, and runs direct technical assistance for non-PRASA communities.

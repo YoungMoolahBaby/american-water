@@ -106,11 +106,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Under-sink Reverse Osmosis (NSF/ANSI 58)** (`pou_reverse_osmosis`)
   - Tradeoffs: Immediate household protection against PFAS and lead, though unaffordable for lower-income households without subsidy.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for PFAS (San Juan, Ponce, Aguadilla, Caguas) and lead when cartridges are replaced on schedule; does not replace boil-water disinfection during turbidity outages.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **PRASA — Federally Funded Drinking Water & System Recovery Portfolio (FEMA FAAST)** (`prasa_fema_faast_recovery`)
   - PRASA's ~$1.4B active federally supported recovery portfolio (within a broader ~$6B 10-year CIP, including $66.9M FEMA obligations for the Rio Blanco and Maricao WTPs) rehabilitating filtration plants, intakes, and distribution resilience island-wide.

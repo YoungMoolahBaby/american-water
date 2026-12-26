@@ -63,7 +63,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Mississippi statutory / board lever:** Mississippi Water & Sewer Consolidation Grant Program + MPSC Distressed Association Receivership.
 - **Cities anchored:** Jackson (JXN Water), Gulfport, Southaven
 - **Structural seams closed:** Jackson federal receivership (JXN Water) & 23 health-violating CWS expose chronic under-investment
-- **CortenForge model:** `ms_delta_gulf_oxford_pfas` · [primary source](https://www.dfa.ms.gov/mcwi)
+- **CortenForge model:** `ms_delta_gulf_oxford_pfas` · [primary source](https://www.mdeq.ms.gov/water/)
 
 ### 05. Mandate AWWA M36 Leak Audits, Universal AMI Metering & Free Rural Well Testing (Years 5–10 · Cut 372 L/d Home Use, Fix Severe Pipe Leaks & Protect 434,766 Private Wells)
 

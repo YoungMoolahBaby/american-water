@@ -103,11 +103,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Under-sink Reverse Osmosis (NSF/ANSI 58)** (`pou_reverse_osmosis`)
   - Tradeoffs: Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Bennington — Saint-Gobain PFOA Municipal Water Main Extensions (West & East)** (`bennington_saint_gobain_pfoa_lines`)
   - Two-phase municipal water main expansion ($20M 2017 west-side + $20M–$25M 2019 east-side) connecting ~470 homes and businesses with PFOA-contaminated private wells to municipal water.
@@ -115,4 +115,4 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **City of Burlington — Drinking Water Plant & Distribution Modernization Bond** (`burlington_drinking_water_bond`)
   - $20M dedicated drinking-water bond modernizing Lake Champlain treatment and aging distribution mains alongside $152M+ wastewater plant/CSO upgrades.
-  - Funding: Burlington municipal drinking-water bond ($20M within $225M water/wastewater bond package) & VT DWSRF. [source](https://www.burlingtonvt.gov/DPW/Water)
+  - Funding: Burlington municipal drinking-water bond ($20M within $225M water/wastewater bond package) & VT DWSRF. [source](https://www.burlingtonvt.gov/Water)

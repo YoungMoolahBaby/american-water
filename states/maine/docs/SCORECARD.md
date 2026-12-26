@@ -101,7 +101,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **State and regional bodies that share responsibility for water** (`state_agencies`)
   - Count distinct state agencies and regional authorities splitting water quality, allocation, and financing.
   - Target: Singapore's PUB runs the full water loop under one statutory agency.
-  - Maine: 4, confidence high. Four state bodies split Maine water: Maine CDC Drinking Water Program (SDWA primacy, Chapter 231 PFAS rules, and DWSRF ranking), Maine DEP (biosolids/sludge PFAS investigations, Clean Water Act permits, and CWSRF), the Maine Public Utilities Commission (water district and IOU rates), and the Maine Municipal Bond Bank (SRF loan issuance). [source](https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/)
+  - Maine: 4, confidence high. Four state bodies split Maine water: Maine CDC Drinking Water Program (SDWA primacy, Chapter 231 PFAS rules, and DWSRF ranking), Maine DEP (biosolids/sludge PFAS investigations, Clean Water Act permits, and CWSRF), the Maine Public Utilities Commission (water district and IOU rates), and the Maine Municipal Bond Bank (SRF loan issuance). [source](https://www.maine.gov/dhhs/mecdc/)
   - Israel: 1, confidence medium. Single Israel Water Authority since 2007. [source](https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf)
   - Singapore: 1, confidence high. PUB runs catchments, treatment, taps, sewers, recycling, and desalination. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 

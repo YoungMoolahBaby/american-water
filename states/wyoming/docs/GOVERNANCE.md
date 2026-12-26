@@ -57,7 +57,7 @@ Three accounting rules keep this table honest:
 - **What drops through the seam:** EPA Region 8 enforces tap compliance from Denver while WDEQ reviews plant designs and OSLI/WWDC control funding — leaving 20 of 327 active CWS (6.1%, 7 EPA Serious Violators) with 3-year health violations, Cheyenne at 15 ppb 90th-pct lead, and Riverton at 37 ppt PFHxS.
 - **Concrete Wyoming lever:** Create a unified state drinking-water enforcement and funding desk (or formal EPA Region 8–WDEQ–OSLI joint priority trigger) linking compliance failures automatically to WWDC/DWSRF grant-loan packages.
 - **Global benchmark contrast:** Israel and Singapore unify water quality enforcement, allocation, and capital planning under a single authority.
-- [source](https://www.epa.gov/region8-waterops/wyoming-drinking-water-program)
+- [source](https://www.epa.gov/region8-waterops)
 
 ### 667 L/day arid home water use (4.7x Singapore) strains snowpack and interstate compacts
 
@@ -95,7 +95,7 @@ Three accounting rules keep this table honest:
 
 **U.S. EPA Region 8 — Wyoming Drinking Water Program (Direct Federal Primacy)** (`epa_region8_wy`) — Wyoming
   - Owns: Directly enforces the federal Safe Drinking Water Act across all 327 active Wyoming community systems (Wyoming is the only U.S. state that never assumed SDWA primacy) — conducting sanitary surveys, monitoring compliance, and enforcement.
-  - Limit: Operates out of Denver with limited local field presence across rural Wyoming, cannot regulate 119,066 private domestic well residents, and does not allocate state water rights or capital grants. [source](https://www.epa.gov/region8-waterops/wyoming-drinking-water-program)
+  - Limit: Operates out of Denver with limited local field presence across rural Wyoming, cannot regulate 119,066 private domestic well residents, and does not allocate state water rights or capital grants. [source](https://www.epa.gov/region8-waterops)
 
 **Wyoming Department of Environmental Quality (WDEQ — Water Quality Division)** (`wy_deq`) — Wyoming
   - Owns: Reviews drinking-water construction plans and specifications, certifies water operators, runs wellhead/source-water protection and Clean Water Act permitting, and provides technical oversight for DWSRF/CWSRF.

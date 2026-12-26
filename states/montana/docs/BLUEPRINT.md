@@ -63,7 +63,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Montana statutory / board lever:** Federal-State Regional Water Authority Co-Funding + MT DEQ Consolidation Priority Scoring + Rural Circuit Riders.
 - **Cities anchored:** Great Falls, Billings, Missoula
 - **Structural seams closed:** 816 tiny community water systems (24 health violators; 8 Serious Violators) struggle with natural arsenic & scale
-- **CortenForge model:** `mt_western_hiline_lead_pfas` · [primary source](https://dnrc.mt.gov/Water-Resources/grants-and-loans/)
+- **CortenForge model:** `mt_western_hiline_lead_pfas` · [primary source](https://dnrc.mt.gov/Conservation/Grant-and-Loan-Programs/)
 
 ### 05. Fund Free Private-Well Arsenic/Nitrate Testing & Headwaters Mining/Ag Remediation (Years 5–10 · Protect 304,630 Private Wells (26.6%) & Cut 81.8% Surface Impairments)
 

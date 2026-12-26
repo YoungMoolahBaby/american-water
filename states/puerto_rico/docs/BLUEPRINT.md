@@ -39,7 +39,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Puerto Rico statutory / board lever:** EPA Region 2 / PRDOH Non-PRASA Action Plan + HUD CDBG-DR Solar Water Microgrids + USDA RUS Grants.
 - **Cities anchored:** Aguadilla (PRASA), Mayaguez (PRASA), Ponce (PRASA Ponce Urbano)
 - **Structural seams closed:** #1 worst SDWA health-violation rate in U.S. (59.2% of CWS): 201/208 non-PRASA systems & 58 San Juan IESWTR failures
-- **CortenForge model:** `pr_non_prasa_mountain_hubs` · [primary source](https://www.epa.gov/pr/non-prasa-drinking-water-systems-puerto-rico)
+- **CortenForge model:** `pr_non_prasa_mountain_hubs` · [primary source](https://www.epa.gov/pr)
 
 ### 03. Fast-Track Island-Wide GAC/IX Procurement & DoD/Industrial AFFF Cost Recovery (Years 2–5 · Close 60.6% Tested PFAS Exceedance Rate Across 28 PRASA Plants (1.83M Pop))
 

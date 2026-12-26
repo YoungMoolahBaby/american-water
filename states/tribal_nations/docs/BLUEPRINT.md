@@ -39,7 +39,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Tribal Nations (Indian Country) statutory / board lever:** Permanent Federal Tribal Water O&M Trust Fund + EPA Tribal DWSRF Set-Aside (>=2% Full Grant) + IHS Operator Pay.
 - **Cities anchored:** Warm Springs Reservation — Warm Springs WTP (OR), Standing Rock Sioux Tribe — Standing Rock RWS (ND/SD), Wind River Reservation — Fort Washakie (WY), Mashantucket Pequot Tribal Nation (CT)
 - **Structural seams closed:** 16.4% of Tribal CWS (123/748) fail health rules & 86 Serious Violators — Hopi arsenic, Pala nitrate, Warm Springs lead; 51,854 Tribal residents across 6 UCMR 5 systems exceed 2024 EPA PFAS MCLs (up to 9.3 ppt PFOA)
-- **CortenForge model:** `tribal_plains_nw_om_hubs` · [primary source](https://www.epa.gov/tribal/tribal-drinking-water-program)
+- **CortenForge model:** `tribal_plains_nw_om_hubs` · [primary source](https://www.epa.gov/tribalwater)
 
 ### 03. Establish Inter-Tribal Circuit-Rider Hubs & Expand Tribal SDWA Primacy Funding (Years 2–7 · End 16.4% Tribal CWS Violation Rate (123 Failing Systems / 86 Serious Violators))
 

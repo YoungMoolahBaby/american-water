@@ -130,11 +130,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 **Under-sink Reverse Osmosis (NSF/ANSI 58)** (`pou_reverse_osmosis`)
   - Tradeoffs: Critical interim drinking/cooking protection for arsenic (Hopi), nitrate (Pala), and lead (Warm Springs), but requires Tribal/IHS-funded cartridge swaps and does not help unpiped homes.
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead, PFOA, and TTHMs, but does NOT remove arsenic or nitrate (requiring RO or anion exchange).
-  - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+  - [source](https://www.epa.gov/sdwa/drinking-water-treatment-technology-unit-cost-models)
 
 **Navajo-Gallup Water Supply Project (Bureau of Reclamation / NTUA)** (`navajo_gallup_water_supply`)
   - 300-mile regional surface-water pipeline delivering San Juan River water to ~250,000 future residents across 43 Navajo chapters, Jicarilla Apache Nation, and Gallup, NM.

@@ -51,7 +51,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**19/19 checks passin
 - **New Jersey statutory / board lever:** NJ 2021 Lead Service Line Replacement Law (P.L. 2021, c.183) + NJ Water Bank / BIL 49% principal forgiveness + NJBPU IOU DSIC LSLR riders.
 - **Cities anchored:** Newark, Hackensack / Bergen (Veolia NJ), Trenton (Trenton Water Works)
 - **Structural seams closed:** 206,711 projected lead/GRR lines under NJ's 2031 deadline (6 years ahead of EPA)
-- **CortenForge model:** `nj_trenton_mercer` · [primary source](https://www.nj.gov/dep/watersupply/dws-lead.html)
+- **CortenForge model:** `nj_trenton_mercer` · [primary source](https://www.nj.gov/dep/watersupply/dwc-lead.html)
 
 ### 04. Deploy Raritan/Central NJ GAC Ahead of 2029 & Enforce NJDOT Watershed Road-Salt Reductions (Years 2–6 · Central NJ PFAS & Winter Road-Salt Control)
 

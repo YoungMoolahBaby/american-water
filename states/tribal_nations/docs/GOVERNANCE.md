@@ -86,19 +86,19 @@ Three accounting rules keep this table honest:
 
 **U.S. EPA Regions 1–10 (Direct Tribal SDWA Primacy & Drinking Water Grants)** (`tribal_epa_regions`) — Tribal Nations (Indian Country)
   - Owns: Directly enforces the Safe Drinking Water Act over 599 of 748 active Tribal Community Water Systems (908 total PWS across Regions 1-10) and distributes the federal Tribal DWSRF set-aside (DWIG-TSA).
-  - Limit: Cannot directly fund ongoing local utility operations and maintenance (O&M) or adjudicate Tribal water-rights settlements. [source](https://www.epa.gov/tribal/drinking-water-grants-tribes)
+  - Limit: Cannot directly fund ongoing local utility operations and maintenance (O&M) or adjudicate Tribal water-rights settlements. [source](https://www.epa.gov/tribalwater)
 
 **Navajo Nation EPA (Sole Tribe with SDWA Primacy)** (`tribal_nnepa`) — Tribal Nations (Indian Country)
   - Owns: Holds Treatment-in-the-Same-Manner-as-a-State (TAS) SDWA primacy over 149 active CWS (170 PWS, 162,158 residents) across Arizona, New Mexico, and Utah — the only Tribe in the U.S. with PWSS primacy.
-  - Limit: Cannot alone finance the $668M drinking-water backlog or connect thousands of remote off-grid Navajo homes without IHS and Congressional water-settlement funding. [source](https://www.epa.gov/tribal/drinking-water-grants-tribes)
+  - Limit: Cannot alone finance the $668M drinking-water backlog or connect thousands of remote off-grid Navajo homes without IHS and Congressional water-settlement funding. [source](https://www.epa.gov/tribalwater)
 
 **Indian Health Service (IHS) — Sanitation Facilities Construction (SFC)** (`tribal_ihs`) — Tribal Nations (Indian Country)
   - Owns: Maintains the national Sanitation Deficiency System (SDS) inventory and designs/builds piped water, wells, and septic/sewer infrastructure for American Indian and Alaska Native homes (receiving $3.5B in IIJA one-time funding).
-  - Limit: Statutorily barred from funding ongoing operations, operator salaries, or chemical/media replacement once pipes and plants are handed over to Tribal utilities. [source](https://www.ihs.gov/newsroom/reports-to-congress/)
+  - Limit: Statutorily barred from funding ongoing operations, operator salaries, or chemical/media replacement once pipes and plants are handed over to Tribal utilities. [source](https://www.ihs.gov/dsfc/)
 
 **BIA / BIE, Bureau of Reclamation & USDA Rural Development** (`tribal_bia_usda`) — Tribal Nations (Indian Country)
   - Owns: Manage federal water-rights trust responsibilities, major regional settlement pipelines (e.g., Navajo-Gallup), BIE boarding-school water systems, and rural Tribal utility loans/grants.
-  - Limit: Fragmented eligibility rules, multi-agency application cycles, and missing O&M funding create multi-year project delays across small reservations. [source](https://www.epa.gov/tribal/drinking-water-grants-tribes)
+  - Limit: Fragmented eligibility rules, multi-agency application cycles, and missing O&M funding create multi-year project delays across small reservations. [source](https://www.epa.gov/tribalwater)
 
 **Tribal Water Authorities & Utility Boards (748 Community Systems across 574 Tribes)** (`local_utilities`) — Tribal Nations (Indian Country)
   - Owns: Tribal utilities such as Navajo Tribal Utility Authority (NTUA), Warm Springs, Standing Rock RWS, Hopi, Pala, Mashantucket Pequot, and hundreds of village boards operate water plants and vast rural distribution grids.
@@ -142,4 +142,4 @@ Three accounting rules keep this table honest:
 
 **Tribal Utility Rates, EPA DWIG-TSA & IHS Sanitation Facilities Construction (O&M Unfunded)** (`tribal_ihs_epa_grants_and_rates`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: EPA 7th DWINSA documents $4.07B in 20-year Tribal & Alaska Native Village drinking-water needs (plus billions more in IHS wastewater/unpiped-home sanitation needs excluded from CWNS), while IHS and EPA capital grants largely exclude ongoing operator salaries and treatment-media O&M. [source](https://www.epa.gov/tribal/drinking-water-grants-tribes)
+  - Bottleneck: EPA 7th DWINSA documents $4.07B in 20-year Tribal & Alaska Native Village drinking-water needs (plus billions more in IHS wastewater/unpiped-home sanitation needs excluded from CWNS), while IHS and EPA capital grants largely exclude ongoing operator salaries and treatment-media O&M. [source](https://www.epa.gov/tribalwater)

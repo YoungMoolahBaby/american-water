@@ -135,8 +135,8 @@ Three accounting rules keep this table honest:
 
 **Federal IIJA Lead Service Line Replacement Allotment (Michigan)** (`iija_lslr_michigan`)
   - pipes & plants · grant / settlement · one-time / finite pot · $143.5M total (Recent single-year federal IIJA LSLR allotment cycle (excludes other FY2022–2026 cycles))
-  - Bottleneck: Replacing ~294,000 lead and galvanized service lines at ~$10,000–$15,000/line requires roughly $3B–$4.4B — far exceeding temporary federal IIJA allotments. [source](https://www.epa.gov/ground-water-and-drinking-water/seventh-drinking-water-infrastructure-needs-survey-and-assessment)
+  - Bottleneck: Replacing ~294,000 lead and galvanized service lines at ~$10,000–$15,000/line requires roughly $3B–$4.4B — far exceeding temporary federal IIJA allotments. [source](https://www.epa.gov/dwsrf/epas-7th-drinking-water-infrastructure-needs-survey-and-assessment)
 
 **Michigan Local Water Rates, Municipal Bonds & EGLE SRF Loans** (`local_utility_rates`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Against $31.3B in 20-year EPA-surveyed infrastructure need (~$1.57B/yr), local water bills and repayable EGLE SRF loans carry most capital costs beyond federal FY 2026 EPA base capitalization ($39.79M/yr) and expiring IIJA allotments—driving severe affordability stress in older cities. [source](https://www.michigan.gov/egle/about/organization/finance/state-revolving-fund)
+  - Bottleneck: Against $31.3B in 20-year EPA-surveyed infrastructure need (~$1.57B/yr), local water bills and repayable EGLE SRF loans carry most capital costs beyond federal FY 2026 EPA base capitalization ($39.79M/yr) and expiring IIJA allotments—driving severe affordability stress in older cities. [source](https://www.michigan.gov/egle/about/organization/finance)

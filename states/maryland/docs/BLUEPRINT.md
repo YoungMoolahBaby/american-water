@@ -50,7 +50,7 @@ Across **1 verified Goodhart-gated CortenForge model(s)** (**9/9 checks passing*
 - **Maryland statutory / board lever:** MWIFA 100% Forgivable BIL LSLR Grants + Mandatory AWWA M36 Audits + WSSC/Baltimore Affordability Caps.
 - **Cities anchored:** Baltimore, Howard County (Columbia / Ellicott City), Suburban DC (WSSC Water)
 - **Structural seams closed:** Baltimore's 2022 E. coli MCL & two consecutive 2026 TTHM MCL violations expose aging metro mains; $25.3B 20-year backlog ($4,038/person) contrasts WSSC's regional scale with fragmented small utilities
-- **CortenForge model:** `md_central_baltimore_wssc_grid` · [primary source](https://mde.maryland.gov/programs/water/WaterInfrastructureFinancing/)
+- **CortenForge model:** `md_central_baltimore_wssc_grid` · [primary source](https://mde.maryland.gov/programs/water/WQFA/Pages/index.aspx)
 
 ### 04. Mandate Point-of-Sale Well Testing & Free POU RO for Rural Nitrate, Radium & PFAS (Years 2–8 · Protect 1,423,948 Unregulated Private-Well Marylanders (22.7% of State))
 

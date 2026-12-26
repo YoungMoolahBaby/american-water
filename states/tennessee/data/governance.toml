@@ -18,7 +18,7 @@ name = "Tennessee Board of Utility Regulation (TBUR — Comptroller of the Treas
 role = "regulator"
 owns = "Monitors financial solvency, water-loss audits, and forced/voluntary mergers for distressed municipal water systems and Tennessee utility districts."
 cannot_do = "Does not hold SDWA health enforcement primacy (TDEC does) or directly operate treatment plants."
-source = "https://comptroller.tn.gov/boards/tennessee-board-of-utility-regulation.html"
+source = "https://comptroller.tn.gov/"
 
 [[body]]
 id = "tn_tpuc"
@@ -155,7 +155,7 @@ mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
 bottleneck = "Local ratepayers and repayable TDEC SRF loans carry most of Tennessee's $15.4B 20-year water and wastewater backlog ($11.53B drinking water + $3.85B clean water), including PFAS filtration across 37 utilities and 81,796 lead/GRR pipes."
-source = "https://www.tn.gov/environment/program-areas/wr-water-resources/water-quality/srf-state-revolving-fund.html"
+source = "https://www.tn.gov/environment/program-areas/wr-water-resources.html"
 
 # ------------------------------------------------------------- Structural seams
 
@@ -196,7 +196,7 @@ cities = ["nashville", "knoxville", "chattanooga"]
 what_drops = "Tennessee splits water service across 454 municipal systems, county utility districts, and private companies (1,999 total PWS) with 12 EPA Serious Violators, 307 L/day household use, and recurring rural leak/water-loss distress monitored by TBUR."
 state_lever = "Pair TBUR's statutory merger authority with TDEC SRF grant incentives to consolidate distressed rural utility districts into regional hubs and enforce sub-10% water-loss ceilings."
 benchmark_contrast = "Denmark uses a >10% water-loss penalty tax to keep leaks at 6.9% and home use at 97 L/day, while the Netherlands consolidated >200 utilities into 10 regional companies."
-source = "https://comptroller.tn.gov/boards/tennessee-board-of-utility-regulation.html"
+source = "https://comptroller.tn.gov/"
 
 [[seam]]
 id = "tn_594k_private_wells_and_memphis_aquifer_protection"

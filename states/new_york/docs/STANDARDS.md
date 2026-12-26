@@ -247,5 +247,5 @@ Serving 270k suburban Rockland County residents with 3.0 ppb tap lead, Veolia Wa
 
 **1,4-Dioxane (NY State MCL)** (`dioxane_14`)
   - New York enforces the nation's first and only binding drinking-water MCL for 1,4-dioxane (1.0 ppb, effective Aug 2020; EPA has no federal MCL), targeting widespread Long Island industrial-solvent plumes against EPA's 0.35 ppb 1-in-10^6 cancer reference.
-  - Legal (NYSDOH MCL (eff. Aug 2020)): 1 ppb. [source](https://www.health.ny.gov/environmental/water/drinking/14dioxane/)
+  - Legal (NYSDOH MCL (eff. Aug 2020)): 1 ppb. [source](https://www.health.ny.gov/environmental/water/drinking/)
   - Health (EPA 10^-6 cancer risk reference): 0.35 ppb. [source](https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/risk-evaluation-14-dioxane)
