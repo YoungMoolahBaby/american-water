@@ -68,30 +68,33 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
     and Southwest Tribal water-hauling/GFO/IX, plus 68 domain-dispatched
     archetype corridors).
   - `models/explorer_wasm`: compiles all **107 L4 models & 992 Goodhart Gate
-    checks** plus county-level parametric screening (`eval_county_screening`)
-    into one standalone zero-host-import WebAssembly binary
-    (`site/explorer.wasm`, ~569 KB / ~172 KB gzipped) powering the interactive
+    checks** plus 10-check county-level parametric screening
+    (`eval_county_screening_v3`) into one standalone zero-host-import
+    WebAssembly binary (`site/explorer.wasm`, ~676 KB) powering the interactive
     **Live Sandbox** tab on all 53 jurisdiction pages and **All Counties**
-    screening across all 3,221 counties (`<1 ms` per slider change, zero
-    Rust↔JS drift).
+    screening across all 3,221 counties & 10 Tribal regions (`<1 ms` per slider
+    change, zero Rust↔JS drift).
 - `data/counties.toml` + `states/<id>/data/counties.toml` + `data/zips.tsv` +
   `src/counties.rs`: all-county, Tribal-region, ZIP-code & all-active-CWS
   granularity layer covering **3,221 U.S. counties, parishes, boroughs,
   independent cities, and PR municipios plus 10 Tribal primacy regions**,
   **49,213 active community water systems** (99.996% mapped, with SDWIS
   violation causes, **2,357** still-open/unresolved health-violation CWS &
-  **2,186** measured MCL exceedance peaks, full UCMR 5 (**1,687** regulated
-  PFAS > MCL, **3,166** unregulated short-chain PFAS & **3,409** Lithium
-  >= 10 ppb EPA HRL), **11,104** permanent wholesale buyers / **4,594**
-  regional hubs, **4,958** untreated-GW sources, and **8,813** latest-survey
-  inspector Significant Deficiencies), **34,877 5-digit ZIP codes** (Census 2020 ZCTAs + EPA SDWIS + Tribal overlays), **42.45M
-  unregulated private-well residents** (USGS 2015 `DOI: 10.5066/F7TB15V5`), and
-  **3,221/3,221 county Median Household Income & poverty rates** (2024 Census
-  SAIPE + 2024 ACS 5-Year; **1,136 DWSRF Disadvantaged Community counties + 10
-  Tribal regions** driving real `0.35% MHI` affordability caps inside
-  `site/explorer.wasm`), emitted to `site/counties_index.json`,
-  `site/zips_index.json`, and lazy-loaded per-jurisdiction
-  `site/<id>/counties.json` files (53/53).
+  **2,186** measured MCL exceedance peaks, **12,304** formal EPA LSL notices,
+  **4,009** Formal EPA/State Enforcement Orders & **1,296** Tier-1 Acute 24-hr
+  notices, full UCMR 5 (**1,687** regulated PFAS > MCL, **3,166** unregulated
+  short-chain PFAS & **3,409** Lithium >= 10 ppb EPA HRL), **11,104** permanent
+  wholesale buyers / **4,594** regional hubs, **4,958** untreated-GW sources,
+  and **8,813** latest-survey inspector Significant Deficiencies), **34,877
+  5-digit ZIP codes** (Census 2020 ZCTAs + EPA SDWIS + Tribal overlays),
+  **42.45M unregulated private-well residents** (USGS 2015
+  `DOI: 10.5066/F7TB15V5`), and **3,221/3,221 county Median Household Income &
+  poverty rates** (2024 Census SAIPE + 2024 ACS 5-Year; **1,136 DWSRF
+  Disadvantaged Community counties + 10 Tribal regions** driving real `0.35%
+  MHI` affordability caps inside `site/explorer.wasm`), plus one-click
+  RFC-4180 CSV exports & Print-to-PDF board briefings, emitted to
+  `site/counties_index.json`, `site/zips_index.json`, and lazy-loaded
+  per-jurisdiction `site/<id>/counties.json` files (53/53).
 - `data/governance.toml` maps agencies vs. global benchmarks, separates grants
   from repayable loans and watershed funds, and ties structural seams to real
   cities and policy levers.
@@ -116,9 +119,10 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 - `cargo run -- init <dir> --id <id> --name "<Name>" [--climate arid|water_rich|mixed]`
   bootstraps a new jurisdiction pack pre-populated with federal standards,
   global benchmarks, fixes, and governance peers.
-- `cargo test --workspace` runs all **163 workspace tests** (39 root + 93
-  corridor_engine + 8 interconnect + 5 east_metro + 5 northeast_metro + 5
-  joint_powers + 5 st_paul_upgrade + 3 explorer_wasm).
+- `cargo test --workspace` runs all **167 workspace tests** (41 root including
+  pure-Rust 55-JSON RFC-8259 + JS/WASM ABI runtime contract gate & 277-city
+  SDWIS/UCMR 5 cross-check + 93 corridor_engine + 8 interconnect + 5 east_metro
+  + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 5 explorer_wasm).
 
 To change any figure, edit the TOML file and run `report` and `site`. Never
 edit `docs/*.md` or `site/*` by hand.

@@ -2928,3 +2928,57 @@ fn runtime_contract_gate_validates_all_55_json_files_and_js_wasm_abi() {
         "expected >=12 WASM call sites verified in site/app.js, checked {call_checks}"
     );
 }
+
+#[test]
+fn all_277_flagship_cities_align_with_counties_sdwis_and_ucmr5() {
+    let ws = NationalWorkspace::load(repo_root()).unwrap();
+    let mut cws_by_pwsid = std::collections::HashMap::new();
+    for pack in std::iter::once(&ws.primary).chain(ws.children.iter()) {
+        if let Some(cty) = pack.extra.as_ref().and_then(|e| e.counties.as_ref()) {
+            for u in &cty.utility {
+                cws_by_pwsid.insert(u.pwsid.as_str(), u);
+            }
+        }
+    }
+    let mut checked = 0usize;
+    for pack in std::iter::once(&ws.primary).chain(ws.children.iter()) {
+        let Some(ex) = pack.extra.as_ref() else { continue };
+        for city in &ex.cities {
+            checked += 1;
+            let u = cws_by_pwsid.get(city.pwsid.as_str()).unwrap_or_else(|| {
+                panic!(
+                    "flagship city {}/{} PWSID '{}' not found in counties.toml",
+                    pack.profile.id, city.id, city.pwsid
+                )
+            });
+            if u.health_vio_3yr > 0 {
+                assert!(
+                    !city.violation.is_empty(),
+                    "flagship city {}/{} ({}) has {} 3-yr SDWIS health violations in counties.toml but no [[violation]] entries",
+                    pack.profile.id,
+                    city.id,
+                    city.pwsid,
+                    u.health_vio_3yr
+                );
+            }
+            if u.pfas_exceeds_epa {
+                let has_pfas_val = city.reading.iter().any(|r| {
+                    matches!(
+                        r.standard.as_str(),
+                        "pfoa" | "pfos" | "pfhxs" | "pfna" | "hfpo_da" | "pfas" | "pfas_sum4"
+                    ) && r.value.is_some()
+                });
+                assert!(
+                    has_pfas_val,
+                    "flagship city {}/{} ({}) exceeds EPA PFAS MCL ({:?} {:?} ppt in counties.toml) but has no PFAS value in city.toml",
+                    pack.profile.id,
+                    city.id,
+                    city.pwsid,
+                    u.pfas_peak_ppt,
+                    u.pfas_peak_name
+                );
+            }
+        }
+    }
+    assert_eq!(checked, 277, "expected all 277 flagship utilities checked");
+}

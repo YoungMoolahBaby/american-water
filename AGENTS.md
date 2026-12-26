@@ -81,12 +81,14 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
   `docs/GOVERNANCE.md`, `docs/BLUEPRINT.md`, `states/*/docs/*.md`, and
   `site/{index.html,states.html,style.css,app.js,<state>/index.html}`: written
   by the program. Never edit by hand.
-- `tests/scorecard.rs`: 39 root tests (163 workspace tests total across all
-  CortenForge models + `models/corridor_engine` + WASM + 53-jurisdiction
-  directory, U.S. tile map, National L4 Rollup, 277-utility explorer,
-  3,221-county / 10-Tribal-region / 49,213-CWS index & per-jurisdiction JSON, 52/52 ATTAINS + 53/53 FY26
-  SRF + 53/53 project-anchor + 100% UCMR 5 PFAS + structured SDWIS
-  health-violation validation, and workspace cross-validation).
+- `tests/scorecard.rs`: 41 root tests (**167 workspace tests** total across all
+  CortenForge models + `models/corridor_engine` + WASM ABI/corridor checks +
+  pure-Rust 55-JSON RFC-8259 & `app.js` runtime contract gate + 277-city
+  SDWIS/UCMR 5 cross-check + 53-jurisdiction directory, U.S. tile map, National
+  L4 Rollup, 3,221-county / 10-Tribal-region / 34,877-ZIP / 49,213-CWS index &
+  per-jurisdiction JSON, 52/52 ATTAINS + 53/53 FY26 SRF + 53/53 project-anchor
+  + 100% UCMR 5 PFAS/Lithium + structured SDWIS health-violation validation,
+  and workspace cross-validation).
 - `.cargo/config.toml` is gitignored and sends build output to
   `D:/cargo-target/american-water` (C: is nearly full). Keep it that way.
 
@@ -184,11 +186,11 @@ Global benchmarks tracked: Israel, Singapore, Netherlands, Denmark.
 
 ## Status
 
-All 50 U.S. states, D.C., Puerto Rico, and the Indian Country / Tribal Nations Federal Overlay (**53/53 = 100% L4 Engineering Blueprints nationwide**, 277 utilities / 103.8M residents, 72 regional hubs) plus the shared `models/corridor_engine` CortenForge crate (4 physical archetypes, 72 corridors), National L4 Rollup on `site/index.html`, structured SDWIS health-violation schema, and workspace cross-validator are complete and verified (**162/162 workspace tests passing**, **107 CortenForge models**, **992/992 Goodhart Gate checks**, zero clippy warnings):
+All 50 U.S. states, D.C., Puerto Rico, and the Indian Country / Tribal Nations Federal Overlay (**53/53 = 100% L4 Engineering Blueprints nationwide**, 277 utilities / 103.8M residents, 72 regional hubs) plus the shared `models/corridor_engine` CortenForge crate (102 non-MN corridors across bespoke, coupled, and 4 domain-dispatched archetypes), National L4 Rollup on `site/index.html`, structured SDWIS health-violation schema, pure-Rust JS/JSON/WASM ABI runtime contract gate, and workspace cross-validator are complete and verified (**167/167 workspace tests passing**, **107 CortenForge models**, **992/992 Goodhart Gate checks**, zero clippy warnings):
 1. Statewide scorecard vs. Israel, Singapore, Netherlands, Denmark (`docs/SCORECARD.md`)
 2. Legal-bar vs. health-bar standards, St. Paul vs. global best-in-class, St. Paul (SPRWS) Goodhart-gated global-best-in-class upgrade model (`models/st_paul_upgrade` -> `data/st_paul_upgrade_model.toml`, View 2 of `site/index.html`), & 16-city Twin Cities tap checks (~1.46M people) (`docs/STANDARDS.md`)
 3. Fixes, tradeoffs, and 20 real Minnesota project cost anchors (`docs/FIXES.md`)
 4. All 4 Twin Cities regionalization vs. standalone corridors modeled in CortenForge with independent Goodhart gates and inline SVG visuals: South St. Paul <-> SPRWS (`models/interconnect`), East Metro 3M 5-city backbone (`models/east_metro`), Northeast Metro / White Bear Lake aquifer recovery (`models/northeast_metro`), and Non-Settlement hybrid RO/GAC brine minimization & joint powers (`models/joint_powers`) (`docs/REGIONAL.md`, View 3 of `site/index.html`)
 5. Governance, honest funding math, and 7 structural seams (`docs/GOVERNANCE.md`)
 6. Actionable 10-year **Twin Cities Regional Water Blueprint** (`data/blueprint.toml` -> `docs/BLUEPRINT.md`, View 5 of `site/index.html`) proving simultaneous McCarrons Triad fit (`31.7/44 MGD` avg, `37.6/42 MGD` peak across 725,763 residents; 950,398 total metro reach), `$222M–$323M` net avoided capital (`$298M–$399M` gross minus `$75.8M` shared peak expansion), and exact board/legislative levers
-7. Interactive 7-view static website (`site/index.html` + `site/counties_index.json` + 53/53 lazy-loaded `site/<id>/counties.json` files covering 3,221 counties, 10 Tribal regions & 49,213 active CWS with violation causes) + zero-JS-toolchain Rust->WASM live sandbox (`models/explorer_wasm` -> `site/explorer.wasm`, ~569 KB, zero host imports) running **all 107 L4 models & all 992 Goodhart Gate checks across all 53/53 U.S. jurisdictions + county/Tribal screening** live in `<1 ms` and deployed via GitHub Pages
+7. Interactive 7-view static website (`site/index.html` + `site/counties_index.json` + `site/zips_index.json` + 53/53 lazy-loaded `site/<id>/counties.json` files covering 3,221 counties, 10 Tribal regions, 34,877 ZIPs & 49,213 active CWS with violation causes, open violations, MCL peaks, LSL notices, formal enforcement orders, Tier-1 acute notices, UCMR 5 PFAS/Lithium, interconnects, survey deficiencies, private wells & Census MHI/DAC, plus one-click CSV exports & Print-to-PDF board briefings) + zero-JS-toolchain Rust->WASM live sandbox (`models/explorer_wasm` -> `site/explorer.wasm`, ~676 KB, zero host imports) running **all 107 L4 models, all 992 Goodhart Gate checks, & 10-check `eval_county_screening_v3` across all 53/53 U.S. jurisdictions** live in `<1 ms` and deployed via GitHub Pages (with full `cargo test --workspace` + `clippy` CI gate)

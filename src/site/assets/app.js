@@ -1643,9 +1643,12 @@
       if (!wasmExports) return;
       let len = 0;
       const vioMask = encodeVioMask(c.vio_causes);
+      const scrPop = (!String(c.fips || "").startsWith("99") && c.pop > 0 && c.cws_pop > c.pop * 1.15)
+        ? c.pop
+        : (c.cws_pop || c.pop);
       if (typeof wasmExports.eval_county_screening_v3 === "function") {
         len = wasmExports.eval_county_screening_v3(
-          c.cws_pop || c.pop,
+          scrPop,
           c.cws || 1,
           c.small_cws || 0,
           c.vio_cws || 0,
@@ -1671,7 +1674,7 @@
         );
       } else if (typeof wasmExports.eval_county_screening_v2 === "function") {
         len = wasmExports.eval_county_screening_v2(
-          c.cws_pop || c.pop,
+          scrPop,
           c.cws || 1,
           c.small_cws || 0,
           c.vio_cws || 0,
@@ -1689,7 +1692,7 @@
         );
       } else if (typeof wasmExports.eval_county_screening === "function") {
         len = wasmExports.eval_county_screening(
-          c.cws_pop || c.pop,
+          scrPop,
           c.cws || 1,
           c.small_cws || 0,
           c.vio_cws || 0,

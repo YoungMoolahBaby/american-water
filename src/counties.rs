@@ -237,8 +237,11 @@ impl CountyDataset {
                 ));
             }
             if let Some(v) = c.home_use_lpd {
-                if !v.is_finite() || v <= 0.0 {
-                    problems.push(format!("county.{}: invalid home_use_lpd {v}", c.name));
+                if !v.is_finite() || !(50.0..=1500.0).contains(&v) {
+                    problems.push(format!(
+                        "county.{}: implausible home_use_lpd {v} (expected 50..=1500 L/person/day)",
+                        c.name
+                    ));
                 }
             }
             if let Some(v) = c.poverty_pct {
