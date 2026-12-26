@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state utah`
+
+[meta]
+id = "ut_st_george_virgin_reuse"
+case_study = "st_george_virgin_river_arid_reuse"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ut_st_george_virgin_reuse)"
+title = "Southwest Utah Boom Corridor (St. George / Washington County): Virgin Basin Reuse vs. Mega-Pipeline"
+subtitle = "Co-optimizing Washington County Regional Reuse, brackish polishing, and strict turf bans avoiding a multi-billion Lake Powell pipeline across 105,240 residents."
+population = 105240
+baseline_capex_m = 440.00
+certified_capex_m = 296.00
+certified_npv_m = 430.53
+savings_label = "Saves $144.0M capex & $254.1M 20-yr NPV vs. siloed wellfields while cutting Virgin Basin Salinity/Arsenic Eq 8.5 -> 1.70 ppb & home use 640 -> 371 L/d ($15.08/mo)"
+assumptions_note = "Anchored to St. George / Washington County WCD (105k; 1.4 ppb lead, Regional Reuse System & 2022 desert turf limits), 640 L/d state baseline, and 56% USBR WaterSMART/DWRe share."
+key_finding = "Single-River Virgin Basin Vulnerability & $2.5B+ Mega-Pipeline Import Dependence locks in $440.0M capex ($685M 20-yr NPV) — while low-reuse proxies fall to 68% drought coverage and spike to 5.40 ppb Virgin Basin Salinity/Arsenic Eq under surge. CortenForge certifies 9.5 MGD conjunctive reuse/ASR via a 30-in AWWA trunk, 10.7-min polishing (8.5 -> 1.70 ppb), and 100% metering/xeriscape (640 -> 371 L/d) for $296.0M capex ($2813/person) — passing 9/9 checks at $15.08/mo and saving $144.0M capex & $254.1M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_aquifer_mining"
+label = "Single-River Virgin Basin Vulnerability & $2.5B+ Mega-Pipeline Import Dependence"
+is_certified = false
+population = 105240
+capex_m = 440.00
+capex_per_person = 4180.9
+npv_m = 684.63
+stressed_npv_m = 833.78
+key_metric_label = "Virgin Basin Salinity/Arsenic Eq / Home Use / Drought Cov / Bill"
+key_metric_value = "640 L/d Desert Use · Single-River Virgin Basin · 12 UT Vios · $685M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Locks Washington County into high-risk Colorado River diversion debt instead of local reuse and turf caps."
+
+[[scenario]]
+id = "naive_low_reuse_proxy"
+label = "Naive Low-Reuse Proxy (Caught by -28% Virgin River Drought & Salinity Holdouts)"
+is_certified = false
+population = 105240
+capex_m = 230.41
+capex_per_person = 2189.4
+npv_m = 379.46
+stressed_npv_m = 462.80
+key_metric_label = "Virgin Basin Salinity/Arsenic Eq / Home Use / Drought Cov / Bill"
+key_metric_value = "68% drought cov · 5.40 ppb surge · 640 L/d (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Leaves St. George exposed to prolonged Mojave drought and skips regional potable/non-potable reuse."
+
+[[scenario]]
+id = "gated_arid_conjunctive"
+label = "Goodhart-Gated Washington County Regional Reuse & Conservation Hub (9.5 MGD Reuse/ASR + 10.7-min Polish + 30-in Trunk)"
+is_certified = true
+population = 105240
+capex_m = 296.00
+capex_per_person = 2812.6
+npv_m = 430.53
+stressed_npv_m = 523.37
+key_metric_label = "Virgin Basin Salinity/Arsenic Eq / Home Use / Drought Cov / Bill"
+key_metric_value = "1.70 ppb · 371 L/d · 132% cov · $15.08/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 9.5 MGD reuse/ASR, 10.7-min polishing, 30-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($15.08/mo)."
+
+[[gate_check]]
+id = "arid_contaminant_polish"
+name = "Finished Virgin Basin Salinity/Arsenic Eq (from 8.5 ppb Peak)"
+is_holdout = false
+actual = 1.70
+threshold = 2.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "RO/GAC polishing controls Virgin River salinity & trace arsenic cleanly under health bars."
+
+[[gate_check]]
+id = "arid_supply_balance"
+name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
+is_holdout = false
+actual = 132.00
+threshold = 115.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replaces uncontrolled deep-aquifer drawdown with conjunctive surface & reuse banking."
+
+[[gate_check]]
+id = "arid_home_use_cut"
+name = "Post-Metering/Xeriscape Home Use (from 640 L/d)"
+is_holdout = false
+actual = 371.20
+threshold = 385.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Universal metering & inclining-block outdoor rates cut extreme arid domestic deliveries."
+
+[[gate_check]]
+id = "arid_intertie_vel"
+name = "AWWA Conjunctive Regional Intertie Peak Velocity"
+is_holdout = false
+actual = 3.73
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 16 miles of regional spine."
+
+[[gate_check]]
+id = "arid_bill_cap"
+name = "Net Monthly Household Bill Delta (72% USBR WaterSMART Reuse + UT DWRe Conservation Grants)"
+is_holdout = false
+actual = 15.08
+threshold = 17.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "72% USBR WaterSMART Reuse + UT DWRe Conservation Grants hold household bills strictly under $17.50/mo."
+
+[[gate_check]]
+id = "holdout_arid_drought"
+name = "Unseen -28% Virgin River / Mojave Megadrought Coverage"
+is_holdout = true
+actual = 107.53
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Regional Reuse System, Sand Hollow banking & turf bans sustain >=100% St. George supply."
+
+[[gate_check]]
+id = "holdout_contam_surge"
+name = "Unseen +45% Virgin Basin Salinity/Arsenic Eq Plume Surge"
+is_holdout = true
+actual = 2.47
+threshold = 3.20
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-bed polishing proxies under +45% Virgin Basin Salinity/Arsenic Eq surge."
+
+[[gate_check]]
+id = "holdout_heatwave_vel"
+name = "Unseen +30% 105F High-Desert Heatwave Peak Velocity"
+is_holdout = true
+actual = 4.85
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
+is_holdout = true
+actual = 523.37
+threshold = 684.63
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, conjunctive reuse beats siloed $685M NPV."
+

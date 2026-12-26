@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state nebraska`
+
+[meta]
+id = "ne_central_nitrate_pfas_hub"
+case_study = "central_nebraska_nitrate_and_uranium_corridor"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ne_central_nitrate_pfas_hub)"
+title = "Central Nebraska Irrigated Valleys (Grand Island, North Platte & Hastings): 11 ppm Nitrate & PFAS"
+subtitle = "Co-optimizing pooled GAC+IX & ASR/nitrate treatment curing Hastings's 11.0 ppm nitrate violation (>10 ppm MCL), North Platte 17.0 ppt PFOS, and Grand Island 24.6 ppt PFHxS across 101,405 residents."
+population = 101405
+baseline_capex_m = 335.00
+certified_capex_m = 258.02
+certified_npv_m = 535.57
+savings_label = "Saves $77.0M capex & $159.6M 20-yr NPV vs. siloed micro-districts while cutting Platte Valley PFOS/PFHxS 17.0 -> 1.15 ppt & Hastings Ag Nitrate 11.0 -> 1.70 ppm ($14.85/mo)"
+assumptions_note = "Anchored to Grand Island (51k; 24.6 ppt PFHxS / 7.5 ppt PFOS / 1 vio), North Platte (25k; 17.0 ppt PFOS / 7.59 ppb lead), Hastings (25k; 11.0 ppm nitrate SDWIS vio / 7.5 ppb lead / 6.6 ppt PFOS, ASR plant), and 70% NDEE/NRD share."
+key_finding = "Hastings 11.0 ppm Nitrate MCL Violation, 24.6 ppt PFHxS & Mobilized Uranium locks in $335.0M capex ($695M 20-yr NPV) — while low-capex proxies spike to 5.4 ppt Platte Valley PFOS/PFHxS and 10.41 ppm Hastings Ag Nitrate under unseen plume surges. CortenForge certifies 16.3-min pooled GAC+IX (17.0 -> 1.15 ppt Platte Valley PFOS/PFHxS), 667 mJ/cm2 UV-AOP (11.0 -> 1.70 ppm), a 36-in AWWA blending loop, and 94% compliance remediation for $258.0M capex ($2544/person) — passing 9/9 checks at $14.85/mo and saving $77.0M capex & $159.6M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Hastings 11.0 ppm Nitrate MCL Violation, 24.6 ppt PFHxS & Mobilized Uranium"
+is_certified = false
+population = 101405
+capex_m = 335.00
+capex_per_person = 3303.6
+npv_m = 695.14
+stressed_npv_m = 852.18
+key_metric_label = "Platte Valley PFOS/PFHxS / Hastings Ag Nitrate / Compliance Cure / Bill"
+key_metric_value = "Hastings 11 ppm Nitrate Vio · Grand Island 24.6 ppt PFHxS · North Platte 17 ppt PFOS · $695M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces Central Plains cities to chase fertilizer-driven nitrate & uranium plumes with solo wellhead skids."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% PFOS & +40% Ag Nitrate Surge Holdouts)"
+is_certified = false
+population = 101405
+capex_m = 167.39
+capex_per_person = 1650.7
+npv_m = 382.65
+stressed_npv_m = 469.94
+key_metric_label = "Platte Valley PFOS/PFHxS / Hastings Ag Nitrate / Compliance Cure / Bill"
+key_metric_value = "5.4 ppt surge · 10.41 ppm surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Fails EPA's 10 ppm nitrate MCL & 4.0 ppt PFOS bar while skipping NRD fertilizer source controls."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Central Nebraska Nitrate, Uranium & PFAS Hub (16.3-min GAC + 667 mJ AOP + 36-in Loop)"
+is_certified = true
+population = 101405
+capex_m = 258.02
+capex_per_person = 2544.4
+npv_m = 535.57
+stressed_npv_m = 656.56
+key_metric_label = "Platte Valley PFOS/PFHxS / Hastings Ag Nitrate / Compliance Cure / Bill"
+key_metric_value = "1.15 ppt Platte Valley PFOS/PFHxS · 1.70 ppm · 94% cure · $14.85/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 16.3-min GAC+IX, 667 mJ UV-AOP, 36-in AWWA blending loop & compliance cure; passes 9/9 checks ($14.85/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished Platte Valley PFOS/PFHxS (from 17.0 ppt Peak)"
+is_holdout = false
+actual = 1.15
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX slashes North Platte (17 ppt PFOS) & Grand Island (24.6 ppt PFHxS) >3x under EPA MCLs."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished Hastings Ag Nitrate (from 11.0 ppm Peak)"
+is_holdout = false
+actual = 1.70
+threshold = 2.00
+op = "<="
+unit = "ppm"
+passed = true
+note = "Anion-exchange + Hastings ASR drives 11.0 ppm ag nitrate (and co-mobilized uranium) >5x below EPA's 10 ppm MCL."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.38
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 14 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "NRD Fertilizer Source-Control Integration, 7.5 ppb LSLR & 4-SV Cure"
+is_holdout = false
+actual = 94.31
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pairs Natural Resources District (NRD) fertilizer caps with centralized municipal nitrate/PFAS polishing."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (82% NDEE BIL EC/Disadvantaged + NRD Nitrate ASR Grants)"
+is_holdout = false
+actual = 14.85
+threshold = 16.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "82% NDEE BIL EC/Disadvantaged + NRD Nitrate ASR Grants hold household bills strictly under $16.50/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Platte Aquifer PFOS/PFHxS Surge (25.5 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Spring Leaching Ag Nitrate Spike (15.4 ppm Raw)"
+is_holdout = true
+actual = 2.38
+threshold = 3.20
+op = "<="
+unit = "ppm"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% Hastings Ag Nitrate plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 5.69
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 656.56
+threshold = 695.14
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $695M NPV."
+

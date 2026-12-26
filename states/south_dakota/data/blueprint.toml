@@ -1,0 +1,97 @@
+# South Dakota Regional Water Blueprint (2026–2036): Priority #51 National L4 Action Plan
+
+[meta]
+title = "South Dakota Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #51 national triage action plan: expanding the national-model Lewis & Clark Tri-State Missouri River backbone (Sioux Falls & Brookings — curing Brookings's 8.0 ppb lead & 81.0 ppb TTHM violation), remediating Rapid Valley's Ellsworth AFB PFAS plume (5.7 ppt PFOS / 5.8 ppt PFHxS) & Rapid City's 6.0 ppb lead alongside the Western Dakota Missouri pipeline, curing Aberdeen & 14 failing rural CWS, and retiring 5,031 lead lines."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 351,245 residents — 37.6% of South Dakota) and 2025/2026 EPA UCMR 5 / SDWIS / SD DANR disclosures. South Dakota pioneered multi-county rural water systems (Lewis & Clark, WEB, Mid-Dakota, BDM) and maintains lean 220 L/day home use — making Brookings/Rapid City lead removal, Ellsworth PFAS, and West River Missouri supply its clear priorities."
+
+[[pillar]]
+id = "lewis_clark_tri_state_and_brookings_lead_tthm"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Expand Lewis & Clark Missouri Wholesale & Cure Brookings 8.0 ppb Lead / 81 ppb TTHM"
+title = "Build 20 MGD Lewis & Clark Phase II Backup & 9.3-Yr Pooled Full-LSLR"
+tagline = "Save $77.7M capex & $246.1M NPV while cutting Brookings lead 8.0 -> 1.54 ppb & curing 81 ppb TTHM ($10.00/mo)"
+sandbox_model = "sd_lewis_clark_tri_state"
+cities = ["sioux_falls", "brookings"]
+bodies = ["sd_danr", "sd_bwnr", "local_utilities"]
+seams = ["sd_brookings_rapid_city_lead_and_5031_lines"]
+capex_label = "$447.3M certified Lewis & Clark wholesale & Eastern SD LSLR spine ($1,865/person)"
+savings_label = "Saves $77.7M capex & $246.1M 20-yr NPV vs. shallow Big Sioux wells; 98% TTHM/OCCT cure ($10.00/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/sd_lewis_clark_tri_state, 9/9 checks) proves forcing Sioux Falls, Brookings (8.0 ppb lead / 81.0 ppb TTHM SDWIS violation), and Eastern SD towns to rely on shallow drought-prone Big Sioux aquifers locks in $525.0M capex ($824M NPV) — while slow-LSLR proxies drop to 68% drought coverage and spike to 4.5 ppb lead shock. Certifying 20 MGD Lewis & Clark Missouri wholesale transfer via a 36-in trunk, 9.3-yr pooled full-LSLR (8.0 -> 1.54 ppb), and 98% Brookings TTHM/OCCT cure passes 9/9 checks at $10.00/mo."
+concrete_action = "Lewis & Clark Regional Water System (20 SD/IA/MN members), Sioux Falls, and Brookings pair USBR federal expansion funds (80% federal cost-share) with SD DANR BIL LSLR principal forgiveness to retire Brookings's lead lines and 81 ppb TTHM."
+policy_lever = "USBR Lewis & Clark 60-MGD Expansion + SD BWNR Consolidated Water Facilities Grants + BIL LSLR PF."
+source = "https://lcrws.org/"
+
+[[pillar]]
+id = "black_hills_ellsworth_pfas_and_western_dakota_hub"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Ellsworth AFB PFAS (Rapid Valley 5.7 ppt PFOS), Rapid City 6.0 ppb Lead & Aberdeen Vio"
+title = "Build 9.8-Min Pooled GAC+IX for Ellsworth Corridor & Cure 14 Failing SD CWS"
+tagline = "Save $77.9M capex & $143.7M NPV while cutting PFOS 5.8 -> 1.15 ppt & Rapid City lead 6.0 -> 1.36 ppb ($11.30/mo)"
+sandbox_model = "sd_west_river_black_hills"
+cities = ["rapid_city", "rapid_valley", "aberdeen_sd"]
+bodies = ["sd_danr", "sd_bwnr", "local_utilities"]
+seams = ["sd_rapid_valley_ellsworth_pfas_plume", "sd_aberdeen_turbidity_and_14_health_violators"]
+capex_label = "$237.1M certified Black Hills PFAS & Northern/Western SD hub ($2,129/person)"
+savings_label = "Saves $77.9M capex & $143.7M 20-yr NPV vs. solo rural skids; 94% 14-violator/Aberdeen cure ($11.30/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/sd_west_river_black_hills, 9/9 checks) proves leaving Rapid Valley (5.7 ppt PFOS / 5.8 ppt PFHxS), Rapid City (6.0 ppb lead / 5.6 ppt PFHxS), Aberdeen (turbidity SDWIS vio), and 14 failing rural SD CWS to fight AFFF plumes and Madison Aquifer drawdown alone locks in $315.0M capex ($628M NPV) — while thin-bed proxies spike to 3.2 ppt PFAS and 5.68 ppb lead/turbidity eq. Certifying 9.8-min pooled GAC+IX (5.8 -> 1.15 ppt), 530 mJ/cm2 polishing/LSLR (6.0 -> 1.36 ppb), a 36-in loop, and 94% rural compliance cure passes 9/9 checks at $11.30/mo."
+concrete_action = "Rapid City, Rapid Valley Sanitary District, Box Elder, and SD DANR enforce DoD/Air Force Ellsworth AFB AFFF cost recovery while advancing the Western Dakota Regional Water System Missouri River pipeline and upgrading Aberdeen's Elm River clarification."
+policy_lever = "DoD Ellsworth AFB AFFF Remediation Recovery + Western Dakota Regional Water System + SD BWNR Grants."
+source = "https://danr.sd.gov/OfficeOfWater/DrinkingWater/"
+
+[[pillar]]
+id = "retire_5031_lead_lines_statewide_before_2033"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–6 · Clear All 5,031 South Dakota Lead Lines (Brookings 8.0 ppb & Rapid City 6.0 ppb)"
+title = "Use 100% Forgivable BIL LSLR Grants to Reach a Lead-Pipe-Free South Dakota"
+tagline = "Bring Brookings, Rapid City, Sioux Falls & Aberdeen cleanly below the 5.0 ppb Dutch bar"
+sandbox_model = "sd_lewis_clark_tri_state"
+cities = ["brookings", "rapid_city", "sioux_falls", "aberdeen_sd"]
+bodies = ["sd_danr", "sd_bwnr", "local_utilities"]
+seams = ["sd_brookings_rapid_city_lead_and_5031_lines"]
+capex_label = "5,031 statewide lead/GRR service lines (5.4/1k) across 511 CWS"
+savings_label = "Retires 100% of South Dakota's small lead-line backlog within 7 years at zero homeowner cost"
+what_model_proves = "South Dakota has only 5,031 lead/GRR service lines statewide, yet Brookings (8.0 ppb) and Rapid City (6.0 ppb) both exceed the Dutch 5.0 ppb bar — making targeted 100% forgivable BIL LSLR fast and decisive."
+concrete_action = "SD Board of Water and Natural Resources (BWNR) directs BIL LSLR principal forgiveness to zero-fee full public-plus-private removal in Brookings, Rapid City, Sioux Falls, Aberdeen, and older rail towns."
+policy_lever = "SD BWNR 100% Forgivable BIL LSLR Grants + Mandatory Full-Replacement Rules."
+source = "https://danr.sd.gov/Funding/"
+
+[[pillar]]
+id = "cure_14_health_violators_and_connect_rural_systems"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–7 · Cure All 14 Failing CWS (22,675 Pop / 4 SVs) & Scale Regional Rural Pipelines"
+title = "Link Small Rural Towns Into WEB, Mid-Dakota, BDM & Western Dakota Wholesale Grids"
+tagline = "Eliminate Aberdeen turbidity & 14 rural violations while deploying South Dakota's $3.3B backlog cleanly"
+sandbox_model = "sd_west_river_black_hills"
+cities = ["aberdeen_sd", "brookings", "rapid_city"]
+bodies = ["sd_bwnr", "sd_danr", "local_utilities"]
+seams = ["sd_aberdeen_turbidity_and_14_health_violators", "sd_129k_private_wells_and_regional_rural_hookups"]
+capex_label = "14 health-violating CWS (4 serious violators) + $3.3B ($3,529/p) 20-yr DWINSA backlog"
+savings_label = "Leverages South Dakota's national-model rural water associations to absorb tiny failing town wells"
+what_model_proves = "14 of South Dakota's 511 community water systems (2.7%, serving 22,675 residents, including 4 serious violators) fail health standards, mostly small prairie towns that gain instant compliance once tied into regional Missouri River pipelines."
+concrete_action = "SD BWNR pairs ARP/BIL disadvantaged grants with rural water association tie-ins (WEB Water, Mid-Dakota, Kingbrook, Minnehaha, Western Dakota) and shared South Dakota Association of Rural Water Systems (SDARWS) operators."
+policy_lever = "SD BWNR Regionalization Bonus Scoring + SDARWS Circuit Riders + USBR Rural Water Co-Funding."
+source = "https://danr.sd.gov/Funding/StateWaterPlan/"
+
+[[pillar]]
+id = "protect_129k_private_wells_and_74pct_impaired_streams"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Protect 128,711 Private-Well Residents & Cut 73.7% Impaired Surface Waters"
+title = "Expand Rural-Water Hookup Subsidies, Free Well Testing & Big Sioux/James Buffers"
+tagline = "Connect rural homes off arsenic/nitrate wells & curb 73.7% impaired prairie streams"
+sandbox_model = "sd_lewis_clark_tri_state"
+cities = ["sioux_falls", "aberdeen_sd", "rapid_valley"]
+bodies = ["sd_danr", "sd_bwnr"]
+seams = ["sd_129k_private_wells_and_regional_rural_hookups"]
+capex_label = "Rural water hookup grants + free Ellsworth/rural well PFAS/nitrate/arsenic testing + riparian buffers"
+savings_label = "Protects 128,711 private-well South Dakotans while preserving lean 220 L/day domestic water use"
+what_model_proves = "128,711 South Dakotans rely on private wells (including properties near Ellsworth AFB AFFF plumes and glacial nitrate/arsenic zones), while 73.7% of assessed streams — led by the Big Sioux and James Rivers — remain impaired by ag runoff."
+concrete_action = "SD DANR subsidizes rural-water pipeline hookups for contaminated private-well households, enforces DoD private-well testing/filtration around Ellsworth AFB, and expands Big Sioux/James River riparian conservation easements."
+policy_lever = "SD Rural Water Hookup Assistance + DoD Ellsworth Private-Well Remediation + Big Sioux Watershed Buffers."
+source = "https://danr.sd.gov/OfficeOfWater/SurfaceWaterQuality/"

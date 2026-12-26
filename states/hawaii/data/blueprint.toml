@@ -1,0 +1,97 @@
+# Hawaii Regional Water Blueprint (2026–2036): Priority #52 National L4 Action Plan
+
+[meta]
+title = "Hawaii Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #52 national triage action plan: restoring 20% of urban Oahu well capacity lost to the Navy Red Hill jet-fuel crisis via Kalaeloa desalination, Honouliuli R-1 reuse & inland replacement wells while cutting 545 L/day island use, hardening Maui/Neighbor Island grids against Lahaina-scale wildfire depressurization, converting 88,000 coastal cesspools before 2050, and protecting 56,296 rainwater-catchment homes."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 997,710 residents — 69.6% of Hawaii) and 2025/2026 EPA UCMR 5 / SDWIS / HI DOH disclosures. Hawaii achieves America's cleanest public-tap compliance (0% CWS health violations, 0% UCMR 5 PFAS > MCL, 0.0 ppb lead across all 5 checked grids), making Red Hill aquifer recovery, wildfire fire-flow hardening, 545 L/day conservation, and 88,000 cesspools its decisive challenges."
+
+[[pillar]]
+id = "oahu_red_hill_recovery_desal_and_reuse"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Restore 20% Lost Oahu Capacity (Red Hill), Kalaeloa Desal & Cut 545 -> 316 L/d Use"
+title = "Scale 49.4 MGD Kalaeloa Desal, Honouliuli Reuse & Sentinel Aquifer Polishing"
+tagline = "Save $571.3M capex & $1,064.1M NPV while cutting island use 545 -> 316 L/d across 849k Oahu residents ($14.48/mo)"
+sandbox_model = "hi_oahu_red_hill_recovery"
+cities = ["honolulu", "waipahu_ewa"]
+bodies = ["hi_doh", "hi_cwrm", "local_utilities"]
+seams = ["hi_545l_island_use_and_red_hill_resilience", "hi_56k_catchment_and_honolulu_trace_pfhxs"]
+capex_label = "$1,408.7M certified Oahu Red Hill recovery, desal & reuse spine ($1,660/person)"
+savings_label = "Saves $571.3M capex & $1,064.1M 20-yr NPV vs. emergency over-pumping; protects Pearl Harbor lens ($14.48/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/hi_oahu_red_hill_recovery, 9/9 checks) proves coping with the indefinite shutdown of Honolulu BWS's Halawa/Aiea/Red Hill shafts (20% of urban Oahu supply) via uncoordinated basal-aquifer pumping locks in $1,980.0M capex ($2,741M NPV) — while low-desal proxies fall to 67% coverage in -28% El Nino droughts and risk saltwater upconing. Certifying 49.4 MGD Kalaeloa brackish desal, Honouliuli R-1 reuse & inland wells via a 60-in spine, 11.2-min sentinel GAC/RO polishing (8.5 -> 1.59 ppb eq), and 100% tiered conservation (545 -> 316 L/d) passes 9/9 checks at $14.48/mo."
+concrete_action = "Honolulu Board of Water Supply (BWS), HI DOH, and Commission on Water Resource Management (CWRM) enforce full DoD/Navy Red Hill reimbursement for replacement wells, sentinel monitoring, Kalaeloa Desalination Facility, and Honouliuli reuse expansion."
+policy_lever = "DoD/Navy Red Hill Remediation & Well Replacement Reimbursement + Kalaeloa Desal + CWRM Basal-Lens Caps."
+source = "https://www.boardofwatersupply.com/"
+
+[[pillar]]
+id = "neighbor_islands_wildfire_hardening_and_88k_cesspools"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Maui/Lahaina Wildfire Pressure Hardening, 60-Hr Backup & 88,000 Cesspools"
+title = "Build Wildfire-Hardened Fire-Flow Tanks, N+1 Power & Act 125 Cesspool Conversions"
+tagline = "Save $79.1M capex & $205.1M NPV while cutting VOC/nitrate risk 48.0 -> 13.56 ppb ($11.17/mo)"
+sandbox_model = "hi_neighbor_islands_wildfire_cesspool"
+cities = ["wailuku_maui", "hilo", "lihue_kapaa"]
+bodies = ["hi_doh", "hi_cwrm", "hi_puc", "local_utilities"]
+seams = ["hi_5_6b_backlog_and_88k_cesspools"]
+capex_label = "$370.9M certified Neighbor Islands wildfire & cesspool hub ($2,492/person)"
+savings_label = "Saves $79.1M capex & $205.1M 20-yr NPV vs. post-disaster rebuilds; 94% Act 125/grid cure ($11.17/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/hi_neighbor_islands_wildfire_cesspool, 9/9 checks) proves leaving Maui, Hawaii Island, and Kauai grids exposed to Lahaina-style windstorm power-loss depressurization and 88,000 leaking cesspools locks in $450.0M capex ($735M NPV) — while low-storage proxies spike to 32.43 ppb VOC/nitrate eq and leave only 6 hrs backup. Certifying 8.7-min VOC/nitrate polishing (48.0 -> 13.56 ppb), 60-hr wildfire-hardened tanks + diesel/solar backup, a 36-in consolidation trunk, and 94% Act 125 cesspool/catchment cure passes 9/9 checks at $11.17/mo."
+concrete_action = "Maui DWS, Hawaii County DWS, Kauai DOW, and HI DOH deploy FEMA Maui wildfire recovery and CWSRF/BIL grants into backup generators at every booster pump, metallic fire-resilient mains in WUI zones, and Priority-1 coastal cesspool sewer conversions."
+policy_lever = "FEMA Lahaina/Upcountry Wildfire Water Hardening + Hawaii Act 125 Cesspool Conversion Grants + CWSRF."
+source = "https://health.hawaii.gov/sdwb/"
+
+[[pillar]]
+id = "convert_88k_cesspools_and_curb_82pct_impaired_waters"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–10 · Convert 88,000 Cesspools (53M Gal/Day Raw Effluent) & Cut 82.5% Impairments"
+title = "Scale Cesspool-to-Sewer Tax Credits, Low-Income Grants & Decentralized Aerobic Units"
+tagline = "Stop 53M gal/day of untreated cesspool sewage from fouling coastal reefs & volcanic groundwater"
+sandbox_model = "hi_neighbor_islands_wildfire_cesspool"
+cities = ["hilo", "wailuku_maui", "lihue_kapaa", "honolulu"]
+bodies = ["hi_doh", "hi_cwrm"]
+seams = ["hi_5_6b_backlog_and_88k_cesspools"]
+capex_label = "88,000 cesspools statewide (Hawaii Act 125 2050 mandate) + $5.6B 20-yr Hawaii backlog"
+savings_label = "Reverses 82.5% coastal/stream impairment and protects drinking-water aquifers from septic nitrate"
+what_model_proves = "Hawaii has ~88,000 active cesspools discharging ~53 million gallons/day of untreated sewage into porous volcanic rock, driving 82.5% assessed surface/coastal water impairments and threatening nearshore aquifers."
+concrete_action = "Hawaii Legislature expands refundable low-income cesspool conversion grants (paired with CWSRF Priority 1/2 sewer extensions on Oahu, Maui, Kauai, and Hawaii Island) to meet the statutory 2050 phase-out."
+policy_lever = "Hawaii Act 125 / Act 153 Cesspool Conversion Finance Program + CWSRF Priority-1 Sewer Grants."
+source = "https://health.hawaii.gov/wastewater/home/cesspools/"
+
+[[pillar]]
+id = "cut_545l_island_use_and_protect_trace_pfas_zero"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–7 · Cut 545 L/d Island Use (Tourism/Irrigation) & Keep PFAS/Lead at Zero"
+title = "Expand Non-Potable R-1 Irrigation for Resorts/Golf & Clear 419 Statewide Lead Lines"
+tagline = "Preserve America's cleanest public taps (0% vio / 0% PFAS / 0.0 ppb lead) & clear 419 lead lines"
+sandbox_model = "hi_oahu_red_hill_recovery"
+cities = ["honolulu", "waipahu_ewa", "wailuku_maui"]
+bodies = ["hi_cwrm", "hi_doh", "local_utilities"]
+seams = ["hi_545l_island_use_and_red_hill_resilience", "hi_56k_catchment_and_honolulu_trace_pfhxs"]
+capex_label = "419 statewide lead/GRR lines (0.3/1k) + mandatory R-1 reuse for resorts/golf + Red Hill PFHxS monitoring"
+savings_label = "Shifts resort/turf irrigation off pristine potable volcanic aquifers & eliminates trace 3.0 ppt Honolulu PFHxS risk"
+what_model_proves = "Hawaii's 545 L/day public-supply figure reflects heavy tourism, resort landscaping, and aging pipe leakage — while Honolulu's 3.0 ppt trace PFHxS demands permanent sentinel monitoring near Navy Red Hill/Pearl Harbor AFFF sites."
+concrete_action = "County water boards mandate R-1 recycled water for golf courses and resort irrigation, complete zero-fee removal of all 419 lead/GRR lines within 3 years, and maintain permanent DoD-funded AFFF sentinel wells."
+policy_lever = "County Mandatory R-1 Resort Reuse Ordinances + BIL LSLR 419-Line Clearance + Red Hill Sentinel Monitoring."
+source = "https://dlnr.hawaii.gov/cwrm/"
+
+[[pillar]]
+id = "protect_56k_rainwater_catchment_households"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Protect 56,296 Unregulated Rainwater-Catchment Homes (Puna/Rural Islands)"
+title = "Fund Free Catchment UV/Sediment Filter Rebates & Volcanic Acid-Rain Lead Testing"
+tagline = "Close Hawaii's unique SDWA blind spot for 56,296 rural catchment residents (rat lungworm & roof lead)"
+sandbox_model = "hi_neighbor_islands_wildfire_cesspool"
+cities = ["hilo", "wailuku_maui", "lihue_kapaa"]
+bodies = ["hi_doh", "hi_puc"]
+seams = ["hi_56k_catchment_and_honolulu_trace_pfhxs"]
+capex_label = "Free HI DOH/UH CTAHR catchment UV + 5-micron filter rebates + volcanic-vog roof lead testing"
+savings_label = "Protects rural Big Island/Maui/Kauai catchment families from rat lungworm, bacteria, and acidic roof lead"
+what_model_proves = "56,296 Hawaii residents (especially in Puna/Hilo on Hawaii Island) rely on unregulated household rainwater-catchment tanks exposed to rat lungworm parasites, bacteria, and volcanic vog-acidified roof/plumbing lead."
+concrete_action = "HI DOH and UH CTAHR scale free catchment water testing and point-of-entry 5-micron sediment + UV disinfection rebates for low-income catchment households alongside selective county waterline extensions."
+policy_lever = "HI DOH / UH CTAHR Rainwater Catchment Safety Grant + Low-Income UV Disinfection Rebate."
+source = "https://www.ctahr.hawaii.edu/hawaiirain/"

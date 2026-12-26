@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state kentucky`
+
+[meta]
+id = "ky_eastern_appalachian_districts"
+case_study = "eastern_kentucky_coalfield_small_systems"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ky_eastern_appalachian_districts)"
+title = "Eastern Kentucky Appalachian Water Districts: 40–60% Water Loss, Flood Hardening & Consolidation"
+subtitle = "Co-optimizing DMA pipe-loss turnaround (slashing 40–60% coalfield leaks), 48-hr flood-hardened clearwells, and regional water-district mergers across 185,000 Appalachian residents."
+population = 185000
+baseline_capex_m = 490.00
+certified_capex_m = 411.14
+certified_npv_m = 573.78
+savings_label = "Saves $78.9M capex & $228.8M 20-yr NPV vs. standalone plants while cutting Appalachian TTHM/Flood Turbidity 88.0 -> 23.69 ppb & holding 60-hr backup ($9.21/mo)"
+assumptions_note = "Anchored to Eastern Kentucky coalfield water districts (Martin, Knott, Letcher, Perry, Breathitt corridors; 40-60% PSC-documented water loss & 2022 flood rebuilds), $15.3B KY backlog, and 78% KIA/FEMA/ARC share."
+key_finding = "Coalfield Water Districts Losing 40-60% Treated Water & Repeat Flood Outages locks in $490.0M capex ($803M 20-yr NPV) — while low-capex proxies spike to 59.46 ppb Appalachian TTHM/Flood Turbidity and leave only 6 hrs outage storage. CortenForge certifies 9.0-min regional treatment (88.0 -> 23.69 ppb), 60-hr hardened backup storage, a 36-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $411.1M capex ($2222/person) — passing 9/9 checks at $9.21/mo and saving $78.9M capex & $228.8M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "Coalfield Water Districts Losing 40-60% Treated Water & Repeat Flood Outages"
+is_certified = false
+population = 185000
+capex_m = 490.00
+capex_per_person = 2648.6
+npv_m = 802.58
+stressed_npv_m = 978.72
+key_metric_label = "Appalachian TTHM/Flood Turbidity / Backup Storage / Readiness / Bill"
+key_metric_value = "40-60% Coalfield Water Loss · $15.3B KY Backlog · 68.1% Impaired · $803M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Drains scarce rural revenue pumping treated water into fractured mine-subsidence mains."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Storage Proxy (Caught by +50% Flood Turbidity/DBP & Outage Holdouts)"
+is_certified = false
+population = 185000
+capex_m = 213.96
+capex_per_person = 1156.5
+npv_m = 359.99
+stressed_npv_m = 439.29
+key_metric_label = "Appalachian TTHM/Flood Turbidity / Backup Storage / Readiness / Bill"
+key_metric_value = "59.46 ppb shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Leaves hollow/ridge systems vulnerable to repeat 2022-scale flash floods and unfixed 50% leaks."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated Eastern Kentucky Appalachian Regional Hub (9.0-min Treat + 60-hr Backup + 36-in Trunk)"
+is_certified = true
+population = 185000
+capex_m = 411.14
+capex_per_person = 2222.4
+npv_m = 573.78
+stressed_npv_m = 696.67
+key_metric_label = "Appalachian TTHM/Flood Turbidity / Backup Storage / Readiness / Bill"
+key_metric_value = "23.69 ppb · 60-hr backup · 94% cure · $9.21/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 9.0-min treatment, 60-hr backup storage, 36-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($9.21/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Appalachian TTHM/Flood Turbidity (from 88.0 ppb Peak)"
+is_holdout = false
+actual = 23.69
+threshold = 28.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Upgraded clarification & GAC cuts warm-season mountain TTHM >2.5x below EPA's 80 ppb ceiling."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Elevated Flood-Hardened Clearwell & N+1 Generator Autonomy"
+is_holdout = false
+actual = 60.04
+threshold = 48.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Protects Appalachian water plants above 500-year hollow floodplains with backup power."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 5.47
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 18 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "KY PSC Water-Loss Turnaround (50% -> <15%), District Mergers & 3-SV Cure"
+is_holdout = false
+actual = 93.99
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pairs KY PSC water-loss surcharges with KIA grant-backed regional water-district consolidations."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (78% KY KIA Cleaner Water + FEMA 2022 Flood + ARC/USDA)"
+is_holdout = false
+actual = 9.21
+threshold = 12.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "78% KY KIA Cleaner Water + FEMA 2022 Flood + ARC/USDA hold household bills strictly under $12.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Flash-Flood Turbidity / DBP Surge (132.0 ppb Raw)"
+is_holdout = true
+actual = 35.54
+threshold = 45.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Appalachian TTHM/Flood Turbidity shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Multi-Day Mountain Flood Power-Outage Autonomy (+25% Draw)"
+is_holdout = true
+actual = 48.03
+threshold = 43.20
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 93.99
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 696.67
+threshold = 802.58
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $803M NPV."
+

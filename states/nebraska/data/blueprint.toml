@@ -1,0 +1,97 @@
+# Nebraska Regional Water Blueprint (2026–2036): Priority #50 National L4 Action Plan
+
+[meta]
+title = "Nebraska Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #50 national triage action plan: slashing Omaha MUD's 12.3 ppb lead (>2027 EPA LCRI) alongside 55,754 statewide lead lines (27.6/1k) and completing Lincoln Water 2.0's Missouri River second source, curing Hastings's 11.0 ppm agricultural nitrate violation (>10 ppm MCL) plus Grand Island (24.6 ppt PFHxS) & North Platte (17.0 ppt PFOS), and aligning Nebraska's 23 Natural Resources Districts (NRDs) to halt fertilizer nitrate & uranium mobilization."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 1,057,405 residents — 52.4% of Nebraska) and 2025/2026 EPA UCMR 5 / SDWIS / NDEE disclosures. Nebraska's dual vulnerability is legacy urban lead pipes (Omaha 12.3 ppb, North Platte 7.59 ppb, Hastings 7.5 ppb) plus intensive irrigated-corn fertilizer nitrate leaching that simultaneously mobilizes natural High Plains uranium."
+
+[[pillar]]
+id = "omaha_lincoln_i80_dual_river_and_12ppb_lslr"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Slash Omaha 12.3 ppb Lead (>2027 LCRI) & Build Lincoln Water 2.0 Missouri Source"
+title = "Certify 60 MGD Dual-River Backup & 7.4-Yr Pooled Block LSLR Along I-80"
+tagline = "Save $63.9M capex & $427.0M NPV while cutting Omaha lead 12.3 -> 2.01 ppb across 956k residents ($12.96/mo)"
+sandbox_model = "ne_omaha_lincoln_i80_lslr"
+cities = ["omaha", "lincoln"]
+bodies = ["ne_ndee", "ne_dnr", "ne_dhhs", "local_utilities"]
+seams = ["ne_56k_lead_lines_omaha_12_3ppb_and_plains_cities"]
+capex_label = "$1,516.1M certified I-80 dual-river & zero-lead metro backbone ($1,586/person)"
+savings_label = "Saves $63.9M capex & $427.0M 20-yr NPV vs. siloed fixes; 100% OCCT/flood backup ($12.96/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ne_omaha_lincoln_i80_lslr, 9/9 checks) proves leaving Omaha MUD at 12.3 ppb lead (failing EPA's 2027 10 ppb LCRI bar) while Lincoln relies 100% on one flood/drought-vulnerable Platte River wellfield locks in $1,580.0M capex ($2,205M NPV) — while slow-LSLR proxies drop to 64% outage coverage and spike to 6.9 ppb lead shock. Certifying 60 MGD Missouri-Platte backup via a 60-in trunk, 7.4-yr pooled block LSLR (12.3 -> 2.01 ppb), and 100% OCCT/leak cure passes 9/9 checks at $12.96/mo."
+concrete_action = "Omaha Metropolitan Utilities District (MUD) and Lincoln Transportation & Utilities pair NDEE BIL LSLR principal forgiveness with EPA WIFIA loans to finish Lincoln Water 2.0's Missouri River supply and retire Omaha's lead lines at zero homeowner cost."
+policy_lever = "NDEE 100% Forgivable BIL LSLR Grants + EPA WIFIA Lincoln Water 2.0 + Platte-Missouri Mutual-Aid Interties."
+source = "https://www.mudomaha.com/"
+
+[[pillar]]
+id = "central_nebraska_nitrate_uranium_and_pfas_hub"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Hastings 11.0 ppm Nitrate Vio, Grand Island 24.6 ppt PFHxS & North Platte 17.0 ppt PFOS"
+title = "Build 16.3-Min Pooled GAC+IX & Nitrate ASR Hubs Across the Platte Valley"
+tagline = "Save $77.0M capex & $159.6M NPV while cutting PFOS 17.0 -> 1.15 ppt & nitrate 11.0 -> 1.70 ppm ($14.85/mo)"
+sandbox_model = "ne_central_nitrate_pfas_hub"
+cities = ["grand_island", "north_platte", "hastings_ne"]
+bodies = ["ne_ndee", "ne_nrds", "ne_dhhs", "local_utilities"]
+seams = ["ne_grand_island_north_platte_hastings_pfas_108k", "ne_ag_nitrate_uranium_mobilization_and_nrds"]
+capex_label = "$258.0M certified Central Nebraska nitrate, uranium & PFAS hub ($2,544/person)"
+savings_label = "Saves $77.0M capex & $159.6M 20-yr NPV vs. solo wellhead skids; 94% NRD/LSLR cure ($14.85/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ne_central_nitrate_pfas_hub, 9/9 checks) proves forcing Hastings (11.0 ppm nitrate SDWIS violation / 7.5 ppb lead), Grand Island (24.6 ppt PFHxS / 1 vio), and North Platte (17.0 ppt PFOS / 7.59 ppb lead) to chase fertilizer nitrate, uranium, and PFAS with isolated wellhead skids locks in $335.0M capex ($695M NPV) — while thin-bed proxies spike to 5.4 ppt PFOS and 10.41 ppm nitrate under surge. Certifying 16.3-min pooled GAC+IX (17.0 -> 1.15 ppt), 667 mJ/cm2 polishing/IX/ASR (11.0 -> 1.70 ppm nitrate), a 36-in loop, and 94% NRD source-control cure passes 9/9 checks at $14.85/mo."
+concrete_action = "Hastings Utilities (expanding its national-model Nitrate ASR plant), Grand Island, North Platte, and Central Platte/Little Blue NRDs pool BIL EC/Disadvantaged grants (82% federal/state share) for combined anion-exchange nitrate/uranium/PFAS treatment."
+policy_lever = "NDEE BIL Emerging Contaminants & Disadvantaged PF + Hastings ASR Scaling + NRD Phase III/IV Fertilizer Caps."
+source = "https://dee.ne.gov/"
+
+[[pillar]]
+id = "retire_56k_lead_lines_across_plains_cities"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Retire All 55,754 Lead Lines (27.6/1k — Omaha 12.3 ppb, North Platte 7.59, Hastings 7.5)"
+title = "Mandate Zero-Fee Full-LSLR Statewide Ahead of EPA's 2027 10 ppb LCRI Rule"
+tagline = "Bring Omaha, North Platte, Hastings & Lincoln cleanly below the 5.0 ppb Dutch health bar"
+sandbox_model = "ne_omaha_lincoln_i80_lslr"
+cities = ["omaha", "north_platte", "hastings_ne", "lincoln"]
+bodies = ["ne_ndee", "ne_dhhs", "local_utilities"]
+seams = ["ne_56k_lead_lines_omaha_12_3ppb_and_plains_cities"]
+capex_label = "55,754 lead/GRR service lines (27.6/1k — 6th highest density in U.S.) + $6.4B 20-yr backlog"
+savings_label = "Prevents partial replacements and eliminates severe lead spikes across Eastern & Central Nebraska"
+what_model_proves = "Nebraska carries 55,754 lead/GRR lines (27.6 per 1,000 residents), with Omaha (12.3 ppb) failing EPA's 2027 10 ppb LCRI bar and North Platte (7.59 ppb) and Hastings (7.5 ppb) well above the Dutch 5 ppb bar."
+concrete_action = "NDEE prioritizes BIL LSLR principal forgiveness for Omaha MUD, North Platte, Hastings, and small plains towns while Nebraska Legislature clarifies municipal full public-plus-private replacement authority."
+policy_lever = "Nebraska Full-LSLR Enabling Statute + NDEE 100% Forgivable BIL LSLR Grants."
+source = "https://dee.ne.gov/NDEQProg.nsf/OnWeb/SRF"
+
+[[pillar]]
+id = "align_23_nrds_on_ag_nitrate_and_uranium"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Enforce NRD Nitrogen Fertilizer Caps to Stop Nitrate & Uranium Mobilization"
+title = "Tie NRD Cost-Share & State Grants to Measurable Vadose-Zone Nitrate Reduction"
+tagline = "Stop fertilizer nitrate leaching that oxidizes natural High Plains uranium into municipal & private wells"
+sandbox_model = "ne_central_nitrate_pfas_hub"
+cities = ["hastings_ne", "grand_island", "north_platte"]
+bodies = ["ne_nrds", "ne_ndee", "ne_dnr"]
+seams = ["ne_ag_nitrate_uranium_mobilization_and_nrds"]
+capex_label = "23 Natural Resources Districts binding Phase III/IV nitrogen rules + wellhead protection easements"
+savings_label = "Cuts perpetual municipal RO/IX nitrate-removal O&M across the Platte, Bazile & Republican valleys"
+what_model_proves = "Peer-reviewed UNL research proves high agricultural nitrate in Nebraska's Ogallala/Platte aquifers chemically oxidizes and mobilizes naturally occurring uranium into drinking-water wells — making downstream treatment endless without NRD fertilizer caps."
+concrete_action = "Nebraska's 23 locally governed Natural Resources Districts (NRDs) and NDEE enforce mandatory soil/irrigation nitrogen limits in wellhead protection areas (scaling Bazile Groundwater Management Area statewide) and fund free rural well RO rebates."
+policy_lever = "NRD Mandatory Wellhead Nitrogen Limits + Nebraska Reverse Osmosis Rebate Program (LB 1023/LB 512)."
+source = "https://www.nrdnet.org/"
+
+[[pillar]]
+id = "consolidate_595_small_systems_and_protect_171k_wells"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Support 595 Small Systems (4 SVs), 171k Private Wells & 51.1% Impaired Waters"
+title = "Expand Rural Water Circuit Riders, Free Nitrate/Uranium Well RO & 283 L/d AMI Cuts"
+tagline = "Protect 171,440 private-well Nebraskans & cure all 4 remaining EPA serious violators"
+sandbox_model = "ne_omaha_lincoln_i80_lslr"
+cities = ["hastings_ne", "grand_island", "omaha"]
+bodies = ["ne_dhhs", "ne_ndee", "ne_nrds"]
+seams = ["ne_592_small_systems_and_283l_home_use", "ne_ag_nitrate_uranium_mobilization_and_nrds"]
+capex_label = "4 serious-violator CWS + 171,440 private wells (RO rebates) + 4 UCMR 5 PFAS CWS (108k pop)"
+savings_label = "Protects rural infants from nitrate/uranium & trims 283 L/day urban irrigation demand"
+what_model_proves = "Nebraska maintains an ultra-low 0.5% CWS violation rate across 595 mostly tiny rural systems, yet 171,440 private-well residents sit directly in high-nitrate irrigated basins alongside 51.1% impaired surface waters."
+concrete_action = "NE DHHS and NRDs make Nebraska's Reverse Osmosis Rebate Program permanent for private-well families over 10 ppm nitrate or 30 ppb uranium, fund Nebraska Rural Water circuit riders for all 4 serious violators, and scale urban AMI conservation."
+policy_lever = "Permanent Nebraska Private-Well RO Rebate Fund + NDEE Circuit-Rider Consolidation + Urban AMI Tiers."
+source = "https://dhhs.ne.gov/Pages/Drinking-Water.aspx"

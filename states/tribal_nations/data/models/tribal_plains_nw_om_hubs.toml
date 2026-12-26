@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state tribal_nations`
+
+[meta]
+id = "tribal_plains_nw_om_hubs"
+case_study = "plains_and_northwest_tribal_regional_hubs"
+engine = "cortenforge 0.10.0 (models/corridor_engine/tribal_plains_nw_om_hubs)"
+title = "Northern Plains, NW & Eastern Tribal Hubs (Warm Springs, Standing Rock, Wind River & Mashantucket)"
+subtitle = "Co-optimizing full LSLR curing Warm Springs's 14.0 ppb lead (>2027 EPA LCRI) & Standing Rock's 6.27 ppb lead, Fort Washakie (9.3 ppt PFOA) & Mashantucket (7.4 ppt PFOA) polishing, and permanent O&M funding across 95,000 residents."
+population = 95000
+baseline_capex_m = 445.00
+certified_capex_m = 337.00
+certified_npv_m = 432.00
+savings_label = "Saves $108.0M capex & $312.0M 20-yr NPV vs. piecemeal urban patches while cutting lead 14.0 -> 2.00 ppb & holding 100%+ drought-outage backup ($14.69/mo)"
+assumptions_note = "Anchored to Warm Springs OR (4k; 14.0 ppb lead / 1 vio), Standing Rock ND/SD (7k; 6.27 ppb lead / 1 vio), Wind River Fort Washakie WY (3k; 9.3 ppt PFOA / 4.0 ppb lead), Mashantucket Pequot CT (22k; 7.4 ppt PFOA), 748 Tribal CWS (123 vio / 86 SVs), and 92% IHS/EPA/USBR trust share."
+key_finding = "Warm Springs 14.0 ppb Lead, Standing Rock 6.27 ppb, 52k Tribal PFAS & O&M Cliff locks in $445.0M capex ($744M 20-yr NPV) — while low-capex proxies drop to 93% drought-outage coverage and spike to 7.8 ppb tap lead during excavation. CortenForge certifies 4 MGD regional backup transfer via a 24-in AWWA trunk, 5.9-yr pooled block LSLR (14.0 -> 2.00 ppb), and 100% OCCT/leak remediation for $337.0M capex ($3547/person) — passing 9/9 checks at $14.69/mo and saving $108.0M capex & $312.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Warm Springs 14.0 ppb Lead, Standing Rock 6.27 ppb, 52k Tribal PFAS & O&M Cliff"
+is_certified = false
+population = 95000
+capex_m = 445.00
+capex_per_person = 4684.2
+npv_m = 743.99
+stressed_npv_m = 907.73
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "Warm Springs 14 ppb Lead · Standing Rock 6.27 ppb · 86 Tribal Serious Violators · $744M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Builds federal capital pipelines without permanent O&M or operator pay, causing repeat boil-water breakdowns."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-LSLR Proxy (Caught by Sub-Zero Outage & Excavation Lead Holdouts)"
+is_certified = false
+population = 95000
+capex_m = 262.71
+capex_per_person = 2765.4
+npv_m = 382.17
+stressed_npv_m = 464.58
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "93% outage cov · 7.8 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Leaves Warm Springs above EPA's 2027 10 ppb LCRI bar and skips Tribal PFAS & O&M stabilization."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated Tribal Regional Hub, Zero-Lead & Permanent O&M Program (4 MGD Backup + 24-in Trunk + 5.9-yr LSLR)"
+is_certified = true
+population = 95000
+capex_m = 337.00
+capex_per_person = 3547.4
+npv_m = 432.00
+stressed_npv_m = 523.15
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "2.00 ppb lead · 5.9-yr LSLR · 100% OCCT · $14.69/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 4 MGD regional backup, 24-in AWWA trunk, 5.9-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($14.69/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 14.0 ppb Peak)"
+is_holdout = false
+actual = 2.00
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Accelerated 7-yr zero-fee full LSLR cuts Warm Springs (14.0 ppb) & Standing Rock (6.27 ppb) >6x below Dutch 5.0 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 5.93
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Fort Washakie/Mashantucket PFAS Polishing, 86-SV Cure & Permanent Tribal O&M"
+is_holdout = false
+actual = 100.00
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Closes the federal IHS/EPA O&M funding gap alongside pooled GAC+IX for all 6 PFAS-exceeding Tribal CWS."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 5.66
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 16 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (96% IHS/EPA/USBR/BIA Federal Trust + BIL Tribal LSLR/EC)"
+is_holdout = false
+actual = 14.69
+threshold = 15.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "96% IHS/EPA/USBR/BIA Federal Trust + BIL Tribal LSLR/EC hold household bills strictly under $15.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen -28% Plains/NW Drought & Sub-Zero Main-Break Backup Coverage"
+is_holdout = true
+actual = 103.46
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Mni Wiconi / Standing Rock / Warm Springs looped transmission sustains >=100% reservation delivery."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 2.90
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 7.36
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 523.15
+threshold = 743.99
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $744M NPV."
+

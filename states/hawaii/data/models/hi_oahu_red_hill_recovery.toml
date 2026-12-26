@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state hawaii`
+
+[meta]
+id = "hi_oahu_red_hill_recovery"
+case_study = "oahu_red_hill_aquifer_recovery_and_desal"
+engine = "cortenforge 0.10.0 (models/corridor_engine/hi_oahu_red_hill_recovery)"
+title = "Oahu Red Hill Aquifer Recovery (Honolulu BWS & Waipahu/Ewa): Kalaeloa Desal, Reuse & 545 L/d Cuts"
+subtitle = "Co-optimizing Kalaeloa brackish desal, Honouliuli R-1 reuse, inland replacement wells restoring 20% urban capacity lost to the Navy Red Hill fuel leak, and cutting 545 L/d use across 848,868 residents."
+population = 848868
+baseline_capex_m = 1980.00
+certified_capex_m = 1408.73
+certified_npv_m = 1676.93
+savings_label = "Saves $571.3M capex & $1064.1M 20-yr NPV vs. siloed wellfields while cutting Red Hill Hydrocarbon/PFHxS Eq 8.5 -> 1.59 ppb & home use 545 -> 316 L/d ($14.48/mo)"
+assumptions_note = "Anchored to Honolulu BWS (631k; 0.0 ppb lead, 3.0 ppt trace PFHxS, Halawa/Aiea/Red Hill shaft closures), Waipahu-Ewa (217k; Kalaeloa Desalination Facility), 545 L/d use, and 52% DoD/DOH/USBR share."
+key_finding = "20% Lost Urban Oahu Well Capacity (Red Hill Fuel Spill) & 545 L/d Island Use locks in $1980.0M capex ($2741M 20-yr NPV) — while low-reuse proxies fall to 67% drought coverage and spike to 5.40 ppb Red Hill Hydrocarbon/PFHxS Eq under surge. CortenForge certifies 49.4 MGD conjunctive reuse/ASR via a 60-in AWWA trunk, 11.2-min polishing (8.5 -> 1.59 ppb), and 100% metering/xeriscape (545 -> 316 L/d) for $1408.7M capex ($1660/person) — passing 9/9 checks at $14.48/mo and saving $571.3M capex & $1064.1M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_aquifer_mining"
+label = "20% Lost Urban Oahu Well Capacity (Red Hill Fuel Spill) & 545 L/d Island Use"
+is_certified = false
+population = 848868
+capex_m = 1980.00
+capex_per_person = 2332.5
+npv_m = 2741.06
+stressed_npv_m = 3327.32
+key_metric_label = "Red Hill Hydrocarbon/PFHxS Eq / Home Use / Drought Cov / Bill"
+key_metric_value = "545 L/d HI Use · Red Hill 3 Shut Shafts · 0% CWS Vio / 0% PFAS > MCL · $2741M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves Honolulu BWS risking saltwater upconing in remaining basal aquifers during dry El Nino years."
+
+[[scenario]]
+id = "naive_low_reuse_proxy"
+label = "Naive Low-Desal Proxy (Caught by -28% El Nino Island Drought & Plume Holdouts)"
+is_certified = false
+population = 848868
+capex_m = 1075.83
+capex_per_person = 1267.4
+npv_m = 1278.93
+stressed_npv_m = 1544.87
+key_metric_label = "Red Hill Hydrocarbon/PFHxS Eq / Home Use / Drought Cov / Bill"
+key_metric_value = "67% drought cov · 5.40 ppb surge · 453 L/d (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Over-drafts Pearl Harbor basal lens and skips Kalaeloa desal + Honouliuli reuse expansion."
+
+[[scenario]]
+id = "gated_arid_conjunctive"
+label = "Goodhart-Gated Oahu Red Hill Recovery, Desal & Reuse Spine (49.4 MGD Reuse/ASR + 11.2-min Polish + 60-in Trunk)"
+is_certified = true
+population = 848868
+capex_m = 1408.73
+capex_per_person = 1659.5
+npv_m = 1676.93
+stressed_npv_m = 2025.73
+key_metric_label = "Red Hill Hydrocarbon/PFHxS Eq / Home Use / Drought Cov / Bill"
+key_metric_value = "1.59 ppb · 316 L/d · 132% cov · $14.48/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 49.4 MGD reuse/ASR, 11.2-min polishing, 60-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($14.48/mo)."
+
+[[gate_check]]
+id = "arid_contaminant_polish"
+name = "Finished Red Hill Hydrocarbon/PFHxS Eq (from 8.5 ppb Peak)"
+is_holdout = false
+actual = 1.59
+threshold = 1.80
+op = "<="
+unit = "ppb"
+passed = true
+note = "Sentinel GAC/RO polishing protects Oahu taps from Red Hill jet-fuel/AFFF plume migration."
+
+[[gate_check]]
+id = "arid_supply_balance"
+name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
+is_holdout = false
+actual = 131.75
+threshold = 115.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replaces uncontrolled deep-aquifer drawdown with conjunctive surface & reuse banking."
+
+[[gate_check]]
+id = "arid_home_use_cut"
+name = "Post-Metering/Xeriscape Home Use (from 545 L/d)"
+is_holdout = false
+actual = 316.10
+threshold = 330.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Universal metering & inclining-block outdoor rates cut extreme arid domestic deliveries."
+
+[[gate_check]]
+id = "arid_intertie_vel"
+name = "AWWA Conjunctive Regional Intertie Peak Velocity"
+is_holdout = false
+actual = 4.86
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 22 miles of regional spine."
+
+[[gate_check]]
+id = "arid_bill_cap"
+name = "Net Monthly Household Bill Delta (52% DoD Navy Red Hill Remediation + HI DOH BIL + USBR Desal)"
+is_holdout = false
+actual = 14.48
+threshold = 14.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "52% DoD Navy Red Hill Remediation + HI DOH BIL + USBR Desal hold household bills strictly under $14.50/mo."
+
+[[gate_check]]
+id = "holdout_arid_drought"
+name = "Unseen -28% El Nino Island Recharge Drought & Saltwater-Lens Protection"
+is_holdout = true
+actual = 108.00
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Kalaeloa desal, Honouliuli reuse & inland replacement wells sustain >=100% Oahu supply."
+
+[[gate_check]]
+id = "holdout_contam_surge"
+name = "Unseen +45% Red Hill Hydrocarbon/PFHxS Eq Plume Surge"
+is_holdout = true
+actual = 2.30
+threshold = 2.90
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-bed polishing proxies under +45% Red Hill Hydrocarbon/PFHxS Eq surge."
+
+[[gate_check]]
+id = "holdout_heatwave_vel"
+name = "Unseen +30% 105F High-Desert Heatwave Peak Velocity"
+is_holdout = true
+actual = 6.32
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
+is_holdout = true
+actual = 2025.73
+threshold = 2741.06
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, conjunctive reuse beats siloed $2741M NPV."
+

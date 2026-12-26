@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state kentucky`
+
+[meta]
+id = "ky_golden_triangle_ohio_pfas"
+case_study = "golden_triangle_ohio_river_regional_backbone"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ky_golden_triangle_ohio_pfas)"
+title = "Kentucky Golden Triangle (Louisville, Lexington, Northern KY, Hardin & Georgetown): Ohio River PFAS"
+subtitle = "Co-optimizing pooled GAC+IX & LSLR slashing Georgetown 12.0 ppt PFOS / 9.3 ppt PFOA, Louisville 7.5 ppt PFOA, and Hardin 6.0 ppb lead across 1,856,922 residents (40% of Kentucky)."
+population = 1856922
+baseline_capex_m = 1380.00
+certified_capex_m = 1078.68
+certified_npv_m = 1361.42
+savings_label = "Saves $301.3M capex & $643.7M 20-yr NPV vs. siloed micro-districts while cutting Ohio/Bluegrass PFOS/PFOA 12.0 -> 1.16 ppt & Hardin/Georgetown Lead Eq 6.0 -> 1.36 ppb ($5.11/mo)"
+assumptions_note = "Anchored to Louisville Water (807k; 7.5 ppt PFOA, 300 MGD), Lexington KY American (669k), Northern KY NKWD (260k), Hardin County WD #2 (76k; 6.0 ppb lead / 6.2 ppt PFOA), Georgetown (45k; 12.0 ppt PFOS / 9.3 ppt PFOA / 5.0 ppb lead), 32 KY PFAS CWS, and 44% KIA/settlement share."
+key_finding = "32 KY PFAS Utilities (1.34M Pop / 27.7% Tested) & 36,093 Legacy Lead Lines locks in $1380.0M capex ($2005M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt Ohio/Bluegrass PFOS/PFOA and 5.68 ppb Hardin/Georgetown Lead Eq under unseen plume surges. CortenForge certifies 14.2-min pooled GAC+IX (12.0 -> 1.16 ppt Ohio/Bluegrass PFOS/PFOA), 529 mJ/cm2 UV-AOP (6.0 -> 1.36 ppb), a 84-in AWWA blending loop, and 93% compliance remediation for $1078.7M capex ($581/person) — passing 9/9 checks at $5.11/mo and saving $301.3M capex & $643.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "32 KY PFAS Utilities (1.34M Pop / 27.7% Tested) & 36,093 Legacy Lead Lines"
+is_certified = false
+population = 1856922
+capex_m = 1380.00
+capex_per_person = 743.2
+npv_m = 2005.16
+stressed_npv_m = 2437.44
+key_metric_label = "Ohio/Bluegrass PFOS/PFOA / Hardin/Georgetown Lead Eq / Compliance Cure / Bill"
+key_metric_value = "1.34M KY PFAS Pop · Georgetown 12 ppt PFOS · Hardin 6 ppb Lead · $2005M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces Ohio River and Bluegrass karst utilities into separate GAC beds without pooled reactivation."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% Ohio River PFOS/PFOA & +40% Lead Holdouts)"
+is_certified = false
+population = 1856922
+capex_m = 689.52
+capex_per_person = 371.3
+npv_m = 975.73
+stressed_npv_m = 1185.19
+key_metric_label = "Ohio/Bluegrass PFOS/PFOA / Hardin/Georgetown Lead Eq / Compliance Cure / Bill"
+key_metric_value = "5.5 ppt surge · 5.68 ppb surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Breaks through EPA's 4.0 ppt PFAS MCL during low-flow Ohio River periods and delays Hardin/Georgetown LSLR."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Kentucky Golden Triangle PFAS & LSLR Hub (14.2-min GAC + 529 mJ AOP + 84-in Loop)"
+is_certified = true
+population = 1856922
+capex_m = 1078.68
+capex_per_person = 580.9
+npv_m = 1361.42
+stressed_npv_m = 1647.84
+key_metric_label = "Ohio/Bluegrass PFOS/PFOA / Hardin/Georgetown Lead Eq / Compliance Cure / Bill"
+key_metric_value = "1.16 ppt Ohio/Bluegrass PFOS/PFOA · 1.36 ppb · 93% cure · $5.11/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 14.2-min GAC+IX, 529 mJ UV-AOP, 84-in AWWA blending loop & compliance cure; passes 9/9 checks ($5.11/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished Ohio/Bluegrass PFOS/PFOA (from 12.0 ppt Peak)"
+is_holdout = false
+actual = 1.16
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX & Louisville riverbed filtration hold Ohio River/Bluegrass PFAS >3x below EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished Hardin/Georgetown Lead Eq (from 6.0 ppb Peak)"
+is_holdout = false
+actual = 1.36
+threshold = 1.60
+op = "<="
+unit = "ppb"
+passed = true
+note = "Accelerated LSLR & karst OCCT cuts Hardin (6.0 ppb) & Georgetown (5.0 ppb) lead well under Dutch 5.0 ppb."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.27
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 24 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "32-Utility Statewide PFAS Pooling & 36,093-Line Full-LSLR Readiness"
+is_holdout = false
+actual = 92.92
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Scales Louisville/NKWD/Lexington technical muscle across Bluegrass karst & Ohio River systems."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (44% KY KIA Cleaner Water + BIL EC/LSLR + PFAS Settlement)"
+is_holdout = false
+actual = 5.11
+threshold = 6.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "44% KY KIA Cleaner Water + BIL EC/LSLR + PFAS Settlement hold household bills strictly under $6.50/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Low-Flow Ohio River / Karst PFAS Surge (18.0 ppt Raw)"
+is_holdout = true
+actual = 1.74
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Lead / Karst Turbidity Spike (8.4 ppb Eq Raw)"
+is_holdout = true
+actual = 1.91
+threshold = 2.60
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% Hardin/Georgetown Lead Eq plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 5.55
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 1647.84
+threshold = 2005.16
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $2005M NPV."
+

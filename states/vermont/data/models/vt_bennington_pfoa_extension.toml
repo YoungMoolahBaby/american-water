@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state vermont`
+
+[meta]
+id = "vt_bennington_pfoa_extension"
+case_study = "bennington_pfoa_extension_vs_rural_poet"
+engine = "cortenforge 0.10.0 (models/corridor_engine/vt_bennington_pfoa_extension)"
+title = "Bennington & Southern Vermont PFOA Corridor (Bennington & Rutland): Polluter-Funded Extensions"
+subtitle = "Co-optimizing permanent municipal water extensions replacing perpetual private-well POET filters in Bennington alongside Vermont's 37.8% private-well bedrock arsenic risk across 31,750 anchor residents."
+population = 31750
+baseline_capex_m = 195.00
+certified_capex_m = 127.03
+certified_npv_m = 398.37
+savings_label = "Saves $68.0M capex & $122.8M 20-yr NPV vs. siloed micro-districts while cutting Bennington PFOA Plume 18.0 -> 1.15 ppt & Bedrock Arsenic/Co-PFAS Eq 6.5 -> 1.36 ppb ($16.87/mo)"
+assumptions_note = "Anchored to Bennington (13k; 1.2 ppb lead, Saint-Gobain PFOA municipal water extension), Rutland (19k), 243,796 private-well Vermonters (37.8%), VT 20 ppt sum-of-5 -> 4 ppt EPA alignment, and 78% settlement/BIL share."
+key_finding = "Perpetual Private-Well POET Carbon Maintenance & 37.8% Untested VT Private Wells locks in $195.0M capex ($521M 20-yr NPV) — while low-capex proxies spike to 5.4 ppt Bennington PFOA Plume and 6.15 ppb Bedrock Arsenic/Co-PFAS Eq under unseen plume surges. CortenForge certifies 16.7-min pooled GAC+IX (18.0 -> 1.15 ppt Bennington PFOA Plume), 558 mJ/cm2 UV-AOP (6.5 -> 1.36 ppb), a 24-in AWWA blending loop, and 94% compliance remediation for $127.0M capex ($4001/person) — passing 9/9 checks at $16.87/mo and saving $68.0M capex & $122.8M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Perpetual Private-Well POET Carbon Maintenance & 37.8% Untested VT Private Wells"
+is_certified = false
+population = 31750
+capex_m = 195.00
+capex_per_person = 6141.7
+npv_m = 521.17
+stressed_npv_m = 641.71
+key_metric_label = "Bennington PFOA Plume / Bedrock Arsenic/Co-PFAS Eq / Compliance Cure / Bill"
+key_metric_value = "37.8% Private Wells (#2 U.S.) · Bennington PFOA · 20 ppt -> 4 ppt · $521M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Locks homeowners into endless private-well carbon changeouts instead of polluter-funded municipal mains."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% Industrial PFOA & +40% Arsenic Holdouts)"
+is_certified = false
+population = 31750
+capex_m = 81.82
+capex_per_person = 2577.0
+npv_m = 290.30
+stressed_npv_m = 358.78
+key_metric_label = "Bennington PFOA Plume / Bedrock Arsenic/Co-PFAS Eq / Compliance Cure / Bill"
+key_metric_value = "5.4 ppt surge · 6.15 ppb surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Bennington GAC polishing and skips private-well extension tie-ins."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Bennington & Southern VT Municipal Extension Hub (16.7-min GAC + 558 mJ AOP + 24-in Loop)"
+is_certified = true
+population = 31750
+capex_m = 127.03
+capex_per_person = 4000.9
+npv_m = 398.37
+stressed_npv_m = 491.61
+key_metric_label = "Bennington PFOA Plume / Bedrock Arsenic/Co-PFAS Eq / Compliance Cure / Bill"
+key_metric_value = "1.15 ppt Bennington PFOA Plume · 1.36 ppb · 94% cure · $16.87/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 16.7-min GAC+IX, 558 mJ UV-AOP, 24-in AWWA blending loop & compliance cure; passes 9/9 checks ($16.87/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished Bennington PFOA Plume (from 18.0 ppt Peak)"
+is_holdout = false
+actual = 1.15
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Municipal main extensions + pooled GAC hold Bennington PFOA >3x below EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished Bedrock Arsenic/Co-PFAS Eq (from 6.5 ppb Peak)"
+is_holdout = false
+actual = 1.36
+threshold = 1.60
+op = "<="
+unit = "ppb"
+passed = true
+note = "Centralized bedrock arsenic & co-PFAS polishing eliminates rural household filter fatigue."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.92
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 10 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "37.8% Private-Well Testing/Extension & 1,587-Line GRR/LSLR Readiness"
+is_holdout = false
+actual = 94.49
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replaces perpetual POET filters with permanent municipal connections and zero-fee GRR removal."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (90% Saint-Gobain Polluter Settlement + VT DEC BIL EC)"
+is_holdout = false
+actual = 16.87
+threshold = 18.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "90% Saint-Gobain Polluter Settlement + VT DEC BIL EC hold household bills strictly under $18.50/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Industrial PFOA Plume Surge (27.0 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Fractured-Bedrock Arsenic Spike (9.1 ppb Eq Raw)"
+is_holdout = true
+actual = 1.91
+threshold = 2.60
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% Bedrock Arsenic/Co-PFAS Eq plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 6.40
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 491.61
+threshold = 521.17
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $521M NPV."
+

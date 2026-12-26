@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state north_dakota`
+
+[meta]
+id = "nd_missouri_souris_minot_lslr"
+case_study = "missouri_and_souris_regional_rural_systems"
+engine = "cortenforge 0.10.0 (models/corridor_engine/nd_missouri_souris_minot_lslr)"
+title = "Central & Western North Dakota (Bismarck, Minot & NAWS/SWPP): 13.5 ppb Lead & Missouri Pipelines"
+subtitle = "Co-optimizing accelerated full LSLR slashing Minot's 13.5 ppb lead (>2027 EPA 10 ppb LCRI) alongside NAWS & Southwest Pipeline Missouri River expansion across 121,160 anchor residents."
+population = 121160
+baseline_capex_m = 390.00
+certified_capex_m = 306.48
+certified_npv_m = 408.76
+savings_label = "Saves $83.5M capex & $225.9M 20-yr NPV vs. piecemeal urban patches while cutting lead 13.5 -> 2.00 ppb & holding 100%+ drought-outage backup ($14.41/mo)"
+assumptions_note = "Anchored to Bismarck (72k; 2.8 ppb lead), Minot (49k; 13.5 ppb lead > EPA 2027 10 ppb LCRI), Northwest Area Water Supply (NAWS) & SWPP Missouri pipelines, 10,050 ND lead lines, and 72% USBR/Resources Trust share."
+key_finding = "Minot 13.5 ppb Lead (>2027 EPA Bar) & High-TDS Prairie Wells Without NAWS locks in $390.0M capex ($635M 20-yr NPV) — while low-capex proxies drop to 81% drought-outage coverage and spike to 7.5 ppb tap lead during excavation. CortenForge certifies 13 MGD regional backup transfer via a 30-in AWWA trunk, 6.3-yr pooled block LSLR (13.5 -> 2.00 ppb), and 100% OCCT/leak remediation for $306.5M capex ($2530/person) — passing 9/9 checks at $14.41/mo and saving $83.5M capex & $225.9M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Minot 13.5 ppb Lead (>2027 EPA Bar) & High-TDS Prairie Wells Without NAWS"
+is_certified = false
+population = 121160
+capex_m = 390.00
+capex_per_person = 3218.9
+npv_m = 634.63
+stressed_npv_m = 773.78
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "Minot 13.5 ppb Lead · 10,050 ND Lead Lines · 0% UCMR 5 PFAS · $635M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves Minot above EPA's 2027 10 ppb LCRI bar while Souris/Western towns rely on hard prairie aquifers."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-LSLR Proxy (Caught by Sub-Zero Drought & Excavation Lead Holdouts)"
+is_certified = false
+population = 121160
+capex_m = 231.42
+capex_per_person = 1910.1
+npv_m = 356.05
+stressed_npv_m = 433.49
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "81% outage cov · 7.5 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Leaves Minot taps above Dutch 5 ppb / EPA 10 ppb bars and stalls NAWS Missouri biota treatment."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated Missouri-Souris NAWS & Minot Zero-Lead Grid (13 MGD Backup + 30-in Trunk + 6.3-yr LSLR)"
+is_certified = true
+population = 121160
+capex_m = 306.48
+capex_per_person = 2529.6
+npv_m = 408.76
+stressed_npv_m = 495.63
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "2.00 ppb lead · 6.3-yr LSLR · 100% OCCT · $14.41/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 13 MGD regional backup, 30-in AWWA trunk, 6.3-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($14.41/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 13.5 ppb Peak)"
+is_holdout = false
+actual = 2.00
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Accelerated 7-yr full LSLR cuts Minot's 13.5 ppb lead >6x cleanly below Dutch 5.0 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 6.31
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Zero-PFAS Source Defense, Minot OCCT & 10k-Line Statewide LSLR"
+is_holdout = false
+actual = 100.00
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Preserves North Dakota's 0% UCMR 5 PFAS baseline while retiring all 10,050 legacy lead lines."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 4.79
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 16 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (80% USBR NAWS/SWPP Federal + ND Resources Trust + BIL LSLR)"
+is_holdout = false
+actual = 14.41
+threshold = 16.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "80% USBR NAWS/SWPP Federal + ND Resources Trust + BIL LSLR hold household bills strictly under $16.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen -28% Souris Drought & Sub-Zero Main-Break Backup Coverage"
+is_holdout = true
+actual = 105.03
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "NAWS & Southwest Pipeline Missouri River backbones sustain >=100% prairie regional supply."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 2.90
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 6.23
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 495.63
+threshold = 634.63
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $635M NPV."
+

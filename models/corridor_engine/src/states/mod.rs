@@ -9,10 +9,12 @@ pub mod california;
 pub mod delaware;
 pub mod district_of_columbia;
 pub mod georgia;
+pub mod hawaii;
 pub mod idaho;
 pub mod illinois;
 pub mod iowa;
 pub mod kansas;
+pub mod kentucky;
 pub mod maine;
 pub mod maryland;
 pub mod massachusetts;
@@ -20,15 +22,21 @@ pub mod michigan;
 pub mod mississippi;
 pub mod missouri;
 pub mod montana;
+pub mod nebraska;
 pub mod nevada;
 pub mod new_york;
 pub mod north_carolina;
+pub mod north_dakota;
 pub mod oklahoma;
 pub mod oregon;
 pub mod puerto_rico;
 pub mod south_carolina;
+pub mod south_dakota;
 pub mod tennessee;
 pub mod texas;
+pub mod tribal_nations;
+pub mod utah;
+pub mod vermont;
 pub mod virginia;
 pub mod washington;
 
@@ -67,6 +75,14 @@ pub fn run_all_corridors() -> Result<Vec<CorridorOutput>, OptError> {
     out.extend(tennessee::run()?);
     out.extend(nevada::run()?);
     out.extend(arizona::run()?);
+    out.extend(vermont::run()?);
+    out.extend(kentucky::run()?);
+    out.extend(utah::run()?);
+    out.extend(north_dakota::run()?);
+    out.extend(nebraska::run()?);
+    out.extend(south_dakota::run()?);
+    out.extend(hawaii::run()?);
+    out.extend(tribal_nations::run()?);
     Ok(out)
 }
 
@@ -101,6 +117,14 @@ pub fn run_state_corridors(state_id: &str) -> Result<Vec<CorridorOutput>, OptErr
         "tennessee" => tennessee::run(),
         "nevada" => nevada::run(),
         "arizona" => arizona::run(),
+        "vermont" => vermont::run(),
+        "kentucky" => kentucky::run(),
+        "utah" => utah::run(),
+        "north_dakota" => north_dakota::run(),
+        "nebraska" => nebraska::run(),
+        "south_dakota" => south_dakota::run(),
+        "hawaii" => hawaii::run(),
+        "tribal_nations" => tribal_nations::run(),
         other => panic!("unknown state_id '{other}' in models/corridor_engine"),
     }
 }

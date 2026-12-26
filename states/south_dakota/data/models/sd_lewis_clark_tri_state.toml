@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state south_dakota`
+
+[meta]
+id = "sd_lewis_clark_tri_state"
+case_study = "lewis_clark_tri_state_wholesale_model"
+engine = "cortenforge 0.10.0 (models/corridor_engine/sd_lewis_clark_tri_state)"
+title = "Lewis & Clark Tri-State Wholesale Spine (Sioux Falls & Brookings): 8 ppb Lead & 81 ppb TTHM"
+subtitle = "Co-optimizing Lewis & Clark Missouri River wholesale expansion, Brookings's 8.0 ppb lead & 81.0 ppb TTHM violation cure, and 5,031 statewide lead-line removals across 239,839 residents."
+population = 239839
+baseline_capex_m = 525.00
+certified_capex_m = 447.25
+certified_npv_m = 577.85
+savings_label = "Saves $77.7M capex & $246.1M 20-yr NPV vs. piecemeal urban patches while cutting lead 8.0 -> 1.54 ppb & holding 100%+ drought-outage backup ($10.00/mo)"
+assumptions_note = "Anchored to Sioux Falls (216k; 3.0 ppb lead), Brookings (23k; 8.0 ppb lead / 81.0 ppb TTHM SDWIS vio), Lewis & Clark 20-member tri-state Missouri River system, 5,031 SD lead lines, and 62% USBR/DANR share."
+key_finding = "Shallow Big Sioux Drought Wells, Brookings 81 ppb TTHM / 8 ppb Lead & 5k Lines locks in $525.0M capex ($824M 20-yr NPV) — while low-capex proxies drop to 68% drought-outage coverage and spike to 4.5 ppb tap lead during excavation. CortenForge certifies 20 MGD regional backup transfer via a 36-in AWWA trunk, 9.3-yr pooled block LSLR (8.0 -> 1.54 ppb), and 98% OCCT/leak remediation for $447.3M capex ($1865/person) — passing 9/9 checks at $10.00/mo and saving $77.7M capex & $246.1M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Shallow Big Sioux Drought Wells, Brookings 81 ppb TTHM / 8 ppb Lead & 5k Lines"
+is_certified = false
+population = 239839
+capex_m = 525.00
+capex_per_person = 2189.0
+npv_m = 823.99
+stressed_npv_m = 1003.73
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "Brookings 8.0 ppb Lead / 81 ppb TTHM Vio · 5,031 SD Lead Lines · $824M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves growing Eastern SD cities constrained by shallow glacial aquifers instead of Missouri wholesale."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-LSLR Proxy (Caught by Big Sioux Drought & Excavation Lead Holdouts)"
+is_certified = false
+population = 239839
+capex_m = 348.29
+capex_per_person = 1452.2
+npv_m = 488.37
+stressed_npv_m = 593.05
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "68% outage cov · 4.5 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 5
+checks_total = 9
+summary = "Leaves Brookings above Dutch 5 ppb lead & 80 ppb TTHM ceilings and slows Lewis & Clark Phase II."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated Lewis & Clark Missouri Wholesale & LSLR Spine (20 MGD Backup + 36-in Trunk + 9.3-yr LSLR)"
+is_certified = true
+population = 239839
+capex_m = 447.25
+capex_per_person = 1864.8
+npv_m = 577.85
+stressed_npv_m = 699.94
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "1.54 ppb lead · 9.3-yr LSLR · 98% OCCT · $10.00/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 20 MGD regional backup, 36-in AWWA trunk, 9.3-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($10.00/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 8.0 ppb Peak)"
+is_holdout = false
+actual = 1.54
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Pooled full block LSLR cuts Brookings's 8.0 ppb lead >4x cleanly below Dutch 5.0 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 9.29
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Brookings 81 ppb TTHM Cure, OCCT & Tri-State Wholesale Readiness"
+is_holdout = false
+actual = 97.65
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pairs Missouri River blending with GAC/DBP control and full 5,031-line statewide LSLR."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 5.10
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 20 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (78% USBR Lewis & Clark Federal (80% Cost-Share) + SD DANR BIL LSLR)"
+is_holdout = false
+actual = 10.00
+threshold = 13.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "78% USBR Lewis & Clark Federal (80% Cost-Share) + SD DANR BIL LSLR hold household bills strictly under $13.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen -28% Big Sioux River Drought & Main-Break Wholesale Coverage"
+is_holdout = true
+actual = 103.93
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Expanded 60-MGD Lewis & Clark Missouri River wholesale sustains >=100% Eastern SD supply."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 2.23
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 6.63
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 699.94
+threshold = 823.99
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $824M NPV."
+

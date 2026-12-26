@@ -1,0 +1,107 @@
+//! Priority #52 Hawaii L4 corridor specifications (`models/corridor_engine`).
+
+#![forbid(unsafe_code)]
+
+use cortenforge::sim::codesign::OptError;
+
+use crate::archetypes::{
+    run_arid_reuse_brackish, run_rural_consolidation, AridReuseBrackishSpec,
+    RuralConsolidationSpec,
+};
+use crate::CorridorOutput;
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    let oahu_red_hill = AridReuseBrackishSpec {
+        state_id: "hawaii",
+        model_id: "hi_oahu_red_hill_recovery",
+        case_study: "oahu_red_hill_aquifer_recovery_and_desal",
+        title: "Oahu Red Hill Aquifer Recovery (Honolulu BWS & Waipahu/Ewa): Kalaeloa Desal, Reuse & 545 L/d Cuts",
+        subtitle: "Co-optimizing Kalaeloa brackish desal, Honouliuli R-1 reuse, inland replacement wells restoring 20% urban capacity lost to the Navy Red Hill fuel leak, and cutting 545 L/d use across 848,868 residents.",
+        population: 848_868,
+        households: 295_000.0,
+        baseline_home_use_lpd: 545.0,
+        target_home_use_lpd: 330.0,
+        raw_contaminant_val: 8.5,
+        contaminant_name: "Red Hill Hydrocarbon/PFHxS Eq",
+        contaminant_unit: "ppb",
+        contaminant_bar: 1.80,
+        contaminant_holdout_bar: 2.90,
+        regional_demand_mgd: 110.0,
+        surface_base_mgd: 58.0,
+        trunk_miles: 22.0,
+        awwa_pipes_in: [48.0, 54.0, 60.0, 72.0, 84.0],
+        grant_share: 0.52,
+        grant_label: "52% DoD Navy Red Hill Remediation + HI DOH BIL + USBR Desal",
+        baseline_capex_m: 1_980.0,
+        baseline_om_m: 56.0,
+        existing_om_offset_m: 20.0,
+        reuse_base_capex_m: 440.0,
+        reuse_slope_capex_m: 8.2,
+        polish_base_capex_m: 145.0,
+        polish_slope_capex_m: 6.4,
+        xeri_capex_m: 125.0,
+        bill_cap_usd: 14.50,
+        min_capex_savings_m: 260.0,
+        min_npv_savings_m: 550.0,
+        siloed_label: "20% Lost Urban Oahu Well Capacity (Red Hill Fuel Spill) & 545 L/d Island Use",
+        siloed_metric_note: "545 L/d HI Use · Red Hill 3 Shut Shafts · 0% CWS Vio / 0% PFAS > MCL",
+        siloed_summary: "Leaves Honolulu BWS risking saltwater upconing in remaining basal aquifers during dry El Nino years.",
+        naive_label: "Naive Low-Desal Proxy (Caught by -28% El Nino Island Drought & Plume Holdouts)",
+        naive_summary: "Over-drafts Pearl Harbor basal lens and skips Kalaeloa desal + Honouliuli reuse expansion.",
+        gated_prefix: "Goodhart-Gated Oahu Red Hill Recovery, Desal & Reuse Spine",
+        assumptions_note: "Anchored to Honolulu BWS (631k; 0.0 ppb lead, 3.0 ppt trace PFHxS, Halawa/Aiea/Red Hill shaft closures), Waipahu-Ewa (217k; Kalaeloa Desalination Facility), 545 L/d use, and 52% DoD/DOH/USBR share.",
+        contaminant_note: "Sentinel GAC/RO polishing protects Oahu taps from Red Hill jet-fuel/AFFF plume migration.",
+        drought_label: "Unseen -28% El Nino Island Recharge Drought & Saltwater-Lens Protection",
+        drought_note: "Kalaeloa desal, Honouliuli reuse & inland replacement wells sustain >=100% Oahu supply.",
+    };
+
+    let neighbor_islands = RuralConsolidationSpec {
+        state_id: "hawaii",
+        model_id: "hi_neighbor_islands_wildfire_cesspool",
+        case_study: "neighbor_islands_wildfire_and_cesspool_corridors",
+        title: "Neighbor Islands (Maui Wailuku/Lahaina, Hawaii Island Hilo & Kauai Lihue): Wildfire & 88k Cesspools",
+        subtitle: "Co-optimizing fire-flow storage & backup power (Maui Lahaina/Upcountry wildfire resilience), Act 125 cesspool conversion (88,000 units), and 56k catchment testing across 148,842 residents.",
+        population: 148_842,
+        households: 56_000.0,
+        raw_contaminant_val: 48.0,
+        contaminant_name: "Wildfire VOC / Cesspool Nitrate Eq",
+        contaminant_unit: "ppb",
+        contaminant_bar: 16.0,
+        contaminant_holdout_bar: 26.0,
+        transfer_mgd: 18.0,
+        trunk_miles: 16.0,
+        awwa_pipes_in: [24.0, 30.0, 36.0, 42.0, 48.0],
+        storage_target_hr: 48.0,
+        grant_share: 0.78,
+        grant_label: "78% FEMA Maui Wildfire Recovery + HI DOH BIL/CWSRF Act 125",
+        baseline_capex_m: 450.0,
+        baseline_om_m: 21.0,
+        existing_om_offset_m: 11.5,
+        treat_base_capex_m: 86.0,
+        treat_slope_capex_m: 3.6,
+        storage_slope_capex_m: 1.4,
+        cure_capex_m: 64.0,
+        bill_cap_usd: 15.50,
+        min_capex_savings_m: 55.0,
+        min_npv_savings_m: 130.0,
+        siloed_label: "Wildfire Depressurization Risk, 88,000 Coastal Cesspools & 82.5% Impaired Waters",
+        siloed_metric_note: "88k Cesspools (2050 Mandate) · 82.5% Impaired · 56k Catchment Homes",
+        siloed_summary: "Leaves isolated Neighbor Island grids vulnerable to Lahaina-scale wildfire depressurization and cesspool plumes.",
+        naive_label: "Naive Low-Storage Proxy (Caught by +50% Post-Fire VOC & Wildfire Grid-Loss Holdouts)",
+        naive_summary: "Drops fire-flow pressure during power shutoffs and stalls Hawaii's 2050 cesspool conversion mandate.",
+        gated_prefix: "Goodhart-Gated Neighbor Islands Wildfire-Hardened & Cesspool-Free Grid",
+        assumptions_note: "Anchored to Wailuku/Central Maui (75k; Lahaina/Upcountry wildfire pressure hardening), Hilo Hawaii Island (39k), Lihue-Kapaa Kauai (35k), 88,000 HI cesspools (Act 125), 56,296 catchment residents, and 66% FEMA/DOH share.",
+        contaminant_note: "Post-wildfire VOC/GAC polishing & cesspool sewer conversions protect volcanic aquifers & coastal reefs.",
+        storage_label: "Wildfire-Hardened Fire-Flow Tanks & N+1 Diesel/Solar Backup Autonomy",
+        storage_note: "Prevents Lahaina-style distribution depressurization when wildfire winds knock out island power.",
+        cure_label: "Act 125 Cesspool Conversion, 56k Catchment Testing & County Grid Readiness",
+        cure_note: "Accelerates cesspool-to-sewer upgrades while funding free catchment-water testing for rural homes.",
+        holdout_contam_label: "Unseen +50% Post-Wildfire VOC / Coastal Nitrate Surge (72.0 ppb Raw)",
+        holdout_outage_label: "Unseen Wildfire Windstorm Power-Loss Autonomy (+25% Fire-Flow Draw)",
+    };
+
+    Ok(vec![
+        run_arid_reuse_brackish(&oahu_red_hill)?,
+        run_rural_consolidation(&neighbor_islands)?,
+    ])
+}

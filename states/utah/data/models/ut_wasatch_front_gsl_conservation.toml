@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state utah`
+
+[meta]
+id = "ut_wasatch_front_gsl_conservation"
+case_study = "wasatch_front_seismic_and_great_salt_lake"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ut_wasatch_front_gsl_conservation)"
+title = "Wasatch Front Conservancy Grid (Salt Lake City, West Jordan, Granger-Hunter & Provo): 640 L/d & GSL"
+subtitle = "Co-optimizing universal secondary-water metering & turf removal saving Great Salt Lake inflows (cutting 640 L/d #3 U.S. use), SLC 18.2 ppt PFHxS / 7.1 ppt PFOS polishing, and seismic backup across 738,008 residents."
+population = 738008
+baseline_capex_m = 1520.00
+certified_capex_m = 1203.51
+certified_npv_m = 1460.08
+savings_label = "Saves $316.5M capex & $657.9M 20-yr NPV vs. siloed wellfields while cutting SLC PFHxS/PFOS 18.2 -> 1.71 ppt & home use 640 -> 371 L/d ($14.67/mo)"
+assumptions_note = "Anchored to Salt Lake City (384k; 18.2 ppt PFHxS / 7.1 ppt PFOS), Granger-Hunter (121k), West Jordan (117k), Provo (116k; 4.3 ppb lead), UT HB 242 secondary metering, 640 L/d use, and 42% DWRe/WIFIA share."
+key_finding = "Unmetered Secondary Lawns (640 L/d), Great Salt Lake Collapse & SLC 18.2 ppt PFHxS locks in $1520.0M capex ($2118M 20-yr NPV) — while low-reuse proxies fall to 67% drought coverage and spike to 11.57 ppt SLC PFHxS/PFOS under surge. CortenForge certifies 42.9 MGD conjunctive reuse/ASR via a 54-in AWWA trunk, 15.8-min polishing (18.2 -> 1.71 ppt), and 100% metering/xeriscape (640 -> 371 L/d) for $1203.5M capex ($1631/person) — passing 9/9 checks at $14.67/mo and saving $316.5M capex & $657.9M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_aquifer_mining"
+label = "Unmetered Secondary Lawns (640 L/d), Great Salt Lake Collapse & SLC 18.2 ppt PFHxS"
+is_certified = false
+population = 738008
+capex_m = 1520.00
+capex_per_person = 2059.6
+npv_m = 2117.97
+stressed_npv_m = 2571.47
+key_metric_label = "SLC PFHxS/PFOS / Home Use / Drought Cov / Bill"
+key_metric_value = "640 L/d UT Use (#3 U.S.) · SLC 18.2 ppt PFHxS · $15.0B UT Backlog · $2118M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Drains Wasatch snowpack into unpriced lawns while exposing Great Salt Lake dust and seismic aqueducts."
+
+[[scenario]]
+id = "naive_low_reuse_proxy"
+label = "Naive Low-Conservation Proxy (Caught by -28% Wasatch Drought & PFHxS Holdouts)"
+is_certified = false
+population = 738008
+capex_m = 918.62
+capex_per_person = 1244.7
+npv_m = 1108.41
+stressed_npv_m = 1339.58
+key_metric_label = "SLC PFHxS/PFOS / Home Use / Drought Cov / Bill"
+key_metric_value = "67% drought cov · 11.57 ppt surge · 531 L/d (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Fails Great Salt Lake inflow recovery and leaves Salt Lake City above EPA's 10 ppt PFHxS / 4 ppt PFOS bars."
+
+[[scenario]]
+id = "gated_arid_conjunctive"
+label = "Goodhart-Gated Wasatch Front Reuse, Metering & Seismic Spine (42.9 MGD Reuse/ASR + 15.8-min Polish + 54-in Trunk)"
+is_certified = true
+population = 738008
+capex_m = 1203.51
+capex_per_person = 1630.8
+npv_m = 1460.08
+stressed_npv_m = 1764.92
+key_metric_label = "SLC PFHxS/PFOS / Home Use / Drought Cov / Bill"
+key_metric_value = "1.71 ppt · 371 L/d · 132% cov · $14.67/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 42.9 MGD reuse/ASR, 15.8-min polishing, 54-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($14.67/mo)."
+
+[[gate_check]]
+id = "arid_contaminant_polish"
+name = "Finished SLC PFHxS/PFOS (from 18.2 ppt Peak)"
+is_holdout = false
+actual = 1.71
+threshold = 2.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX slashes Salt Lake City's 18.2 ppt PFHxS & 7.1 ppt PFOS >5x below EPA MCLs."
+
+[[gate_check]]
+id = "arid_supply_balance"
+name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
+is_holdout = false
+actual = 131.97
+threshold = 115.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replaces uncontrolled deep-aquifer drawdown with conjunctive surface & reuse banking."
+
+[[gate_check]]
+id = "arid_home_use_cut"
+name = "Post-Metering/Xeriscape Home Use (from 640 L/d)"
+is_holdout = false
+actual = 371.20
+threshold = 385.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Universal metering & inclining-block outdoor rates cut extreme arid domestic deliveries."
+
+[[gate_check]]
+id = "arid_intertie_vel"
+name = "AWWA Conjunctive Regional Intertie Peak Velocity"
+is_holdout = false
+actual = 5.22
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 24 miles of regional spine."
+
+[[gate_check]]
+id = "arid_bill_cap"
+name = "Net Monthly Household Bill Delta (50% UT DWRe Secondary Metering + Great Salt Lake Trust + WIFIA)"
+is_holdout = false
+actual = 14.67
+threshold = 16.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "50% UT DWRe Secondary Metering + Great Salt Lake Trust + WIFIA hold household bills strictly under $16.00/mo."
+
+[[gate_check]]
+id = "holdout_arid_drought"
+name = "Unseen -28% Wasatch Snowpack Drought & Fault-Crossing Backup Coverage"
+is_holdout = true
+actual = 108.24
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Universal secondary metering, reuse & seismic interties sustain >=100% supply & protect GSL inflows."
+
+[[gate_check]]
+id = "holdout_contam_surge"
+name = "Unseen +45% SLC PFHxS/PFOS Plume Surge"
+is_holdout = true
+actual = 2.47
+threshold = 3.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed polishing proxies under +45% SLC PFHxS/PFOS surge."
+
+[[gate_check]]
+id = "holdout_heatwave_vel"
+name = "Unseen +30% 105F High-Desert Heatwave Peak Velocity"
+is_holdout = true
+actual = 6.78
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
+is_holdout = true
+actual = 1764.92
+threshold = 2117.97
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, conjunctive reuse beats siloed $2118M NPV."
+

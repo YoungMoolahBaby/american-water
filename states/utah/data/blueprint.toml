@@ -1,0 +1,97 @@
+# Utah Regional Water Blueprint (2026–2036): Priority #47 National L4 Action Plan
+
+[meta]
+title = "Utah Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #47 national triage action plan: cutting Utah's #3-highest U.S. domestic water use (640 L/day) via universal secondary-water metering & turf bans to restore Great Salt Lake inflows, polishing Salt Lake City's 18.2 ppt PFHxS / 7.1 ppt PFOS across 409k PFAS-exposed Utahns, scaling Washington County's Regional Reuse System instead of a multi-billion Lake Powell pipeline, and retiring 1,022 lead lines."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 843,248 anchor-corridor residents — 23.8% of Utah) and 2025/2026 EPA UCMR 5 / SDWIS / UT DDW / DWRe disclosures. Utah's 640 L/day domestic delivery (more than 4x Israel's 152 L/d) reflects unmetered flat-rate secondary lawn irrigation — making HB 242 secondary metering and turf reform the fastest, cheapest supply source in the American West."
+
+[[pillar]]
+id = "wasatch_front_great_salt_lake_and_slc_pfas"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Cut 640 -> 371 L/d Use, Restore Great Salt Lake Inflows & Polish SLC 18.2 ppt PFHxS"
+title = "Complete Universal Secondary Metering, 42.9 MGD Reuse/Seismic Spine & SLC GAC+IX"
+tagline = "Save $316.5M capex & $657.9M NPV while cutting SLC PFHxS 18.2 -> 1.71 ppt & use 640 -> 371 L/d ($14.67/mo)"
+sandbox_model = "ut_wasatch_front_gsl_conservation"
+cities = ["salt_lake_city", "granger_hunter", "west_jordan", "provo"]
+bodies = ["ut_dwre", "ut_ddw", "ut_dwri", "local_utilities"]
+seams = ["ut_640l_home_use_and_great_salt_lake_collapse", "ut_slc_18ppt_pfhxs_and_409k_pfas"]
+capex_label = "$1,203.5M certified Wasatch Front conservation, seismic & PFAS spine ($1,631/person)"
+savings_label = "Saves $316.5M capex & $657.9M 20-yr NPV vs. new dam diversions; 100% secondary metering/GSL rescue ($14.67/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ut_wasatch_front_gsl_conservation, 9/9 checks) proves chasing 640 L/day unmetered lawn demand with new Wasatch dams and Bear River diversions locks in $1,520.0M capex ($2,118M NPV) — while low-conservation proxies fall to 67% coverage in -28% Wasatch droughts and spike to 11.57 ppt PFHxS. Certifying 42.9 MGD conjunctive reuse/ASR via a 54-in seismic-hardened spine, 15.8-min GAC+IX polishing (18.2 -> 1.71 ppt), and 100% HB 242 metering/xeriscape (640 -> 371 L/d) passes 9/9 checks at $14.67/mo."
+concrete_action = "Salt Lake City Public Utilities, Jordan Valley WCD, Central Utah WCD, Weber Basin WCD, and UT DWRe enforce HB 242 universal secondary-water metering ahead of 2030, dedicate saved Bear/Weber/Jordan water legally to the Great Salt Lake via instream-flow shepherding, and install GAC+IX on Salt Lake City PFAS wells."
+policy_lever = "Utah HB 242 Secondary Water Metering Mandate + Great Salt Lake Instream Flow Shepherding + UT DWRe Turf Rebates."
+source = "https://water.utah.gov/"
+
+[[pillar]]
+id = "st_george_virgin_basin_regional_reuse"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Washington County Regional Reuse & Turf Caps vs. Multi-Billion Lake Powell Pipeline"
+title = "Scale 9.5 MGD Virgin Basin Reuse/Banking & Desert Turf Limits in St. George"
+tagline = "Save $144.0M capex & $254.1M NPV while cutting desert use 640 -> 371 L/d ($15.08/mo)"
+sandbox_model = "ut_st_george_virgin_reuse"
+cities = ["st_george"]
+bodies = ["ut_dwre", "ut_dwri", "ut_ddw", "local_utilities"]
+seams = ["ut_640l_home_use_and_great_salt_lake_collapse", "ut_15b_growth_backlog_and_12_health_violators"]
+capex_label = "$296.0M certified Washington County Regional Reuse & conservation hub ($2,813/person)"
+savings_label = "Saves $144.0M capex & $254.1M 20-yr NPV vs. solo import/wellfields; avoids $2.5B+ Lake Powell debt ($15.08/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ut_st_george_virgin_reuse, 9/9 checks) proves relying on single-river Virgin Basin flows and speculative Colorado River mega-pipelines locks in $440.0M+ near-term capex ($685M NPV) — while low-reuse proxies fall to 68% drought coverage. Certifying 9.5 MGD Regional Reuse System / Sand Hollow ASR via a 30-in trunk, 10.7-min RO/GAC polishing (8.5 -> 1.70 ppb eq), and 100% desert turf bans/metering (640 -> 371 L/d) passes 9/9 checks at $15.08/mo."
+concrete_action = "Washington County Water Conservancy District (WCWCD) and St. George accelerate the Regional Reuse System (upgrading wastewater to indirect/direct potable reuse), enforce new-construction desert turf bans, and convert remaining non-functional grass using USBR WaterSMART grants."
+policy_lever = "WCWCD Regional Reuse System + USBR WaterSMART Reuse Grants + Mandatory New-Build Turf Caps."
+source = "https://wcwcd.org/"
+
+[[pillar]]
+id = "close_409k_pfas_exposure_and_seismic_aqueducts"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–5 · Protect 409,152 Utahns Across 4 PFAS Utilities & Harden Wasatch Fault Crossings"
+title = "Upgrade All 4 UCMR 5 PFAS Utilities by 2029 & Retrofit Fault-Crossing Aqueducts"
+tagline = "Eliminate Utah's 11.7% tested PFAS exposure & protect 2.5M Wasatch residents from earthquake breaks"
+sandbox_model = "ut_wasatch_front_gsl_conservation"
+cities = ["salt_lake_city", "west_jordan", "granger_hunter", "provo"]
+bodies = ["ut_ddw", "ut_dwre", "local_utilities"]
+seams = ["ut_slc_18ppt_pfhxs_and_409k_pfas", "ut_15b_growth_backlog_and_12_health_violators"]
+capex_label = "4 UCMR 5 PFAS utilities (409,152 residents) + Wasatch Fault flexible-joint aqueduct retrofits"
+savings_label = "Retires Salt Lake City/Hill AFB corridor PFAS plumes & prevents multi-week post-quake water loss"
+what_model_proves = "4 of 129 tested Utah utilities serve 409,152 residents (11.7% tested) above EPA's 4.0 ppt PFAS MCLs (led by Salt Lake City 18.2 ppt PFHxS / 7.1 ppt PFOS), while major Wasatch water conduits cross active earthquake fault segments."
+concrete_action = "UT Division of Drinking Water deploys BIL Emerging Contaminants grants and DoD Hill AFB AFFF cost recovery for all 4 PFAS systems while FEMA BRIC + WIFIA finance seismic-resilient pipe crossings."
+policy_lever = "UT DDW BIL EC Principal Forgiveness + DoD Hill AFB AFFF Cost Recovery + Wasatch Seismic Resilience Fund."
+source = "https://deq.utah.gov/division-drinking-water"
+
+[[pillar]]
+id = "reform_property_tax_water_pricing_and_12_violators"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–7 · Shift Water Pricing From Property Taxes to Volumetric Tiers & Cure 12 Violators"
+title = "End Hidden Property-Tax Water Subsidies & Consolidate 5 Rural Serious Violators"
+tagline = "Align water bills with actual consumption & bridge Utah's $15.0B ($4,239/p) growth backlog fairly"
+sandbox_model = "ut_wasatch_front_gsl_conservation"
+cities = ["provo", "salt_lake_city", "st_george"]
+bodies = ["ut_dwre", "ut_psc", "ut_ddw", "local_utilities"]
+seams = ["ut_640l_home_use_and_great_salt_lake_collapse", "ut_15b_growth_backlog_and_12_health_violators"]
+capex_label = "12 health-violating CWS (5 serious violators) across 520 systems + volumetric tiered rate reform"
+savings_label = "Replaces flat property-tax water subsidies that mask true cost with conservation-rewarding volumetric tiers"
+what_model_proves = "Utah's regional conservancy districts collect substantial revenue via property taxes rather than volumetric water bills, dulling conservation price signals even as 520 utilities face a $15.0B 20-year backlog and 12 health-rule violators."
+concrete_action = "Utah Legislature requires steeply tiered volumetric water pricing (eliminating flat-rate unmetered water), conditions DWRe/DDW loans on verified conservation tiers, and consolidates all 5 rural serious violators."
+policy_lever = "Utah Volumetric Water Rate Reform Act + DWRe Conservation-Conditional Loans + Rural Circuit Riders."
+source = "https://water.utah.gov/conservation/"
+
+[[pillar]]
+id = "clear_1022_lead_lines_and_protect_61k_wells"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Clear All 1,022 Utah Lead Lines, Protect 61k Wells & Cut 60.1% Impairments"
+title = "Finish Zero-Fee Lead Removal Before 2031 & Fund Rural Well Arsenic/Nitrate Testing"
+tagline = "Retire Utah's tiny 1,022-line inventory (Provo 4.3 ppb) & protect 61,378 private-well Utahns"
+sandbox_model = "ut_st_george_virgin_reuse"
+cities = ["provo", "salt_lake_city", "west_jordan"]
+bodies = ["ut_ddw", "ut_dwri", "local_utilities"]
+seams = ["ut_1022_lead_lines_and_61k_private_wells"]
+capex_label = "1,022 statewide lead/GRR lines (0.3/1k) + rural well arsenic testing + Utah Lake/GSL watershed restoration"
+savings_label = "Achieves a 100% lead-line-free Utah in 4 years while curbing 60.1% impaired surface waters & HABs"
+what_model_proves = "Utah has only 1,022 reported lead/GRR service lines (0.3 per 1,000 residents — among the lowest in the U.S.) and 61,378 private-well residents, yet Provo sits at 4.3 ppb tap lead and 60.1% of surface waters are impaired."
+concrete_action = "UT DDW deploys BIL LSLR funds to remove all 1,022 lead/GRR lines at zero homeowner cost, funds rural private-well arsenic/nitrate testing, and targets Utah Lake & Bear River nutrient controls."
+policy_lever = "UT DDW 100% Forgivable BIL LSLR + Utah Lake/Great Salt Lake Nutrient Controls + Rural Well Testing."
+source = "https://deq.utah.gov/water-quality"

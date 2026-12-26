@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state hawaii`
+
+[meta]
+id = "hi_neighbor_islands_wildfire_cesspool"
+case_study = "neighbor_islands_wildfire_and_cesspool_corridors"
+engine = "cortenforge 0.10.0 (models/corridor_engine/hi_neighbor_islands_wildfire_cesspool)"
+title = "Neighbor Islands (Maui Wailuku/Lahaina, Hawaii Island Hilo & Kauai Lihue): Wildfire & 88k Cesspools"
+subtitle = "Co-optimizing fire-flow storage & backup power (Maui Lahaina/Upcountry wildfire resilience), Act 125 cesspool conversion (88,000 units), and 56k catchment testing across 148,842 residents."
+population = 148842
+baseline_capex_m = 450.00
+certified_capex_m = 370.92
+certified_npv_m = 530.30
+savings_label = "Saves $79.1M capex & $205.1M 20-yr NPV vs. standalone plants while cutting Wildfire VOC / Cesspool Nitrate Eq 48.0 -> 13.56 ppb & holding 60-hr backup ($11.17/mo)"
+assumptions_note = "Anchored to Wailuku/Central Maui (75k; Lahaina/Upcountry wildfire pressure hardening), Hilo Hawaii Island (39k), Lihue-Kapaa Kauai (35k), 88,000 HI cesspools (Act 125), 56,296 catchment residents, and 66% FEMA/DOH share."
+key_finding = "Wildfire Depressurization Risk, 88,000 Coastal Cesspools & 82.5% Impaired Waters locks in $450.0M capex ($735M 20-yr NPV) — while low-capex proxies spike to 32.43 ppb Wildfire VOC / Cesspool Nitrate Eq and leave only 6 hrs outage storage. CortenForge certifies 8.7-min regional treatment (48.0 -> 13.56 ppb), 60-hr hardened backup storage, a 36-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $370.9M capex ($2492/person) — passing 9/9 checks at $11.17/mo and saving $79.1M capex & $205.1M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "Wildfire Depressurization Risk, 88,000 Coastal Cesspools & 82.5% Impaired Waters"
+is_certified = false
+population = 148842
+capex_m = 450.00
+capex_per_person = 3023.3
+npv_m = 735.40
+stressed_npv_m = 896.75
+key_metric_label = "Wildfire VOC / Cesspool Nitrate Eq / Backup Storage / Readiness / Bill"
+key_metric_value = "88k Cesspools (2050 Mandate) · 82.5% Impaired · 56k Catchment Homes · $735M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves isolated Neighbor Island grids vulnerable to Lahaina-scale wildfire depressurization and cesspool plumes."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Storage Proxy (Caught by +50% Post-Fire VOC & Wildfire Grid-Loss Holdouts)"
+is_certified = false
+population = 148842
+capex_m = 196.52
+capex_per_person = 1320.3
+npv_m = 325.62
+stressed_npv_m = 397.20
+key_metric_label = "Wildfire VOC / Cesspool Nitrate Eq / Backup Storage / Readiness / Bill"
+key_metric_value = "32.43 ppb shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Drops fire-flow pressure during power shutoffs and stalls Hawaii's 2050 cesspool conversion mandate."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated Neighbor Islands Wildfire-Hardened & Cesspool-Free Grid (8.7-min Treat + 60-hr Backup + 36-in Trunk)"
+is_certified = true
+population = 148842
+capex_m = 370.92
+capex_per_person = 2492.1
+npv_m = 530.30
+stressed_npv_m = 644.33
+key_metric_label = "Wildfire VOC / Cesspool Nitrate Eq / Backup Storage / Readiness / Bill"
+key_metric_value = "13.56 ppb · 60-hr backup · 94% cure · $11.17/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 8.7-min treatment, 60-hr backup storage, 36-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($11.17/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Wildfire VOC / Cesspool Nitrate Eq (from 48.0 ppb Peak)"
+is_holdout = false
+actual = 13.56
+threshold = 16.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Post-wildfire VOC/GAC polishing & cesspool sewer conversions protect volcanic aquifers & coastal reefs."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Wildfire-Hardened Fire-Flow Tanks & N+1 Diesel/Solar Backup Autonomy"
+is_holdout = false
+actual = 60.02
+threshold = 48.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Prevents Lahaina-style distribution depressurization when wildfire winds knock out island power."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 4.92
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 16 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "Act 125 Cesspool Conversion, 56k Catchment Testing & County Grid Readiness"
+is_holdout = false
+actual = 94.12
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Accelerates cesspool-to-sewer upgrades while funding free catchment-water testing for rural homes."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (78% FEMA Maui Wildfire Recovery + HI DOH BIL/CWSRF Act 125)"
+is_holdout = false
+actual = 11.17
+threshold = 15.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "78% FEMA Maui Wildfire Recovery + HI DOH BIL/CWSRF Act 125 hold household bills strictly under $15.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Post-Wildfire VOC / Coastal Nitrate Surge (72.0 ppb Raw)"
+is_holdout = true
+actual = 20.34
+threshold = 26.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Wildfire VOC / Cesspool Nitrate Eq shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Wildfire Windstorm Power-Loss Autonomy (+25% Fire-Flow Draw)"
+is_holdout = true
+actual = 48.02
+threshold = 43.20
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 94.12
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 644.33
+threshold = 735.40
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $735M NPV."
+

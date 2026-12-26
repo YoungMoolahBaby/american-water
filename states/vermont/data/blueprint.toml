@@ -1,0 +1,97 @@
+# Vermont Regional Water Blueprint (2026–2036): Priority #45 National L4 Action Plan
+
+[meta]
+title = "Vermont Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #45 national triage action plan: replacing perpetual private-well POET carbon filters in Bennington with polluter-funded municipal extensions, scaling Champlain Water District's wholesale model and 60-hr valley flood-hardened storage across 404 tiny Vermont CWS ($6,050/person backlog), protecting America's #2 private-well share (37.8% / 243,796 Vermonters), and preserving America's leanest home water use (164 L/day)."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 107,250 anchor-corridor residents — 16.6% of Vermont, or 27% of all public-water Vermonters) and 2025/2026 EPA UCMR 5 / SDWIS / VT DEC disclosures. Vermont already leads the nation in lean home water use (164 L/day) and zero UCMR 5 public-system PFAS exceedances, making its top vulnerabilities 37.8% unregulated private wells and a $6,050/person small-town capital backlog."
+
+[[pillar]]
+id = "bennington_pfoa_municipal_extensions"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Bennington Polluter-Funded Water Mains & Bedrock Arsenic/PFAS Relief"
+title = "Replace Perpetual Private-Well POET Filters with 16.7-Min Pooled Municipal Supply"
+tagline = "Save $68.0M capex & $122.8M NPV while cutting Bennington PFOA 18.0 -> 1.15 ppt & arsenic 6.5 -> 1.36 ppb ($16.87/mo)"
+sandbox_model = "vt_bennington_pfoa_extension"
+cities = ["bennington", "rutland"]
+bodies = ["vt_dec", "vt_vdh", "local_utilities"]
+seams = ["vt_pfas_leadership_and_federal_4ppt_alignment", "vt_38pct_unregulated_private_wells"]
+capex_label = "$127.0M certified Southern Vermont extension & polishing hub ($4,001/anchor person)"
+savings_label = "Saves $68.0M capex & $122.8M 20-yr NPV vs. perpetual private POET filters; 94% compliance cure ($16.87/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/vt_bennington_pfoa_extension, 9/9 checks) proves trapping impacted rural homeowners in perpetual private-well carbon filter maintenance locks in $195.0M capex ($521M NPV) — while thin-bed proxies spike to 5.4 ppt PFOA and 6.15 ppb arsenic/co-PFAS under surge. Certifying 16.7-min pooled GAC+IX (18.0 -> 1.15 ppt), 558 mJ/cm2 polishing (6.5 -> 1.36 ppb), a 24-in extension loop, and 94% compliance/GRR remediation passes 9/9 checks at $16.87/mo."
+concrete_action = "VT DEC and Bennington/Rutland complete polluter-funded (Saint-Gobain) municipal water line extensions, bridge Vermont's pioneering 20 ppt sum-of-5 PFAS standard down to EPA's 4.0 ppt rule, and clear Bennington's legacy lead/GRR service lines."
+policy_lever = "Saint-Gobain Consent Decree Municipal Extensions + VT DEC 4.0 ppt PFAS Rule Alignment + BIL EC Grants."
+source = "https://dec.vermont.gov/water/drinking-water"
+
+[[pillar]]
+id = "champlain_wholesale_and_valley_flood_hardening"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Champlain Wholesale, 60-Hr Valley Flood Storage & 404 Tiny VT CWS"
+title = "Scale Champlain Wholesale & 60-Hr Flood-Hardened Hubs for Barre/Rural Villages"
+tagline = "Save $38.2M capex & $115.7M NPV while cutting flood turbidity/TTHM 58.0 -> 20.39 ppb ($11.69/mo)"
+sandbox_model = "vt_champlain_rural_districts"
+cities = ["burlington", "south_burlington", "barre"]
+bodies = ["vt_dec", "vt_puc", "local_utilities"]
+seams = ["vt_6050_per_capita_backlog_and_tiny_systems"]
+capex_label = "$246.8M certified Champlain & rural Vermont flood-hardening hub ($3,268/anchor person)"
+savings_label = "Saves $38.2M capex & $115.7M 20-yr NPV vs. duplicate village rebuilds; 94% operator/flood cure ($11.69/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/vt_champlain_rural_districts, 9/9 checks) proves forcing 404 tiny Vermont community systems ($6,050/person backlog; 9 health violators / 4 serious violators) to rebuild flood-prone valley plants alone locks in $285.0M capex ($516M NPV) — while low-storage proxies spike to 39.19 ppb turbidity/TTHM and leave only 6 hrs flood storage. Certifying 7.2-min filtration (58.0 -> 20.39 ppb), 60-hr elevated flood clearwells, a 30-in wholesale tie-in, and 94% shared-operator cure passes 9/9 checks at $11.69/mo."
+concrete_action = "Champlain Water District (25 MGD Lake Champlain anchor), Burlington, Barre, and VT DEC deploy FEMA flood recovery and 82% forgivable BIL DWSRF funds into elevated valley pump stations, regional circuit-rider operators, and small-district consolidation."
+policy_lever = "VT DEC DWSRF Disadvantaged Principal Forgiveness + FEMA Flood Mitigation + Champlain Regional Wholesale."
+source = "https://www.champlainwater.org/"
+
+[[pillar]]
+id = "protect_38pct_unregulated_private_wells"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–7 · Protect America's #2 Private-Well Share (37.8% / 243,796 Vermonters)"
+title = "Mandate Point-of-Sale Arsenic/Uranium/PFAS Testing & Free Low-Income POU Filters"
+tagline = "Close the SDWA blind spot for 243,796 private-well Vermonters facing granitic bedrock toxins"
+sandbox_model = "vt_bennington_pfoa_extension"
+cities = ["bennington", "rutland", "barre"]
+bodies = ["vt_vdh", "vt_dec"]
+seams = ["vt_38pct_unregulated_private_wells"]
+capex_label = "VDH statewide well testing vouchers (arsenic, uranium, radon, manganese, PFAS) + POU RO rebates"
+savings_label = "Protects nearly two in five Vermonters whose domestic wells sit outside federal EPA monitoring"
+what_model_proves = "37.8% of Vermont residents (243,796 people — 2nd highest in the U.S.) drink from private wells tapping bedrock aquifers with documented naturally occurring arsenic, uranium, radium, and manganese."
+concrete_action = "Vermont Department of Health (VDH) pairs free private-well test kits with point-of-sale disclosure and zero-cost point-of-use RO/arsenic media grants for low- and moderate-income rural households."
+policy_lever = "Vermont Point-of-Sale Private-Well Testing Act + VDH Free Rural Well Kit & POU Rebate Fund."
+source = "https://www.healthvermont.gov/environment/drinking-water"
+
+[[pillar]]
+id = "retire_1587_grr_lead_lines_and_4_svs"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–6 · Clear All 1,587 Vermont Lead/GRR Lines & Cure 9 Failing / 4 Serious Violators"
+title = "Finish 100% Zero-Fee GRR/Lead Removal Statewide Before 2032"
+tagline = "Clear Vermont's modest 1,587-line inventory & cure all 4 remaining small-system serious violators"
+sandbox_model = "vt_champlain_rural_districts"
+cities = ["bennington", "burlington", "barre"]
+bodies = ["vt_dec", "vt_vdh", "local_utilities"]
+seams = ["vt_bennington_lead_recovery_and_1587_grr_lines", "vt_6050_per_capita_backlog_and_tiny_systems"]
+capex_label = "1,587 lead/GRR service lines (2.5/1k) + 9 health-violating / 4 serious-violator CWS"
+savings_label = "Achieves a 100% lead-service-line-free Vermont using federal BIL LSLR allotments"
+what_model_proves = "Vermont's 5 anchor utilities already deliver 0.0–1.4 ppb tap lead and only 1,587 lead/GRR service lines remain statewide — making rapid 100% statewide lead-pipe elimination fully achievable."
+concrete_action = "VT DEC channels 100% forgivable BIL LSLR grants into full public-plus-private removal in Bennington, Burlington, and historic mill towns while consolidating or assigning circuit riders to all 4 serious violators."
+policy_lever = "VT DEC 100% Forgivable BIL LSLR Grants + Small-System Consolidation Receivership."
+source = "https://dec.vermont.gov/water/drinking-water/water-quality-monitoring/lead"
+
+[[pillar]]
+id = "bridge_39b_backlog_and_lake_champlain_phosphorus"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Bridge $3.9B ($6,050/p) Backlog & Protect Lake Champlain Source Water"
+title = "Lock In Vermont's #1 Lean 164 L/d Home Use & Cut Lake Champlain Algal Blooms"
+tagline = "Preserve America's lowest domestic water use while slashing 30.3% surface-water impairments"
+sandbox_model = "vt_champlain_rural_districts"
+cities = ["burlington", "south_burlington", "rutland"]
+bodies = ["vt_dec", "vt_puc"]
+seams = ["vt_6050_per_capita_backlog_and_tiny_systems"]
+capex_label = "Clean Water Initiative Lake Champlain phosphorus controls + 3-acre stormwater rule + municipal bond pooling"
+savings_label = "Prevents Lake Champlain cyanotoxin treatment shocks while keeping rural Vermont water bills affordable"
+what_model_proves = "Vermont already delivers America's lowest home water use (164 L/day — close to Israel's 152 L/d), yet 30.3% of assessed waters (including Lake Champlain bays) suffer agricultural/stormwater phosphorus driving cyanotoxins."
+concrete_action = "VT DEC pairs Clean Water Fund phosphorus projects with Vermont Municipal Bond Bank pooled SRF financing so tiny towns bridge the $3.9B 20-year backlog without crushing local ratepayers."
+policy_lever = "Vermont Clean Water Initiative (Act 64/Act 76) + Vermont Municipal Bond Bank Pooled SRF."
+source = "https://dec.vermont.gov/water-investment"

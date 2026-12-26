@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state nebraska`
+
+[meta]
+id = "ne_omaha_lincoln_i80_lslr"
+case_study = "lincoln_omaha_i80_dual_river_corridor"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ne_omaha_lincoln_i80_lslr)"
+title = "Eastern Nebraska I-80 Corridor (Omaha MUD & Lincoln Water 2.0): 12.3 ppb Lead & Dual-River Spine"
+subtitle = "Co-optimizing Lincoln Water 2.0's Missouri River second source alongside Omaha MUD's 12.3 ppb lead (>2027 EPA LCRI) full LSLR across 956,000 residents (47% of Nebraska)."
+population = 956000
+baseline_capex_m = 1580.00
+certified_capex_m = 1516.08
+certified_npv_m = 1778.17
+savings_label = "Saves $63.9M capex & $427.0M 20-yr NPV vs. piecemeal urban patches while cutting lead 12.3 -> 2.01 ppb & holding 100%+ drought-outage backup ($12.96/mo)"
+assumptions_note = "Anchored to Omaha MUD (660k; 12.3 ppb lead > EPA 2027 10 ppb LCRI, 3-plant Missouri/Platte triangle), Lincoln (296k; 4.5 ppb lead, Water 2.0 Missouri second source), 55,754 NE lead lines, and 44% NDEE/WIFIA share."
+key_finding = "Omaha 12.3 ppb Lead (>2027 LCRI), 55,754 NE Lead Lines & Single-Basin Lincoln Risk locks in $1580.0M capex ($2205M 20-yr NPV) — while low-capex proxies drop to 64% drought-outage coverage and spike to 6.9 ppb tap lead during excavation. CortenForge certifies 60 MGD regional backup transfer via a 60-in AWWA trunk, 7.4-yr pooled block LSLR (12.3 -> 2.01 ppb), and 100% OCCT/leak remediation for $1516.1M capex ($1586/person) — passing 9/9 checks at $12.96/mo and saving $63.9M capex & $427.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Omaha 12.3 ppb Lead (>2027 LCRI), 55,754 NE Lead Lines & Single-Basin Lincoln Risk"
+is_certified = false
+population = 956000
+capex_m = 1580.00
+capex_per_person = 1652.7
+npv_m = 2205.16
+stressed_npv_m = 2677.44
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "Omaha 12.3 ppb Lead · 55,754 NE Lead Lines (27.6/1k) · Platte Drought · $2205M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves Omaha above EPA's 2027 10 ppb LCRI bar while Lincoln depends 100% on one Platte River wellfield."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-LSLR Proxy (Caught by Platte Flood/Drought & Excavation Lead Holdouts)"
+is_certified = false
+population = 956000
+capex_m = 1145.19
+capex_per_person = 1197.9
+npv_m = 1392.89
+stressed_npv_m = 1683.85
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "64% outage cov · 6.9 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Fails Lincoln dual-source resilience and keeps Omaha above Dutch 5 ppb / EPA 10 ppb lead bars."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated I-80 Dual-River & Zero-Lead Metro Backbone (60 MGD Backup + 60-in Trunk + 7.4-yr LSLR)"
+is_certified = true
+population = 956000
+capex_m = 1516.08
+capex_per_person = 1585.9
+npv_m = 1778.17
+stressed_npv_m = 2146.91
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "2.01 ppb lead · 7.4-yr LSLR · 100% OCCT · $12.96/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 60 MGD regional backup, 60-in AWWA trunk, 7.4-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($12.96/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 12.3 ppb Peak)"
+is_holdout = false
+actual = 2.01
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Accelerated 7.5-yr block LSLR slashes Omaha's 12.3 ppb lead >5x cleanly below Dutch 5.0 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 7.38
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Omaha/Lincoln OCCT Stabilization, DMA Leak Cuts & 56k-Line LSLR"
+is_holdout = false
+actual = 100.00
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Eliminates buried lead across Eastern Nebraska while pairing flood-hardened dual-river intakes."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 5.44
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 26 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (48% NDEE BIL LSLR + EPA WIFIA Lincoln Water 2.0)"
+is_holdout = false
+actual = 12.96
+threshold = 14.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "48% NDEE BIL LSLR + EPA WIFIA Lincoln Water 2.0 hold household bills strictly under $14.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen -28% Platte River Drought & 2019-Style Flood Outage Coverage"
+is_holdout = true
+actual = 104.11
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Lincoln Water 2.0 Missouri pipeline & Omaha 3-plant triangle sustain >=100% I-80 delivery."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 2.91
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 7.07
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 2146.91
+threshold = 2205.16
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $2205M NPV."
+

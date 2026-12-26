@@ -238,16 +238,20 @@ fn render_us_tile_map(rows: &[StateDirectoryRow], triage: &[ComputedTriage]) -> 
         .map(|r| r.name.as_str())
         .collect();
     let n_l3_map = rows.len().saturating_sub(l4_names.len());
-    let dot_word = if l4_names.len() == 1 {
-        "Gold dot marks the"
+    if n_l3_map == 0 {
+        out.push_str("        </svg>\n      </div>\n      <div class=\"us-map-foot small muted\">Gold dots mark <strong>L4 Blueprint</strong> apex — <strong>100% of all 52 core U.S. jurisdictions</strong> (50 states, D.C. &amp; Puerto Rico) plus Indian Country / Tribal Nations have graduated to Goodhart-gated L4 Engineering Blueprints.</div>\n    </div>\n");
     } else {
-        "Gold dots mark"
-    };
-    let _ = writeln!(
-        out,
-        "        </svg>\n      </div>\n      <div class=\"us-map-foot small muted\">{dot_word} <strong>L4 Blueprint</strong> apex ({}). All {n_l3_map} other tracked U.S. jurisdictions plus Tribal Nations are at <strong>L3.5 Metro Taps &amp; Regional Hubs</strong>.</div>\n    </div>",
-        esc(&l4_names.join(", ")),
-    );
+        let dot_word = if l4_names.len() == 1 {
+            "Gold dot marks the"
+        } else {
+            "Gold dots mark"
+        };
+        let _ = writeln!(
+            out,
+            "        </svg>\n      </div>\n      <div class=\"us-map-foot small muted\">{dot_word} <strong>L4 Blueprint</strong> apex ({}). All {n_l3_map} other tracked U.S. jurisdictions plus Tribal Nations are at <strong>L3.5 Metro Taps &amp; Regional Hubs</strong>.</div>\n    </div>",
+            esc(&l4_names.join(", ")),
+        );
+    }
     out
 }
 
@@ -588,9 +592,12 @@ pub fn build_national_directory_with_cities(
     let mut sorted_idx: Vec<usize> = (0..n_total).collect();
     sorted_idx.sort_by_key(|&i| triage[i].severity_rank);
 
-    // Top 6 states next in queue to diamond upward: L1 -> L3 until all 48 graduate, then L3 -> L4!
+    // Top 6 states next in queue to diamond upward: L1 -> L3 -> L4, then spotlight worst 6 L4 once 100% complete!
     let all_l1_done = n_l1 == 0;
-    let queue_target_tier = if all_l1_done {
+    let all_l4_done = n_total > 0 && n_l4 == n_total;
+    let queue_target_tier = if all_l4_done {
+        PyramidTier::L4Blueprint
+    } else if all_l1_done {
         PyramidTier::L3MetroTaps
     } else {
         PyramidTier::L1Baseline
@@ -601,7 +608,14 @@ pub fn build_national_directory_with_cities(
         .filter(|&i| rows[i].tier == queue_target_tier)
         .take(6)
         .collect();
-    let (queue_heading, queue_desc, queue_badge_cls, queue_badge_txt) = if all_l1_done && all_l35_done {
+    let (queue_heading, queue_desc, queue_badge_cls, queue_badge_txt) = if all_l4_done {
+        (
+            "Priority Triage: Highest-Severity U.S. Jurisdictions (All 53/53 L4 Blueprints Live)",
+            "Every U.S. state, D.C., Puerto Rico, and Tribal Nations overlay (53/53) now carries Goodhart-gated CortenForge L4 physical models and a sequenced 10-year Blueprint — these 6 highest-severity jurisdictions represent the most urgent national execution priorities across all 6 uniform federal risk pillars.",
+            "tier-4",
+            "L4 · Blueprint Live",
+        )
+    } else if all_l1_done && all_l35_done {
         (
             "Priority Triage: Worst L3.5 Jurisdictions Next for L4 Engineering Blueprint",
             "All 50 U.S. states, D.C., Puerto Rico, and Tribal Nations have graduated through L3.5 Metro Taps & Regional Hubs — these highest-severity jurisdictions are next in queue for Goodhart-gated L4 CortenForge engineering blueprints, ranked across 6 uniform federal risk pillars.",
@@ -664,6 +678,11 @@ pub fn build_national_directory_with_cities(
     );
     html.push_str(&render_pyramid_topbar(states, "index.html", true, None));
     let bp_word = if n_l4 == 1 { "blueprint" } else { "blueprints" };
+    let tier_status_pill = if all_l4_done {
+        "<span>Tribal L4 overlay</span>".to_string()
+    } else {
+        format!("<span>{n_l3} L3.5 regional hubs</span>")
+    };
     let _ = write!(
         html,
         r#"    <div class="container header-inner">
@@ -674,7 +693,7 @@ pub fn build_national_directory_with_cities(
       <div class="meta-pills mono">
         <span>{n_total} jurisdictions + Tribal overlay</span>
         <span>{n_l4} L4 {bp_word}</span>
-        <span>{n_l3} L3.5 regional hubs</span>
+        {tier_status_pill}
         <span>{total_cities} utilities</span>
         <span>{total_hubs} hubs &middot; {total_corridors} corridors (+{} MGD)</span>
         <span>{total_projects} capital projects (${total_proj_low_bn:.0}B&ndash;${total_proj_high_bn:.0}B)</span>
@@ -845,9 +864,14 @@ pub fn build_national_directory_with_cities(
       <div class="pyramid-stack" role="group" aria-label="Filter states by pyramid tier">
 "#,
     );
+    let l3_disabled = if n_l3 == 0 { " disabled" } else { "" };
     let l2_disabled = if n_l2 == 0 { " disabled" } else { "" };
     let l1_disabled = if n_l1 == 0 { " disabled" } else { "" };
-    let l3_meta = if all_l1_done && n_l2 == 0 {
+    let l3_meta = if all_l4_done {
+        format!(
+            "{total_regional_j}/{total_j_all} graduated ✓ · {total_cities} utilities · {total_hubs} regional hubs · {total_corridors} corridors · {total_projects} capital projects (${total_proj_low_bn:.0}B&ndash;${total_proj_high_bn:.0}B)"
+        )
+    } else if all_l1_done && n_l2 == 0 {
         format!(
             "{n_l3} {l3_word} ({total_regional_j}/{total_j_all} at L3.5+ ✓) · {total_cities} utilities · {total_hubs} regional hubs · {total_corridors} corridors · {total_projects} capital projects (${total_proj_low_bn:.0}B&ndash;${total_proj_high_bn:.0}B)"
         )
@@ -871,7 +895,7 @@ pub fn build_national_directory_with_cities(
           <strong>Regional Blueprint &amp; Live WASM Sandbox</strong>
           <span class="pyr-meta mono">{n_l4} {l4_word} · 10-yr capacity balance + CortenForge physics</span>
         </button>
-        <button type="button" class="pyr-band pyr-l3" data-dir-tier="3">
+        <button type="button" class="pyr-band pyr-l3" data-dir-tier="3"{l3_disabled}>
           <span class="pyr-code mono">L3.5 · REGIONAL</span>
           <strong>City CCR Tap Checks, Regional Hubs &amp; Consolidation Corridors</strong>
           <span class="pyr-meta mono">{l3_meta}</span>
@@ -898,7 +922,7 @@ pub fn build_national_directory_with_cities(
       <div class="filter-group" role="group" aria-label="Filter by pyramid tier">
         <button class="chip active" data-dir-tier-chip="all">All <span class="mono">{n_total}</span></button>
         <button class="chip" data-dir-tier-chip="4">L4 <span class="mono">{n_l4}</span></button>
-        <button class="chip" data-dir-tier-chip="3">L3 <span class="mono">{n_l3}</span></button>
+        <button class="chip" data-dir-tier-chip="3"{l3_disabled}>L3 <span class="mono">{n_l3}</span></button>
         <button class="chip" data-dir-tier-chip="2"{l2_disabled}>L2 <span class="mono">{n_l2}</span></button>
         <button class="chip" data-dir-tier-chip="1"{l1_disabled}>L1 <span class="mono">{n_l1}</span></button>
       </div>
@@ -1074,8 +1098,8 @@ pub fn build_national_directory_with_cities(
             r#"    <section class="card" id="national-l4-rollup" aria-label="National L4 Blueprint Rollup">
       <div class="card-head">
         <div>
-          <h2 class="section-h2" style="margin:0">National L4 Engineering Blueprint Rollup ({l4_states_n} States · {l4_models_total} CortenForge Models)</h2>
-          <p class="card-desc">Every graduated L4 state pairs Goodhart-gated CortenForge physical/economic optimization (zero holdout leakage) with a sequenced 10-year statutory action plan. Click any state pill to jump straight to its Blueprint.</p>
+          <h2 class="section-h2" style="margin:0">National L4 Engineering Blueprint Rollup ({l4_states_n} Jurisdictions · {l4_models_total} CortenForge Models)</h2>
+          <p class="card-desc">Every graduated L4 jurisdiction pairs Goodhart-gated CortenForge physical/economic optimization (zero holdout leakage) with a sequenced 10-year statutory action plan. Click any jurisdiction pill to jump straight to its Blueprint.</p>
         </div>
       </div>
       <div class="kpi-grid" style="margin-bottom:0.85rem">

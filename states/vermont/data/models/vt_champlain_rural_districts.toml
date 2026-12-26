@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state vermont`
+
+[meta]
+id = "vt_champlain_rural_districts"
+case_study = "champlain_water_district_vs_rural_vermont_towns"
+engine = "cortenforge 0.10.0 (models/corridor_engine/vt_champlain_rural_districts)"
+title = "Champlain Water District & Rural Vermont Towns (Burlington, South Burlington & Barre): Flood & Backlog"
+subtitle = "Co-optimizing Lake Champlain wholesale expansion, 48-hr flood-hardened storage for Barre/Montpelier-style valleys, and shared operations across 404 tiny VT CWS ($6,050/p backlog) for 75,500 anchor residents."
+population = 75500
+baseline_capex_m = 285.00
+certified_capex_m = 246.76
+certified_npv_m = 400.34
+savings_label = "Saves $38.2M capex & $115.7M 20-yr NPV vs. standalone plants while cutting Rural Flood Turbidity/TTHM 58.0 -> 20.39 ppb & holding 60-hr backup ($11.69/mo)"
+assumptions_note = "Anchored to Burlington (42k; 1.4 ppb lead), South Burlington / Champlain Water District (20k; 25 MGD Lake Champlain wholesale), Barre (14k), 404 VT CWS ($3.9B / $6,050/p backlog), 164 L/d home use, and 72% DEC/FEMA share."
+key_finding = "404 Tiny VT Water Systems Facing $6,050/Person Backlog ($3.9B) & Valley Floods locks in $285.0M capex ($516M 20-yr NPV) — while low-capex proxies spike to 39.19 ppb Rural Flood Turbidity/TTHM and leave only 6 hrs outage storage. CortenForge certifies 7.2-min regional treatment (58.0 -> 20.39 ppb), 60-hr hardened backup storage, a 30-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $246.8M capex ($3268/person) — passing 9/9 checks at $11.69/mo and saving $38.2M capex & $115.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "404 Tiny VT Water Systems Facing $6,050/Person Backlog ($3.9B) & Valley Floods"
+is_certified = false
+population = 75500
+capex_m = 285.00
+capex_per_person = 3774.8
+npv_m = 516.04
+stressed_npv_m = 630.79
+key_metric_label = "Rural Flood Turbidity/TTHM / Backup Storage / Readiness / Bill"
+key_metric_value = "$6,050/p Backlog · 164 L/d (#1 Leanest U.S.) · 9 VT Vios / 4 SVs · $516M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces village water districts to fund duplicate flood-prone plants on shrinking rural rate bases."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Storage Proxy (Caught by +50% Flood Turbidity/DBP & Outage Holdouts)"
+is_certified = false
+population = 75500
+capex_m = 132.40
+capex_per_person = 1753.6
+npv_m = 246.94
+stressed_npv_m = 302.06
+key_metric_label = "Rural Flood Turbidity/TTHM / Backup Storage / Readiness / Bill"
+key_metric_value = "39.19 ppb shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Fails during repeat 2023/2024 Vermont valley floods and leaves 4 serious violators uncured."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated Champlain Wholesale & Rural Vermont Shared-Ops Hub (7.2-min Treat + 60-hr Backup + 30-in Trunk)"
+is_certified = true
+population = 75500
+capex_m = 246.76
+capex_per_person = 3268.4
+npv_m = 400.34
+stressed_npv_m = 488.09
+key_metric_label = "Rural Flood Turbidity/TTHM / Backup Storage / Readiness / Bill"
+key_metric_value = "20.39 ppb · 60-hr backup · 94% cure · $11.69/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 7.2-min treatment, 60-hr backup storage, 30-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($11.69/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Rural Flood Turbidity/TTHM (from 58.0 ppb Peak)"
+is_holdout = false
+actual = 20.39
+threshold = 24.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Lake Champlain filtration & upgraded rural clarification hold flood turbidity/TTHM well under EPA bars."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Flood-Hardened Valley Clearwell & N+1 Generator Outage Autonomy"
+is_holdout = false
+actual = 60.04
+threshold = 48.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Maintains clean water pressure during extreme river-valley flood and ice-storm events."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 4.73
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 12 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "404-System Shared-Operator Hubs, 9-Violator Cure & 1,587-Line LSLR"
+is_holdout = false
+actual = 94.34
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Scales Champlain Water District's wholesale model to tiny Vermont villages while preserving 164 L/d use."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (82% VT DEC BIL DWSRF/LSLR + FEMA Flood Recovery)"
+is_holdout = false
+actual = 11.69
+threshold = 15.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "82% VT DEC BIL DWSRF/LSLR + FEMA Flood Recovery hold household bills strictly under $15.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% River-Valley Flood Turbidity / DBP Surge (87.0 ppb Raw)"
+is_holdout = true
+actual = 30.58
+threshold = 38.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Rural Flood Turbidity/TTHM shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Extreme Flood Grid-Outage Storage Autonomy (+25% Draw)"
+is_holdout = true
+actual = 48.03
+threshold = 43.20
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 94.34
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 488.09
+threshold = 516.04
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $516M NPV."
+
