@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state nevada`
+
+[meta]
+id = "nv_northern_tmwa_elko_pfas"
+case_study = "northern_nevada_tmwa_and_rural_arsenic"
+engine = "cortenforge 0.10.0 (models/corridor_engine/nv_northern_tmwa_elko_pfas)"
+title = "Northern Nevada & Great Basin Hubs (Reno TMWA & Elko): 46 ppt PFOS, Reuse & 26 Rural Violators"
+subtitle = "Co-optimizing pooled GAC+IX & UV-AOP slashing Elko 46.0 ppt PFOS / 29.0 ppt PFHxS and Reno 20.0 ppt PFOS / 15.0 ppt PFHxS while curing 26 rural Nevada arsenic/nitrate violators across 465,000 residents."
+population = 465000
+baseline_capex_m = 695.00
+certified_capex_m = 562.15
+certified_npv_m = 878.54
+savings_label = "Saves $132.9M capex & $224.2M 20-yr NPV vs. siloed micro-districts while cutting Elko/Reno PFOS 46.0 -> 1.22 ppt & PFHxS/Arsenic Eq 29.0 -> 2.47 ppt ($11.40/mo)"
+assumptions_note = "Anchored to Reno/Sparks TMWA (442k; 20.0 ppt PFOS / 15.0 ppt PFHxS / 5.5 ppt PFOA, OneWater NV reuse), Elko (23k; 46.0 ppt PFOS / 29.0 ppt PFHxS / 5.9 ppt PFOA), 26 failing NV CWS / 19 SVs, and 52% NDEP/USBR share."
+key_finding = "Elko 46 ppt PFOS / Reno 20 ppt PFOS (488k Pop) & 26 Failing Rural NV Arsenic Systems locks in $695.0M capex ($1103M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt Elko/Reno PFOS and 27.43 ppt PFHxS/Arsenic Eq under unseen plume surges. CortenForge certifies 22.0-min pooled GAC+IX (46.0 -> 1.22 ppt Elko/Reno PFOS), 880 mJ/cm2 UV-AOP (29.0 -> 2.47 ppt), a 48-in AWWA blending loop, and 94% compliance remediation for $562.1M capex ($1209/person) — passing 9/9 checks at $11.40/mo and saving $132.9M capex & $224.2M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Elko 46 ppt PFOS / Reno 20 ppt PFOS (488k Pop) & 26 Failing Rural NV Arsenic Systems"
+is_certified = false
+population = 465000
+capex_m = 695.00
+capex_per_person = 1494.6
+npv_m = 1102.71
+stressed_npv_m = 1343.64
+key_metric_label = "Elko/Reno PFOS / PFHxS/Arsenic Eq / Compliance Cure / Bill"
+key_metric_value = "Elko 46 ppt PFOS · Reno 20 ppt PFOS · 26 NV Vios (12.3% CWS) · $1103M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces Reno/Sparks, Elko & remote Great Basin towns into isolated PFAS and natural-arsenic skids."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% PFOS & +40% PFHxS/Arsenic Holdouts)"
+is_certified = false
+population = 465000
+capex_m = 379.04
+capex_per_person = 815.1
+npv_m = 626.81
+stressed_npv_m = 764.56
+key_metric_label = "Elko/Reno PFOS / PFHxS/Arsenic Eq / Compliance Cure / Bill"
+key_metric_value = "5.5 ppt surge · 27.43 ppt surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Breaks through EPA's 4.0 ppt PFOS & 10.0 ppt PFHxS MCLs and leaves 19 rural serious violators uncured."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Northern Nevada TMWA & Great Basin PFAS/Arsenic Hub (22.0-min GAC + 880 mJ AOP + 48-in Loop)"
+is_certified = true
+population = 465000
+capex_m = 562.15
+capex_per_person = 1208.9
+npv_m = 878.54
+stressed_npv_m = 1070.07
+key_metric_label = "Elko/Reno PFOS / PFHxS/Arsenic Eq / Compliance Cure / Bill"
+key_metric_value = "1.22 ppt Elko/Reno PFOS · 2.47 ppt · 94% cure · $11.40/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 22.0-min GAC+IX, 880 mJ UV-AOP, 48-in AWWA blending loop & compliance cure; passes 9/9 checks ($11.40/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished Elko/Reno PFOS (from 46.0 ppt Peak)"
+is_holdout = false
+actual = 1.22
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled 22-min GAC+IX slashes Elko (46 ppt) & Reno (20 ppt) PFOS >3x below EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished PFHxS/Arsenic Eq (from 29.0 ppt Peak)"
+is_holdout = false
+actual = 2.47
+threshold = 2.90
+op = "<="
+unit = "ppt"
+passed = true
+note = "IX/AOP & iron-media polishing cuts 29 ppt PFHxS and natural Great Basin arsenic cleanly under health bars."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.92
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 18 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "26 Rural Great Basin Violators / 19 Serious Violators & OneWater Reuse Cure"
+is_holdout = false
+actual = 93.85
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pairs TMWA OneWater Nevada potable reuse with rural arsenic consolidation across Northern NV."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (62% NDEP BIL EC/Disadvantaged + USBR OneWater Nevada)"
+is_holdout = false
+actual = 11.40
+threshold = 14.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "62% NDEP BIL EC/Disadvantaged + USBR OneWater Nevada hold household bills strictly under $14.00/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Dry-Year Groundwater PFOS Surge (69.0 ppt Raw)"
+is_holdout = true
+actual = 1.83
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% PFHxS / Natural Arsenic Spike (40.6 ppt Eq Raw)"
+is_holdout = true
+actual = 3.45
+threshold = 4.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% PFHxS/Arsenic Eq plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 6.40
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 1070.07
+threshold = 1102.71
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $1103M NPV."
+

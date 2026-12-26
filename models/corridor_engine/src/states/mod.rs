@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 pub mod alabama;
+pub mod arizona;
 pub mod arkansas;
 pub mod california;
 pub mod delaware;
@@ -13,15 +14,20 @@ pub mod illinois;
 pub mod iowa;
 pub mod kansas;
 pub mod maine;
+pub mod maryland;
 pub mod massachusetts;
 pub mod michigan;
 pub mod mississippi;
 pub mod missouri;
 pub mod montana;
+pub mod nevada;
 pub mod new_york;
 pub mod north_carolina;
+pub mod oklahoma;
 pub mod oregon;
+pub mod puerto_rico;
 pub mod south_carolina;
+pub mod tennessee;
 pub mod texas;
 pub mod virginia;
 pub mod washington;
@@ -55,6 +61,12 @@ pub fn run_all_corridors() -> Result<Vec<CorridorOutput>, OptError> {
     out.extend(michigan::run()?);
     out.extend(texas::run()?);
     out.extend(kansas::run()?);
+    out.extend(maryland::run()?);
+    out.extend(puerto_rico::run()?);
+    out.extend(oklahoma::run()?);
+    out.extend(tennessee::run()?);
+    out.extend(nevada::run()?);
+    out.extend(arizona::run()?);
     Ok(out)
 }
 
@@ -83,6 +95,12 @@ pub fn run_state_corridors(state_id: &str) -> Result<Vec<CorridorOutput>, OptErr
         "michigan" => michigan::run(),
         "texas" => texas::run(),
         "kansas" => kansas::run(),
+        "maryland" => maryland::run(),
+        "puerto_rico" => puerto_rico::run(),
+        "oklahoma" => oklahoma::run(),
+        "tennessee" => tennessee::run(),
+        "nevada" => nevada::run(),
+        "arizona" => arizona::run(),
         other => panic!("unknown state_id '{other}' in models/corridor_engine"),
     }
 }

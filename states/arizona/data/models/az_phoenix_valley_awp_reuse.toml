@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state arizona`
+
+[meta]
+id = "az_phoenix_valley_awp_reuse"
+case_study = "phoenix_valley_cap_shortage_and_awp_reuse"
+engine = "cortenforge 0.10.0 (models/corridor_engine/az_phoenix_valley_awp_reuse)"
+title = "Phoenix Metro / Valley of the Sun (Phoenix, Mesa, Gilbert & Tempe): CAP Cuts, AWP Reuse & 55.8 ppt PFOS"
+subtitle = "Co-optimizing Advanced Water Purification potable reuse replacing Colorado River CAP cutbacks, Tempe 55.8 ppt PFOS / Phoenix 7.0 ppb arsenic polishing, and cutting 553 L/d use across 2,578,600 residents."
+population = 2578600
+baseline_capex_m = 3650.00
+certified_capex_m = 2888.62
+certified_npv_m = 3281.14
+savings_label = "Saves $761.4M capex & $1537.6M 20-yr NPV vs. siloed wellfields while cutting Tempe PFOS / Valley Arsenic Eq 55.8 -> 2.72 ppt & home use 553 -> 321 L/d ($11.00/mo)"
+assumptions_note = "Anchored to Phoenix (1.70M; 7.0 ppb arsenic, 1 vio), Mesa (466k; 5.01 ppb lead, 9.3 ppt PFHxS), Gilbert (248k; 9.8 ppt PFOS / 6.5 ppt PFOA), Tempe (165k; 70.5 ppt PFHxS / 55.8 ppt PFOS / 38.7 ppt PFOA), AZ AWP direct potable reuse rules, 553 L/d use, and 38% WIFA/USBR share."
+key_finding = "Shrinking Colorado River CAP Supply, 553 L/d Desert Use & Tempe 55.8 ppt PFOS / 70.5 ppt PFHxS locks in $3650.0M capex ($4819M 20-yr NPV) — while low-reuse proxies fall to 66% drought coverage and spike to 35.46 ppt Tempe PFOS / Valley Arsenic Eq under surge. CortenForge certifies 80.6 MGD conjunctive reuse/ASR via a 72-in AWWA trunk, 20.1-min polishing (55.8 -> 2.72 ppt), and 100% metering/xeriscape (553 -> 321 L/d) for $2888.6M capex ($1120/person) — passing 9/9 checks at $11.00/mo and saving $761.4M capex & $1537.6M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_aquifer_mining"
+label = "Shrinking Colorado River CAP Supply, 553 L/d Desert Use & Tempe 55.8 ppt PFOS / 70.5 ppt PFHxS"
+is_certified = false
+population = 2578600
+capex_m = 3650.00
+capex_per_person = 1415.5
+npv_m = 4818.77
+stressed_npv_m = 5840.96
+key_metric_label = "Tempe PFOS / Valley Arsenic Eq / Home Use / Drought Cov / Bill"
+key_metric_value = "553 L/d AZ Use · Tempe 70.5 ppt PFHxS / 55.8 ppt PFOS · Phoenix 7 ppb Arsenic · $4819M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves Valley cities fighting CAP post-2026 cuts with uncoordinated groundwater wells and urban PFAS plumes."
+
+[[scenario]]
+id = "naive_low_reuse_proxy"
+label = "Naive Low-Reuse Proxy (Caught by -28% Colorado River CAP Megadrought & PFAS Holdouts)"
+is_certified = false
+population = 2578600
+capex_m = 2148.56
+capex_per_person = 833.2
+npv_m = 2411.81
+stressed_npv_m = 2907.34
+key_metric_label = "Tempe PFOS / Valley Arsenic Eq / Home Use / Drought Cov / Bill"
+key_metric_value = "66% drought cov · 35.46 ppt surge · 461 L/d (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Falls short under deep Colorado River Tier-3 cuts and skips regional AWP potable reuse + turf bans."
+
+[[scenario]]
+id = "gated_arid_conjunctive"
+label = "Goodhart-Gated Valley of the Sun AWP Potable Reuse & CAP-Resilience Spine (80.6 MGD Reuse/ASR + 20.1-min Polish + 72-in Trunk)"
+is_certified = true
+population = 2578600
+capex_m = 2888.62
+capex_per_person = 1120.2
+npv_m = 3281.14
+stressed_npv_m = 3957.00
+key_metric_label = "Tempe PFOS / Valley Arsenic Eq / Home Use / Drought Cov / Bill"
+key_metric_value = "2.72 ppt · 321 L/d · 132% cov · $11.00/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 80.6 MGD reuse/ASR, 20.1-min polishing, 72-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($11.00/mo)."
+
+[[gate_check]]
+id = "arid_contaminant_polish"
+name = "Finished Tempe PFOS / Valley Arsenic Eq (from 55.8 ppt Peak)"
+is_holdout = false
+actual = 2.72
+threshold = 3.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "RO/AOP/GAC polishing drives Tempe PFOS/PFHxS & Phoenix 7.0 ppb arsenic cleanly below EPA MCLs."
+
+[[gate_check]]
+id = "arid_supply_balance"
+name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
+is_holdout = false
+actual = 131.70
+threshold = 115.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replaces uncontrolled deep-aquifer drawdown with conjunctive surface & reuse banking."
+
+[[gate_check]]
+id = "arid_home_use_cut"
+name = "Post-Metering/Xeriscape Home Use (from 553 L/d)"
+is_holdout = false
+actual = 320.74
+threshold = 335.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Universal metering & inclining-block outdoor rates cut extreme arid domestic deliveries."
+
+[[gate_check]]
+id = "arid_intertie_vel"
+name = "AWWA Conjunctive Regional Intertie Peak Velocity"
+is_holdout = false
+actual = 5.51
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 32 miles of regional spine."
+
+[[gate_check]]
+id = "arid_bill_cap"
+name = "Net Monthly Household Bill Delta (38% AZ WIFA + USBR Colorado River Conservation + EPA WIFIA)"
+is_holdout = false
+actual = 11.00
+threshold = 12.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "38% AZ WIFA + USBR Colorado River Conservation + EPA WIFIA hold household bills strictly under $12.50/mo."
+
+[[gate_check]]
+id = "holdout_arid_drought"
+name = "Unseen -28% Colorado River CAP & Salt/Verde Megadrought Coverage"
+is_holdout = true
+actual = 107.93
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Regional AWP direct potable reuse, Bartlett Dam/ASR & xeriscape sustain >=100% Valley supply."
+
+[[gate_check]]
+id = "holdout_contam_surge"
+name = "Unseen +45% Tempe PFOS / Valley Arsenic Eq Plume Surge"
+is_holdout = true
+actual = 3.95
+threshold = 4.80
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed polishing proxies under +45% Tempe PFOS / Valley Arsenic Eq surge."
+
+[[gate_check]]
+id = "holdout_heatwave_vel"
+name = "Unseen +30% 105F High-Desert Heatwave Peak Velocity"
+is_holdout = true
+actual = 7.17
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
+is_holdout = true
+actual = 3957.00
+threshold = 4818.77
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, conjunctive reuse beats siloed $4819M NPV."
+

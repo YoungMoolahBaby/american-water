@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state tennessee`
+
+[meta]
+id = "tn_middle_cumberland_hub"
+case_study = "middle_tennessee_cumberland_growth_resilience"
+engine = "cortenforge 0.10.0 (models/corridor_engine/tn_middle_cumberland_hub)"
+title = "Middle Tennessee Cumberland Corridor (Nashville Metro): Flood-Hardening & 82k Lead Lines"
+subtitle = "Co-optimizing flood-hardened Omohundro/K.R. Harrington interties, Cumberland utility-district pooling, and statewide full-LSLR across 789,969 residents."
+population = 789969
+baseline_capex_m = 1040.00
+certified_capex_m = 944.49
+certified_npv_m = 1173.49
+savings_label = "Saves $95.5M capex & $342.2M 20-yr NPV vs. piecemeal urban patches while cutting lead 4.5 -> 0.86 ppb & holding 100%+ drought-outage backup ($10.23/mo)"
+assumptions_note = "Anchored to Nashville Metro Water Services (790k; 0.8 ppb lead, Omohundro/K.R. Harrington), 81,796 TN lead/GRR lines, TBUR utility-district water-loss rules, and 44% TDEC BIL/ARP share."
+key_finding = "Fragmented Middle TN Utility Districts, High Water Loss & 81,796 TN Lead Lines locks in $1040.0M capex ($1516M 20-yr NPV) — while low-capex proxies drop to 66% drought-outage coverage and spike to 2.5 ppb tap lead during excavation. CortenForge certifies 48 MGD regional backup transfer via a 54-in AWWA trunk, 9.4-yr pooled block LSLR (4.5 -> 0.86 ppb), and 100% OCCT/leak remediation for $944.5M capex ($1196/person) — passing 9/9 checks at $10.23/mo and saving $95.5M capex & $342.2M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Fragmented Middle TN Utility Districts, High Water Loss & 81,796 TN Lead Lines"
+is_certified = false
+population = 789969
+capex_m = 1040.00
+capex_per_person = 1316.5
+npv_m = 1515.66
+stressed_npv_m = 1842.58
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "81,796 TN Lead Lines · 307 L/d Use · $15.4B TN Backlog · $1516M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces booming Middle Tennessee districts to duplicate Cumberland intakes while rural water losses exceed 30%."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Low-Backup Proxy (Caught by Cumberland Flood/Drought & Excavation Lead Holdouts)"
+is_certified = false
+population = 789969
+capex_m = 718.60
+capex_per_person = 909.7
+npv_m = 939.61
+stressed_npv_m = 1138.58
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "66% outage cov · 2.5 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 6
+checks_total = 9
+summary = "Leaves Nashville/suburbs exposed to Cumberland River flood outages and delays 82k-line LSLR."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated Middle Tennessee Cumberland Regional Grid (48 MGD Backup + 54-in Trunk + 9.4-yr LSLR)"
+is_certified = true
+population = 789969
+capex_m = 944.49
+capex_per_person = 1195.6
+npv_m = 1173.49
+stressed_npv_m = 1419.64
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "0.86 ppb lead · 9.4-yr LSLR · 100% OCCT · $10.23/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 48 MGD regional backup, 54-in AWWA trunk, 9.4-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($10.23/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 4.5 ppb Peak)"
+is_holdout = false
+actual = 0.86
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Preserves Nashville's 0.8 ppb lead while retiring 81,796 legacy TN lead/GRR lines ahead of 2037."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 9.40
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "TBUR Utility-District Water-Loss Reduction & Merger Readiness"
+is_holdout = false
+actual = 100.00
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Enforces Tennessee Board of Utility Regulation water-loss triggers and regional tie-ins."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 5.42
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 20 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (48% TDEC BIL DWSRF/LSLR + TN ARP Water Grants)"
+is_holdout = false
+actual = 10.23
+threshold = 11.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "48% TDEC BIL DWSRF/LSLR + TN ARP Water Grants hold household bills strictly under $11.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen -28% Cumberland Drought & 100-Yr Flood Intake Bypass Coverage"
+is_holdout = true
+actual = 103.52
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Flood-hardened twin plants & multi-county interconnects sustain >=100% Middle TN delivery."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 1.25
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 7.04
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 1419.64
+threshold = 1515.66
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $1516M NPV."
+

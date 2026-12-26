@@ -1,0 +1,97 @@
+# Puerto Rico Regional Water Blueprint (2026–2036): Priority #40 National L4 Action Plan
+
+[meta]
+title = "Puerto Rico Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #40 national triage action plan: slashing PRASA's catastrophic 65% Non-Revenue Water loss via DMA metering and hurricane-hardened power, treating 28 PFAS-exceeding PRASA systems (1.83M residents / 60.6% tested — led by Ponce 25.6 ppt PFOS & San Juan 10.9 ppt PFOA) and 133 ppb San Juan TTHM, and curing America's worst CWS health-violation rate (59.2% / 239 systems / 125 serious violators) across ~240 mountain Non-PRASA communities."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 1,654,000 residents — 51.9% of Puerto Rico) and 2025/2026 EPA UCMR 5 / SDWIS / EPA Region 2 disclosures. Puerto Rico's water crisis is fundamentally an energy, pipe-loss (65% NRW), and rural Non-PRASA governance crisis requiring FEMA/CDBG-DR/EPA Region 2 federal capital paired with independent DMA accountability."
+
+[[pillar]]
+id = "prasa_65pct_nrw_pfas_and_tthm_turnaround"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Slash 65% PRASA Leak Loss, 133 ppb San Juan TTHM & Ponce 25.6 ppt PFOS"
+title = "Deploy 18.8-Min Pooled GAC+IX, 615 mJ AOP & DMA Leak/Generator Modernization"
+tagline = "Save $314.3M capex & $932.7M NPV while cutting PFOS 25.6 -> 1.16 ppt & TTHM 133.0 -> 23.75 ppb ($5.23/mo)"
+sandbox_model = "pr_prasa_nrw_pfas_grid"
+cities = ["san_juan_metro", "ponce", "aguadilla", "mayaguez", "caguas"]
+bodies = ["pr_epa_r2", "pr_doh", "pr_drna", "local_utilities"]
+seams = ["pr_1_83m_pfas_exceedances_across_28_prasa_systems", "pr_lead_leaching_and_island_leak_drain"]
+capex_label = "$1,835.7M certified PRASA island-wide DMA, PFAS & DBP hub ($1,205/person)"
+savings_label = "Saves $314.3M capex & $932.7M 20-yr NPV vs. fragmented fixes; 92% leak/generator cure ($5.23/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/pr_prasa_nrw_pfas_grid, 9/9 checks) proves leaving PRASA's 65% Non-Revenue Water loss, 133.0 ppb San Juan TTHM / 109.0 ppb Aguadilla TTHM, and 28 PFAS plants (1.83M residents) to piecemeal emergency repairs locks in $2,150.0M capex ($3,074M NPV) — while thin-bed proxies spike to 5.6 ppt PFOS and 125.82 ppb TTHM under tropical storm surge. Certifying 18.8-min pooled GAC+IX (25.6 -> 1.16 ppt), 615 mJ/cm2 UV-AOP/precursor removal (133.0 -> 23.75 ppb), an 84-in regional blending loop, and 92% DMA pressure/generator cure passes 9/9 checks at $5.23/mo."
+concrete_action = "PRASA and EPA Region 2 deploy FEMA Accelerated Award Strategy (FAASt) funds and BIL Emerging Contaminants grants into District Metered Areas (DMAs) cutting NRW from 65% toward <25%, N+1 hurricane generators at every plant, and pooled GAC+IX across San Juan, Ponce, Aguadilla, and Caguas."
+policy_lever = "FEMA FAASt Hurricane Water Obligation + EPA Region 2 Consent Decree DMA Milestones + BIL EC 100% PF."
+source = "https://www.epa.gov/pr"
+
+[[pillar]]
+id = "non_prasa_240_mountain_solar_micro_hubs"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Cure America's #1 Violation Rate (59.2% / 239 Systems / 125 Serious Violators)"
+title = "Build Solar-Backed Non-PRASA Micro-Hubs, 60-Hr Cisterns & Circuit-Rider Co-Ops"
+tagline = "Save $73.3M capex & $209.0M NPV while cutting rural DBP/microbial 109.0 -> 23.79 ppb ($9.27/mo)"
+sandbox_model = "pr_non_prasa_mountain_hubs"
+cities = ["aguadilla", "mayaguez", "ponce"]
+bodies = ["pr_doh", "pr_epa_r2", "local_utilities"]
+seams = ["pr_59pct_health_vio_and_201_non_prasa_collapse"]
+capex_label = "$406.7M certified Non-PRASA mountain micro-hub & tie-in program ($3,107/person)"
+savings_label = "Saves $73.3M capex & $209.0M 20-yr NPV vs. solo repairs; 94% operator/solar cure ($9.27/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/pr_non_prasa_mountain_hubs, 9/9 checks) proves leaving ~240 rural mountain Non-PRASA communities (239 violating CWS / 125 EPA serious violators / 130,915 affected residents) on volunteer-run systems without backup power locks in $480.0M capex ($779M NPV) — while low-storage proxies spike to 73.65 ppb DBP and leave only 6 hrs blackout storage. Certifying 10.5-min modular membrane/GAC treatment (109.0 -> 23.79 ppb), 60-hr solar+battery cistern autonomy, a 30-in tie-in trunk, and 94% circuit-rider/PRASA merger cure passes 9/9 checks at $9.27/mo."
+concrete_action = "PR Department of Health (PRDOH), EPA Region 2, and USDA Rural Utilities Service deploy 90%+ federal CDBG-DR/FEMA grants to install standardized solar+battery filtration skids, connect adjacent communities to PRASA, and fund permanent regional Non-PRASA operator cooperatives."
+policy_lever = "EPA Region 2 / PRDOH Non-PRASA Action Plan + HUD CDBG-DR Solar Water Microgrids + USDA RUS Grants."
+source = "https://www.epa.gov/pr/non-prasa-drinking-water-systems-puerto-rico"
+
+[[pillar]]
+id = "eliminate_183m_pfas_exposure_across_28_systems"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–5 · Close 60.6% Tested PFAS Exceedance Rate Across 28 PRASA Plants (1.83M Pop)"
+title = "Fast-Track Island-Wide GAC/IX Procurement & DoD/Industrial AFFF Cost Recovery"
+tagline = "Protect 1,832,897 Puerto Ricans above EPA's 4.0 ppt PFAS MCLs ahead of 2029"
+sandbox_model = "pr_prasa_nrw_pfas_grid"
+cities = ["ponce", "san_juan_metro", "caguas", "aguadilla"]
+bodies = ["pr_epa_r2", "pr_doh", "local_utilities"]
+seams = ["pr_1_83m_pfas_exceedances_across_28_prasa_systems"]
+capex_label = "28 UCMR 5 PFAS PRASA systems (1,832,897 residents) + Vieques/Roosevelt Roads/industrial plumes"
+savings_label = "Eliminates America's 4th-highest PFAS exceedance share (60.6% tested) via pooled island media contracts"
+what_model_proves = "28 of 99 tested Puerto Rico systems serve 1,832,897 residents (60.6% of tested population) above EPA's 4.0 ppt PFAS MCLs — including Ponce (25.6 ppt PFOS / 16.7 ppt PFHxS), San Juan (10.9 ppt PFOA / 7.8 ppt PFOS), and Caguas (7.4 ppt PFOS)."
+concrete_action = "PRASA uses centralized island-wide GAC/IX media procurement and EPA Region 2 BIL Emerging Contaminants grants (100% disadvantaged principal forgiveness) while pursuing DoD and industrial pharmaceutical/chemical cost recovery."
+policy_lever = "EPA Region 2 BIL EC Disadvantaged Grants + PRASA Island-Wide Media Contract + Polluter Cost Recovery."
+source = "https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule"
+
+[[pillar]]
+id = "fix_corrosive_lead_leaching_and_transparent_lcr_testing"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–7 · Cure San Juan (6.0 ppb) & Caguas (7.0 ppb) Lead & Publish Missing LCR Data"
+title = "Enforce Universal Orthophosphate OCCT & Complete SDWIS LCR Reporting Island-Wide"
+tagline = "Drive San Juan & Caguas lead cleanly under 5.0 ppb & close unreported LCR gaps in Ponce/Mayaguez/Aguadilla"
+sandbox_model = "pr_prasa_nrw_pfas_grid"
+cities = ["san_juan_metro", "caguas", "ponce", "mayaguez", "aguadilla"]
+bodies = ["pr_doh", "pr_epa_r2", "local_utilities"]
+seams = ["pr_lead_leaching_and_island_leak_drain"]
+capex_label = "Island-wide OCCT stabilization + 218 lead lines + transparent public SDWIS LCR compliance dashboard"
+savings_label = "Eliminates corrosive premise-plumbing lead leaching and ends Puerto Rico's public LCR data blind spot"
+what_model_proves = "Puerto Rico has only 218 reported lead service lines, yet Caguas (7.0 ppb) and San Juan (6.0 ppb) exceed the Dutch 5.0 ppb bar from corrosive plumbing leaching — while Ponce, Mayaguez, and Aguadilla still lack published SDWIS 90th-percentile LCR results."
+concrete_action = "PRDOH and EPA Region 2 enforce mandatory triennial LCR tap sampling and public reporting across all PRASA regions, optimize pH/alkalinity and orthophosphate corrosion control, and retire all 218 confirmed lead/GRR lines."
+policy_lever = "EPA Region 2 LCR Transparency Order + Mandatory PRASA Corrosion Control Audits + BIL LSLR Grants."
+source = "https://www.epa.gov/pr"
+
+[[pillar]]
+id = "rehabilitate_watersheds_and_100pct_impaired_rivers"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Dredge Silted Reservoirs, Cut 369 L/d Gross Deliveries & 100% Impaired Waters"
+title = "Dredge Carraizo/La Plata Reservoirs, Fix Sewage Overflows & Modernize Metering"
+tagline = "Restore island drought storage & cut Puerto Rico's 100% surface-water impairment and 369 L/d delivery waste"
+sandbox_model = "pr_prasa_nrw_pfas_grid"
+cities = ["san_juan_metro", "caguas", "ponce"]
+bodies = ["pr_drna", "pr_epa_r2", "local_utilities"]
+seams = ["pr_lead_leaching_and_island_leak_drain"]
+capex_label = "Reservoir sediment dredging + PRASA sanitary-sewer overflow elimination + 100% AMI smart metering"
+savings_label = "Recovers >30% lost reservoir capacity, slashes organic TTHM precursors & ends drought rationing"
+what_model_proves = "100% of assessed Puerto Rico surface waters are impaired (largely from failing sanitary sewers and hurricane hillside erosion silting Carraizo and La Plata reservoirs), driving high reservoir organics and 369 L/day gross water deliveries."
+concrete_action = "DRNA, PRASA, and USACE execute Carraizo/La Plata/Guajataca reservoir dredging and watershed reforestation while CWSRF/FEMA funds eliminate raw-sewage overflows upstream of drinking-water intakes."
+policy_lever = "PRASA Clean Water Consent Decree + USACE/DRNA Reservoir Dredging + CWSRF/FEMA Watershed Grants."
+source = "https://www.drna.pr.gov/"

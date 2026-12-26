@@ -1,0 +1,97 @@
+# Nevada Regional Water Blueprint (2026–2036): Priority #43 National L4 Action Plan
+
+[meta]
+title = "Nevada Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #43 national triage action plan: hardening Southern Nevada's global-benchmark SNWA reuse & conservation grid via the Horizon Lateral redundant feeder while cutting 463 L/day statewide use under Lake Mead shortages, slashing Elko's 46.0 ppt PFOS / 29.0 ppt PFHxS & Reno TMWA's 20.0 ppt PFOS / 15.0 ppt PFHxS (488k residents), curing 26 failing / 19 serious-violator rural Great Basin arsenic systems (12.3% CWS), and curbing over-appropriated groundwater basins."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 2,717,326 residents — 82.8% of Nevada) and 2025/2026 EPA UCMR 5 / SDWIS / NDEP disclosures. Southern Nevada (SNWA) already leads North America in indoor return-flow recycling (~99%) and turf bans (AB 356), yet statewide per-capita delivery (463 L/d), Reno/Elko PFAS plumes, and 19 rural serious violators require pairing urban reuse with Great Basin consolidation."
+
+[[pillar]]
+id = "southern_nevada_snwa_horizon_lateral_and_reuse"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · SNWA Horizon Lateral Redundancy, Lake Mead Cuts & 463 -> 269 L/d Conservation"
+title = "Build 61.8 MGD Conjunctive Reuse/Banking, 72-In Horizon Lateral & Turf/Cooling Bans"
+tagline = "Save $682.2M capex & $1,300.1M NPV while cutting home use 463 -> 269 L/d across 2.25M residents ($8.92/mo)"
+sandbox_model = "nv_southern_snwa_reuse"
+cities = ["las_vegas", "north_las_vegas", "henderson"]
+bodies = ["nv_snwa", "nv_ndwr", "nv_ndep", "local_utilities"]
+seams = ["nv_colorado_river_drought_and_463l_home_use"]
+capex_label = "$1,967.8M certified SNWA Horizon Lateral & reuse spine ($874/person)"
+savings_label = "Saves $682.2M capex & $1,300.1M 20-yr NPV vs. solo supply expansion; 100% xeriscape/drought backup ($8.92/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/nv_southern_snwa_reuse, 9/9 checks) proves relying on a single South Valley feeder lateral and unreduced desert outdoor watering during shrinking Lake Mead Colorado River allocations locks in $2,650.0M capex ($3,574M NPV) — while low-reuse proxies fall to 66% coverage in -28% megadroughts. Certifying 61.8 MGD conjunctive reuse/ASR via a 72-in AWWA Horizon Lateral spine, 10.6-min ozone/GAC polishing (7.5 -> 1.53 ppb eq), and 100% AB 356 turf/evaporative-cooling conservation (463 -> 269 L/d) passes 9/9 checks at $8.92/mo."
+concrete_action = "SNWA, LVVWD, Henderson, and North Las Vegas pair USBR Colorado River Conservation funding with regional connection fees to complete the Horizon Lateral, enforce the 2027 AB 356 non-functional turf ban, and restrict evaporative-cooling consumptive waste."
+policy_lever = "Nevada AB 356 Non-Functional Turf Ban + SNWA Horizon Lateral + USBR Colorado River Conservation Grants."
+source = "https://www.snwa.com/"
+
+[[pillar]]
+id = "northern_nevada_tmwa_elko_pfas_and_rural_arsenic"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Elko 46.0 ppt PFOS / 29.0 ppt PFHxS, Reno 20.0 ppt PFOS & 26 Rural Violators"
+title = "Build 22.0-Min Pooled GAC+IX & UV-AOP Hubs Across Reno TMWA, Elko & Rural Great Basin"
+tagline = "Save $132.9M capex & $224.2M NPV while cutting PFOS 46.0 -> 1.22 ppt & PFHxS 29.0 -> 2.47 ppt ($11.40/mo)"
+sandbox_model = "nv_northern_tmwa_elko_pfas"
+cities = ["reno_tmwa", "elko"]
+bodies = ["nv_ndep", "nv_ndwr", "nv_pucn", "local_utilities"]
+seams = ["nv_reno_elko_pfas_plumes_488k", "nv_26_rural_health_violators_and_19_serious_violators"]
+capex_label = "$562.1M certified Northern Nevada PFAS & Great Basin arsenic hub ($1,209/person)"
+savings_label = "Saves $132.9M capex & $224.2M 20-yr NPV vs. solo rural skids; 94% OneWater/26-vio cure ($11.40/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/nv_northern_tmwa_elko_pfas, 9/9 checks) proves forcing Reno/Sparks TMWA (20.0 ppt PFOS / 15.0 ppt PFHxS), Elko (46.0 ppt PFOS / 29.0 ppt PFHxS), and 26 failing rural Great Basin arsenic systems to build isolated skids locks in $695.0M capex ($1,103M NPV) — while thin-bed proxies spike to 5.5 ppt PFOS and 27.43 ppt PFHxS/arsenic under surge. Certifying 22.0-min pooled GAC+IX (46.0 -> 1.22 ppt), 880 mJ/cm2 IX/AOP polishing (29.0 -> 2.47 ppt), a 48-in blending loop, and 94% OneWater/rural compliance cure passes 9/9 checks at $11.40/mo."
+concrete_action = "Truckee Meadows Water Authority (TMWA), City of Elko, and NDEP deploy BIL Emerging Contaminants and Disadvantaged principal forgiveness (62% federal/state share) for regional GAC+IX, OneWater Nevada advanced potable reuse, and rural arsenic skids."
+policy_lever = "NDEP BIL Emerging Contaminants & Disadvantaged PF + USBR OneWater Nevada Reuse + PUCN Small-Utility Relief."
+source = "https://tmwa.com/"
+
+[[pillar]]
+id = "close_488k_pfas_plumes_and_retire_1270_lead_lines"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–5 · Eliminate 16.0% Tested PFAS Exposure (488k Pop) & All 1,270 NV Lead Lines"
+title = "Upgrade All 3 PFAS-Exceeding Utilities by 2029 & Clear Nevada's 1,270 Lead Lines"
+tagline = "Protect 488,064 Northern Nevadans above EPA PFAS MCLs & achieve a 100% lead-line-free state"
+sandbox_model = "nv_northern_tmwa_elko_pfas"
+cities = ["elko", "reno_tmwa", "henderson", "las_vegas"]
+bodies = ["nv_ndep", "local_utilities"]
+seams = ["nv_reno_elko_pfas_plumes_488k"]
+capex_label = "3 UCMR 5 PFAS utilities (488,064 residents) + 1,270 statewide lead/GRR lines (0.4/1k)"
+savings_label = "Retires 100% of Nevada's tiny 1,270-line lead inventory within 4 years & eliminates Reno/Elko PFAS"
+what_model_proves = "Just 3 tested utilities (led by Reno/Sparks TMWA and Elko) account for 488,064 Nevadans (16.0% tested) above EPA's 4.0 ppt PFAS MCLs, while Nevada's tiny 1,270 lead-line inventory makes total statewide lead-pipe elimination rapid and affordable."
+concrete_action = "NDEP directs BIL LSLR grants to zero-fee full replacement of all 1,270 lead/GRR lines (including Henderson's 3.8 ppb tap zones) and completes GAC+IX retrofits across TMWA, Elko, and military/airport AFFF plumes."
+policy_lever = "NDEP 100% Forgivable BIL LSLR + BIL EC Grants + DoD/FAA AFFF Cost Recovery."
+source = "https://ndep.nv.gov/water/drinking-water"
+
+[[pillar]]
+id = "cure_26_rural_health_violators_and_19_svs"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–7 · End Nevada's 12.3% CWS Violation Rate (26 Failing Systems / 19 Serious Violators)"
+title = "Deploy County Circuit Riders & Modular Arsenic Media Across All 19 Serious Violators"
+tagline = "Protect 16,029 rural Great Basin residents from chronic natural arsenic, uranium & microbial violations"
+sandbox_model = "nv_northern_tmwa_elko_pfas"
+cities = ["elko", "reno_tmwa"]
+bodies = ["nv_ndep", "nv_pucn", "local_utilities"]
+seams = ["nv_26_rural_health_violators_and_19_serious_violators"]
+capex_label = "26 failing rural CWS (19 EPA serious violators) across 211 Nevada systems + $6.9B 20-yr backlog"
+savings_label = "Cuts remote Great Basin O&M costs via standardized adsorptive arsenic media & county shared operators"
+what_model_proves = "26 of Nevada's 211 community water systems (12.3%, including 19 EPA serious violators) fail federal health rules — mostly tiny remote Great Basin towns and mobile-home parks facing high natural volcanic arsenic without certified operators."
+concrete_action = "NDEP and PUCN establish regional Great Basin circuit-rider teams and deploy 100% forgivable BIL Disadvantaged grants for standardized granular ferric-oxide arsenic systems and county consolidation."
+policy_lever = "NDEP Rural Arsenic Principal Forgiveness + PUCN Distressed System Receivership + Great Basin Circuit Riders."
+source = "https://ndep.nv.gov/water/financing-infrastructure/state-revolving-fund-loans"
+
+[[pillar]]
+id = "reform_overappropriated_basins_and_193k_wells"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Balance Over-Appropriated Rural Basins, 193k Private Wells & 51.8% Impairments"
+title = "Fund NDWR Water-Rights Retirement, Metering & Free Private-Well Arsenic Testing"
+tagline = "Protect 192,557 private-well Nevadans & stop rural basin drawdown across the Great Basin"
+sandbox_model = "nv_southern_snwa_reuse"
+cities = ["elko", "reno_tmwa", "las_vegas"]
+bodies = ["nv_ndwr", "nv_ndep"]
+seams = ["nv_overappropriated_rural_basins_and_193k_private_wells", "nv_colorado_river_drought_and_463l_home_use"]
+capex_label = "NDWR voluntary groundwater rights retirement + domestic well arsenic vouchers + Humboldt/Truckee buffers"
+savings_label = "Prevents dry domestic wells in over-appropriated basins & extends SNWA conservation standards statewide"
+what_model_proves = "Dozens of rural Nevada groundwater basins are over-appropriated beyond perennial yield, leaving 192,557 private-well residents exposed to dropping water tables and natural volcanic arsenic alongside 51.8% impaired surface waters."
+concrete_action = "Nevada Division of Water Resources (NDWR) expands the Nevada Water Conservation & Infrastructure Initiative for voluntary groundwater-right buybacks, installs basin metering, and NDEP provides free rural private-well arsenic/PFAS testing."
+policy_lever = "NDWR Voluntary Water-Rights Buyback Fund + Conjunctive Basin Metering + NDEP Private-Well Arsenic Vouchers."
+source = "https://water.nv.gov/"

@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state oklahoma`
+
+[meta]
+id = "ok_tulsa_ne_pfas_rural_hub"
+case_study = "tulsa_ne_ok_and_rural_water_districts"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ok_tulsa_ne_pfas_rural_hub)"
+title = "Northeast Oklahoma Hubs (Tulsa, Broken Arrow & Stillwater): 51.3 ppt PFOS & 101 Rural Violators"
+subtitle = "Co-optimizing pooled GAC+IX & UV-AOP slashing Broken Arrow 51.3 ppt PFOS / 15.2 ppt PFHxS and Stillwater 8.6 ppt PFOS while consolidating 101 failing rural Oklahoma CWS across 582,330 residents."
+population = 582330
+baseline_capex_m = 790.00
+certified_capex_m = 675.41
+certified_npv_m = 990.01
+savings_label = "Saves $114.6M capex & $234.9M 20-yr NPV vs. siloed micro-districts while cutting Broken Arrow PFOS 51.3 -> 1.36 ppt & PFHxS/DBP Eq 15.2 -> 1.87 ppt ($10.77/mo)"
+assumptions_note = "Anchored to Tulsa (413k; 1.53 ppb lead), Broken Arrow (116k; 51.3 ppt PFOS / 15.2 ppt PFHxS on Verdigris River), Stillwater (53k; 8.6 ppt PFOS / 6.4 ppt PFHxS / 1 vio), 101 failing OK CWS / 46 SVs, and 54% ODEQ/OWRB share."
+key_finding = "Broken Arrow 51.3 ppt PFOS, Stillwater Vio & 101 Failing Rural OK Water Districts locks in $790.0M capex ($1225M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt Broken Arrow PFOS and 14.38 ppt PFHxS/DBP Eq under unseen plume surges. CortenForge certifies 22.0-min pooled GAC+IX (51.3 -> 1.36 ppt Broken Arrow PFOS), 748 mJ/cm2 UV-AOP (15.2 -> 1.87 ppt), a 54-in AWWA blending loop, and 94% compliance remediation for $675.4M capex ($1160/person) — passing 9/9 checks at $10.77/mo and saving $114.6M capex & $234.9M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Broken Arrow 51.3 ppt PFOS, Stillwater Vio & 101 Failing Rural OK Water Districts"
+is_certified = false
+population = 582330
+capex_m = 790.00
+capex_per_person = 1356.6
+npv_m = 1224.89
+stressed_npv_m = 1491.61
+key_metric_label = "Broken Arrow PFOS / PFHxS/DBP Eq / Compliance Cure / Bill"
+key_metric_value = "Broken Arrow 51.3 ppt PFOS · 101 OK Violators (11.2%) · 46 SVs · $1225M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces Verdigris/Arkansas River suburbs & tiny rural water districts into redundant skids and chronic DBP failures."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% Verdigris PFOS & +40% PFHxS Holdouts)"
+is_certified = false
+population = 582330
+capex_m = 456.92
+capex_per_person = 784.6
+npv_m = 751.18
+stressed_npv_m = 916.13
+key_metric_label = "Broken Arrow PFOS / PFHxS/DBP Eq / Compliance Cure / Bill"
+key_metric_value = "5.5 ppt surge · 14.38 ppt surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Breaks through EPA's 4.0 ppt PFOS & 10.0 ppt PFHxS MCLs and leaves 46 serious violators unfixed."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Tulsa & Northeast Oklahoma PFAS/Rural Hub (22.0-min GAC + 748 mJ AOP + 54-in Loop)"
+is_certified = true
+population = 582330
+capex_m = 675.41
+capex_per_person = 1159.8
+npv_m = 990.01
+stressed_npv_m = 1203.74
+key_metric_label = "Broken Arrow PFOS / PFHxS/DBP Eq / Compliance Cure / Bill"
+key_metric_value = "1.36 ppt Broken Arrow PFOS · 1.87 ppt · 94% cure · $10.77/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 22.0-min GAC+IX, 748 mJ UV-AOP, 54-in AWWA blending loop & compliance cure; passes 9/9 checks ($10.77/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished Broken Arrow PFOS (from 51.3 ppt Peak)"
+is_holdout = false
+actual = 1.36
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled 22-min GAC+IX slashes Broken Arrow's 51.3 ppt PFOS >2.8x below EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished PFHxS/DBP Eq (from 15.2 ppt Peak)"
+is_holdout = false
+actual = 1.87
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Secondary IX/AOP drives 15.2 ppt PFHxS & rural DBP precursors cleanly below federal bars."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 5.11
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 20 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "101 Failing Rural OK CWS / 46 Serious Violators & Wholesale Tie-In Cure"
+is_holdout = false
+actual = 93.72
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Extends Tulsa/regional wholesale contracts & circuit riders to 46 serious-violator rural districts."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (56% ODEQ/OWRB BIL EC + Rural Water District Consolidation)"
+is_holdout = false
+actual = 10.77
+threshold = 12.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "56% ODEQ/OWRB BIL EC + Rural Water District Consolidation hold household bills strictly under $12.50/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Low-Flow Verdigris River PFOS Surge (77.0 ppt Raw)"
+is_holdout = true
+actual = 2.04
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% PFHxS / DBP Precursor Spike (21.3 ppt Raw)"
+is_holdout = true
+actual = 2.62
+threshold = 3.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% PFHxS/DBP Eq plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 6.64
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 1203.74
+threshold = 1224.89
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $1225M NPV."
+

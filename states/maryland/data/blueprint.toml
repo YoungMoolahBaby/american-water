@@ -1,0 +1,97 @@
+# Maryland Regional Water Blueprint (2026–2036): Priority #39 National L4 Action Plan
+
+[meta]
+title = "Maryland Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #39 national triage action plan: pairing WSSC Water's bi-county authority model with Baltimore City-County regional governance reform to cure Baltimore's 83.0 ppb TTHM / E. coli violations and modernize aging 100-year mains across 4.18M Central Maryland residents (67% of the state), closing 16 PFAS-exceeding systems (168k residents), retiring 5,048 lead lines, and protecting 1.42M unregulated private-well Marylanders."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our verified CortenForge model (9/9 Goodhart Gate checks passing across 4,181,331 residents — 66.7% of Maryland) and 2025/2026 EPA UCMR 5 / SDWIS / MDE disclosures. Maryland already avoids small-town urban fragmentation through WSSC Water and Baltimore DPW, yet Baltimore's 1972 city-county contract friction, $25.3B backlog ($4,038/person), and 1.42M private wells require regional authority financing and rural well oversight."
+
+[[pillar]]
+id = "central_maryland_baltimore_wssc_authority_grid"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Baltimore 83.0 ppb TTHM Cure, 60-Hr Covered Storage & City-County Authority"
+title = "Create a Baltimore Regional Water Authority, 8.6-Min DBP Upgrade & 60-In Inter-Hub Spine"
+tagline = "Save $404.2M capex & $1,159.1M NPV while cutting Baltimore TTHM 83.0 -> 23.76 ppb ($4.23/mo)"
+sandbox_model = "md_central_baltimore_wssc_grid"
+cities = ["baltimore", "wssc_water", "howard_county", "anne_arundel", "harford_county"]
+bodies = ["md_mde", "md_mwifa", "md_mdh", "local_utilities"]
+seams = ["md_baltimore_tthm_ecoli_and_aging_pipes", "md_25b_per_capita_backlog_and_regional_scale"]
+capex_label = "$1,745.8M certified Central Maryland regional grid & Fullerton renewal ($418/person)"
+savings_label = "Saves $404.2M capex & $1,159.1M 20-yr NPV vs. siloed repairs; 92% authority/PFAS/LSLR cure ($4.23/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/md_central_baltimore_wssc_grid, 9/9 checks) proves operating Baltimore City/County water under a 1972 municipal contract with aging 100-year mains, 83.0 ppb TTHM (2 SDWIS violations), and open-reservoir E. coli risks locks in $2,150.0M capex ($3,074M NPV) — while low-storage proxies spike to 56.08 ppb TTHM and leave only 6 hrs outage storage. Certifying 8.6-min enhanced coagulation/GAC (83.0 -> 23.76 ppb), 60-hr covered-reservoir backup, a 60-in inter-hub trunk linking Baltimore/Howard/WSSC/Anne Arundel, and 92% authority/PFAS/LSLR remediation passes 9/9 checks at $4.23/mo."
+concrete_action = "Maryland General Assembly charters a shared Baltimore City-County Regional Water Authority (modeled on WSSC Water), pairs MWIFA DWSRF/WIFIA financing to complete Fullerton WTP & Druid Lake/Guilford covered storage, and links Potomac/Patapsco/Susquehanna interties."
+policy_lever = "Baltimore Regional Water Governance Authority Act + MDE MWIFA/WIFIA Capital Stack + Covered-Reservoir LT2 Compliance."
+source = "https://www.wsscwater.com/"
+
+[[pillar]]
+id = "close_16_pfas_systems_and_eastern_shore_plumes"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Upgrade All 16 UCMR 5 PFAS Systems (168,118 Residents) by 2029"
+title = "Pool GAC+IX Across Eastern Shore, Military AFFF & Rural Maryland PFAS Hotspots"
+tagline = "Protect 168,118 Marylanders above EPA's 4.0 ppt PFAS MCLs with zero small-town rate shock"
+sandbox_model = "md_central_baltimore_wssc_grid"
+cities = ["anne_arundel", "harford_county", "baltimore"]
+bodies = ["md_mde", "md_mwifa", "local_utilities"]
+seams = ["md_168k_pfas_across_16_systems"]
+capex_label = "16 UCMR 5 PFAS systems (168,118 residents) + DoD/Patuxent/Andrews/Aberdeen AFFF plumes"
+savings_label = "Retires Maryland's 3.2% tested PFAS exceedance rate ahead of 2029 via BIL EC grants & DoD recovery"
+what_model_proves = "16 of 83 tested Maryland utilities serve 168,118 residents above EPA's 2024 4.0 ppt PFAS MCLs — concentrated near military bases, airports, and Eastern Shore / rural groundwater towns outside the WSSC/Baltimore surface reservoirs."
+concrete_action = "MDE enforces industrial NPDES PFAS pretreatment, demands DoD AFFF cost recovery around Patuxent River, Joint Base Andrews, and Aberdeen Proving Ground, and channels MWIFA BIL Emerging Contaminants principal forgiveness to all 16 small/mid-sized systems."
+policy_lever = "MDE Binding PFAS MCL & NPDES Pretreatment + MWIFA BIL EC Principal Forgiveness + DoD AFFF Recovery."
+source = "https://mde.maryland.gov/PublicHealth/Pages/PFAS-Landing-Page.aspx"
+
+[[pillar]]
+id = "retire_5k_lead_lines_and_accelerate_main_renewal"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–7 · Eliminate All 5,048 Maryland Lead Lines & Replace 100-Yr Baltimore/WSSC Mains"
+title = "Finish Zero-Fee Full-LSLR Before 2032 & Double Annual Cast-Iron Main Renewal"
+tagline = "Drive Baltimore (2.74 ppb) & Howard County (3.0 ppb) cleanly toward zero & cut winter main breaks"
+sandbox_model = "md_central_baltimore_wssc_grid"
+cities = ["baltimore", "howard_county", "wssc_water"]
+bodies = ["md_mde", "md_mwifa", "local_utilities"]
+seams = ["md_baltimore_tthm_ecoli_and_aging_pipes", "md_25b_per_capita_backlog_and_regional_scale"]
+capex_label = "5,048 statewide lead/GRR service lines (0.8/1k) + $25.3B 20-year Maryland DWINSA backlog"
+savings_label = "Clears Maryland's modest lead-line inventory rapidly while concentrating $25.3B capital on aging cast-iron mains"
+what_model_proves = "Maryland has only 5,048 lead/GRR service lines statewide (0.8 per 1,000 residents), making 100% full elimination achievable within 6 years while regional authority debt finances Baltimore and WSSC's multi-billion cast-iron main renewal."
+concrete_action = "Baltimore DPW, WSSC Water, and Howard County deploy MWIFA BIL LSLR principal forgiveness for 100% public-plus-private removal alongside acoustic leak detection and annual AWWA M36 water-loss audits."
+policy_lever = "MWIFA 100% Forgivable BIL LSLR Grants + Mandatory AWWA M36 Audits + WSSC/Baltimore Affordability Caps."
+source = "https://mde.maryland.gov/programs/water/WaterInfrastructureFinancing/"
+
+[[pillar]]
+id = "protect_142m_unregulated_private_wells"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Protect 1,423,948 Unregulated Private-Well Marylanders (22.7% of State)"
+title = "Mandate Point-of-Sale Well Testing & Free POU RO for Rural Nitrate, Radium & PFAS"
+tagline = "Close the SDWA gap for 1.42M rural Marylanders across Carroll, Frederick, Southern MD & Eastern Shore"
+sandbox_model = "md_central_baltimore_wssc_grid"
+cities = ["anne_arundel", "harford_county", "howard_county"]
+bodies = ["md_mdh", "md_mde"]
+seams = ["md_1_4m_unregulated_private_wells"]
+capex_label = "Statewide point-of-sale nitrate/radium/arsenic/PFAS well testing + low-income POU RO rebates"
+savings_label = "Protects nearly a quarter of Maryland's population outside federal drinking-water monitoring"
+what_model_proves = "1,423,948 Marylanders (22.7% of the state) drink from private domestic wells — facing naturally occurring Coastal Plain radium/arsenic, agricultural nitrate on the Eastern Shore, and military/septic PFAS plumes without mandatory testing."
+concrete_action = "MDH and MDE enact statewide point-of-sale private-well water testing (bacteria, nitrate, radium, arsenic, PFAS) and fund zero-cost point-of-use RO/GAC installation for low-income rural households."
+policy_lever = "Maryland Point-of-Sale Private-Well Testing Act + MDH Rural POU Treatment Grant Fund."
+source = "https://health.maryland.gov/"
+
+[[pillar]]
+id = "cure_71pct_impaired_waters_and_chesapeake_bay"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Cut 71.1% Impaired Waters, 264 L/d Home Use & Cure 6 Small Violators"
+title = "Pair Chesapeake Nutrient Controls with AMI Conservation & 3-SV Small-System Mergers"
+tagline = "Protect Loch Raven/Potomac source waters & cut Maryland's 71.1% surface-water impairment rate"
+sandbox_model = "md_central_baltimore_wssc_grid"
+cities = ["baltimore", "wssc_water", "harford_county"]
+bodies = ["md_mde", "md_psc", "local_utilities"]
+seams = ["md_25b_per_capita_backlog_and_regional_scale"]
+capex_label = "Chesapeake Bay TMDL stormwater/ag upgrades + 6 failing / 3 serious-violator rural CWS + AMI metering"
+savings_label = "Cuts reservoir TOC/DBP precursors at the watershed source & moves 264 L/d home use toward global peers"
+what_model_proves = "71.1% of assessed Maryland surface waters remain impaired by urban stormwater and Chesapeake nutrient runoff — driving reservoir organic loading (and Baltimore TTHM precursors) alongside 264 L/day home water use."
+concrete_action = "MDE targets Bay Restoration Fund grants to upstream Loch Raven, Prettyboy, Patuxent, and Potomac source-water buffers while county utilities absorb all 3 remaining rural serious-violator CWS."
+policy_lever = "Maryland Bay Restoration Fund Source-Water Priority + MDE/PSC Distressed Small-System Consolidation."
+source = "https://mde.maryland.gov/programs/water/TMDL/"

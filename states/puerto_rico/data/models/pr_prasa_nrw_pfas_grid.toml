@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state puerto_rico`
+
+[meta]
+id = "pr_prasa_nrw_pfas_grid"
+case_study = "prasa_non_revenue_water_and_grid_hardening"
+engine = "cortenforge 0.10.0 (models/corridor_engine/pr_prasa_nrw_pfas_grid)"
+title = "PRASA Island-Wide Grid (San Juan, Ponce, Mayaguez, Aguadilla & Caguas): 65% Leaks, PFAS & TTHM"
+subtitle = "Co-optimizing pooled GAC+IX slashing Ponce 25.6 ppt PFOS / San Juan 10.9 ppt PFOA, curing 133 ppb San Juan TTHM, and cutting 65% Non-Revenue Water loss across 1,523,085 residents."
+population = 1523085
+baseline_capex_m = 2150.00
+certified_capex_m = 1835.71
+certified_npv_m = 2141.48
+savings_label = "Saves $314.3M capex & $932.7M 20-yr NPV vs. siloed micro-districts while cutting Ponce/SJ PFOS/PFOA 25.6 -> 1.16 ppt & San Juan TTHM 133.0 -> 23.75 ppb ($5.23/mo)"
+assumptions_note = "Anchored to San Juan Metro (1.08M; 133 ppb TTHM / 10.9 ppt PFOA / 3 vios), Ponce (114k; 25.6 ppt PFOS / 16.7 ppt PFHxS / 2 vios), Aguadilla (125k; 109 ppb TTHM / 3 vios), Mayaguez (152k; 1 vio), Caguas (47k; 7.0 ppb lead / 7.4 ppt PFOS), 65% PRASA NRW, and 72% FEMA/EPA share."
+key_finding = "65% PRASA Water Loss, 133 ppb TTHM, 28 PFAS Plants (1.83M Pop) & Grid Outages locks in $2150.0M capex ($3074M 20-yr NPV) — while low-capex proxies spike to 5.6 ppt Ponce/SJ PFOS/PFOA and 125.82 ppb San Juan TTHM under unseen plume surges. CortenForge certifies 18.8-min pooled GAC+IX (25.6 -> 1.16 ppt Ponce/SJ PFOS/PFOA), 615 mJ/cm2 UV-AOP (133.0 -> 23.75 ppb), a 84-in AWWA blending loop, and 92% compliance remediation for $1835.7M capex ($1205/person) — passing 9/9 checks at $5.23/mo and saving $314.3M capex & $932.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "65% PRASA Water Loss, 133 ppb TTHM, 28 PFAS Plants (1.83M Pop) & Grid Outages"
+is_certified = false
+population = 1523085
+capex_m = 2150.00
+capex_per_person = 1411.6
+npv_m = 3074.14
+stressed_npv_m = 3735.18
+key_metric_label = "Ponce/SJ PFOS/PFOA / San Juan TTHM / Compliance Cure / Bill"
+key_metric_value = "65% NRW Loss · 133 ppb SJ TTHM · 60.6% PR PFAS Exceedance · $3074M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Wastes two-thirds of treated water into leaking pipes while 28 PRASA plants fail EPA PFAS and DBP limits."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% PRASA PFOS & +40% Tropical TTHM Holdouts)"
+is_certified = false
+population = 1523085
+capex_m = 1276.06
+capex_per_person = 837.8
+npv_m = 1594.26
+stressed_npv_m = 1929.02
+key_metric_label = "Ponce/SJ PFOS/PFOA / San Juan TTHM / Compliance Cure / Bill"
+key_metric_value = "5.6 ppt surge · 125.82 ppb surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Breaks through EPA's 4.0 ppt PFOS & 80 ppb TTHM ceilings and leaves 65% NRW leakage unfixed."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated PRASA DMA Leak-Cut, PFAS & Hurricane-Grid Hub (18.8-min GAC + 615 mJ AOP + 84-in Loop)"
+is_certified = true
+population = 1523085
+capex_m = 1835.71
+capex_per_person = 1205.3
+npv_m = 2141.48
+stressed_npv_m = 2585.06
+key_metric_label = "Ponce/SJ PFOS/PFOA / San Juan TTHM / Compliance Cure / Bill"
+key_metric_value = "1.16 ppt Ponce/SJ PFOS/PFOA · 23.75 ppb · 92% cure · $5.23/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 18.8-min GAC+IX, 615 mJ UV-AOP, 84-in AWWA blending loop & compliance cure; passes 9/9 checks ($5.23/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished Ponce/SJ PFOS/PFOA (from 25.6 ppt Peak)"
+is_holdout = false
+actual = 1.16
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX slashes Ponce (25.6 ppt) & San Juan (10.9 ppt) PFAS >3x below EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished San Juan TTHM (from 133.0 ppb Peak)"
+is_holdout = false
+actual = 23.75
+threshold = 28.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Precursor removal + AOP/GAC drives tropical San Juan/Aguadilla TTHM >2.5x below EPA's 80 ppb bar."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.27
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 28 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "DMA Pressure/Leak Modernization (65% -> <25% NRW) & N+1 Hurricane Generators"
+is_holdout = false
+actual = 92.27
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Recovers lost potable supply via DMA metering & pressure control while curing 9 PRASA SDWIS violations."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (72% FEMA Hurricane Recovery + EPA Region 2 BIL EC/Disadvantaged)"
+is_holdout = false
+actual = 5.23
+threshold = 8.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "72% FEMA Hurricane Recovery + EPA Region 2 BIL EC/Disadvantaged hold household bills strictly under $8.50/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Post-Storm Groundwater PFOS Surge (38.4 ppt Raw)"
+is_holdout = true
+actual = 1.74
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Tropical Storm Reservoir TOC / TTHM Spike (186.2 ppb Raw)"
+is_holdout = true
+actual = 33.24
+threshold = 44.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% San Juan TTHM plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 5.55
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 2585.06
+threshold = 3074.14
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $3074M NPV."
+

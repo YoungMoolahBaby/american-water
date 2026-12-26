@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state puerto_rico`
+
+[meta]
+id = "pr_non_prasa_mountain_hubs"
+case_study = "puerto_rico_non_prasa_rural_mountain_systems"
+engine = "cortenforge 0.10.0 (models/corridor_engine/pr_non_prasa_mountain_hubs)"
+title = "Puerto Rico Rural Mountain Non-PRASA (~240 Systems): Solar Micro-Hubs & 59.2% Vio Cure"
+subtitle = "Co-optimizing solar-backed filtration micro-hubs, 48-hr hurricane cisterns, and PRASA/regional circuit riders curing America's worst CWS health-violation rate (59.2% / 239 systems / 130,915 residents)."
+population = 130915
+baseline_capex_m = 480.00
+certified_capex_m = 406.71
+certified_npv_m = 569.96
+savings_label = "Saves $73.3M capex & $209.0M 20-yr NPV vs. standalone plants while cutting Rural Mountain TTHM/Microbial 109.0 -> 23.79 ppb & holding 60-hr backup ($9.27/mo)"
+assumptions_note = "Anchored to Puerto Rico's 239 health-violating CWS (59.2% of 404 systems; 125 serious violators; 130,915 affected residents), Aguadilla/mountain DBP/microbial profiles, and 85% FEMA/CDBG-DR/EPA Region 2 federal funding."
+key_finding = "239 Failing Non-PRASA Mountain Systems (59.2% PR CWS / 125 Serious Violators) locks in $480.0M capex ($779M 20-yr NPV) — while low-capex proxies spike to 73.65 ppb Rural Mountain TTHM/Microbial and leave only 6 hrs outage storage. CortenForge certifies 10.5-min regional treatment (109.0 -> 23.79 ppb), 60-hr hardened backup storage, a 30-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $406.7M capex ($3107/person) — passing 9/9 checks at $9.27/mo and saving $73.3M capex & $209.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "239 Failing Non-PRASA Mountain Systems (59.2% PR CWS / 125 Serious Violators)"
+is_certified = false
+population = 130915
+capex_m = 480.00
+capex_per_person = 3666.5
+npv_m = 778.99
+stressed_npv_m = 949.73
+key_metric_label = "Rural Mountain TTHM/Microbial / Backup Storage / Readiness / Bill"
+key_metric_value = "59.2% CWS Vio (#1 U.S.) · 125 Serious Violators · Zero Backup Power · $779M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves volunteer-run mountain committees without chlorination monitoring, power backup, or certified operators."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Storage Proxy (Caught by +50% Storm Turbidity/DBP & Hurricane Outage Holdouts)"
+is_certified = false
+population = 130915
+capex_m = 210.42
+capex_per_person = 1607.3
+npv_m = 322.54
+stressed_npv_m = 392.65
+key_metric_label = "Rural Mountain TTHM/Microbial / Backup Storage / Readiness / Bill"
+key_metric_value = "73.65 ppb shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Fails during LUMA grid blackouts and leaves 125 serious violators in chronic boil-water status."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated Non-PRASA Solar Micro-Hub & PRASA Tie-In Program (10.5-min Treat + 60-hr Backup + 30-in Trunk)"
+is_certified = true
+population = 130915
+capex_m = 406.71
+capex_per_person = 3106.7
+npv_m = 569.96
+stressed_npv_m = 692.12
+key_metric_label = "Rural Mountain TTHM/Microbial / Backup Storage / Readiness / Bill"
+key_metric_value = "23.79 ppb · 60-hr backup · 94% cure · $9.27/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 10.5-min treatment, 60-hr backup storage, 30-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($9.27/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Rural Mountain TTHM/Microbial (from 109.0 ppb Peak)"
+is_holdout = false
+actual = 23.79
+threshold = 28.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Modular membrane/GAC filtration + automated chlorination eliminates microbial & DBP violations."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Hurricane Solar+Battery Microgrid & 48-Hr Cistern Autonomy"
+is_holdout = false
+actual = 60.12
+threshold = 48.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Keeps mountain taps pressurized independently of LUMA grid blackouts."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 5.52
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 16 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "239-System Non-PRASA Circuit-Rider Hub, PRASA Mergers & 125-SV Cure"
+is_holdout = false
+actual = 93.94
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pairs selective PRASA tie-ins with funded regional Non-PRASA operator cooperatives."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (90% FEMA/CDBG-DR + EPA Region 2 Non-PRASA Grants)"
+is_holdout = false
+actual = 9.27
+threshold = 11.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "90% FEMA/CDBG-DR + EPA Region 2 Non-PRASA Grants hold household bills strictly under $11.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Hurricane Runoff Turbidity / DBP Surge (163.5 ppb Raw)"
+is_holdout = true
+actual = 35.68
+threshold = 45.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Rural Mountain TTHM/Microbial shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Multi-Day Island Grid Blackout Storage Autonomy (+25% Draw)"
+is_holdout = true
+actual = 48.09
+threshold = 43.20
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 93.94
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 692.12
+threshold = 778.99
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $779M NPV."
+

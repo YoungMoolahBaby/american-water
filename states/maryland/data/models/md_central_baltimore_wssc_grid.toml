@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state maryland`
+
+[meta]
+id = "md_central_baltimore_wssc_grid"
+case_study = "central_maryland_baltimore_wssc_governance"
+engine = "cortenforge 0.10.0 (models/corridor_engine/md_central_baltimore_wssc_grid)"
+title = "Central Maryland Twin Grids (Baltimore DPW, WSSC, Howard, Anne Arundel & Harford): TTHM & Authority Reform"
+subtitle = "Co-optimizing Baltimore's 83.0 ppb TTHM violation cure, 48-hr buried-reservoir/inter-hub backup, and shared City-County regional authority governance across 4,181,331 residents (67% of Maryland)."
+population = 4181331
+baseline_capex_m = 2150.00
+certified_capex_m = 1745.78
+certified_npv_m = 1915.07
+savings_label = "Saves $404.2M capex & $1159.1M 20-yr NPV vs. standalone plants while cutting Baltimore TTHM (DBP) 83.0 -> 23.76 ppb & holding 60-hr backup ($4.23/mo)"
+assumptions_note = "Anchored to Baltimore DPW (1.60M; 83 ppb TTHM / 2 SDWIS vios, 2.74 ppb lead), WSSC Water (1.90M; 383 MGD), Anne Arundel (291k), Howard County (286k; 3.0 ppb lead), Harford (105k), 16 MD PFAS systems (168k pop), and 36% MDE/WIFIA share."
+key_finding = "1972 City-County Contract Friction, 83 ppb Baltimore TTHM & Aging 100-Yr Mains locks in $2150.0M capex ($3074M 20-yr NPV) — while low-capex proxies spike to 56.08 ppb Baltimore TTHM (DBP) and leave only 6 hrs outage storage. CortenForge certifies 8.6-min regional treatment (83.0 -> 23.76 ppb), 60-hr hardened backup storage, a 60-in AWWA consolidation trunk, and 92% compliance/switchgear remediation for $1745.8M capex ($418/person) — passing 9/9 checks at $4.23/mo and saving $404.2M capex & $1159.1M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "1972 City-County Contract Friction, 83 ppb Baltimore TTHM & Aging 100-Yr Mains"
+is_certified = false
+population = 4181331
+capex_m = 2150.00
+capex_per_person = 514.2
+npv_m = 3074.14
+stressed_npv_m = 3735.18
+key_metric_label = "Baltimore TTHM (DBP) / Backup Storage / Readiness / Bill"
+key_metric_value = "Baltimore 83 ppb TTHM (2 Vios) · $25.3B MD Backlog ($4,038/p) · $3074M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves Baltimore fighting aging mains and DBP/E. coli violations without regional authority financing."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Storage Proxy (Caught by +50% Summer Reservoir TTHM & Feeder-Break Holdouts)"
+is_certified = false
+population = 4181331
+capex_m = 1073.92
+capex_per_person = 256.8
+npv_m = 1298.65
+stressed_npv_m = 1569.62
+key_metric_label = "Baltimore TTHM (DBP) / Backup Storage / Readiness / Bill"
+key_metric_value = "56.08 ppb shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Skips Montebello/Fullerton TOC polishing, buried-reservoir storage & Baltimore-WSSC interties."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated Central Maryland Regional Water Authority & Inter-Hub Grid (8.6-min Treat + 60-hr Backup + 60-in Trunk)"
+is_certified = true
+population = 4181331
+capex_m = 1745.78
+capex_per_person = 417.5
+npv_m = 1915.07
+stressed_npv_m = 2306.55
+key_metric_label = "Baltimore TTHM (DBP) / Backup Storage / Readiness / Bill"
+key_metric_value = "23.76 ppb · 60-hr backup · 92% cure · $4.23/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 8.6-min treatment, 60-hr backup storage, 60-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($4.23/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Baltimore TTHM (DBP) (from 83.0 ppb Peak)"
+is_holdout = false
+actual = 23.76
+threshold = 28.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Enhanced coagulation + GAC holds Baltimore summer TTHM >2.5x below EPA's 80 ppb ceiling."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Covered-Reservoir & Inter-Hub Main-Break Outage Autonomy"
+is_holdout = false
+actual = 59.97
+threshold = 48.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Protects Central Maryland against feeder-main breaks and open-reservoir E. coli recontamination."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 4.92
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 24 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "Baltimore Regional Authority Reform, 5k-Line LSLR & 16-System PFAS Cure"
+is_holdout = false
+actual = 92.36
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pairs WSSC-style governance with Fullerton WTP renewal, lead removal & Eastern Shore PFAS cures."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (36% MDE MWIFA DWSRF + EPA WIFIA + Chesapeake Grants)"
+is_holdout = false
+actual = 4.23
+threshold = 7.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "36% MDE MWIFA DWSRF + EPA WIFIA + Chesapeake Grants hold household bills strictly under $7.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Warm-Season Loch Raven / Patapsco TOC Surge (124.5 ppb Raw)"
+is_holdout = true
+actual = 35.63
+threshold = 45.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Baltimore TTHM (DBP) shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Major Feeder-Main Break Storage Autonomy (+25% Draw)"
+is_holdout = true
+actual = 47.98
+threshold = 43.20
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 92.36
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 2306.55
+threshold = 3074.14
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $3074M NPV."
+

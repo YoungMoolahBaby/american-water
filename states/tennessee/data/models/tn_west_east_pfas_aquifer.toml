@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state tennessee`
+
+[meta]
+id = "tn_west_east_pfas_aquifer"
+case_study = "memphis_aquifer_and_east_tn_pfas_corridors"
+engine = "cortenforge 0.10.0 (models/corridor_engine/tn_west_east_pfas_aquifer)"
+title = "West & East Tennessee Hubs (Memphis, Knoxville, Chattanooga & Jackson): 20 ppt PFOS & Sand Aquifer"
+subtitle = "Co-optimizing pooled GAC+IX slashing Jackson 20.0 ppt PFOS / 16.3 ppt PFHxS, Memphis 4.73 ppb lead OCCT & Sand Aquifer protection, and 37 TN PFAS utilities (1.02M pop) across 1,212,328 residents."
+population = 1212328
+baseline_capex_m = 1080.00
+certified_capex_m = 901.41
+certified_npv_m = 1202.84
+savings_label = "Saves $178.6M capex & $393.6M 20-yr NPV vs. siloed micro-districts while cutting Jackson/TN River PFOS 20.0 -> 1.16 ppt & PFHxS/Co-PFAS 16.3 -> 1.87 ppt ($6.93/mo)"
+assumptions_note = "Anchored to Memphis MLGW (660k; 4.73 ppb lead, Memphis Sand Aquifer), Knoxville KUB (255k), Chattanooga (207k), Jackson Energy Authority (91k; 20.0 ppt PFOS / 16.3 ppt PFHxS), 37/277 TN PFAS CWS (1.02M pop), and 46% TDEC/settlement share."
+key_finding = "37 TN PFAS Utilities (1.02M Pop), Jackson 20 ppt PFOS & Memphis 4.73 ppb Lead locks in $1080.0M capex ($1596M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt Jackson/TN River PFOS and 15.42 ppt PFHxS/Co-PFAS under unseen plume surges. CortenForge certifies 17.3-min pooled GAC+IX (20.0 -> 1.16 ppt Jackson/TN River PFOS), 773 mJ/cm2 UV-AOP (16.3 -> 1.87 ppt), a 72-in AWWA blending loop, and 93% compliance remediation for $901.4M capex ($744/person) — passing 9/9 checks at $6.93/mo and saving $178.6M capex & $393.6M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "37 TN PFAS Utilities (1.02M Pop), Jackson 20 ppt PFOS & Memphis 4.73 ppb Lead"
+is_certified = false
+population = 1212328
+capex_m = 1080.00
+capex_per_person = 890.8
+npv_m = 1596.43
+stressed_npv_m = 1941.54
+key_metric_label = "Jackson/TN River PFOS / PFHxS/Co-PFAS / Compliance Cure / Bill"
+key_metric_value = "Jackson 20 ppt PFOS / 16.3 ppt PFHxS · Memphis 4.73 ppb Lead · $1596M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves Jackson and 36 other TN PFAS utilities duplicating carbon beds while Memphis Sand breaches threaten wells."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% PFOS & +40% PFHxS Plume Surge Holdouts)"
+is_certified = false
+population = 1212328
+capex_m = 574.07
+capex_per_person = 473.5
+npv_m = 846.64
+stressed_npv_m = 1029.60
+key_metric_label = "Jackson/TN River PFOS / PFHxS/Co-PFAS / Compliance Cure / Bill"
+key_metric_value = "5.5 ppt surge · 15.42 ppt surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Breaks through EPA's 4.0 ppt PFOS & 10.0 ppt PFHxS limits and skips Memphis aquifer monitoring."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated West & East Tennessee PFAS & Aquifer Hub (17.3-min GAC + 773 mJ AOP + 72-in Loop)"
+is_certified = true
+population = 1212328
+capex_m = 901.41
+capex_per_person = 743.5
+npv_m = 1202.84
+stressed_npv_m = 1458.48
+key_metric_label = "Jackson/TN River PFOS / PFHxS/Co-PFAS / Compliance Cure / Bill"
+key_metric_value = "1.16 ppt Jackson/TN River PFOS · 1.87 ppt · 93% cure · $6.93/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 17.3-min GAC+IX, 773 mJ UV-AOP, 72-in AWWA blending loop & compliance cure; passes 9/9 checks ($6.93/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished Jackson/TN River PFOS (from 20.0 ppt Peak)"
+is_holdout = false
+actual = 1.16
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX slashes Jackson (20 ppt) & Tennessee River PFOS >3x below EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished PFHxS/Co-PFAS (from 16.3 ppt Peak)"
+is_holdout = false
+actual = 1.87
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "IX/AOP polishing drives 16.3 ppt PFHxS & short-chain plumes cleanly below federal bars."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.45
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 22 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "Memphis Sand Aquifer Clay-Breach Protection, 4.73 ppb OCCT & 37-CWS PFAS Cure"
+is_holdout = false
+actual = 93.22
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Protects Memphis Sand Aquifer from coal-ash/industrial breaches while upgrading 37 PFAS utilities."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (46% TDEC BIL EC/LSLR + 3M/Tennessee River Settlement)"
+is_holdout = false
+actual = 6.93
+threshold = 7.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "46% TDEC BIL EC/LSLR + 3M/Tennessee River Settlement hold household bills strictly under $7.50/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Aquifer/River PFOS Plume Surge (30.0 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% PFHxS Co-Plume Spike (22.8 ppt Raw)"
+is_holdout = true
+actual = 2.62
+threshold = 3.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% PFHxS/Co-PFAS plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 5.78
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 1458.48
+threshold = 1596.43
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $1596M NPV."
+

@@ -1,0 +1,108 @@
+//! Priority #40 Puerto Rico L4 corridor specifications (`models/corridor_engine`).
+
+#![forbid(unsafe_code)]
+
+use cortenforge::sim::codesign::OptError;
+
+use crate::archetypes::{
+    run_pfas_aop_hub, run_rural_consolidation, PfasAopHubSpec, RuralConsolidationSpec,
+};
+use crate::CorridorOutput;
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    let prasa_grid = PfasAopHubSpec {
+        state_id: "puerto_rico",
+        model_id: "pr_prasa_nrw_pfas_grid",
+        case_study: "prasa_non_revenue_water_and_grid_hardening",
+        title: "PRASA Island-Wide Grid (San Juan, Ponce, Mayaguez, Aguadilla & Caguas): 65% Leaks, PFAS & TTHM",
+        subtitle: "Co-optimizing pooled GAC+IX slashing Ponce 25.6 ppt PFOS / San Juan 10.9 ppt PFOA, curing 133 ppb San Juan TTHM, and cutting 65% Non-Revenue Water loss across 1,523,085 residents.",
+        population: 1_523_085,
+        households: 635_000.0,
+        raw_primary_pfas_ppt: 25.6,
+        primary_pfas_name: "Ponce/SJ PFOS/PFOA",
+        raw_secondary_val: 133.0,
+        secondary_name: "San Juan TTHM",
+        secondary_unit: "ppb",
+        secondary_bar: 28.0,
+        secondary_holdout_bar: 44.0,
+        blending_flow_mgd: 85.0,
+        trunk_miles: 28.0,
+        awwa_pipes_in: [54.0, 60.0, 72.0, 84.0, 96.0],
+        grant_share: 0.72,
+        grant_label: "72% FEMA Hurricane Recovery + EPA Region 2 BIL EC/Disadvantaged",
+        baseline_capex_m: 2_150.0,
+        baseline_om_m: 68.0,
+        existing_om_offset_m: 24.0,
+        gac_base_capex_m: 540.0,
+        gac_slope_capex_m: 16.0,
+        aop_base_capex_m: 260.0,
+        aop_slope_capex_m: 18.0,
+        cure_capex_m: 240.0,
+        bill_cap_usd: 8.50,
+        min_capex_savings_m: 250.0,
+        min_npv_savings_m: 550.0,
+        siloed_label: "65% PRASA Water Loss, 133 ppb TTHM, 28 PFAS Plants (1.83M Pop) & Grid Outages",
+        siloed_metric_note: "65% NRW Loss · 133 ppb SJ TTHM · 60.6% PR PFAS Exceedance",
+        siloed_summary: "Wastes two-thirds of treated water into leaking pipes while 28 PRASA plants fail EPA PFAS and DBP limits.",
+        naive_label: "Naive Thin-Bed Proxy (Caught by +50% PRASA PFOS & +40% Tropical TTHM Holdouts)",
+        naive_summary: "Breaks through EPA's 4.0 ppt PFOS & 80 ppb TTHM ceilings and leaves 65% NRW leakage unfixed.",
+        gated_prefix: "Goodhart-Gated PRASA DMA Leak-Cut, PFAS & Hurricane-Grid Hub",
+        assumptions_note: "Anchored to San Juan Metro (1.08M; 133 ppb TTHM / 10.9 ppt PFOA / 3 vios), Ponce (114k; 25.6 ppt PFOS / 16.7 ppt PFHxS / 2 vios), Aguadilla (125k; 109 ppb TTHM / 3 vios), Mayaguez (152k; 1 vio), Caguas (47k; 7.0 ppb lead / 7.4 ppt PFOS), 65% PRASA NRW, and 72% FEMA/EPA share.",
+        primary_note: "Pooled GAC+IX slashes Ponce (25.6 ppt) & San Juan (10.9 ppt) PFAS >3x below EPA's 4.0 ppt MCL.",
+        secondary_note: "Precursor removal + AOP/GAC drives tropical San Juan/Aguadilla TTHM >2.5x below EPA's 80 ppb bar.",
+        cure_label: "DMA Pressure/Leak Modernization (65% -> <25% NRW) & N+1 Hurricane Generators",
+        cure_note: "Recovers lost potable supply via DMA metering & pressure control while curing 9 PRASA SDWIS violations.",
+        holdout_pfas_label: "Unseen +50% Post-Storm Groundwater PFOS Surge (38.4 ppt Raw)",
+        holdout_sec_label: "Unseen +40% Tropical Storm Reservoir TOC / TTHM Spike (186.2 ppb Raw)",
+    };
+
+    let non_prasa = RuralConsolidationSpec {
+        state_id: "puerto_rico",
+        model_id: "pr_non_prasa_mountain_hubs",
+        case_study: "puerto_rico_non_prasa_rural_mountain_systems",
+        title: "Puerto Rico Rural Mountain Non-PRASA (~240 Systems): Solar Micro-Hubs & 59.2% Vio Cure",
+        subtitle: "Co-optimizing solar-backed filtration micro-hubs, 48-hr hurricane cisterns, and PRASA/regional circuit riders curing America's worst CWS health-violation rate (59.2% / 239 systems / 130,915 residents).",
+        population: 130_915,
+        households: 54_000.0,
+        raw_contaminant_val: 109.0,
+        contaminant_name: "Rural Mountain TTHM/Microbial",
+        contaminant_unit: "ppb",
+        contaminant_bar: 28.0,
+        contaminant_holdout_bar: 45.0,
+        transfer_mgd: 14.0,
+        trunk_miles: 16.0,
+        awwa_pipes_in: [24.0, 30.0, 36.0, 42.0, 48.0],
+        storage_target_hr: 48.0,
+        grant_share: 0.90,
+        grant_label: "90% FEMA/CDBG-DR + EPA Region 2 Non-PRASA Grants",
+        baseline_capex_m: 480.0,
+        baseline_om_m: 22.0,
+        existing_om_offset_m: 9.0,
+        treat_base_capex_m: 95.0,
+        treat_slope_capex_m: 4.2,
+        storage_slope_capex_m: 1.6,
+        cure_capex_m: 82.0,
+        bill_cap_usd: 11.50,
+        min_capex_savings_m: 60.0,
+        min_npv_savings_m: 160.0,
+        siloed_label: "239 Failing Non-PRASA Mountain Systems (59.2% PR CWS / 125 Serious Violators)",
+        siloed_metric_note: "59.2% CWS Vio (#1 U.S.) · 125 Serious Violators · Zero Backup Power",
+        siloed_summary: "Leaves volunteer-run mountain committees without chlorination monitoring, power backup, or certified operators.",
+        naive_label: "Naive Low-Storage Proxy (Caught by +50% Storm Turbidity/DBP & Hurricane Outage Holdouts)",
+        naive_summary: "Fails during LUMA grid blackouts and leaves 125 serious violators in chronic boil-water status.",
+        gated_prefix: "Goodhart-Gated Non-PRASA Solar Micro-Hub & PRASA Tie-In Program",
+        assumptions_note: "Anchored to Puerto Rico's 239 health-violating CWS (59.2% of 404 systems; 125 serious violators; 130,915 affected residents), Aguadilla/mountain DBP/microbial profiles, and 85% FEMA/CDBG-DR/EPA Region 2 federal funding.",
+        contaminant_note: "Modular membrane/GAC filtration + automated chlorination eliminates microbial & DBP violations.",
+        storage_label: "Hurricane Solar+Battery Microgrid & 48-Hr Cistern Autonomy",
+        storage_note: "Keeps mountain taps pressurized independently of LUMA grid blackouts.",
+        cure_label: "239-System Non-PRASA Circuit-Rider Hub, PRASA Mergers & 125-SV Cure",
+        cure_note: "Pairs selective PRASA tie-ins with funded regional Non-PRASA operator cooperatives.",
+        holdout_contam_label: "Unseen +50% Hurricane Runoff Turbidity / DBP Surge (163.5 ppb Raw)",
+        holdout_outage_label: "Unseen Multi-Day Island Grid Blackout Storage Autonomy (+25% Draw)",
+    };
+
+    Ok(vec![
+        run_pfas_aop_hub(&prasa_grid)?,
+        run_rural_consolidation(&non_prasa)?,
+    ])
+}
