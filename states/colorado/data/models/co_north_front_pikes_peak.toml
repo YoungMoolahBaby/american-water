@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/co_north_front_pikes_peak` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-co-north-front-pikes-peak -- --write-toml`
+
+[meta]
+id = "co_north_front_pikes_peak"
+case_study = "north_front_range_and_arkansas_basin_transfers"
+engine = "cortenforge 0.10.0 (models/co_north_front_pikes_peak)"
+title = "North Front Range & Pikes Peak (CO Springs, Thornton & Westminster): DPR, PFAS & Lead"
+subtitle = "Co-optimizing Thornton 7.1 ppt PFOA / 5.0 ppt PFOS GAC, shared Front Range storage & Colorado DPR, wildfire pretreatment, and CO Springs 5.7 ppb LSLR across 892,654 residents."
+population = 892654
+baseline_capex_m = 820.00
+certified_capex_m = 593.42
+certified_npv_m = 884.64
+savings_label = "Saves $226.6M capex & $322.7M 20-yr NPV vs. solo buy-and-dry pipelines while cutting Thornton PFOA 7.1 -> 1.00 ppt & CO Springs lead 5.7 -> 2.00 ppb ($8.70/mo)"
+assumptions_note = "Anchored to Colorado Springs (464k pop; 5.7 ppb Dec 2025 lead > Dutch 5 ppb), Thornton (226k pop; 7.1 ppt PFOA / 5.0 ppt PFOS / 5.9 ppt PFHxS), Westminster (202k pop; Standley Lake), Colorado 2023 DPR rule, and 40% BIL/CWCB/DOD grants."
+key_finding = "Permitting separate Front Range buy-and-dry agricultural pipelines alongside isolated PFAS skids and piecemeal lead work locks in $820.0M capex ($1207M 20-yr NPV) — while low-capex proxies breach EPA's 4.0 ppt PFOA MCL (5.0 ppt) in low-flow South Platte surges and fail EPA's 0.30 NTU ceiling (0.55 NTU) after Front Range wildfires. CortenForge certifies 13.5-min Thornton/AFFF GAC+IX (7.1 -> 1.00 ppt PFOA; 5.0 -> 0.54 ppt PFOS), 19.2 MGD shared storage & Colorado DPR via a 36-in AWWA trunk, and 95% burn-scar pretreatment + CO Springs LSLR (5.7 -> 2.00 ppb) for $593.4M capex ($665/person) — passing 9/9 checks at $8.70/mo and saving $226.6M capex & $322.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_buy_dry_pipelines"
+label = "Solo Front Range Buy-and-Dry Farm Pipelines + Isolated PFAS & Lead Patches"
+is_certified = false
+population = 892654
+capex_m = 820.00
+capex_per_person = 918.6
+npv_m = 1207.32
+stressed_npv_m = 1468.16
+key_metric_label = "Thornton PFOA / CO Springs Lead / Turbidity / Bill"
+key_metric_value = "Thornton 18 ppt PFAS · CO Springs 5.7 ppb lead · $1207M NPV"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Duplicates long-distance agricultural pipelines while leaving downstream PFAS & lead fragmented."
+
+[[scenario]]
+id = "naive_low_capex_corridor"
+label = "Naive Low-Capex Proxy (Caught by South Platte PFAS Surge & Wildfire Ash Holdouts)"
+is_certified = false
+population = 892654
+capex_m = 357.30
+capex_per_person = 400.3
+npv_m = 570.98
+stressed_npv_m = 695.86
+key_metric_label = "Thornton PFOA / CO Springs Lead / Turbidity / Bill"
+key_metric_value = "5.0 ppt PFOA surge · 0.55 NTU wildfire · 5.7 ppb lead (fails)"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Under-sizes Thornton GAC, skips wildfire burn-scar pretreatment & leaves CO Springs above Dutch 5 ppb lead."
+
+[[scenario]]
+id = "gated_north_front_pikes_peak"
+label = "Goodhart-Gated Front Range & Pikes Peak (13.5-min GAC + 19.2 MGD DPR + 36-in Trunk)"
+is_certified = true
+population = 892654
+capex_m = 593.42
+capex_per_person = 664.8
+npv_m = 884.64
+stressed_npv_m = 1076.13
+key_metric_label = "Thornton PFOA / CO Springs Lead / Turbidity / Bill"
+key_metric_value = "1.00 ppt PFOA · 2.00 ppb lead · 0.16 NTU · $8.70/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 13.5-min GAC+IX, 19.2 MGD shared DPR/storage, 36-in trunk & wildfire/LSLR upgrades; passes 9/9 checks ($8.70/mo)."
+
+[[gate_check]]
+id = "thornton_pfoa"
+name = "Thornton / South Platte Finished PFOA (from 7.1 ppt Peak)"
+is_holdout = false
+actual = 1.00
+threshold = 1.15
+op = "<="
+unit = "ppt"
+passed = true
+note = "Consolidated GAC+IX holds South Platte PFOA >3x below EPA's 4.0 ppt 2029 MCL."
+
+[[gate_check]]
+id = "thornton_pfos"
+name = "Thornton / South Platte Finished PFOS (from 5.0 ppt Peak)"
+is_holdout = false
+actual = 0.54
+threshold = 0.95
+op = "<="
+unit = "ppt"
+passed = true
+note = "Slashes Thornton's 18.0 ppt sum-of-4-PFAS peak cleanly below federal & Danish bars."
+
+[[gate_check]]
+id = "cosprings_lead"
+name = "Colorado Springs Post-LSLR Tap Lead (from 5.7 ppb Dec 2025)"
+is_holdout = false
+actual = 2.00
+threshold = 2.20
+op = "<="
+unit = "ppb"
+passed = true
+note = "No-cost full LSLR brings Colorado Springs from above the Dutch 5.0 ppb cap down to <=2.2 ppb."
+
+[[gate_check]]
+id = "front_range_trunk_vel"
+name = "AWWA North Front Range & Pikes Peak Trunk Peak Velocity"
+is_holdout = false
+actual = 5.25
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 20 miles of shared regional interconnects."
+
+[[gate_check]]
+id = "pikes_bill_cap"
+name = "Net Corridor Monthly Bill Delta (40% BIL EC/LSLR + CWCB + DOD)"
+is_holdout = false
+actual = 8.70
+threshold = 10.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "CWRPDA BIL, CWCB storage & DOD AFFF grants shield Front Range households under $10.50/mo."
+
+[[gate_check]]
+id = "holdout_south_platte_pfas_surge"
+name = "Unseen +55% Low-Flow South Platte / AFFF PFAS Surge (11.0 ppt Raw)"
+is_holdout = true
+actual = 1.56
+threshold = 1.85
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays >2x below EPA's 4.0 ppt PFOA MCL during low-flow spikes."
+
+[[gate_check]]
+id = "holdout_wildfire_turbidity_shock"
+name = "Unseen +30% Front Range Wildfire Burn-Scar Ash Turbidity Shock"
+is_holdout = true
+actual = 0.21
+threshold = 0.30
+op = "<="
+unit = "NTU"
+passed = true
+note = "Catches proxies skipping burn-scar pretreatment: meets EPA's 0.30 NTU IESWTR ceiling after wildfire."
+
+[[gate_check]]
+id = "holdout_buy_dry_drought_cov"
+name = "Unseen -25% Snowmelt Drought Coverage (Shared DPR & Storage)"
+is_holdout = true
+actual = 105.46
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Shared Front Range storage & Colorado DPR sustain >=100% supply without buy-and-dry pipelines."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Buy-and-Dry Pipelines"
+is_holdout = true
+actual = 1076.13
+threshold = 1207.32
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, shared storage/DPR & GAC beat siloed $1,207M NPV."
+

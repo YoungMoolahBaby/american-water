@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/co_wise_front_range` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-co-wise-front-range -- --write-toml`
+
+[meta]
+id = "co_wise_front_range"
+case_study = "wise_south_metro_regional_partnership"
+engine = "cortenforge 0.10.0 (models/co_wise_front_range)"
+title = "Denver–Aurora–South Metro WISE Grid: Renewable Reuse, Xeriscape & Pooled LSLR"
+subtitle = "Co-optimizing WISE Prairie Waters purified reuse, Denver seasonal surplus, 466 L/d turf-removal conservation, and coordinated full LSLR across 1,820,407 residents."
+population = 1820407
+baseline_capex_m = 1180.00
+certified_capex_m = 799.61
+certified_npv_m = 1036.75
+savings_label = "Saves $380.4M capex & $666.5M 20-yr NPV vs. siloed fossil-aquifer mining while surviving -30% Colorado River drought & cutting home use 466 -> 270 L/d ($4.89/mo)"
+assumptions_note = "Anchored to Denver Water (1.29M pop; 555 MGD hub; $685M-$700M Lead Reduction Program; 3.6 ppb lead), Aurora Water (533k pop; Prairie Waters reuse; 4.7 ppb Jun 2026 lead), USGS 466 L/d home use, and 35% BIL/WaterSMART/CWCB grants."
+key_finding = "Letting South Metro suburbs mine nonrenewable Denver Basin aquifers while Denver and Aurora run uncoordinated LSLR locks in $1,180.0M capex ($1703M 20-yr NPV) — while low-reuse proxies fall to 68% supply coverage during -30% Colorado River Compact droughts and spike to 3.8 ppb tap lead. CortenForge certifies 14.6 MGD expanded WISE purified reuse via a 30-in AWWA trunk, 100% CWCB turf-removal/AMI (466 -> 270 L/d), and 9.3-yr pooled block LSLR (Aurora 4.7 -> 2.01 ppb) for $799.6M capex ($439/person) — passing 10/10 checks at $4.89/mo and saving $380.4M capex & $666.5M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_aquifer_and_lslr"
+label = "Siloed South Metro Fossil-Aquifer Mining + Uncoordinated Metro LSLR"
+is_certified = false
+population = 1820407
+capex_m = 1180.00
+capex_per_person = 648.2
+npv_m = 1703.23
+stressed_npv_m = 2070.03
+key_metric_label = "Home Use / Metro Lead / LSLR Pace / Bill"
+key_metric_value = "466 L/d arid use · Aurora 4.7 ppb lead · $1703M NPV"
+passed = false
+checks_passed = 4
+checks_total = 10
+summary = "Continues depleting Denver Basin aquifers while duplicating capital outside WISE."
+
+[[scenario]]
+id = "naive_low_reuse_proxy"
+label = "Naive Low-Reuse Proxy (Caught by -30% Colorado River Drought & Lead Holdouts)"
+is_certified = false
+population = 1820407
+capex_m = 687.96
+capex_per_person = 377.9
+npv_m = 952.88
+stressed_npv_m = 1156.70
+key_metric_label = "Home Use / Metro Lead / LSLR Pace / Bill"
+key_metric_value = "68% drought cov · 3.8 ppb lead spike · 466 L/d (fails)"
+passed = false
+checks_passed = 5
+checks_total = 10
+summary = "Skips Prairie Waters WISE expansion, turf removal & rapid LSLR; fails drought & lead holdouts."
+
+[[scenario]]
+id = "gated_wise_front_range"
+label = "Goodhart-Gated WISE Front Range Hub (14.6 MGD Reuse + 30-in AWWA + 9.3-yr LSLR)"
+is_certified = true
+population = 1820407
+capex_m = 799.61
+capex_per_person = 439.2
+npv_m = 1036.75
+stressed_npv_m = 1255.96
+key_metric_label = "Home Use / Metro Lead / LSLR Pace / Bill"
+key_metric_value = "270 L/d · 2.01 ppb lead · 9.3-yr LSLR · $4.89/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Pairs 14.6 MGD WISE reuse, 30-in trunk, xeriscape/AMI & 9.3-yr LSLR; passes 10/10 checks ($4.89/mo)."
+
+[[gate_check]]
+id = "wise_aquifer_offset"
+name = "Nominal WISE Renewable Coverage Replacing Fossil Aquifer Mining"
+is_holdout = false
+actual = 134.89
+threshold = 115.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pools Denver surplus & Aurora Prairie Waters purified reuse to end nonrenewable Denver Basin mining."
+
+[[gate_check]]
+id = "front_range_home_use"
+name = "Post-Xeriscape/AMI Home Water Use (from 466 L/d Baseline)"
+is_holdout = false
+actual = 270.28
+threshold = 285.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "CWCB turf-removal rebates & tiered pricing slash Colorado's 3.3x Singapore home water-use gap."
+
+[[gate_check]]
+id = "aurora_denver_lead"
+name = "Post-LSLR Metro Tap Lead (from Aurora 4.7 ppb Climb)"
+is_holdout = false
+actual = 2.01
+threshold = 2.20
+op = "<="
+unit = "ppb"
+passed = true
+note = "Replicates Denver's no-cost Lead Reduction Program across Aurora, holding tap lead >2x under Dutch 5 ppb."
+
+[[gate_check]]
+id = "lslr_2037_pace"
+name = "Coordinated Full Lead Line Replacement Horizon (EPA 2037 Rule)"
+is_holdout = false
+actual = 9.28
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Clears Denver & Aurora buried lead/GRR lines ahead of EPA's mandatory 2037 LCRI deadline."
+
+[[gate_check]]
+id = "wise_trunk_vel"
+name = "AWWA WISE Regional Delivery Trunk Peak Velocity"
+is_holdout = false
+actual = 5.30
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 22-mile Denver-Aurora-South Metro trunk."
+
+[[gate_check]]
+id = "wise_bill_cap"
+name = "Net Front Range Monthly Bill Delta (35% BIL/WaterSMART/CWCB)"
+is_holdout = false
+actual = 4.89
+threshold = 8.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Federal BIL LSLR, USBR WaterSMART & CWCB grants keep household bills under $8.50/mo."
+
+[[gate_check]]
+id = "holdout_co_river_compact_drought"
+name = "Unseen -30% Colorado River Compact Curtailment Supply Coverage"
+is_holdout = true
+actual = 110.73
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Catches low-reuse/zero-turf-removal gaming: Prairie Waters reuse + conservation hold >=100% in drought."
+
+[[gate_check]]
+id = "holdout_heatwave_peak_vel"
+name = "Unseen +30% 102F Front Range Heatwave Peak Trunk Velocity"
+is_holdout = true
+actual = 6.90
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA WISE backbone absorbs extreme summer Front Range peak demand safely."
+
+[[gate_check]]
+id = "holdout_lead_disturbance_spike"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 2.92
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb legal cap."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining & Solo LSLR"
+is_holdout = true
+actual = 1255.96
+threshold = 1703.23
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, regional WISE reuse & pooled LSLR beat siloed $1,703M NPV."
+
