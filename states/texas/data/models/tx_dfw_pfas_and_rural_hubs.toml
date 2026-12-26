@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state texas`
+
+[meta]
+id = "tx_dfw_pfas_and_rural_hubs"
+case_study = "dfw_and_rural_texas_small_systems"
+engine = "cortenforge 0.10.0 (models/corridor_engine/tx_dfw_pfas_and_rural_hubs)"
+title = "DFW Metroplex & Rural Texas Hubs (Dallas & Fort Worth): 25.8 ppt PFHxS, 8.4M PFAS & 282 SVs"
+subtitle = "Co-optimizing pooled GAC+IX & UV-AOP slashing Fort Worth 25.8 ppt PFHxS / 8.3 ppt PFOA and Dallas 6.3 ppt PFOA while anchoring regional consolidation across 2,312,379 residents."
+population = 2312379
+baseline_capex_m = 1920.00
+certified_capex_m = 1532.71
+certified_npv_m = 1841.01
+savings_label = "Saves $387.3M capex & $921.6M 20-yr NPV vs. siloed micro-districts while cutting PFOA/PFOS 8.3 -> 1.16 ppt & Fort Worth PFHxS 25.8 -> 2.21 ppt ($6.55/mo)"
+assumptions_note = "Anchored to Dallas (1.36M; 6.3 ppt PFOA / 5.1 ppt PFOS), Fort Worth (956k; 25.8 ppt PFHxS / 8.3 ppt PFOA / 7.3 ppt PFOS, 1 vio), 103/1,154 TX PFAS utilities (8.42M pop), 4,760 TX CWS (315 vio / 282 SVs), and 38% TWDB share."
+key_finding = "103 TX PFAS Utilities (8.42M People) & 4,760 Fragmented CWS (282 Serious Violators) locks in $1920.0M capex ($2763M 20-yr NPV) — while low-capex proxies spike to 4.6 ppt PFOA/PFOS and 24.41 ppt Fort Worth PFHxS under unseen plume surges. CortenForge certifies 11.9-min pooled GAC+IX (8.3 -> 1.16 ppt PFOA/PFOS), 877 mJ/cm2 UV-AOP (25.8 -> 2.21 ppt), a 84-in AWWA blending loop, and 92% compliance remediation for $1532.7M capex ($663/person) — passing 9/9 checks at $6.55/mo and saving $387.3M capex & $921.6M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "103 TX PFAS Utilities (8.42M People) & 4,760 Fragmented CWS (282 Serious Violators)"
+is_certified = false
+population = 2312379
+capex_m = 1920.00
+capex_per_person = 830.3
+npv_m = 2762.60
+stressed_npv_m = 3357.25
+key_metric_label = "PFOA/PFOS / Fort Worth PFHxS / Compliance Cure / Bill"
+key_metric_value = "Fort Worth 25.8 ppt PFHxS / 8.3 ppt PFOA · 282 TX Serious Violators · $2763M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces Metroplex suburbs & tiny rural water supply corporations to duplicate PFAS/compliance plants."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% Trinity PFOA & +40% PFHxS Holdouts)"
+is_certified = false
+population = 2312379
+capex_m = 962.90
+capex_per_person = 416.4
+npv_m = 1281.12
+stressed_npv_m = 1553.25
+key_metric_label = "PFOA/PFOS / Fort Worth PFHxS / Compliance Cure / Bill"
+key_metric_value = "4.6 ppt surge · 24.41 ppt surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Breaks through EPA's 4.0 ppt PFOA & 10.0 ppt PFHxS MCLs during low-flow Trinity surges."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated DFW Regional PFAS & Texas Consolidation Hub (11.9-min GAC + 877 mJ AOP + 84-in Loop)"
+is_certified = true
+population = 2312379
+capex_m = 1532.71
+capex_per_person = 662.8
+npv_m = 1841.01
+stressed_npv_m = 2224.63
+key_metric_label = "PFOA/PFOS / Fort Worth PFHxS / Compliance Cure / Bill"
+key_metric_value = "1.16 ppt PFOA/PFOS · 2.21 ppt · 92% cure · $6.55/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 11.9-min GAC+IX, 877 mJ UV-AOP, 84-in AWWA blending loop & compliance cure; passes 9/9 checks ($6.55/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished PFOA/PFOS (from 8.3 ppt Peak)"
+is_holdout = false
+actual = 1.16
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX drives Fort Worth (8.3 ppt) & Dallas (6.3 ppt) PFOA/PFOS >3x below EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished Fort Worth PFHxS (from 25.8 ppt Peak)"
+is_holdout = false
+actual = 2.21
+threshold = 2.60
+op = "<="
+unit = "ppt"
+passed = true
+note = "Dedicated IX/AOP polishing slashes Fort Worth's 25.8 ppt PFHxS >4x below EPA's 10.0 ppt MCL."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 5.53
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 26 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "TCEQ Regional Wholesale Mergers for 282 Serious Violators & 315 Failing CWS"
+is_holdout = false
+actual = 92.07
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pairs DFW/TRWD/NTMWD wholesale tie-ins with Texas Water Fund rural utility consolidations."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (38% TWDB BIL EC + Texas Water Fund Grants)"
+is_holdout = false
+actual = 6.55
+threshold = 8.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "38% TWDB BIL EC + Texas Water Fund Grants hold household bills strictly under $8.50/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Low-Flow Trinity Basin PFOA Surge (12.5 ppt Raw)"
+is_holdout = true
+actual = 1.74
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Fort Worth AFFF/PFHxS Spike (36.1 ppt Raw)"
+is_holdout = true
+actual = 3.10
+threshold = 4.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% Fort Worth PFHxS plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 7.19
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 2224.63
+threshold = 2762.60
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $2763M NPV."
+

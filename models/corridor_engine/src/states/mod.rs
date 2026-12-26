@@ -3,20 +3,26 @@
 #![forbid(unsafe_code)]
 
 pub mod alabama;
+pub mod arkansas;
 pub mod california;
 pub mod delaware;
 pub mod district_of_columbia;
 pub mod georgia;
 pub mod idaho;
+pub mod illinois;
 pub mod iowa;
+pub mod kansas;
 pub mod maine;
 pub mod massachusetts;
+pub mod michigan;
+pub mod mississippi;
 pub mod missouri;
 pub mod montana;
 pub mod new_york;
 pub mod north_carolina;
 pub mod oregon;
 pub mod south_carolina;
+pub mod texas;
 pub mod virginia;
 pub mod washington;
 
@@ -43,6 +49,12 @@ pub fn run_all_corridors() -> Result<Vec<CorridorOutput>, OptError> {
     out.extend(north_carolina::run()?);
     out.extend(georgia::run()?);
     out.extend(montana::run()?);
+    out.extend(mississippi::run()?);
+    out.extend(illinois::run()?);
+    out.extend(arkansas::run()?);
+    out.extend(michigan::run()?);
+    out.extend(texas::run()?);
+    out.extend(kansas::run()?);
     Ok(out)
 }
 
@@ -65,6 +77,12 @@ pub fn run_state_corridors(state_id: &str) -> Result<Vec<CorridorOutput>, OptErr
         "north_carolina" => north_carolina::run(),
         "georgia" => georgia::run(),
         "montana" => montana::run(),
+        "mississippi" => mississippi::run(),
+        "illinois" => illinois::run(),
+        "arkansas" => arkansas::run(),
+        "michigan" => michigan::run(),
+        "texas" => texas::run(),
+        "kansas" => kansas::run(),
         other => panic!("unknown state_id '{other}' in models/corridor_engine"),
     }
 }

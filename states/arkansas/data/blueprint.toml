@@ -1,0 +1,97 @@
+# Arkansas Regional Water Blueprint (2026–2036): Priority #35 National L4 Action Plan
+
+[meta]
+title = "Arkansas Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #35 national triage action plan: expanding Central Arkansas Water & Beaver Water District's national-model wholesale backbones (where all 5 anchor metros test at 1.0 ppb lead) to absorb 54 health-violating rural Delta & River Valley systems (8.2% of CWS / 74,899 residents), bridging Arkansas's $4,206/person backlog ($13.1B), retiring 19,233 GRR/lead lines, and halting Eastern Arkansas alluvial aquifer depletion."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 753,745 anchor-corridor residents — 24.2% of Arkansas) and 2025/2026 EPA UCMR 5 / SDWIS / AR NRD disclosures. Arkansas shows the starkest urban-rural water divide in the South: Little Rock, Fayetteville, Springdale, Fort Smith, and Jonesboro all achieve 1.0 ppb lead and clean PFAS, while 54 tiny rural systems (8.2% of CWS) fail health rules."
+
+[[pillar]]
+id = "caw_and_beaver_district_wholesale_expansion"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Expand CAW & Beaver Lake Wholesale Spines, Protect Karst & Retire 19k GRR Lines"
+title = "Scale 35 MGD Regional Backup Trunks & 9.3-Yr Pooled GRR/Lead Removal"
+tagline = "Save $96.0M capex & $319.2M NPV while holding 0.81 ppb lead & 100%+ Ozarks drought backup ($9.68/mo)"
+sandbox_model = "ar_central_ozarks_wholesale"
+cities = ["little_rock", "fayetteville_ar", "springdale"]
+bodies = ["ar_nrd", "ar_adh_eng", "ar_deq", "local_utilities"]
+seams = ["ar_19k_grr_lead_lines_before_2037", "ar_144k_private_wells_and_karst_watersheds"]
+capex_label = "$664.0M certified CAW & Beaver District wholesale/GRR grid ($1,134/person)"
+savings_label = "Saves $96.0M capex & $319.2M 20-yr NPV vs. suburban duplication; 96% watershed/leak cure ($9.68/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ar_central_ozarks_wholesale, 9/9 checks) proves forcing fast-growing Northwest and Central Arkansas suburbs to duplicate intakes alongside piecemeal GRR removals locks in $760.0M capex ($1,168M NPV) — while low-backup proxies drop to 66% Ozarks drought coverage. Certifying 35 MGD regional backup transfer via a 48-in AWWA trunk, 9.3-yr full GRR/lead removal (4.2 -> 0.81 ppb), and 96% karst watershed/leak protection passes 9/9 checks at $9.68/mo."
+concrete_action = "Central Arkansas Water (CAW) and Beaver Water District pair AR Natural Resources Division (ANRD) BIL DWSRF/LSLR funds with regional wholesale extensions into surrounding counties and permanent Lake Maumelle/Beaver Lake watershed land conservation."
+policy_lever = "AR NRD Regional Wholesale Priority Scoring + CAW/Beaver Watershed Conservation Bonds + BIL LSLR Grants."
+source = "https://www.carkw.com/"
+
+[[pillar]]
+id = "delta_and_river_valley_54_violator_consolidation"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Cure 54 Failing Rural Systems (8.2% CWS), 60-Hr Storm Storage & Delta Leaks"
+title = "Enforce Act 605 Regional Mergers & Build 60-Hr Storm-Hardened Delta Hubs"
+tagline = "Save $56.2M capex & $208.3M NPV while cutting rural Delta TTHM 95.0 -> 25.51 ppb ($10.09/mo)"
+sandbox_model = "ar_delta_river_valley_consol"
+cities = ["fort_smith", "jonesboro"]
+bodies = ["ar_nrd", "ar_adh_eng", "ar_psc", "local_utilities"]
+seams = ["ar_54_failing_rural_cws_vs_clean_metros", "ar_4206_per_person_backlog_and_delta_aquifer"]
+capex_label = "$408.8M certified Delta & River Valley consolidation hub ($2,432/anchor person)"
+savings_label = "Saves $56.2M capex & $208.3M 20-yr NPV vs. isolated town fixes; 94% Act 605 merger cure ($10.09/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ar_delta_river_valley_consol, 9/9 checks) proves propping up 54 violating rural Delta and River Valley systems (8 serious violators) with solo emergency repairs locks in $465.0M capex ($778M NPV) — while thin-margin proxies spike to 64.19 ppb rural TTHM and leave only 6 hrs ice-storm storage. Certifying 9.1-min centralized DBP treatment (95.0 -> 25.51 ppb), 60-hr tornado/ice-storm storage, a 42-in consolidation trunk, and 94% Act 605 merger cure passes 9/9 checks at $10.09/mo."
+concrete_action = "ANRD and Arkansas Department of Health enforce Act 605 (2021) fiscal-viability plans, deploying 76%+ forgivable BIL/USDA Rural Utilities Service grants to fold distressed Delta/River Valley towns into Fort Smith, Jonesboro, and multi-county regional authorities."
+policy_lever = "Arkansas Act 605 Utility Rate-Study & Consolidation Mandate + ANRD Disadvantaged PF + USDA RUS Grants."
+source = "https://www.agriculture.arkansas.gov/natural-resources/"
+
+[[pillar]]
+id = "close_54_rural_violators_and_13b_backlog"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–7 · End Arkansas's 8.2% CWS Violation Rate & Bridge the $13.1B ($4,206/p) Backlog"
+title = "Convert All 8 Serious Violators & 54 Failing Towns Into Viable Regional Districts"
+tagline = "Protect 74,899 rural Arkansans on violating water systems & cut 30%+ Delta pipe leakage"
+sandbox_model = "ar_delta_river_valley_consol"
+cities = ["jonesboro", "fort_smith", "little_rock"]
+bodies = ["ar_nrd", "ar_adh_eng", "local_utilities"]
+seams = ["ar_54_failing_rural_cws_vs_clean_metros", "ar_4206_per_person_backlog_and_delta_aquifer"]
+capex_label = "54 health-violating rural CWS (8 serious violators) across 658 systems + $13.1B 20-yr DWINSA"
+savings_label = "Eliminates recurring Delta boil-water orders and shares certified operators across small counties"
+what_model_proves = "54 of Arkansas's 658 community water systems (8.2%, serving 74,899 residents, including 8 serious violators) fail federal health rules — concentrated in shrinking rural Delta and Ouachita towns facing a $4,206/person capital backlog."
+concrete_action = "ANRD conditions state water grants on regional shared-operator contracts or Act 605 consolidation, installs automated AMI leak detection in high-loss Delta towns, and completes PFAS treatment at Arkansas's 1 UCMR 5 exceeding system (4,517 residents)."
+policy_lever = "Act 605 Regional Receiver & Consolidation Fund + Mandatory AWWA M36 Audits + ANRD Water Plan Grants."
+source = "https://www.healthy.arkansas.gov/programs-services/topics/engineering"
+
+[[pillar]]
+id = "retire_19k_grr_lead_lines_before_2037"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Retire All 19,233 Galvanized/Lead Service Lines Ahead of EPA's 2037 LCRI"
+title = "Use 100% Forgivable BIL LSLR Grants to Clear Arkansas's Modest 19,233-Line Inventory"
+tagline = "Preserve 1.0 ppb tap lead across Little Rock, NWA, Fort Smith & Jonesboro while removing buried GRR"
+sandbox_model = "ar_central_ozarks_wholesale"
+cities = ["little_rock", "fort_smith", "jonesboro", "fayetteville_ar"]
+bodies = ["ar_adh_eng", "ar_nrd", "local_utilities"]
+seams = ["ar_19k_grr_lead_lines_before_2037"]
+capex_label = "19,233 statewide lead/GRR service lines (6.2 per 1k residents)"
+savings_label = "Achieves near-zero lead/GRR exposure statewide inside 10 years using federal BIL LSLR allotments"
+what_model_proves = "Arkansas's major metros already deliver 1.0 ppb lead at the tap, and the state's relatively small 19,233 lead/GRR service line inventory can be fully retired before 2036 with zero homeowner cost."
+concrete_action = "ADH Engineering and ANRD verify unknown service-line materials across all 658 systems and deploy 100% forgivable BIL LSLR grants to remove every confirmed lead and galvanized-requiring-replacement line."
+policy_lever = "ANRD 100% Forgivable BIL LSLR Grants + ADH Full Material Verification Rule."
+source = "https://www.agriculture.arkansas.gov/natural-resources/divisions/water-development/"
+
+[[pillar]]
+id = "halt_delta_aquifer_decline_and_protect_karst"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Halt Eastern Delta Aquifer Drawdown, Cut 337 L/d Use & Protect 144k Wells"
+title = "Shift Delta Towns to Surface Conjunctive Supply & Protect Ozarks Karst/Private Wells"
+tagline = "Relieve the overdrafted Mississippi River Valley Alluvial Aquifer & protect 144,444 private-well Arkansans"
+sandbox_model = "ar_delta_river_valley_consol"
+cities = ["jonesboro", "fayetteville_ar", "springdale"]
+bodies = ["ar_nrd", "ar_deq", "ar_adh_eng"]
+seams = ["ar_4206_per_person_backlog_and_delta_aquifer", "ar_144k_private_wells_and_karst_watersheds"]
+capex_label = "Grand Prairie / Bayou Meto surface-water shifts + Ozarks karst nutrient buffers + rural well testing"
+savings_label = "Slows alluvial/Sparta aquifer depletion, cuts 337 L/day municipal waste & protects 35.3% impaired waters"
+what_model_proves = "Eastern Arkansas's Mississippi River Valley Alluvial and Sparta aquifers face severe critical-groundwater drawdown, while 144,444 private-well Arkansans live in porous Ozarks karst or Delta ag zones outside SDWA oversight."
+concrete_action = "ANRD accelerates conjunctive surface-water delivery in critical groundwater areas, ADEQ strengthens Ozarks karst nutrient/CAFO buffer enforcement, and ADH funds free private-well bacteria/nitrate testing."
+policy_lever = "Arkansas Water Plan Critical Groundwater Surface Conversions + ADEQ Karst Protection + ADH Well Vouchers."
+source = "https://www.adeq.state.ar.us/water/"

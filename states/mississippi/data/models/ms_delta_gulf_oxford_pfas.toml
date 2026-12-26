@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state mississippi`
+
+[meta]
+id = "ms_delta_gulf_oxford_pfas"
+case_study = "mississippi_delta_and_gulf_small_systems"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ms_delta_gulf_oxford_pfas)"
+title = "Mississippi Delta, North MS & Gulf Hubs (Oxford, Gulfport & Southaven): 72.2 ppt PFOS & Consolidation"
+subtitle = "Co-optimizing lead-lag GAC+IX slashing Oxford's 72.2 ppt PFOS / 13.6 ppt PFHxS, 48-hr Gulf hurricane storage, and Delta rural consolidation across 159,556 anchor residents."
+population = 159556
+baseline_capex_m = 420.00
+certified_capex_m = 359.57
+certified_npv_m = 543.46
+savings_label = "Saves $60.4M capex & $148.4M 20-yr NPV vs. standalone plants while cutting Oxford PFOS 72.2 -> 3.44 ppt & holding 60-hr backup ($12.44/mo)"
+assumptions_note = "Anchored to Oxford (29k; 72.2 ppt PFOS / 13.6 ppt PFHxS / 4.4 ppt PFOA), Gulfport (75k; Gulf hurricane corridor), Southaven (56k), 1,015 MS CWS (23 vio / 7 SV), and 62% MSDH/USDA share."
+key_finding = "Oxford 72.2 ppt PFOS Plume & 1,015 Fragmented Rural MS Water Associations locks in $420.0M capex ($692M 20-yr NPV) — while low-capex proxies spike to 12.62 ppt Oxford PFOS and leave only 6 hrs outage storage. CortenForge certifies 21.0-min regional treatment (72.2 -> 3.44 ppt), 60-hr hardened backup storage, a 36-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $359.6M capex ($2254/person) — passing 9/9 checks at $12.44/mo and saving $60.4M capex & $148.4M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "Oxford 72.2 ppt PFOS Plume & 1,015 Fragmented Rural MS Water Associations"
+is_certified = false
+population = 159556
+capex_m = 420.00
+capex_per_person = 2632.3
+npv_m = 691.81
+stressed_npv_m = 843.76
+key_metric_label = "Oxford PFOS / Backup Storage / Readiness / Bill"
+key_metric_value = "Oxford 72.2 ppt PFOS / 13.6 ppt PFHxS · 372 L/d MS Use · $692M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves rural Delta associations insolvent while solo PFAS skids strain North MS & Gulf ratepayers."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% PFOS Plume & Gulf Hurricane Holdouts)"
+is_certified = false
+population = 159556
+capex_m = 206.11
+capex_per_person = 1291.8
+npv_m = 350.21
+stressed_npv_m = 427.46
+key_metric_label = "Oxford PFOS / Backup Storage / Readiness / Bill"
+key_metric_value = "12.62 ppt shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Breaks through EPA's 4.0 ppt PFOS MCL under surge and lacks 48-hr hurricane backup."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated North MS PFAS & Delta/Gulf Regional Hub (21.0-min Treat + 60-hr Backup + 36-in Trunk)"
+is_certified = true
+population = 159556
+capex_m = 359.57
+capex_per_person = 2253.5
+npv_m = 543.46
+stressed_npv_m = 661.34
+key_metric_label = "Oxford PFOS / Backup Storage / Readiness / Bill"
+key_metric_value = "3.44 ppt · 60-hr backup · 94% cure · $12.44/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 21.0-min treatment, 60-hr backup storage, 36-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($12.44/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Oxford PFOS (from 72.2 ppt Peak)"
+is_holdout = false
+actual = 3.44
+threshold = 4.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Lead-lag 21-min GAC+IX slashes Oxford's extreme 72.2 ppt PFOS cleanly below EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Hurricane-Hardened Gulf & Delta Clearwell Outage Autonomy"
+is_holdout = false
+actual = 60.00
+threshold = 48.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Sustains pressure across Gulfport and Delta rural tie-ins through multi-day storm outages."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 4.92
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 14 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "Rural Delta Association Mergers, AMI Metering (372 L/d) & 7-SV Cure"
+is_holdout = false
+actual = 94.27
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pools Delta circuit riders, cures 7 serious violators, and cuts 372 L/d domestic waste."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (78% MSDH BIL EC/Disadvantaged + USDA Rural Delta Grants)"
+is_holdout = false
+actual = 12.44
+threshold = 15.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "78% MSDH BIL EC/Disadvantaged + USDA Rural Delta Grants hold household bills strictly under $15.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Oxford PFOS Plume Surge (108.3 ppt Raw)"
+is_holdout = true
+actual = 5.15
+threshold = 6.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Oxford PFOS shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Gulf Hurricane Grid-Outage Storage Autonomy (+25% Draw)"
+is_holdout = true
+actual = 48.00
+threshold = 43.20
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 94.27
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 661.34
+threshold = 691.81
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $692M NPV."
+

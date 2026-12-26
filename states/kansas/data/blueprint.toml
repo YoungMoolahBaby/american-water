@@ -1,0 +1,97 @@
+# Kansas Regional Water Blueprint (2026–2036): Priority #38 National L4 Action Plan
+
+[meta]
+title = "Kansas Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #38 national triage action plan: retiring 97,421 Kansas lead/GRR service lines (32.7/1k — led by Kansas City KS 7.5 ppb & Johnson County WaterOne 6.48 ppb), remediating Fort Riley's 21.1 ppt PFOA / 20.1 ppt PFHxS military AFFF plume, scaling Wichita's Equus Beds ASR & Northwest Plant regional backbone against Cheney drought & brine intrusion, and consolidating 41 serious-violator rural systems across 856 CWS."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 1,200,406 residents — 40.3% of Kansas) and 2025/2026 EPA UCMR 5 / SDWIS / KDHE disclosures. Kansas combines high metro wholesale strength (WaterOne 200 MGD, Wichita 120 MGD) with 97,421 legacy lead lines, 41 rural serious violators, 79.0% impaired surface waters, and long-term High Plains / Ogallala Aquifer depletion."
+
+[[pillar]]
+id = "ne_kansas_waterone_lslr_and_fort_riley_pfas"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · KCK 7.5 ppb & WaterOne 6.48 ppb Full LSLR, Fort Riley 21.1 ppt PFOA & Kansas River Grid"
+title = "Build 48 MGD Dual-River Backup, 9.4-Yr Pooled LSLR & Fort Riley AFFF Polishing"
+tagline = "Save $67.5M capex & $326.8M NPV while cutting KCK/WaterOne lead 7.5 -> 1.44 ppb across 805k residents ($10.88/mo)"
+sandbox_model = "ks_ne_waterone_lslr_pfas"
+cities = ["johnson_county_waterone", "kansas_city_ks", "topeka", "fort_riley"]
+bodies = ["ks_kdhe", "ks_kwo", "local_utilities"]
+seams = ["ks_97k_lead_lines_waterone_and_kck", "ks_fort_riley_pfas_and_military_plumes"]
+capex_label = "$1,052.5M certified Northeast Kansas wholesale, LSLR & AFFF grid ($1,308/person)"
+savings_label = "Saves $67.5M capex & $326.8M 20-yr NPV vs. piecemeal town patches; 100% OCCT/AFFF/41-SV cure ($10.88/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ks_ne_waterone_lslr_pfas, 9/9 checks) proves siloed lead-line programs across Kansas City KS (7.5 ppb) and Johnson County WaterOne (6.48 ppb), isolated Fort Riley PFAS skids (21.1 ppt PFOA / 20.1 ppt PFHxS), and 41 rural serious violators lock in $1,120.0M capex ($1,609M NPV) — while slow-LSLR proxies drop to 66% drought-outage coverage and spike to 4.2 ppb lead shock. Certifying 48 MGD dual-river backup via a 54-in trunk, 9.4-yr pooled block LSLR (7.5 -> 1.44 ppb), and 100% Fort Riley AFFF/rural cure passes 9/9 checks at $10.88/mo."
+concrete_action = "WaterOne, KCK Board of Public Utilities, Topeka Water, and KDHE deploy BIL LSLR principal forgiveness for zero-fee full lead-line removal while enforcing DoD/Army AFFF GAC+IX cost recovery at Fort Riley and McConnell AFB corridors."
+policy_lever = "KDHE Zero-Fee Full-LSLR BIL Grants + DoD Military AFFF Remediation Recovery + Kansas River Assurance District."
+source = "https://www.kdhe.ks.gov/458/Public-Water-Supply"
+
+[[pillar]]
+id = "wichita_equus_beds_asr_and_brine_barrier"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Wichita 120-MGD Renewal, Equus Beds ASR Drought Bank & Burrton Brine Barrier"
+title = "Scale 19.8 MGD Equus Beds ASR, 11.5-Min Brine/Nitrate Polishing & AMI Cuts"
+tagline = "Save $147.2M capex & $314.0M NPV while cutting nitrate/brine 9.5 -> 1.70 ppm & use 239 -> 139 L/d ($10.36/mo)"
+sandbox_model = "ks_wichita_equus_asr_hub"
+cities = ["wichita"]
+bodies = ["ks_kwo", "ks_dwr", "ks_kdhe", "local_utilities"]
+seams = ["ks_ogallala_depletion_and_149k_private_wells"]
+capex_label = "$472.8M certified Wichita & Equus Beds ASR regional hub ($1,195/person)"
+savings_label = "Saves $147.2M capex & $314.0M 20-yr NPV vs. solo wellfields; 100% AMI/xeriscape & drought backup ($10.36/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ks_wichita_equus_asr_hub, 9/9 checks) proves relying on aging 1940s single-plant assets and unbanked Cheney Reservoir drought risk locks in $620.0M capex ($960M NPV) — while low-ASR proxies fall to 66% coverage in -28% Great Plains droughts and spike to 6.04 ppm brine/nitrate. Certifying 19.8 MGD Equus Beds ASR banking via a 36-in trunk, 11.5-min IX/RO polishing (9.5 -> 1.70 ppm), and 100% AMI metering/conservation (239 -> 139 L/d) passes 9/9 checks at $10.36/mo."
+concrete_action = "Wichita Public Works, Kansas Water Office (KWO), and Equus Beds GMD #2 pair EPA WIFIA loans and Kansas State Water Plan funding to expand ASR hydraulic-barrier recharge (holding back legacy Burrton oilfield brine) and extend regional Sedgwick/Harvey wholesale ties."
+policy_lever = "Kansas State Water Plan Fund (HB 2302) + Equus Beds ASR Permit Expansion + EPA WIFIA Financing."
+source = "https://www.kwo.ks.gov/"
+
+[[pillar]]
+id = "retire_97k_lead_lines_and_close_6_pfas_cws"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Retire 97,421 Kansas Lead Lines (32.7/1k) & All 6 UCMR 5 PFAS Systems"
+title = "Mandate Zero-Fee Full-LSLR Across KCK/WaterOne/Small Towns & Upgrade 6 PFAS CWS"
+tagline = "Eliminate America's 4th-highest per-capita lead-line rate & protect 104,473 PFAS-exposed Kansans"
+sandbox_model = "ks_ne_waterone_lslr_pfas"
+cities = ["kansas_city_ks", "johnson_county_waterone", "fort_riley", "topeka"]
+bodies = ["ks_kdhe", "local_utilities"]
+seams = ["ks_97k_lead_lines_waterone_and_kck", "ks_fort_riley_pfas_and_military_plumes"]
+capex_label = "97,421 lead/GRR service lines + 6 UCMR 5 PFAS CWS (104,473 residents)"
+savings_label = "Drives KCK (7.5 ppb) & WaterOne (6.48 ppb) cleanly below 5.0 ppb and retires Fort Riley/Salina AFFF plumes"
+what_model_proves = "Kansas carries 97,421 lead/GRR service lines (32.7 per 1,000 residents — 4th highest in the U.S.), KCK (7.5 ppb) and WaterOne (6.48 ppb) both exceed the Dutch 5 ppb bar, and 6 tested utilities serve 104,473 residents above EPA's 4.0 ppt PFAS MCLs."
+concrete_action = "KDHE channels BIL LSLR principal forgiveness into 100% zero-fee public-plus-private replacements statewide and pairs BIL Emerging Contaminants grants with DoD remediation orders at Fort Riley and former military airfields."
+policy_lever = "KDHE Zero-Fee Full-LSLR Grants + HB 2302 Water Infrastructure Fund + DoD AFFF Enforcement."
+source = "https://www.kdhe.ks.gov/458/Public-Water-Supply"
+
+[[pillar]]
+id = "consolidate_856_cws_and_41_serious_violators"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–7 · Cure 41 Serious Violators Across 856 Small Systems & Bridge $11.3B Backlog"
+title = "Expand Public Wholesale Water Supply Districts (PWWSD) for 41 Serious Violators"
+tagline = "End chronic rural nitrate/arsenic/uranium/DBP violations & deploy Kansas's $3,795/person need cleanly"
+sandbox_model = "ks_ne_waterone_lslr_pfas"
+cities = ["topeka", "wichita", "kansas_city_ks"]
+bodies = ["ks_kdhe", "ks_kwo", "ks_kcc", "local_utilities"]
+seams = ["ks_41_serious_violators_and_853_small_systems"]
+capex_label = "41 EPA serious violators + 14 health-rule violators across 856 CWS + $11.3B 20-yr DWINSA backlog"
+savings_label = "Replaces isolated small-town nitrate/arsenic wells with multi-county Public Wholesale Water Supply Districts"
+what_model_proves = "Kansas operates 856 community water systems for 2.98M residents — including 41 EPA serious violators facing $11.3B ($3,795/person) in 20-year capital need without enough local rate base to hire certified operators."
+concrete_action = "KDHE, KWO, and Kansas Rural Water Association expand Kansas's statutory Public Wholesale Water Supply Districts (PWWSDs) and tie HB 2302 State Water Plan grants directly to regional tie-ins and shared-operator consolidation."
+policy_lever = "Kansas Public Wholesale Water Supply District Grants + HB 2302 Technical Assistance Fund + 41-SV Enforcement."
+source = "https://www.kwo.ks.gov/about-the-kwo/state-water-plan"
+
+[[pillar]]
+id = "stabilize_ogallala_and_protect_149k_wells"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Stabilize Ogallala Aquifer, Cut 79.0% Impaired Waters & Protect 149k Private Wells"
+title = "Scale LEMA Aquifer Conservation, Reservoir Dredging & Free Rural Nitrate Well Testing"
+tagline = "Extend High Plains / Ogallala municipal lifespans & protect 149,282 private-well Kansans from ag nitrate"
+sandbox_model = "ks_wichita_equus_asr_hub"
+cities = ["wichita", "topeka"]
+bodies = ["ks_dwr", "ks_kwo", "ks_kdhe"]
+seams = ["ks_ogallala_depletion_and_149k_private_wells"]
+capex_label = "Mandatory GMD LEMA pumping reductions + Tuttle Creek/John Redmond sediment dredging + rural well RO"
+savings_label = "Protects Western/Central KS municipal wells, cuts 79.0% impaired streams & shields 149,282 private wells"
+what_model_proves = "Western Kansas faces acute Ogallala Aquifer depletion alongside agricultural nitrate affecting rural wells (149,282 private-well residents), while 79.0% of assessed Kansas surface waters are impaired by sediment, nutrients, and harmful algal blooms."
+concrete_action = "Kansas Division of Water Resources (DWR) enforces statutory Local Enhanced Management Areas (LEMAs) across all 5 Groundwater Management Districts, KWO funds federal reservoir sediment management, and KDHE provides free private-well nitrate/uranium testing and POU RO grants."
+policy_lever = "Kansas HB 2279 GMD Action Plan / LEMA Mandate + KWO Reservoir Sedimentation Program + KDHE Well RO Grants."
+source = "https://www.agriculture.ks.gov/divisions-programs/dwr"

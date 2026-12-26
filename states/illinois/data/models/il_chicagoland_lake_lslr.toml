@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state illinois`
+
+[meta]
+id = "il_chicagoland_lake_lslr"
+case_study = "chicago_grand_prairie_joliet_and_lslr"
+engine = "cortenforge 0.10.0 (models/corridor_engine/il_chicagoland_lake_lslr)"
+title = "Chicagoland Lake Michigan Backbone (Chicago, Aurora & Joliet): 632k Lead Lines & Grand Prairie"
+subtitle = "Co-optimizing the Grand Prairie Lake Michigan pipeline replacing Joliet's collapsing sandstone aquifer and pooled block LSLR across Chicago (6.4 ppb), Joliet (6.53 ppb) & Aurora (25.7 ppb outlier) for 3,064,308 residents."
+population = 3064308
+baseline_capex_m = 4850.00
+certified_capex_m = 4304.91
+certified_npv_m = 4735.48
+savings_label = "Saves $545.1M capex & $1364.8M 20-yr NPV vs. piecemeal urban patches while cutting lead 13.0 -> 2.03 ppb & holding 100%+ drought-outage backup ($12.89/mo)"
+assumptions_note = "Anchored to Chicago (2.72M; 6.4 ppb lead, ~400k lead lines), Aurora (183k; 25.7 ppb severe lead hotspot), Joliet (160k; 6.53 ppb lead, 1 SDWIS vio, Grand Prairie Lake Michigan pipeline), 13.0 ppb corridor composite peak (reflecting Aurora 25.7 ppb remediation priority), 631,642 IL lead lines, and 42% IEPA/WIFIA share."
+key_finding = "Overdrafted Joliet Sandstone Wells & 400k+ Chicago/Aurora Lead Lines on 40-Yr Pace locks in $4850.0M capex ($6100M 20-yr NPV) — while low-capex proxies drop to 66% drought-outage coverage and spike to 7.3 ppb tap lead during excavation. CortenForge certifies 115 MGD regional backup transfer via a 84-in AWWA trunk, 6.9-yr pooled block LSLR (13.0 -> 2.03 ppb), and 100% OCCT/leak remediation for $4304.9M capex ($1405/person) — passing 9/9 checks at $12.89/mo and saving $545.1M capex & $1364.8M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Overdrafted Joliet Sandstone Wells & 400k+ Chicago/Aurora Lead Lines on 40-Yr Pace"
+is_certified = false
+population = 3064308
+capex_m = 4850.00
+capex_per_person = 1582.7
+npv_m = 6100.31
+stressed_npv_m = 7382.89
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "631,642 IL Lead Lines (#1 U.S.) · Aurora 25.7 ppb / Chicago 6.4 ppb · $6100M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves Joliet facing aquifer dewatering by 2030 while piecemeal LSLR stretches past 2060."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-LSLR Proxy (Caught by Aquifer-Outage & Excavation Lead Holdouts)"
+is_certified = false
+population = 3064308
+capex_m = 3358.91
+capex_per_person = 1096.1
+npv_m = 3776.71
+stressed_npv_m = 4552.95
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "66% outage cov · 7.3 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Leaves Chicagoland taps above Dutch 5 ppb / EPA 10 ppb bars and undersizes Lake Michigan transfer."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated Chicagoland Lake Michigan & Block-LSLR Grid (115 MGD Backup + 84-in Trunk + 6.9-yr LSLR)"
+is_certified = true
+population = 3064308
+capex_m = 4304.91
+capex_per_person = 1404.9
+npv_m = 4735.48
+stressed_npv_m = 5704.10
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "2.03 ppb lead · 6.9-yr LSLR · 100% OCCT · $12.89/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 115 MGD regional backup, 84-in AWWA trunk, 6.9-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($12.89/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 13.0 ppb Peak)"
+is_holdout = false
+actual = 2.03
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Pooled block-by-block full LSLR + OCCT cuts corridor lead (including Aurora's 25.7 ppb hotspot) >5x under 2.3 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 6.86
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Chicago/Aurora/Joliet OCCT Stabilization & DMA Leak Reduction"
+is_holdout = false
+actual = 100.00
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pairs Lake Michigan water-quality blending with full orthophosphate stabilization & leak cuts."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 5.30
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 32 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (42% IEPA BIL LSLR + EPA WIFIA Grand Prairie Loan)"
+is_holdout = false
+actual = 12.89
+threshold = 14.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "42% IEPA BIL LSLR + EPA WIFIA Grand Prairie Loan hold household bills strictly under $14.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen -28% Deep-Sandstone Dewatering & Lake Intake Bypass Coverage"
+is_holdout = true
+actual = 103.46
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Grand Prairie Lake Michigan spine & Jardine/Sawyer backup sustain >=100% regional delivery."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 2.94
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 6.90
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 5704.10
+threshold = 6100.31
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $6100M NPV."
+

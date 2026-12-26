@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state texas`
+
+[meta]
+id = "tx_triangle_subsidence_reuse"
+case_study = "texas_triangle_regional_supply_vs_subsidence"
+engine = "cortenforge 0.10.0 (models/corridor_engine/tx_triangle_subsidence_reuse)"
+title = "Texas Triangle Mega-Corridors (Houston, San Antonio & Austin): Reuse, Desal & Subsidence Cure"
+subtitle = "Co-optimizing brackish desal/ASR, potable reuse, Austin 6.2 ppt PFHxS / 4.8 ppt PFOS polishing, and cutting 308 L/d use across 6,729,595 residents."
+population = 6729595
+baseline_capex_m = 5600.00
+certified_capex_m = 4223.74
+certified_npv_m = 4718.65
+savings_label = "Saves $1376.3M capex & $2485.0M 20-yr NPV vs. siloed wellfields while cutting Austin PFHxS/PFOS 6.2 -> 1.20 ppt & home use 308 -> 179 L/d ($6.30/mo)"
+assumptions_note = "Anchored to Houston (2.97M; 5.0 ppb lead, 1 vio, 400-MGD NEWPP subsidence shift), San Antonio SAWS (2.64M; Vista Ridge/H2Oaks ASR/desal), Austin (1.12M; 4.8 ppt PFOS / 6.2 ppt PFHxS, 1 vio), 308 L/d use, and 36% TWDB/WIFIA share."
+key_finding = "Houston Aquifer Subsidence, Solo Suburb Pipelines & Edwards/Highland Lakes Drought locks in $5600.0M capex ($7204M 20-yr NPV) — while low-reuse proxies fall to 67% drought coverage and spike to 3.94 ppt Austin PFHxS/PFOS under surge. CortenForge certifies 114.7 MGD conjunctive reuse/ASR via a 84-in AWWA trunk, 10.9-min polishing (6.2 -> 1.20 ppt), and 100% metering/xeriscape (308 -> 179 L/d) for $4223.7M capex ($628/person) — passing 9/9 checks at $6.30/mo and saving $1376.3M capex & $2485.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_aquifer_mining"
+label = "Houston Aquifer Subsidence, Solo Suburb Pipelines & Edwards/Highland Lakes Drought"
+is_certified = false
+population = 6729595
+capex_m = 5600.00
+capex_per_person = 832.1
+npv_m = 7203.66
+stressed_npv_m = 8724.57
+key_metric_label = "Austin PFHxS/PFOS / Home Use / Drought Cov / Bill"
+key_metric_value = "$80.1B TX Backlog · 308 L/d Use · Houston 5 ppb Lead / Vio · $7204M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Locks in $5.6B of redundant suburban reservoirs and subsidence damage while summer droughts squeeze Central Texas."
+
+[[scenario]]
+id = "naive_low_reuse_proxy"
+label = "Naive Low-Reuse Proxy (Caught by -28% Texas Megadrought & PFAS Surge Holdouts)"
+is_certified = false
+population = 6729595
+capex_m = 3271.70
+capex_per_person = 486.2
+npv_m = 3579.56
+stressed_npv_m = 4310.87
+key_metric_label = "Austin PFHxS/PFOS / Home Use / Drought Cov / Bill"
+key_metric_value = "67% drought cov · 3.94 ppt surge · 243 L/d (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Falls short during multi-year Texas droughts and skips Houston NEWPP/SAWS ASR scaling."
+
+[[scenario]]
+id = "gated_arid_conjunctive"
+label = "Goodhart-Gated Texas Triangle Reuse, ASR & Brackish Spine (114.7 MGD Reuse/ASR + 10.9-min Polish + 84-in Trunk)"
+is_certified = true
+population = 6729595
+capex_m = 4223.74
+capex_per_person = 627.6
+npv_m = 4718.65
+stressed_npv_m = 5687.12
+key_metric_label = "Austin PFHxS/PFOS / Home Use / Drought Cov / Bill"
+key_metric_value = "1.20 ppt · 179 L/d · 132% cov · $6.30/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 114.7 MGD reuse/ASR, 10.9-min polishing, 84-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($6.30/mo)."
+
+[[gate_check]]
+id = "arid_contaminant_polish"
+name = "Finished Austin PFHxS/PFOS (from 6.2 ppt Peak)"
+is_holdout = false
+actual = 1.20
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC/RO polishing holds Austin PFOS/PFHxS & Houston/San Antonio taps >3x under EPA MCLs."
+
+[[gate_check]]
+id = "arid_supply_balance"
+name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
+is_holdout = false
+actual = 131.50
+threshold = 115.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replaces uncontrolled deep-aquifer drawdown with conjunctive surface & reuse banking."
+
+[[gate_check]]
+id = "arid_home_use_cut"
+name = "Post-Metering/Xeriscape Home Use (from 308 L/d)"
+is_holdout = false
+actual = 178.64
+threshold = 195.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Universal metering & inclining-block outdoor rates cut extreme arid domestic deliveries."
+
+[[gate_check]]
+id = "arid_intertie_vel"
+name = "AWWA Conjunctive Regional Intertie Peak Velocity"
+is_holdout = false
+actual = 5.76
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 35 miles of regional spine."
+
+[[gate_check]]
+id = "arid_bill_cap"
+name = "Net Monthly Household Bill Delta (36% TWDB SWIFT / Texas Water Fund + EPA WIFIA)"
+is_holdout = false
+actual = 6.30
+threshold = 10.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "36% TWDB SWIFT / Texas Water Fund + EPA WIFIA hold household bills strictly under $10.50/mo."
+
+[[gate_check]]
+id = "holdout_arid_drought"
+name = "Unseen -28% Multi-Year Texas Drought & Freeze Supply Coverage"
+is_holdout = true
+actual = 108.81
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "H2Oaks ASR, brackish desal, potable reuse & tiered outdoor rates sustain >=100% Triangle supply."
+
+[[gate_check]]
+id = "holdout_contam_surge"
+name = "Unseen +45% Austin PFHxS/PFOS Plume Surge"
+is_holdout = true
+actual = 1.74
+threshold = 2.30
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed polishing proxies under +45% Austin PFHxS/PFOS surge."
+
+[[gate_check]]
+id = "holdout_heatwave_vel"
+name = "Unseen +30% 105F High-Desert Heatwave Peak Velocity"
+is_holdout = true
+actual = 7.49
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
+is_holdout = true
+actual = 5687.12
+threshold = 7203.66
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, conjunctive reuse beats siloed $7204M NPV."
+

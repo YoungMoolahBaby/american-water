@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state michigan`
+
+[meta]
+id = "mi_west_mid_pfas_lake_hub"
+case_study = "west_and_mid_michigan_pfas_and_lake_pipelines"
+engine = "cortenforge 0.10.0 (models/corridor_engine/mi_west_mid_pfas_lake_hub)"
+title = "West & Mid-Michigan Hubs (Grand Rapids, Kalamazoo & Lansing): PFAS, 6.98 ppb Lead & Lake Pipelines"
+subtitle = "Co-optimizing pooled GAC+IX for Kalamazoo's 6.7 ppt PFOS / 4.2 ppt PFHxS, Grand Rapids 6.98 ppb lead LSLR, and Lake Michigan wholesale tie-ins across 665,893 residents."
+population = 665893
+baseline_capex_m = 640.00
+certified_capex_m = 519.22
+certified_npv_m = 777.64
+savings_label = "Saves $120.8M capex & $242.9M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 6.7 -> 1.15 ppt & Lead/PFHxS Eq 7.0 -> 1.53 ppb ($7.18/mo)"
+assumptions_note = "Anchored to Grand Rapids (307k; 6.98 ppb lead, Lake Michigan pipeline), Kalamazoo (193k; 6.7 ppt PFOS / 4.2 ppt PFHxS / 4.0 ppt PFOA), Lansing BWL (166k), MPART PFAS program, 34 failing CWS, and 50% EGLE share."
+key_finding = "Kalamazoo/West MI Groundwater PFAS Plumes & Grand Rapids 6.98 ppb Lead locks in $640.0M capex ($1021M 20-yr NPV) — while low-capex proxies spike to 3.7 ppt PFOS/PFOA and 6.60 ppb Lead/PFHxS Eq under unseen plume surges. CortenForge certifies 10.7-min pooled GAC+IX (6.7 -> 1.15 ppt PFOS/PFOA), 542 mJ/cm2 UV-AOP (7.0 -> 1.53 ppb), a 54-in AWWA blending loop, and 94% compliance remediation for $519.2M capex ($780/person) — passing 9/9 checks at $7.18/mo and saving $120.8M capex & $242.9M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Kalamazoo/West MI Groundwater PFAS Plumes & Grand Rapids 6.98 ppb Lead"
+is_certified = false
+population = 665893
+capex_m = 640.00
+capex_per_person = 961.1
+npv_m = 1020.53
+stressed_npv_m = 1243.66
+key_metric_label = "PFOS/PFOA / Lead/PFHxS Eq / Compliance Cure / Bill"
+key_metric_value = "Kalamazoo 6.7 ppt PFOS · Grand Rapids 6.98 ppb Lead · 2.6M MI Wells · $1021M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces small West/Mid-Michigan communities to fight leather/AFFF PFAS plumes alone."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% Aquifer PFOS & Lead/PFHxS Holdouts)"
+is_certified = false
+population = 665893
+capex_m = 341.48
+capex_per_person = 512.8
+npv_m = 579.03
+stressed_npv_m = 706.72
+key_metric_label = "PFOS/PFOA / Lead/PFHxS Eq / Compliance Cure / Bill"
+key_metric_value = "3.7 ppt surge · 6.60 ppb surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Breaks through Michigan's 8/16 ppt & EPA's 4.0 ppt PFAS MCLs under summer pump surge."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated West & Mid-Michigan PFAS & Lake Wholesale Hub (10.7-min GAC + 542 mJ AOP + 54-in Loop)"
+is_certified = true
+population = 665893
+capex_m = 519.22
+capex_per_person = 779.7
+npv_m = 777.64
+stressed_npv_m = 946.09
+key_metric_label = "PFOS/PFOA / Lead/PFHxS Eq / Compliance Cure / Bill"
+key_metric_value = "1.15 ppt PFOS/PFOA · 1.53 ppb · 94% cure · $7.18/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 10.7-min GAC+IX, 542 mJ UV-AOP, 54-in AWWA blending loop & compliance cure; passes 9/9 checks ($7.18/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished PFOS/PFOA (from 6.7 ppt Peak)"
+is_holdout = false
+actual = 1.15
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX cuts Kalamazoo's 6.7 ppt PFOS >4x below EPA's 4.0 ppt & Michigan's 16 ppt MCLs."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished Lead/PFHxS Eq (from 7.0 ppb Peak)"
+is_holdout = false
+actual = 1.53
+threshold = 1.80
+op = "<="
+unit = "ppb"
+passed = true
+note = "Accelerated Grand Rapids LSLR & PFHxS polishing holds taps cleanly under health bars."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.62
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 20 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "MPART Groundwater Plume Containment, 34-CWS Cure & Lake Tie-Ins"
+is_holdout = false
+actual = 93.85
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Extends Lake Michigan wholesale & pooled GAC to adjacent PFAS-impacted townships."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (50% EGLE MPART + BIL EC/LSLR Grants)"
+is_holdout = false
+actual = 7.18
+threshold = 9.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "50% EGLE MPART + BIL EC/LSLR Grants hold household bills strictly under $9.50/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Glacial-Drift PFOS Plume Surge (10.1 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Lead/PFHxS Surge (9.8 ppb Eq Raw)"
+is_holdout = true
+actual = 2.15
+threshold = 2.90
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% Lead/PFHxS Eq plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 6.01
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 946.09
+threshold = 1020.53
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $1021M NPV."
+

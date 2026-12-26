@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state mississippi`
+
+[meta]
+id = "ms_jackson_jxn_turnaround"
+case_study = "jackson_jxn_regional_governance_turnaround"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ms_jackson_jxn_turnaround)"
+title = "Greater Jackson Metro (JXN Water) & Hattiesburg: DBP Cure, Freeze Autonomy & 10.4 ppb Lead"
+subtitle = "Co-optimizing JXN Water's 92 ppb TTHM / 69 ppb HAA5 cure, 48-hr winter-freeze clearwell/generator autonomy, and Hattiesburg's 10.4 ppb lead LSLR across 233,122 residents."
+population = 233122
+baseline_capex_m = 680.00
+certified_capex_m = 546.13
+certified_npv_m = 710.67
+savings_label = "Saves $133.9M capex & $349.9M 20-yr NPV vs. standalone plants while cutting Jackson TTHM (DBP) 92.0 -> 23.65 ppb & holding 60-hr backup ($11.60/mo)"
+assumptions_note = "Anchored to Jackson JXN Water (190k; 92 ppb TTHM / 69 ppb HAA5 SDWIS vio & federal receivership), Hattiesburg (43k; 10.4 ppb lead > EPA 2027 10 ppb LCRI), 26,692 MS lead lines, and 72% Congressional/MSDH grant share."
+key_finding = "Municipal Deferred Maintenance, 92 ppb TTHM Collapse & Hattiesburg 10.4 ppb Lead locks in $680.0M capex ($1061M 20-yr NPV) — while low-capex proxies spike to 62.16 ppb Jackson TTHM (DBP) and leave only 6 hrs outage storage. CortenForge certifies 9.4-min regional treatment (92.0 -> 23.65 ppb), 60-hr hardened backup storage, a 42-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $546.1M capex ($2343/person) — passing 9/9 checks at $11.60/mo and saving $133.9M capex & $349.9M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "Municipal Deferred Maintenance, 92 ppb TTHM Collapse & Hattiesburg 10.4 ppb Lead"
+is_certified = false
+population = 233122
+capex_m = 680.00
+capex_per_person = 2916.9
+npv_m = 1060.53
+stressed_npv_m = 1291.66
+key_metric_label = "Jackson TTHM (DBP) / Backup Storage / Readiness / Bill"
+key_metric_value = "Jackson 92 ppb TTHM / 69 ppb HAA5 · Hattiesburg 10.4 ppb Lead · $1061M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Repeats crisis boil-water patches at O.B. Curtis while leaving Hattiesburg above EPA's 2027 10 ppb lead bar."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Storage Proxy (Caught by +50% Pearl River TOC & Freeze-Outage Holdouts)"
+is_certified = false
+population = 233122
+capex_m = 278.55
+capex_per_person = 1194.9
+npv_m = 412.83
+stressed_npv_m = 502.11
+key_metric_label = "Jackson TTHM (DBP) / Backup Storage / Readiness / Bill"
+key_metric_value = "62.16 ppb shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Skips winterized switchgear, 48-hr clearwell autonomy & Hattiesburg/Jackson full LSLR."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated JXN Water Regional Authority & Lead Turnaround (9.4-min Treat + 60-hr Backup + 42-in Trunk)"
+is_certified = true
+population = 233122
+capex_m = 546.13
+capex_per_person = 2342.7
+npv_m = 710.67
+stressed_npv_m = 861.03
+key_metric_label = "Jackson TTHM (DBP) / Backup Storage / Readiness / Bill"
+key_metric_value = "23.65 ppb · 60-hr backup · 94% cure · $11.60/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 9.4-min treatment, 60-hr backup storage, 42-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($11.60/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Jackson TTHM (DBP) (from 92.0 ppb Peak)"
+is_holdout = false
+actual = 23.65
+threshold = 28.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Enhanced coagulation + GAC holds Pearl River TTHM >2.5x below EPA's 80 ppb ceiling (curing 69 ppb HAA5 too)."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Winterized Clearwell & N+1 Backup Generator Outage Autonomy"
+is_holdout = false
+actual = 60.01
+threshold = 48.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Prevents repeat 2021/2022 freeze-driven pressure loss across Jackson pressure zones."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 5.63
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 15 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "Independent Regional Governance, Hattiesburg 10.4 ppb LSLR & 23-CWS Cure"
+is_holdout = false
+actual = 93.50
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Locks in permanent JXN Water regional authority, full lead removal, and DMA leak repair."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (72% Congressional JXN Water + MSDH BIL LSLR/Disadvantaged)"
+is_holdout = false
+actual = 11.60
+threshold = 14.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "72% Congressional JXN Water + MSDH BIL LSLR/Disadvantaged hold household bills strictly under $14.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Pearl River Flood TOC / TTHM Surge (138.0 ppb Raw)"
+is_holdout = true
+actual = 35.47
+threshold = 45.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Jackson TTHM (DBP) shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Deep-Freeze Power-Loss Storage Autonomy (+25% Main-Break Draw)"
+is_holdout = true
+actual = 48.01
+threshold = 43.20
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 93.50
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 861.03
+threshold = 1060.53
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $1061M NPV."
+

@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state michigan`
+
+[meta]
+id = "mi_se_glwa_detroit_flint_lslr"
+case_study = "se_michigan_glwa_and_flint_detroit_lslr"
+engine = "cortenforge 0.10.0 (models/corridor_engine/mi_se_glwa_detroit_flint_lslr)"
+title = "Southeast Michigan GLWA Grid (Detroit & Flint): Full Lead-Line Elimination & 120-In Backup"
+subtitle = "Co-optimizing GLWA transmission redundancy, permanent Great Lakes OCCT, and accelerated block LSLR cutting Detroit (8.0 ppb) & Flint (6.0 ppb) lead across 720,000 anchor residents."
+population = 720000
+baseline_capex_m = 1480.00
+certified_capex_m = 1355.95
+certified_npv_m = 1598.08
+savings_label = "Saves $124.1M capex & $452.7M 20-yr NPV vs. piecemeal urban patches while cutting lead 8.0 -> 1.57 ppb & holding 100%+ drought-outage backup ($13.68/mo)"
+assumptions_note = "Anchored to Detroit DWSD (639k; 8.0 ppb lead, ~80k lead lines), Flint (81k; 6.0 ppb lead, 1 SDWIS vio), GLWA Lake Huron/Detroit River grid, 294,388 MI lead lines, and 54% EGLE/MI Clean Water grant share."
+key_finding = "Aging 120-In Feeder Vulnerability & 294,388 MI Lead Lines Straining Local Bills locks in $1480.0M capex ($2051M 20-yr NPV) — while low-capex proxies drop to 65% drought-outage coverage and spike to 4.5 ppb tap lead during excavation. CortenForge certifies 54 MGD regional backup transfer via a 60-in AWWA trunk, 9.4-yr pooled block LSLR (8.0 -> 1.57 ppb), and 94% OCCT/leak remediation for $1355.9M capex ($1883/person) — passing 9/9 checks at $13.68/mo and saving $124.1M capex & $452.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Aging 120-In Feeder Vulnerability & 294,388 MI Lead Lines Straining Local Bills"
+is_certified = false
+population = 720000
+capex_m = 1480.00
+capex_per_person = 2055.6
+npv_m = 2050.79
+stressed_npv_m = 2489.49
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "Detroit 8.0 ppb / Flint 6.0 ppb Lead · 294,388 MI Lead Lines · $2051M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves low-income Detroit/Flint ratepayers absorbing unfunded state LSLR mandates and feeder-main breaks."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-LSLR Proxy (Caught by Feeder-Break Outage & Excavation Lead Holdouts)"
+is_certified = false
+population = 720000
+capex_m = 1060.52
+capex_per_person = 1472.9
+npv_m = 1291.11
+stressed_npv_m = 1560.86
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "65% outage cov · 4.5 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 5
+checks_total = 9
+summary = "Misses Michigan's 2041 full-LSLR mandate and leaves tap lead elevated during main work."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated GLWA Regional Redundancy & Block-LSLR Grid (54 MGD Backup + 60-in Trunk + 9.4-yr LSLR)"
+is_certified = true
+population = 720000
+capex_m = 1355.95
+capex_per_person = 1883.3
+npv_m = 1598.08
+stressed_npv_m = 1929.80
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "1.57 ppb lead · 9.4-yr LSLR · 94% OCCT · $13.68/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 54 MGD regional backup, 60-in AWWA trunk, 9.4-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($13.68/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 8.0 ppb Peak)"
+is_holdout = false
+actual = 1.57
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Block-by-block zero-fee full LSLR cuts Detroit (8.0 ppb) & Flint (6.0 ppb) >4x below Dutch 5.0 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 9.40
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Permanent Orthophosphate OCCT, DMA Leak Cuts & Affordability Cure"
+is_holdout = false
+actual = 94.08
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Locks in non-corrosive Great Lakes chemistry while funding zero-fee low-income replacements."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 4.93
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 20 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (54% EGLE BIL LSLR + MI Clean Water Plan Grants)"
+is_holdout = false
+actual = 13.68
+threshold = 14.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "54% EGLE BIL LSLR + MI Clean Water Plan Grants hold household bills strictly under $14.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen -28% Lake Huron 120-In Feeder-Break Outage Coverage"
+is_holdout = true
+actual = 104.19
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Dual GLWA intakes & looped transmission sustain >=100% Detroit/Flint wholesale supply."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 2.28
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 6.41
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 1929.80
+threshold = 2050.79
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $2051M NPV."
+

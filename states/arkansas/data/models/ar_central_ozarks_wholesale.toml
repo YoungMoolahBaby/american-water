@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state arkansas`
+
+[meta]
+id = "ar_central_ozarks_wholesale"
+case_study = "arkansas_twin_regional_anchors"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ar_central_ozarks_wholesale)"
+title = "Central Arkansas & Ozarks Anchors (Little Rock, Fayetteville & Springdale): Wholesale & 19k GRR"
+subtitle = "Co-optimizing Central Arkansas Water & Beaver Water District wholesale expansion, 19,233 GRR/lead line removals, and karst watershed backup across 585,648 residents."
+population = 585648
+baseline_capex_m = 760.00
+certified_capex_m = 663.97
+certified_npv_m = 848.46
+savings_label = "Saves $96.0M capex & $319.2M 20-yr NPV vs. piecemeal urban patches while cutting lead 4.2 -> 0.81 ppb & holding 100%+ drought-outage backup ($9.68/mo)"
+assumptions_note = "Anchored to Central Arkansas Water / Little Rock (368k; 1.0 ppb lead), Fayetteville (116k), Springdale (101k), 19,233 AR lead/GRR lines, $13.1B DWINSA need, and 48% AR NRD BIL share."
+key_finding = "Suburban Duplication Around CAW & Beaver Lake Plus Unretired GRR Service Lines locks in $760.0M capex ($1168M 20-yr NPV) — while low-capex proxies drop to 66% drought-outage coverage and spike to 2.3 ppb tap lead during excavation. CortenForge certifies 35 MGD regional backup transfer via a 48-in AWWA trunk, 9.3-yr pooled block LSLR (4.2 -> 0.81 ppb), and 96% OCCT/leak remediation for $664.0M capex ($1134/person) — passing 9/9 checks at $9.68/mo and saving $96.0M capex & $319.2M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Suburban Duplication Around CAW & Beaver Lake Plus Unretired GRR Service Lines"
+is_certified = false
+population = 585648
+capex_m = 760.00
+capex_per_person = 1297.7
+npv_m = 1167.71
+stressed_npv_m = 1421.64
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "19,233 AR Lead/GRR Lines · $4,206/Person Backlog ($13.1B) · $1168M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces fast-growing Northwest & Central Arkansas suburbs to duplicate intakes instead of scaling proven wholesale anchors."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Low-Backup Proxy (Caught by -28% Ozarks Drought & Excavation Lead Holdouts)"
+is_certified = false
+population = 585648
+capex_m = 477.91
+capex_per_person = 816.0
+npv_m = 661.63
+stressed_npv_m = 803.14
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "66% outage cov · 2.3 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 6
+checks_total = 9
+summary = "Undersizes Lake Maumelle / Beaver Lake backup and slows GRR removal past EPA's 2037 LCRI deadline."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated CAW & Beaver District Wholesale Expansion (35 MGD Backup + 48-in Trunk + 9.3-yr LSLR)"
+is_certified = true
+population = 585648
+capex_m = 663.97
+capex_per_person = 1133.7
+npv_m = 848.46
+stressed_npv_m = 1027.38
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "0.81 ppb lead · 9.3-yr LSLR · 96% OCCT · $9.68/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 35 MGD regional backup, 48-in AWWA trunk, 9.3-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($9.68/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 4.2 ppb Peak)"
+is_holdout = false
+actual = 0.81
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Preserves 1.0 ppb metro taps while retiring all 19,233 legacy GRR/lead lines well before 2037."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 9.29
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Karst Source-Water Protection, DMA Leak Cuts & Suburban Merger Readiness"
+is_holdout = false
+actual = 96.03
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Protects Beaver Lake/Maumelle watersheds while absorbing neighboring distressed small utilities."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 5.02
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 22 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (52% AR NRD BIL DWSRF/LSLR + Regional Consolidation Grants)"
+is_holdout = false
+actual = 9.68
+threshold = 11.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "52% AR NRD BIL DWSRF/LSLR + Regional Consolidation Grants hold household bills strictly under $11.00/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen -28% Ozarks/Ouachita Drought & Main-Break Wholesale Coverage"
+is_holdout = true
+actual = 103.62
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Dual-lake CAW (Maumelle/Winona) & Beaver Lake regional trunks sustain >=100% regional supply."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 1.18
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 6.52
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 1027.38
+threshold = 1167.71
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $1168M NPV."
+

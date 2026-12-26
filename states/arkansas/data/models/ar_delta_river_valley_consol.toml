@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state arkansas`
+
+[meta]
+id = "ar_delta_river_valley_consol"
+case_study = "arkansas_delta_and_river_valley_small_systems"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ar_delta_river_valley_consol)"
+title = "Eastern Arkansas Delta & River Valley (Fort Smith, Jonesboro & 54 Failing Rural CWS)"
+subtitle = "Co-optimizing regional DBP/iron treatment, 48-hr tornado/ice-storm storage, and consolidation of 54 failing rural Arkansas systems (74,899 residents) anchored by Fort Smith & Jonesboro (168,097 anchor pop)."
+population = 168097
+baseline_capex_m = 465.00
+certified_capex_m = 408.83
+certified_npv_m = 569.32
+savings_label = "Saves $56.2M capex & $208.3M 20-yr NPV vs. standalone plants while cutting Rural Delta TTHM/DBP 95.0 -> 25.51 ppb & holding 60-hr backup ($10.09/mo)"
+assumptions_note = "Anchored to Fort Smith (86k), Jonesboro (82k), 54 health-violating rural AR CWS (75k residents; 8 serious violators), AR Act 605 fiscal-viability law, and 66% AR NRD/USDA grant share."
+key_finding = "54 Violating Rural Delta/River Valley Systems & Alluvial Aquifer Depletion locks in $465.0M capex ($778M 20-yr NPV) — while low-capex proxies spike to 64.19 ppb Rural Delta TTHM/DBP and leave only 6 hrs outage storage. CortenForge certifies 9.1-min regional treatment (95.0 -> 25.51 ppb), 60-hr hardened backup storage, a 42-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $408.8M capex ($2432/person) — passing 9/9 checks at $10.09/mo and saving $56.2M capex & $208.3M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "54 Violating Rural Delta/River Valley Systems & Alluvial Aquifer Depletion"
+is_certified = false
+population = 168097
+capex_m = 465.00
+capex_per_person = 2766.3
+npv_m = 777.58
+stressed_npv_m = 948.72
+key_metric_label = "Rural Delta TTHM/DBP / Backup Storage / Readiness / Bill"
+key_metric_value = "54 AR Health Violators (8.2% CWS) · 8 Serious Violators · 337 L/d · $778M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves shrinking Delta towns paying emergency boil-water costs while losing >30% of treated water to leaks."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Storage Proxy (Caught by +50% Delta DBP & Ice-Storm Outage Holdouts)"
+is_certified = false
+population = 168097
+capex_m = 224.80
+capex_per_person = 1337.3
+npv_m = 344.01
+stressed_npv_m = 418.78
+key_metric_label = "Rural Delta TTHM/DBP / Backup Storage / Readiness / Bill"
+key_metric_value = "64.19 ppb shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Skips DBP precursor removal, 48-hr storm storage & mandatory Act 605 rural consolidation."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated Arkansas Delta & River Valley Consolidation Hub (9.1-min Treat + 60-hr Backup + 42-in Trunk)"
+is_certified = true
+population = 168097
+capex_m = 408.83
+capex_per_person = 2432.1
+npv_m = 569.32
+stressed_npv_m = 691.21
+key_metric_label = "Rural Delta TTHM/DBP / Backup Storage / Readiness / Bill"
+key_metric_value = "25.51 ppb · 60-hr backup · 94% cure · $10.09/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 9.1-min treatment, 60-hr backup storage, 42-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($10.09/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Rural Delta TTHM/DBP (from 95.0 ppb Peak)"
+is_holdout = false
+actual = 25.51
+threshold = 30.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Centralized coagulation/GAC cuts rural Delta TTHM >2.5x below EPA's 80 ppb ceiling."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Ice-Storm & Tornado Hardened Clearwell Outage Autonomy"
+is_holdout = false
+actual = 60.15
+threshold = 48.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Protects rural Delta and River Valley corridors through multi-day storm power failures."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 4.42
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 18 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "AR Act 605 Regional Mergers, 54-Violator Cure & DMA Leak Repair"
+is_holdout = false
+actual = 94.08
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Enforces Act 605 consolidation into regional authorities while cutting rural pipe losses and 337 L/d use."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (76% AR NRD Disadvantaged PF + USDA Rural Utilities Service)"
+is_holdout = false
+actual = 10.09
+threshold = 13.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "76% AR NRD Disadvantaged PF + USDA Rural Utilities Service hold household bills strictly under $13.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Summer Delta Organics / TTHM Surge (142.5 ppb Raw)"
+is_holdout = true
+actual = 38.26
+threshold = 48.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Rural Delta TTHM/DBP shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Ice-Storm Grid-Outage Storage Autonomy (+25% Draw)"
+is_holdout = true
+actual = 48.12
+threshold = 43.20
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 94.08
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 691.21
+threshold = 777.58
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $778M NPV."
+
