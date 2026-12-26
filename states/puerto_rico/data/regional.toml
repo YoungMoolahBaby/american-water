@@ -1,0 +1,53 @@
+# Puerto Rico (#40 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         PRASA Sergio Cuevas & North Coast Superaqueduct (~195 MGD metro backbone).
+# [[case_study]]  real Puerto Rico 65% water-loss turnaround, hurricane grid resilience & rural
+#                 Non-PRASA community system corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "prasa_san_juan_superaqueduct_hub"
+city = "san_juan_metro"
+name = "PRASA — Sergio Cuevas WTP (~95 MGD) & North Coast Superaqueduct (~100 MGD) Metro Backbone"
+source_water = "Carraizo Reservoir (Rio Grande de Loiza) & Dos Bocas / Rio Grande de Arecibo (Superaqueduct)"
+communities_served = 12
+avg_demand_mgd = 155.0
+peak_demand_mgd = 185.0
+design_capacity_mgd = 195.0
+max_capacity_mgd = 200.0
+anchor_project = "prasa_fema_faast_recovery"
+source = "https://www.acueductospr.com/"
+note = "Puerto Rico's island-wide single public authority (PRASA/AAA) operates the 95 MGD Sergio Cuevas plant and 100 MGD North Coast Superaqueduct for Greater San Juan (~1.1M+ residents), deploying $1.4B+ in FEMA FAAST federal recovery funds to rebuild plants, reservoirs, and catastrophic 65% non-revenue water loss."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "prasa_non_revenue_water_and_grid_hardening"
+title = "PRASA Island-Wide Grid (San Juan, Caguas, Ponce, Mayaguez, Aguadilla): 65% Non-Revenue Water Loss & Power Outages vs. DMA Modernization"
+corridor = "Island-Wide PRASA Trunk Network (San Juan Metro, North Superaqueduct & South/West Coasts)"
+cities = ["san_juan_metro", "caguas", "ponce", "mayaguez", "aguadilla"]
+standalone_projects = ["prasa_fema_faast_recovery"]
+study_year = 2025
+standalone_label = "Treat and pump 2.8x required water volume through leaking mains (~65% non-revenue loss per FOMB) with fragile LUMA grid power ($1.4B FAAST anchor)"
+standalone_estimate_million_low = 1400.0
+standalone_estimate_million_high = 1400.0
+regional_label = "Pair FEMA FAAST plant/dam dredging (Carraizo/La Plata) with island-wide DMA pressure zoning, AMI metering & microgrid/generator pump resilience"
+outcome = "PRASA already has single-agency governance (like Israel/Singapore), yet FOMB audits still show ~65% non-revenue water and recurring hurricane/power outages"
+why_outcome = "Puerto Rico is proof that single-agency consolidation alone is not enough without leak control and power resilience: PRASA serves ~97% of the island under one utility, yet loses nearly two-thirds of treated water to pipe leaks, unbilled consumption, and pressure surges while Carraizo Reservoir siltation shrinks drought storage. Cutting NRW from 65% toward 15% would effectively create >100 MGD of 'new' drought-proof supply without building a single dam."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize PRASA DMA pressure-reducing valves, AMI meter rollouts, and backup N+1 diesel/solar-battery pump stations across San Juan/Ponce/Mayaguez under Category 4 hurricane grid-loss and 65%->15% NRW holdouts."
+source = "https://www.acueductospr.com/"
+
+[[case_study]]
+id = "puerto_rico_non_prasa_rural_mountain_systems"
+title = "Rural Mountain Non-PRASA Communities (~240 Independent Systems): Chronic Microbial/DBP Failures vs. Micro-Hub & PRASA Integration"
+corridor = "Cordillera Central & Interior Rural Barrios (Island-Wide)"
+cities = ["caguas", "mayaguez"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "240+ volunteer-run mountain Non-PRASA community systems (~100k residents) with chronic coliform/turbidity violations & zero operator pay"
+regional_label = "Tie feasible peri-urban Non-PRASA barrios into PRASA trunk mains & equip remote mountain hubs with standardized solar-powered UF/chlorination + circuit-rider operators"
+outcome = "EPA & PR Dept. of Health providing IIJA technical assistance and solar-microgrid filtration pilots to Non-PRASA systems"
+why_outcome = "Roughly 3% of Puerto Rico's population lives in steep interior barrios outside PRASA's pipes, served by ~240 tiny volunteer-run 'Non-PRASA' intakes that drive a disproportionate share of the island's EPA SDWIS health violations. Where steep terrain makes PRASA pipe extensions prohibitively expensive, regional circuit-rider operators and standardized solar-backed membrane skids provide the only durable fix."
+cortenforge_hook = "Candidate L4 CortenForge model: determine elevation/distance crossover between PRASA booster-main tie-ins vs. standardized solar-backed UF+chlorination community hubs for Puerto Rico's 240 Non-PRASA barrios."
+source = "https://www.acueductospr.com/"

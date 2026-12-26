@@ -1,0 +1,53 @@
+# Nebraska (#50 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Lincoln Water System (Ashland Platte wellfields + Water 2.0 Missouri River 2nd source).
+# [[case_study]]  real Nebraska Omaha MUD/Lincoln regional corridor & Central Platte agricultural
+#                 nitrate corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "lincoln_ashland_water2_hub"
+city = "lincoln"
+name = "Lincoln Water System — Ashland Platte River Wellfields & Water 2.0 Missouri River Second Source"
+source_water = "Platte River alluvial wellfields (Ashland, 25 mi NE) adding Water 2.0 Missouri River second source"
+communities_served = 3
+avg_demand_mgd = 38.0
+peak_demand_mgd = 82.0
+design_capacity_mgd = 120.0
+max_capacity_mgd = 180.0
+anchor_project = "lincoln_water_2_0_second_source"
+source = "https://www.lincoln.ne.gov/"
+note = "Nebraska's capital-city backbone (~296k residents) historically dependent on a single Platte River wellfield corridor 25 miles away (exposed during the 2019 bomb-cyclone flood), now launching the $1.3B–$1.4B Water 2.0 Missouri River second water source for 50-year dual-river security."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "lincoln_omaha_i80_dual_river_corridor"
+title = "Eastern Nebraska I-80 Corridor (Lincoln Water 2.0 & Omaha MUD 3-Plant Triangle): Single-Basin Flood/Drought Risk vs. Dual-River Redundancy"
+corridor = "Lancaster, Douglas & Sarpy Counties (Lincoln–Omaha I-80 Corridor)"
+cities = ["lincoln", "omaha"]
+standalone_projects = ["lincoln_water_2_0_second_source"]
+study_year = 2025
+standalone_label = "Leave Lincoln dependent on one Platte River wellfield corridor vulnerable to extreme floods/droughts ($1.3B–$1.4B Water 2.0 build)"
+standalone_estimate_million_low = 1300.0
+standalone_estimate_million_high = 1400.0
+regional_label = "Pair Lincoln's Water 2.0 Missouri River supply with Omaha MUD's 3-plant triangle (Florence Missouri + Platte West 100 MGD + Platte South 60 MGD) & regional interconnects"
+outcome = "Omaha MUD operates a resilient 3-plant Missouri+Platte grid (~660k residents); Lincoln advancing Water 2.0 Missouri River intake & pipeline"
+why_outcome = "Omaha's Metropolitan Utilities District proved the value of a 'triangle of reliability' (Florence on the Missouri River plus Platte West 100 MGD and Platte South 60 MGD) during the catastrophic March 2019 Platte/Missouri River floods. Lincoln's single Ashland Platte wellfield had no backup river—driving its multi-decade Water 2.0 Missouri River pipeline and creating an opportunity for regional I-80 corridor interconnection."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Lincoln Water 2.0 Missouri River intake sizing and Omaha MUD Platte/Missouri triangle interconnects under 2019-style ice-jam flooding and multi-year Platte River drought holdouts."
+source = "https://www.mudomaha.com/"
+
+[[case_study]]
+id = "central_nebraska_nitrate_and_uranium_corridor"
+title = "Central & Western Nebraska Irrigated Valleys (Hastings, Grand Island & North Platte): High Agricultural Nitrate (>10 mg/L) vs. Regional ASR & Treatment"
+corridor = "Platte & Republican River Valleys (Hastings, Grand Island, North Platte)"
+cities = ["hastings_ne", "grand_island", "north_platte"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Municipal & rural High Plains wells hitting 10–15+ mg/L agricultural nitrate (e.g., Hastings 11.0 mg/L) plus natural uranium"
+regional_label = "Scale Hastings-style Aquifer Storage & Recovery (ASR) dilution/ion-exchange hubs & Natural Resources District (NRD) fertilizer-cap source protection"
+outcome = "Hastings building ASR + nitrate blending systems; Nebraska NRDs enforcing Phase II/III groundwater nitrogen management zones"
+why_outcome = "Nebraska has some of the highest agricultural nitrate concentrations in U.S. groundwater—pushing cities like Hastings over the 10 mg/L federal MCL and contaminating tens of thousands of rural private wells. Combining NRD upstream nitrogen controls with regional ion-exchange/RO hubs and rural water district tie-ins is essential to protect infants and pregnant women across central Nebraska."
+cortenforge_hook = "Candidate L4 CortenForge model: compare Hastings/Central Platte ASR + centralized ion-exchange nitrate removal with brine disposal against rural-district tie-ins under 5.0 mg/L health-bar nitrate and uranium holdouts."
+source = "https://www.lincoln.ne.gov/"

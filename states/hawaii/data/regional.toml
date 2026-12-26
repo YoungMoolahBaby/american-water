@@ -1,0 +1,53 @@
+# Hawaii (#52 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Honolulu Board of Water Supply (Oahu volcanic basal-aquifer & Red Hill mitigation hub).
+# [[case_study]]  real Hawaii Oahu Red Hill aquifer crisis & Neighbor-Island drought/wildfire
+#                 resilience corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "honolulu_bws_oahu_hub"
+city = "honolulu"
+name = "Honolulu Board of Water Supply (BWS) — Oahu Integrated Basal-Aquifer Grid & Red Hill Replacement"
+source_water = "Koolau Volcanic Basal Aquifers (freshwater lenses) + planned Red Hill P-716 remediation & replacement wells"
+communities_served = 8
+avg_demand_mgd = 145.0
+peak_demand_mgd = 175.0
+design_capacity_mgd = 205.0
+max_capacity_mgd = 220.0
+anchor_project = "honolulu_red_hill_remediation"
+source = "https://www.boardofwatersupply.com/"
+note = "Hawaii's single island-wide municipal authority for Oahu (~1 million residents across Honolulu, Pearl City, Waipahu & Windward/Leeward corridors), managing a $309.7M–$1.2B federal/local Red Hill jet-fuel plume mitigation and new-source replacement program after shutting down the 11.8 MGD Halawa Shaft."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "oahu_red_hill_aquifer_recovery_and_desal"
+title = "Oahu Red Hill Aquifer Crisis (Honolulu & Waipahu/Ewa): Lost 20% Urban Well Capacity vs. New Inland Wells, Reuse & Kalaeloa Desal"
+corridor = "Southern Oahu Basal Aquifer Corridor (Halawa, Honolulu & Ewa/Kalaeloa)"
+cities = ["honolulu", "waipahu_ewa"]
+standalone_projects = ["honolulu_red_hill_remediation"]
+study_year = 2025
+standalone_label = "Operate Oahu's urban core with three major shafts (~15–20% of metro capacity) offline indefinitely after the 2021 Navy Red Hill fuel spill ($310M–$1.2B)"
+standalone_estimate_million_low = 309.7
+standalone_estimate_million_high = 1200.0
+regional_label = "Pair federal P-716 aquifer-remediation treatment + replacement upland wells with Honouliuli recycled-water expansion & Kalaeloa brackish desal"
+outcome = "Navy defueled Red Hill tanks in 2024; Honolulu BWS holding Halawa Shaft offline while constructing replacement wells & Kalaeloa desal"
+why_outcome = "Oahu already has single-agency island governance (Honolulu BWS), which allowed instant cross-island pumping redistribution when the 2021 Red Hill jet-fuel leak forced shutdown of the 11.8 MGD Halawa Shaft and neighboring wells. Without replacement upland wells, Honouliuli industrial reuse, and Kalaeloa brackish desalination, southern Oahu faces summer pumping restrictions and saltwater upconing."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Oahu basal-lens sustainable yield, Kalaeloa brackish desal dispatch, and Red Hill P-716 plume-capture pumping under El Nino drought and saltwater-upconing holdouts."
+source = "https://www.boardofwatersupply.com/"
+
+[[case_study]]
+id = "neighbor_islands_wildfire_and_cesspool_corridors"
+title = "Neighbor Islands (Maui Wailuku/Lahaina, Hawaii Island Hilo & Kauai Lihue): Wildfire/Drought Vulnerability & Isolated County Grids"
+corridor = "Maui (Central/West), Hawaii Island (Hilo/Kona) & Kauai (Lihue–Kapaa)"
+cities = ["wailuku_maui", "hilo", "lihue_kapaa"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Island-isolated county grids facing wildfire pipe depressurization/VOC contamination (2023 Lahaina fire), drought & 88,000 legacy cesspools"
+regional_label = "Harden island county grids with fire-flow storage/backup power, Upcountry/West Maui interconnects & accelerated cesspool-to-sewer conversion"
+outcome = "Maui DWS rebuilding Lahaina water infrastructure post-2023 fire; Hawaii Act 125 mandates cesspool conversion statewide by 2050"
+why_outcome = "Hawaii's county-by-county Departments of Water Supply already prevent municipal fragmentation on each island, yet ocean separation means zero inter-island backup. The 2023 Lahaina wildfire showed how power loss and depressurized mains leave hydrants dry and draw toxic benzene/VOCs into surviving pipes—making buried backup power, fire-flow storage, and watershed recharge the top Neighbor Island priorities."
+cortenforge_hook = "Candidate L4 CortenForge model: stress-test West/Central Maui and Kona/Hilo distribution pressure zones, elevated fire-flow storage, and backup power under extreme wind-driven wildfire and drought holdouts."
+source = "https://www.boardofwatersupply.com/"

@@ -1,0 +1,67 @@
+# Tribal Nations / Indian Country (Federal Overlay) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Navajo-Gallup Water Supply Project (33.7 MGD / 37,764 AF/yr) & Hopi HAMP regional hubs.
+# [[case_study]]  real Indian Country federal regional pipelines (Navajo-Gallup, Mni Wiconi) vs.
+#                 water-hauling & isolated arsenic/uranium wells, framing future CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "navajo_gallup_regional_pipeline_hub"
+city = "navajo_shiprock"
+name = "Navajo-Gallup Water Supply Project (USBR / NTUA) — San Juan & Cutter Laterals"
+source_water = "San Juan River (37,764 AF/yr = ~33.7 MGD surface diversion via 300+ miles of regional pipeline)"
+communities_served = 43
+avg_demand_mgd = 24.0
+peak_demand_mgd = 33.7
+design_capacity_mgd = 33.7
+max_capacity_mgd = 33.7
+anchor_project = "navajo_gallup_water_supply"
+source = "https://www.epa.gov/tribaldrinkingwater"
+note = "America's largest Tribal regional drinking-water project ($1.35B–$1.9B Bureau of Reclamation build): over 300 miles of pipeline delivering ~33.7 MGD of treated San Juan River water to 43 Navajo Nation chapters, the Jicarilla Apache Nation, and Gallup, NM (~250,000 future residents) to end decades of water hauling."
+
+[[hub]]
+id = "hopi_hamp_regional_arsenic_hub"
+city = "hopi_polacca"
+name = "Hopi Arsenic Mitigation Project (HAMP) — Regional Clean-Aquifer Wellfield & Transmission System"
+source_water = "Low-arsenic regional Turquoise/N-Aquifer wellfield replacing contaminated mesa village wells"
+communities_served = 6
+avg_demand_mgd = 0.8
+peak_demand_mgd = 1.4
+design_capacity_mgd = 2.0
+max_capacity_mgd = 2.5
+anchor_project = "hopi_arsenic_mitigation_project"
+source = "https://www.epa.gov/tribaldrinkingwater"
+note = "Multi-agency EPA/IHS/BIA regional project ($25M+ core build) piping naturally low-arsenic groundwater across Hopi First and Second Mesa villages to permanently end decades of >10 ppb arsenic SDWIS health violations."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "southwest_tribal_regional_pipelines_vs_hauling"
+title = "Southwest Indian Country (Navajo-Gallup & Hopi HAMP): Unpiped Homes & Arsenic/Uranium Wells vs. Regional Federal Pipelines"
+corridor = "Four Corners / Colorado Plateau (Navajo Nation & Hopi Reservation)"
+cities = ["navajo_shiprock", "navajo_window_rock", "hopi_polacca"]
+standalone_projects = ["navajo_gallup_water_supply", "hopi_arsenic_mitigation_project"]
+study_year = 2025
+standalone_label = "Tens of thousands of Navajo/Hopi households hauling water in truck tanks or drawing high-arsenic/uranium legacy wells ($1.375B–$1.925B federal anchors)"
+standalone_estimate_million_low = 1375.0
+standalone_estimate_million_high = 1925.0
+regional_label = "Complete Navajo-Gallup (33.7 MGD / 43 chapters) + Hopi HAMP regional pipelines paired with permanent IHS/NTUA O&M & last-mile home hookups"
+outcome = "Cutter Lateral operating; San Juan Lateral & full Navajo-Gallup completion extended toward 2029 with IIJA Indian Water Rights Settlement funds"
+why_outcome = "Roughly 30% of Navajo Nation households historically lacked piped indoor water—paying 10x–20x urban rates in time and fuel to haul water—while Hopi mesa villages endured decades of natural arsenic violations. Federal regional pipelines like Navajo-Gallup and HAMP solve raw supply permanently, but must be paired with funded last-mile home plumbing hookups and recurring O&M budgets so remote distribution lines stay reliable."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Navajo-Gallup San Juan Lateral booster pumping + chapter-level storage tanks and Hopi HAMP arsenic-blending schedules under Colorado River Basin drought and remote-desert O&M staffing holdouts."
+source = "https://www.epa.gov/tribaldrinkingwater"
+
+[[case_study]]
+id = "plains_and_northwest_tribal_regional_hubs"
+title = "Northern Plains & Northwest Tribal Systems (Standing Rock, Fort Washakie, Warm Springs & Mni Wiconi): Recurring O&M Gaps vs. Regional Pipelines"
+corridor = "Missouri River Plains (Standing Rock/Mni Wiconi), Wind River (WY) & Columbia Plateau (Warm Springs, OR)"
+cities = ["standing_rock", "fort_washakie", "warm_springs", "pala_north", "mashantucket_pequot"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "748 scattered Tribal CWS facing $4.07B EPA DWINSA need, severe operator turnover & chronic boil-water orders (e.g., Warm Springs aging pipes)"
+regional_label = "Pair Bureau of Reclamation Tribal regional pipelines (Mni Wiconi 13.4–20 MGD, Standing Rock MR&I) with tribal circuit-rider operator cooperatives & funded O&M reserves"
+outcome = "Mni Wiconi (Pine Ridge/Rosebud/Lower Brule) & Standing Rock MR&I proved regional Missouri River pipelines work, yet O&M funding lags capital grants"
+why_outcome = "Unlike states, Indian Country's 748 active Tribal CWS span sovereign nations across 35+ states—meaning 'regionalization' takes two forms: multi-reservation federal pipelines in the Plains/Southwest (Mni Wiconi, Navajo-Gallup, Garrison/MR&I) and inter-tribal circuit-rider operator/engineering cooperatives (ITCA, ANTHC, USET) that keep small, remote plants compliant after federal construction grants end."
+cortenforge_hook = "Candidate L4 CortenForge model: evaluate total 30-year lifecycle cost (capex + recurring O&M + remote operator dispatch) of regional Tribal pipeline trunks vs. standardized modular membrane skids across rural reservations."
+source = "https://www.epa.gov/tribaldrinkingwater"

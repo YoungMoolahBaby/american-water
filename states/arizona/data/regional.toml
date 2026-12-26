@@ -1,0 +1,69 @@
+# Arizona (#44 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Phoenix 390+ MGD multi-plant/AWP hub & Tucson CAP/TARP PFAS regional hub.
+# [[case_study]]  real Arizona Colorado River/CAP cutback resilience, Valley potable reuse &
+#                 Tucson AFFF PFAS corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "phoenix_salt_cap_awp_hub"
+city = "phoenix"
+name = "City of Phoenix — Union Hills (160 MGD), Val Vista (130+ MGD), Deer Valley (100 MGD) & North Gateway AWP"
+source_water = "Salt/Verde Rivers (SRP), Central Arizona Project (Colorado River) & North Gateway Advanced Water Purification"
+communities_served = 4
+avg_demand_mgd = 265.0
+peak_demand_mgd = 385.0
+design_capacity_mgd = 490.0
+max_capacity_mgd = 550.0
+anchor_project = "phoenix_north_gateway_awp"
+source = "https://www.phoenix.gov/waterservices"
+note = "Arizona's largest municipal hub (sharing Val Vista WTP with Mesa plus Union Hills, Deer Valley, 24th St & Lake Pleasant), building the $300M–$350M North Gateway Advanced Water Purification plant to replace Colorado River CAP shortages with local potable reuse."
+
+[[hub]]
+id = "tucson_cap_tarp_hub"
+city = "tucson"
+name = "Tucson Water — Clearwater Renewable Resource Facility & TARP/Northwest PFAS Treatment Grid"
+source_water = "Central Arizona Project (CAP) recharged & recovered via Avra Valley aquifers plus remediated urban wells"
+communities_served = 3
+avg_demand_mgd = 95.0
+peak_demand_mgd = 135.0
+design_capacity_mgd = 180.0
+max_capacity_mgd = 200.0
+anchor_project = "tucson_tarp_northwest_pfas"
+source = "https://www.tucsonaz.gov/Departments/Water"
+note = "Southern Arizona's arid-basin recharge pioneer (~750k residents), pairing large-scale Avra Valley CAP underground banking with $57M–$110M in TARP ion-exchange and Northwest PFAS wellhead treatment to intercept legacy Air Force/airport AFFF plumes."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "phoenix_valley_cap_shortage_and_awp_reuse"
+title = "Phoenix Metro / Valley of the Sun (Phoenix, Mesa, Gilbert, Tempe): Colorado River CAP Cutbacks vs. Regional Potable Reuse"
+corridor = "Maricopa County / Salt River Valley (Phoenix, Mesa, Tempe, Gilbert)"
+cities = ["phoenix", "mesa", "gilbert", "tempe"]
+standalone_projects = ["phoenix_north_gateway_awp"]
+study_year = 2025
+standalone_label = "Wildcat fringe subdivisions relying on depleted unreplenished groundwater & separate city-by-city CAP drought scrambles ($300M–$350M Phoenix AWP anchor)"
+standalone_estimate_million_low = 300.0
+standalone_estimate_million_high = 350.0
+regional_label = "Pair shared Phoenix–Mesa Val Vista & Sub-Regional Operating Group (SROG) wastewater assets into valley-wide Advanced Water Purification (DPR/IPR)"
+outcome = "Phoenix breaking ground on North Gateway AWP; Arizona adopted Direct Potable Reuse (DPR) rules in 2025 to scale valley-wide purified water"
+why_outcome = "Phoenix, Mesa, Tempe, Scottsdale, and Glendale already co-own the massive 91st Avenue regional wastewater plant (SROG) and share facilities like Val Vista WTP. As post-2026 Colorado River CAP cutbacks deepen and Arizona halts groundwater-only sprawl certificates in parts of Maricopa County, converting SROG effluent into regional AWP potable reuse is the fastest drought-proof supply expansion."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize SRP Salt/Verde surface supply, CAP Colorado River Tier 2/3 cuts, and valley-wide AWP/DPR purification capacity (North Gateway + SROG) under +20% desert heatwave peak holdouts."
+source = "https://www.phoenix.gov/waterservices"
+
+[[case_study]]
+id = "tucson_pfas_plume_and_rural_az_arsenic"
+title = "Tucson Basin AFFF PFAS Plume (TARP/Northwest) & Rural Arizona Basins: Unregulated Rural Pumping vs. Regional Remediation"
+corridor = "Pima County (Tucson Basin) & Rural Arizona Groundwater Basins"
+cities = ["tucson"]
+standalone_projects = ["tucson_tarp_northwest_pfas"]
+study_year = 2025
+standalone_label = "Shut down municipal wells piecemeal as legacy Davis-Monthan/Air Guard AFFF PFAS plumes migrate ($57M–$110M Tucson remediation)"
+standalone_estimate_million_low = 57.0
+standalone_estimate_million_high = 110.0
+regional_label = "Operate hydraulic-containment PFAS ion-exchange/GAC barriers (TARP + Northwest) integrated with Avra Valley CAP underground banking"
+outcome = "Tucson Water using state/federal funds to build permanent PFAS hydraulic containment while banking CAP water underground"
+why_outcome = "Tucson proved decades ago that recharging Colorado River CAP water in Avra Valley aquifers and recovering blended groundwater beats high-evaporation surface reservoirs. Protecting that central urban aquifer from migrating AFFF PFAS plumes via permanent ion-exchange containment preserves critical local drought storage when CAP deliveries are curtailed."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Tucson TARP/Northwest PFAS plume capture pumping rates, resin/GAC media life, and Avra Valley CAP recovery under -30% CAP allocation and 4.0 ppt PFOA/PFOS holdouts."
+source = "https://www.tucsonaz.gov/Departments/Water"

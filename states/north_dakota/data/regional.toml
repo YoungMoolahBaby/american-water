@@ -1,0 +1,53 @@
+# North Dakota (#48 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Fargo 45 MGD dual lime/membrane plant & Red River Valley Water Supply Project (RRVWSP).
+# [[case_study]]  real North Dakota Missouri River drought pipeline (RRVWSP) & Western/Rural
+#                 regional water authorities, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "fargo_red_river_rrvwsp_hub"
+city = "fargo"
+name = "City of Fargo — 45 MGD Lime-Softening & Membrane Water Treatment Complex (RRVWSP Anchor)"
+source_water = "Red River of the North & Sheyenne River (backed by planned 165-cfs Missouri River RRVWSP pipeline)"
+communities_served = 5
+avg_demand_mgd = 18.0
+peak_demand_mgd = 34.0
+design_capacity_mgd = 45.0
+max_capacity_mgd = 45.0
+anchor_project = "rrvwsp_fargo_drought_supply"
+source = "https://www.garrisondiversion.org/"
+note = "North Dakota's largest metro water hub serving Fargo, West Fargo, and regional Cass County partners with a 45 MGD combined lime-softening and reverse-osmosis/membrane plant, anchoring the $1.16B–$1.24B Red River Valley Water Supply Project (RRVWSP) Missouri River drought lifeline."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "red_river_valley_drought_pipeline_rrvwsp"
+title = "Red River Valley Water Supply Project (Fargo, West Fargo & Grand Forks): 1930s-Style Drought Collapse vs. 165-cfs Missouri River Backbone"
+corridor = "Central & Eastern North Dakota (Missouri River to Fargo–Moorhead & Grand Forks)"
+cities = ["fargo", "west_fargo", "grand_forks"]
+standalone_projects = ["rrvwsp_fargo_drought_supply"]
+study_year = 2025
+standalone_label = "Leave 35+ eastern ND cities & rural water systems exposed to a repeat 1930s Red/Sheyenne River multi-year zero-flow drought ($1.16B–$1.24B RRVWSP)"
+standalone_estimate_million_low = 1160.0
+standalone_estimate_million_high = 1240.0
+regional_label = "Build the shared 125-mile buried Missouri River-to-Sheyenne/Red River RRVWSP pipeline pooling 35+ municipal & rural water districts"
+outcome = "Garrison Diversion & Lake Agassiz Water Authority actively constructing early RRVWSP pipeline segments with state oil-revenue Resources Trust Fund backing"
+why_outcome = "In the 1930s Dust Bowl, the Red River stopped flowing in Fargo for months; today the same watershed supports nearly half of North Dakota's economy and population. No single city could finance a 125-mile buried drought transmission line from the Missouri River, so 35+ cities and rural water systems pooled into the Lake Agassiz Water Authority with North Dakota's Resources Trust Fund covering ~75% of construction."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize RRVWSP 165-cfs pipeline pump staging, Fargo's 45 MGD lime/RO blend ratio, and Grand Forks regional interconnection under 1930s-severity 5-year Red River drought holdouts."
+source = "https://www.garrisondiversion.org/"
+
+[[case_study]]
+id = "missouri_and_souris_regional_rural_systems"
+title = "Central & Western North Dakota (Bismarck, Minot & NAWS/SWPP): High-TDS Prairie Wells vs. Missouri River Regional Pipelines"
+corridor = "Missouri River (Bismarck), Souris Basin (Minot / NAWS) & Southwest Pipeline Project"
+cities = ["bismarck", "minot"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Small prairie towns & farms relying on brackish, high-sulfate, high-arsenic shallow glacial wells"
+regional_label = "Complete Northwest Area Water Supply (NAWS — Lake Sakakawea to Minot) & Southwest Pipeline Project (SWPP) wholesale networks"
+outcome = "SWPP serves >60,000 rural SW ND residents; NAWS Biota Water Treatment Plant & pipeline advancing to supply Minot and 10+ counties"
+why_outcome = "North Dakota leads the Northern Plains in rural water regionalization: using state Resources Trust Fund oil taxes, the Southwest Pipeline Project and NAWS replace terrible prairie well water with treated Missouri River water across tens of thousands of square miles—eliminating chronic arsenic, nitrate, and sulfate issues."
+cortenforge_hook = "Candidate L4 CortenForge model: benchmark NAWS biota-treatment + regional booster pumping energy costs against standalone small-town RO plants under -35F winter burial and Bakken demand-swing holdouts."
+source = "https://www.garrisondiversion.org/"

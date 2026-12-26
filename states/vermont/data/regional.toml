@@ -1,0 +1,53 @@
+# Vermont (#45 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Bennington municipal PFOA main-extension hub (plus Champlain Water District wholesale model).
+# [[case_study]]  real Vermont Bennington PFOA extensions & Lake Champlain regional wholesale vs.
+#                 tiny rural town systems, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "bennington_pfoa_municipal_hub"
+city = "bennington"
+name = "Town of Bennington — Municipal Surface/Well Hub & Saint-Gobain PFOA Extension Grid"
+source_water = "Bolles Brook surface water & Morgan Spring (expanded to replace PFOA-contaminated private wells)"
+communities_served = 2
+avg_demand_mgd = 2.0
+peak_demand_mgd = 3.2
+design_capacity_mgd = 4.5
+max_capacity_mgd = 5.0
+anchor_project = "bennington_saint_gobain_pfoa_lines"
+source = "https://dec.vermont.gov/"
+note = "Vermont's landmark polluter-pays municipal water extension hub: $40M–$45M in Saint-Gobain-funded municipal water mains connecting >450 rural Bennington homes whose private wells were contaminated by industrial PFOA air deposition."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "bennington_pfoa_extension_vs_rural_poet"
+title = "Bennington Industrial PFOA Plume: Perpetual Private-Well Filters vs. Polluter-Funded Municipal Water Extensions"
+corridor = "Bennington County (Bennington & North Bennington)"
+cities = ["bennington"]
+standalone_projects = ["bennington_saint_gobain_pfoa_lines"]
+study_year = 2025
+standalone_label = "Maintain hundreds of individual household POET carbon tanks indefinitely across rural Bennington ($40M–$45M municipal extension anchor)"
+standalone_estimate_million_low = 40.0
+standalone_estimate_million_high = 45.0
+regional_label = "Extend municipal water trunk mains under Vermont DEC consent decree (paid by responsible polluter) to permanently retire contaminated private wells"
+outcome = "West and East Bennington municipal line extensions completed/operating under landmark Saint-Gobain settlement"
+why_outcome = "When PTFE coating stacks contaminated hundreds of private wells across Bennington with PFOA, Vermont proved that forcing the polluter to fund permanent municipal water main extensions—and tightening Vermont's legal limit to 20 ppt PFAS5—eliminates multi-decade homeowner filter-failure risk."
+cortenforge_hook = "Candidate L4 CortenForge model: benchmark rural New England municipal main extension cost-per-home against 30-year NPV of monitored POET GAC maintenance under Vermont's 20 ppt PFAS5 / EPA 4.0 ppt PFOA holdouts."
+source = "https://dec.vermont.gov/"
+
+[[case_study]]
+id = "champlain_water_district_vs_rural_vermont_towns"
+title = "Champlain Water District (25 MGD Lake Champlain Wholesale) vs. Fragmented Rural Vermont Towns (Barre, Rutland)"
+corridor = "Chittenden County (Burlington/South Burlington) & Central/Southern VT (Barre, Rutland)"
+cities = ["burlington", "south_burlington", "barre", "rutland"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Over 400 tiny Vermont municipal/fire-district systems (<500 people) exposed to extreme flood damage (2023/2024) & PFAS/lead backlogs"
+regional_label = "Replicate Champlain Water District's 12-system Lake Champlain wholesale hub (~10 MGD avg / 25 MGD capacity) & regional circuit-rider operators"
+outcome = "Champlain Water District delivers award-winning regional wholesale across Chittenden County while rural mountain towns recover from 2023–2024 floods"
+why_outcome = "Champlain Water District supplies ~75,000 Chittenden County residents across 12 municipal systems (including South Burlington) from one world-class Lake Champlain filtration plant—proving Vermont's regional wholesale district law works. Outside Chittenden County, mountainous terrain limits physical pipes, making flood-resilient micro-hubs, shared certified operators, and VT DEC DWSRF forgiveness essential for towns like Barre and Rutland."
+cortenforge_hook = "Candidate L4 CortenForge model: evaluate flood-hardened plant elevation + regional emergency interconnects in Barre/Rutland and compare shared-operator district economics against isolated village water boards."
+source = "https://www.champlainwater.gov/"

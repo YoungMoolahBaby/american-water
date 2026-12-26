@@ -1,0 +1,53 @@
+# Oklahoma (#41 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Oklahoma City Draper/Hefner & Dual Atoka 100-mile regional pipeline hub.
+# [[case_study]]  real Oklahoma cross-state pipeline corridors (Atoka/Sardis) & rural water
+#                 district DBP/arsenic consolidation, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "okc_atoka_draper_hefner_hub"
+city = "oklahoma_city"
+name = "Oklahoma City Water Utilities Trust — Draper, Hefner & Dual 100-Mile Atoka Pipeline System"
+source_water = "Lake Atoka / McGee Creek (100-mi SE OK pipelines), Lake Stanley Draper, Lake Hefner & Canton Lake"
+communities_served = 18
+avg_demand_mgd = 105.0
+peak_demand_mgd = 175.0
+design_capacity_mgd = 210.0
+max_capacity_mgd = 250.0
+anchor_project = "okc_second_atoka_pipeline_draper"
+source = "https://www.okc.gov/departments/utilities"
+note = "Central Oklahoma's flagship 210+ MGD wholesale backbone (Hefner 75–100 MGD + Draper/Overholser serving ~644k retail + 17 suburban wholesale partners), adding the $700M–$800M Second 100-Mile Atoka Pipeline to double southeastern raw-water reliability."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "central_oklahoma_second_atoka_and_norman"
+title = "Central Oklahoma Drought Backbone (OKC Second Atoka Pipeline & Norman): Garber-Wellington Arsenic/Chromium vs. Regional Surface Water"
+corridor = "Oklahoma, Cleveland & Canadian Counties (OKC Metro & Norman)"
+cities = ["oklahoma_city", "norman"]
+standalone_projects = ["okc_second_atoka_pipeline_draper"]
+study_year = 2025
+standalone_label = "Suburban cities relying on over-pumped Garber-Wellington wells (natural arsenic/hexavalent chromium) & single 1960s Atoka pipe ($700M–$800M)"
+standalone_estimate_million_low = 700.0
+standalone_estimate_million_high = 800.0
+regional_label = "Pair OKC's Second 100-Mile Atoka Pipeline (~90 MGD raw-water redundancy) with Lake Thunderbird/Norman indirect potable reuse & regional wholesale"
+outcome = "OKC constructing Second Atoka Pipeline under historic Chickasaw/Choctaw water settlement; Norman evaluating reuse + regional surface options"
+why_outcome = "Central Oklahoma receives half the rainfall of southeastern Oklahoma and sits over the Garber-Wellington Aquifer, where heavy suburban pumping mobilizes natural arsenic and chromium-6. OKC's historic 2016 settlement with the Chickasaw and Choctaw Nations unlocked the Second Atoka Pipeline—proving inter-basin regional agreements beat unilateral groundwater depletion."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize OKC's dual Atoka pipeline pumping schedules, Draper/Hefner ozone/GAC upgrades, and Norman Lake Thunderbird potable reuse under multi-year Southern Plains drought holdouts."
+source = "https://www.okc.gov/departments/utilities"
+
+[[case_study]]
+id = "tulsa_ne_ok_and_rural_water_districts"
+title = "Northeast Oklahoma (Tulsa, Broken Arrow, Stillwater) & Rural Water Districts: Chronic DBP Violations vs. Regional Surface Hubs"
+corridor = "Tulsa Metro (Spavinaw/Oologah), Payne County (Stillwater) & Rural Oklahoma"
+cities = ["tulsa", "broken_arrow", "stillwater"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Hundreds of tiny rural Oklahoma towns & rural water districts failing EPA TTHM/HAA5 disinfection-byproduct MCLs on warm shallow lakes"
+regional_label = "Extend regional wholesale water from Tulsa (Spavinaw/Mohawk/A.B. Jewell) & upgrade shared ozone/GAC DBP precursor removal across regional hubs"
+outcome = "Tulsa wholesales across metro suburbs; Oklahoma DEQ using IIJA/OWRB grants to consolidate chronic-DBP small systems"
+why_outcome = "Warm, shallow prairie reservoirs across Oklahoma produce heavy natural organic carbon, causing dozens of small rural water systems to fail EPA's TTHM and HAA5 Stage 2 DBP limits every summer. Small towns cannot operate ozone or GAC precursor barriers on thin rate bases; consolidating rural districts onto major metro hubs (Tulsa, OKC, Broken Arrow) cuts chronic DBP exposure permanently."
+cortenforge_hook = "Candidate L4 CortenForge model: compare regional wholesale distribution tie-ins from Tulsa/OKC against standalone small-town GAC/chloramine DBP retrofits under 95F summer reservoir TOC and TTHM/HAA5 holdouts."
+source = "https://www.okc.gov/departments/utilities"

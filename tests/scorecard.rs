@@ -1905,46 +1905,10 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         "expected verified capital projects summary in site/index.html"
     );
 
-    // Verify Top-36 Priority Triage states (#1 WV..#36 MI) have validated L3.5 regional.toml packs
-    for st in [
-        "west_virginia",
-        "louisiana",
-        "new_jersey",
-        "connecticut",
-        "alaska",
-        "wyoming",
-        "rhode_island",
-        "indiana",
-        "new_hampshire",
-        "wisconsin",
-        "ohio",
-        "florida",
-        "pennsylvania",
-        "new_mexico",
-        "colorado",
-        "new_york",
-        "idaho",
-        "iowa",
-        "virginia",
-        "south_carolina",
-        "district_of_columbia",
-        "washington",
-        "delaware",
-        "oregon",
-        "massachusetts",
-        "california",
-        "alabama",
-        "missouri",
-        "maine",
-        "north_carolina",
-        "georgia",
-        "montana",
-        "mississippi",
-        "illinois",
-        "arkansas",
-        "michigan",
-    ] {
-        let child = ws.children.iter().find(|c| c.profile.id == st).unwrap();
+    // Verify ALL 52 child jurisdictions (+ flagship Minnesota = 53/53 nationwide) have validated L3.5 regional.toml packs
+    assert_eq!(ws.children.len(), 52, "expected 52 child jurisdictions (49 states + DC + PR + Tribal Nations)");
+    for child in &ws.children {
+        let st = child.profile.id.as_str();
         let reg = child
             .extra
             .as_ref()

@@ -1,0 +1,53 @@
+# Nevada (#43 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Southern Nevada Water Authority (SNWA — 900 MGD Lake Mead deep-intake regional hub).
+# [[case_study]]  real Nevada SNWA gold-standard desert reuse/regionalization & Reno/rural
+#                 arsenic corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "snwa_lake_mead_regional_hub"
+city = "las_vegas"
+name = "Southern Nevada Water Authority (SNWA) — Alfred Merritt Smith (600 MGD) & River Mountains (300 MGD) Plants"
+source_water = "Lake Mead / Colorado River (Low Lake Level Pumping Station + Intake No. 3) & return-flow reuse credits"
+communities_served = 7
+avg_demand_mgd = 415.0
+peak_demand_mgd = 610.0
+design_capacity_mgd = 900.0
+max_capacity_mgd = 900.0
+anchor_project = "snwa_horizon_lateral"
+source = "https://www.snwa.com/"
+note = "The world's benchmark arid-city regional water authority: pooling Las Vegas, Henderson, North Las Vegas, and Boulder City onto 900 MGD of Lake Mead treatment backed by the deep Intake No. 3/Low Lake Level Pumping Station and the $2.0B–$2.7B Horizon Lateral reliability loop—recycling ~99% of indoor water back to Lake Mead."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "southern_nevada_snwa_and_horizon_lateral"
+title = "Las Vegas Valley SNWA Regional Grid (Las Vegas, Henderson & North Las Vegas): Global Benchmark in Reuse & Conservation"
+corridor = "Clark County / Las Vegas Valley (Lake Mead Basin)"
+cities = ["las_vegas", "henderson", "north_las_vegas"]
+standalone_projects = ["snwa_horizon_lateral"]
+study_year = 2025
+standalone_label = "Depend on a single southern transmission lateral vulnerable to outage across a 2.3M-person desert metro ($2.0B–$2.7B Horizon Lateral)"
+standalone_estimate_million_low = 2000.0
+standalone_estimate_million_high = 2700.0
+regional_label = "Pair SNWA's unified 7-agency governance, ~99% indoor return-flow recycling & nonfunctional turf ban with the redundant Horizon Lateral loop"
+outcome = "SNWA cut per-capita water use by >55% since 2002 while adding 800k+ residents; Horizon Lateral advancing to harden valley transmission"
+why_outcome = "Before SNWA unified Clark County's 7 competing water/wastewater agencies in 1991, Las Vegas risked running out of Colorado River water within a decade. Unified governance enabled deep Lake Mead Intake No. 3 (operating even below dead-pool elevations), mandatory turf removal, and near-100% indoor wastewater recycling—giving the entire arid West a proven regional playbook."
+cortenforge_hook = "Candidate L4 CortenForge model: stress-test SNWA's Horizon Lateral transmission redundancy and Colorado River Tier 3 shortage allocations against Lake Mead elevation drops toward 1,000 ft and peak 115F summer demand holdouts."
+source = "https://www.snwa.com/"
+
+[[case_study]]
+id = "northern_nevada_tmwa_and_rural_arsenic"
+title = "Northern Nevada (Reno/Sparks TMWA) & Rural Great Basin Towns (Elko): Sierra Snowpack Reuse & Natural Arsenic"
+corridor = "Truckee Meadows (Reno/Sparks) & Great Basin Rural Corridor (Elko)"
+cities = ["reno_tmwa", "elko"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Small rural Great Basin systems & private wells facing severe natural volcanic arsenic (>10 ppb) and limited operator capacity"
+regional_label = "Scale Truckee Meadows Water Authority (TMWA) OneWater Nevada advanced purified recharge & regional shared arsenic-media contracts for rural towns"
+outcome = "TMWA merged Washoe County/South Truckee systems into one regional authority and is pioneering OneWater Nevada A+ indirect potable reuse"
+why_outcome = "Like SNWA in the south, Truckee Meadows Water Authority consolidated Greater Reno–Sparks into one regional public utility capable of financing conjunctive Truckee River filtration, aquifer storage, and OneWater purified recharge. Outside the two metros, rural Nevada towns like Elko and tiny Great Basin systems face ubiquitous volcanic arsenic that requires pooled state SRF grants and shared media-regeneration contracts."
+cortenforge_hook = "Candidate L4 CortenForge model: evaluate TMWA OneWater Nevada advanced-purification recharge vs. Truckee River drought yield and benchmark shared adsorptive-media arsenic O&M across rural Nevada towns."
+source = "https://www.snwa.com/"

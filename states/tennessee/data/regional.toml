@@ -1,0 +1,53 @@
+# Tennessee (#42 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Nashville Metro Water Services (180->240 MGD Omohundro & K.R. Harrington plants).
+# [[case_study]]  real Tennessee Cumberland boom-growth resilience & Memphis Sand Aquifer / rural
+#                 utility district consolidation corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "nashville_cumberland_dual_hub"
+city = "nashville"
+name = "Nashville Metro Water Services — Omohundro (90->150 MGD) & K.R. Harrington (90 MGD) Plants"
+source_water = "Cumberland River (surface water)"
+communities_served = 8
+avg_demand_mgd = 102.0
+peak_demand_mgd = 148.0
+design_capacity_mgd = 180.0
+max_capacity_mgd = 240.0
+anchor_project = "nashville_omohundro_resilience"
+source = "https://www.nashville.gov/departments/water"
+note = "Middle Tennessee's 180 MGD baseline hub (expanding Omohundro from 90 to 150 MGD -> 240 MGD system-wide), investing $39.5M–$77.9M+ in flood/electrical power resilience and transmission mains after the 2010 Cumberland flood exposed single-site outage risks."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "middle_tennessee_cumberland_growth_resilience"
+title = "Middle Tennessee Boom Corridor (Nashville Omohundro & Surrounding Utility Districts): Fragmented Districts vs. Flood-Hardened Regional Hubs"
+corridor = "Davidson, Williamson, Rutherford & Sumner Counties (Middle Tennessee)"
+cities = ["nashville"]
+standalone_projects = ["nashville_omohundro_resilience"]
+study_year = 2025
+standalone_label = "Patchwork of suburban Middle TN utility districts competing over Cumberland/Harpeth/Duck River intakes ($39.5M–$77.9M Nashville anchor)"
+standalone_estimate_million_low = 39.5
+standalone_estimate_million_high = 77.9
+regional_label = "Pair Nashville's 240 MGD flood-hardened Omohundro/Harrington expansion with regional Cumberland wholesale interconnects & water-loss enforcement"
+outcome = "Nashville expanding Omohundro to 150 MGD with hardened power; Tennessee Board of Utility Regulation enforcing >35% water-loss corrective plans"
+why_outcome = "Middle Tennessee's rapid growth stretches smaller suburban utility districts drawing flashier tributaries (Harpeth, Duck, Stones Rivers), while Nashville's twin Cumberland River plants hold massive flow security once hardened against 500-year floods and grid outages. Tennessee's Board of Utility Regulation actively forces chronically leaky or insolvent small utility districts to merge with stronger neighbors."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Nashville's 240 MGD Cumberland hub + regional wholesale interconnects to Williamson/Rutherford districts under 2010-style Cumberland flood and Duck River drought holdouts."
+source = "https://www.nashville.gov/departments/water"
+
+[[case_study]]
+id = "memphis_aquifer_and_east_tn_pfas_corridors"
+title = "West & East Tennessee (Memphis Sand Aquifer, Jackson, Knoxville & Chattanooga): Aquifer Protection & Tennessee River PFAS"
+corridor = "Memphis Sand Aquifer (West TN) & Tennessee River Valley (Knoxville, Chattanooga)"
+cities = ["memphis", "jackson_tn", "knoxville", "chattanooga"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Over-pumping & industrial legacy plumes threatening the pristine Memphis Sand Aquifer + Tennessee River PFAS/DBP exposure in East TN"
+regional_label = "Enforce regional Memphis Sand Aquifer wellhead protection/monitoring (MLGW + DeSoto MS) & pool East TN Tennessee River GAC/IX upgrades"
+outcome = "Memphis Light, Gas & Water (MLGW) expanding aquifer monitoring/clay-breach mapping; Knoxville/Chattanooga preparing 2029 EPA PFAS compliance"
+why_outcome = "Memphis sits atop one of North America's cleanest artesian aquifers (Memphis Sand), providing low-cost, naturally filtered drinking water to 660k+ residents—yet clay-layer breaches near legacy industrial/coal-ash sites and heavy suburban/interstate pumping create long-term contamination risk. Protecting that shared regional aquifer is orders of magnitude cheaper than building a future Mississippi River filtration plant."
+cortenforge_hook = "Candidate L4 CortenForge model: model interstate Memphis Sand Aquifer drawdown/clay-breach contaminant migration (Shelby TN + DeSoto MS) alongside East TN shared river-intake PFAS GAC economics."
+source = "https://www.nashville.gov/departments/water"

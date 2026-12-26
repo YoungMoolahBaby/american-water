@@ -1,0 +1,53 @@
+# Utah (#47 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Salt Lake City / MWD Salt Lake & Sandy & Jordan Valley regional Wasatch Front hubs.
+# [[case_study]]  real Utah Wasatch Front seismic/Great Salt Lake conservation & St. George arid
+#                 growth corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "slc_wasatch_front_regional_hub"
+city = "salt_lake_city"
+name = "Salt Lake City & Metropolitan Water District / Jordan Valley — Little Cottonwood (113 MGD), Jordan Valley (180 MGD) & City Creek Plants"
+source_water = "Wasatch Mountain canyons (Big/Little Cottonwood, Parleys, City Creek) & Deer Creek / Jordanelle Reservoirs"
+communities_served = 15
+avg_demand_mgd = 175.0
+peak_demand_mgd = 315.0
+design_capacity_mgd = 380.0
+max_capacity_mgd = 410.0
+anchor_project = "slc_city_creek_wtp_rebuild"
+source = "https://www.slc.gov/utilities/"
+note = "The Wasatch Front's interconnected mountain-canyon & conservancy-district grid (Jordan Valley 180 MGD + Little Cottonwood 113 MGD + Point of the Mountain 70 MGD + City Creek), anchored by Salt Lake City's $140M seismic rebuild of the City Creek 16-MGD filtration plant."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "wasatch_front_seismic_and_great_salt_lake"
+title = "Wasatch Front Regional Conservancy Grid (Salt Lake City, West Jordan, Granger-Hunter & Provo): Seismic Risk & High Per-Capita Outdoor Use"
+corridor = "Salt Lake & Utah Valleys (Wasatch Front)"
+cities = ["salt_lake_city", "west_jordan", "granger_hunter", "provo"]
+standalone_projects = ["slc_city_creek_wtp_rebuild"]
+study_year = 2025
+standalone_label = "Rely on unreinforced pre-1960 canyon plants across the Wasatch Fault & America's highest lawn-irrigation demand ($140M City Creek seismic rebuild)"
+standalone_estimate_million_low = 140.0
+standalone_estimate_million_high = 140.0
+regional_label = "Pair Jordan Valley Water Conservancy District (180 MGD) & Central Utah Water seismic interconnects with mandatory secondary-water metering & turf buybacks"
+outcome = "Salt Lake City rebuilding City Creek & Parleys plants to modern seismic codes; Utah requiring meters on secondary irrigation lines by 2030"
+why_outcome = "Utah's Wasatch Front already benefits from strong regional wholesale districts (Jordan Valley WCD, Central Utah WCD, Weber Basin WCD), yet faces two massive physical risks: a Wasatch Fault earthquake severing canyon pipelines, and extreme unmetered outdoor lawn irrigation draining inflows to the shrinking Great Salt Lake. Seismic plant hardening plus universal secondary-water metering saves hundreds of millions in avoided new dams."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Wasatch Front seismic pipe-looping (Jordan Valley + MWDSLS + SLC) with secondary-metering outdoor demand cuts under M7.0 Wasatch Fault and Great Salt Lake inflow-floor holdouts."
+source = "https://jvwcd.gov/"
+
+[[case_study]]
+id = "st_george_virgin_river_arid_reuse"
+title = "Southwest Utah Boom Corridor (St. George / Washington County): Single-River Virgin Basin vs. Regional Reuse & Conservation"
+corridor = "Washington County (St. George & Virgin River Basin)"
+cities = ["st_george"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Propose multi-billion-dollar 140-mile Lake Powell Pipeline despite Colorado River Basin structural deficit"
+regional_label = "Expand Washington County Water Conservancy District regional reuse reservoirs (Chief Toquer), strict turf limits & Virgin River efficiency"
+outcome = "Washington County WCD enacting SNWA-style nonfunctional turf bans and expanding regional reuse/storage while Lake Powell Pipeline remains stalled"
+why_outcome = "St. George is one of the fastest-growing metro areas in America, relying almost entirely on the arid Virgin River. With Colorado River allocations shrinking, Washington County's shift toward SNWA-style indoor recycling, new-development grass bans, and local off-stream reuse reservoirs offers a far faster, cheaper regional path than speculative cross-basin mega-pipelines."
+cortenforge_hook = "Candidate L4 CortenForge model: compare Washington County 20-year regional potable/non-potable reuse + turf-removal yield against long-distance trans-basin pipeline NPV under -25% Colorado/Virgin River drought holdouts."
+source = "https://jvwcd.gov/"

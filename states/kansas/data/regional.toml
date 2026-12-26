@@ -1,0 +1,53 @@
+# Kansas (#38 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Wichita 120-MGD Northwest Water Facility replacement & Equus Beds ASR hub.
+# [[case_study]]  real Kansas Equus Beds ASR/Wichita replacement & KC-metro WaterOne (200 MGD)
+#                 corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "wichita_northwest_equus_hub"
+city = "wichita"
+name = "City of Wichita — Northwest Water Facility (120 MGD Replacement Plant) & Equus Beds ASR"
+source_water = "Cheney Reservoir (surface water) & Equus Beds Aquifer Storage and Recovery (ASR)"
+communities_served = 9
+avg_demand_mgd = 58.0
+peak_demand_mgd = 102.0
+design_capacity_mgd = 120.0
+max_capacity_mgd = 120.0
+anchor_project = "wichita_northwest_water_facility"
+source = "https://www.wichita.gov/520/Northwest-Water-Facility"
+note = "South-Central Kansas's regional wholesale backbone (~396k retail + 8 suburban contract cities), replacing an 80-year-old plant with the $500M–$573M 120-MGD Northwest Water Facility backed by Equus Beds ASR drought banking."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "wichita_equus_beds_asr_regional_hub"
+title = "South-Central Kansas (Wichita 120-MGD Northwest Plant): Aging Single-Plant Fragility vs. Regional ASR-Backed Wholesale"
+corridor = "Sedgwick & Harvey Counties (Wichita Metro)"
+cities = ["wichita"]
+standalone_projects = ["wichita_northwest_water_facility"]
+study_year = 2025
+standalone_label = "Suburban Sedgwick County towns pumping salt-plume-threatened local wells while Wichita ran a century-old legacy plant ($500M–$573M replacement)"
+standalone_estimate_million_low = 500.0
+standalone_estimate_million_high = 573.0
+regional_label = "Anchor 9-community regional wholesale supply on Wichita's new 120 MGD Northwest Water Facility + Equus Beds ASR hydraulic salinity barrier"
+outcome = "Wichita Northwest Water Facility nearing completion via EPA WIFIA + KDHE SRF financing, securing 50-year metro supply"
+why_outcome = "Wichita's Equus Beds ASR project recharges treated Little Arkansas River high flows underground to create both a multi-year drought bank and a hydraulic barrier holding back natural/oilfield chloride plumes. Pairing that ASR bank with the new 120 MGD plant gives surrounding Sedgwick County suburbs clean, drought-resilient wholesale water at metro scale."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Cheney Reservoir surface draw, Equus Beds ASR recharge/recovery, and chloride-plume barrier pressures under multi-year Plains drought holdouts."
+source = "https://www.wichita.gov/520/Northwest-Water-Facility"
+
+[[case_study]]
+id = "kc_metro_waterone_and_kansas_river_corridor"
+title = "Northeast Kansas Corridor (WaterOne 200 MGD, KC KS, Topeka & Fort Riley): Regional Wholesale vs. High Plains Nitrate/Ogallala Stress"
+corridor = "Kansas River Valley & Johnson/Wyandotte Metro (WaterOne, KCK, Topeka)"
+cities = ["johnson_county_waterone", "kansas_city_ks", "topeka", "fort_riley"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Small central/western Kansas farm towns facing agricultural nitrate (>10 mg/L), PFAS near bases & Ogallala Aquifer depletion"
+regional_label = "Replicate WaterOne's 200 MGD multi-city Johnson County wholesale model & expand Kansas Public Wholesale Water Supply Districts (PWWSDs)"
+outcome = "WaterOne (200 MGD Hansen plant w/ ozone) serves 17+ Johnson County cities reliably; Kansas PWWSDs consolidate rural districts"
+why_outcome = "Johnson County's WaterOne (200 MGD production drawing Kansas and Missouri rivers with advanced ozone treatment) proves Kansas's public water district model delivers top-tier quality and scale across 17 municipalities. Extending Kansas's Public Wholesale Water Supply District model to nitrate-impacted rural river valleys cuts duplicate small-town RO/ion-exchange capital."
+cortenforge_hook = "Candidate L4 CortenForge model: compare PWWSD regional transmission pipelines from Kansas/Missouri River alluvial hubs against standalone rural nitrate/arsenic treatment plants under 5.0 mg/L health-bar nitrate holdouts."
+source = "https://www.waterone.org/"
