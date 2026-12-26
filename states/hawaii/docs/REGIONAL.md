@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Hawaii paired with real corridor consolidat
 
 **Regional snapshot:** 1 core regional hub(s) covering ~631,389 hub residents with **+60 MGD** combined average-day firm headroom ($309.7M–$1,200M anchor capital, **$491–1,901/person**), paired with **2** priority regionalization corridor case studies ($309.7M–$1,200M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Hawaii paired with real corridor consolidat
 ### Oahu Red Hill Aquifer Crisis (Honolulu & Waipahu/Ewa): Lost 20% Urban Well Capacity vs. New Inland Wells, Reuse & Kalaeloa Desal (2025)
 
 - **Corridor:** Southern Oahu Basal Aquifer Corridor (Halawa, Honolulu & Ewa/Kalaeloa) · **Cities:** Honolulu–Windward–Pearl Harbor (BWS), Waipahu–Ewa–Waianae (Oʻahu)
-- **Standalone path:** Operate Oahu's urban core with three major shafts (~15–20% of metro capacity) offline indefinitely after the 2021 Navy Red Hill fuel spill ($310M–$1.2B) ($309.7M–$1,200M)
+- **Standalone path:** Operate Oahu's urban core with three major shafts (~15–20% of metro capacity) offline indefinitely after the 2021 Navy Red Hill fuel spill ($310M–$1.2B)
 - **Tracked standalone projects in `data/fixes.toml`:** $309.7M–$1,200M
 - **Regional path:** Pair federal P-716 aquifer-remediation treatment + replacement upland wells with Honouliuli recycled-water expansion & Kalaeloa brackish desal (cost not publicly released yet)
 - **Outcome:** Navy defueled Red Hill tanks in 2024; Honolulu BWS holding Halawa Shaft offline while constructing replacement wells & Kalaeloa desal

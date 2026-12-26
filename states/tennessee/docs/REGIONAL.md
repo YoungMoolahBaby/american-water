@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Tennessee paired with real corridor consoli
 
 **Regional snapshot:** 1 core regional hub(s) covering ~789,969 hub residents with **+78 MGD** combined average-day firm headroom ($39.5M–$77.9M anchor capital, **$50–99/person**), paired with **2** priority regionalization corridor case studies ($39.5M–$77.9M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Tennessee paired with real corridor consoli
 ### Middle Tennessee Boom Corridor (Nashville Omohundro & Surrounding Utility Districts): Fragmented Districts vs. Flood-Hardened Regional Hubs (2025)
 
 - **Corridor:** Davidson, Williamson, Rutherford & Sumner Counties (Middle Tennessee) · **Cities:** Nashville
-- **Standalone path:** Patchwork of suburban Middle TN utility districts competing over Cumberland/Harpeth/Duck River intakes ($39.5M–$77.9M Nashville anchor) ($39.5M–$77.9M)
+- **Standalone path:** Patchwork of suburban Middle TN utility districts competing over Cumberland/Harpeth/Duck River intakes ($39.5M–$77.9M Nashville anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $39.5M–$77.9M
 - **Regional path:** Pair Nashville's 240 MGD flood-hardened Omohundro/Harrington expansion with regional Cumberland wholesale interconnects & water-loss enforcement (cost not publicly released yet)
 - **Outcome:** Nashville expanding Omohundro to 150 MGD with hardened power; Tennessee Board of Utility Regulation enforcing >35% water-loss corrective plans

@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Wisconsin paired with real corridor consoli
 
 **Regional snapshot:** 1 core regional hub(s) covering ~626,000 hub residents with **+285 MGD** combined average-day firm headroom ($630M–$650M anchor capital, **$1,006–1,038/person**), paired with **2** priority regionalization corridor case studies ($630M–$650M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Wisconsin paired with real corridor consoli
 ### Southeastern Wisconsin Lake Michigan Backbone: Deep-Aquifer Radium & Core-City LSLR vs. Great Lakes Wholesale Expansion (2025)
 
 - **Corridor:** Milwaukee & Waukesha Counties (Lake Michigan Basin & Straddling County) · **Cities:** Milwaukee
-- **Standalone path:** Inland radium-laden deep sandstone wells + Milwaukee's $630M–$650M core-city LSLR burden borne by shrinking legacy rate base ($630M–$650M)
+- **Standalone path:** Inland radium-laden deep sandstone wells + Milwaukee's $630M–$650M core-city LSLR burden borne by shrinking legacy rate base
 - **Tracked standalone projects in `data/fixes.toml`:** $630M–$650M
 - **Regional path:** Export Milwaukee's 225+ MGD spare Lake Michigan capacity (modeled on Waukesha's 8.2 MGD return-flow pipeline) to stabilize wholesale revenue & retire radium wells (cost not publicly released yet)
 - **Outcome:** Waukesha Lake Michigan pipeline operating since 2023; Milwaukee accelerating LSLR toward 2037 with WI DNR IIJA forgiveness

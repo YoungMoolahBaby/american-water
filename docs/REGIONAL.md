@@ -40,7 +40,7 @@ Twin Cities core river utilities (St. Paul Regional Water Services and Minneapol
 ### Northeast Metro / White Bear Lake: SPRWS Surface-Water Switch vs. Isolated Wells (2014)
 
 - **Corridor:** Northeast Metro (Ramsey, Washington & Anoka Counties) · **Cities:** White Bear Lake, Lino Lakes
-- **Standalone path:** Continue isolated deep groundwater pumping + per-city plants (e.g. Lino Lakes $32.5M–$34M for manganese alone) ($32.5M–$34M)
+- **Standalone path:** Continue isolated deep groundwater pumping + per-city plants (e.g. Lino Lakes $32.5M–$34M for manganese alone)
 - **Tracked standalone projects in `data/fixes.toml`:** $32.5M–$34M
 - **Regional path:** Met Council Phase I Northeast Metro transition to SPRWS / Mississippi River surface water ($155M–$230M)
 - **Outcome:** Multi-city surface-water conversion stalled; individual cities build single-hazard well plants
@@ -51,7 +51,7 @@ Twin Cities core river utilities (St. Paul Regional Water Services and Minneapol
 ### Non-3M-Settlement Metro Suburbs: Joint-Powers Treatment vs. Going It Alone (2026)
 
 - **Corridor:** Outer South, East & Northwest Metro (outside 3M settlement priority grants) · **Cities:** Apple Valley, Brooklyn Park, Stillwater, Burnsville
-- **Standalone path:** Three cities building separate PFAS/RO plants ($190M–$226M combined) under $5M state EC caps ($190M–$226M)
+- **Standalone path:** Three cities building separate PFAS/RO plants ($190M–$226M combined) under $5M state EC caps
 - **Tracked standalone projects in `data/fixes.toml`:** $190M–$226M
 - **Regional path:** Multi-city joint-powers plants (like Burnsville-Savage WTP) or Dutch-style regional utilities (cost not publicly released yet)
 - **Outcome:** Cities pursuing standalone bonding requests (Apple Valley $9.1M of $40M ask; Stillwater $33M ask in SF 1010)

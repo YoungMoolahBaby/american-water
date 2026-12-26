@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Oklahoma paired with real corridor consolid
 
 **Regional snapshot:** 1 core regional hub(s) covering ~644,000 hub residents with **+105 MGD** combined average-day firm headroom ($700M–$800M anchor capital, **$1,087–1,242/person**), paired with **2** priority regionalization corridor case studies ($700M–$800M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Oklahoma paired with real corridor consolid
 ### Central Oklahoma Drought Backbone (OKC Second Atoka Pipeline & Norman): Garber-Wellington Arsenic/Chromium vs. Regional Surface Water (2025)
 
 - **Corridor:** Oklahoma, Cleveland & Canadian Counties (OKC Metro & Norman) · **Cities:** Oklahoma City, Norman
-- **Standalone path:** Suburban cities relying on over-pumped Garber-Wellington wells (natural arsenic/hexavalent chromium) & single 1960s Atoka pipe ($700M–$800M) ($700M–$800M)
+- **Standalone path:** Suburban cities relying on over-pumped Garber-Wellington wells (natural arsenic/hexavalent chromium) & single 1960s Atoka pipe ($700M–$800M)
 - **Tracked standalone projects in `data/fixes.toml`:** $700M–$800M
 - **Regional path:** Pair OKC's Second 100-Mile Atoka Pipeline (~90 MGD raw-water redundancy) with Lake Thunderbird/Norman indirect potable reuse & regional wholesale (cost not publicly released yet)
 - **Outcome:** OKC constructing Second Atoka Pipeline under historic Chickasaw/Choctaw water settlement; Norman evaluating reuse + regional surface options

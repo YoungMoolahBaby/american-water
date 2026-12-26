@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Arkansas paired with real corridor consolid
 
 **Regional snapshot:** 2 core regional hub(s) covering ~484,853 hub residents with **+157 MGD** combined average-day firm headroom ($530M–$770M anchor capital, **$1,093–1,588/person**), paired with **2** priority regionalization corridor case studies ($530M–$770M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Arkansas paired with real corridor consolid
 ### Central Arkansas Water & Beaver Water District: Two National Models for Metro Wholesale & Rural Consolidation (2025)
 
 - **Corridor:** Central Arkansas (Little Rock Metro) & Northwest Arkansas (Fayetteville–Springdale–Bentonville) · **Cities:** Little Rock (Central Arkansas Water), Fayetteville, AR, Springdale
-- **Standalone path:** Four booming NWA cities & 20+ Central AR suburbs building competing smaller plants ($530M–$770M unified expansion anchors) ($530M–$770M)
+- **Standalone path:** Four booming NWA cities & 20+ Central AR suburbs building competing smaller plants ($530M–$770M unified expansion anchors)
 - **Tracked standalone projects in `data/fixes.toml`:** $530M–$770M
 - **Regional path:** Scale CAW's voluntary acquisition of distressed neighboring districts & BWD's 4-city wholesale +80 MGD plant to lock in regional clean-lake supply (cost not publicly released yet)
 - **Outcome:** CAW has absorbed multiple failing small water systems (e.g., Maumelle, Paron-Owensville); BWD building new 80 MGD second plant for NWA

@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Louisiana paired with real corridor consoli
 
 **Regional snapshot:** 2 core regional hub(s) covering ~527,281 hub residents with **+125 MGD** combined average-day firm headroom ($884.5M–$1,037M anchor capital, **$1,677–1,966/person**), paired with **2** priority regionalization corridor case studies ($884.5M–$1,037M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Louisiana paired with real corridor consoli
 ### Greater New Orleans East Bank (SWBNO & East Jefferson): Isolated Parish Systems vs. Interconnected Resilience (2025)
 
 - **Corridor:** Orleans & Jefferson Parishes (Lower Mississippi River) · **Cities:** New Orleans (SWBNO), East Jefferson Parish (Metairie / Kenner)
-- **Standalone path:** Maintain siloed parish plants & power grids (SWBNO $848M–$1B LSLR + 72%+ NRW loss) ($848M–$1,000M)
+- **Standalone path:** Maintain siloed parish plants & power grids (SWBNO $848M–$1B LSLR + 72%+ NRW loss)
 - **Tracked standalone projects in `data/fixes.toml`:** $848M–$1,000M
 - **Regional path:** High-capacity Orleans–Jefferson emergency interconnect, DMA leak recovery & shared saltwater-wedge backup (cost not publicly released yet)
 - **Outcome:** Siloed parish governance persists despite adjacent East Bank Mississippi River intakes
@@ -29,13 +29,13 @@ Core regional drinking-water hubs in Louisiana paired with real corridor consoli
 ### Louisiana Act 497 Consolidation: Fragmented Parish Districts vs. Regional Surface Hubs (2025)
 
 - **Corridor:** Northwest & Florida Parishes (Caddo & Tangipahoa) · **Cities:** Shreveport, Tangipahoa Parish
-- **Standalone path:** Keep 949 independent Louisiana community systems funding separate compliance retrofits ($36.5M)
+- **Standalone path:** Keep 898 independent Louisiana community systems funding separate compliance retrofits ($36.5M)
 - **Tracked standalone projects in `data/fixes.toml`:** $36.5M
 - **Regional path:** Act 497 Water Sector Program consolidation into regional parish authorities with shared compliance engineering (cost not publicly released yet)
-- **Outcome:** Act 497 grants prioritize consolidation, but 949 CWS remain fragmented with acute DBP & GWR violations
-- **Why:** Louisiana's 949 community water systems span hundreds of tiny rural waterworks alongside strained parish districts like Tangipahoa (5 health violations in 2024–2026) and Shreveport (21 health violations since 2020, peaking at 157 ppb TTHM in Oct 2025). Consolidation incentives in the Water Sector Program only work when paired with hydraulic water-age controls so long rural pipes do not worsen disinfection byproducts.
+- **Outcome:** Act 497 grants prioritize consolidation, but 898 CWS remain fragmented with acute DBP & GWR violations
+- **Why:** Louisiana's 898 active community water systems span hundreds of tiny rural waterworks alongside strained parish districts like Tangipahoa (5 health violations in 2024–2026) and Shreveport (21 health violations since 2020, peaking at 157 ppb TTHM in Oct 2025). Consolidation incentives in the Water Sector Program only work when paired with hydraulic water-age controls so long rural pipes do not worsen disinfection byproducts.
 - **Next engineering question (CortenForge):** Candidate L4 CortenForge model: simulate rural consolidation main sizing, booster chloramination, and tank-turnover mixing so connecting smaller parish systems to Shreveport or Baton Rouge hubs reduces TTHMs below 80 ppb instead of raising distribution water age.
-- [source](https://watersector.la.gov/)
+- [source](https://www.doa.la.gov/doa/ocd/)
 
 ## Hub notes and sources
 

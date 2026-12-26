@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Montana paired with real corridor consolida
 
 **Regional snapshot:** 2 core regional hub(s) covering ~170,000 hub residents with **+49.5 MGD** combined average-day firm headroom ($108.7M–$190.7M anchor capital, **$639–1,122/person**), paired with **2** priority regionalization corridor case studies ($108.7M–$190.7M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Montana paired with real corridor consolida
 ### Yellowstone & Gallatin Growth Corridors (Billings & Bozeman): Single-Intake Spill/Wildfire Risk vs. Dual-Plant Regional Hubs (2025)
 
 - **Corridor:** Yellowstone County (Billings/Lockwood) & Gallatin Valley (Bozeman/Belgrade) · **Cities:** Billings, Bozeman
-- **Standalone path:** Rely on one river intake (vulnerable to Yellowstone oil spills/ice jams) & fragmented exempt-well suburban sprawl ($108.7M–$190.7M anchors) ($108.7M–$190.7M)
+- **Standalone path:** Rely on one river intake (vulnerable to Yellowstone oil spills/ice jams) & fragmented exempt-well suburban sprawl ($108.7M–$190.7M anchors)
 - **Tracked standalone projects in `data/fixes.toml`:** $108.7M–$190.7M
 - **Regional path:** Pair Billings' dual-plant/off-stream storage redundancy & Bozeman's scalable membrane hub with regional fringe water-district hookups (cost not publicly released yet)
 - **Outcome:** Billings building West End 18 MGD plant + storage lakes; Bozeman operating Sourdough membrane plant while managing rapid Gallatin growth

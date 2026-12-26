@@ -6,7 +6,7 @@ Core regional drinking-water hubs in New York paired with real corridor consolid
 
 **Regional snapshot:** 1 core regional hub(s) covering ~1,100,000 hub residents with **+295 MGD** combined average-day firm headroom ($177M–$290M anchor capital, **$161–264/person**), paired with **2** priority regionalization corridor case studies ($177M–$290M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in New York paired with real corridor consolid
 ### Long Island Sole-Source Aquifer (Suffolk SCWA vs. Fragmented Nassau & Lower Hudson Districts): Micro-Districts vs. Countywide Scale (2025)
 
 - **Corridor:** Long Island (Suffolk & Nassau Counties) & Lower Hudson (Rockland/Westchester) · **Cities:** Suffolk County (Long Island), Rockland County (Veolia NY)
-- **Standalone path:** 40+ tiny Nassau village/special water districts building separate AOP (1,4-dioxane) & GAC (PFAS) plants ($177M–$290M SCWA scale anchor) ($177M–$290M)
+- **Standalone path:** 40+ tiny Nassau village/special water districts building separate AOP (1,4-dioxane) & GAC (PFAS) plants ($177M–$290M SCWA scale anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $177M–$290M
 - **Regional path:** Replicate SCWA's countywide public-authority model with pooled GAC media contracts, shared AOP engineering & bidirectional wellfield blending (cost not publicly released yet)
 - **Outcome:** SCWA met NY's strict 10 ppt PFOA/PFOS and 1 ppb 1,4-dioxane MCLs ahead of schedule while fragmented Nassau districts sought multi-year deferrals

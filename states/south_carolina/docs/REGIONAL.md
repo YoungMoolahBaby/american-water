@@ -6,7 +6,7 @@ Core regional drinking-water hubs in South Carolina paired with real corridor co
 
 **Regional snapshot:** 2 core regional hub(s) covering ~704,828 hub residents with **+144.4 MGD** combined average-day firm headroom ($405M–$537M anchor capital, **$575–762/person**), paired with **2** priority regionalization corridor case studies ($405M–$537M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in South Carolina paired with real corridor co
 ### SC Lowcountry & Coastal Corridor (Charleston, Beaufort-Jasper & Grand Strand): Coastal Salinity/PFAS vs. Regional River Hubs (2025)
 
 - **Corridor:** Lowcountry & Pee Dee Coast (Charleston, Beaufort, Jasper & Horry Counties) · **Cities:** Charleston, Beaufort / Hilton Head (BJWSA), Myrtle Beach / Grand Strand (GSWSA)
-- **Standalone path:** Small coastal island systems pumping saltwater-intruded Floridan wells & facing high TOC/DBP and industrial PFAS ($130M–$172M Charleston anchor) ($130M–$172M)
+- **Standalone path:** Small coastal island systems pumping saltwater-intruded Floridan wells & facing high TOC/DBP and industrial PFAS ($130M–$172M Charleston anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $130M–$172M
 - **Regional path:** Consolidate coastal towns onto Charleston Hanahan (115.4 MGD), Beaufort-Jasper Savannah River & Grand Strand regional surface hubs with shared PFAS GAC (cost not publicly released yet)
 - **Outcome:** Charleston, Beaufort-Jasper & Grand Strand Water & Sewer Authority already anchor regional coastal wholesale while adding PFAS upgrades
@@ -29,7 +29,7 @@ Core regional drinking-water hubs in South Carolina paired with real corridor co
 ### Upstate & Midlands Corridor (Greenville 165 MGD & Columbia 150 MGD): Distressed Small Rural Towns vs. Regional Wholesale Spines (2025)
 
 - **Corridor:** Upstate Blue Ridge (Greenville) & Midlands (Columbia / Richland-Lexington) · **Cities:** Greenville, Columbia
-- **Standalone path:** Small Piedmont/Midlands textile-mill towns operating failing legacy pipes & high-TTHM/PFAS plants ($275M–$365M Greenville anchor) ($275M–$365M)
+- **Standalone path:** Small Piedmont/Midlands textile-mill towns operating failing legacy pipes & high-TTHM/PFAS plants ($275M–$365M Greenville anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $275M–$365M
 - **Regional path:** Use SC Infrastructure Investment Program (SCIIP) & SRF grants to interconnect distressed small towns onto Greenville (165 MGD) & Columbia (150 MGD) hubs (cost not publicly released yet)
 - **Outcome:** Greenville Water replacing legacy galvanized lines & expanding Adkins main; SC RIA directing ARPA/SCIIP funds to regional consolidations

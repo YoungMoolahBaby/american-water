@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Texas paired with real corridor consolidati
 
 **Regional snapshot:** 1 core regional hub(s) covering ~2,643,729 hub residents with **+165 MGD** combined average-day firm headroom ($900M anchor capital, **$340/person**), paired with **2** priority regionalization corridor case studies ($900M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Texas paired with real corridor consolidati
 ### Texas Triangle Mega-Corridors (San Antonio Vista Ridge, Houston 400-MGD NEWPP & DFW): Aquifer Subsidence vs. Regional Surface & Desal (2025)
 
 - **Corridor:** I-35 Corridor (San Antonio, Austin) & Gulf Coast (Houston / Harris-Galveston) · **Cities:** San Antonio (SAWS), Houston, Austin
-- **Standalone path:** Hundreds of suburban Municipal Utility Districts (MUDs) over-pumping Gulf Coast & Trinity/Edwards aquifers, driving land subsidence ($900M Vista Ridge anchor) ($900M)
+- **Standalone path:** Hundreds of suburban Municipal Utility Districts (MUDs) over-pumping Gulf Coast & Trinity/Edwards aquifers, driving land subsidence ($900M Vista Ridge anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $900M
 - **Regional path:** Pair Houston's 400 MGD Northeast Water Purification Plant (+320 MGD regional subsidence expansion) & SAWS Vista Ridge/ASR/desal across suburban authorities (cost not publicly released yet)
 - **Outcome:** Houston & four Harris/Fort Bend regional water authorities completed the 320-MGD NEWPP expansion (400 MGD total); SAWS Vista Ridge operating

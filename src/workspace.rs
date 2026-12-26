@@ -536,6 +536,26 @@ impl StatePack {
                 .as_ref()
                 .and_then(|ex| ex.fixes.as_ref())
                 .map_or(0.0, |fx| fx.project.iter().map(|p| p.cost_million_high).sum()),
+            regional_hubs_count: self
+                .extra
+                .as_ref()
+                .and_then(|ex| ex.regional.as_ref())
+                .map_or(0, |r| r.hub.len()),
+            regional_corridors_count: self
+                .extra
+                .as_ref()
+                .and_then(|ex| ex.regional.as_ref())
+                .map_or(0, |r| r.case_study.len()),
+            regional_communities_served: self
+                .extra
+                .as_ref()
+                .and_then(|ex| ex.regional.as_ref())
+                .map_or(0, |r| r.hub.iter().map(|h| h.communities_served).sum()),
+            regional_headroom_mgd: self
+                .extra
+                .as_ref()
+                .and_then(|ex| ex.regional.as_ref())
+                .map_or(0.0, |r| r.hub.iter().map(|h| h.avg_headroom_mgd()).sum()),
             has_water_loss: metric_val("water_loss").is_some(),
             has_wastewater_reuse: metric_val("wastewater_reuse").is_some(),
             measured_count: self

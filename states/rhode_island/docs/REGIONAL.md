@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Rhode Island paired with real corridor cons
 
 **Regional snapshot:** 1 core regional hub(s) covering ~333,142 hub residents with **+79 MGD** combined average-day firm headroom ($26.3M anchor capital, **$79/person**), paired with **2** priority regionalization corridor case studies ($26.3M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|

@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Virginia paired with real corridor consolid
 
 **Regional snapshot:** 2 core regional hub(s) covering ~1,355,268 hub residents with **+239 MGD** combined average-day firm headroom ($1,733M anchor capital, **$1,279/person**), paired with **2** priority regionalization corridor case studies ($1,733M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Virginia paired with real corridor consolid
 ### Northern Virginia Potomac/Occoquan Backbone (Fairfax Water & Washington Aqueduct): Dual-Basin Resilience for 2M+ Residents (2025)
 
 - **Corridor:** Northern Virginia (Fairfax, Loudoun, Prince William & Arlington) · **Cities:** Fairfax County / Northern VA (Fairfax Water)
-- **Standalone path:** Single-basin vulnerability or fragmented county plants trying to meet explosive NoVA data-center & suburban demand ($1.7B 10-yr CIP anchor) ($1,700M)
+- **Standalone path:** Single-basin vulnerability or fragmented county plants trying to meet explosive NoVA data-center & suburban demand ($1.7B 10-yr CIP anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $1,700M
 - **Regional path:** Operate dual-source Potomac (225 MGD) + Occoquan (120 MGD) + Washington Aqueduct (31 MGD) wholesale grid with shared quarry drought storage (cost not publicly released yet)
 - **Outcome:** Fairfax Water delivering wholesale resilience across 6+ Northern Virginia jurisdictions while expanding ozone/GAC PFAS & DBP controls
@@ -29,7 +29,7 @@ Core regional drinking-water hubs in Virginia paired with real corridor consolid
 ### Richmond Single-Plant Outage (Jan 2025) & Hampton Roads / Roanoke Interconnects: Isolated Failure vs. Bidirectional Backup (2025)
 
 - **Corridor:** Central Virginia (Richmond Metro), Hampton Roads (Norfolk/Newport News) & Roanoke Valley · **Cities:** Richmond, Norfolk (also supplying Virginia Beach), Newport News (Peninsula), Roanoke (Western VA Water Authority)
-- **Standalone path:** Rely on one aging 132 MGD plant (Richmond) without automatic backup switchgear or bidirectional county transfer valves ($32.8M initial fix) ($32.8M)
+- **Standalone path:** Rely on one aging 132 MGD plant (Richmond) without automatic backup switchgear or bidirectional county transfer valves ($32.8M initial fix)
 - **Tracked standalone projects in `data/fixes.toml`:** $32.8M
 - **Regional path:** Build hardened bidirectional interconnects linking Richmond, Henrico (80 MGD) & Chesterfield while scaling Hampton Roads SWIFT aquifer recharge (cost not publicly released yet)
 - **Outcome:** Virginia Department of Health & regional mayors launching emergency post-outage audits and interconnect upgrades after Jan 2025 boil-water crisis

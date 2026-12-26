@@ -1283,9 +1283,9 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(dir_html.contains("American Water"));
     assert!(dir_html.contains("50 States, DC, PR &amp; Tribal"));
     assert!(dir_html.contains("1 L4 blueprint"));
-    assert!(dir_html.contains("51 L3 metro taps"));
-    assert!(dir_html.contains("Priority Triage: Worst L3 Jurisdictions Next for L4 Engineering Blueprint"));
-    assert!(dir_html.contains("L3 &rarr; L4 next"));
+    assert!(dir_html.contains("51 L3.5 regional hubs"));
+    assert!(dir_html.contains("Priority Triage: Worst L3.5 Jurisdictions Next for L4 Engineering Blueprint"));
+    assert!(dir_html.contains("L3.5 &rarr; L4 next"));
     assert_eq!(
         dir_html.matches("data-us-tile").count(),
         52,
@@ -1904,6 +1904,14 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         index_html.contains("capital projects ($"),
         "expected verified capital projects summary in site/index.html"
     );
+    assert!(
+        index_html.contains("national-regional-snapshot"),
+        "expected National Regionalization Snapshot (L3.5) section in site/index.html"
+    );
+    assert!(
+        index_html.contains("72 hubs"),
+        "expected live 72 regional hubs count in site/index.html"
+    );
 
     // Verify ALL 52 child jurisdictions (+ flagship Minnesota = 53/53 nationwide) have validated L3.5 regional.toml packs
     assert_eq!(ws.children.len(), 52, "expected 52 child jurisdictions (49 states + DC + PR + Tribal Nations)");
@@ -1918,6 +1926,11 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         assert!(!reg.case_study.is_empty(), "{st}: regional.toml needs >=1 case_study");
         let reg_md = repo_root().join("states").join(st).join("docs").join("REGIONAL.md");
         assert!(reg_md.exists(), "{st}: expected synced states/{st}/docs/REGIONAL.md");
+        let reg_md_txt = std::fs::read_to_string(&reg_md).unwrap();
+        assert!(
+            !reg_md_txt.contains(") ($"),
+            "{st}: states/{st}/docs/REGIONAL.md has duplicate dollar parenthetical"
+        );
         let html = std::fs::read_to_string(repo_root().join("site").join(st).join("index.html"))
             .unwrap();
         assert!(

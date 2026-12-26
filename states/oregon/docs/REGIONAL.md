@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Oregon paired with real corridor consolidat
 
 **Regional snapshot:** 1 core regional hub(s) covering ~666,200 hub residents with **+40 MGD** combined average-day firm headroom ($2,460M–$2,560M anchor capital, **$3,693–3,843/person**), paired with **2** priority regionalization corridor case studies ($2,460M–$2,560M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Oregon paired with real corridor consolidat
 ### Portland Metro Dual-Source Shift (Bull Run Filtration vs. Tualatin Valley Willamette Water Supply): Wholesale Exit vs. Regional Resilience (2026)
 
 - **Corridor:** Multnomah, Washington & Clackamas Counties (Portland Metro) · **Cities:** Portland, Tualatin Valley (Beaverton / Aloha)
-- **Standalone path:** Build two parallel multi-billion-dollar seismically hardened treatment grids (Bull Run $2.5B + Willamette $1.6B) as major suburbs leave Portland wholesale ($2,460M–$2,560M)
+- **Standalone path:** Build two parallel multi-billion-dollar seismically hardened treatment grids (Bull Run $2.5B + Willamette $1.6B) as major suburbs leave Portland wholesale
 - **Tracked standalone projects in `data/fixes.toml`:** $2,460M–$2,560M
 - **Regional path:** Pair Bull Run (135->225 MGD) + Willamette Water Supply Program (60->120 MGD) with bidirectional seismic interconnects across all metro partners (cost not publicly released yet)
 - **Outcome:** Tualatin Valley Water District & Hillsboro launching Willamette Water Supply in 2026 as Portland builds Bull Run Filtration under federal deadline

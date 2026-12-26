@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Connecticut paired with real corridor conso
 
 **Regional snapshot:** 2 core regional hub(s) covering ~453,069 hub residents with **+58 MGD** combined average-day firm headroom ($340M–$350M anchor capital, **$750–773/person**), paired with **2** priority regionalization corridor case studies ($340M–$350M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Connecticut paired with real corridor conso
 ### Fairfield County Southwest Regional Pipeline (SWRP): Local Wellhead PFAS Retrofits vs. Regional Surface Backbone (2025)
 
 - **Corridor:** Fairfield County (Bridgeport, Greenwich, Stamford & Darien) · **Cities:** Bridgeport / E. Fairfield (Aquarion), Stamford (Aquarion)
-- **Standalone path:** Retrofit scattered small wellheads with standalone GAC/IX skids ($150M program) ($150M)
+- **Standalone path:** Retrofit scattered small wellheads with standalone GAC/IX skids ($150M program)
 - **Tracked standalone projects in `data/fixes.toml`:** $150M
 - **Regional path:** Expand SWRP surface-reservoir transfers & pool PFAS treatment at regional booster hubs (cost not publicly released yet)
 - **Outcome:** Aquarion pairing SWRP 36-inch transmission reinforcement with targeted wellhead GAC/IX upgrades ahead of 2029 EPA MCLs
@@ -29,7 +29,7 @@ Core regional drinking-water hubs in Connecticut paired with real corridor conso
 ### North-Central CT Groundwater PFAS Corridor: Well-by-Well GAC vs. MDC Hartford Upland Surface Interconnects (2026)
 
 - **Corridor:** Hartford–Tolland–New Haven Interstate Water Corridor · **Cities:** Northern CT (CT Water Co.), Hartford (MDC), New Haven (Regional Water Authority)
-- **Standalone path:** Install standalone GAC trains across CT Water's Northern groundwater wellfields ($190M–$200M) ($190M–$200M)
+- **Standalone path:** Install standalone GAC trains across CT Water's Northern groundwater wellfields ($190M–$200M)
 - **Tracked standalone projects in `data/fixes.toml`:** $190M–$200M
 - **Regional path:** Use Water Utility Coordinating Committee (WUCC) interconnects to wheel surplus MDC upland surface water (~50 MGD avg vs. 86–100 MGD capacity) (cost not publicly released yet)
 - **Outcome:** CT Water proceeding with multi-site GAC compliance plan alongside regional WUCC interconnect evaluations

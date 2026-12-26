@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Delaware paired with real corridor consolid
 
 **Regional snapshot:** 2 core regional hub(s) covering ~208,471 hub residents with **+33 MGD** combined average-day firm headroom ($45M–$54M anchor capital, **$216–259/person**), paired with **2** priority regionalization corridor case studies ($45M–$54M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Delaware paired with real corridor consolid
 ### Northern New Castle County Surface-Water Grid (Wilmington, Veolia Stanton, Artesian & Newark): Drought & PFAS Pooling (2025)
 
 - **Corridor:** Christina/Brandywine Basin (New Castle County) · **Cities:** Veolia Water Delaware (New Castle County), Wilmington, Artesian Water (New Castle County), Newark, DE
-- **Standalone path:** Separate creek intakes & shallow AFFF-impacted wellfields (New Castle Airport corridor) managing PFAS & drought independently ($45M–$54M anchors) ($45M–$54M)
+- **Standalone path:** Separate creek intakes & shallow AFFF-impacted wellfields (New Castle Airport corridor) managing PFAS & drought independently ($45M–$54M anchors)
 - **Tracked standalone projects in `data/fixes.toml`:** $45M–$54M
 - **Regional path:** Operate Delaware's Water Supply Coordinating Council (WSCC) northern interconnect grid pooling Stanton 30 MGD GAC, Hoopes Reservoir & Artesian ASR (cost not publicly released yet)
 - **Outcome:** WSCC interconnects & Stanton 30 MGD GAC plant already active, providing one of the most tightly linked county grids on the East Coast

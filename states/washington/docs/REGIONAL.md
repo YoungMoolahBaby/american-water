@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Washington paired with real corridor consol
 
 **Regional snapshot:** 1 core regional hub(s) covering ~373,047 hub residents with **+47 MGD** combined average-day firm headroom ($210M–$235M anchor capital, **$563–630/person**), paired with **2** priority regionalization corridor case studies ($210M–$235M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Washington paired with real corridor consol
 ### Southwest Washington Aquifer Corridor (Vancouver & Clark PUD): Per-Station PFAS GAC vs. Regional Wellfield Consolidation (2025)
 
 - **Corridor:** Clark County / Lower Columbia Basin (Vancouver & Clark Public Utilities) · **Cities:** Vancouver, WA, Clark County (Clark Public Utilities)
-- **Standalone path:** Retrofit every distributed municipal & PUD groundwater station individually with GAC vessels ($210M–$235M Vancouver program) ($210M–$235M)
+- **Standalone path:** Retrofit every distributed municipal & PUD groundwater station individually with GAC vessels ($210M–$235M Vancouver program)
 - **Tracked standalone projects in `data/fixes.toml`:** $210M–$235M
 - **Regional path:** Coordinate Vancouver and Clark PUD regional PFAS treatment, shared carbon-reactivation contracts & Paradise Point Columbia alluvial supply (cost not publicly released yet)
 - **Outcome:** Vancouver executing multi-station GAC retrofits ahead of 2029 EPA MCL while Clark PUD scales regional Columbia alluvial production

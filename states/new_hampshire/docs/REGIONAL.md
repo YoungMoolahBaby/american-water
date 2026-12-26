@@ -6,7 +6,7 @@ Core regional drinking-water hubs in New Hampshire paired with real corridor con
 
 **Regional snapshot:** 1 core regional hub(s) covering ~33,000 hub residents with **+5.5 MGD** combined average-day firm headroom ($14.3M–$30M anchor capital, **$433–909/person**), paired with **2** priority regionalization corridor case studies ($14.3M–$30M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in New Hampshire paired with real corridor con
 ### Seacoast NH PFAS & Drought Corridor (Portsmouth, Pease & Aquarion): Isolated Coastal Wells vs. Regional Interconnects (2025)
 
 - **Corridor:** Rockingham & Strafford Counties (Seacoast NH) · **Cities:** Portsmouth, Seacoast / Hampton (Aquarion NH)
-- **Standalone path:** Treat isolated coastal bedrock/sand wells separately for PFAS & summer tourist demand ($14.3M–$30.0M Pease anchor) ($14.3M–$30M)
+- **Standalone path:** Treat isolated coastal bedrock/sand wells separately for PFAS & summer tourist demand ($14.3M–$30.0M Pease anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $14.3M–$30M
 - **Regional path:** Interconnect Portsmouth, Dover, Pease & coastal Aquarion systems via NHDES Drinking Water & Groundwater Trust Fund (DWGTF) trunks (cost not publicly released yet)
 - **Outcome:** Portsmouth Pease dual-train PFAS plant operating at non-detect; Portsmouth–Dover Seacoast interconnect advancing with DWGTF grants

@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Kansas paired with real corridor consolidat
 
 **Regional snapshot:** 1 core regional hub(s) covering ~395,699 hub residents with **+62 MGD** combined average-day firm headroom ($500M–$573M anchor capital, **$1,264–1,448/person**), paired with **2** priority regionalization corridor case studies ($500M–$573M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Kansas paired with real corridor consolidat
 ### South-Central Kansas (Wichita 120-MGD Northwest Plant): Aging Single-Plant Fragility vs. Regional ASR-Backed Wholesale (2025)
 
 - **Corridor:** Sedgwick & Harvey Counties (Wichita Metro) · **Cities:** Wichita
-- **Standalone path:** Suburban Sedgwick County towns pumping salt-plume-threatened local wells while Wichita ran a century-old legacy plant ($500M–$573M replacement) ($500M–$573M)
+- **Standalone path:** Suburban Sedgwick County towns pumping salt-plume-threatened local wells while Wichita ran a century-old legacy plant ($500M–$573M replacement)
 - **Tracked standalone projects in `data/fixes.toml`:** $500M–$573M
 - **Regional path:** Anchor 9-community regional wholesale supply on Wichita's new 120 MGD Northwest Water Facility + Equus Beds ASR hydraulic salinity barrier (cost not publicly released yet)
 - **Outcome:** Wichita Northwest Water Facility nearing completion via EPA WIFIA + KDHE SRF financing, securing 50-year metro supply

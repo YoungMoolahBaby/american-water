@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Ohio paired with real corridor consolidatio
 
 **Regional snapshot:** 2 core regional hub(s) covering ~2,618,423 hub residents with **+361 MGD** combined average-day firm headroom ($2,200M–$2,700M anchor capital, **$840–1,031/person**), paired with **2** priority regionalization corridor case studies ($2,200M–$2,700M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Ohio paired with real corridor consolidatio
 ### Northern Ohio Lake Erie Hubs (Cleveland, Toledo, Akron): HAB & Legacy Lead Lines vs. Regional Wholesale Leverage (2025)
 
 - **Corridor:** Lake Erie Basin (Cuyahoga, Lucas & Summit Counties) · **Cities:** Cleveland, Akron, Toledo
-- **Standalone path:** Finance core-city lead line removal ($600M–$700M in Cleveland) & HAB/algal-toxin barriers independently across legacy cities ($600M–$700M)
+- **Standalone path:** Finance core-city lead line removal ($600M–$700M in Cleveland) & HAB/algal-toxin barriers independently across legacy cities
 - **Tracked standalone projects in `data/fixes.toml`:** $600M–$700M
 - **Regional path:** Use Cleveland's 476 MGD regional Lake Erie customer base + Ohio EPA H2Ohio/IIJA forgiveness to co-fund LSLR & shared HAB monitoring (cost not publicly released yet)
 - **Outcome:** Cleveland Water already serves 70+ suburban communities via wholesale/retail agreements while accelerating LSLR under EPA LCRI
@@ -29,7 +29,7 @@ Core regional drinking-water hubs in Ohio paired with real corridor consolidatio
 ### Central Ohio Growth (Columbus Home Road 4th Plant) & Greater Cincinnati (240 MGD Miller GAC Hub) (2026)
 
 - **Corridor:** Central Ohio (Franklin/Delaware) & Southwest Ohio (Hamilton County) · **Cities:** Columbus, Cincinnati
-- **Standalone path:** Fragmented suburban wellfield expansion & standalone small-town PFAS/nitrate compliance across central/SW Ohio ($1.6B–$2.0B Columbus anchor) ($1,600M–$2,000M)
+- **Standalone path:** Fragmented suburban wellfield expansion & standalone small-town PFAS/nitrate compliance across central/SW Ohio ($1.6B–$2.0B Columbus anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $1,600M–$2,000M
 - **Regional path:** Anchor central Ohio growth on Columbus's 48–80 MGD Home Road plant & extend Greater Cincinnati's 240 MGD Miller GAC/UV Ohio River hub (cost not publicly released yet)
 - **Outcome:** Columbus advancing Home Road 4th WTP for 20+ regional contract suburbs; GCWW operating one of the nation's largest GAC plants on the Ohio River

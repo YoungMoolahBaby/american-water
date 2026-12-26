@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Puerto Rico paired with real corridor conso
 
 **Regional snapshot:** 1 core regional hub(s) covering ~1,084,637 hub residents with **+40 MGD** combined average-day firm headroom ($1,400M anchor capital, **$1,291/person**), paired with **2** priority regionalization corridor case studies ($1,400M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Puerto Rico paired with real corridor conso
 ### PRASA Island-Wide Grid (San Juan, Caguas, Ponce, Mayaguez, Aguadilla): 65% Non-Revenue Water Loss & Power Outages vs. DMA Modernization (2025)
 
 - **Corridor:** Island-Wide PRASA Trunk Network (San Juan Metro, North Superaqueduct & South/West Coasts) · **Cities:** San Juan Metro (PRASA Metropolitano), Caguas Norte (PRASA), Ponce (PRASA Ponce Urbano), Mayaguez (PRASA), Aguadilla (PRASA)
-- **Standalone path:** Treat and pump 2.8x required water volume through leaking mains (~65% non-revenue loss per FOMB) with fragile LUMA grid power ($1.4B FAAST anchor) ($1,400M)
+- **Standalone path:** Treat and pump 2.8x required water volume through leaking mains (~65% non-revenue loss per FOMB) with fragile LUMA grid power ($1.4B FAAST anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $1,400M
 - **Regional path:** Pair FEMA FAAST plant/dam dredging (Carraizo/La Plata) with island-wide DMA pressure zoning, AMI metering & microgrid/generator pump resilience (cost not publicly released yet)
 - **Outcome:** PRASA already has single-agency governance (like Israel/Singapore), yet FOMB audits still show ~65% non-revenue water and recurring hurricane/power outages

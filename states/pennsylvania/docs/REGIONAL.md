@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Pennsylvania paired with real corridor cons
 
 **Regional snapshot:** 2 core regional hub(s) covering ~2,120,000 hub residents with **+338 MGD** combined average-day firm headroom ($600M–$650M anchor capital, **$283–307/person**), paired with **2** priority regionalization corridor case studies ($600M–$650M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Pennsylvania paired with real corridor cons
 ### Southeastern PA Corridor (Philadelphia & Suburban Montgomery/Bucks/Chester): Suburban PFAS Micro-Wells vs. River Backbones (2025)
 
 - **Corridor:** Delaware & Schuylkill River Basins (Philadelphia & Collar Counties) · **Cities:** Philadelphia, SE PA Suburbs (Aqua PA Main)
-- **Standalone path:** Treat dozens of contaminated suburban AFFF/industrial PFAS wellfields individually while Philadelphia tackles $500M urban LSLR/main backlog ($500M)
+- **Standalone path:** Treat dozens of contaminated suburban AFFF/industrial PFAS wellfields individually while Philadelphia tackles $500M urban LSLR/main backlog
 - **Tracked standalone projects in `data/fixes.toml`:** $500M
 - **Regional path:** Leverage Philadelphia's 300+ MGD surplus river capacity & Aqua PA's multi-county surface/GAC network for regional PFAS displacement (cost not publicly released yet)
 - **Outcome:** Aqua PA rolling out multi-site PFAS GAC/IX across suburban wells; PWD using EPA WIFIA/PENNVEST funds for LSLR and clearwell/main renewal
@@ -29,7 +29,7 @@ Core regional drinking-water hubs in Pennsylvania paired with real corridor cons
 ### Western PA Three Rivers Corridor (Pittsburgh PWSA, PA American & Erie): Fragmented Borough Systems vs. Regional Public Hub (2025)
 
 - **Corridor:** Allegheny County & Northwest PA (Pittsburgh & Erie) · **Cities:** Pittsburgh (PWSA), Greater Pittsburgh (PA American), Erie
-- **Standalone path:** Dozens of shrinking industrial river-valley municipal water authorities with 30%–50% leaks & aging lead lines ($100M–$150M PWSA anchor) ($100M–$150M)
+- **Standalone path:** Dozens of shrinking industrial river-valley municipal water authorities with 30%–50% leaks & aging lead lines ($100M–$150M PWSA anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $100M–$150M
 - **Regional path:** Consolidate distressed Allegheny-valley systems onto modernized PWSA Aspinwall clearwell/plant & Erie Lake Erie surplus capacity (cost not publicly released yet)
 - **Outcome:** PWSA rebuilding clearwell/pumping and leading national LSLR execution while private acquisitions absorb smaller distressed boroughs

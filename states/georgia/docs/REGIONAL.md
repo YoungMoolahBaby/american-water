@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Georgia paired with real corridor consolida
 
 **Regional snapshot:** 1 core regional hub(s) covering ~1,089,893 hub residents with **+75 MGD** combined average-day firm headroom ($320M anchor capital, **$294/person**), paired with **2** priority regionalization corridor case studies ($320M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Georgia paired with real corridor consolida
 ### Metro Atlanta Chattahoochee/Lake Lanier Basin (Atlanta & Gwinnett County): Tri-State Water Wars & Aging Trunk Mains vs. Regional Redundancy (2025)
 
 - **Corridor:** Metropolitan North Georgia Water Planning District (Fulton, DeKalb, Gwinnett & Cobb) · **Cities:** Atlanta, Gwinnett County (Metro Atlanta)
-- **Standalone path:** Fragmented county distribution grids & century-old unlooped Atlanta transmission mains ($320M Bellwood raw-water reserve anchor) ($320M)
+- **Standalone path:** Fragmented county distribution grids & century-old unlooped Atlanta transmission mains ($320M Bellwood raw-water reserve anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $320M
 - **Regional path:** Pair Atlanta's 2.4-Bgal Bellwood Quarry reserve + Gwinnett's 225 MGD Lake Lanier plants with high-capacity inter-county emergency interconnects & DMA leak control (cost not publicly released yet)
 - **Outcome:** Bellwood Quarry storage operating; May 2024 Atlanta major trunk-main ruptures underscored urgent distribution-looping and interconnect needs

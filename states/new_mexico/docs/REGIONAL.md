@@ -6,7 +6,7 @@ Core regional drinking-water hubs in New Mexico paired with real corridor consol
 
 **Regional snapshot:** 1 core regional hub(s) covering ~560,326 hub residents with **+37 MGD** combined average-day firm headroom ($300M anchor capital, **$535/person**), paired with **2** priority regionalization corridor case studies ($300M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in New Mexico paired with real corridor consol
 ### Middle Rio Grande Corridor (Albuquerque, Rio Rancho & Santa Fe BDD): Aquifer Mining vs. Conjunctive Surface & Reuse (2025)
 
 - **Corridor:** Bernalillo, Sandoval & Santa Fe Counties (Middle Rio Grande) · **Cities:** Albuquerque, Rio Rancho
-- **Standalone path:** Pump deep arsenic-bearing Rio Grande basin groundwater independently as Rio Rancho & fringe suburbs expand ($300M ABCWUA anchor) ($300M)
+- **Standalone path:** Pump deep arsenic-bearing Rio Grande basin groundwater independently as Rio Rancho & fringe suburbs expand ($300M ABCWUA anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $300M
 - **Regional path:** Pair ABCWUA's 92 MGD San Juan-Chama/ASR hub & Santa Fe's 15 MGD joint City-County Buckman Direct Diversion with regional potable/non-potable reuse (cost not publicly released yet)
 - **Outcome:** ABCWUA & Santa Fe BDD proving conjunctive surface+ASR management works; Rio Rancho pursuing direct potable/aquifer recharge

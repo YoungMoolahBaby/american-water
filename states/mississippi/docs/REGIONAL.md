@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Mississippi paired with real corridor conso
 
 **Regional snapshot:** 1 core regional hub(s) covering ~189,673 hub residents with **+28 MGD** combined average-day firm headroom ($600M–$900M anchor capital, **$3,163–4,745/person**), paired with **2** priority regionalization corridor case studies ($600M–$900M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Mississippi paired with real corridor conso
 ### Greater Jackson Metro (JXN Water): Municipal Collapse & Deferred Maintenance vs. Independent Regional Authority (2025)
 
 - **Corridor:** Hinds, Madison & Rankin Counties (Central Mississippi) · **Cities:** Jackson (JXN Water)
-- **Standalone path:** Return rebuilt O.B. Curtis & Fewell plants to under-resourced municipal management without ring-fenced rates or regional governance ($600M–$900M) ($600M–$900M)
+- **Standalone path:** Return rebuilt O.B. Curtis & Fewell plants to under-resourced municipal management without ring-fenced rates or regional governance ($600M–$900M)
 - **Tracked standalone projects in `data/fixes.toml`:** $600M–$900M
 - **Regional path:** Transition federal JXN Water turnaround into a permanent, rate-ring-fenced regional public authority with AMI metering, leak control & metro interconnects (cost not publicly released yet)
 - **Outcome:** JXN Water stabilized pressure, restored chemical dosing, installed AMI meters & ended chronic boil-water notices while long-term governance is debated

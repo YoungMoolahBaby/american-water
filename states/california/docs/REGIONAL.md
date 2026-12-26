@@ -6,7 +6,7 @@ Core regional drinking-water hubs in California paired with real corridor consol
 
 **Regional snapshot:** 2 core regional hub(s) covering ~5,284,503 hub residents with **+1,045 MGD** combined average-day firm headroom ($21,400M–$26,400M anchor capital, **$4,050–4,996/person**), paired with **2** priority regionalization corridor case studies ($21,400M–$26,400M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in California paired with real corridor consol
 ### Southern California Mega-Basin (LA, MWD & San Diego): Volatile Colorado/Delta Imports vs. Regional Potable Reuse (2025)
 
 - **Corridor:** South Coast Hydrologic Region (Los Angeles, Orange & San Diego Counties) · **Cities:** Los Angeles (LADWP), San Diego
-- **Standalone path:** Remain dependent on drought-shrinking Colorado River & Bay-Delta imports with separate local desal/wellhead fixes ($21.4B–$26.4B LA + SD anchors) ($21,400M–$26,400M)
+- **Standalone path:** Remain dependent on drought-shrinking Colorado River & Bay-Delta imports with separate local desal/wellhead fixes ($21.4B–$26.4B LA + SD anchors)
 - **Tracked standalone projects in `data/fixes.toml`:** $21,400M–$26,400M
 - **Regional path:** Pair Pure Water San Diego (83 MGD), Pure Water Southern California (MWD 150 MGD) & Pure Water LA with MWD's regional pipe grid & basin recharge (cost not publicly released yet)
 - **Outcome:** Pure Water San Diego Phase 1 under construction; MWD & LADWP advancing multi-billion-dollar regional potable reuse backbone

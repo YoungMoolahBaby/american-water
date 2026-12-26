@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Arizona paired with real corridor consolida
 
 **Regional snapshot:** 2 core regional hub(s) covering ~2,450,000 hub residents with **+310 MGD** combined average-day firm headroom ($357M–$460M anchor capital, **$146–188/person**), paired with **2** priority regionalization corridor case studies ($357M–$460M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Arizona paired with real corridor consolida
 ### Phoenix Metro / Valley of the Sun (Phoenix, Mesa, Gilbert, Tempe): Colorado River CAP Cutbacks vs. Regional Potable Reuse (2025)
 
 - **Corridor:** Maricopa County / Salt River Valley (Phoenix, Mesa, Tempe, Gilbert) · **Cities:** Phoenix, Mesa, Gilbert, Tempe
-- **Standalone path:** Wildcat fringe subdivisions relying on depleted unreplenished groundwater & separate city-by-city CAP drought scrambles ($300M–$350M Phoenix AWP anchor) ($300M–$350M)
+- **Standalone path:** Wildcat fringe subdivisions relying on depleted unreplenished groundwater & separate city-by-city CAP drought scrambles ($300M–$350M Phoenix AWP anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $300M–$350M
 - **Regional path:** Pair shared Phoenix–Mesa Val Vista & Sub-Regional Operating Group (SROG) wastewater assets into valley-wide Advanced Water Purification (DPR/IPR) (cost not publicly released yet)
 - **Outcome:** Phoenix breaking ground on North Gateway AWP; Arizona adopted Direct Potable Reuse (DPR) rules in 2025 to scale valley-wide purified water
@@ -29,7 +29,7 @@ Core regional drinking-water hubs in Arizona paired with real corridor consolida
 ### Tucson Basin AFFF PFAS Plume (TARP/Northwest) & Rural Arizona Basins: Unregulated Rural Pumping vs. Regional Remediation (2025)
 
 - **Corridor:** Pima County (Tucson Basin) & Rural Arizona Groundwater Basins · **Cities:** Tucson
-- **Standalone path:** Shut down municipal wells piecemeal as legacy Davis-Monthan/Air Guard AFFF PFAS plumes migrate ($57M–$110M Tucson remediation) ($57M–$110M)
+- **Standalone path:** Shut down municipal wells piecemeal as legacy Davis-Monthan/Air Guard AFFF PFAS plumes migrate ($57M–$110M Tucson remediation)
 - **Tracked standalone projects in `data/fixes.toml`:** $57M–$110M
 - **Regional path:** Operate hydraulic-containment PFAS ion-exchange/GAC barriers (TARP + Northwest) integrated with Avra Valley CAP underground banking (cost not publicly released yet)
 - **Outcome:** Tucson Water using state/federal funds to build permanent PFAS hydraulic containment while banking CAP water underground

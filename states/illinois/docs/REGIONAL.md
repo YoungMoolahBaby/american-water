@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Illinois paired with real corridor consolid
 
 **Regional snapshot:** 1 core regional hub(s) covering ~2,721,308 hub residents with **+1,370 MGD** combined average-day firm headroom ($12,000M–$14,000M anchor capital, **$4,410–5,145/person**), paired with **2** priority regionalization corridor case studies ($12,000M–$14,000M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Illinois paired with real corridor consolid
 ### Chicagoland Lake Michigan Backbone & Joliet/Grand Prairie Pipeline: Collapsing Sandstone Aquifers & 400,000 Lead Lines (2025)
 
 - **Corridor:** Cook, Will, DuPage & Kane Counties (Chicago, Joliet & Aurora) · **Cities:** Chicago, Joliet, Aurora, IL
-- **Standalone path:** Will/Kane County cities exhausting radium-laden deep sandstone aquifers by 2030 while Chicago carries a $12B–$14B lead service line bill alone ($12,000M–$14,000M)
+- **Standalone path:** Will/Kane County cities exhausting radium-laden deep sandstone aquifers by 2030 while Chicago carries a $12B–$14B lead service line bill alone
 - **Tracked standalone projects in `data/fixes.toml`:** $12,000M–$14,000M
 - **Regional path:** Export Chicago's >1,000 MGD spare Lake Michigan capacity via Grand Prairie Water Commission (31-mi Joliet pipeline) & pair wholesale revenue with federal LSLR aid (cost not publicly released yet)
 - **Outcome:** Joliet & 5 Will County suburbs formed Grand Prairie Water Commission to pipe Chicago Lake Michigan water by 2030; Chicago facing decades-long LSLR mandate

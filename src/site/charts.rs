@@ -307,7 +307,7 @@ pub(super) fn render_regional_block(
     } else {
         let _ = writeln!(
             out,
-            "<div class=\"section-head\"><h2 class=\"section-h2\">{} Regionalization vs. Standalone Plants (L3.5)</h2><p class=\"card-desc\">Core regional surface-water hubs and real consolidation corridors in {} — bridging L3 tap checks to candidate Goodhart-gated L4 models in CortenForge.</p></div>",
+            "<div class=\"section-head\"><h2 class=\"section-h2\">{} Regionalization vs. Standalone Plants (L3.5)</h2><p class=\"card-desc\">Core regional supply &amp; treatment hubs and real consolidation corridors in {} — bridging L3 tap checks to candidate Goodhart-gated L4 models in CortenForge.</p></div>",
             esc(&profile.name),
             esc(&profile.name),
         );
@@ -343,7 +343,7 @@ pub(super) fn render_regional_block(
         );
         let _ = writeln!(
             out,
-            "<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Core Regional Surface-Water Hubs ({})</h3><p class=\"card-desc\">Major treatment hubs anchoring regional supply and consolidation corridors.</p></div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Hub</th><th class=\"num\">Communities</th><th class=\"num\">Avg / Peak Demand</th><th class=\"num\">Firm / Max Capacity</th><th class=\"num\">Avg Headroom</th><th class=\"num\">Anchor Plant</th></tr></thead><tbody>",
+            "<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Core Regional Supply &amp; Treatment Hubs ({})</h3><p class=\"card-desc\">Major treatment and transmission hubs anchoring regional supply and consolidation corridors.</p></div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Hub</th><th class=\"num\">Communities</th><th class=\"num\">Avg / Peak Demand</th><th class=\"num\">Firm / Max Capacity</th><th class=\"num\">Avg Headroom</th><th class=\"num\">Anchor Plant</th></tr></thead><tbody>",
             esc(&profile.name),
         );
     }
@@ -398,7 +398,16 @@ pub(super) fn render_regional_block(
             cs.study_year,
         );
         let st_est = match (cs.standalone_estimate_million_low, cs.standalone_estimate_million_high) {
-            (Some(lo), Some(hi)) => format!(" · <strong class=\"mono\">{}</strong>", esc(&format_millions(lo, hi))),
+            (Some(lo), Some(hi)) => {
+                let fmt = format_millions(lo, hi);
+                if cs.standalone_label.contains(&fmt)
+                    || (profile.id != "minnesota" && cs.standalone_label.contains('$'))
+                {
+                    String::new()
+                } else {
+                    format!(" · <strong class=\"mono\">{}</strong>", esc(&fmt))
+                }
+            }
             _ => String::new(),
         };
         let tracked = regional

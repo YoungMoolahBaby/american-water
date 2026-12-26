@@ -32,7 +32,7 @@ name = "Louisiana Office of Community Development (Water Sector Program & CWEF)"
 role = "funder"
 owns = "Administers Louisiana's flagship water/sewer grant clearinghouse: the $750M federal ARPA Water Sector Program Phase I, the Act 497 Water Sector Phase II ($70M/yr) and Emergency Fund ($5M/yr), and Community Water Enrichment Fund (CWEF) small-system grants."
 cannot_do = "Annual state grant appropriations ($75M/yr) cover less than 5% of Louisiana's $1,790M/yr 20-year EPA pipe and plant capital need ($35.8B total, $7,774/resident)."
-source = "https://www.doa.la.gov/doa/ocd/water-sector-program/"
+source = "https://www.doa.la.gov/doa/ocd/"
 
 [[body]]
 id = "la_psc"
@@ -161,7 +161,7 @@ annual_million_low = 75.0
 annual_million_high = 75.0
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
 bottleneck = "State legislature appropriated $70M/yr for Phase II grants plus $5M/yr for emergencies across FY 2024–25 and FY 2025–26 — vital for distressed parish systems, but covers only ~4% of Louisiana's $1,790M/yr 20-year pipe and plant need."
-source = "https://www.doa.la.gov/doa/ocd/water-sector-program/"
+source = "https://www.doa.la.gov/doa/ocd/"
 
 [[funding_stream]]
 id = "la_wsp_phase1_arpa"
@@ -175,7 +175,7 @@ total_million_low = 750.0
 total_million_high = 1100.0
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
 bottleneck = "Finite federal ARPA relief ($750M base, >$1.1B with local/state match); once obligated, cannot substitute for permanent annual capital funding."
-source = "https://www.doa.la.gov/doa/ocd/water-sector-program/"
+source = "https://www.doa.la.gov/doa/ocd/"
 
 [[funding_stream]]
 id = "local_utility_rates"

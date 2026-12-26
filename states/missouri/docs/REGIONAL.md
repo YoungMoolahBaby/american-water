@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Missouri paired with real corridor consolid
 
 **Regional snapshot:** 2 core regional hub(s) covering ~1,415,709 hub residents with **+405 MGD** combined average-day firm headroom ($584M–$685M anchor capital, **$413–484/person**), paired with **2** priority regionalization corridor case studies ($584M–$685M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Missouri paired with real corridor consolid
 ### St. Louis City–County Water Divide: 240+ MGD Idle City Capacity & $500M LSLR vs. Integrated Regional Grid (2025)
 
 - **Corridor:** Greater St. Louis (City of St. Louis & St. Louis County) · **Cities:** St. Louis City, St. Louis & St. Charles Counties (Missouri American Water)
-- **Standalone path:** Operate two separate 300+ MGD river networks side-by-side while St. Louis City bears $500M urban lead replacement on 300k residents ($584M–$685M)
+- **Standalone path:** Operate two separate 300+ MGD river networks side-by-side while St. Louis City bears $500M urban lead replacement on 300k residents
 - **Tracked standalone projects in `data/fixes.toml`:** $584M–$685M
 - **Regional path:** Pair wholesale surplus river-plant integration & Missouri DNR IIJA lead principal forgiveness across both sides of the city-county line (cost not publicly released yet)
 - **Outcome:** City and Missouri American executing separate LSLR/main programs with minimal wholesale operational pooling

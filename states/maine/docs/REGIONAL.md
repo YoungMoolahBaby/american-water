@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Maine paired with real corridor consolidati
 
 **Regional snapshot:** 1 core regional hub(s) covering ~135,068 hub residents with **+29 MGD** combined average-day firm headroom ($12M anchor capital, **$89/person**), paired with **2** priority regionalization corridor case studies ($12M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Maine paired with real corridor consolidati
 ### Southern Maine Coastal Corridor (Portland Sebago, Biddeford-Saco & Sanford): Biosolids/AFFF PFAS vs. Regional Surface Water (2025)
 
 - **Corridor:** Cumberland & York Counties (Southern Maine) · **Cities:** Portland, ME, Biddeford & Saco (Maine Water Co.), Sanford
-- **Standalone path:** Small coastal/York County wellfields & private bedrock wells hit by biosolids/AFFF PFAS and natural arsenic ($12M PWD disinfection anchor) ($12M)
+- **Standalone path:** Small coastal/York County wellfields & private bedrock wells hit by biosolids/AFFF PFAS and natural arsenic ($12M PWD disinfection anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $12M
 - **Regional path:** Protect Sebago Lake watershed filtration waiver & expand Southern Maine Regional Water Council interconnects (Portland, Biddeford/Saco, Kennebunk, Sanford) (cost not publicly released yet)
 - **Outcome:** Southern Maine Regional Water Council coordinating cross-utility interconnects; Sanford & rural districts adding PFAS GAC/IX

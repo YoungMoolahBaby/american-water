@@ -107,7 +107,7 @@ Three accounting rules keep this table honest:
 
 **Louisiana Office of Community Development (Water Sector Program & CWEF)** (`la_ocd_wsp`) — Louisiana
   - Owns: Administers Louisiana's flagship water/sewer grant clearinghouse: the $750M federal ARPA Water Sector Program Phase I, the Act 497 Water Sector Phase II ($70M/yr) and Emergency Fund ($5M/yr), and Community Water Enrichment Fund (CWEF) small-system grants.
-  - Limit: Annual state grant appropriations ($75M/yr) cover less than 5% of Louisiana's $1,790M/yr 20-year EPA pipe and plant capital need ($35.8B total, $7,774/resident). [source](https://www.doa.la.gov/doa/ocd/water-sector-program/)
+  - Limit: Annual state grant appropriations ($75M/yr) cover less than 5% of Louisiana's $1,790M/yr 20-year EPA pipe and plant capital need ($35.8B total, $7,774/resident). [source](https://www.doa.la.gov/doa/ocd/)
 
 **Louisiana Public Service Commission (LPSC)** (`la_psc`) — Louisiana
   - Owns: Regulates rates and service standards for private investor-owned water utilities (including Baton Rouge Water Company, serving ~597k residents).
@@ -155,11 +155,11 @@ Three accounting rules keep this table honest:
 
 **Louisiana Water Sector Program Phase II & Emergency Fund (Act 497)** (`la_wsp_phase2_grants`)
   - pipes & plants · grant / settlement · recurring / yr · $75M/yr
-  - Bottleneck: State legislature appropriated $70M/yr for Phase II grants plus $5M/yr for emergencies across FY 2024–25 and FY 2025–26 — vital for distressed parish systems, but covers only ~4% of Louisiana's $1,790M/yr 20-year pipe and plant need. [source](https://www.doa.la.gov/doa/ocd/water-sector-program/)
+  - Bottleneck: State legislature appropriated $70M/yr for Phase II grants plus $5M/yr for emergencies across FY 2024–25 and FY 2025–26 — vital for distressed parish systems, but covers only ~4% of Louisiana's $1,790M/yr 20-year pipe and plant need. [source](https://www.doa.la.gov/doa/ocd/)
 
 **Louisiana Water Sector Program Phase I (Federal ARPA + Match)** (`la_wsp_phase1_arpa`)
   - pipes & plants · grant / settlement · one-time / finite pot · $750M–$1,100M total (Federal ARPA obligation window (2021–2026))
-  - Bottleneck: Finite federal ARPA relief ($750M base, >$1.1B with local/state match); once obligated, cannot substitute for permanent annual capital funding. [source](https://www.doa.la.gov/doa/ocd/water-sector-program/)
+  - Bottleneck: Finite federal ARPA relief ($750M base, >$1.1B with local/state match); once obligated, cannot substitute for permanent annual capital funding. [source](https://www.doa.la.gov/doa/ocd/)
 
 **Louisiana Local Utility Water Rates & Revenue Bonds** (`local_utility_rates`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)

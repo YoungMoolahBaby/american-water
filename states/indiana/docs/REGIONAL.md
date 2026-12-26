@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Indiana paired with real corridor consolida
 
 **Regional snapshot:** 1 core regional hub(s) covering ~880,345 hub residents with **+95 MGD** combined average-day firm headroom ($490M–$500M anchor capital, **$557–568/person**), paired with **2** priority regionalization corridor case studies ($490M–$500M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Indiana paired with real corridor consolida
 ### Central Indiana Regional Water Supply & Indianapolis LSLR: Ring-Suburb Aquifer Stress vs. Integrated Surface Expansion (2025)
 
 - **Corridor:** Marion, Hamilton, Hendricks & Boone Counties (Central Indiana) · **Cities:** Indianapolis (Citizens Water)
-- **Standalone path:** Pace Indianapolis 55k–75k lead line replacement ($490M–$500M) separately from booming ring-suburb industrial/residential water quests ($490M–$500M)
+- **Standalone path:** Pace Indianapolis 55k–75k lead line replacement ($490M–$500M) separately from booming ring-suburb industrial/residential water quests
 - **Tracked standalone projects in `data/fixes.toml`:** $490M–$500M
 - **Regional path:** Coordinate Citizens Reservoir + White River North (34 -> 59 MGD) regional capacity with Indiana Finance Authority pooled LSLR financing (cost not publicly released yet)
 - **Outcome:** Citizens expanding White River North WTP and Citizens Reservoir while executing multi-year Marion County LSLR

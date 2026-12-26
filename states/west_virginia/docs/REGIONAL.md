@@ -6,7 +6,7 @@ Core regional drinking-water hubs in West Virginia paired with real corridor con
 
 **Regional snapshot:** 1 core regional hub(s) covering ~209,283 hub residents with **+22 MGD** combined average-day firm headroom ($221M–$260M anchor capital, **$1,056–1,242/person**), paired with **2** priority regionalization corridor case studies ($237.8M–$281M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -28,7 +28,7 @@ Core regional drinking-water hubs in West Virginia paired with real corridor con
 ### Mid-Ohio Valley PFAS Corridor (Parkersburg & Wheeling): Individual Wellhead GAC vs. Regional Pooling (2026)
 
 - **Corridor:** Mid-Ohio Valley (Wood & Ohio Counties) · **Cities:** Parkersburg, Wheeling
-- **Standalone path:** Parkersburg standalone post-filter GAC plant ($16.8M–$21.0M) + separate rural PSD PFAS retrofits ($16.8M–$21M)
+- **Standalone path:** Parkersburg standalone post-filter GAC plant ($16.8M–$21.0M) + separate rural PSD PFAS retrofits
 - **Tracked standalone projects in `data/fixes.toml`:** $16.8M–$21M
 - **Regional path:** Shared Mid-Ohio Valley PFAS GAC treatment, media regeneration & bulk interconnection (cost not publicly released yet)
 - **Outcome:** Parkersburg moving ahead with standalone GAC design on WVDEP DWSRF priority list ahead of 2029 EPA MCL

@@ -235,7 +235,7 @@ fn render_us_tile_map(rows: &[StateDirectoryRow], triage: &[ComputedTriage]) -> 
     out.push_str(
         r#"        </svg>
       </div>
-      <div class="us-map-foot small muted">Gold dot marks the flagship <strong>L4 Blueprint Apex</strong> (Minnesota). All 51 other tracked U.S. jurisdictions (49 states + D.C. &amp; Puerto Rico) are at <strong>L3 Metro Taps</strong>.</div>
+      <div class="us-map-foot small muted">Gold dot marks the flagship <strong>L4 Blueprint Apex</strong> (Minnesota). All 51 other tracked U.S. jurisdictions (49 states + D.C. &amp; Puerto Rico) plus Tribal Nations are at <strong>L3.5 Metro Taps &amp; Regional Hubs</strong>.</div>
     </div>
 "#,
     );
@@ -410,7 +410,7 @@ fn render_public_data_blind_spots(
         </div>
         <div class="pillar-box">
           <div class="pillar-title">Wastewater Reuse &amp; Drought Supply</div>
-          <p class="small" style="margin:0.25rem 0 0"><strong>{reuse_unmeas}/{total_j} unmeasured federally.</strong> No federal agency publishes uniform state-by-state potable/non-potable reuse shares or weather-proof supply percentages (only {reuse_meas}/{total_j} carries an official state reuse inventory so far).</p>
+          <p class="small" style="margin:0.25rem 0 0"><strong>{reuse_unmeas}/{total_j} unmeasured federally.</strong> No federal agency publishes uniform state-by-state potable/non-potable reuse shares or weather-proof supply percentages (only {reuse_meas}/{total_j} carry an official state reuse inventory so far).</p>
         </div>
         <div class="pillar-box">
           <div class="pillar-title">Private-Well Water Quality</div>
@@ -546,6 +546,16 @@ pub fn build_national_directory_with_cities(
     let total_projects: usize = all_rows.iter().map(|r| r.projects_count).sum();
     let total_proj_low_bn: f64 = all_rows.iter().map(|r| r.projects_capex_low_m).sum::<f64>() / 1000.0;
     let total_proj_high_bn: f64 = all_rows.iter().map(|r| r.projects_capex_high_m).sum::<f64>() / 1000.0;
+    let total_j_all = all_rows.len();
+    let total_regional_j: usize = all_rows
+        .iter()
+        .filter(|r| r.regional_hubs_count > 0 && r.regional_corridors_count > 0)
+        .count();
+    let total_hubs: usize = all_rows.iter().map(|r| r.regional_hubs_count).sum();
+    let total_corridors: usize = all_rows.iter().map(|r| r.regional_corridors_count).sum();
+    let total_hub_comm: u32 = all_rows.iter().map(|r| r.regional_communities_served).sum();
+    let total_headroom_mgd: f64 = all_rows.iter().map(|r| r.regional_headroom_mgd).sum();
+    let all_l35_done = total_j_all > 0 && total_regional_j == total_j_all;
     let total_pop: u64 = triage.iter().filter_map(|t| t.population).sum();
     let total_hb_pop: u64 = triage.iter().map(|t| t.health_vio_pop).sum();
     let total_hb_cws: u32 = triage.iter().map(|t| t.health_vio_cws).sum();
@@ -582,7 +592,14 @@ pub fn build_national_directory_with_cities(
         .filter(|&i| rows[i].tier == queue_target_tier)
         .take(6)
         .collect();
-    let (queue_heading, queue_desc, queue_badge_cls, queue_badge_txt) = if all_l1_done {
+    let (queue_heading, queue_desc, queue_badge_cls, queue_badge_txt) = if all_l1_done && all_l35_done {
+        (
+            "Priority Triage: Worst L3.5 Jurisdictions Next for L4 Engineering Blueprint",
+            "All 50 U.S. states, D.C., Puerto Rico, and Tribal Nations have graduated through L3.5 Metro Taps & Regional Hubs — these highest-severity jurisdictions are next in queue for Goodhart-gated L4 CortenForge engineering blueprints, ranked across 6 uniform federal risk pillars.",
+            "tier-3",
+            "L3.5 &rarr; L4 next",
+        )
+    } else if all_l1_done {
         (
             "Priority Triage: Worst L3 Jurisdictions Next for L4 Engineering Blueprint",
             "All 50 U.S. states, D.C., and Puerto Rico have graduated from L1 Federal Baseline to L3 Metro Taps or L4 Blueprint — these highest-severity L3 jurisdictions are next in queue for Goodhart-gated L4 engineering blueprints, ranked across 6 uniform federal risk pillars.",
@@ -647,15 +664,17 @@ pub fn build_national_directory_with_cities(
       <div class="meta-pills mono">
         <span>{n_total} jurisdictions + Tribal overlay</span>
         <span>{n_l4} L4 blueprint</span>
-        <span>{n_l3} L3 metro taps</span>
+        <span>{n_l3} L3.5 regional hubs</span>
         <span>{total_cities} utilities</span>
+        <span>{total_hubs} hubs &middot; {total_corridors} corridors (+{} MGD)</span>
         <span>{total_projects} capital projects (${total_proj_low_bn:.0}B&ndash;${total_proj_high_bn:.0}B)</span>
       </div>
     </div>
   </header>
 
   <main class="container main-content" id="national-directory">
-"#
+"#,
+        esc(&number(total_headroom_mgd.round())),
     );
     if let Some(apex) = rows.iter().find(|r| r.tier == PyramidTier::L4Blueprint) {
         let _ = write!(
@@ -820,7 +839,7 @@ pub fn build_national_directory_with_cities(
     let l1_disabled = if n_l1 == 0 { " disabled" } else { "" };
     let l3_meta = if all_l1_done && n_l2 == 0 {
         format!(
-            "{n_l3} {l3_word} ({n_total}/{n_total} at L3+ ✓) · {total_cities} utilities · {total_projects} verified capital projects (${total_proj_low_bn:.0}B&ndash;${total_proj_high_bn:.0}B)"
+            "{n_l3} {l3_word} ({total_regional_j}/{total_j_all} at L3.5+ ✓) · {total_cities} utilities · {total_hubs} regional hubs · {total_corridors} corridors · {total_projects} capital projects (${total_proj_low_bn:.0}B&ndash;${total_proj_high_bn:.0}B)"
         )
     } else {
         format!("{n_l3} {l3_word} · utility tap verdicts + auto-matched fix plans")
@@ -843,8 +862,8 @@ pub fn build_national_directory_with_cities(
           <span class="pyr-meta mono">{n_l4} {l4_word} · 10-yr capacity balance + CortenForge physics</span>
         </button>
         <button type="button" class="pyr-band pyr-l3" data-dir-tier="3">
-          <span class="pyr-code mono">L3 · METROS</span>
-          <strong>City CCR Tap Checks &amp; State Policy Seams</strong>
+          <span class="pyr-code mono">L3.5 · REGIONAL</span>
+          <strong>City CCR Tap Checks, Regional Hubs &amp; Consolidation Corridors</strong>
           <span class="pyr-meta mono">{l3_meta}</span>
         </button>
         <button type="button" class="pyr-band pyr-l2" data-dir-tier="2"{l2_disabled}>
@@ -1009,6 +1028,70 @@ pub fn build_national_directory_with_cities(
     <p class="empty-msg" id="dir-empty" hidden>No states match that filter.</p>
 "#,
     );
+    if total_hubs > 0 {
+        let mut by_headroom: Vec<&StateDirectoryRow> = all_rows
+            .iter()
+            .filter(|r| r.regional_headroom_mgd > 0.0)
+            .collect();
+        by_headroom.sort_by(|a, b| {
+            b.regional_headroom_mgd
+                .partial_cmp(&a.regional_headroom_mgd)
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then_with(|| a.name.cmp(&b.name))
+        });
+        let top_hubs_html: String = by_headroom
+            .iter()
+            .take(6)
+            .map(|r| {
+                format!(
+                    "<a class=\"tribal-stat-pill mono\" href=\"{}\"><strong>{}</strong> +{} MGD ({} hubs · {} corridors)</a>",
+                    esc(&r.href),
+                    esc(&r.short_name),
+                    esc(&number(r.regional_headroom_mgd.round())),
+                    r.regional_hubs_count,
+                    r.regional_corridors_count,
+                )
+            })
+            .collect();
+        let _ = write!(
+            html,
+            r#"    <section class="card" id="national-regional-snapshot" aria-label="National Regionalization Snapshot">
+      <div class="card-head">
+        <div>
+          <h2 class="section-h2" style="margin:0">National Regionalization &amp; Consolidation Backbone (L3.5 &mdash; {total_regional_j}/{total_j_all} Jurisdictions)</h2>
+          <p class="card-desc">Every tracked state, territory, and Tribal overlay now maps core regional supply hubs and real standalone-vs.-regional engineering corridors—bridging L3 city tap checks to Goodhart-gated L4 CortenForge models.</p>
+        </div>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:0.85rem">
+        <article class="kpi-card">
+          <div class="kpi-label">Core regional hubs</div>
+          <div class="kpi-big mono">{total_hubs}</div>
+          <div class="kpi-foot">Across {total_regional_j}/{total_j_all} jurisdictions · serving {}+ wholesale &amp; retail communities</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Combined firm headroom</div>
+          <div class="kpi-big mono txt-pass">+{} MGD</div>
+          <div class="kpi-foot">Spare average-day capacity across major surface, Great Lakes &amp; regional aquifer hubs</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">L4 modeling corridors</div>
+          <div class="kpi-big mono">{total_corridors}</div>
+          <div class="kpi-foot">Verified standalone-vs.-regional case studies ready for CortenForge physical models</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Tracked capital anchors</div>
+          <div class="kpi-big mono">${total_proj_low_bn:.0}B&ndash;${total_proj_high_bn:.0}B</div>
+          <div class="kpi-foot">{total_projects} verified real-world treatment, pipeline &amp; lead-line replacement projects</div>
+        </article>
+      </div>
+      <div class="small muted" style="margin-bottom:0.4rem"><strong>Largest spare-capacity regional hubs (click any jurisdiction to inspect its L3.5 hub table &amp; corridors):</strong></div>
+      <div class="tribal-spotlight-stats">{top_hubs_html}</div>
+    </section>
+"#,
+            esc(&number(total_hub_comm as f64)),
+            esc(&number(total_headroom_mgd.round())),
+        );
+    }
     html.push_str(&render_national_cities_section(cities));
     html.push_str(&render_public_data_blind_spots(
         all_rows,

@@ -6,7 +6,7 @@ Core regional drinking-water hubs in North Dakota paired with real corridor cons
 
 **Regional snapshot:** 1 core regional hub(s) covering ~120,762 hub residents with **+27 MGD** combined average-day firm headroom ($1,160M–$1,240M anchor capital, **$9,606–10,268/person**), paired with **2** priority regionalization corridor case studies ($1,160M–$1,240M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in North Dakota paired with real corridor cons
 ### Red River Valley Water Supply Project (Fargo, West Fargo & Grand Forks): 1930s-Style Drought Collapse vs. 165-cfs Missouri River Backbone (2025)
 
 - **Corridor:** Central & Eastern North Dakota (Missouri River to Fargo–Moorhead & Grand Forks) · **Cities:** Fargo, West Fargo, Grand Forks
-- **Standalone path:** Leave 35+ eastern ND cities & rural water systems exposed to a repeat 1930s Red/Sheyenne River multi-year zero-flow drought ($1.16B–$1.24B RRVWSP) ($1,160M–$1,240M)
+- **Standalone path:** Leave 35+ eastern ND cities & rural water systems exposed to a repeat 1930s Red/Sheyenne River multi-year zero-flow drought ($1.16B–$1.24B RRVWSP)
 - **Tracked standalone projects in `data/fixes.toml`:** $1,160M–$1,240M
 - **Regional path:** Build the shared 125-mile buried Missouri River-to-Sheyenne/Red River RRVWSP pipeline pooling 35+ municipal & rural water districts (cost not publicly released yet)
 - **Outcome:** Garrison Diversion & Lake Agassiz Water Authority actively constructing early RRVWSP pipeline segments with state oil-revenue Resources Trust Fund backing

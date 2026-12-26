@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Utah paired with real corridor consolidatio
 
 **Regional snapshot:** 1 core regional hub(s) covering ~383,612 hub residents with **+205 MGD** combined average-day firm headroom ($140M anchor capital, **$365/person**), paired with **2** priority regionalization corridor case studies ($140M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Utah paired with real corridor consolidatio
 ### Wasatch Front Regional Conservancy Grid (Salt Lake City, West Jordan, Granger-Hunter & Provo): Seismic Risk & High Per-Capita Outdoor Use (2025)
 
 - **Corridor:** Salt Lake & Utah Valleys (Wasatch Front) · **Cities:** Salt Lake City, West Jordan, West Valley City (Granger-Hunter ID), Provo
-- **Standalone path:** Rely on unreinforced pre-1960 canyon plants across the Wasatch Fault & America's highest lawn-irrigation demand ($140M City Creek seismic rebuild) ($140M)
+- **Standalone path:** Rely on unreinforced pre-1960 canyon plants across the Wasatch Fault & America's highest lawn-irrigation demand ($140M City Creek seismic rebuild)
 - **Tracked standalone projects in `data/fixes.toml`:** $140M
 - **Regional path:** Pair Jordan Valley Water Conservancy District (180 MGD) & Central Utah Water seismic interconnects with mandatory secondary-water metering & turf buybacks (cost not publicly released yet)
 - **Outcome:** Salt Lake City rebuilding City Creek & Parleys plants to modern seismic codes; Utah requiring meters on secondary irrigation lines by 2030

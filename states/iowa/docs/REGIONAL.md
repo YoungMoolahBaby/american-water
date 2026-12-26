@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Iowa paired with real corridor consolidatio
 
 **Regional snapshot:** 1 core regional hub(s) covering ~246,055 hub residents with **+55 MGD** combined average-day firm headroom ($25M anchor capital, **$102/person**), paired with **2** priority regionalization corridor case studies ($25M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Iowa paired with real corridor consolidatio
 ### Central Iowa Water Works (CIWW): Suburban Well-Drilling & Nitrate Battles vs. 12-Member Regional Wholesale Production (2025)
 
 - **Corridor:** Des Moines Metro (Polk, Dallas & Warren Counties) · **Cities:** Des Moines
-- **Standalone path:** Core city bearing Raccoon/Des Moines River agricultural nitrate removal ($25M expansion) alone while suburbs build redundant plants ($25M)
+- **Standalone path:** Core city bearing Raccoon/Des Moines River agricultural nitrate removal ($25M expansion) alone while suburbs build redundant plants
 - **Tracked standalone projects in `data/fixes.toml`:** $25M
 - **Regional path:** Pool all 12 metro agencies under CIWW to share Fleur Drive (75 MGD), McMullen (25 MGD) & Saylorville UF/RO (10->20 MGD) capital & blending (cost not publicly released yet)
 - **Outcome:** CIWW formally launched in 2024–2025, unifying regional wholesale production and governance across Des Moines and 11 suburban partners

@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Nebraska paired with real corridor consolid
 
 **Regional snapshot:** 1 core regional hub(s) covering ~296,000 hub residents with **+82 MGD** combined average-day firm headroom ($1,300M–$1,400M anchor capital, **$4,392–4,730/person**), paired with **2** priority regionalization corridor case studies ($1,300M–$1,400M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Nebraska paired with real corridor consolid
 ### Eastern Nebraska I-80 Corridor (Lincoln Water 2.0 & Omaha MUD 3-Plant Triangle): Single-Basin Flood/Drought Risk vs. Dual-River Redundancy (2025)
 
 - **Corridor:** Lancaster, Douglas & Sarpy Counties (Lincoln–Omaha I-80 Corridor) · **Cities:** Lincoln, Omaha (M.U.D.)
-- **Standalone path:** Leave Lincoln dependent on one Platte River wellfield corridor vulnerable to extreme floods/droughts ($1.3B–$1.4B Water 2.0 build) ($1,300M–$1,400M)
+- **Standalone path:** Leave Lincoln dependent on one Platte River wellfield corridor vulnerable to extreme floods/droughts ($1.3B–$1.4B Water 2.0 build)
 - **Tracked standalone projects in `data/fixes.toml`:** $1,300M–$1,400M
 - **Regional path:** Pair Lincoln's Water 2.0 Missouri River supply with Omaha MUD's 3-plant triangle (Florence Missouri + Platte West 100 MGD + Platte South 60 MGD) & regional interconnects (cost not publicly released yet)
 - **Outcome:** Omaha MUD operates a resilient 3-plant Missouri+Platte grid (~660k residents); Lincoln advancing Water 2.0 Missouri River intake & pipeline

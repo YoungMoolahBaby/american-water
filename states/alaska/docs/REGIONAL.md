@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Alaska paired with real corridor consolidat
 
 **Regional snapshot:** 1 core regional hub(s) covering ~78,324 hub residents with **+4.7 MGD** combined average-day firm headroom ($41.4M anchor capital, **$529/person**), paired with **2** priority regionalization corridor case studies ($41.4M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|

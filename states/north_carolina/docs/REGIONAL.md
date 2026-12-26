@@ -6,7 +6,7 @@ Core regional drinking-water hubs in North Carolina paired with real corridor co
 
 **Regional snapshot:** 2 core regional hub(s) covering ~546,029 hub residents with **+53.5 MGD** combined average-day firm headroom ($493.1M anchor capital, **$903/person**), paired with **2** priority regionalization corridor case studies ($493.1M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in North Carolina paired with real corridor co
 ### Haw & Cape Fear River PFAS/1,4-Dioxane Corridor (Greensboro, Fayetteville & Lower Cape Fear): Plant-by-Plant vs. Basin Source Control (2025)
 
 - **Corridor:** Haw River & Cape Fear River Basin (Triad to Wilmington) · **Cities:** Greensboro, Fayetteville (PWC — Cape Fear River)
-- **Standalone path:** Force every downstream city along 200 miles of river to build $150M–$340M GAC/IX plants ($493.1M combined Greensboro + Fayetteville) ($493.1M)
+- **Standalone path:** Force every downstream city along 200 miles of river to build $150M–$340M GAC/IX plants ($493.1M combined Greensboro + Fayetteville)
 - **Tracked standalone projects in `data/fixes.toml`:** $493.1M
 - **Regional path:** Pair upstream industrial pretreatment/PFAS discharge bans + regional GAC media reactivation & Piedmont Triad Regional Water Authority blending (cost not publicly released yet)
 - **Outcome:** Greensboro ($338M), Fayetteville ($155M) & CFPUA Wilmington all forced into massive downstream GAC/IX capital programs

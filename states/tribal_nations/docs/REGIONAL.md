@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Tribal Nations (Indian Country) paired with
 
 **Regional snapshot:** 2 core regional hub(s) covering ~19,123 hub residents with **+10.9 MGD** combined average-day firm headroom ($1,375M–$1,925M anchor capital, **$71,903–100,664/person**), paired with **2** priority regionalization corridor case studies ($1,375M–$1,925M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Tribal Nations (Indian Country) paired with
 ### Southwest Indian Country (Navajo-Gallup & Hopi HAMP): Unpiped Homes & Arsenic/Uranium Wells vs. Regional Federal Pipelines (2025)
 
 - **Corridor:** Four Corners / Colorado Plateau (Navajo Nation & Hopi Reservation) · **Cities:** Navajo Nation — Shiprock / Farmington Rural (NTUA), Navajo Nation — Window Rock / Fort Defiance (NTUA), Hopi Tribe — Polacca (AZ)
-- **Standalone path:** Tens of thousands of Navajo/Hopi households hauling water in truck tanks or drawing high-arsenic/uranium legacy wells ($1.375B–$1.925B federal anchors) ($1,375M–$1,925M)
+- **Standalone path:** Tens of thousands of Navajo/Hopi households hauling water in truck tanks or drawing high-arsenic/uranium legacy wells ($1.375B–$1.925B federal anchors)
 - **Tracked standalone projects in `data/fixes.toml`:** $1,375M–$1,925M
 - **Regional path:** Complete Navajo-Gallup (33.7 MGD / 43 chapters) + Hopi HAMP regional pipelines paired with permanent IHS/NTUA O&M & last-mile home hookups (cost not publicly released yet)
 - **Outcome:** Cutter Lateral operating; San Juan Lateral & full Navajo-Gallup completion extended toward 2029 with IIJA Indian Water Rights Settlement funds

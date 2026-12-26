@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Maryland paired with real corridor consolid
 
 **Regional snapshot:** 2 core regional hub(s) covering ~3,500,000 hub residents with **+413 MGD** combined average-day firm headroom ($522.1M–$565.7M anchor capital, **$149–162/person**), paired with **1** priority regionalization corridor case studies ($522.1M–$565.7M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Maryland paired with real corridor consolid
 ### Central Maryland Twin Regional Grids (Baltimore City/County & WSSC): Governance Reform & Legacy Main Modernization (2025)
 
 - **Corridor:** Baltimore–Washington I-95 Corridor (Baltimore, Howard, Anne Arundel, Harford, Montgomery & PG) · **Cities:** Baltimore, Suburban DC (WSSC Water), Howard County (Columbia / Ellicott City), Anne Arundel County (Glen Burnie / Broadneck), Harford County (Bel Air / Abingdon)
-- **Standalone path:** Operate Baltimore City/County water under a 1972 municipal contract with aging 100-year mains & separate county wells ($522M–$565.7M anchors) ($522.1M–$565.7M)
+- **Standalone path:** Operate Baltimore City/County water under a 1972 municipal contract with aging 100-year mains & separate county wells ($522M–$565.7M anchors)
 - **Tracked standalone projects in `data/fixes.toml`:** $522.1M–$565.7M
 - **Regional path:** Pair WSSC's proven bi-county authority governance with Baltimore City–County regional water-authority reforms & Patuxent/Susquehanna drought interconnects (cost not publicly released yet)
 - **Outcome:** Maryland Task Force studied a Baltimore Regional Water Governance Authority; WSSC & Baltimore advancing reservoir-cover & LSLR rebuilds

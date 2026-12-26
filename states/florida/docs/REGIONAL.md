@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Florida paired with real corridor consolida
 
 **Regional snapshot:** 2 core regional hub(s) covering ~3,111,346 hub residents with **+154 MGD** combined average-day firm headroom ($437M–$495M anchor capital, **$140–159/person**), paired with **2** priority regionalization corridor case studies ($437M–$495M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Florida paired with real corridor consolida
 ### Tampa Bay Regional Surface/Desal Grid vs. Central Florida Floridan Aquifer Over-Pumping (2025)
 
 - **Corridor:** Tampa Bay Tri-County & I-4 Central Florida Corridor (Tampa, Orlando) · **Cities:** Tampa, Orlando (OUC)
-- **Standalone path:** Individual county wellfields competing over depleted Floridan Aquifer springs & wetlands ($181M–$239M Tampa expansion anchor) ($181M–$239M)
+- **Standalone path:** Individual county wellfields competing over depleted Floridan Aquifer springs & wetlands ($181M–$239M Tampa expansion anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $181M–$239M
 - **Regional path:** Pool regional alternative water supplies (surface reservoir + brackish/seawater desal + reclaimed water) under unified wholesale governance (cost not publicly released yet)
 - **Outcome:** Tampa Bay Water broke ground on its +12.5 MGD surface plant expansion; Central Florida Water Initiative (CFWI) coordinating regional caps
@@ -29,7 +29,7 @@ Core regional drinking-water hubs in Florida paired with real corridor consolida
 ### South & Northeast Florida Coastal Aquifers (Miami-Dade, Palm Beach, Jacksonville): Shallow Wells vs. Regional RO & Reuse (2025)
 
 - **Corridor:** Atlantic Coastal Corridor (Miami-Dade, Palm Beach & Duval Counties) · **Cities:** Miami-Dade (MDWASA), Palm Beach County, Jacksonville (JEA Major Grid)
-- **Standalone path:** Standalone municipal lime-softening plants drawing vulnerable shallow Biscayne/surficial wells ($256M Hialeah/Preston anchor) ($256M)
+- **Standalone path:** Standalone municipal lime-softening plants drawing vulnerable shallow Biscayne/surficial wells ($256M Hialeah/Preston anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $256M
 - **Regional path:** Regionalize brackish Upper Floridan RO, membrane softening & indirect potable reuse while hardening coastal grids against sea-level rise (cost not publicly released yet)
 - **Outcome:** Miami-Dade WASD upgrading Hialeah/Preston + brackish RO; Florida already leads the nation at ~58% wastewater reuse

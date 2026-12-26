@@ -6,7 +6,7 @@ Core regional drinking-water hubs in District of Columbia paired with real corri
 
 **Regional snapshot:** 1 core regional hub(s) covering ~632,323 hub residents with **+185 MGD** combined average-day firm headroom ($1,500M–$1,800M anchor capital, **$2,372–2,847/person**), paired with **1** priority regionalization corridor case studies ($1,500M–$1,800M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in District of Columbia paired with real corri
 ### National Capital Region (DC Water & USACE Washington Aqueduct): Single-River Vulnerability & 42,000+ Lead Service Lines (2025)
 
 - **Corridor:** District of Columbia & Potomac River Basin (DC, Arlington, Falls Church) · **Cities:** Washington, D.C. (DC Water), Joint Base Anacostia–Bolling, Washington Navy Yard (NSF)
-- **Standalone path:** Finance 42,000+ Lead Free DC replacements ($1.5B–$1.8B) via local rates while relying solely on run-of-river Potomac intake ($1,500M–$1,800M)
+- **Standalone path:** Finance 42,000+ Lead Free DC replacements ($1.5B–$1.8B) via local rates while relying solely on run-of-river Potomac intake
 - **Tracked standalone projects in `data/fixes.toml`:** $1,500M–$1,800M
 - **Regional path:** Pair federal/IIJA-backed Lead Free DC block-by-block removal with Travilah Quarry regional drought storage & WSSC/Fairfax emergency interconnects (cost not publicly released yet)
 - **Outcome:** DC Water accelerating block-by-block Lead Free DC replacements while USACE/ICPRB evaluate off-stream quarry backup storage

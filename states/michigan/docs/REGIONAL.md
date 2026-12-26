@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Michigan paired with real corridor consolid
 
 **Regional snapshot:** 1 core regional hub(s) covering ~639,000 hub residents with **+1,260 MGD** combined average-day firm headroom ($450M–$800M anchor capital, **$704–1,252/person**), paired with **2** priority regionalization corridor case studies ($537M–$900M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Michigan paired with real corridor consolid
 ### Southeast Michigan GLWA Grid (Detroit & Flint): Lesson of the Flint Switch & Full Lead Line Elimination (2025)
 
 - **Corridor:** Wayne, Oakland, Macomb & Genesee Counties (Detroit–Flint GLWA Corridor) · **Cities:** Detroit, Flint
-- **Standalone path:** Exit stable regional Great Lakes water for untreated local river sources (Flint 2014 disaster) or delay core-city LSLR ($537M–$900M Detroit + Flint) ($537M–$900M)
+- **Standalone path:** Exit stable regional Great Lakes water for untreated local river sources (Flint 2014 disaster) or delay core-city LSLR ($537M–$900M Detroit + Flint)
 - **Tracked standalone projects in `data/fixes.toml`:** $537M–$900M
 - **Regional path:** Anchor Flint & 126+ SE Michigan communities on GLWA's 1,720 MGD Great Lakes wholesale hub + Michigan's nation-leading 100% LSLR mandate (cost not publicly released yet)
 - **Outcome:** Flint returned to GLWA and replaced >10,000 lead/galvanized lines via FAST Start; Detroit accelerating 80,000-line replacement under MI 2041 rule

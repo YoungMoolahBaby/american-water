@@ -6,7 +6,7 @@ Core regional drinking-water hubs in South Dakota paired with real corridor cons
 
 **Regional snapshot:** 1 core regional hub(s) covering ~216,462 hub residents with **+13 MGD** combined average-day firm headroom ($152M anchor capital, **$702/person**), paired with **2** priority regionalization corridor case studies ($152M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in South Dakota paired with real corridor cons
 ### Lewis & Clark Regional Water System (Sioux Falls, Brookings & 20 Tri-State Members): Drought-Prone Shallow Wells vs. Missouri River Wholesale (2025)
 
 - **Corridor:** Big Sioux Basin & Tri-State Corridor (Southeast SD, NW Iowa & SW Minnesota) · **Cities:** Sioux Falls, Brookings
-- **Standalone path:** Twenty Plains cities & rural systems fighting over shallow Big Sioux alluvial aquifers prone to drought & agricultural nitrate ($152M L&C expansion) ($152M)
+- **Standalone path:** Twenty Plains cities & rural systems fighting over shallow Big Sioux alluvial aquifers prone to drought & agricultural nitrate ($152M L&C expansion)
 - **Tracked standalone projects in `data/fixes.toml`:** $152M
 - **Regional path:** Complete Lewis & Clark Phase 3 expansion (45->60 MGD) linking Sioux Falls, Madison, Tea, Sheldon, Worthington & 15+ rural systems to Missouri River supply (cost not publicly released yet)
 - **Outcome:** All 20 Lewis & Clark member communities connected as of 2024–2025; Phase 3 IIJA expansion scaling firm delivery to 45–60 MGD

@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Kentucky paired with real corridor consolid
 
 **Regional snapshot:** 2 core regional hub(s) covering ~1,476,039 hub residents with **+204 MGD** combined average-day firm headroom ($131M–$181M anchor capital, **$89–123/person**), paired with **2** priority regionalization corridor case studies ($131M–$181M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Kentucky paired with real corridor consolid
 ### Kentucky Golden Triangle (Louisville 300 MGD, Northern KY & Lexington): Regional River Wholesale vs. Ohio River PFAS & Lead (2025)
 
 - **Corridor:** Louisville–Lexington–Northern Kentucky Golden Triangle · **Cities:** Louisville (Louisville Water Co.), Lexington (Kentucky American Water), Northern Kentucky (Covington / Newport — NKWD), Georgetown, KY, Elizabethtown (Hardin County WD #2)
-- **Standalone path:** Separate municipal/county utilities along the Ohio & Kentucky rivers adding standalone PFAS barriers ($131M–$181M Louisville + Lexington anchors) ($131M–$181M)
+- **Standalone path:** Separate municipal/county utilities along the Ohio & Kentucky rivers adding standalone PFAS barriers ($131M–$181M Louisville + Lexington anchors)
 - **Tracked standalone projects in `data/fixes.toml`:** $131M–$181M
 - **Regional path:** Scale Louisville Water's riverbank-filtration + regional wholesale reach (Bullitt/Oldham/Shelby/Hardin) & Northern KY Water District's GAC/UV model (cost not publicly released yet)
 - **Outcome:** Louisville Water & Northern KY Water District already anchor regional wholesale and eliminated nearly all utility-side lead lines

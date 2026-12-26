@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Colorado paired with real corridor consolid
 
 **Regional snapshot:** 1 core regional hub(s) covering ~1,287,000 hub residents with **+370 MGD** combined average-day firm headroom ($685M–$700M anchor capital, **$532–544/person**), paired with **2** priority regionalization corridor case studies ($685M–$700M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Colorado paired with real corridor consolid
 ### Denver–Aurora–South Metro WISE Partnership: Mining Nonrenewable Denver Basin Aquifers vs. Shared Renewable Reuse (2025)
 
 - **Corridor:** Denver Metro, Aurora & Douglas County (South Metro) · **Cities:** Denver, Aurora
-- **Standalone path:** Suburban South Metro districts pumping nonrenewable Denver Basin fossil groundwater while core cities shoulder standalone LSLR ($685M–$700M) ($685M–$700M)
+- **Standalone path:** Suburban South Metro districts pumping nonrenewable Denver Basin fossil groundwater while core cities shoulder standalone LSLR ($685M–$700M)
 - **Tracked standalone projects in `data/fixes.toml`:** $685M–$700M
 - **Regional path:** Expand WISE (Denver Water + Aurora Prairie Waters purified reuse + 11 South Metro authorities) to replace fossil aquifer pumping with renewable surface/reuse water (cost not publicly released yet)
 - **Outcome:** WISE operating as Colorado's flagship multi-agency regional supply partnership; Denver accelerating 100% lead line removal + pitcher distribution

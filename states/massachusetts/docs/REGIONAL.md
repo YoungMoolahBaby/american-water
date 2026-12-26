@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Massachusetts paired with real corridor con
 
 **Regional snapshot:** 1 core regional hub(s) covering ~675,647 hub residents with **+75 MGD** combined average-day firm headroom ($2,100M anchor capital, **$3,108/person**), paired with **2** priority regionalization corridor case studies ($2,102M–$2,109M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Massachusetts paired with real corridor con
 ### Greater Boston MWRA Backbone vs. Suburban PFAS-Contaminated Towns (Cambridge, South Shore & MetroWest) (2025)
 
 - **Corridor:** Greater Boston, MetroWest & South Shore (MWRA Service & Expansion Area) · **Cities:** Boston (BWSC / MWRA), Cambridge
-- **Standalone path:** PFAS-impacted suburban towns spending tens of millions on standalone wellhead GAC plants while MWRA sits on ~100 MGD spare capacity ($2.1B tunnel anchor) ($2,102M–$2,109M)
+- **Standalone path:** PFAS-impacted suburban towns spending tens of millions on standalone wellhead GAC plants while MWRA sits on ~100 MGD spare capacity ($2.1B tunnel anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $2,102M–$2,109M
 - **Regional path:** Pair MWRA's $2.1B Metropolitan Water Tunnel redundancy with streamlined MWRA regional expansion to PFAS-stressed MetroWest & South Shore towns (cost not publicly released yet)
 - **Outcome:** Cambridge used its MWRA interconnect as a zero-PFAS lifeline while rebuilding GAC; MWRA advancing expansion studies for 11+ neighboring towns

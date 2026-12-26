@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Idaho paired with real corridor consolidati
 
 **Regional snapshot:** 1 core regional hub(s) covering ~264,978 hub residents with **+67 MGD** combined average-day firm headroom ($272M anchor capital, **$1,027/person**), paired with **2** priority regionalization corridor case studies ($272M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Idaho paired with real corridor consolidati
 ### Treasure Valley High-Growth Corridor (Boise, Meridian, Nampa, Caldwell): Municipal Aquifer Competition vs. Conjunctive Surface & Reuse (2025)
 
 - **Corridor:** Ada & Canyon Counties (Treasure Valley) · **Cities:** Boise (Veolia Water Idaho), Meridian, Nampa, Caldwell
-- **Standalone path:** Separate municipal wellfields drilling deeper into arsenic/uranium-bearing Treasure Valley zones as population booms ($272M Boise WIFIA anchor) ($272M)
+- **Standalone path:** Separate municipal wellfields drilling deeper into arsenic/uranium-bearing Treasure Valley zones as population booms ($272M Boise WIFIA anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $272M
 - **Regional path:** Coordinate Boise River surface-water expansion (Marden/Columbia), purified industrial/potable reuse & Treasure Valley aquifer recharge (cost not publicly released yet)
 - **Outcome:** Boise expanding Columbia membrane plant & WIFIA modernization; Meridian, Nampa & Caldwell still operating separate municipal groundwater systems

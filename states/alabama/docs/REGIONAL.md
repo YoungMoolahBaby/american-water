@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Alabama paired with real corridor consolida
 
 **Regional snapshot:** 2 core regional hub(s) covering ~932,322 hub residents with **+133 MGD** combined average-day firm headroom ($98.9M–$179.6M anchor capital, **$106–193/person**), paired with **2** priority regionalization corridor case studies ($98.9M–$179.6M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Core regional drinking-water hubs in Alabama paired with real corridor consolida
 ### Central Alabama & Gulf Coast (Birmingham, Mobile & Montgomery): Aging Mains & Rural Black Belt Systems vs. Regional Hubs (2025)
 
 - **Corridor:** Jefferson/Shelby Metro, Black Belt & Mobile Bay Corridor · **Cities:** Birmingham (Central Alabama Water), Mobile (MAWSS), Montgomery
-- **Standalone path:** High water-loss small rural/Black Belt municipal systems running under-maintained wells & legacy mains ($98.9M–$179.6M metro anchors) ($98.9M–$179.6M)
+- **Standalone path:** High water-loss small rural/Black Belt municipal systems running under-maintained wells & legacy mains ($98.9M–$179.6M metro anchors)
 - **Tracked standalone projects in `data/fixes.toml`:** $98.9M–$179.6M
 - **Regional path:** Extend regional wholesale water from Birmingham, Montgomery & MAWSS while targeting ADEM DWSRF principal forgiveness to high-loss mains (cost not publicly released yet)
 - **Outcome:** Birmingham upgrading Lake Purdy/plants and MAWSS modernizing Stickney while small rural Alabama systems still face 30%–50% leakage

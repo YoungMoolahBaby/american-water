@@ -881,7 +881,11 @@ pub fn regional_report_for(
         );
     }
 
-    out.push_str("## Core regional surface-water hubs\n\n");
+    if profile.id == "minnesota" {
+        out.push_str("## Core regional surface-water hubs\n\n");
+    } else {
+        out.push_str("## Core regional supply & treatment hubs\n\n");
+    }
     out.push_str("| Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |\n");
     out.push_str("|---|---|---|---|---|---|\n");
     for h in &regional.hub {
@@ -922,7 +926,16 @@ pub fn regional_report_for(
             .collect();
         let _ = writeln!(out, "- **Corridor:** {} · **Cities:** {}", cs.corridor, city_names.join(", "));
         let standalone_est = match (cs.standalone_estimate_million_low, cs.standalone_estimate_million_high) {
-            (Some(lo), Some(hi)) => format!(" ({})", format_millions(lo, hi)),
+            (Some(lo), Some(hi)) => {
+                let fmt = format_millions(lo, hi);
+                if cs.standalone_label.contains(&fmt)
+                    || (profile.id != "minnesota" && cs.standalone_label.contains('$'))
+                {
+                    String::new()
+                } else {
+                    format!(" ({fmt})")
+                }
+            }
             _ => String::new(),
         };
         let _ = writeln!(out, "- **Standalone path:** {}{standalone_est}", cs.standalone_label);

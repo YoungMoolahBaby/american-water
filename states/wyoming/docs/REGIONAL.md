@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Wyoming paired with real corridor consolida
 
 **Regional snapshot:** 1 core regional hub(s) covering ~64,165 hub residents with **+21 MGD** combined average-day firm headroom ($20M–$100M anchor capital, **$312–1,558/person**), paired with **2** priority regionalization corridor case studies ($20M–$100M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Wyoming paired with real corridor consolida
 ### Southeast Wyoming I-80 Corridor (Cheyenne & Laramie): Isolated Fringe Wells vs. Trans-Basin Surface Backbone & LSLR (2025)
 
 - **Corridor:** Laramie & Albany Counties (I-80 Front Range) · **Cities:** Cheyenne, Laramie
-- **Standalone path:** Patch fringe subdivisions on declining High Plains groundwater while pacing legacy city LSLR ($20M–$100M) ($20M–$100M)
+- **Standalone path:** Patch fringe subdivisions on declining High Plains groundwater while pacing legacy city LSLR ($20M–$100M)
 - **Tracked standalone projects in `data/fixes.toml`:** $20M–$100M
 - **Regional path:** Pair Sherard WTP firm capacity headroom with coordinated Laramie County satellite extensions & accelerated LSLR (cost not publicly released yet)
 - **Outcome:** Cheyenne BOPU advancing LSLR inventory/replacement and Sherard capacity master planning

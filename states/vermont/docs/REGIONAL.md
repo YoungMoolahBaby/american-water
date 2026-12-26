@@ -6,7 +6,7 @@ Core regional drinking-water hubs in Vermont paired with real corridor consolida
 
 **Regional snapshot:** 1 core regional hub(s) covering ~13,250 hub residents with **+2.5 MGD** combined average-day firm headroom ($40M–$45M anchor capital, **$3,019–3,396/person**), paired with **2** priority regionalization corridor case studies ($40M–$45M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in Vermont paired with real corridor consolida
 ### Bennington Industrial PFOA Plume: Perpetual Private-Well Filters vs. Polluter-Funded Municipal Water Extensions (2025)
 
 - **Corridor:** Bennington County (Bennington & North Bennington) · **Cities:** Bennington
-- **Standalone path:** Maintain hundreds of individual household POET carbon tanks indefinitely across rural Bennington ($40M–$45M municipal extension anchor) ($40M–$45M)
+- **Standalone path:** Maintain hundreds of individual household POET carbon tanks indefinitely across rural Bennington ($40M–$45M municipal extension anchor)
 - **Tracked standalone projects in `data/fixes.toml`:** $40M–$45M
 - **Regional path:** Extend municipal water trunk mains under Vermont DEC consent decree (paid by responsible polluter) to permanently retire contaminated private wells (cost not publicly released yet)
 - **Outcome:** West and East Bennington municipal line extensions completed/operating under landmark Saint-Gobain settlement

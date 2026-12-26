@@ -6,7 +6,7 @@ Core regional drinking-water hubs in New Jersey paired with real corridor consol
 
 **Regional snapshot:** 1 core regional hub(s) covering ~294,274 hub residents with **+78 MGD** combined average-day firm headroom ($120M–$195M anchor capital, **$408–663/person**), paired with **2** priority regionalization corridor case studies ($190M–$370M tracked corridor project capital).
 
-## Core regional surface-water hubs
+## Core regional supply & treatment hubs
 
 | Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Core regional drinking-water hubs in New Jersey paired with real corridor consol
 ### Trenton Water Works (TWW): Municipal Isolation vs. Multi-Township Mercer County Regional Authority (2025)
 
 - **Corridor:** Mercer County (Trenton, Ewing, Hamilton, Hopewell & Lawrence) · **Cities:** Trenton (Trenton Water Works)
-- **Standalone path:** Retain Trenton city-run utility under NJDEP Administrative Order ($70M–$175M LSLR + plant backlog) ($70M–$175M)
+- **Standalone path:** Retain Trenton city-run utility under NJDEP Administrative Order ($70M–$175M LSLR + plant backlog)
 - **Tracked standalone projects in `data/fixes.toml`:** $70M–$175M
 - **Regional path:** Five-municipality regional public water authority pooling Mercer County capital & governance (cost not publicly released yet)
 - **Outcome:** Active NJDEP vs. City of Trenton governance standoff over regional authority formation
