@@ -1341,6 +1341,8 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(nat_cty_idx.contains("\"total_tribal_regions\":10"), "counties_index.json must cover all 10 Tribal primacy regions");
     assert!(nat_cty_idx.contains("\"total_cws\":49213"), "counties_index.json must cover all 49,213 mapped active CWS");
     assert!(nat_cty_idx.contains("\"total_wells\":42449742"), "counties_index.json must carry exact USGS 2015 private-well total (42,449,742 across 3,219 counties)");
+    assert!(nat_cty_idx.contains("\"total_buyers\":11104") && nat_cty_idx.contains("\"total_hubs\":4594"), "counties_index.json must carry real EPA SDWA wholesale buyer/hub totals");
+    assert!(nat_cty_idx.contains("\"total_untreated\":4958") && nat_cty_idx.contains("\"total_sig_def\":8813"), "counties_index.json must carry untreated-GW and latest-survey significant deficiency totals");
     assert!(mn_cty_json.contains("\"usgs_year\":2015"), "Minnesota counties.json must carry USGS 2015 metadata");
     let zips_idx = std::fs::read_to_string(repo_root().join("site").join("zips_index.json")).expect("read site/zips_index.json");
     assert!(zips_idx.contains("\"55101\":\"27123\""), "zips_index.json must map St. Paul 55101 -> Ramsey County 27123");

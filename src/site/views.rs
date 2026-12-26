@@ -1723,13 +1723,15 @@ pub(super) fn render_counties_section(
     <button type="button" class="chip active" data-cty-filter="all">All {n_counties}</button>
     <button type="button" class="chip" data-cty-filter="pfas">PFAS &gt; MCL</button>
     <button type="button" class="chip" data-cty-filter="lead">Lead &gt; 5 ppb</button>
-    <button type="button" class="chip" data-cty-filter="vio">3-Yr Health Vio</button>{wells_filter_btn}
+    <button type="button" class="chip" data-cty-filter="vio">3-Yr Health Vio</button>
+    <button type="button" class="chip" data-cty-filter="sigdef">Inspector Def.</button>{wells_filter_btn}
     <button type="button" class="chip" data-cty-filter="frag">10+ Small CWS</button>
   </div>
   <div class="filter-group" role="group" aria-label="Sort {unit_pl_lc}">
     <button type="button" class="chip active" data-cty-sort="risk">Sort: Risk</button>
     <button type="button" class="chip" data-cty-sort="pfas">Peak PFAS</button>
-    <button type="button" class="chip" data-cty-sort="lead">Peak Lead</button>{wells_sort_btns}
+    <button type="button" class="chip" data-cty-sort="lead">Peak Lead</button>
+    <button type="button" class="chip" data-cty-sort="sigdef">Inspector Def.</button>{wells_sort_btns}
     <button type="button" class="chip" data-cty-sort="small">Small CWS</button>
     <button type="button" class="chip" data-cty-sort="pop">Population</button>
   </div>

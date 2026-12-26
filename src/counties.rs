@@ -52,6 +52,16 @@ pub struct CountyRecord {
     pub cws_pop_served: u64,
     pub gw_cws_count: u32,
     pub sw_cws_count: u32,
+    #[serde(default)]
+    pub wholesale_buyers: u32,
+    #[serde(default)]
+    pub wholesale_hubs: u32,
+    #[serde(default)]
+    pub untreated_source_cws: u32,
+    #[serde(default)]
+    pub sig_def_cws: u32,
+    #[serde(default)]
+    pub top_def_areas: Vec<String>,
     pub health_vio_cws: u32,
     pub serious_vio_cws: u32,
     pub health_vio_total: u32,
@@ -73,6 +83,16 @@ pub struct UtilityRecord {
     pub county_fips: String,
     pub population: u64,
     pub source_type: String,
+    #[serde(default)]
+    pub seller_pwsid: Option<String>,
+    #[serde(default)]
+    pub seller_name: Option<String>,
+    #[serde(default)]
+    pub buyers_count: u32,
+    #[serde(default)]
+    pub untreated_source: bool,
+    #[serde(default)]
+    pub sig_def_areas: Vec<String>,
     pub health_vio_3yr: u32,
     pub serious_violator: bool,
     #[serde(default)]
@@ -196,7 +216,7 @@ impl CountyDataset {
             }
             let _ = write!(
                 out,
-                "{{\"fips\":{},\"name\":{},\"pop\":{},\"wells\":{},\"home_l\":{},\"cws\":{},\"small_cws\":{},\"cws_pop\":{},\"gw\":{},\"sw\":{},\"vio_cws\":{},\"sv_cws\":{},\"vio_tot\":{},\"vio_causes\":{},\"lead\":{},\"lead_gt5\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{},\"pfas_test\":{}}}",
+                "{{\"fips\":{},\"name\":{},\"pop\":{},\"wells\":{},\"home_l\":{},\"cws\":{},\"small_cws\":{},\"cws_pop\":{},\"gw\":{},\"sw\":{},\"wb\":{},\"wh\":{},\"ut\":{},\"sd\":{},\"da\":{},\"vio_cws\":{},\"sv_cws\":{},\"vio_tot\":{},\"vio_causes\":{},\"lead\":{},\"lead_gt5\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{},\"pfas_test\":{}}}",
                 json_str(&c.fips),
                 json_str(&c.name),
                 c.population,
@@ -207,6 +227,11 @@ impl CountyDataset {
                 c.cws_pop_served,
                 c.gw_cws_count,
                 c.sw_cws_count,
+                c.wholesale_buyers,
+                c.wholesale_hubs,
+                c.untreated_source_cws,
+                c.sig_def_cws,
+                json_str_array(&c.top_def_areas),
                 c.health_vio_cws,
                 c.serious_vio_cws,
                 c.health_vio_total,
@@ -226,12 +251,17 @@ impl CountyDataset {
             }
             let _ = write!(
                 out,
-                "{{\"pwsid\":{},\"name\":{},\"fips\":{},\"pop\":{},\"src\":{},\"vio\":{},\"sv\":{},\"vio_causes\":{},\"lead\":{},\"lead_yr\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{}}}",
+                "{{\"pwsid\":{},\"name\":{},\"fips\":{},\"pop\":{},\"src\":{},\"seller_id\":{},\"seller\":{},\"buyers\":{},\"ut\":{},\"sd\":{},\"vio\":{},\"sv\":{},\"vio_causes\":{},\"lead\":{},\"lead_yr\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{}}}",
                 json_str(&u.pwsid),
                 json_str(&u.name),
                 json_str(&u.county_fips),
                 u.population,
                 json_str(&u.source_type),
+                opt_str(u.seller_pwsid.as_deref()),
+                opt_str(u.seller_name.as_deref()),
+                u.buyers_count,
+                u.untreated_source,
+                json_str_array(&u.sig_def_areas),
                 u.health_vio_3yr,
                 u.serious_violator,
                 json_str_array(&u.vio_causes),
@@ -258,6 +288,10 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
     let mut total_pfas_ex: u64 = 0;
     let mut total_lead_gt5: u64 = 0;
     let mut total_wells: u64 = 0;
+    let mut total_buyers: u64 = 0;
+    let mut total_hubs: u64 = 0;
+    let mut total_untreated: u64 = 0;
+    let mut total_sig_def: u64 = 0;
 
     for &(st_id, st_short, is_overlay, ds) in packs {
         total_cws += ds.utility.len();
@@ -270,6 +304,10 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
             total_vio_cws += u64::from(c.health_vio_cws);
             total_pfas_ex += u64::from(c.pfas_exceed_cws);
             total_lead_gt5 += u64::from(c.lead_over_5ppb_cws);
+            total_buyers += u64::from(c.wholesale_buyers);
+            total_hubs += u64::from(c.wholesale_hubs);
+            total_untreated += u64::from(c.untreated_source_cws);
+            total_sig_def += u64::from(c.sig_def_cws);
             if let Some(w) = c.private_well_pop {
                 total_wells += w;
             }
@@ -290,10 +328,10 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
             .then_with(|| a.3.fips.cmp(&b.3.fips))
     });
 
-    let mut out = String::with_capacity(rows.len() * 195 + 220);
+    let mut out = String::with_capacity(rows.len() * 230 + 300);
     let _ = write!(
         out,
-        "{{\"total_counties\":{},\"total_tribal_regions\":{},\"total_cws\":{},\"total_vio_cws\":{},\"total_pfas_ex\":{},\"total_lead_gt5\":{},\"total_wells\":{},\"counties\":[",
+        "{{\"total_counties\":{},\"total_tribal_regions\":{},\"total_cws\":{},\"total_vio_cws\":{},\"total_pfas_ex\":{},\"total_lead_gt5\":{},\"total_wells\":{},\"total_buyers\":{},\"total_hubs\":{},\"total_untreated\":{},\"total_sig_def\":{},\"counties\":[",
         total_counties,
         total_tribal_regions,
         total_cws,
@@ -301,6 +339,10 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
         total_pfas_ex,
         total_lead_gt5,
         total_wells,
+        total_buyers,
+        total_hubs,
+        total_untreated,
+        total_sig_def,
     );
     for (i, &(st_id, st_short, is_overlay, c, _)) in rows.iter().enumerate() {
         if i > 0 {
@@ -308,7 +350,7 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
         }
         let _ = write!(
             out,
-            "{{\"fips\":{},\"name\":{},\"st\":{},\"sh\":{},\"ov\":{},\"pop\":{},\"w\":{},\"hl\":{},\"cws\":{},\"sm\":{},\"vio\":{},\"vc\":{},\"lead\":{},\"l5\":{},\"pfas\":{},\"pn\":{},\"pex\":{}}}",
+            "{{\"fips\":{},\"name\":{},\"st\":{},\"sh\":{},\"ov\":{},\"pop\":{},\"w\":{},\"hl\":{},\"cws\":{},\"sm\":{},\"wb\":{},\"wh\":{},\"ut\":{},\"sd\":{},\"da\":{},\"vio\":{},\"vc\":{},\"lead\":{},\"l5\":{},\"pfas\":{},\"pn\":{},\"pex\":{}}}",
             json_str(&c.fips),
             json_str(&c.name),
             json_str(st_id),
@@ -319,6 +361,11 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
             opt_f64(c.home_use_lpd, 0),
             c.cws_count,
             c.small_cws_count,
+            c.wholesale_buyers,
+            c.wholesale_hubs,
+            c.untreated_source_cws,
+            c.sig_def_cws,
+            json_str_array(&c.top_def_areas),
             c.health_vio_cws,
             json_str_array(&c.top_vio_causes),
             opt_f64(c.max_lead_ppb, 1),

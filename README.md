@@ -78,12 +78,14 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
   `src/counties.rs`: all-county, Tribal-region, ZIP-code & all-active-CWS
   granularity layer covering **3,221 U.S. counties, parishes, boroughs,
   independent cities, and PR municipios plus 10 Tribal primacy regions**,
-  **49,213 active community water systems** (99.996% mapped), **34,877 5-digit
-  ZIP codes** (Census 2020 ZCTAs + EPA SDWIS + Tribal overlays), and **42.45M
-  unregulated private-well residents** (USGS 2015 `DOI: 10.5066/F7TB15V5`),
-  emitted to `site/counties_index.json` (~612 KB), `site/zips_index.json`
-  (~580 KB), and lazy-loaded per-jurisdiction `site/<id>/counties.json` files
-  (53/53).
+  **49,213 active community water systems** (99.996% mapped, with SDWIS
+  violation causes, **11,104** permanent wholesale buyers / **4,594** regional
+  hubs, **4,958** untreated-GW sources, and **8,813** latest-survey inspector
+  Significant Deficiencies), **34,877 5-digit ZIP codes** (Census 2020 ZCTAs +
+  EPA SDWIS + Tribal overlays), and **42.45M unregulated private-well
+  residents** (USGS 2015 `DOI: 10.5066/F7TB15V5`), emitted to
+  `site/counties_index.json`, `site/zips_index.json`, and lazy-loaded
+  per-jurisdiction `site/<id>/counties.json` files (53/53).
 - `data/governance.toml` maps agencies vs. global benchmarks, separates grants
   from repayable loans and watershed funds, and ties structural seams to real
   cities and policy levers.

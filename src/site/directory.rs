@@ -1473,6 +1473,8 @@ pub fn build_national_directory_with_cities(
           <button type="button" class="chip" data-ncs-filter="pfas">PFAS &gt; EPA MCL</button>
           <button type="button" class="chip" data-ncs-filter="lead5">Lead &gt; 5 ppb</button>
           <button type="button" class="chip" data-ncs-filter="vio">3-Yr Health Vio</button>
+          <button type="button" class="chip" data-ncs-filter="sigdef">Inspector Deficiencies</button>
+          <button type="button" class="chip" data-ncs-filter="untreated">Untreated GW</button>
           <button type="button" class="chip" data-ncs-filter="wells30">Private Wells &ge; 30%</button>
           <button type="button" class="chip" data-ncs-filter="frag">15+ Small CWS</button>
           <button type="button" class="chip" data-ncs-filter="tribal">Tribal Regions</button>
@@ -1482,6 +1484,7 @@ pub fn build_national_directory_with_cities(
           <button type="button" class="chip" data-ncs-sort="pfas">Peak PFAS</button>
           <button type="button" class="chip" data-ncs-sort="lead">Peak Lead</button>
           <button type="button" class="chip" data-ncs-sort="vio">Health Vio CWS</button>
+          <button type="button" class="chip" data-ncs-sort="sigdef">Inspector Def.</button>
           <button type="button" class="chip" data-ncs-sort="wells">Private Wells</button>
           <button type="button" class="chip" data-ncs-sort="home">Home Use (L/d)</button>
           <button type="button" class="chip" data-ncs-sort="small">Small Systems</button>

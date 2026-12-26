@@ -1286,12 +1286,15 @@
         if (ncsFilter === "pfas" && c.pex <= 0) return false;
         if (ncsFilter === "lead5" && c.l5 <= 0) return false;
         if (ncsFilter === "vio" && c.vio <= 0) return false;
+        if (ncsFilter === "sigdef" && (!c.sd || c.sd <= 0)) return false;
+        if (ncsFilter === "untreated" && (!c.ut || c.ut <= 0)) return false;
         if (ncsFilter === "wells30" && (!c.w || !c.pop || (c.w / c.pop) < 0.30)) return false;
         if (ncsFilter === "frag" && c.sm < 15) return false;
         if (ncsFilter === "tribal" && !c.ov) return false;
         if (tokens.length > 0) {
           const vcStr = Array.isArray(c.vc) ? c.vc.join(" ") : "";
-          const hay = (c.name + " " + c.sh + " " + c.st.replace(/_/g, " ") + " " + c.fips + " " + vcStr + (c.pn ? " " + c.pn : "")).toLowerCase();
+          const daStr = Array.isArray(c.da) ? c.da.join(" ") : "";
+          const hay = (c.name + " " + c.sh + " " + c.st.replace(/_/g, " ") + " " + c.fips + " " + vcStr + " " + daStr + (c.pn ? " " + c.pn : "")).toLowerCase();
           for (let i = 0; i < tokens.length; i++) {
             if (!hay.includes(tokens[i])) return false;
           }
@@ -1304,6 +1307,7 @@
         if (ncsSort === "pfas") return (b.pfas || -1) - (a.pfas || -1) || b.pop - a.pop;
         if (ncsSort === "lead") return (b.lead || -1) - (a.lead || -1) || b.pop - a.pop;
         if (ncsSort === "vio") return b.vio - a.vio || b.pop - a.pop;
+        if (ncsSort === "sigdef") return (b.sd || 0) - (a.sd || 0) || b.pop - a.pop;
         if (ncsSort === "wells") return (b.w || -1) - (a.w || -1) || b.pop - a.pop;
         if (ncsSort === "home") return (b.hl || -1) - (a.hl || -1) || b.pop - a.pop;
         if (ncsSort === "small") return b.sm - a.sm || b.pop - a.pop;
@@ -1325,18 +1329,24 @@
       ncsTbody.innerHTML = shown.map((c) => {
         const href = c.st + "/index.html#counties/" + c.fips;
         const vcTxt = Array.isArray(c.vc) && c.vc.length > 0 ? '<div class="cell-sub">' + escHtml(c.vc.join(" · ")) + '</div>' : "";
-        const vioCell = c.vio > 0 ? '<span class="pill pill-fail mono">' + c.vio + ' CWS</span>' + vcTxt : '<span class="muted mono">0</span>';
+        const sdTxt = c.sd > 0 ? '<div class="cell-sub txt-warn">' + c.sd + ' insp. def' + (Array.isArray(c.da) && c.da.length > 0 ? ': ' + escHtml(c.da.slice(0, 2).join(", ")) : '') + '</div>' : "";
+        const vioCell = (c.vio > 0 ? '<span class="pill pill-fail mono">' + c.vio + ' CWS</span>' + vcTxt : '<span class="muted mono">0</span>') + sdTxt;
         const leadCls = c.lead !== null && c.lead > 10 ? "txt-fail" : c.lead !== null && c.lead > 5 ? "txt-warn" : "";
         const leadCell = c.lead !== null ? '<span class="' + leadCls + '"><strong>' + c.lead.toFixed(1) + ' ppb</strong></span>' : '<span class="muted">—</span>';
         const pfasCell = c.pfas !== null ? '<span class="' + (c.pex > 0 ? "pill pill-fail mono" : "mono") + '">' + c.pfas.toFixed(1) + ' ppt ' + escHtml(c.pn || "") + '</span>' : '<span class="muted">—</span>';
         const wPct = (c.w !== null && c.pop > 0) ? Math.min(100, Math.round((c.w / c.pop) * 100)) : null;
         const wellSub = c.w !== null ? '<div class="cell-sub">' + (c.w >= 1000 ? Math.round(c.w / 1000).toLocaleString() + 'k' : c.w) + ' wells (' + wPct + '%)</div>' : '';
         const homeCell = c.hl !== null ? Math.round(c.hl) + ' L/d' : '<span class="muted">—</span>';
+        const cwsSubParts = [];
+        if (c.wh > 0) cwsSubParts.push(c.wh + " hub" + (c.wh === 1 ? "" : "s"));
+        if (c.wb > 0) cwsSubParts.push(c.wb + " buy");
+        if (c.ut > 0) cwsSubParts.push(c.ut + " raw");
+        const cwsSub = cwsSubParts.length > 0 ? '<div class="cell-sub">' + escHtml(cwsSubParts.join(" · ")) + '</div>' : '';
         const subMeta = c.ov ? 'Federal Tribal Overlay · ' + c.sm + ' small CWS' : 'FIPS ' + escHtml(c.fips) + ' · ' + c.sm + ' small CWS (&le;3,300 pop)';
         return '<tr><td><a class="state-row-link" href="' + escHtml(href) + '"><span class="mono state-code-box">' + escHtml(c.sh) + '</span> <strong>' + escHtml(c.name) + '</strong></a><div class="cell-sub mono">' + subMeta + '</div></td>'
           + '<td class="num mono">' + c.pop.toLocaleString() + wellSub + '</td>'
           + '<td class="num mono small">' + homeCell + '</td>'
-          + '<td class="num mono">' + c.cws + '</td>'
+          + '<td class="num mono">' + c.cws + cwsSub + '</td>'
           + '<td class="num">' + vioCell + '</td>'
           + '<td class="num mono">' + leadCell + '</td>'
           + '<td class="num">' + pfasCell + '</td>'
@@ -1530,9 +1540,11 @@
       if (metaEl) metaEl.textContent = "Census 2024 pop " + c.pop.toLocaleString() + " · " + c.cws + " active CWS (" + c.small_cws + " small <=3,300 pop; " + c.gw + " groundwater, " + c.sw + " surface water) serving " + c.cws_pop.toLocaleString() + " residents";
       if (kpisEl) {
         const causesSub = Array.isArray(c.vio_causes) && c.vio_causes.length > 0 ? " · Top: " + c.vio_causes.join(", ") : "";
+        const defSub = Array.isArray(c.da) && c.da.length > 0 ? "Latest survey: " + c.da.join(", ") : "Latest EPA/state sanitary survey (>=2021)";
         const cards = [
-          { label: "Active Public Systems", value: c.cws + " CWS", sub: c.small_cws + " small (<=3,300 pop) · " + c.gw + " GW / " + c.sw + " SW" },
+          { label: "Active Public Systems", value: c.cws + " CWS", sub: c.small_cws + " small (<=3,300) · " + (c.wh || 0) + " hubs · " + (c.wb || 0) + " buyers · " + (c.ut || 0) + " raw" },
           { label: "3-Yr SDWIS Health Vio", value: c.vio_cws + " CWS", sub: c.vio_tot + " violations (" + c.sv_cws + " SV)" + causesSub },
+          { label: "Inspector Significant Def.", value: (c.sd || 0) + " CWS", sub: defSub },
           { label: "Peak LCR Lead 90th", value: c.lead !== null ? c.lead.toFixed(1) + " ppb" : "—", sub: c.lead_gt5 + " system(s) over Dutch 5.0 ppb bar" },
           { label: "Peak UCMR 5 PFAS", value: c.pfas !== null ? c.pfas.toFixed(1) + " ppt" : "Non-detect / Untested", sub: c.pfas_name ? c.pfas_name + " (" + c.pfas_ex + " of " + c.pfas_test + " tested > EPA MCL)" : c.pfas_test + " utilities tested in UCMR 5" },
         ];
@@ -1540,8 +1552,7 @@
           const wpct = (c.wells !== null && c.pop > 0) ? Math.min(100, (c.wells / c.pop) * 100).toFixed(0) + "% untested" : "USGS 2015";
           const wVal = c.wells !== null ? c.wells.toLocaleString() + " ppl" : "—";
           const hVal = c.home_l !== null ? Math.round(c.home_l) + " L/person/day" : "—";
-          cards.push({ label: "Private Wells (USGS 2015)", value: wVal, sub: wpct + " · exempt from EPA SDWA testing" });
-          cards.push({ label: "Home Water Use (USGS 2015)", value: hVal, sub: "vs. Denmark 97 L/d · Netherlands 123 L/d" });
+          cards.push({ label: "Private Wells & Home Use", value: wVal, sub: wpct + " · " + hVal + " (vs. DK 97 L/d)" });
         }
         kpisEl.innerHTML = cards.map((k) =>
           '<div class="sb-kpi"><div class="sb-kpi-lbl">' + escHtml(k.label) + '</div><div class="sb-kpi-val mono">' + escHtml(k.value) + '</div><div class="sb-kpi-sub">' + escHtml(k.sub) + '</div></div>'
@@ -1553,13 +1564,18 @@
         const q = (ctySearchEl ? ctySearchEl.value : "").trim().toLowerCase();
         uBody.innerHTML = utils.map((u) => {
           const vcList = Array.isArray(u.vio_causes) ? u.vio_causes : [];
-          const hit = q && (u.name.toLowerCase().includes(q) || u.pwsid.toLowerCase().includes(q) || vcList.join(" ").toLowerCase().includes(q));
+          const sdList = Array.isArray(u.sd) ? u.sd : [];
+          const hit = q && (u.name.toLowerCase().includes(q) || u.pwsid.toLowerCase().includes(q) || vcList.join(" ").toLowerCase().includes(q) || sdList.join(" ").toLowerCase().includes(q));
+          const hubBadge = u.buyers > 0 ? ' <span class="pill pill-pass mono">Hub &middot; ' + u.buyers + ' buyer' + (u.buyers === 1 ? '' : 's') + '</span>' : '';
+          const rawBadge = u.ut ? ' <span class="pill pill-warn mono">Untreated GW</span>' : '';
+          const sellerSub = u.seller ? '<div class="cell-sub">Buys from ' + escHtml(u.seller) + (u.seller_id ? ' (' + escHtml(u.seller_id) + ')' : '') + '</div>' : '';
           const vcSub = vcList.length > 0 ? '<div class="cell-sub">' + escHtml(vcList.join(" · ")) + '</div>' : '';
-          const vioBadge = u.vio > 0 ? '<span class="pill pill-fail mono">' + u.vio + (u.sv ? ' · SV' : '') + '</span>' + vcSub : '<span class="muted mono">0</span>';
+          const sdSub = sdList.length > 0 ? '<div class="cell-sub txt-warn">Survey Def: ' + escHtml(sdList.join(" · ")) + '</div>' : '';
+          const vioBadge = (u.vio > 0 ? '<span class="pill pill-fail mono">' + u.vio + (u.sv ? ' · SV' : '') + '</span>' + vcSub : '<span class="muted mono">0</span>') + sdSub;
           const leadCls = u.lead !== null && u.lead > 10 ? "txt-fail" : u.lead !== null && u.lead > 5 ? "txt-warn" : "";
           const leadTxt = u.lead !== null ? '<span class="' + leadCls + '"><strong>' + u.lead.toFixed(1) + ' ppb</strong></span>' + (u.lead_yr ? ' <span class="small muted">(' + u.lead_yr + ')</span>' : '') : '<span class="muted">—</span>';
           const pfasTxt = u.pfas !== null ? '<span class="' + (u.pfas_ex ? 'pill pill-fail mono' : 'mono') + '">' + u.pfas.toFixed(1) + ' ppt ' + escHtml(u.pfas_name || '') + '</span>' : '<span class="muted">—</span>';
-          return '<tr class="' + (hit ? 'flash' : '') + '"><td><strong>' + escHtml(u.name) + '</strong><div class="small muted mono">' + escHtml(u.pwsid) + '</div></td><td class="num mono">' + u.pop.toLocaleString() + '</td><td class="mono small">' + escHtml(u.src) + '</td><td class="num">' + vioBadge + '</td><td class="num mono">' + leadTxt + '</td><td class="num">' + pfasTxt + '</td></tr>';
+          return '<tr class="' + (hit ? 'flash' : '') + '"><td><strong>' + escHtml(u.name) + '</strong>' + hubBadge + rawBadge + '<div class="small muted mono">' + escHtml(u.pwsid) + '</div>' + sellerSub + '</td><td class="num mono">' + u.pop.toLocaleString() + '</td><td class="mono small">' + escHtml(u.src) + '</td><td class="num">' + vioBadge + '</td><td class="num mono">' + leadTxt + '</td><td class="num">' + pfasTxt + '</td></tr>';
         }).join("");
       }
       runCountyWasm();
@@ -1587,17 +1603,20 @@
         if (ctyFilter === "pfas" && c.pfas_ex <= 0) return false;
         if (ctyFilter === "lead" && c.lead_gt5 <= 0) return false;
         if (ctyFilter === "vio" && c.vio_cws <= 0) return false;
+        if (ctyFilter === "sigdef" && (!c.sd || c.sd <= 0)) return false;
         if (ctyFilter === "wells30" && (!c.wells || !c.pop || (c.wells / c.pop) < 0.30)) return false;
         if (ctyFilter === "frag" && c.small_cws < 10) return false;
         if (q) {
           const vcCo = Array.isArray(c.vio_causes) ? c.vio_causes.join(" ").toLowerCase() : "";
-          const hitCo = c.name.toLowerCase().includes(q) || c.fips.includes(q) || vcCo.includes(q);
+          const daCo = Array.isArray(c.da) ? c.da.join(" ").toLowerCase() : "";
+          const hitCo = c.name.toLowerCase().includes(q) || c.fips.includes(q) || vcCo.includes(q) || daCo.includes(q);
           if (!hitCo && (!matchFipsByUtil || !matchFipsByUtil.has(c.fips))) return false;
         }
         return true;
       }).sort((a, b) => {
         if (ctySort === "pfas") return (b.pfas || -1) - (a.pfas || -1) || b.pop - a.pop;
         if (ctySort === "lead") return (b.lead || -1) - (a.lead || -1) || b.pop - a.pop;
+        if (ctySort === "sigdef") return (b.sd || 0) - (a.sd || 0) || b.pop - a.pop;
         if (ctySort === "wells") return (b.wells || -1) - (a.wells || -1) || b.pop - a.pop;
         if (ctySort === "home") return (b.home_l || -1) - (a.home_l || -1) || b.pop - a.pop;
         if (ctySort === "small") return b.small_cws - a.small_cws || b.pop - a.pop;
