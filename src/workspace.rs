@@ -607,6 +607,88 @@ impl StatePack {
                 .as_ref()
                 .and_then(|ex| ex.regional.as_ref())
                 .map_or(0.0, |r| r.hub.iter().map(|h| h.avg_headroom_mgd()).sum()),
+            l4_models_count: self.extra.as_ref().map_or(0, |ex| {
+                let mn_count = usize::from(ex.interconnect_model.is_some())
+                    + usize::from(ex.east_metro_model.is_some())
+                    + usize::from(ex.northeast_metro_model.is_some())
+                    + usize::from(ex.joint_powers_model.is_some())
+                    + usize::from(ex.st_paul_upgrade_model.is_some());
+                mn_count + ex.state_models.len()
+            }),
+            l4_checks_passed: self.extra.as_ref().map_or(0, |ex| {
+                let ic = ex
+                    .interconnect_model
+                    .as_ref()
+                    .map_or(0, |m| m.gate_check.iter().filter(|c| c.passed).count());
+                let em = ex
+                    .east_metro_model
+                    .as_ref()
+                    .map_or(0, |m| m.washco_gate_check.iter().filter(|c| c.passed).count());
+                let ne = ex
+                    .northeast_metro_model
+                    .as_ref()
+                    .map_or(0, |m| m.gate_check.iter().filter(|c| c.passed).count());
+                let jp = ex
+                    .joint_powers_model
+                    .as_ref()
+                    .map_or(0, |m| m.gate_check.iter().filter(|c| c.passed).count());
+                let sp = ex
+                    .st_paul_upgrade_model
+                    .as_ref()
+                    .map_or(0, |m| m.gate_check.iter().filter(|c| c.passed).count());
+                let sm: usize = ex
+                    .state_models
+                    .iter()
+                    .map(|m| m.gate_check.iter().filter(|c| c.passed).count())
+                    .sum();
+                ic + em + ne + jp + sp + sm
+            }),
+            l4_checks_total: self.extra.as_ref().map_or(0, |ex| {
+                let ic = ex.interconnect_model.as_ref().map_or(0, |m| m.gate_check.len());
+                let em = ex.east_metro_model.as_ref().map_or(0, |m| m.washco_gate_check.len());
+                let ne = ex.northeast_metro_model.as_ref().map_or(0, |m| m.gate_check.len());
+                let jp = ex.joint_powers_model.as_ref().map_or(0, |m| m.gate_check.len());
+                let sp = ex.st_paul_upgrade_model.as_ref().map_or(0, |m| m.gate_check.len());
+                let sm: usize = ex.state_models.iter().map(|m| m.gate_check.len()).sum();
+                ic + em + ne + jp + sp + sm
+            }),
+            l4_modeled_pop: self.extra.as_ref().map_or(0, |ex| {
+                if !ex.state_models.is_empty() {
+                    ex.state_models.iter().map(|m| m.meta.population).sum()
+                } else if ex.blueprint.is_some() && ex.interconnect_model.is_some() {
+                    let r = compute_rollup(
+                        ex.regional.as_ref(),
+                        ex.interconnect_model.as_ref(),
+                        ex.east_metro_model.as_ref(),
+                        ex.northeast_metro_model.as_ref(),
+                        ex.joint_powers_model.as_ref(),
+                        ex.st_paul_upgrade_model.as_ref(),
+                    );
+                    r.total_metro_reach
+                } else {
+                    0
+                }
+            }),
+            l4_capex_saved_m: self.extra.as_ref().map_or(0.0, |ex| {
+                if !ex.state_models.is_empty() {
+                    ex.state_models
+                        .iter()
+                        .map(|m| (m.meta.baseline_capex_m - m.meta.certified_capex_m).max(0.0))
+                        .sum()
+                } else if ex.blueprint.is_some() && ex.interconnect_model.is_some() {
+                    let r = compute_rollup(
+                        ex.regional.as_ref(),
+                        ex.interconnect_model.as_ref(),
+                        ex.east_metro_model.as_ref(),
+                        ex.northeast_metro_model.as_ref(),
+                        ex.joint_powers_model.as_ref(),
+                        ex.st_paul_upgrade_model.as_ref(),
+                    );
+                    r.net_capex_avoided_low_m
+                } else {
+                    0.0
+                }
+            }),
             has_water_loss: metric_val("water_loss").is_some(),
             has_wastewater_reuse: metric_val("wastewater_reuse").is_some(),
             measured_count: self

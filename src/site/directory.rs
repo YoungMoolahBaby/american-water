@@ -1038,6 +1038,75 @@ pub fn build_national_directory_with_cities(
     <p class="empty-msg" id="dir-empty" hidden>No states match that filter.</p>
 "#,
     );
+    let mut l4_rows: Vec<&StateDirectoryRow> = all_rows
+        .iter()
+        .filter(|r| r.tier == PyramidTier::L4Blueprint && r.l4_models_count > 0)
+        .collect();
+    if !l4_rows.is_empty() {
+        l4_rows.sort_by(|a, b| {
+            b.l4_capex_saved_m
+                .partial_cmp(&a.l4_capex_saved_m)
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then_with(|| a.name.cmp(&b.name))
+        });
+        let l4_states_n = l4_rows.len();
+        let l4_models_total: usize = l4_rows.iter().map(|r| r.l4_models_count).sum();
+        let l4_passed_total: usize = l4_rows.iter().map(|r| r.l4_checks_passed).sum();
+        let l4_checks_total: usize = l4_rows.iter().map(|r| r.l4_checks_total).sum();
+        let l4_pop_total: u64 = l4_rows.iter().map(|r| r.l4_modeled_pop).sum();
+        let l4_saved_bn: f64 = l4_rows.iter().map(|r| r.l4_capex_saved_m).sum::<f64>() / 1000.0;
+        let l4_pills_html: String = l4_rows
+            .iter()
+            .map(|r| {
+                format!(
+                    "<a class=\"tribal-stat-pill mono\" href=\"{}#blueprint\"><strong>{}</strong> ${:.1}M saved ({}/{} · {})</a>",
+                    esc(&r.href),
+                    esc(&r.short_name),
+                    r.l4_capex_saved_m,
+                    r.l4_checks_passed,
+                    r.l4_checks_total,
+                    esc(&fmt_millions_people(r.l4_modeled_pop)),
+                )
+            })
+            .collect();
+        let _ = write!(
+            html,
+            r#"    <section class="card" id="national-l4-rollup" aria-label="National L4 Blueprint Rollup">
+      <div class="card-head">
+        <div>
+          <h2 class="section-h2" style="margin:0">National L4 Engineering Blueprint Rollup ({l4_states_n} States · {l4_models_total} CortenForge Models)</h2>
+          <p class="card-desc">Every graduated L4 state pairs Goodhart-gated CortenForge physical/economic optimization (zero holdout leakage) with a sequenced 10-year statutory action plan. Click any state pill to jump straight to its Blueprint.</p>
+        </div>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:0.85rem">
+        <article class="kpi-card">
+          <div class="kpi-label">Graduated L4 blueprints</div>
+          <div class="kpi-big mono">{l4_states_n}</div>
+          <div class="kpi-foot">{l4_models_total} verified CortenForge physical &amp; lifecycle cost models</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Goodhart Gate pass rate</div>
+          <div class="kpi-big mono txt-pass">{l4_passed_total}/{l4_checks_total}</div>
+          <div class="kpi-foot">Unseen drought, PFAS surge, wildfire, lead &amp; inflation holdouts certified</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Residents modeled at L4</div>
+          <div class="kpi-big mono">{}</div>
+          <div class="kpi-foot">Directly served by modeled regional supply, PFAS &amp; LSLR backbones</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Modeled capex avoided</div>
+          <div class="kpi-big mono txt-pass">${l4_saved_bn:.2}B</div>
+          <div class="kpi-foot">Verified regional savings vs. siloed standalone patchwork baselines</div>
+        </article>
+      </div>
+      <div class="small muted" style="margin-bottom:0.4rem"><strong>Graduated L4 states ranked by avoided capital (click any pill to open its 10-year Blueprint):</strong></div>
+      <div class="tribal-spotlight-stats">{l4_pills_html}</div>
+    </section>
+"#,
+            esc(&fmt_millions_people(l4_pop_total)),
+        );
+    }
     if total_hubs > 0 {
         let mut by_headroom: Vec<&StateDirectoryRow> = all_rows
             .iter()

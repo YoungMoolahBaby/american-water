@@ -24,15 +24,23 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
   state profile schema (`JurisdictionKind`: `State`, `Territory`, `TribalOverlay`),
   dynamic 4-layer `PyramidTier` (`L1Baseline`..`L4Blueprint`),
   shared multi-state workspace loader/cross-validator, and starter generator
-  (`american-water init`). Minnesota stays the flagship **L4** apex while all 51
-  other core U.S. jurisdictions (49 states + D.C. & Puerto Rico) plus the
-  non-double-counted **Tribal Nations (Indian Country) Federal Overlay**
-  (`states/tribal_nations/`, 748 active Tribal CWS, $4.07B separate EPA 7th
-  DWINSA need) live under `states/<id>/` at **L3 Metro Taps** (277 total
-  utilities / 103.8M residents) and build into one unified pyramid site
-  (`site/index.html` with interactive 52-tile U.S. SVG map, Tribal Nations
+  (`american-water init`). All 53 U.S. jurisdictions (50 states + D.C. & Puerto
+  Rico + non-double-counted **Tribal Nations Federal Overlay** at
+  `states/tribal_nations/`, 748 active Tribal CWS, $4.07B separate EPA 7th
+  DWINSA need) are at **L3.5 Regional Hubs or L4 Blueprint** (17 L4 Blueprints:
+  flagship Minnesota + Priority #1–#16 WV, LA, NJ, CT, AK, WY, RI, IN, NH, WI,
+  OH, FL, PA, NM, CO, NY; 35 core jurisdictions + Tribal Nations at L3.5; 277
+  total utilities / 103.8M residents) and build into one unified pyramid site
+  (`site/index.html` with interactive 52-tile U.S. SVG map, National L4
+  Blueprint Rollup, National L3.5 Regionalization Backbone, Tribal Nations
   spotlight, & 277-utility tap explorer, plus `site/<id>/index.html` for every
-  jurisdiction and Tribal Nations sharing root `style.css`/`app.js`/`explorer.wasm`).
+  jurisdiction sharing root `style.css`/`app.js`/`explorer.wasm`).
+- `models/corridor_engine`: shared zero-leakage CortenForge (`0.10.0`) L4
+  corridor engine with first-principles engineering archetypes (`PfasAopHub`,
+  `MetroRedundancyLslr`, and extensible arid/rural archetypes) used for all new
+  L4 states starting with Priority #16 New York (avoiding per-corridor Cargo
+  crate sprawl while keeping the original 35 Minnesota + Priority #1–#15 crates
+  untouched and verified).
 - `data/scorecard.toml`: `[[benchmark]]` global peer registry plus one
   `[[metric]]` per measure, with `[metric.benchmarks.<id>]` tables. Each
   reading has value, low, high, year, conf, source. A reading with no value
@@ -59,9 +67,10 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
   `docs/GOVERNANCE.md`, `docs/BLUEPRINT.md`, `states/*/docs/*.md`, and
   `site/{index.html,states.html,style.css,app.js,<state>/index.html}`: written
   by the program. Never edit by hand.
-- `tests/scorecard.rs`: 39 root tests (70 workspace tests total across all
-  models + WASM + 53-jurisdiction directory, U.S. tile map, 277-utility explorer,
-  52/52 ATTAINS + 53/53 FY26 SRF + 53/53 project-anchor + 100% UCMR 5 PFAS +
+- `tests/scorecard.rs`: 39 root tests (162 workspace tests total across all
+  CortenForge models + `models/corridor_engine` + WASM + 53-jurisdiction
+  directory, U.S. tile map, National L4 Rollup, 277-utility explorer, 52/52
+  ATTAINS + 53/53 FY26 SRF + 53/53 project-anchor + 100% UCMR 5 PFAS +
   structured SDWIS health-violation validation, and workspace cross-validation).
 - `.cargo/config.toml` is gitignored and sends build output to
   `D:/cargo-target/american-water` (C: is nearly full). Keep it that way.
@@ -160,7 +169,7 @@ Global benchmarks tracked: Israel, Singapore, Netherlands, Denmark.
 
 ## Status
 
-All 50 U.S. states, D.C., and Puerto Rico (1 L4 Blueprint apex + 51 L3 Metro Taps) plus the Indian Country / Tribal Nations Federal Overlay (277 utilities / 103.8M residents) plus the modular site engine, structured SDWIS health-violation schema, and workspace cross-validator are complete and verified (70 workspace tests passing: 39 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm):
+All 50 U.S. states, D.C., and Puerto Rico (**17 L4 Blueprints**: Flagship Minnesota + Priority #1–#16 WV, LA, NJ, CT, AK, WY, RI, IN, NH, WI, OH, FL, PA, NM, CO, NY; **35 L3.5 Regional Hubs**) plus the Indian Country / Tribal Nations Federal Overlay (277 utilities / 103.8M residents, 72 regional hubs) plus the shared `models/corridor_engine` CortenForge crate, National L4 Rollup on `site/index.html`, structured SDWIS health-violation schema, and workspace cross-validator are complete and verified (**162/162 workspace tests passing**, **37 CortenForge models**, **362/362 Goodhart Gate checks**, zero clippy warnings):
 1. Statewide scorecard vs. Israel, Singapore, Netherlands, Denmark (`docs/SCORECARD.md`)
 2. Legal-bar vs. health-bar standards, St. Paul vs. global best-in-class, St. Paul (SPRWS) Goodhart-gated global-best-in-class upgrade model (`models/st_paul_upgrade` -> `data/st_paul_upgrade_model.toml`, View 2 of `site/index.html`), & 16-city Twin Cities tap checks (~1.46M people) (`docs/STANDARDS.md`)
 3. Fixes, tradeoffs, and 20 real Minnesota project cost anchors (`docs/FIXES.md`)

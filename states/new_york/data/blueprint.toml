@@ -1,0 +1,106 @@
+# New York Regional Water Blueprint (2026–2036): Priority #16 National L4 Action Plan
+#
+# Sequenced 10-year Long Island & Lower Hudson pooled GAC/AOP aquifer hub, NYC Aqueduct
+# redundancy & Upstate Great Lakes pooled LSLR (cutting NYC 10.0 ppb & Monroe 5.0 ppb lead
+# across 383,390 NY lead/GRR lines), NYSDOH 10 ppt -> 4 ppt PFAS alignment across 52
+# utilities (2.46M residents), $89.1B (#2 U.S.) EFC/WIIA financing & 2,253-system
+# consolidation, and 2.50M private-well testing roadmap tying New York's verified 5-city
+# tap checks (10.44M residents — 52% of NY), 4 structural seams, and 2 Goodhart-gated
+# CortenForge models (`models/corridor_engine`: `ny_long_island_pfas_aop` +
+# `ny_nyc_upstate_lslr_grid`) directly to NYSDOH, NYSDEC, EFC, NYPSC, and utility levers.
+
+[meta]
+title = "New York Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #16 national triage action plan: retiring 383,390 buried lead/GRR lines and dropping NYC (10.0 ppb) and Monroe County (5.0 ppb) cleanly below the Dutch 5 ppb cap ahead of EPA's Nov 2027 10 ppb LCRI action level, replicating SCWA's countywide GAC/AOP scale across fragmented Nassau & Rockland aquifers (2.46M PFAS-exposed New Yorkers), sustaining $89.1B (#2 U.S.) WIIA/SRF capital across 2,253 utilities, and closing New York's 2.50 million private-well blind spot."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 10,442,262 residents — 52% of New York) and 2025/2026 EPA UCMR 5 / SDWIS / NYSDOH disclosures. New York's $89.1B 20-year EPA backlog ($4,454/resident — #2 largest total backlog in the U.S.) and 2,253 community utilities cannot be financed by expiring FY26 IIJA allotments alone; durable affordability requires permanent EFC WIIA grant renewals, NYC/Upstate no-cost private-side LSLR ordinances, and countywide Long Island/Rockland PFAS/AOP pooling."
+
+[[pillar]]
+id = "nyc_aqueduct_upstate_great_lakes_and_pooled_lslr"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · NYC 10.0 ppb Lead, Monroe OCCT Vio & Delaware/Great Lakes Redundancy"
+title = "Pair 214 MGD Aqueduct/Great Lakes Backup with 9.4-Yr No-Cost Block LSLR & OCCT Cure"
+tagline = "Save $671.5M capex & $1,012.7M NPV while cutting NYC lead 10.0 -> 1.96 ppb & curing Monroe OCCT ($3.82/mo)"
+sandbox_model = "ny_nyc_upstate_lslr_grid"
+cities = ["new_york_city", "monroe_county", "buffalo"]
+bodies = ["nysdoh", "nys_efc", "local_utilities"]
+seams = ["ny_nyc_lead_and_383k_lines", "ny_89b_backlog_and_fragmentation"]
+capex_label = "$2,978.5M certified NYC Aqueduct & Upstate Great Lakes grid ($328/person)"
+savings_label = "Saves $671.5M capex & $1,012.7M 20-yr NPV vs. piecemeal urban patches; sustains 108% drought-outage backup ($3.82/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ny_nyc_upstate_lslr_grid, 9/9 checks) proves leaving property-owner cost barriers to stall NYC/Buffalo/Rochester LSLR alongside solo upstate plants locks in $3,650.0M capex ($4,819M NPV) — while low-capex proxies drop to 67% coverage during multi-month aqueduct shutdowns and spike to 5.6 ppb lead during excavation. Certifying 214 MGD Croton/Great Lakes backup transfer via a 120-in AWWA trunk, 9.4-yr pooled curb-to-tap block LSLR (10.0 -> 1.96 ppb), and 95% Monroe OCCT/leak cure passes 9/9 checks at $3.82/mo."
+concrete_action = "NYC DEP, Buffalo Water Authority, MCWA, and NYS EFC pair WIIA grants, EPA WIFIA loans, and BIL LSLR funds to launch no-cost private-side block LSLR across NYC, Buffalo, and Rochester while curing Monroe County's Jan 2025 OCCT violation and expanding MCWA Lake Ontario wholesale."
+policy_lever = "NYS EFC WIIA + EPA WIFIA & BIL LSLR Grants + NYC/Upstate No-Cost Full LSLR Ordinances + EPA 2027/2037 LCRI."
+source = "https://www.nyc.gov/site/dep/index.page"
+
+[[pillar]]
+id = "long_island_and_rockland_pooled_gac_aop_hub"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Suffolk 17.4 ppt PFOS, Veolia 16 PFAS Vios & 40+ Nassau Micro-Districts"
+title = "Replicate SCWA Scale: 16.4-Min Pooled GAC+IX, 747 mJ UV-AOP & 54-In Blending Loops"
+tagline = "Save $168.3M capex & $293.5M NPV while cutting PFOS/PFOA 17.4 -> 1.16 ppt & 1,4-Dioxane 3.2 -> 0.40 ppb ($6.81/mo)"
+sandbox_model = "ny_long_island_pfas_aop"
+cities = ["suffolk_county", "veolia_ny"]
+bodies = ["nysdoh", "nysdec", "nys_efc", "nypsc", "local_utilities"]
+seams = ["ny_pfas_long_island_and_rockland"]
+capex_label = "$721.7M certified Long Island & Lower Hudson PFAS/AOP hub ($527/person)"
+savings_label = "Saves $168.3M capex & $293.5M 20-yr NPV vs. 40+ siloed Nassau/Rockland skids; cures Veolia 16-vio streak ($6.81/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ny_long_island_pfas_aop, 9/9 checks) proves forcing 40+ fragmented Nassau village districts and Rockland wellheads to build isolated GAC & UV-peroxide AOP plants locks in $890.0M capex ($1,311M NPV) — while thin-bed proxies spike to 5.5 ppt PFAS and 3.03 ppb 1,4-dioxane (3x NY's 1.0 ppb MCL) under plume surges. Certifying 16.4-min pooled GAC+IX (17.4 -> 1.16 ppt), 747 mJ/cm2 UV-AOP (3.2 -> 0.40 ppb), a 54-in AWWA blending loop, and 94% Veolia/Nassau compliance cure passes 9/9 checks at $6.81/mo."
+concrete_action = "NYSDOH, NYSDEC, EFC, NYPSC, SCWA, Nassau districts, and Veolia NY pool GAC reactivation contracts, bidirectional wellfield interties, WIIA grants, and 3M PFAS settlement funds ($170M+ SCWA anchor) to end Veolia's 2023–2026 PFOA/PFOS MCL violation streak and Nassau deferrals."
+policy_lever = "NYS EFC WIIA & BIL EC Grants + 3M/DuPont PFAS Settlement Pooling + NYPSC Veolia Compliance Orders + NYSDEC Superfund Recovery."
+source = "https://www.scwa.com/"
+
+[[pillar]]
+id = "align_ny_10ppt_pfas_to_4ppt_across_52_utilities"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–5 · Align NYSDOH 10 ppt Rule to EPA 4 ppt Across 52 Utilities (2.46M Residents)"
+title = "Finalize NYSDOH 4.0 ppt PFAS Alignment & Fund Remaining 50 UCMR 5 Utilities by 2029"
+tagline = "Protect all 2,458,110 PFAS-exposed New Yorkers (14.4% tested) & enforce NYSDEC polluter-pays recovery"
+sandbox_model = "ny_long_island_pfas_aop"
+cities = ["suffolk_county", "veolia_ny"]
+bodies = ["nysdoh", "nysdec", "nys_efc", "nypsc"]
+seams = ["ny_pfas_long_island_and_rockland"]
+capex_label = "50 remaining UCMR 5 PFAS utilities + NYSDEC Superfund plume remediation"
+savings_label = "Closes the 10 ppt -> 4 ppt compliance gap across 2.46M New Yorkers before EPA's 2029 deadline"
+what_model_proves = "New York pioneered 10 ppt PFOA/PFOS and 1 ppb 1,4-dioxane state MCLs in August 2020, yet EPA UCMR 5 shows 52 NY utilities serving 2.46 million residents still exceed EPA's binding 4.0 ppt 2029 federal standard (and Veolia Rockland logged 16 state violations through April 2026)."
+concrete_action = "NYSDOH finalizes its 4.0 ppt PFOA/PFOS state MCL update, EFC directs FY26 BIL Emerging Contaminants grants ($59.4M) and WIIA awards to the remaining 50 affected utilities, and NYSDEC enforces Superfund cost recovery against industrial/AFFF dischargers."
+policy_lever = "NYSDOH 10 NYCRR Subpart 5-1 PFAS Rulemaking + NYSDEC Superfund Polluter-Pays Orders + EFC BIL EC Grants."
+source = "https://www.health.ny.gov/environmental/water/drinking/"
+
+[[pillar]]
+id = "sustain_wiia_against_89b_backlog_and_2253_cws"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Bridge $89.1B (#2 U.S.) Backlog & Consolidate Distressed Upstate CWS"
+title = "Make EFC WIIA Grants Permanent Post-FY26 & Consolidate 53 Failing Upstate Systems"
+tagline = "Replace expiring $450M FY26 IIJA funds & extend MCWA/Erie Great Lakes wholesale to small upstate towns"
+sandbox_model = "ny_nyc_upstate_lslr_grid"
+cities = ["new_york_city", "monroe_county", "buffalo"]
+bodies = ["nys_efc", "nysdoh", "local_utilities"]
+seams = ["ny_89b_backlog_and_fragmentation", "ny_nyc_lead_and_383k_lines"]
+capex_label = "Permanent multi-year WIIA capital grants + upstate intermunicipal consolidation bonuses"
+savings_label = "Cures 53 health-violating CWS (18 Serious Violators) & bridges post-FY26 federal cliff"
+what_model_proves = "New York carries America's #2 largest water backlog ($89.1B: $35.1B drinking water + $53.9B clean water = $4,454/person) across 2,253 community utilities (7,784 total PWS), while FY26 IIJA/BIL allotments ($390.9M Gen Supp + $59.4M EC) expire after FY 2026 leaving only $97.6M/yr in federal EPA base SRF capitalization."
+concrete_action = "Enact permanent annual Clean Water Infrastructure Act / WIIA appropriations at NYS EFC with priority scoring for county water-authority mergers (modeled on MCWA and SCWA) and all 18 EPA Serious Violators."
+policy_lever = "NYS Clean Water Infrastructure Act (WIIA) Renewal + EFC Intermunicipal Grant (IMG) Consolidation Track."
+source = "https://efc.ny.gov/"
+
+[[pillar]]
+id = "close_250m_private_well_and_awwa_leak_blind_spots"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Protect 2.50M Rural Private-Well Residents & Publish AWWA M36 Audits"
+title = "Enact Statewide Home-Sale Private-Well Testing, Plume RO Grants & AWWA Leak Audits"
+tagline = "Close the SDWA blind spot for 1 in 8 New Yorkers (2.50M) & track statewide leaks against Dutch 6.5% bar"
+sandbox_model = "ny_long_island_pfas_aop"
+cities = ["suffolk_county", "veolia_ny"]
+bodies = ["nysdoh", "nysdec", "nys_efc"]
+seams = ["ny_private_wells_250m"]
+capex_label = "Statewide property-transfer private-well testing + plume-corridor POU RO / main-extension grants"
+savings_label = "Protects 2,499,435 rural/upstate & Eastern Long Island well residents from unmonitored PFAS, nitrate & arsenic"
+what_model_proves = "2.50 million New Yorkers (12.5% of the state) drink from private wells outside federal SDWA testing in Hudson Valley, Finger Lakes, and Eastern Long Island aquifers — and New York still publishes no statewide audited AWWA M36 water-loss total across its 2,253 utilities."
+concrete_action = "Expand local county private-well sale-testing ordinances into a statewide NYSDOH real-estate testing standard (PFAS, nitrate, arsenic, coliform), pair NYSDEC plume maps with free NSF-58 RO or public-main hookups, and mandate annual validated AWWA M36 leak audits for all large NY utilities."
+policy_lever = "NYS Statewide Private-Well Transfer Testing Statute + NYSDEC/EFC Plume Main-Extension Grants + Mandatory AWWA M36 Audits."
+source = "https://dec.ny.gov/environmental-protection/water"
