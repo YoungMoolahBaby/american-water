@@ -662,6 +662,7 @@ pub fn eval_county_screening_v2_json(
     max_pfas_ppt: f64,
     private_well_pop: f64,
     home_use_lpd: f64,
+    median_income_usd: f64,
     vio_mask: u32,
     consolidate_pct: f64,
     gac_ebct_min: f64,
@@ -880,7 +881,18 @@ pub fn eval_county_screening_v2_json(
     let net_local_capex_m = capex_m * (1.0 - grant);
     let annual_ratepayer_m = net_local_capex_m / pv + annual_om_m;
     let monthly_bill_usd = (annual_ratepayer_m * 1_000_000.0) / (total_households * 12.0);
-    let bill_cap = 18.0;
+    // Real EPA-anchored incremental upgrade affordability cap: 0.35% of county MHI / 12
+    // (clamped $6/mo..$35/mo; falls back to $18/mo only when MHI is absent, e.g. Tribal overlay)
+    let bill_cap = if median_income_usd >= 10_000.0 {
+        ((median_income_usd * 0.0035) / 12.0).clamp(6.0, 35.0)
+    } else {
+        18.0
+    };
+    let bill_note = if median_income_usd >= 10_000.0 {
+        "MHI-anchored incremental bill cap (0.35% of county MHI / 12); low-MHI DAC counties require SRF principal forgiveness."
+    } else {
+        "Baseline $18/mo incremental cap; rural & Tribal communities require federal grants / principal forgiveness."
+    };
 
     let checks = [
         CheckRow {
@@ -967,14 +979,14 @@ pub fn eval_county_screening_v2_json(
         },
         CheckRow {
             id: "county_bill_affordability",
-            name: "Household Monthly Bill Affordability Cap",
+            name: "Household Monthly Bill Affordability Cap (0.35% MHI)",
             is_holdout: false,
             actual: monthly_bill_usd,
             threshold: bill_cap,
             op: "<=",
             unit: "$/mo",
             passed: monthly_bill_usd <= bill_cap,
-            note: "Rural small-system counties require SRF grants or regional pooling to stay <= $18/mo.",
+            note: bill_note,
         },
         CheckRow {
             id: "county_econ_holdout",
@@ -995,7 +1007,7 @@ pub fn eval_county_screening_v2_json(
     let mut out = String::with_capacity(2800);
     let _ = write!(
         out,
-        "{{\"model\":\"county_screening\",\"passed\":{},\"passed_count\":{},\"total_checks\":{},\"kpis\":[{{\"label\":\"Matched Treatment Train\",\"value\":{},\"sub\":\"Demand {:.1} MGD ({:.0} gpcd USGS-anchored) · Private wells ${:.1}M\"}},{{\"label\":\"Screening Capex\",\"value\":\"${:.1}M\",\"sub\":\"Saves ${:.1}M vs. ${:.1}M siloed fixes (Chem ${:.1}M)\"}},{{\"label\":\"20-Yr Lifecycle NPV\",\"value\":\"${:.1}M\",\"sub\":\"Stressed ${:.1}M vs. ${:.1}M siloed NPV\"}},{{\"label\":\"Est. Household Bill\",\"value\":\"${:.2}/mo\",\"sub\":\"At {:.0}% SRF grant share ({:.0} households · {}/{} {})\"}},{{\"label\":\"Screening Gate\",\"value\":\"{}/{} {}\",\"sub\":\"Contaminant-specific & private-well screening model\"}}],\"bars\":[{{\"label\":\"Finished PFAS (ppt)\",\"now\":{:.2},\"val\":{:.2},\"bar\":2.0,\"bar_lbl\":\"<= 2.0\"}},{{\"label\":\"Peak Tap Lead (ppb)\",\"now\":{:.2},\"val\":{:.2},\"bar\":5.0,\"bar_lbl\":\"<= 5.0\"}},{{\"label\":\"SDWIS Remediation (%)\",\"now\":100.0,\"val\":{:.1},\"bar\":80.0,\"bar_lbl\":\">= 80%\"}},{{\"label\":\"Household Bill ($/mo)\",\"now\":{:.2},\"val\":{:.2},\"bar\":18.0,\"bar_lbl\":\"<= $18\"}}],",
+        "{{\"model\":\"county_screening\",\"passed\":{},\"passed_count\":{},\"total_checks\":{},\"kpis\":[{{\"label\":\"Matched Treatment Train\",\"value\":{},\"sub\":\"Demand {:.1} MGD ({:.0} gpcd USGS-anchored) · Private wells ${:.1}M\"}},{{\"label\":\"Screening Capex\",\"value\":\"${:.1}M\",\"sub\":\"Saves ${:.1}M vs. ${:.1}M siloed fixes (Chem ${:.1}M)\"}},{{\"label\":\"20-Yr Lifecycle NPV\",\"value\":\"${:.1}M\",\"sub\":\"Stressed ${:.1}M vs. ${:.1}M siloed NPV\"}},{{\"label\":\"Est. Household Bill\",\"value\":\"${:.2}/mo\",\"sub\":\"Cap <= ${:.2}/mo · At {:.0}% SRF grant ({:.0} hh)\"}},{{\"label\":\"Screening Gate\",\"value\":\"{}/{} {}\",\"sub\":\"Contaminant-specific, private-well & MHI affordability model\"}}],\"bars\":[{{\"label\":\"Finished PFAS (ppt)\",\"now\":{:.2},\"val\":{:.2},\"bar\":2.0,\"bar_lbl\":\"<= 2.0\"}},{{\"label\":\"Peak Tap Lead (ppb)\",\"now\":{:.2},\"val\":{:.2},\"bar\":5.0,\"bar_lbl\":\"<= 5.0\"}},{{\"label\":\"SDWIS Remediation (%)\",\"now\":100.0,\"val\":{:.1},\"bar\":80.0,\"bar_lbl\":\">= 80%\"}},{{\"label\":\"Household Bill ($/mo)\",\"now\":{:.2},\"val\":{:.2},\"bar\":{:.2},\"bar_lbl\":\"<= ${:.0}\"}}],",
         passed,
         passed_count,
         total_checks,
@@ -1011,11 +1023,9 @@ pub fn eval_county_screening_v2_json(
         num_or_zero(stressed_npv_m),
         num_or_zero(siloed_npv_m),
         num_or_zero(monthly_bill_usd),
+        bill_cap,
         fed_grant_pct.clamp(0.0, 95.0),
         total_households,
-        passed_count,
-        total_checks,
-        if passed { "PASS" } else { "FAIL" },
         passed_count,
         total_checks,
         if passed { "PASS" } else { "FAIL" },
@@ -1024,8 +1034,10 @@ pub fn eval_county_screening_v2_json(
         num_or_zero(raw_lead.max(5.0)),
         num_or_zero(finished_lead),
         num_or_zero(sdwis_remed_pct),
-        num_or_zero(monthly_bill_usd.max(18.0)),
+        num_or_zero(monthly_bill_usd.max(bill_cap)),
         num_or_zero(monthly_bill_usd),
+        bill_cap,
+        bill_cap,
     );
     append_checks(&mut out, &checks);
     out.push('}');
@@ -1052,6 +1064,7 @@ pub fn eval_county_screening_json(
         health_vio_cws,
         max_lead_ppb,
         max_pfas_ppt,
+        0.0,
         0.0,
         0.0,
         0,
@@ -1102,6 +1115,7 @@ pub extern "C" fn eval_county_screening_v2(
     max_pfas_ppt: f64,
     private_well_pop: f64,
     home_use_lpd: f64,
+    median_income_usd: f64,
     vio_mask: u32,
     consolidate_pct: f64,
     gac_ebct_min: f64,
@@ -1118,6 +1132,7 @@ pub extern "C" fn eval_county_screening_v2(
         max_pfas_ppt,
         private_well_pop,
         home_use_lpd,
+        median_income_usd,
         vio_mask,
         consolidate_pct,
         gac_ebct_min,
@@ -1271,10 +1286,10 @@ mod tests {
 
     #[test]
     fn county_screening_v2_matches_real_sdwis_chemistry_and_private_wells() {
-        // Kern-like county: Arsenic + Nitrate violations + 55k private wells + 280 L/d home use
+        // Kern-like county: Arsenic + Nitrate violations + 55k private wells + 280 L/d + $68k MHI
         let mask = VIO_ARSENIC | VIO_NITRATE | VIO_DBP;
         let ok = eval_county_screening_v2_json(
-            850_000.0, 140.0, 110.0, 28.0, 8.5, 22.0, 55_000.0, 280.0, mask,
+            850_000.0, 140.0, 110.0, 28.0, 8.5, 22.0, 55_000.0, 280.0, 68_000.0, mask,
             85.0, 16.0, 10.0, 80.0, 55.0,
         );
         assert!(ok.contains("\"passed\":true"), "{ok}");
@@ -1286,16 +1301,23 @@ mod tests {
 
         // Under-funding private-well vouchers (20%) must fail county_private_well_coverage
         let bad_wells = eval_county_screening_v2_json(
-            850_000.0, 140.0, 110.0, 28.0, 8.5, 22.0, 55_000.0, 280.0, mask,
+            850_000.0, 140.0, 110.0, 28.0, 8.5, 22.0, 55_000.0, 280.0, 68_000.0, mask,
             85.0, 16.0, 10.0, 20.0, 55.0,
         );
         assert!(bad_wells.contains("\"passed\":false"), "{bad_wells}");
 
         // Ignoring DBP precursor contact (4 min EBCT) must fail county_sdwis_remediation
         let bad_dbp = eval_county_screening_v2_json(
-            200_000.0, 30.0, 20.0, 8.0, 2.0, 0.0, 0.0, 220.0, VIO_DBP,
+            200_000.0, 30.0, 20.0, 8.0, 2.0, 0.0, 0.0, 220.0, 75_000.0, VIO_DBP,
             85.0, 4.0, 10.0, 80.0, 55.0,
         );
         assert!(bad_dbp.contains("\"passed\":false"), "{bad_dbp}");
+
+        // Low-MHI DAC county ($22k MHI -> $6.42/mo cap) with 0% grant must fail affordability
+        let bad_dac = eval_county_screening_v2_json(
+            25_000.0, 14.0, 12.0, 5.0, 12.0, 15.0, 8_000.0, 210.0, 22_000.0, VIO_ARSENIC,
+            85.0, 15.0, 10.0, 80.0, 0.0,
+        );
+        assert!(bad_dac.contains("\"passed\":false"), "{bad_dac}");
     }
 }

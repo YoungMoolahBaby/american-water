@@ -1287,6 +1287,7 @@
         if (ncsFilter === "lead5" && c.l5 <= 0) return false;
         if (ncsFilter === "vio" && c.vio <= 0) return false;
         if (ncsFilter === "open" && (!c.ovio || c.ovio <= 0)) return false;
+        if (ncsFilter === "dac" && !c.dac) return false;
         if (ncsFilter === "sigdef" && (!c.sd || c.sd <= 0)) return false;
         if (ncsFilter === "untreated" && (!c.ut || c.ut <= 0)) return false;
         if (ncsFilter === "wells30" && (!c.w || !c.pop || (c.w / c.pop) < 0.30)) return false;
@@ -1307,6 +1308,10 @@
           return zipFipsList.indexOf(a.fips) - zipFipsList.indexOf(b.fips);
         }
         if (ncsSort === "open") return (b.ovio || 0) - (a.ovio || 0) || b.pop - a.pop;
+        if (ncsSort === "mhi") {
+          const ma = a.mhi || 1e9, mb = b.mhi || 1e9;
+          return ma - mb || b.pop - a.pop;
+        }
         if (ncsSort === "pfas") return (b.pfas || -1) - (a.pfas || -1) || b.pop - a.pop;
         if (ncsSort === "lead") return (b.lead || -1) - (a.lead || -1) || b.pop - a.pop;
         if (ncsSort === "vio") return b.vio - a.vio || b.pop - a.pop;
@@ -1347,8 +1352,10 @@
         if (c.wb > 0) cwsSubParts.push(c.wb + " buy");
         if (c.ut > 0) cwsSubParts.push(c.ut + " raw");
         const cwsSub = cwsSubParts.length > 0 ? '<div class="cell-sub">' + escHtml(cwsSubParts.join(" · ")) + '</div>' : '';
-        const subMeta = c.ov ? 'Federal Tribal Overlay · ' + c.sm + ' small CWS' : 'FIPS ' + escHtml(c.fips) + ' · ' + c.sm + ' small CWS (&le;3,300 pop)';
-        return '<tr><td><a class="state-row-link" href="' + escHtml(href) + '"><span class="mono state-code-box">' + escHtml(c.sh) + '</span> <strong>' + escHtml(c.name) + '</strong></a><div class="cell-sub mono">' + subMeta + '</div></td>'
+        const dacTag = c.dac ? ' <span class="pill pill-warn mono">DAC</span>' : '';
+        const mhiSub = c.mhi ? ' · $' + Math.round(c.mhi / 1000) + 'k MHI' + (c.pov !== null ? ' (' + c.pov.toFixed(0) + '% pov)' : '') : '';
+        const subMeta = c.ov ? 'Federal Tribal Overlay · ' + c.sm + ' small CWS' : 'FIPS ' + escHtml(c.fips) + ' · ' + c.sm + ' small CWS' + mhiSub;
+        return '<tr><td><a class="state-row-link" href="' + escHtml(href) + '"><span class="mono state-code-box">' + escHtml(c.sh) + '</span> <strong>' + escHtml(c.name) + '</strong></a>' + dacTag + '<div class="cell-sub mono">' + subMeta + '</div></td>'
           + '<td class="num mono">' + c.pop.toLocaleString() + wellSub + '</td>'
           + '<td class="num mono small">' + homeCell + '</td>'
           + '<td class="num mono">' + c.cws + cwsSub + '</td>'
@@ -1476,6 +1483,7 @@
           c.pfas || 0,
           c.wells || 0,
           c.home_l || 0,
+          c.mhi || 0,
           vioMask,
           consol,
           ebct,
@@ -1560,6 +1568,11 @@
           const hVal = c.home_l !== null ? Math.round(c.home_l) + " L/person/day" : "—";
           cards.push({ label: "Private Wells & Home Use", value: wVal, sub: wpct + " · " + hVal + " (vs. DK 97 L/d)" });
         }
+        if (c.mhi !== null) {
+          const povStr = c.pov !== null ? c.pov.toFixed(1) + "% poverty" : "";
+          const dacStr = c.dac ? "DWSRF DAC eligible (principal forgiveness)" : "Above 80% state MHI";
+          cards.push({ label: "Median Income & DAC", value: "$" + c.mhi.toLocaleString(), sub: (povStr ? povStr + " · " : "") + dacStr });
+        }
         kpisEl.innerHTML = cards.map((k) =>
           '<div class="sb-kpi"><div class="sb-kpi-lbl">' + escHtml(k.label) + '</div><div class="sb-kpi-val mono">' + escHtml(k.value) + '</div><div class="sb-kpi-sub">' + escHtml(k.sub) + '</div></div>'
         ).join("");
@@ -1613,6 +1626,7 @@
         if (ctyFilter === "lead" && c.lead_gt5 <= 0) return false;
         if (ctyFilter === "vio" && c.vio_cws <= 0) return false;
         if (ctyFilter === "open" && (!c.ovio_cws || c.ovio_cws <= 0)) return false;
+        if (ctyFilter === "dac" && !c.dac) return false;
         if (ctyFilter === "sigdef" && (!c.sd || c.sd <= 0)) return false;
         if (ctyFilter === "wells30" && (!c.wells || !c.pop || (c.wells / c.pop) < 0.30)) return false;
         if (ctyFilter === "frag" && c.small_cws < 10) return false;

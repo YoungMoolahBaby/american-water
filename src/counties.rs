@@ -33,10 +33,16 @@ pub struct CountyMeta {
     pub ucmr5_release: String,
     pub census_year: u16,
     pub usgs_year: Option<u16>,
+    #[serde(default)]
+    pub income_year: Option<u16>,
+    #[serde(default)]
+    pub state_mhi_usd: Option<u32>,
     pub source_sdwis: String,
     pub source_ucmr5: String,
     pub source_census: String,
     pub source_usgs: Option<String>,
+    #[serde(default)]
+    pub source_income: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -45,6 +51,12 @@ pub struct CountyRecord {
     pub fips: String,
     pub name: String,
     pub population: u64,
+    #[serde(default)]
+    pub median_income_usd: Option<u32>,
+    #[serde(default)]
+    pub poverty_pct: Option<f64>,
+    #[serde(default)]
+    pub dac_eligible: bool,
     pub private_well_pop: Option<u64>,
     pub home_use_lpd: Option<f64>,
     pub cws_count: u32,
@@ -139,6 +151,11 @@ impl CountyDataset {
                 problems.push(format!("counties.meta.source_usgs: invalid URL '{u}'"));
             }
         }
+        if let Some(u) = &self.meta.source_income {
+            if !is_valid_url(u) {
+                problems.push(format!("counties.meta.source_income: invalid URL '{u}'"));
+            }
+        }
         if self.county.is_empty() {
             problems.push("counties: no [[county]] entries".into());
         }
@@ -174,6 +191,11 @@ impl CountyDataset {
                     problems.push(format!("county.{}: invalid home_use_lpd {v}", c.name));
                 }
             }
+            if let Some(v) = c.poverty_pct {
+                if !v.is_finite() || !(0.0..=100.0).contains(&v) {
+                    problems.push(format!("county.{}: invalid poverty_pct {v}", c.name));
+                }
+            }
             if let Some(v) = c.max_lead_ppb {
                 if !v.is_finite() || !(0.0..=500.0).contains(&v) {
                     problems.push(format!("county.{}: implausible max_lead_ppb {v} (expected 0..=500 ppb)", c.name));
@@ -206,17 +228,20 @@ impl CountyDataset {
         let mut out = String::with_capacity(self.county.len() * 240 + self.utility.len() * 140);
         let _ = write!(
             out,
-            "{{\"meta\":{{\"state_id\":{},\"state_name\":{},\"sdwis_release\":{},\"ucmr5_release\":{},\"census_year\":{},\"usgs_year\":{},\"source_sdwis\":{},\"source_ucmr5\":{},\"source_census\":{},\"source_usgs\":{}}},\"counties\":[",
+            "{{\"meta\":{{\"state_id\":{},\"state_name\":{},\"sdwis_release\":{},\"ucmr5_release\":{},\"census_year\":{},\"usgs_year\":{},\"income_year\":{},\"state_mhi\":{},\"source_sdwis\":{},\"source_ucmr5\":{},\"source_census\":{},\"source_usgs\":{},\"source_income\":{}}},\"counties\":[",
             json_str(&self.meta.state_id),
             json_str(&self.meta.state_name),
             json_str(&self.meta.sdwis_release),
             json_str(&self.meta.ucmr5_release),
             self.meta.census_year,
             opt_u16(self.meta.usgs_year),
+            opt_u16(self.meta.income_year),
+            opt_u32(self.meta.state_mhi_usd),
             json_str(&self.meta.source_sdwis),
             json_str(&self.meta.source_ucmr5),
             json_str(&self.meta.source_census),
             opt_str(self.meta.source_usgs.as_deref()),
+            opt_str(self.meta.source_income.as_deref()),
         );
         for (i, c) in self.county.iter().enumerate() {
             if i > 0 {
@@ -224,10 +249,13 @@ impl CountyDataset {
             }
             let _ = write!(
                 out,
-                "{{\"fips\":{},\"name\":{},\"pop\":{},\"wells\":{},\"home_l\":{},\"cws\":{},\"small_cws\":{},\"cws_pop\":{},\"gw\":{},\"sw\":{},\"wb\":{},\"wh\":{},\"ut\":{},\"sd\":{},\"da\":{},\"vio_cws\":{},\"ovio_cws\":{},\"sv_cws\":{},\"vio_tot\":{},\"vio_causes\":{},\"mcl_peaks\":{},\"lead\":{},\"lead_gt5\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{},\"pfas_test\":{}}}",
+                "{{\"fips\":{},\"name\":{},\"pop\":{},\"mhi\":{},\"pov\":{},\"dac\":{},\"wells\":{},\"home_l\":{},\"cws\":{},\"small_cws\":{},\"cws_pop\":{},\"gw\":{},\"sw\":{},\"wb\":{},\"wh\":{},\"ut\":{},\"sd\":{},\"da\":{},\"vio_cws\":{},\"ovio_cws\":{},\"sv_cws\":{},\"vio_tot\":{},\"vio_causes\":{},\"mcl_peaks\":{},\"lead\":{},\"lead_gt5\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{},\"pfas_test\":{}}}",
                 json_str(&c.fips),
                 json_str(&c.name),
                 c.population,
+                opt_u32(c.median_income_usd),
+                opt_f64(c.poverty_pct, 1),
+                c.dac_eligible,
                 opt_u64(c.private_well_pop),
                 opt_f64(c.home_use_lpd, 1),
                 c.cws_count,
@@ -305,6 +333,7 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
     let mut total_hubs: u64 = 0;
     let mut total_untreated: u64 = 0;
     let mut total_sig_def: u64 = 0;
+    let mut total_dac: u64 = 0;
 
     for &(st_id, st_short, is_overlay, ds) in packs {
         total_cws += ds.utility.len();
@@ -322,6 +351,9 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
             total_hubs += u64::from(c.wholesale_hubs);
             total_untreated += u64::from(c.untreated_source_cws);
             total_sig_def += u64::from(c.sig_def_cws);
+            if c.dac_eligible && !is_overlay {
+                total_dac += 1;
+            }
             if let Some(w) = c.private_well_pop {
                 total_wells += w;
             }
@@ -343,10 +375,10 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
             .then_with(|| a.3.fips.cmp(&b.3.fips))
     });
 
-    let mut out = String::with_capacity(rows.len() * 260 + 340);
+    let mut out = String::with_capacity(rows.len() * 290 + 380);
     let _ = write!(
         out,
-        "{{\"total_counties\":{},\"total_tribal_regions\":{},\"total_cws\":{},\"total_vio_cws\":{},\"total_open_vio_cws\":{},\"total_pfas_ex\":{},\"total_lead_gt5\":{},\"total_wells\":{},\"total_buyers\":{},\"total_hubs\":{},\"total_untreated\":{},\"total_sig_def\":{},\"counties\":[",
+        "{{\"total_counties\":{},\"total_tribal_regions\":{},\"total_cws\":{},\"total_vio_cws\":{},\"total_open_vio_cws\":{},\"total_pfas_ex\":{},\"total_lead_gt5\":{},\"total_wells\":{},\"total_buyers\":{},\"total_hubs\":{},\"total_untreated\":{},\"total_sig_def\":{},\"total_dac\":{},\"counties\":[",
         total_counties,
         total_tribal_regions,
         total_cws,
@@ -359,6 +391,7 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
         total_hubs,
         total_untreated,
         total_sig_def,
+        total_dac,
     );
     for (i, &(st_id, st_short, is_overlay, c, _)) in rows.iter().enumerate() {
         if i > 0 {
@@ -366,13 +399,16 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
         }
         let _ = write!(
             out,
-            "{{\"fips\":{},\"name\":{},\"st\":{},\"sh\":{},\"ov\":{},\"pop\":{},\"w\":{},\"hl\":{},\"cws\":{},\"sm\":{},\"wb\":{},\"wh\":{},\"ut\":{},\"sd\":{},\"da\":{},\"vio\":{},\"ovio\":{},\"vc\":{},\"mp\":{},\"lead\":{},\"l5\":{},\"pfas\":{},\"pn\":{},\"pex\":{}}}",
+            "{{\"fips\":{},\"name\":{},\"st\":{},\"sh\":{},\"ov\":{},\"pop\":{},\"mhi\":{},\"pov\":{},\"dac\":{},\"w\":{},\"hl\":{},\"cws\":{},\"sm\":{},\"wb\":{},\"wh\":{},\"ut\":{},\"sd\":{},\"da\":{},\"vio\":{},\"ovio\":{},\"vc\":{},\"mp\":{},\"lead\":{},\"l5\":{},\"pfas\":{},\"pn\":{},\"pex\":{}}}",
             json_str(&c.fips),
             json_str(&c.name),
             json_str(st_id),
             json_str(st_short),
             if is_overlay { 1 } else { 0 },
             c.population,
+            opt_u32(c.median_income_usd),
+            opt_f64(c.poverty_pct, 1),
+            if c.dac_eligible { 1 } else { 0 },
             opt_u64(c.private_well_pop),
             opt_f64(c.home_use_lpd, 0),
             c.cws_count,
@@ -436,6 +472,13 @@ fn json_str(s: &str) -> String {
 }
 
 fn opt_u16(v: Option<u16>) -> String {
+    match v {
+        Some(n) => n.to_string(),
+        None => "null".into(),
+    }
+}
+
+fn opt_u32(v: Option<u32>) -> String {
     match v {
         Some(n) => n.to_string(),
         None => "null".into(),
