@@ -1,0 +1,39 @@
+# District of Columbia (#21 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         USACE Washington Aqueduct (320 MGD) wholesale hub serving DC, Arlington & Falls Church.
+# [[case_study]]  real National Capital Region federal wholesale supply & Lead Free DC corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "washington_aqueduct_dc"
+city = "washington_dc"
+name = "USACE Washington Aqueduct — Dalecarlia & McMillan Plants (Wholesale to DC Water)"
+source_water = "Potomac River (Great Falls & Little Falls intakes)"
+communities_served = 4
+avg_demand_mgd = 135.0
+peak_demand_mgd = 210.0
+design_capacity_mgd = 320.0
+max_capacity_mgd = 320.0
+anchor_project = "dc_lead_free_dc"
+source = "https://www.dcwater.com/lead"
+note = "Federally operated 320 MGD Potomac River wholesale hub supplying DC Water (~632k residents plus federal campuses), Arlington County, and Falls Church/Fairfax Water—paired with DC Water's $1.5B–$1.8B Lead Free DC program replacing 42,000+ lead, galvanized, and brass lines."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "national_capital_potomac_and_lead_free_dc"
+title = "National Capital Region (DC Water & USACE Washington Aqueduct): Single-River Vulnerability & 42,000+ Lead Service Lines"
+corridor = "District of Columbia & Potomac River Basin (DC, Arlington, Falls Church)"
+cities = ["washington_dc", "joint_base_anacostia_bolling", "washington_navy_yard"]
+standalone_projects = ["dc_lead_free_dc"]
+study_year = 2025
+standalone_label = "Finance 42,000+ Lead Free DC replacements ($1.5B–$1.8B) via local rates while relying solely on run-of-river Potomac intake"
+standalone_estimate_million_low = 1500.0
+standalone_estimate_million_high = 1800.0
+regional_label = "Pair federal/IIJA-backed Lead Free DC block-by-block removal with Travilah Quarry regional drought storage & WSSC/Fairfax emergency interconnects"
+outcome = "DC Water accelerating block-by-block Lead Free DC replacements while USACE/ICPRB evaluate off-stream quarry backup storage"
+why_outcome = "The District of Columbia owns zero raw-water reservoirs and buys finished water wholesale from the U.S. Army Corps of Engineers' Washington Aqueduct (Dalecarlia & McMillan plants). While regional wholesale scale keeps treatment costs low, DC inherits a century-old legacy lead distribution network and acute single-river vulnerability—requiring joint ICPRB quarry storage and hardened WSSC/Fairfax Water emergency interconnects."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Travilah Quarry drought-storage dispatch + WSSC/Fairfax bidirectional interconnects with Lead Free DC block-level crew phasing under Potomac low-flow and 2037 federal LCRI holdouts."
+source = "https://www.nab.usace.army.mil/Missions/Washington-Aqueduct/"

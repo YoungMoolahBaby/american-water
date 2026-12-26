@@ -1,0 +1,53 @@
+# Massachusetts (#25 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         MWRA Carroll Water Treatment Plant (405 MGD peak / 275 MGD avg) serving Greater Boston.
+# [[case_study]]  real Massachusetts MWRA regional expansion (PFAS-hit towns) & metro tunnel redundancy
+#                 corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "mwra_carroll_quabbin_hub"
+city = "boston"
+name = "MWRA — John J. Carroll Water Treatment Plant (Quabbin & Wachusett Reservoirs)"
+source_water = "Protected Quabbin & Wachusett Reservoirs (unfiltered upland surface water, ozone + UV)"
+communities_served = 53
+avg_demand_mgd = 200.0
+peak_demand_mgd = 275.0
+design_capacity_mgd = 275.0
+max_capacity_mgd = 405.0
+anchor_project = "mwra_metro_water_tunnel"
+source = "https://www.mwra.com/"
+note = "New England's premier regional water authority: 275 MGD average / 405 MGD peak ozone+UV plant drawing ultra-clean, near-zero-PFAS Quabbin/Wachusett water for ~3.1 million residents across 53 communities (~200 MGD current demand = huge spare headroom), reinforced by the $2.1B Metropolitan Water Tunnel redundancy program."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "mwra_pfas_town_expansion_and_tunnels"
+title = "Greater Boston MWRA Backbone vs. Suburban PFAS-Contaminated Towns (Cambridge, South Shore & MetroWest)"
+corridor = "Greater Boston, MetroWest & South Shore (MWRA Service & Expansion Area)"
+cities = ["boston", "cambridge"]
+standalone_projects = ["mwra_metro_water_tunnel", "cambridge_sullivan_pfas_gac"]
+study_year = 2025
+standalone_label = "PFAS-impacted suburban towns spending tens of millions on standalone wellhead GAC plants while MWRA sits on ~100 MGD spare capacity ($2.1B tunnel anchor)"
+standalone_estimate_million_low = 2101.5
+standalone_estimate_million_high = 2108.5
+regional_label = "Pair MWRA's $2.1B Metropolitan Water Tunnel redundancy with streamlined MWRA regional expansion to PFAS-stressed MetroWest & South Shore towns"
+outcome = "Cambridge used its MWRA interconnect as a zero-PFAS lifeline while rebuilding GAC; MWRA advancing expansion studies for 11+ neighboring towns"
+why_outcome = "When Cambridge's Fresh Pond water exceeded Massachusetts' strict 20 ppt PFAS6 MCL, its emergency MWRA connection allowed an immediate switch to near-zero-PFAS Quabbin water while media was upgraded. Dozens of outer Boston suburbs lack that tie-in and face crushing standalone PFAS capex—even though MWRA's water demand fell from >300 MGD in the 1980s to ~200 MGD today, leaving massive safe-yield headroom."
+cortenforge_hook = "Candidate L4 CortenForge model: compare MWRA wholesale trunk extensions to PFAS-impacted South Shore/MetroWest towns against standalone town GAC/IX plants under Massachusetts 20 ppt PFAS6 / EPA 4.0 ppt MCL and single-tunnel outage holdouts."
+source = "https://www.mwra.com/"
+
+[[case_study]]
+id = "merrimack_and_central_west_ma_corridors"
+title = "Merrimack Valley & Central/Western MA (Lowell, Worcester, Springfield): Legacy Industrial Rivers & Lead Lines vs. Regional Watersheds"
+corridor = "Merrimack River (Lowell), Blackstone (Worcester) & Pioneer Valley (Springfield)"
+cities = ["lowell", "worcester", "springfield"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Separate Gateway Cities tackling century-old lead pipes, Merrimack River PFAS & high DBP precursors on constrained municipal tax bases"
+regional_label = "Expand Springfield Water & Sewer Commission (Cobble Mountain) & Worcester upland wholesale interconnects + state SRF principal forgiveness"
+outcome = "Springfield upgrading West Parish Filters ($300M+ WIFIA); Merrimack Valley towns adding PFAS barriers ahead of 2029 federal limits"
+why_outcome = "Outside MWRA, Massachusetts Gateway Cities rely on either protected upland reservoirs (Springfield's Cobble Mountain, Worcester's reservoirs) or urban rivers like the Merrimack (Lowell, Lawrence, Methuen) carrying upstream New Hampshire industrial PFAS. Coordinating Merrimack River regional PFAS treatment and upland wholesale interconnections prevents smaller valley towns from duplicating costly carbon plants."
+cortenforge_hook = "Candidate L4 CortenForge model: optimize Merrimack Valley shared GAC/IX PFAS capacity and Gateway City LSLR scheduling under Massachusetts Clean Water Trust SRF forgiveness caps."
+source = "https://www.cambridgema.gov/water"

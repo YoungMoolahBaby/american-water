@@ -1,0 +1,67 @@
+# Alabama (#27 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Birmingham Water Works & Mobile MAWSS E.M. Stickney regional hubs.
+# [[case_study]]  real Alabama metro surface-water modernization, Black Belt consolidation &
+#                 Tennessee Valley PFAS corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "birmingham_cahaba_mulberry_hub"
+city = "birmingham"
+name = "Birmingham Water Works — Shades Mountain, Putnam, Western & Carson Regional Filter Plants"
+source_water = "Cahaba River / Lake Purdy, Mulberry Fork & Inland Lake (surface water)"
+communities_served = 15
+avg_demand_mgd = 105.0
+peak_demand_mgd = 145.0
+design_capacity_mgd = 190.0
+max_capacity_mgd = 210.0
+anchor_project = "birmingham_lake_purdy_modernization"
+source = "https://www.bwwb.org/"
+note = "Alabama's largest drinking-water network (~653k residents across Jefferson, Shelby, Blount, St. Clair & Walker counties), anchoring $85M–$115.6M in Lake Purdy dam and multi-plant modernization across four interconnected surface-water plants."
+
+[[hub]]
+id = "mobile_mawss_stickney_hub"
+city = "mobile"
+name = "Mobile Area Water & Sewer System (MAWSS) — E.M. Stickney & H.E. Myers Plants"
+source_water = "Big Creek Lake (Converse Reservoir surface water)"
+communities_served = 4
+avg_demand_mgd = 42.0
+peak_demand_mgd = 60.0
+design_capacity_mgd = 90.0
+max_capacity_mgd = 100.0
+anchor_project = "mobile_stickney_wtp_reservoir"
+source = "https://www.mawss.com/"
+note = "Gulf Coast Alabama's primary surface-water hub (Stickney + Myers drawing Big Creek Lake), executing $13.9M–$64.0M in reservoir, filter, and transmission resilience upgrades with strong regional wholesale headroom."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "central_and_gulf_alabama_consolidation"
+title = "Central Alabama & Gulf Coast (Birmingham, Mobile & Montgomery): Aging Mains & Rural Black Belt Systems vs. Regional Hubs"
+corridor = "Jefferson/Shelby Metro, Black Belt & Mobile Bay Corridor"
+cities = ["birmingham", "mobile", "montgomery"]
+standalone_projects = ["birmingham_lake_purdy_modernization", "mobile_stickney_wtp_reservoir"]
+study_year = 2025
+standalone_label = "High water-loss small rural/Black Belt municipal systems running under-maintained wells & legacy mains ($98.9M–$179.6M metro anchors)"
+standalone_estimate_million_low = 98.9
+standalone_estimate_million_high = 179.6
+regional_label = "Extend regional wholesale water from Birmingham, Montgomery & MAWSS while targeting ADEM DWSRF principal forgiveness to high-loss mains"
+outcome = "Birmingham upgrading Lake Purdy/plants and MAWSS modernizing Stickney while small rural Alabama systems still face 30%–50% leakage"
+why_outcome = "Alabama's major metro utilities sit on abundant surface reservoirs (Cahaba, Big Creek Lake, Tallapoosa/Alabama Rivers), yet dozens of small rural towns and county water authorities lose 30%–50% of treated water through unmonitored leaks and lack capital for DBP or PFAS retrofits. Pairing metro wholesale supply with DMA pressure management and ADEM grant-backed main replacement closes the urban-rural reliability gap."
+cortenforge_hook = "Candidate L4 CortenForge model: optimize regional wholesale tie-ins and DMA leak-reduction sequencing across Central/Gulf Alabama under summer hurricane power-loss and high-TOC TTHM/HAA5 holdouts."
+source = "https://www.bwwb.org/"
+
+[[case_study]]
+id = "tennessee_valley_pfas_corridor"
+title = "North Alabama Tennessee River PFAS Corridor (Huntsville & Florence): Legacy Fluoropolymer Plumes vs. Regional RO/GAC"
+corridor = "Tennessee Valley (Madison, Morgan, Lawrence & Lauderdale Counties)"
+cities = ["huntsville", "florence"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Small valley water authorities drawing PFAS-impacted Tennessee River water downstream of Decatur fluoropolymer plants"
+regional_label = "Scale West Morgan–East Lawrence (WMEL) RO precedent & regional GAC/IX hubs across Huntsville/North Alabama growth corridor"
+outcome = "WMEL installed regional RO after historic Decatur PFOA/PFOS crisis; Huntsville & valley utilities planning 2029 EPA PFAS compliance"
+why_outcome = "Decades of fluoropolymer manufacturing near Decatur left one of the Southeast's best-documented river PFAS corridors along the Tennessee River—forcing rural West Morgan–East Lawrence Water Authority to build a major RO plant. As Huntsville booms, coordinating river-intake PFAS barriers and regional wholesale sharing across Madison, Morgan, and Lauderdale counties beats fragmented small-system retrofits."
+cortenforge_hook = "Candidate L4 CortenForge model: compare shared Tennessee River GAC/RO treatment hubs against individual valley-authority retrofits under 4.0 ppt PFOA/PFOS and summer low-flow concentration spike holdouts."
+source = "https://www.mawss.com/"

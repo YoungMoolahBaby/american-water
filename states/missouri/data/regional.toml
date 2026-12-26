@@ -1,0 +1,67 @@
+# Missouri (#28 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         St. Louis Water Division (360–380 MGD) & Missouri American St. Louis County hubs.
+# [[case_study]]  real Missouri metro river surplus, lead-line replacement & KC/Ozarks corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "st_louis_city_rivers_hub"
+city = "st_louis_city"
+name = "City of St. Louis Water Division — Chain of Rocks & Howard Bend Plants"
+source_water = "Mississippi River (Chain of Rocks) & Missouri River (Howard Bend)"
+communities_served = 2
+avg_demand_mgd = 120.0
+peak_demand_mgd = 175.0
+design_capacity_mgd = 360.0
+max_capacity_mgd = 380.0
+anchor_project = "st_louis_city_lslr"
+source = "https://www.stlouis-mo.gov/government/departments/public-utilities/water/"
+note = "One of the Midwest's largest dual-river treatment hubs (360–380 MGD combined capacity operating with >200 MGD average headroom), confronting a massive $500M legacy private lead service line replacement backlog on a shrunk urban population base."
+
+[[hub]]
+id = "moam_st_louis_county_hub"
+city = "st_louis_county_moam"
+name = "Missouri American Water — St. Louis County Regional Plants (Central, North, South & Meramec)"
+source_water = "Missouri River & Meramec River (surface water)"
+communities_served = 88
+avg_demand_mgd = 165.0
+peak_demand_mgd = 260.0
+design_capacity_mgd = 330.0
+max_capacity_mgd = 360.0
+anchor_project = "moam_st_louis_wifia_lslr"
+source = "https://www.amwater.com/moaw/"
+note = "Multi-plant regional investor-owned network serving ~1.1 million residents across 88 St. Louis County municipalities, backed by $84M–$185M in EPA WIFIA-assisted main replacement and lead abatement."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "st_louis_city_county_split_and_lslr"
+title = "St. Louis City–County Water Divide: 240+ MGD Idle City Capacity & $500M LSLR vs. Integrated Regional Grid"
+corridor = "Greater St. Louis (City of St. Louis & St. Louis County)"
+cities = ["st_louis_city", "st_louis_county_moam"]
+standalone_projects = ["st_louis_city_lslr", "moam_st_louis_wifia_lslr"]
+study_year = 2025
+standalone_label = "Operate two separate 300+ MGD river networks side-by-side while St. Louis City bears $500M urban lead replacement on 300k residents"
+standalone_estimate_million_low = 584.0
+standalone_estimate_million_high = 685.0
+regional_label = "Pair wholesale surplus river-plant integration & Missouri DNR IIJA lead principal forgiveness across both sides of the city-county line"
+outcome = "City and Missouri American executing separate LSLR/main programs with minimal wholesale operational pooling"
+why_outcome = "St. Louis City's Chain of Rocks and Howard Bend plants were sized for an 850,000-person industrial city and now serve ~300,000 residents—leaving massive spare capacity next door to St. Louis County's separate 88-municipality network. Coordinating regional emergency backup and concentrating federal IIJA forgiveness on the city's dense lead-line core avoids ratepayer collapse."
+cortenforge_hook = "Candidate L4 CortenForge model: evaluate bidirectional St. Louis City–County emergency wholesale transfers and pooled LSLR crew dispatch under Mississippi/Missouri River flood turbidity and 2037 LCRI holdouts."
+source = "https://www.stlouis-mo.gov/government/departments/public-utilities/water/"
+
+[[case_study]]
+id = "kansas_city_and_ozarks_regional_supply"
+title = "Kansas City (240 MGD Missouri River Hub) & Ozarks/Mid-Missouri Growth (Springfield, Columbia): Karst & Aquifer Stress vs. Regional Hubs"
+corridor = "Kansas City Metro, Mid-Missouri (Columbia) & Ozarks Plateau (Springfield)"
+cities = ["kansas_city", "springfield_mo", "columbia_mo"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Small rural Missouri towns & Ozark karst-aquifer systems facing nitrate, radium & drought vulnerability"
+regional_label = "Leverage KC Water (240 MGD Missouri River + alluvial wells) wholesale capacity & Tri-State/Ozarks regional surface reservoir partnerships"
+outcome = "KC Water wholesales across metro suburbs; Springfield/Ozarks advancing regional Stockton/Table Rock surface-water partnerships"
+why_outcome = "Kansas City's 240 MGD river+alluvial plant anchors western Missouri wholesale supply, whereas the booming Ozarks plateau sits atop fractured karst limestone vulnerable to rapid contamination and regional aquifer drawdown. Expanding joint regional surface-water pipelines across southwest and mid-Missouri prevents small towns from running out of safe groundwater."
+cortenforge_hook = "Candidate L4 CortenForge model: compare Ozarks regional surface-water wholesale pipelines (Stockton/Fellows Lake) against standalone karst-well treatment under Midwest multi-year drought and agricultural DBP/nitrate holdouts."
+source = "https://www.kcwater.us/"

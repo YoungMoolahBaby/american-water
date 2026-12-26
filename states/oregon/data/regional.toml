@@ -1,0 +1,53 @@
+# Oregon (#24 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Portland Water Bureau Bull Run 135-MGD (expandable to 225 MGD) filtration hub.
+# [[case_study]]  real Oregon Metro dual-supply (Bull Run + Willamette) & Willamette/Deschutes
+#                 corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "portland_bull_run_hub"
+city = "portland"
+name = "Portland Water Bureau — Bull Run Filtration Facility (135 MGD, Expandable to 225 MGD) & Columbia South Shore Wells"
+source_water = "Bull Run Watershed (Mt. Hood surface water) plus Columbia South Shore backup wellfield"
+communities_served = 20
+avg_demand_mgd = 95.0
+peak_demand_mgd = 145.0
+design_capacity_mgd = 135.0
+max_capacity_mgd = 225.0
+anchor_project = "portland_bull_run_filtration"
+source = "https://www.portland.gov/water"
+note = "Oregon's flagship regional wholesale supplier (~1 million Portland and suburban wholesale residents across 19 partner utilities), building the $2.46B–$2.56B Bull Run 135-MGD filtration facility (scalable to 225 MGD) to remove Cryptosporidium and harden against wildfire turbidity and earthquakes."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "portland_metro_dual_supply_bull_run_willamette"
+title = "Portland Metro Dual-Source Shift (Bull Run Filtration vs. Tualatin Valley Willamette Water Supply): Wholesale Exit vs. Regional Resilience"
+corridor = "Multnomah, Washington & Clackamas Counties (Portland Metro)"
+cities = ["portland", "tualatin_valley"]
+standalone_projects = ["portland_bull_run_filtration"]
+study_year = 2026
+standalone_label = "Build two parallel multi-billion-dollar seismically hardened treatment grids (Bull Run $2.5B + Willamette $1.6B) as major suburbs leave Portland wholesale"
+standalone_estimate_million_low = 2460.0
+standalone_estimate_million_high = 2560.0
+regional_label = "Pair Bull Run (135->225 MGD) + Willamette Water Supply Program (60->120 MGD) with bidirectional seismic interconnects across all metro partners"
+outcome = "Tualatin Valley Water District & Hillsboro launching Willamette Water Supply in 2026 as Portland builds Bull Run Filtration under federal deadline"
+why_outcome = "Portland's historically unfiltered Bull Run supply triggered an EPA Cryptosporidium filtration mandate just as fast-growing Washington County suburbs (Tualatin Valley, Hillsboro, Beaverton) built their own $1.6B seismically resilient Willamette River supply. While dual river/watershed diversity gives the metro unmatched earthquake resilience, the loss of wholesale volume pushes steeper Bull Run capital rates onto Portland retail ratepayers."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize bidirectional seismic emergency transfers between Bull Run Filtration, Columbia South Shore wells, and the Willamette Water Supply Program under Cascadia M9.0 earthquake and wildfire-ash turbidity holdouts."
+source = "https://www.portland.gov/water"
+
+[[case_study]]
+id = "willamette_valley_algal_toxins_and_deschutes"
+title = "Mid-Willamette & High-Desert Corridors (Salem, Eugene, Bend): Cyanotoxin & Wildfire Risk vs. Interconnected Regional Plants"
+corridor = "Willamette Valley (Salem, Eugene) & Central Oregon (Bend)"
+cities = ["salem", "eugene", "bend"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Single-watershed municipal systems vulnerable to summer harmful algal blooms (2018 Salem cyanotoxin crisis) & Cascade wildfire runoff"
+regional_label = "Pair ozone/GAC algal-toxin barriers, ASR groundwater backup & regional Santiam/McKenzie/Deschutes interconnects"
+outcome = "Salem added ozone treatment + ASR backup after 2018 Detroit Lake cyanotoxin advisory; Eugene expanding secondary Willamette source"
+why_outcome = "Salem's 2018 cyanotoxin 'do not drink' advisory (which hit ~200,000 people for weeks) and the 2020 Labor Day wildfires proved single-watershed Oregon utilities cannot rely on pristine snowmelt alone. Adding dual-source intakes, ozone/GAC barriers, and inter-city emergency ties protects small neighboring Santiam and McKenzie valley towns alongside core cities."
+cortenforge_hook = "Candidate L4 CortenForge model: evaluate ozone/GAC + ASR storage sizing for Salem and Eugene against severe wildfire-watershed turbidity and summer cyanotoxin (microcystin/cylindrospermopsin) holdouts."
+source = "https://www.portland.gov/water"

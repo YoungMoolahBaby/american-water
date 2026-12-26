@@ -1,0 +1,53 @@
+# Washington (#22 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Vancouver WA Clark County groundwater PFAS hub (anchoring $210M–$235M GAC buildout).
+# [[case_study]]  real Washington Southwest WA PFAS & Puget Sound mountain-watershed wholesale corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "vancouver_wa_clark_aquifer_hub"
+city = "vancouver"
+name = "City of Vancouver — Regional Orchards/Columbia Aquifer Wellfields & PFAS GAC Program"
+source_water = "Troutdale & Orchards regional groundwater aquifers"
+communities_served = 2
+avg_demand_mgd = 28.0
+peak_demand_mgd = 56.0
+design_capacity_mgd = 75.0
+max_capacity_mgd = 85.0
+anchor_project = "vancouver_wa_pfas_gac_program"
+source = "https://www.cityofvancouver.us/"
+note = "Southwest Washington's largest municipal groundwater hub serving ~373,000 Vancouver/Clark County residents, deploying a $210M–$235M system-wide Granular Activated Carbon (GAC) filtration program across affected water stations to meet EPA's 4 ppt PFAS MCL."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "southwest_wa_clark_county_pfas_hub"
+title = "Southwest Washington Aquifer Corridor (Vancouver & Clark PUD): Per-Station PFAS GAC vs. Regional Wellfield Consolidation"
+corridor = "Clark County / Lower Columbia Basin (Vancouver & Clark Public Utilities)"
+cities = ["vancouver", "clark_pud"]
+standalone_projects = ["vancouver_wa_pfas_gac_program"]
+study_year = 2025
+standalone_label = "Retrofit every distributed municipal & PUD groundwater station individually with GAC vessels ($210M–$235M Vancouver program)"
+standalone_estimate_million_low = 210.0
+standalone_estimate_million_high = 235.0
+regional_label = "Coordinate Vancouver and Clark PUD regional PFAS treatment, shared carbon-reactivation contracts & Paradise Point Columbia alluvial supply"
+outcome = "Vancouver executing multi-station GAC retrofits ahead of 2029 EPA MCL while Clark PUD scales regional Columbia alluvial production"
+why_outcome = "Both Vancouver and Clark Public Utilities pump from shared Clark County aquifers facing widespread urban/industrial PFAS detections alongside rapid suburban growth. Coordinating regional treatment hubs, shared GAC changeout contracts, and clean Columbia River collector-well supplies lowers duplicate peak-capacity capex across the county."
+cortenforge_hook = "Candidate L4 CortenForge model: optimize centralized vs. per-station GAC vessel placement across Vancouver and Clark PUD under EPA 4.0 ppt PFOA/PFOS (2.0 ppt Danish stretch) and summer irrigation peak holdouts."
+source = "https://www.cityofvancouver.us/"
+
+[[case_study]]
+id = "puget_sound_cascade_wholesale_corridor"
+title = "Puget Sound Cascade Watersheds (Seattle Cedar/Tolt 172 MGD Firm & Tacoma Green River) vs. Inland Groundwater (Spokane)"
+corridor = "Central Puget Sound (Seattle, Tacoma) & Spokane Valley–Rathdrum Prairie Aquifer"
+cities = ["seattle", "tacoma", "spokane"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Suburban Puget Sound cities relying on shallow urban wells vulnerable to PFAS & low summer baseflow"
+regional_label = "Leverage Seattle Public Utilities (172 MGD firm Cedar/Tolt yield, ~115 MGD avg) & Tacoma Water regional wholesale pipelines (Cascade Water Alliance)"
+outcome = "Seattle & Tacoma wholesale grids already serve ~2M+ Puget Sound residents with low-PFAS Cascade snowmelt; Spokane relies on sole-source aquifer"
+why_outcome = "Seattle Public Utilities (Cedar + Tolt = 172 MGD firm yield serving 1.5M+ via 19 wholesale partners) and Tacoma Water's Regional Water Supply System demonstrate how protected mountain-watershed wholesale authorities eliminate suburban PFAS and water-quality compliance risk. Preserving snowpack storage and seismic transmission resilience—while protecting Spokane's sole-source aquifer from industrial/AFFF plumes—are Washington's core L4 priorities."
+cortenforge_hook = "Candidate L4 CortenForge model: stress-test Seattle/Tacoma regional Cascade transmission interconnects under Cascadia Subduction Zone seismic pipe-break and low-snowpack climate drought holdouts."
+source = "https://www.seattle.gov/utilities"

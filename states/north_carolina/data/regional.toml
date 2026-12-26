@@ -1,0 +1,67 @@
+# North Carolina (#30 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Greensboro (Piedmont Triad) & Fayetteville PWC (Cape Fear) PFAS GAC hubs.
+# [[case_study]]  real North Carolina Cape Fear/Haw River GenX/PFAS & Piedmont metro growth
+#                 corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "greensboro_triad_pfas_hub"
+city = "greensboro"
+name = "City of Greensboro — Mitchell & Townsend Water Treatment Plants (Piedmont Triad Hub)"
+source_water = "Lakes Brandt, Higgins & Townsend plus Randleman Regional Reservoir (Haw/Deep River)"
+communities_served = 5
+avg_demand_mgd = 38.0
+peak_demand_mgd = 54.0
+design_capacity_mgd = 66.0
+max_capacity_mgd = 76.0
+anchor_project = "greensboro_pfas_gac_plants"
+source = "https://www.greensboro-nc.gov/"
+note = "Piedmont Triad's core municipal hub (~320k residents) tied into the Piedmont Triad Regional Water Authority (Randleman Lake), executing a massive $338M GAC PFAS filtration overhaul across both Mitchell and Townsend plants."
+
+[[hub]]
+id = "fayetteville_pwc_cape_fear_hub"
+city = "fayetteville"
+name = "Fayetteville PWC — P.O. Hoffer & Glenville Lake Water Treatment Plants (Cape Fear Basin)"
+source_water = "Cape Fear River & Glenville Lake (surface water)"
+communities_served = 4
+avg_demand_mgd = 32.0
+peak_demand_mgd = 48.0
+design_capacity_mgd = 57.5
+max_capacity_mgd = 57.5
+anchor_project = "fayetteville_pwc_pfas_gac"
+source = "https://www.faypwc.com/"
+note = "Mid-Cape Fear River regional supplier (~226k residents) investing $155.1M in Granular Activated Carbon (GAC) PFAS barriers at both plants to neutralize upstream industrial/Haw River fluorochemical loads."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "cape_fear_haw_river_pfas_corridor"
+title = "Haw & Cape Fear River PFAS/1,4-Dioxane Corridor (Greensboro, Fayetteville & Lower Cape Fear): Plant-by-Plant vs. Basin Source Control"
+corridor = "Haw River & Cape Fear River Basin (Triad to Wilmington)"
+cities = ["greensboro", "fayetteville"]
+standalone_projects = ["greensboro_pfas_gac_plants", "fayetteville_pwc_pfas_gac"]
+study_year = 2025
+standalone_label = "Force every downstream city along 200 miles of river to build $150M–$340M GAC/IX plants ($493.1M combined Greensboro + Fayetteville)"
+standalone_estimate_million_low = 493.1
+standalone_estimate_million_high = 493.1
+regional_label = "Pair upstream industrial pretreatment/PFAS discharge bans + regional GAC media reactivation & Piedmont Triad Regional Water Authority blending"
+outcome = "Greensboro ($338M), Fayetteville ($155M) & CFPUA Wilmington all forced into massive downstream GAC/IX capital programs"
+why_outcome = "The Haw and Cape Fear River corridor is the nation's textbook example of industrial externality shifting: upstream textile/chemical discharges (PFAS, GenX, 1,4-dioxane) force every single downstream drinking-water plant—from Pittsboro and Sanford to Fayetteville and Wilmington—to spend hundreds of millions on carbon/ozone barriers. Pairing industrial pretreatment enforcement with shared regional carbon reactivation and Randleman/Jordan Lake regional supply cuts lifelong O&M."
+cortenforge_hook = "Candidate L4 CortenForge model: compare basin-wide upstream industrial PFAS pretreatment + shared regional GAC reactivation against standalone municipal plant carbon changeouts under +40% drought concentration spikes and 4.0 ppt PFOA/PFOS holdouts."
+source = "https://www.greensboro-nc.gov/"
+
+[[case_study]]
+id = "piedmont_crescent_growth_corridor"
+title = "Piedmont Crescent High-Growth Hubs (Charlotte 230 MGD, Raleigh & Durham): Viable Utility Mergers vs. Rural Distress"
+corridor = "I-85/I-40 Piedmont Crescent (Mecklenburg, Wake & Durham Counties)"
+cities = ["charlotte", "raleigh", "durham"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Small distressed Piedmont/rural NC towns (under NC Viable Utility Reserve) running failing legacy plants with >40% leaks"
+regional_label = "Connect distressed neighboring towns onto Charlotte Water (230 MGD Franklin/Vest/Dukes), Raleigh (Falls Lake) & Western Wake/Jordan Lake regional partners"
+outcome = "NC Viable Utility Reserve actively financing mergers and regional interconnects alongside booming Charlotte/Triangle expansions"
+why_outcome = "North Carolina's Viable Utility Reserve (VUR) is one of the smartest state regionalization tools in the U.S.—explicitly identifying financially distressed small utilities and funding physical mergers into high-capacity regional neighbors like Charlotte Water (230 MGD across Franklin, Vest & Dukes) or Triangle regional partners."
+cortenforge_hook = "Candidate L4 CortenForge model: optimize NC VUR grant allocation across Piedmont Crescent distressed-town tie-ins vs. standalone plant rehabs under Catawba/Neuse Basin drought allocation and 2029 PFAS holdouts."
+source = "https://www.charlottenc.gov/water"

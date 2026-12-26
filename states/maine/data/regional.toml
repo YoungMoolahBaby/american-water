@@ -1,0 +1,53 @@
+# Maine (#29 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Portland Water District (Sebago Lake) unfiltered regional watershed hub.
+# [[case_study]]  real Maine southern coastal wholesale & rural PFAS/arsenic private-well corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "pwd_sebago_lake_hub"
+city = "portland"
+name = "Portland Water District — Sebago Lake Regional Watershed & Ozone/UV Facility"
+source_water = "Sebago Lake (protected unfiltered surface water with ozone + UV disinfection)"
+communities_served = 11
+avg_demand_mgd = 21.0
+peak_demand_mgd = 32.0
+design_capacity_mgd = 50.0
+max_capacity_mgd = 55.0
+anchor_project = "pwd_sebago_ozone_uv"
+source = "https://www.pwd.org/"
+note = "Maine's flagship regional water supplier (~200,000+ residents across 11 Greater Portland communities — roughly one-sixth of the entire state), leveraging Sebago Lake's federal filtration waiver and $12M Standish ozone+UV disinfection plant for ultra-low-cost, near-zero-PFAS water."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "southern_maine_sebago_wholesale_and_pfas"
+title = "Southern Maine Coastal Corridor (Portland Sebago, Biddeford-Saco & Sanford): Biosolids/AFFF PFAS vs. Regional Surface Water"
+corridor = "Cumberland & York Counties (Southern Maine)"
+cities = ["portland", "biddeford_saco", "sanford"]
+standalone_projects = ["pwd_sebago_ozone_uv"]
+study_year = 2025
+standalone_label = "Small coastal/York County wellfields & private bedrock wells hit by biosolids/AFFF PFAS and natural arsenic ($12M PWD disinfection anchor)"
+standalone_estimate_million_low = 12.0
+standalone_estimate_million_high = 12.0
+regional_label = "Protect Sebago Lake watershed filtration waiver & expand Southern Maine Regional Water Council interconnects (Portland, Biddeford/Saco, Kennebunk, Sanford)"
+outcome = "Southern Maine Regional Water Council coordinating cross-utility interconnects; Sanford & rural districts adding PFAS GAC/IX"
+why_outcome = "Maine enacted the nation's first statewide ban on PFAS-contaminated biosolids land-spreading after farm and residential well contamination spread across rural counties, while ~42% of Mainers rely on untested private bedrock wells prone to natural arsenic and radon. Extending Southern Maine Regional Water Council interconnections from Sebago Lake and Saco River hubs delivers clean surface water far more reliably than isolated rural well retrofits."
+cortenforge_hook = "Candidate L4 CortenForge model: compare Southern Maine Regional Water Council wholesale tie-ins from Sebago Lake against standalone town PFAS GAC/IX plants under Maine's 20 ppt PFAS6 / EPA 4.0 ppt MCL and watershed-waiver protection holdouts."
+source = "https://www.pwd.org/"
+
+[[case_study]]
+id = "central_and_northern_maine_small_districts"
+title = "Central & Eastern Maine (Bangor, Waterville/Kennebec & Rural Towns): Tiny Water Districts & Untested Bedrock Wells"
+corridor = "Penobscot & Kennebec Valleys (Bangor, Waterville, Augusta)"
+cities = ["bangor", "waterville_kwd"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Dozens of shrinking rural Maine quasi-municipal water districts (<500 connections) + ~42% statewide private wells with high arsenic/radon/PFAS"
+regional_label = "Consolidate adjacent valley districts under Kennebec/Bangor regional hubs & scale Maine CDC free private-well testing + POU arsenic/PFAS rebates"
+outcome = "Maine PUC/DWSRF funding targeted consolidations and private-well PFAS relief, yet rural operator shortages persist"
+why_outcome = "Outside Greater Portland, Maine's water map is dotted with century-old village water districts facing declining customer counts, frost-heave main breaks, and certified-operator retirements. Pairing regional hub management (Bangor, Kennebec Water District) with targeted state subsidies for rural private-well arsenic/PFAS filters addresses both public and private gaps honestly."
+cortenforge_hook = "Candidate L4 CortenForge model: evaluate shared-operator regional water districts and targeted main consolidation vs. subsidized NSF-58 POU RO programs for dispersed rural Maine households under deep-frost burial cost holdouts."
+source = "https://www.pwd.org/"

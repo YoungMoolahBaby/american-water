@@ -1,0 +1,53 @@
+# Georgia (#31 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Atlanta DWM Hemphill/Chattahoochee + Bellwood Quarry (2.4-Bgal reserve) hub.
+# [[case_study]]  real Georgia Metro Atlanta Chattahoochee/Lanier drought storage & coastal/NW GA
+#                 PFAS corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "atlanta_chattahoochee_bellwood_hub"
+city = "atlanta"
+name = "Atlanta Dept. of Watershed Management — Hemphill (137 MGD), Chattahoochee (65 MGD) & Bellwood Quarry Reserve"
+source_water = "Chattahoochee River (180 MGD permitted withdrawal) backed by 2.4-Bgal Bellwood Quarry raw-water storage"
+communities_served = 5
+avg_demand_mgd = 105.0
+peak_demand_mgd = 145.0
+design_capacity_mgd = 180.0
+max_capacity_mgd = 202.0
+anchor_project = "atlanta_water_supply_program"
+source = "https://www.atlantawatershed.org/"
+note = "Metro Atlanta's flagship urban hub (~1.1M daytime/resident service population), anchored by the $320M Bellwood Quarry 5-mile deep rock tunnel that expanded Atlanta's emergency raw-water reserve from 3 days to >30 days—critical after 2024 aging-main failures."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "metro_atlanta_lanier_and_main_renewal"
+title = "Metro Atlanta Chattahoochee/Lake Lanier Basin (Atlanta & Gwinnett County): Tri-State Water Wars & Aging Trunk Mains vs. Regional Redundancy"
+corridor = "Metropolitan North Georgia Water Planning District (Fulton, DeKalb, Gwinnett & Cobb)"
+cities = ["atlanta", "gwinnett_county"]
+standalone_projects = ["atlanta_water_supply_program"]
+study_year = 2025
+standalone_label = "Fragmented county distribution grids & century-old unlooped Atlanta transmission mains ($320M Bellwood raw-water reserve anchor)"
+standalone_estimate_million_low = 320.0
+standalone_estimate_million_high = 320.0
+regional_label = "Pair Atlanta's 2.4-Bgal Bellwood Quarry reserve + Gwinnett's 225 MGD Lake Lanier plants with high-capacity inter-county emergency interconnects & DMA leak control"
+outcome = "Bellwood Quarry storage operating; May 2024 Atlanta major trunk-main ruptures underscored urgent distribution-looping and interconnect needs"
+why_outcome = "Metro Atlanta sits high in the tiny headwaters of the Chattahoochee River with no major groundwater aquifer beneath it—making Lake Lanier allocation, Bellwood Quarry storage, and Gwinnett/Cobb/Atlanta cross-county interconnects vital. While Bellwood solved raw-water drought risk, Atlanta's May 2024 main breaks proved raw-water storage must be matched by redundant treated-water transmission loops and active leak control."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Atlanta–Gwinnett–DeKalb bidirectional treated-water interconnects, Bellwood Quarry drought drawdown, and high-risk cast-iron trunk replacement under 100-year Apalachicola-Chattahoochee-Flint drought holdouts."
+source = "https://www.atlantawatershed.org/"
+
+[[case_study]]
+id = "coastal_and_nw_georgia_pfas_saltwater"
+title = "Coastal & Fall-Line Georgia (Savannah, Augusta, Columbus) & NW Georgia Carpet-Corridor PFAS: Standalone Plants vs. Regional Surface Hubs"
+corridor = "Savannah/Floridan Coast, Savannah River (Augusta) & Chattahoochee Fall Line (Columbus)"
+cities = ["savannah", "augusta", "columbus_ga"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Coastal Floridan Aquifer pumping driving saltwater intrusion (Savannah/Hilton Head) + NW Georgia Coosa Basin industrial PFAS"
+regional_label = "Expand Savannah River surface-water wholesale (I&D plant) to relieve coastal Floridan wells & pool regional GAC/RO PFAS treatment"
+outcome = "Georgia EPD capping coastal Floridan Aquifer permits, pushing Savannah/Bryan/Effingham growth onto regional surface-water pipelines"
+why_outcome = "Georgia's coastal industrial boom (Savannah/Bryan County) runs straight into Floridan Aquifer saltwater-intrusion caps, requiring regional Savannah River surface-water pipelines, while Northwest Georgia's legacy carpet-manufacturing corridor (Rome/Calhoun) faces steep river PFAS GAC/RO costs that smaller valley utilities cannot shoulder independently."
+cortenforge_hook = "Candidate L4 CortenForge model: optimize Coastal Georgia surface-water vs. Floridan Aquifer blending ratios under EPD saltwater-intrusion permit caps and industrial/residential demand growth holdouts."
+source = "https://www.atlantawatershed.org/"

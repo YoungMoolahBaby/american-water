@@ -1,0 +1,67 @@
+# California (#26 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Los Angeles / MWD Southern California & Pure Water San Diego mega-regional hubs.
+# [[case_study]]  real California Southern CA potable-reuse transition & Central Valley/Bay Area
+#                 consolidation corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "ladwp_mwd_socal_hub"
+city = "los_angeles"
+name = "LADWP & Metropolitan Water District of Southern California — 5-Plant Imported & Pure Water LA Hub"
+source_water = "LA Aqueduct, State Water Project & Colorado River (MWD 2,360 MGD across 5 plants) plus Pure Water LA reuse"
+communities_served = 26
+avg_demand_mgd = 1450.0
+peak_demand_mgd = 1950.0
+design_capacity_mgd = 2360.0
+max_capacity_mgd = 2360.0
+anchor_project = "ladwp_pure_water_la"
+source = "https://www.mwdh2o.com/"
+note = "North America's largest regional water wholesale network: MWD's five regional plants (Jensen 750, Weymouth 520, Diemer 520, Skinner 350, Mills 220 = 2,360 MGD) serving ~19 million Southern Californians, now pivoting toward climate-proof local potable reuse led by LADWP's $20B–$25B Pure Water Los Angeles program."
+
+[[hub]]
+id = "san_diego_pure_water_hub"
+city = "san_diego"
+name = "City of San Diego — Pure Water San Diego Potable Reuse & Regional Filtration Grid"
+source_water = "Imported MWD/Colorado River surface water transitioning to Pure Water potable reuse (30 MGD Phase 1 -> 83 MGD)"
+communities_served = 5
+avg_demand_mgd = 155.0
+peak_demand_mgd = 215.0
+design_capacity_mgd = 290.0
+max_capacity_mgd = 320.0
+anchor_project = "san_diego_pure_water_phase1"
+source = "https://www.sandiego.gov/public-utilities/sustainability/pure-water-sd"
+note = "Southern California's benchmark drought-proof pivot: San Diego's $1.4B Phase 1 Pure Water program (30 MGD purified water via RO/UV-AOP into Miramar Reservoir, scaling to 83 MGD / nearly half the city's supply) directly displaces volatile imported Colorado River water."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "socal_imported_water_vs_pure_water_reuse"
+title = "Southern California Mega-Basin (LA, MWD & San Diego): Volatile Colorado/Delta Imports vs. Regional Potable Reuse"
+corridor = "South Coast Hydrologic Region (Los Angeles, Orange & San Diego Counties)"
+cities = ["los_angeles", "san_diego"]
+standalone_projects = ["ladwp_pure_water_la", "san_diego_pure_water_phase1"]
+study_year = 2025
+standalone_label = "Remain dependent on drought-shrinking Colorado River & Bay-Delta imports with separate local desal/wellhead fixes ($21.4B–$26.4B LA + SD anchors)"
+standalone_estimate_million_low = 21400.0
+standalone_estimate_million_high = 26400.0
+regional_label = "Pair Pure Water San Diego (83 MGD), Pure Water Southern California (MWD 150 MGD) & Pure Water LA with MWD's regional pipe grid & basin recharge"
+outcome = "Pure Water San Diego Phase 1 under construction; MWD & LADWP advancing multi-billion-dollar regional potable reuse backbone"
+why_outcome = "Colorado River aridification and Bay-Delta environmental pumping limits exposed Southern California's reliance on imported water—even inside MWD's 2,360 MGD wholesale grid. Building Singapore NEWater-scale indirect and direct potable reuse (now permitted under California's 2024 DPR regulations) turns coastal wastewater discharges into a permanent, drought-proof freshwater hub."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Pure Water Southern California / LA / San Diego RO+UV-AOP capacity, groundwater basin recharge storage, and MWD imported-water dispatch under -30% Colorado River Compact cuts and PFAS/1,2,3-TCP holdouts."
+source = "https://www.ladwp.com/"
+
+[[case_study]]
+id = "central_valley_and_bay_area_consolidation"
+title = "Central Valley & Northern CA (Fresno, Sacramento, San Jose): Failing Rural Arsenic/Nitrate Systems vs. Urban Consolidation"
+corridor = "San Joaquin Valley (Fresno), Sacramento Valley & Silicon Valley (San Jose)"
+cities = ["fresno", "sacramento", "san_jose"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Nearly 400 failing/at-risk small California systems (mostly Central Valley rural communities) exceeding arsenic, nitrate, uranium & 1,2,3-TCP limits"
+regional_label = "Use CA SAFER fund ($130M/yr) & mandatory consolidation authority to tie fringe Central Valley communities onto Fresno/regional surface-water hubs"
+outcome = "California SWRCB SAFER program consolidating dozens of failing small systems, though hundreds remain non-compliant across San Joaquin Valley"
+why_outcome = "California pairs world-class urban reuse leaders (San Diego, Orange County, Santa Clara Valley) with America's most acute rural drinking-water equity gap in the Central Valley—where agricultural nitrate, legacy 1,2,3-TCP fumigant, and natural arsenic contaminate shallow wells serving low-income farmworker towns. Fresno's shift from pure groundwater to surface filtration + recharge proves urban hubs can absorb adjacent failing fringe systems when SAFER pays the pipe tie-in."
+cortenforge_hook = "Candidate L4 CortenForge model: prioritize SAFER physical pipeline consolidations into Fresno/Central Valley municipal hubs vs. regionalized point-of-entry/small-hub RO+GAC plants under SGMA groundwater-pumping limits and 1,2,3-TCP/arsenic holdouts."
+source = "https://www.mwdh2o.com/"

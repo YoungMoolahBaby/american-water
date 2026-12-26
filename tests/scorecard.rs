@@ -1905,7 +1905,7 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         "expected verified capital projects summary in site/index.html"
     );
 
-    // Verify Top-20 Priority Triage states (#1 WV..#20 SC) have validated L3.5 regional.toml packs
+    // Verify Top-36 Priority Triage states (#1 WV..#36 MI) have validated L3.5 regional.toml packs
     for st in [
         "west_virginia",
         "louisiana",
@@ -1927,6 +1927,22 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         "iowa",
         "virginia",
         "south_carolina",
+        "district_of_columbia",
+        "washington",
+        "delaware",
+        "oregon",
+        "massachusetts",
+        "california",
+        "alabama",
+        "missouri",
+        "maine",
+        "north_carolina",
+        "georgia",
+        "montana",
+        "mississippi",
+        "illinois",
+        "arkansas",
+        "michigan",
     ] {
         let child = ws.children.iter().find(|c| c.profile.id == st).unwrap();
         let reg = child

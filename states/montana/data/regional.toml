@@ -1,0 +1,67 @@
+# Montana (#32 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Billings (78 MGD dual-plant) & Bozeman Sourdough membrane regional hubs.
+# [[case_study]]  real Montana Yellowstone/Gallatin growth redundancy & rural Hi-Line regional
+#                 water authority corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "billings_yellowstone_dual_hub"
+city = "billings"
+name = "City of Billings — Gerald D. Underwood (60 MGD) & West End Fraser-O'Donnell (18 MGD) Plants"
+source_water = "Yellowstone River (surface water + West End off-stream storage lakes)"
+communities_served = 3
+avg_demand_mgd = 24.0
+peak_demand_mgd = 50.0
+design_capacity_mgd = 60.0
+max_capacity_mgd = 78.0
+anchor_project = "billings_fraser_odonnell_wtp"
+source = "https://www.billingsmtpublicworks.gov/"
+note = "Montana's largest drinking-water hub (60 MGD Underwood plant + new $68M–$150M 18 MGD West End membrane plant backed by off-stream storage lakes), eliminating single-intake Yellowstone River oil-spill and ice-jam vulnerability for ~114k+ Yellowstone County residents."
+
+[[hub]]
+id = "bozeman_sourdough_membrane_hub"
+city = "bozeman"
+name = "City of Bozeman — Sourdough Canyon Membrane-Filtration Water Treatment Plant"
+source_water = "Hyalite Creek, Sourdough Creek & Lyman Creek (mountain surface water + springs)"
+communities_served = 2
+avg_demand_mgd = 8.5
+peak_demand_mgd = 17.5
+design_capacity_mgd = 22.0
+max_capacity_mgd = 36.0
+anchor_project = "bozeman_sourdough_membrane_wtp"
+source = "https://www.bozeman.net/"
+note = "Gallatin Valley's modern membrane-filtration anchor ($40.7M Sourdough plant expandable to 36 MGD), serving Montana's fastest-growing metro corridor where snowpack drought and suburban sprawl strain fragmented rural wells."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "yellowstone_and_gallatin_growth_redundancy"
+title = "Yellowstone & Gallatin Growth Corridors (Billings & Bozeman): Single-Intake Spill/Wildfire Risk vs. Dual-Plant Regional Hubs"
+corridor = "Yellowstone County (Billings/Lockwood) & Gallatin Valley (Bozeman/Belgrade)"
+cities = ["billings", "bozeman"]
+standalone_projects = ["billings_fraser_odonnell_wtp", "bozeman_sourdough_membrane_wtp"]
+study_year = 2025
+standalone_label = "Rely on one river intake (vulnerable to Yellowstone oil spills/ice jams) & fragmented exempt-well suburban sprawl ($108.7M–$190.7M anchors)"
+standalone_estimate_million_low = 108.7
+standalone_estimate_million_high = 190.7
+regional_label = "Pair Billings' dual-plant/off-stream storage redundancy & Bozeman's scalable membrane hub with regional fringe water-district hookups"
+outcome = "Billings building West End 18 MGD plant + storage lakes; Bozeman operating Sourdough membrane plant while managing rapid Gallatin growth"
+why_outcome = "Past Yellowstone River pipeline spills (2011, 2015) and sub-zero ice jams proved a single river intake puts Billings at acute outage risk, while booming Gallatin Valley subdivisions drill thousands of unregulated exempt wells that deplete streamflows and lack nitrate/arsenic treatment. Off-stream storage plus municipal regional hookups protect both reliability and water quality."
+cortenforge_hook = "Candidate L4 CortenForge model: optimize Billings West End off-stream storage days-of-autonomy against Yellowstone spill/ice-jam shutdowns and evaluate Bozeman–Belgrade regional transmission vs. exempt-well subdivisions."
+source = "https://www.billingsmtpublicworks.gov/"
+
+[[case_study]]
+id = "northern_plains_and_western_mt_regional_systems"
+title = "Western Valleys & Hi-Line Plains (Missoula, Great Falls, Kalispell & Rural Authorities): Regional Rural Pipelines vs. Isolated Wells"
+corridor = "Missoula/Flathead Valleys, Upper Missouri (Great Falls) & Northern Montana Hi-Line"
+cities = ["missoula", "great_falls", "kalispell"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Small Plains towns & rural subdivisions on high-arsenic, high-TDS/sulfate shallow wells + aging legacy mains (Missoula/Great Falls)"
+regional_label = "Pair municipal leak-reduction & PFAS/arsenic upgrades with federal Bureau of Reclamation regional pipelines (North Central MT & Dry-Redwater)"
+outcome = "North Central Montana Regional Water System (Rocky Boy's / Hi-Line) expanding federal wholesale lines across rural & Tribal communities"
+why_outcome = "Montana's vast distances make federal Reclamation regional water authorities (like the North Central Montana / Rocky Boy's pipeline and Fort Peck–Dry Prairie system) the only way small Hi-Line and Tribal towns can escape brackish, arsenic-prone groundwater—while western valleys like Missoula (which municipalized its leaky private utility in 2017) focus on cutting 30%+ pipe leakage."
+cortenforge_hook = "Candidate L4 CortenForge model: benchmark Missoula/Great Falls DMA leak-reduction capex vs. rural Montana regional pipeline per-mile cold-climate burial economics under -35F freeze-depth holdouts."
+source = "https://www.bozeman.net/"
