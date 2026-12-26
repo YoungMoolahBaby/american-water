@@ -25,7 +25,7 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Wyoming | U.S. EPA Region 8 — Wyoming Drinking Water Program (Direct Federal Primacy) | regulator | Directly enforces the federal Safe Drinking Water Act across all 327 active Wyoming community systems (Wyoming is the only U.S. state that never assumed SDWA primacy) — conducting sanitary surveys, monitoring compliance, and enforcement. | Operates out of Denver with limited local field presence across rural Wyoming, cannot regulate 118,865 private domestic well residents, and does not allocate state water rights or capital grants. |
+| Wyoming | U.S. EPA Region 8 — Wyoming Drinking Water Program (Direct Federal Primacy) | regulator | Directly enforces the federal Safe Drinking Water Act across all 327 active Wyoming community systems (Wyoming is the only U.S. state that never assumed SDWA primacy) — conducting sanitary surveys, monitoring compliance, and enforcement. | Operates out of Denver with limited local field presence across rural Wyoming, cannot regulate 119,066 private domestic well residents, and does not allocate state water rights or capital grants. |
 | Wyoming | Wyoming Department of Environmental Quality (WDEQ — Water Quality Division) | regulator | Reviews drinking-water construction plans and specifications, certifies water operators, runs wellhead/source-water protection and Clean Water Act permitting, and provides technical oversight for DWSRF/CWSRF. | Does not hold federal Safe Drinking Water Act enforcement primacy (handled by EPA Region 8). |
 | Wyoming | Wyoming State Engineer's Office (SEO) | regulator | Administers prior-appropriation surface-water and groundwater rights, interstate river compacts (Colorado, North Platte, Yellowstone), and well-drilling permits. | Does not enforce drinking-water quality standards or mandate municipal conservation tiers. |
 | Wyoming | Wyoming Water Development Commission (WWDC) & Office of State Lands & Investments (OSLI) | funder | WWDC plans and funds municipal/regional water supply projects via state mineral-severance grants, while OSLI administers DWSRF and CWSRF low-interest loans and federal principal forgiveness. | Fragmented between WWDC supply grants and OSLI SRF loans, with no unified statewide water-loss or conservation mandate tied to funding. |
@@ -76,12 +76,12 @@ Three accounting rules keep this table honest:
 - **Visible right now in:** Cheyenne, Riverton
 - **Hazards affected:** Lead, PFHxS (PFAS), PFOS (PFAS)
 - **Scorecard measures:** Lead service lines still in the ground; People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** Cheyenne's 90th-percentile tap lead hit 15.0 ppb in EPA SDWIS (3x the Dutch 5 ppb limit and over EPA's Nov 2027 10 ppb Action Level, with 5,326 lead/GRR lines statewide), while Riverton's UCMR 5 test hit 37.0 ppt PFHxS (3.7x EPA's 10 ppt MCL) and 7.0 ppt PFOS.
+- **What drops through the seam:** Cheyenne's 90th-percentile tap lead hit 15.0 ppb in EPA SDWIS (3x the Dutch 5 ppb limit and over EPA's Nov 2027 10 ppb Action Level, with 5,322 lead/GRR lines statewide), while Riverton's UCMR 5 test hit 37.0 ppt PFHxS (3.7x EPA's 10 ppt MCL) and 7.0 ppt PFOS.
 - **Concrete Wyoming lever:** Target OSLI BIL Lead Service Line and Emerging Contaminants principal forgiveness directly to Cheyenne full-line excavation and Riverton GAC/ion-exchange treatment before 2027–2029.
 - **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit.
 - [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WY5600011/JSON)
 
-### 118,865 Wyomingites (20.2%) drink from unregulated private wells near energy basins
+### 119,066 Wyomingites (20.2%) drink from unregulated private wells near energy basins
 
 - **Bodies involved:** Wyoming Department of Environmental Quality (WDEQ — Water Quality Division); Wyoming State Engineer's Office (SEO)
 - **Hazards affected:** Arsenic, Combined Radium (226 + 228), Nitrate (as N), Manganese
@@ -95,7 +95,7 @@ Three accounting rules keep this table honest:
 
 **U.S. EPA Region 8 — Wyoming Drinking Water Program (Direct Federal Primacy)** (`epa_region8_wy`) — Wyoming
   - Owns: Directly enforces the federal Safe Drinking Water Act across all 327 active Wyoming community systems (Wyoming is the only U.S. state that never assumed SDWA primacy) — conducting sanitary surveys, monitoring compliance, and enforcement.
-  - Limit: Operates out of Denver with limited local field presence across rural Wyoming, cannot regulate 118,865 private domestic well residents, and does not allocate state water rights or capital grants. [source](https://www.epa.gov/region8-waterops/wyoming-drinking-water-program)
+  - Limit: Operates out of Denver with limited local field presence across rural Wyoming, cannot regulate 119,066 private domestic well residents, and does not allocate state water rights or capital grants. [source](https://www.epa.gov/region8-waterops/wyoming-drinking-water-program)
 
 **Wyoming Department of Environmental Quality (WDEQ — Water Quality Division)** (`wy_deq`) — Wyoming
   - Owns: Reviews drinking-water construction plans and specifications, certifies water operators, runs wellhead/source-water protection and Clean Water Act permitting, and provides technical oversight for DWSRF/CWSRF.

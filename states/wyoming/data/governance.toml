@@ -13,7 +13,7 @@ jurisdiction = "wyoming"
 name = "U.S. EPA Region 8 — Wyoming Drinking Water Program (Direct Federal Primacy)"
 role = "regulator"
 owns = "Directly enforces the federal Safe Drinking Water Act across all 327 active Wyoming community systems (Wyoming is the only U.S. state that never assumed SDWA primacy) — conducting sanitary surveys, monitoring compliance, and enforcement."
-cannot_do = "Operates out of Denver with limited local field presence across rural Wyoming, cannot regulate 118,865 private domestic well residents, and does not allocate state water rights or capital grants."
+cannot_do = "Operates out of Denver with limited local field presence across rural Wyoming, cannot regulate 119,066 private domestic well residents, and does not allocate state water rights or capital grants."
 source = "https://www.epa.gov/region8-waterops/wyoming-drinking-water-program"
 
 [[body]]
@@ -197,14 +197,14 @@ metrics = ["lead_lines", "pfas"]
 standards = ["lead", "pfhxs", "pfos"]
 fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange"]
 cities = ["cheyenne", "riverton"]
-what_drops = "Cheyenne's 90th-percentile tap lead hit 15.0 ppb in EPA SDWIS (3x the Dutch 5 ppb limit and over EPA's Nov 2027 10 ppb Action Level, with 5,326 lead/GRR lines statewide), while Riverton's UCMR 5 test hit 37.0 ppt PFHxS (3.7x EPA's 10 ppt MCL) and 7.0 ppt PFOS."
+what_drops = "Cheyenne's 90th-percentile tap lead hit 15.0 ppb in EPA SDWIS (3x the Dutch 5 ppb limit and over EPA's Nov 2027 10 ppb Action Level, with 5,322 lead/GRR lines statewide), while Riverton's UCMR 5 test hit 37.0 ppt PFHxS (3.7x EPA's 10 ppt MCL) and 7.0 ppt PFOS."
 state_lever = "Target OSLI BIL Lead Service Line and Emerging Contaminants principal forgiveness directly to Cheyenne full-line excavation and Riverton GAC/ion-exchange treatment before 2027–2029."
 benchmark_contrast = "The Netherlands enforces a 5 ppb lead bar and Denmark enforces a 2 ppt sum-of-4-PFAS legal limit."
 source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/WY5600011/JSON"
 
 [[seam]]
 id = "wy_rural_private_wells"
-title = "118,865 Wyomingites (20.2%) drink from unregulated private wells near energy basins"
+title = "119,066 Wyomingites (20.2%) drink from unregulated private wells near energy basins"
 bodies = ["wy_deq", "wy_seo"]
 metrics = ["private_well_people"]
 standards = ["arsenic", "radium", "nitrate", "manganese"]

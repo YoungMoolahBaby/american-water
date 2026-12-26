@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/wy_cheyenne_i80` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-wy-cheyenne-i80 -- --write-toml`
+
+[meta]
+id = "wy_cheyenne_i80"
+case_study = "cheyenne_transbasin_and_lslr"
+engine = "cortenforge 0.10.0 (models/wy_cheyenne_i80)"
+title = "Southeast Wyoming I-80 Backbone (Cheyenne & Laramie): Arid Demand Cuts, Drought Storage & Lead Fix"
+subtitle = "Co-optimizing arid tiered AMI/turf conservation (667 -> <400 L/d), Sherard WTP fringe tie-ins, ASR drought storage, and pre-2027 Cheyenne lead-line replacement across 96,560 residents."
+population = 96560
+baseline_capex_m = 138.00
+certified_capex_m = 91.07
+certified_npv_m = 171.98
+savings_label = "Saves $46.9M capex & $112.7M 20-yr NPV vs. fragmented fringe wells + slow LSLR while slashing Cheyenne lead 15.0 -> 2.7 ppb & surviving -35% Rockies drought"
+assumptions_note = "Anchored to EPA SDWIS Cheyenne BOPU (64,165 pop; 15.0 ppb 90th-pct lead vs. Nov 2027 10 ppb LCRI bar; Sherard WTP 35 MGD firm / 29 MGD peak / 14 MGD avg; $20M-$100M LSLR), Laramie (32,395 pop), USGS 667 L/d arid demand, and 45% blended WWDC mineral-severance + OSLI BIL LSLR forgiveness."
+key_finding = "Keeping Wyoming's extreme 667 L/day arid home water use while patching fringe subdivisions on declining High Plains wells and slow-walking Cheyenne's 15.0 ppb lead problem locks in $138.0M capex ($285M 20-yr NPV) and breaks Sherard WTP's 35 MGD firm ceiling in July heatwaves. CortenForge certifies 95% arid AMI/turf/reuse conservation (388 L/day), a commercial 18-in AWWA satellite tie-in trunk, 30 MG snowpack ASR drought buffer, and accelerated 5.5-yr core LSLR (lead 15.0 -> 2.7 ppb) for $91.1M capex ($943/person) — passing 10/10 checks and saving $46.9M capex & $112.7M 20-yr NPV."
+
+[[scenario]]
+id = "fragmented_fringe_and_slow_lslr"
+label = "Fragmented High Plains Fringe Wells + Slow Piecemeal LSLR (667 L/d)"
+is_certified = false
+population = 96560
+capex_m = 138.00
+capex_per_person = 1429.2
+npv_m = 284.64
+stressed_npv_m = 348.90
+key_metric_label = "Cheyenne Lead / Home Use / Sherard Peak / Bill"
+key_metric_value = "15.0 ppb lead · 667 L/d waste · 37+ MGD peak · $285M NPV"
+passed = false
+checks_passed = 4
+checks_total = 10
+summary = "Overdrafts fringe High Plains aquifers, fails Nov 2027 10 ppb LCRI lead bar, and pushes Sherard peak over 35 MGD in heatwaves."
+
+[[scenario]]
+id = "naive_capex_proxy"
+label = "Naive Capex Proxy (Caught by Rockies Drought & Heatwave Holdouts)"
+is_certified = false
+population = 96560
+capex_m = 60.62
+capex_per_person = 627.8
+npv_m = 160.34
+stressed_npv_m = 197.39
+key_metric_label = "Cheyenne Lead / Home Use / Sherard Peak / Bill"
+key_metric_value = "2.7 ppb lead · 667 L/d · 10 MG buffer (fails -35% drought)"
+passed = false
+checks_passed = 4
+checks_total = 10
+summary = "Skips arid turf/AMI conservation and ASR drought storage; collapses during -35% snowpack drought and July heatwaves."
+
+[[scenario]]
+id = "gated_i80_backbone"
+label = "Goodhart-Gated I-80 Backbone (18-in AWWA + 95% Arid Cons + 30 MG ASR + 5.5-yr LSLR)"
+is_certified = true
+population = 96560
+capex_m = 91.07
+capex_per_person = 943.1
+npv_m = 171.98
+stressed_npv_m = 210.42
+key_metric_label = "Cheyenne Lead / Home Use / Sherard Peak / Bill"
+key_metric_value = "2.7 ppb lead · 388 L/d · 25.2 MGD peak · $7.74/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Cuts arid home use 667 -> 388 L/d, slashes Cheyenne lead 15.0 -> 2.7 ppb, and survives -35% Rockies drought; passes 10/10 checks ($7.74/mo)."
+
+[[gate_check]]
+id = "cheyenne_lead_fix"
+name = "Cheyenne Post-LSLR/CCT 90th-Pct Lead (from 15.0 ppb)"
+is_holdout = false
+actual = 2.70
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Slashes Cheyenne's 15.0 ppb tap lead below both EPA's Nov 2027 10 ppb LCRI bar and the Dutch 5 ppb legal limit."
+
+[[gate_check]]
+id = "arid_home_use"
+name = "Post-Conservation Arid Home Use (from 667 L/d)"
+is_holdout = false
+actual = 387.86
+threshold = 420.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Tiered AMI pricing, turf rebates & non-potable reuse slash extreme 667 L/d High Plains demand >37%."
+
+[[gate_check]]
+id = "sherard_nominal_peak"
+name = "Sherard WTP Nominal Summer Peak (with Fringe Growth)"
+is_holdout = false
+actual = 25.17
+threshold = 28.00
+op = "<="
+unit = "MGD"
+passed = true
+note = "Keeps Sherard WTP 7+ MGD below its 35 MGD firm capacity even after absorbing fringe High Plains subdivisions."
+
+[[gate_check]]
+id = "trunk_velocity"
+name = "AWWA Satellite Tie-In Trunk Peak Velocity"
+is_holdout = false
+actual = 4.86
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 10-mile Laramie County tie-in trunk."
+
+[[gate_check]]
+id = "lslr_schedule"
+name = "Accelerated Core LSLR Completion Window"
+is_holdout = false
+actual = 5.50
+threshold = 6.00
+op = "<="
+unit = "yrs"
+passed = true
+note = "Completes Cheyenne/Laramie core lead-line excavation 5 years ahead of EPA's 2037 LCRI deadline."
+
+[[gate_check]]
+id = "i80_bill_cap"
+name = "Net I-80 Monthly Household Bill Delta (45% WWDC/BIL)"
+is_holdout = false
+actual = 7.74
+threshold = 11.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "WWDC mineral-severance grants + OSLI BIL LSLR principal forgiveness protect 39,000 Cheyenne/Laramie households."
+
+[[gate_check]]
+id = "holdout_rockies_drought"
+name = "Unseen -35% Rockies Low-Snowpack Drought Supply Coverage"
+is_holdout = true
+actual = 125.00
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Catches zero-conservation / zero-storage gaming: meets 100% of drought-year demand under -35% snowpack runoff."
+
+[[gate_check]]
+id = "holdout_july_heatwave_peak"
+name = "Unseen +30% July High-Plains Heatwave Peak Draw"
+is_holdout = true
+actual = 32.72
+threshold = 34.50
+op = "<="
+unit = "MGD"
+passed = true
+note = "Stays strictly inside Sherard WTP's 35.0 MGD firm capacity without costly plant expansion."
+
+[[gate_check]]
+id = "holdout_winter_surge_vel"
+name = "Unseen +35% Winter Main-Break Trunk Velocity"
+is_holdout = true
+actual = 6.56
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA pipe handles High Plains winter freeze-break surges safely."
+
+[[gate_check]]
+id = "holdout_inflation_vs_fragmented"
+name = "Unseen +20% Capex / +25% O&M vs. Fragmented Baseline"
+is_holdout = true
+actual = 210.42
+threshold = 284.64
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex & +25% O&M inflation, coordinated I-80 buildout beats fragmented fringe wells & slow LSLR ($285M NPV)."
+

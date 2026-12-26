@@ -1,0 +1,9 @@
+[package]
+name = "american-water-wy-central-basin-jpa"
+version = "0.1.0"
+edition = "2021"
+description = "Goodhart-gated CortenForge model for Central Wyoming & Wind River Basin Joint Powers Authorities (Casper CWRWS, Gillette & Riverton 37 ppt PFHxS, Wyoming L4)."
+publish = false
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

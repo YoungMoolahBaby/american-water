@@ -17,15 +17,16 @@
           <label class="sr-only" for="state-jump">Jump to state, territory, or Tribal Nations</label>
           <select id="state-jump" class="state-select" aria-label="Switch state, territory, or Tribal Nations">
             <option value="" selected>Jump to a state&hellip;</option>
-            <optgroup label="L4 · Blueprint Apex (6)">
+            <optgroup label="L4 · Blueprint Apex (7)">
               <option value="alaska/index.html">AK · Alaska [L4]</option>
               <option value="connecticut/index.html">CT · Connecticut [L4]</option>
               <option value="louisiana/index.html">LA · Louisiana [L4]</option>
               <option value="minnesota/index.html">MN · Minnesota [L4]</option>
               <option value="new_jersey/index.html">NJ · New Jersey [L4]</option>
               <option value="west_virginia/index.html">WV · West Virginia [L4]</option>
+              <option value="wyoming/index.html">WY · Wyoming [L4]</option>
             </optgroup>
-            <optgroup label="L3 · Metro Tap States (46, A–Z)">
+            <optgroup label="L3 · Metro Tap States (45, A–Z)">
               <option value="alabama/index.html">AL · Alabama [L3]</option>
               <option value="arizona/index.html">AZ · Arizona [L3]</option>
               <option value="arkansas/index.html">AR · Arkansas [L3]</option>
@@ -71,7 +72,6 @@
               <option value="virginia/index.html">VA · Virginia [L3]</option>
               <option value="washington/index.html">WA · Washington [L3]</option>
               <option value="wisconsin/index.html">WI · Wisconsin [L3]</option>
-              <option value="wyoming/index.html">WY · Wyoming [L3]</option>
             </optgroup>
             <optgroup label="Tribal Nations · Federal Overlay (1)">
               <option value="tribal_nations/index.html">TRB · Tribal Nations (Indian Country) [L3]</option>
@@ -88,8 +88,8 @@
       </div>
       <div class="meta-pills mono">
         <span>52 jurisdictions + Tribal overlay</span>
-        <span>6 L4 blueprints</span>
-        <span>46 L3.5 regional hubs</span>
+        <span>7 L4 blueprints</span>
+        <span>45 L3.5 regional hubs</span>
         <span>277 utilities</span>
         <span>72 hubs &middot; 106 corridors (+10,147 MGD)</span>
         <span>94 capital projects ($65B&ndash;$78B)</span>
@@ -470,15 +470,16 @@
             <text class="us-tile-code" x="353" y="90" text-anchor="middle" fill="#ffffff">WI</text>
             <text class="us-tile-val" x="353" y="108" text-anchor="middle" fill="#ffffff">58</text>
           </a>
-          <a class="us-tile" href="wyoming/index.html" data-us-tile data-state="Wyoming" data-short="WY" data-tier="L3" data-rank="#6" data-driver="Home Use" data-m-severity="60.78" data-m-pfas="2.56" data-m-lead="9.04" data-m-health="6.12" data-m-need="3906.6" data-m-wells="20.22" data-m-home="667.0" data-lbl-severity="60.8/100 (#6 of 52)" data-lbl-pfas="2.6% (10k ppl)" data-lbl-lead="9.0 / 1k" data-lbl-health="6.1% (20 CWS)" data-lbl-need="$3,907/person" data-lbl-wells="20.2%" data-lbl-home="667 L/day">
-            <title>Wyoming [L3] — Rank #6: 60.8/100 (#6 of 52) · Top driver: Home Use</title>
-            <rect class="us-tile-rect" x="132" y="128" width="58" height="56" rx="7" fill="#dc5328" stroke="rgba(20,25,31,0.16)" stroke-width="1"/>
+          <a class="us-tile" href="wyoming/index.html" data-us-tile data-state="Wyoming" data-short="WY" data-tier="L4" data-rank="#6" data-driver="Home Use" data-m-severity="60.78" data-m-pfas="2.56" data-m-lead="9.04" data-m-health="6.12" data-m-need="3906.6" data-m-wells="20.22" data-m-home="667.0" data-lbl-severity="60.8/100 (#6 of 52)" data-lbl-pfas="2.6% (10k ppl)" data-lbl-lead="9.0 / 1k" data-lbl-health="6.1% (20 CWS)" data-lbl-need="$3,907/person" data-lbl-wells="20.2%" data-lbl-home="667 L/day">
+            <title>Wyoming [L4] — Rank #6: 60.8/100 (#6 of 52) · Top driver: Home Use</title>
+            <rect class="us-tile-rect" x="132" y="128" width="58" height="56" rx="7" fill="#dc5328" stroke="#14191f" stroke-width="2.5"/>
             <text class="us-tile-code" x="161" y="152" text-anchor="middle" fill="#ffffff">WY</text>
             <text class="us-tile-val" x="161" y="170" text-anchor="middle" fill="#ffffff">61</text>
+            <circle cx="181" cy="137" r="4.5" fill="#f59e0b" stroke="#14191f" stroke-width="1.2"/>
           </a>
         </svg>
       </div>
-      <div class="us-map-foot small muted">Gold dots mark <strong>L4 Blueprint</strong> apex (Minnesota, Alaska, Connecticut, Louisiana, New Jersey, West Virginia). All 46 other tracked U.S. jurisdictions plus Tribal Nations are at <strong>L3.5 Metro Taps &amp; Regional Hubs</strong>.</div>
+      <div class="us-map-foot small muted">Gold dots mark <strong>L4 Blueprint</strong> apex (Minnesota, Alaska, Connecticut, Louisiana, New Jersey, West Virginia, Wyoming). All 45 other tracked U.S. jurisdictions plus Tribal Nations are at <strong>L3.5 Metro Taps &amp; Regional Hubs</strong>.</div>
     </div>
     <section class="tribal-spotlight" data-tribal-overlay aria-label="Tribal Nations (Indian Country)">
       <div class="tribal-spotlight-top">
@@ -499,15 +500,6 @@
         </div>
       </div>
       <div class="triage-queue-grid">
-        <a class="triage-queue-item" href="wyoming/index.html">
-          <div class="tq-top">
-            <span class="tq-rank mono">#6</span>
-            <strong>Wyoming</strong>
-            <span class="score-pill score-high mono">60.8</span>
-          </div>
-          <div class="tq-driver"><span class="pill pill-fail">Top driver: Home Use</span> <span class="tier-badge tier-3 mono">L3.5 &rarr; L4 next</span></div>
-          <div class="tq-facts mono">6.1% CWS vio · 2.6% PFAS<br>$3,907/p backlog · 9.0 lead/1k</div>
-        </a>
         <a class="triage-queue-item" href="rhode_island/index.html">
           <div class="tq-top">
             <span class="tq-rank mono">#7</span>
@@ -552,6 +544,15 @@
           </div>
           <div class="tq-driver"><span class="pill pill-fail">Top driver: Lead/1k</span> <span class="tier-badge tier-3 mono">L3.5 &rarr; L4 next</span></div>
           <div class="tq-facts mono">3.0% CWS vio · 38.7% PFAS<br>$3,075/p backlog · 34.2 lead/1k</div>
+        </a>
+        <a class="triage-queue-item" href="florida/index.html">
+          <div class="tq-top">
+            <span class="tq-rank mono">#12</span>
+            <strong>Florida</strong>
+            <span class="score-pill score-high mono">56.2</span>
+          </div>
+          <div class="tq-driver"><span class="pill pill-fail">Top driver: PFAS</span> <span class="tier-badge tier-3 mono">L3.5 &rarr; L4 next</span></div>
+          <div class="tq-facts mono">0.1% CWS vio · 52.1% PFAS<br>$3,124/p backlog · 2.2 lead/1k</div>
         </a>
       </div>
       <div class="pillar-strip">
@@ -603,12 +604,12 @@
         <button type="button" class="pyr-band pyr-l4" data-dir-tier="4">
           <span class="pyr-code mono">L4 · APEX</span>
           <strong>Regional Blueprint &amp; Live WASM Sandbox</strong>
-          <span class="pyr-meta mono">6 states · 10-yr capacity balance + CortenForge physics</span>
+          <span class="pyr-meta mono">7 states · 10-yr capacity balance + CortenForge physics</span>
         </button>
         <button type="button" class="pyr-band pyr-l3" data-dir-tier="3">
           <span class="pyr-code mono">L3.5 · REGIONAL</span>
           <strong>City CCR Tap Checks, Regional Hubs &amp; Consolidation Corridors</strong>
-          <span class="pyr-meta mono">46 states (53/53 at L3.5+ ✓) · 277 utilities · 72 regional hubs · 106 corridors · 94 capital projects ($65B&ndash;$78B)</span>
+          <span class="pyr-meta mono">45 states (53/53 at L3.5+ ✓) · 277 utilities · 72 regional hubs · 106 corridors · 94 capital projects ($65B&ndash;$78B)</span>
         </button>
         <button type="button" class="pyr-band pyr-l2" data-dir-tier="2" disabled>
           <span class="pyr-code mono">L2 · STATE RULES</span>
@@ -631,8 +632,8 @@
       </div>
       <div class="filter-group" role="group" aria-label="Filter by pyramid tier">
         <button class="chip active" data-dir-tier-chip="all">All <span class="mono">52</span></button>
-        <button class="chip" data-dir-tier-chip="4">L4 <span class="mono">6</span></button>
-        <button class="chip" data-dir-tier-chip="3">L3 <span class="mono">46</span></button>
+        <button class="chip" data-dir-tier-chip="4">L4 <span class="mono">7</span></button>
+        <button class="chip" data-dir-tier-chip="3">L3 <span class="mono">45</span></button>
         <button class="chip" data-dir-tier-chip="2" disabled>L2 <span class="mono">0</span></button>
         <button class="chip" data-dir-tier-chip="1" disabled>L1 <span class="mono">0</span></button>
       </div>
@@ -667,7 +668,7 @@
           <tr data-dir-row data-tier="4" data-climate="water_rich" data-search="new jersey nj new_jersey pfas" data-sort-severity="63.072" data-sort-scale="82.353" data-sort-tier="4" data-sort-name="new jersey" data-sort-health="3.784" data-sort-pfas="78.521" data-sort-lead="21.649" data-sort-need="3309.52" data-sort-wells="10.117" data-sort-home="296.00"><td class="mono"><span class="rank-num">#3</span> <span class="score-pill score-high">63.1</span></td><td><a class="state-row-link" href="new_jersey/index.html"><span class="mono state-code-box">NJ</span> <strong>New Jersey</strong></a><div class="state-sub-tags"><span class="tier-badge tier-4 mono">L4</span> <span class="driver-tag">PFAS</span></div></td><td class="num mono"><div>3.8%</div><div class="cell-sub">21 CWS · 39 SV</div></td><td class="num mono"><div>78.5%</div><div class="cell-sub">6.8M ppl</div></td><td class="num mono"><div>21.6</div><div class="cell-sub">207k lines</div></td><td class="num mono"><div>$3,310</div><div class="cell-sub">$31.6B total</div></td><td class="num mono"><div>10.1%</div><div class="cell-sub">966k ppl</div></td><td class="num mono">296 L/d</td></tr>
           <tr data-dir-row data-tier="4" data-climate="water_rich" data-search="connecticut ct connecticut pfas" data-sort-severity="61.111" data-sort-scale="53.333" data-sort-tier="4" data-sort-name="connecticut" data-sort-health="26.261" data-sort-pfas="65.657" data-sort-lead="3.065" data-sort-need="3985.36" data-sort-wells="23.356" data-sort-home="133.00"><td class="mono"><span class="rank-num">#4</span> <span class="score-pill score-high">61.1</span></td><td><a class="state-row-link" href="connecticut/index.html"><span class="mono state-code-box">CT</span> <strong>Connecticut</strong></a><div class="state-sub-tags"><span class="tier-badge tier-4 mono">L4</span> <span class="driver-tag">PFAS</span></div></td><td class="num mono"><div>26.3%</div><div class="cell-sub">125 CWS · 20 SV</div></td><td class="num mono"><div>65.7%</div><div class="cell-sub">1.7M ppl</div></td><td class="num mono"><div>3.1</div><div class="cell-sub">11k lines</div></td><td class="num mono"><div>$3,985</div><div class="cell-sub">$14.7B total</div></td><td class="num mono"><div>23.4%</div><div class="cell-sub">861k ppl</div></td><td class="num mono">133 L/d</td></tr>
           <tr data-dir-row data-tier="4" data-climate="water_rich" data-search="alaska ak alaska health vio" data-sort-severity="60.784" data-sort-scale="21.961" data-sort-tier="4" data-sort-name="alaska" data-sort-health="12.500" data-sort-pfas="58.276" data-sort-lead="0.005" data-sort-need="2848.35" data-sort-wells="25.607" data-sort-home="424.00"><td class="mono"><span class="rank-num">#5</span> <span class="score-pill score-high">60.8</span></td><td><a class="state-row-link" href="alaska/index.html"><span class="mono state-code-box">AK</span> <strong>Alaska</strong></a><div class="state-sub-tags"><span class="tier-badge tier-4 mono">L4</span> <span class="driver-tag">Health Vio</span></div></td><td class="num mono"><div>12.5%</div><div class="cell-sub">51 CWS · 76 SV</div></td><td class="num mono"><div>58.3%</div><div class="cell-sub">332k ppl</div></td><td class="num mono"><div>0.0</div><div class="cell-sub">4 lines</div></td><td class="num mono"><div>$2,848</div><div class="cell-sub">$2.1B total</div></td><td class="num mono"><div>25.6%</div><div class="cell-sub">189k ppl</div></td><td class="num mono">424 L/d</td></tr>
-          <tr data-dir-row data-tier="3" data-climate="arid" data-search="wyoming wy wyoming home use" data-sort-severity="60.784" data-sort-scale="16.863" data-sort-tier="3" data-sort-name="wyoming" data-sort-health="6.116" data-sort-pfas="2.556" data-sort-lead="9.039" data-sort-need="3906.56" data-sort-wells="20.223" data-sort-home="667.00"><td class="mono"><span class="rank-num">#6</span> <span class="score-pill score-high">60.8</span></td><td><a class="state-row-link" href="wyoming/index.html"><span class="mono state-code-box">WY</span> <strong>Wyoming</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Home Use</span></div></td><td class="num mono"><div>6.1%</div><div class="cell-sub">20 CWS · 7 SV</div></td><td class="num mono"><div>2.6%</div><div class="cell-sub">10k ppl</div></td><td class="num mono"><div>9.0</div><div class="cell-sub">5k lines</div></td><td class="num mono"><div>$3,907</div><div class="cell-sub">$2.3B total</div></td><td class="num mono"><div>20.2%</div><div class="cell-sub">119k ppl</div></td><td class="num mono">667 L/d</td></tr>
+          <tr data-dir-row data-tier="4" data-climate="arid" data-search="wyoming wy wyoming home use" data-sort-severity="60.784" data-sort-scale="16.863" data-sort-tier="4" data-sort-name="wyoming" data-sort-health="6.116" data-sort-pfas="2.556" data-sort-lead="9.039" data-sort-need="3906.56" data-sort-wells="20.223" data-sort-home="667.00"><td class="mono"><span class="rank-num">#6</span> <span class="score-pill score-high">60.8</span></td><td><a class="state-row-link" href="wyoming/index.html"><span class="mono state-code-box">WY</span> <strong>Wyoming</strong></a><div class="state-sub-tags"><span class="tier-badge tier-4 mono">L4</span> <span class="driver-tag">Home Use</span></div></td><td class="num mono"><div>6.1%</div><div class="cell-sub">20 CWS · 7 SV</div></td><td class="num mono"><div>2.6%</div><div class="cell-sub">10k ppl</div></td><td class="num mono"><div>9.0</div><div class="cell-sub">5k lines</div></td><td class="num mono"><div>$3,907</div><div class="cell-sub">$2.3B total</div></td><td class="num mono"><div>20.2%</div><div class="cell-sub">119k ppl</div></td><td class="num mono">667 L/d</td></tr>
           <tr data-dir-row data-tier="3" data-climate="water_rich" data-search="rhode island ri rhode_island lead/1k" data-sort-severity="59.150" data-sort-scale="25.098" data-sort-tier="3" data-sort-name="rhode island" data-sort-health="5.682" data-sort-pfas="25.953" data-sort-lead="34.951" data-sort-need="3858.16" data-sort-wells="10.126" data-sort-home="225.00"><td class="mono"><span class="rank-num">#7</span> <span class="score-pill score-mid">59.2</span></td><td><a class="state-row-link" href="rhode_island/index.html"><span class="mono state-code-box">RI</span> <strong>Rhode Island</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Lead/1k</span></div></td><td class="num mono"><div>5.7%</div><div class="cell-sub">5 CWS · 4 SV</div></td><td class="num mono"><div>26.0%</div><div class="cell-sub">267k ppl</div></td><td class="num mono"><div>35.0</div><div class="cell-sub">39k lines</div></td><td class="num mono"><div>$3,858</div><div class="cell-sub">$4.3B total</div></td><td class="num mono"><div>10.1%</div><div class="cell-sub">113k ppl</div></td><td class="num mono">225 L/d</td></tr>
           <tr data-dir-row data-tier="3" data-climate="water_rich" data-search="indiana in indiana lead/1k" data-sort-severity="58.987" data-sort-scale="68.627" data-sort-tier="3" data-sort-name="indiana" data-sort-health="4.172" data-sort-pfas="9.589" data-sort-lead="37.557" data-sort-need="3140.54" data-sort-wells="24.054" data-sort-home="288.00"><td class="mono"><span class="rank-num">#8</span> <span class="score-pill score-mid">59.0</span></td><td><a class="state-row-link" href="indiana/index.html"><span class="mono state-code-box">IN</span> <strong>Indiana</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Lead/1k</span></div></td><td class="num mono"><div>4.2%</div><div class="cell-sub">32 CWS · 21 SV</div></td><td class="num mono"><div>9.6%</div><div class="cell-sub">458k ppl</div></td><td class="num mono"><div>37.6</div><div class="cell-sub">262k lines</div></td><td class="num mono"><div>$3,141</div><div class="cell-sub">$21.9B total</div></td><td class="num mono"><div>24.1%</div><div class="cell-sub">1.7M ppl</div></td><td class="num mono">288 L/d</td></tr>
           <tr data-dir-row data-tier="3" data-climate="water_rich" data-search="new hampshire nh new_hampshire wells %" data-sort-severity="58.824" data-sort-scale="34.118" data-sort-tier="3" data-sort-name="new hampshire" data-sort-health="0.850" data-sort-pfas="42.798" data-sort-lead="6.565" data-sort-need="4733.84" data-sort-wells="35.128" data-sort-home="227.00"><td class="mono"><span class="rank-num">#9</span> <span class="score-pill score-mid">58.8</span></td><td><a class="state-row-link" href="new_hampshire/index.html"><span class="mono state-code-box">NH</span> <strong>New Hampshire</strong></a><div class="state-sub-tags"><span class="tier-badge tier-3 mono">L3</span> <span class="driver-tag">Wells %</span></div></td><td class="num mono"><div>0.8%</div><div class="cell-sub">6 CWS · 9 SV</div></td><td class="num mono"><div>42.8%</div><div class="cell-sub">313k ppl</div></td><td class="num mono"><div>6.6</div><div class="cell-sub">9k lines</div></td><td class="num mono"><div>$4,734</div><div class="cell-sub">$6.7B total</div></td><td class="num mono"><div>35.1%</div><div class="cell-sub">497k ppl</div></td><td class="num mono">227 L/d</td></tr>

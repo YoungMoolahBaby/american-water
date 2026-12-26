@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/wy_central_basin_jpa` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-wy-central-basin-jpa -- --write-toml`
+
+[meta]
+id = "wy_central_basin_jpa"
+case_study = "central_wyoming_cwrws_vs_isolated_towns"
+engine = "cortenforge 0.10.0 (models/wy_central_basin_jpa)"
+title = "Central Wyoming & Wind River Basin JPA: WWDC Wholesale & Riverton 37 ppt PFHxS Fix"
+subtitle = "Replicating Casper CWRWS Joint Powers governance & 67% WWDC mineral-severance transmission grants alongside compact IX/GAC polishing for Riverton's 37.0 ppt PFHxS plume across 101,552 residents."
+population = 101552
+baseline_capex_m = 72.00
+certified_capex_m = 54.27
+certified_npv_m = 110.23
+savings_label = "Saves $17.7M capex & $50.3M 20-yr NPV vs. isolated small-town plants while slashing Riverton PFHxS 37.0 -> 2.60 ppt & curing LT1ESWTR violations"
+assumptions_note = "Anchored to Casper CWRWS (59,000 pop; 35 MGD regional JPA benchmark), Gillette Madison regional pipeline (32,222 pop), Riverton (10,330 pop; EPA UCMR 5 July 2026 37.0 ppt PFHxS & 7.0 ppt PFOS; 2021-2023 LT1ESWTR violations), statutory 67% Wyoming WWDC trunk grant, and 50% BIL Emerging Contaminants PFAS grant."
+key_finding = "Running isolated small-town plants with thin operator benches across Natrona and Fremont Counties locks in $72.0M capex ($161M 20-yr NPV) and recurring EPA Region 8 LT1ESWTR violations — while naive thin-bed carbon retrofits at Riverton fail EPA's 10.0 ppt PFHxS MCL under a +35% plume surge. CortenForge certifies a commercial 24-in AWWA WWDC regional JPA trunk paired with 19.7-min compact IX/GAC at Riverton (37.0 -> 2.60 ppt PFHxS; 7.0 -> 0.37 ppt PFOS) and 94% shared CWRWS-style operator/SCADA coverage for $54.3M capex ($534/person) — passing 9/9 checks and saving $17.7M capex & $50.3M 20-yr NPV."
+
+[[scenario]]
+id = "isolated_basin_towns"
+label = "8 Isolated Small-Town Plants + Thin Operator Benches"
+is_certified = false
+population = 101552
+capex_m = 72.00
+capex_per_person = 709.0
+npv_m = 160.54
+stressed_npv_m = 201.50
+key_metric_label = "Riverton PFHxS / PFOS / JPA SCADA / Bill"
+key_metric_value = "37 ppt PFHxS · LT1ESWTR failures · duplicate staff · $161M NPV"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Funds fragmented standalone small-town treatment plants without shared CWRWS operators or WWDC regional trunk scale."
+
+[[scenario]]
+id = "naive_thin_carbon"
+label = "Naive Thin-Bed Carbon Proxy (Caught by 50 ppt Surge & Snowmelt Holdouts)"
+is_certified = false
+population = 101552
+capex_m = 30.30
+capex_per_person = 298.4
+npv_m = 114.13
+stressed_npv_m = 145.34
+key_metric_label = "Riverton PFHxS / PFOS / JPA SCADA / Bill"
+key_metric_value = "9.1 min IX · 9.2 ppt PFHxS · 0% JPA SCADA (fails surge/silt)"
+passed = false
+checks_passed = 1
+checks_total = 9
+summary = "Under-sizes short-chain PFHxS contact time and skips shared SCADA/filter rehab; fails 50 ppt plume & snowmelt turbidity holdouts."
+
+[[scenario]]
+id = "gated_central_basin_jpa"
+label = "Goodhart-Gated Central Basin JPA (24-in WWDC Trunk + 19.7-min IX/GAC + Shared SCADA)"
+is_certified = true
+population = 101552
+capex_m = 54.27
+capex_per_person = 534.4
+npv_m = 110.23
+stressed_npv_m = 137.88
+key_metric_label = "Riverton PFHxS / PFOS / JPA SCADA / Bill"
+key_metric_value = "2.60 ppt PFHxS · 0.37 ppt PFOS · 94% JPA SCADA · $6.54/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs commercial 24-in WWDC regional trunk, 19.7-min Riverton IX/GAC & 94% shared CWRWS operator/SCADA; passes 9/9 checks ($6.54/mo)."
+
+[[gate_check]]
+id = "riverton_pfhxs"
+name = "Riverton Finished PFHxS (from 37.0 ppt)"
+is_holdout = false
+actual = 2.60
+threshold = 3.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Slashes Wyoming's worst PFAS hotspot (37.0 ppt PFHxS, 3.7x EPA MCL) >92% via compact IX/GAC."
+
+[[gate_check]]
+id = "riverton_pfos"
+name = "Riverton Finished PFOS (from 7.0 ppt)"
+is_holdout = false
+actual = 0.37
+threshold = 1.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Slashes Riverton's 7.0 ppt PFOS well below EPA's 4.0 ppt 2029 MCL and Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "jpa_trunk_velocity"
+name = "AWWA WWDC Regional JPA Trunk Velocity"
+is_holdout = false
+actual = 4.19
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 16-mile Natrona/Fremont/Campbell regional trunk."
+
+[[gate_check]]
+id = "jpa_operator_coverage"
+name = "Shared CWRWS-Style JPA Operator & SCADA Coverage"
+is_holdout = false
+actual = 93.99
+threshold = 90.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replicates Casper's CWRWS Joint Powers Board governance to end Riverton/rural LT1ESWTR sanitary-survey failures."
+
+[[gate_check]]
+id = "basin_bill_cap"
+name = "Net Basin Monthly Bill Delta (67% WWDC / 50% BIL)"
+is_holdout = false
+actual = 6.54
+threshold = 8.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Wyoming's 67% statutory WWDC mineral-severance trunk grant + BIL EC forgiveness keep basin bills low."
+
+[[gate_check]]
+id = "holdout_pfhxs_50ppt_surge"
+name = "Unseen +35% Wind River PFHxS Surge (50.0 ppt Raw)"
+is_holdout = true
+actual = 3.51
+threshold = 6.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays strictly below EPA's 10.0 ppt PFHxS MCL even at 50 ppt raw."
+
+[[gate_check]]
+id = "holdout_snowmelt_turbidity"
+name = "Unseen 3x Wind River Snowmelt Turbidity Shock"
+is_holdout = true
+actual = 0.12
+threshold = 0.16
+op = "<="
+unit = "NTU"
+passed = true
+note = "Prevents repeat 2021-2023 EPA Region 8 LT1ESWTR filtration violations during spring runoff."
+
+[[gate_check]]
+id = "holdout_summer_peak_vel"
+name = "Unseen +30% Summer Basin Peak Transfer Velocity"
+is_holdout = true
+actual = 5.44
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Maintains safe transient velocity across 16-mile semi-arid transmission mains."
+
+[[gate_check]]
+id = "holdout_econ_vs_isolated"
+name = "Unseen +20% Capex / +30% O&M vs. Isolated Small Towns"
+is_holdout = true
+actual = 137.88
+threshold = 160.54
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex & +30% resin/power shocks, regional JPA beats isolated small-town plants ($161M NPV)."
+
