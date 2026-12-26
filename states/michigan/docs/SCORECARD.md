@@ -93,7 +93,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785.
   - Target: Denmark's 97 L/person/day cold-climate household benchmark (vs. 123 L in the Netherlands and 141 L in Singapore).
   - Michigan: 248, confidence medium. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 65.6 gallons/person/day (248 L/day). Marked medium confidence because 2015 is the latest uniform national USGS state series. [source](https://doi.org/10.5066/F7TB15V5)
-  - Israel: 152, confidence medium. 55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
+  - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS household survey (target: 100 L/day by 2035). [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
   - Denmark: 97 (range 97 to 108), confidence medium. DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs. [source](https://www.danva.dk/vandital)
@@ -107,7 +107,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **Separate public water systems** (`water_systems`)
   - Approximately 1,385 community water systems serve ~7.45 million residents, alongside ~10,000 non-community supplies regulated by EGLE and local health departments.
-  - Michigan: 11,385 (range 11,000 to 11,500), confidence medium. EGLE tracks ~1,377â€“1,387 active community water supplies (serving ~7.45M people) plus roughly 10,000 non-community public water supplies. [source](https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/community-water-supply)
+  - Michigan: 11,385 (range 11,000 to 11,500), confidence medium. EGLE tracks ~1,377–1,387 active community water supplies (serving ~7.45M people) plus roughly 10,000 non-community public water supplies. [source](https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/community-water-supply)
   - Israel: 56, confidence medium. Municipal water corporations under one national regulator. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 1, confidence high. Single national piped network serving 100% of residents. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 10, confidence high. Consolidated from >200 utilities down to 10 publicly owned regional companies. [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)

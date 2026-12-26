@@ -5,7 +5,7 @@
 [[body]]
 id = "il_epa"
 jurisdiction = "illinois"
-name = "Illinois Environmental Protection Agency (Illinois EPA â€” Bureau of Water)"
+name = "Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water)"
 role = "regulator"
 owns = "Holds SDWA primacy over 4,733 active public water systems (1,784 community systems), enforces the 2021 Lead Service Line Replacement and Notification Act (P.A. 102-0613 banning partial replacements), and administers DWSRF and CWSRF financing."
 cannot_do = "Cannot enforce SDWA limits on 1.15 million Illinoisans on private domestic wells and cannot independently finance Chicago's ~400,000-pipe replacement cost without billions in federal/state capital."
@@ -32,9 +32,9 @@ source = "https://dph.illinois.gov/topics-services/environmental-health-protecti
 [[body]]
 id = "il_dnr"
 jurisdiction = "illinois"
-name = "Illinois Department of Natural Resources (IDNR â€” Office of Water Resources)"
+name = "Illinois Department of Natural Resources (IDNR — Office of Water Resources)"
 role = "regulator"
-owns = "Allocates Illinois's U.S. Supreme Court-capped Lake Michigan diversion shareâ€”critical as overdrafted sandstone-aquifer suburbs like Joliet switch to Lake Michigan water."
+owns = "Allocates Illinois's U.S. Supreme Court-capped Lake Michigan diversion share—critical as overdrafted sandstone-aquifer suburbs like Joliet switch to Lake Michigan water."
 cannot_do = "Does not regulate drinking-water treatment compliance or local utility tariffs."
 source = "https://dnr.illinois.gov/waterresources.html"
 
@@ -81,7 +81,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -170,7 +170,7 @@ source = "https://epa.illinois.gov/topics/grants-loans/state-revolving-fund.html
 
 [[seam]]
 id = "il_632k_lead_pipes_all_five_metros_fail_dutch_cap"
-title = "631,642 buried lead/GRR pipes (#1 in U.S.) â€” all 5 major IL metros fail the Dutch 5 ppb lead cap"
+title = "631,642 buried lead/GRR pipes (#1 in U.S.) — all 5 major IL metros fail the Dutch 5 ppb lead cap"
 bodies = ["il_epa", "il_dph", "il_cc", "local_utilities"]
 metrics = ["lead_lines", "funding_need"]
 standards = ["lead"]

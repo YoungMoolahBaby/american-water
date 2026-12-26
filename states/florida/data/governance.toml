@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -154,14 +154,14 @@ scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers and repayable FDEP DWSRF/CWSRF loans carry most of Florida's $73.3B 20-year backlog ($3,125/resident â€” #3 largest in the U.S.), while federal BIL Emerging Contaminants funds only partially offset PFAS plant retrofits across 160 affected utilities."
+bottleneck = "Local ratepayers and repayable FDEP DWSRF/CWSRF loans carry most of Florida's $73.3B 20-year backlog ($3,125/resident — #3 largest in the U.S.), while federal BIL Emerging Contaminants funds only partially offset PFAS plant retrofits across 160 affected utilities."
 source = "https://floridadep.gov/wra/srf"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
 id = "fl_pfas_11m_shallow_aquifers"
-title = "11.10 million Floridians (52.1% tested â€” #1 in the U.S.) drink from systems above EPA's 4 ppt PFAS MCLs"
+title = "11.10 million Floridians (52.1% tested — #1 in the U.S.) drink from systems above EPA's 4 ppt PFAS MCLs"
 bodies = ["fl_dep", "fl_wmds", "local_utilities"]
 metrics = ["pfas", "meets_standards"]
 standards = ["pfoa", "pfos", "pfhxs", "pfna"]
@@ -180,7 +180,7 @@ metrics = ["meets_standards", "water_systems"]
 standards = ["lead", "tthm", "haa5"]
 fixes = ["gac_filtration", "corrosion_control"]
 cities = ["palm_beach_county"]
-what_drops = "Even though Florida's five largest metro systems stay largely violation-free, 164 mostly small and private community systems across Florida are flagged as EPA Serious Violators (10.3% of active CWS â€” top 3 worst rate in the U.S.), exposing gaps in small-system monitoring, reporting, and enforcement."
+what_drops = "Even though Florida's five largest metro systems stay largely violation-free, 164 mostly small and private community systems across Florida are flagged as EPA Serious Violators (10.3% of active CWS — top 3 worst rate in the U.S.), exposing gaps in small-system monitoring, reporting, and enforcement."
 state_lever = "Use FDEP receivership and FPSC regional acquisition/interconnection authority to fold chronically failing small systems into financially capable county or regional utilities."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=FL&p_systyp=CWS&p_act=Y"

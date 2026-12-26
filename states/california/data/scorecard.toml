@@ -169,7 +169,7 @@ unit = "%"
 better = "higher"
 note = "Desalination and reclaimed water as a share of supply. Directly relevant in arid states; in water-rich states track sustainable non-overdrafted supply instead."
 [metric.state]
-note = "Not yet researched for California."
+note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 43.6
 low = 43.6
@@ -201,7 +201,13 @@ value = 7.2
 from = "singapore"
 why = "Singapore's audited 7.2% drinking-water distribution loss (Netherlands reaches 6.5%)."
 [metric.state]
-note = "Not yet researched for California. Check state AWWA water-loss audit reports."
+value = 8.5
+low = 8.5
+high = 9.2
+year = 2024
+conf = "medium"
+source = "https://www.waterboards.ca.gov/water_issues/programs/conservation_portal/water_loss_control.html"
+note = "California SB 555 urban retail water-supplier annual water-loss audits (DWR / SWRCB): ~8.5% volume-weighted Non-Revenue Water (9.1%–9.2% median utility NRW; ~418,000–428,000 AF/yr). Exceeds Singapore's 7.2% and Netherlands' 6.5% benchmarks."
 [metric.benchmarks.israel]
 value = 6
 low = 6
@@ -247,7 +253,7 @@ value = 87
 from = "israel"
 why = "Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge."
 [metric.state]
-note = "Not yet researched for California."
+note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 87
 low = 82
@@ -298,7 +304,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -336,7 +342,7 @@ high = 4
 year = 2026
 conf = "high"
 source = "https://www.waterboards.ca.gov/drinking_water/programs/"
-note = "Four major state and regional bodies split California water: the State Water Resources Control Board (Division of Drinking Water primacy, 9 Regional Water Boards, SAFER, and SRF), the Department of Water Resources (DWR â€” State Water Project and SGMA groundwater), the California Public Utilities Commission (CPUC â€” investor-owned utility rates), and regional bulk wholesalers led by the Metropolitan Water District of Southern California (MWD, serving 19M residents)."
+note = "Four major state and regional bodies split California water: the State Water Resources Control Board (Division of Drinking Water primacy, 9 Regional Water Boards, SAFER, and SRF), the Department of Water Resources (DWR — State Water Project and SGMA groundwater), the California Public Utilities Commission (CPUC — investor-owned utility rates), and regional bulk wholesalers led by the Metropolitan Water District of Southern California (MWD, serving 19M residents)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

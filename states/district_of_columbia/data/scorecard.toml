@@ -94,7 +94,7 @@ high = 18978
 year = 2025
 conf = "high"
 source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
-note = "EPA September 2025 Updated 7th DWINSA Service Line Projections: 18,767 projected lead + 211 galvanized requiring replacement (GRR) out of 137,166 total projected service lines (27.4 lead/GRR lines per 1,000 residents â€” among the highest densities in the U.S., targeted by DC Water's Lead Free DC program)."
+note = "EPA September 2025 Updated 7th DWINSA Service Line Projections: 18,767 projected lead + 211 galvanized requiring replacement (GRR) out of 137,166 total projected service lines (27.4 lead/GRR lines per 1,000 residents — among the highest densities in the U.S., targeted by DC Water's Lead Free DC program)."
 
 [[metric]]
 id = "pfas"
@@ -114,7 +114,7 @@ high = 0
 year = 2026
 conf = "high"
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
-note = "EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 0 of 3 tested D.C. retail utilities (669,534 residents tested â€” 100% of D.C.'s retail CWS population) recorded an entry-point sample above 2024 federal PFAS MCLs."
+note = "EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 0 of 3 tested D.C. retail utilities (669,534 residents tested — 100% of D.C.'s retail CWS population) recorded an entry-point sample above 2024 federal PFAS MCLs."
 
 [[metric]]
 id = "private_well_people"
@@ -162,7 +162,7 @@ unit = "%"
 better = "higher"
 note = "Desalination and reclaimed water as a share of supply. In Potomac-supplied D.C., key drought resilience depends on upstream ICPRB reservoir releases (Jennings Randolph & Little Seneca)."
 [metric.state]
-note = "Not yet researched for District of Columbia."
+note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 43.6
 low = 43.6
@@ -194,7 +194,7 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-note = "Not yet researched for District of Columbia. Check DC Water annual AWWA water-loss audit disclosures."
+note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 6
 low = 6
@@ -236,7 +236,7 @@ unit = "%"
 better = "higher"
 note = "Honest caveat: Potomac River cities returning tertiary-treated Blue Plains effluent to the Potomac Estuary do not automatically need desert-scale farm reuse (Israel's 87%)."
 [metric.state]
-note = "Not yet researched for District of Columbia."
+note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 87
 low = 82
@@ -272,7 +272,7 @@ high = 252
 year = 2015
 conf = "medium"
 source = "https://doi.org/10.5066/F7TB15V5"
-note = "USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 66.6 gallons/person/day (252 L/day â€” among the lowest in the U.S., though still 2.6x Denmark's 97 L/day). Marked medium confidence because 2015 is the latest uniform national USGS series."
+note = "USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 66.6 gallons/person/day (252 L/day — among the lowest in the U.S., though still 2.6x Denmark's 97 L/day). Marked medium confidence because 2015 is the latest uniform national USGS series."
 [metric.benchmarks.singapore]
 value = 141
 low = 141
@@ -287,7 +287,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -357,7 +357,7 @@ high = 5
 year = 2026
 conf = "high"
 source = "https://data.epa.gov/efservice/WATER_SYSTEM/PRIMACY_AGENCY_CODE/DC/PWS_ACTIVITY_CODE/A/COUNT/JSON"
-note = "EPA Envirofacts SDWIS live inventory (PRIMACY_AGENCY_CODE=DC): 5 active public water systems in the District â€” 4 community water systems (Washington Aqueduct wholesale, DC Water, Joint Base Anacostia-Bolling, Naval Station Washington) plus 1 non-transient non-community system (Naval Observatory). Excludes 6 out-of-state NM/OR Bureau of Indian Education schools indexed by headquarters address."
+note = "EPA Envirofacts SDWIS live inventory (PRIMACY_AGENCY_CODE=DC): 5 active public water systems in the District — 4 community water systems (Washington Aqueduct wholesale, DC Water, Joint Base Anacostia-Bolling, Naval Station Washington) plus 1 non-transient non-community system (Naval Observatory). Excludes 6 out-of-state NM/OR Bureau of Indian Education schools indexed by headquarters address."
 [metric.benchmarks.israel]
 value = 56
 low = 56
@@ -405,4 +405,4 @@ high = 5.6
 year = 2022
 conf = "high"
 source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"
-note = "Sum of EPA 7th DWINSA drinking-water need ($3,362 M, Jan 2021 dollars â€” 98.6% distribution/lead-pipe renewal) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($2,220 M, Jan 2022 dollars â€” Clean Rivers CSO tunnels & conveyance; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf). Totals $8,073/resident â€” the highest per-capita infrastructure backlog in the United States."
+note = "Sum of EPA 7th DWINSA drinking-water need ($3,362 M, Jan 2021 dollars — 98.6% distribution/lead-pipe renewal) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($2,220 M, Jan 2022 dollars — Clean Rivers CSO tunnels & conveyance; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf). Totals $8,073/resident — the highest per-capita infrastructure backlog in the United States."

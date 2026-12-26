@@ -82,6 +82,8 @@ pub struct StateDirectoryRow {
     pub projects_count: usize,
     pub projects_capex_low_m: f64,
     pub projects_capex_high_m: f64,
+    pub has_water_loss: bool,
+    pub has_wastewater_reuse: bool,
     pub measured_count: usize,
     pub total_metrics: usize,
     pub federal_triage: Option<FederalTriage>,

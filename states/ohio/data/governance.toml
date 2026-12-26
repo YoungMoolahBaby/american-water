@@ -63,7 +63,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -158,20 +158,20 @@ metrics = ["pfas", "meets_standards"]
 standards = ["pfoa", "pfos", "pfhxs"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["columbus", "cincinnati", "akron"]
-what_drops = "EPA UCMR 5 recorded entry-point PFAS peaks above 4 ppt at 59 of 347 tested Ohio utilities â€” including three of the state's five largest metros: Akron (7.3 ppt PFOA), Cincinnati (6.1 ppt PFOS), and Columbus (5.3 ppt PFOA). Only Lake Erie systems (Cleveland, Toledo) tested non-detect."
+what_drops = "EPA UCMR 5 recorded entry-point PFAS peaks above 4 ppt at 59 of 347 tested Ohio utilities — including three of the state's five largest metros: Akron (7.3 ppt PFOA), Cincinnati (6.1 ppt PFOS), and Columbus (5.3 ppt PFOA). Only Lake Erie systems (Cleveland, Toledo) tested non-detect."
 state_lever = "Accelerate WSRLA emerging-contaminant financing for regional GAC/ion-exchange media upgrades and impose industrial NPDES PFAS pretreatment limits on Scioto, Cuyahoga, and Ohio River dischargers."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across all public water systems."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
 
 [[seam]]
 id = "oh_lead_density_406k"
-title = "406,565 buried lead/GRR service lines (34.2 per 1,000 residents â€” #3 in the U.S.) hide behind low 90th-pct lead tests"
+title = "406,565 buried lead/GRR service lines (34.2 per 1,000 residents — #3 in the U.S.) hide behind low 90th-pct lead tests"
 bodies = ["ohio_epa", "owda", "puco", "local_utilities"]
 metrics = ["lead_lines", "funding_need"]
 standards = ["lead"]
 fixes = ["lead_line_replacement", "corrosion_control"]
 cities = ["columbus", "cleveland", "cincinnati", "toledo", "akron"]
-what_drops = "Ohio carries the third-highest lead service line density in the United States (337,371 lead + 69,194 GRR lines). Effective orthophosphate keeps 90th-percentile tap lead at 0.0â€“2.67 ppb across all five big cities, masking massive curb-to-tap replacement liability ahead of EPA's 2037 LCRI deadline."
+what_drops = "Ohio carries the third-highest lead service line density in the United States (337,371 lead + 69,194 GRR lines). Effective orthophosphate keeps 90th-percentile tap lead at 0.0–2.67 ppb across all five big cities, masking massive curb-to-tap replacement liability ahead of EPA's 2037 LCRI deadline."
 state_lever = "Pair federal BIL WSRLA principal forgiveness with dedicated H2Ohio private-side replacement grants and mandatory full curb-to-tap replacement whenever mains are opened."
 benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all lead service lines across 10 consolidated regional utilities."
 source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"

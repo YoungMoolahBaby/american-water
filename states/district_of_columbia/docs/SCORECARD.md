@@ -52,12 +52,12 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Lead service lines still in the ground** (`lead_lines`)
   - EPA's Lead and Copper Rule Improvements set a national 2037 deadline for replacing lead service lines.
   - Target: Federal goal: zero lead service lines remaining.
-  - District of Columbia: 18,978, confidence high. EPA September 2025 Updated 7th DWINSA Service Line Projections: 18,767 projected lead + 211 galvanized requiring replacement (GRR) out of 137,166 total projected service lines (27.4 lead/GRR lines per 1,000 residents â€” among the highest densities in the U.S., targeted by DC Water's Lead Free DC program). [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+  - District of Columbia: 18,978, confidence high. EPA September 2025 Updated 7th DWINSA Service Line Projections: 18,767 projected lead + 211 galvanized requiring replacement (GRR) out of 137,166 total projected service lines (27.4 lead/GRR lines per 1,000 residents — among the highest densities in the U.S., targeted by DC Water's Lead Free DC program). [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
 
 **People served by water systems that tested above the federal PFAS limits** (`pfas`)
   - Tracks residents served by public water systems exceeding EPA's 2024 PFAS MCLs.
   - Target: Nobody drinks water above enforceable PFAS limits.
-  - District of Columbia: 0, confidence high. EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 0 of 3 tested D.C. retail utilities (669,534 residents tested â€” 100% of D.C.'s retail CWS population) recorded an entry-point sample above 2024 federal PFAS MCLs. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+  - District of Columbia: 0, confidence high. EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 0 of 3 tested D.C. retail utilities (669,534 residents tested — 100% of D.C.'s retail CWS population) recorded an entry-point sample above 2024 federal PFAS MCLs. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
 **People drinking from private wells** (`private_well_people`)
   - Private domestic wells are exempt from the federal Safe Drinking Water Act.
@@ -70,14 +70,14 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **Supply that does not depend on the weather** (`weather_proof_supply`)
   - Desalination and reclaimed water as a share of supply. In Potomac-supplied D.C., key drought resilience depends on upstream ICPRB reservoir releases (Jennings Randolph & Little Seneca).
-  - District of Columbia: Not yet researched for District of Columbia.
+  - District of Columbia: No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed.
   - Israel: 43.6 (range 43.6 to 46), confidence high. Desalinated seawater (21.1%) plus reclaimed effluents (22.5%) out of total national production in 2024. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf)
   - Singapore: 65, confidence medium. Capacity share: NEWater (up to 40%) plus desalination (up to 25%), targeting 85% by 2060. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 
 **Treated water lost between the plant and the customer** (`water_loss`)
   - Real physical leaks plus meter error and unbilled consumption.
   - Target: Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes.
-  - District of Columbia: Not yet researched for District of Columbia. Check DC Water annual AWWA water-loss audit disclosures.
+  - District of Columbia: No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed.
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
@@ -85,15 +85,15 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **Treated wastewater that is used again** (`wastewater_reuse`)
   - Honest caveat: Potomac River cities returning tertiary-treated Blue Plains effluent to the Potomac Estuary do not automatically need desert-scale farm reuse (Israel's 87%).
-  - District of Columbia: Not yet researched for District of Columbia.
+  - District of Columbia: No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed.
   - Israel: 87 (range 82 to 90), confidence medium. Mostly reused for agriculture and recharge. [source](https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html)
   - Singapore: 40 (range 23 to 40), confidence medium. A different measure: NEWater capacity as a share of total demand (up to 40%). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 
 **Water used at home, per person per day** (`home_use`)
   - Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785.
   - Target: Denmark's 97 L/person/day household benchmark (vs. 123 L in the Netherlands and 141 L in Singapore).
-  - District of Columbia: 252, confidence medium. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 66.6 gallons/person/day (252 L/day â€” among the lowest in the U.S., though still 2.6x Denmark's 97 L/day). Marked medium confidence because 2015 is the latest uniform national USGS series. [source](https://doi.org/10.5066/F7TB15V5)
-  - Israel: 152, confidence medium. 55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
+  - District of Columbia: 252, confidence medium. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 66.6 gallons/person/day (252 L/day — among the lowest in the U.S., though still 2.6x Denmark's 97 L/day). Marked medium confidence because 2015 is the latest uniform national USGS series. [source](https://doi.org/10.5066/F7TB15V5)
+  - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS household survey (target: 100 L/day by 2035). [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
   - Denmark: 97 (range 97 to 108), confidence medium. DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs. [source](https://www.danva.dk/vandital)
@@ -107,7 +107,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **Separate public water systems** (`water_systems`)
   - Check EPA SDWIS for total active public water systems and community water systems.
-  - District of Columbia: 5 (range 4 to 5), confidence high. EPA Envirofacts SDWIS live inventory (PRIMACY_AGENCY_CODE=DC): 5 active public water systems in the District â€” 4 community water systems (Washington Aqueduct wholesale, DC Water, Joint Base Anacostia-Bolling, Naval Station Washington) plus 1 non-transient non-community system (Naval Observatory). Excludes 6 out-of-state NM/OR Bureau of Indian Education schools indexed by headquarters address. [source](https://data.epa.gov/efservice/WATER_SYSTEM/PRIMACY_AGENCY_CODE/DC/PWS_ACTIVITY_CODE/A/COUNT/JSON)
+  - District of Columbia: 5 (range 4 to 5), confidence high. EPA Envirofacts SDWIS live inventory (PRIMACY_AGENCY_CODE=DC): 5 active public water systems in the District — 4 community water systems (Washington Aqueduct wholesale, DC Water, Joint Base Anacostia-Bolling, Naval Station Washington) plus 1 non-transient non-community system (Naval Observatory). Excludes 6 out-of-state NM/OR Bureau of Indian Education schools indexed by headquarters address. [source](https://data.epa.gov/efservice/WATER_SYSTEM/PRIMACY_AGENCY_CODE/DC/PWS_ACTIVITY_CODE/A/COUNT/JSON)
   - Israel: 56, confidence medium. Municipal water corporations under one national regulator. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 1, confidence high. Single national piped network serving 100% of residents. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 10, confidence high. Consolidated from >200 utilities down to 10 publicly owned regional companies. [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
@@ -115,4 +115,4 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **Drinking water and wastewater work needed over 20 years** (`funding_need`)
   - Sum of EPA 7th Drinking Water Infrastructure Needs Survey (DWINSA) and 2022 Clean Watersheds Needs Survey (CWNS) 20-year totals.
-  - District of Columbia: 5.6, confidence high. Sum of EPA 7th DWINSA drinking-water need ($3,362 M, Jan 2021 dollars â€” 98.6% distribution/lead-pipe renewal) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($2,220 M, Jan 2022 dollars â€” Clean Rivers CSO tunnels & conveyance; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf). Totals $8,073/resident â€” the highest per-capita infrastructure backlog in the United States. [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
+  - District of Columbia: 5.6, confidence high. Sum of EPA 7th DWINSA drinking-water need ($3,362 M, Jan 2021 dollars — 98.6% distribution/lead-pipe renewal) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($2,220 M, Jan 2022 dollars — Clean Rivers CSO tunnels & conveyance; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf). Totals $8,073/resident — the highest per-capita infrastructure backlog in the United States. [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)

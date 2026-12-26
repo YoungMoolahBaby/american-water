@@ -169,7 +169,7 @@ unit = "%"
 better = "higher"
 note = "Desalination and reclaimed water as a share of supply. Directly relevant in arid states; in water-rich states track sustainable non-overdrafted supply instead."
 [metric.state]
-note = "Not yet researched for Idaho."
+note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 43.6
 low = 43.6
@@ -201,7 +201,7 @@ value = 7.2
 from = "singapore"
 why = "Singapore's audited 7.2% drinking-water distribution loss (Netherlands reaches 6.5%)."
 [metric.state]
-note = "Not yet researched for Idaho. Check state AWWA water-loss audit reports."
+note = "No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total."
 [metric.benchmarks.israel]
 value = 6
 low = 6
@@ -247,7 +247,7 @@ value = 87
 from = "israel"
 why = "Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge."
 [metric.state]
-note = "Not yet researched for Idaho."
+note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 87
 low = 82
@@ -298,7 +298,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117

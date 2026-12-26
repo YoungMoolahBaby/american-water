@@ -25,13 +25,13 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Missouri | Missouri Department of Natural Resources (MoDNR â€” Public Drinking Water Branch) | regulator | Holds SDWA primacy over 3,035 active public water systems (1,693 community systems), enforces Lead Service Line Inventories, tracks public PFAS sampling, and administers DWSRF and CWSRF infrastructure financing. | Cannot enforce SDWA limits on private domestic wells serving 821,343 Missourians and does not set municipal or investor-owned utility rates. |
-| Missouri | Missouri Public Service Commission (MoPSC) | regulator | Regulates rates, service territories, and lead/infrastructure surcharges for investor-owned utilitiesâ€”led by Missouri American Water serving 1.11M St. Louis/St. Charles County residents plus St. Joseph and Joplin. | Does not regulate municipal utilities or public water supply districts (Kansas City, St. Louis City, Springfield, Columbia). |
+| Missouri | Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch) | regulator | Holds SDWA primacy over 3,035 active public water systems (1,693 community systems), enforces Lead Service Line Inventories, tracks public PFAS sampling, and administers DWSRF and CWSRF infrastructure financing. | Cannot enforce SDWA limits on private domestic wells serving 821,343 Missourians and does not set municipal or investor-owned utility rates. |
+| Missouri | Missouri Public Service Commission (MoPSC) | regulator | Regulates rates, service territories, and lead/infrastructure surcharges for investor-owned utilities—led by Missouri American Water serving 1.11M St. Louis/St. Charles County residents plus St. Joseph and Joplin. | Does not regulate municipal utilities or public water supply districts (Kansas City, St. Louis City, Springfield, Columbia). |
 | Missouri | Missouri Department of Health and Senior Services (DHSS) | regulator | Provides private domestic well water-testing guidance, childhood blood-lead surveillance, and public-health advisories for rural households outside SDWA coverage. | Does not hold SDWA enforcement primacy and lacks mandatory point-of-sale testing authority for private wells. |
 | Missouri | Missouri Utilities & Public Water Supply Districts (1,693 Community Systems) | operator | Large municipal systems (Kansas City 553k, St. Louis City 305k, Springfield 211k, Columbia 126k), Missouri American Water (1.11M St. Louis/St. Charles), and over 1,680 smaller towns and rural PWSDs run river plants, wells, and mains. | Older urban municipal systems face legal restrictions on spending ratepayer funds on private-side lead service lines, while hundreds of small PWSDs lack capital scale. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -40,16 +40,16 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Missouri Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | Missouri Department of Natural Resources (MoDNR â€” Public Drinking Water Branch) | pipes & plants | revolving loan (repaid) | $26.26M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($6.26 M DWSRF + $20.00 M CWSRF = $26.26 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
-| Missouri Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | Missouri Department of Natural Resources (MoDNR â€” Public Drinking Water Branch) | pipes & plants | revolving loan (repaid) | $109.5M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($40.52 M DWSRF + $68.98 M CWSRF = $109.50 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
-| Missouri Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | Missouri Department of Natural Resources (MoDNR â€” Public Drinking Water Branch) | pipes & plants | grant / settlement | $18.39M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($12.44 M DWSRF + $5.95 M CWSRF = $18.39 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
+| Missouri Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch) | pipes & plants | revolving loan (repaid) | $26.26M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($6.26 M DWSRF + $20.00 M CWSRF = $26.26 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
+| Missouri Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch) | pipes & plants | revolving loan (repaid) | $109.5M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($40.52 M DWSRF + $68.98 M CWSRF = $109.50 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
+| Missouri Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch) | pipes & plants | grant / settlement | $18.39M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($12.44 M DWSRF + $5.95 M CWSRF = $18.39 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
 | Missouri Utility Rates, MoPSC Tariffs & MoDNR DWSRF/CWSRF Loans | Missouri Utilities & Public Water Supply Districts (1,693 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable MoDNR SRF loans carry most of Missouri's $20.2B 20-year water and wastewater backlog ($3,221/resident), with federal BIL lead-line principal forgiveness covering only a slice of 117,273 buried lead/GRR pipes. |
 
 ## Structural seams (where problems fall through)
 
 ### 117,273 projected lead/GRR lines (18.7 per 1,000) & private-side funding barriers in older cities
 
-- **Bodies involved:** Missouri Department of Natural Resources (MoDNR â€” Public Drinking Water Branch); Missouri Public Service Commission (MoPSC); Missouri Utilities & Public Water Supply Districts (1,693 Community Systems)
+- **Bodies involved:** Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch); Missouri Public Service Commission (MoPSC); Missouri Utilities & Public Water Supply Districts (1,693 Community Systems)
 - **Visible right now in:** Kansas City (KC Water), St. Louis City, St. Louis & St. Charles Counties (Missouri American Water), Springfield, MO
 - **Hazards affected:** Lead
 - **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
@@ -60,7 +60,7 @@ Three accounting rules keep this table honest:
 
 ### 1,693 separate community water systems generate 24 EPA Serious Violators & $20.2B backlog
 
-- **Bodies involved:** Missouri Department of Natural Resources (MoDNR â€” Public Drinking Water Branch); Missouri Public Service Commission (MoPSC); Missouri Utilities & Public Water Supply Districts (1,693 Community Systems)
+- **Bodies involved:** Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch); Missouri Public Service Commission (MoPSC); Missouri Utilities & Public Water Supply Districts (1,693 Community Systems)
 - **Visible right now in:** Kansas City (KC Water), St. Louis City, Columbia, MO
 - **Hazards affected:** Arsenic, Combined Radium (226 + 228), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
 - **Scorecard measures:** Separate public water systems; Public water systems meeting every federal health standard; Drinking water and wastewater work needed over 20 years
@@ -71,18 +71,18 @@ Three accounting rules keep this table honest:
 
 ### Localized PFAS exceedances (305k residents across 9 utilities) in karst & industrial watersheds
 
-- **Bodies involved:** Missouri Department of Natural Resources (MoDNR â€” Public Drinking Water Branch); Missouri Utilities & Public Water Supply Districts (1,693 Community Systems)
+- **Bodies involved:** Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch); Missouri Utilities & Public Water Supply Districts (1,693 Community Systems)
 - **Visible right now in:** Springfield, MO
 - **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
 - **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
-- **What drops through the seam:** While Missouri and Mississippi river plants test non-detect in Kansas City and St. Louis, Springfield (City Utilities) hit 4.3 ppt PFOS in UCMR 5â€”part of 9 Missouri utilities serving 305k residents over EPA's 4 ppt limits.
+- **What drops through the seam:** While Missouri and Mississippi river plants test non-detect in Kansas City and St. Louis, Springfield (City Utilities) hit 4.3 ppt PFOS in UCMR 5—part of 9 Missouri utilities serving 305k residents over EPA's 4 ppt limits.
 - **Concrete Missouri lever:** Expand MoDNR public PFAS source-tracking in vulnerable Ozarks karst watersheds and prioritize BIL Emerging Contaminants grants for early GAC/IX upgrades.
 - **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water systems.
 - [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
 ### 821,343 Missourians (13.1%) rely on unregulated private wells alongside 347 L/day home water use
 
-- **Bodies involved:** Missouri Department of Health and Senior Services (DHSS); Missouri Department of Natural Resources (MoDNR â€” Public Drinking Water Branch)
+- **Bodies involved:** Missouri Department of Health and Senior Services (DHSS); Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch)
 - **Visible right now in:** Springfield, MO, Columbia, MO
 - **Hazards affected:** Nitrate (as N), Arsenic, Lead
 - **Scorecard measures:** People drinking from private wells; Water used at home, per person per day
@@ -93,12 +93,12 @@ Three accounting rules keep this table honest:
 
 ## Notes and sources
 
-**Missouri Department of Natural Resources (MoDNR â€” Public Drinking Water Branch)** (`mo_dnr`) — Missouri
+**Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch)** (`mo_dnr`) — Missouri
   - Owns: Holds SDWA primacy over 3,035 active public water systems (1,693 community systems), enforces Lead Service Line Inventories, tracks public PFAS sampling, and administers DWSRF and CWSRF infrastructure financing.
   - Limit: Cannot enforce SDWA limits on private domestic wells serving 821,343 Missourians and does not set municipal or investor-owned utility rates. [source](https://dnr.mo.gov/water/business-industry-other-entities/technical-assistance-guidance/public-drinking-water)
 
 **Missouri Public Service Commission (MoPSC)** (`mo_psc`) — Missouri
-  - Owns: Regulates rates, service territories, and lead/infrastructure surcharges for investor-owned utilitiesâ€”led by Missouri American Water serving 1.11M St. Louis/St. Charles County residents plus St. Joseph and Joplin.
+  - Owns: Regulates rates, service territories, and lead/infrastructure surcharges for investor-owned utilities—led by Missouri American Water serving 1.11M St. Louis/St. Charles County residents plus St. Joseph and Joplin.
   - Limit: Does not regulate municipal utilities or public water supply districts (Kansas City, St. Louis City, Springfield, Columbia). [source](https://psc.mo.gov/Water/)
 
 **Missouri Department of Health and Senior Services (DHSS)** (`mo_dhss`) — Missouri
@@ -118,7 +118,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands

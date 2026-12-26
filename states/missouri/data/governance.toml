@@ -5,7 +5,7 @@
 [[body]]
 id = "mo_dnr"
 jurisdiction = "missouri"
-name = "Missouri Department of Natural Resources (MoDNR â€” Public Drinking Water Branch)"
+name = "Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch)"
 role = "regulator"
 owns = "Holds SDWA primacy over 3,035 active public water systems (1,693 community systems), enforces Lead Service Line Inventories, tracks public PFAS sampling, and administers DWSRF and CWSRF infrastructure financing."
 cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 821,343 Missourians and does not set municipal or investor-owned utility rates."
@@ -16,7 +16,7 @@ id = "mo_psc"
 jurisdiction = "missouri"
 name = "Missouri Public Service Commission (MoPSC)"
 role = "regulator"
-owns = "Regulates rates, service territories, and lead/infrastructure surcharges for investor-owned utilitiesâ€”led by Missouri American Water serving 1.11M St. Louis/St. Charles County residents plus St. Joseph and Joplin."
+owns = "Regulates rates, service territories, and lead/infrastructure surcharges for investor-owned utilities—led by Missouri American Water serving 1.11M St. Louis/St. Charles County residents plus St. Joseph and Joplin."
 cannot_do = "Does not regulate municipal utilities or public water supply districts (Kansas City, St. Louis City, Springfield, Columbia)."
 source = "https://psc.mo.gov/Water/"
 
@@ -63,7 +63,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -184,7 +184,7 @@ metrics = ["pfas"]
 standards = ["pfoa", "pfos", "pfhxs"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["springfield_mo"]
-what_drops = "While Missouri and Mississippi river plants test non-detect in Kansas City and St. Louis, Springfield (City Utilities) hit 4.3 ppt PFOS in UCMR 5â€”part of 9 Missouri utilities serving 305k residents over EPA's 4 ppt limits."
+what_drops = "While Missouri and Mississippi river plants test non-detect in Kansas City and St. Louis, Springfield (City Utilities) hit 4.3 ppt PFOS in UCMR 5—part of 9 Missouri utilities serving 305k residents over EPA's 4 ppt limits."
 state_lever = "Expand MoDNR public PFAS source-tracking in vulnerable Ozarks karst watersheds and prioritize BIL Emerging Contaminants grants for early GAC/IX upgrades."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water systems."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

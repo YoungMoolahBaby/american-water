@@ -5,7 +5,7 @@
 [[body]]
 id = "nmed_dwb"
 jurisdiction = "new_mexico"
-name = "New Mexico Environment Department (NMED â€” Drinking Water Bureau)"
+name = "New Mexico Environment Department (NMED — Drinking Water Bureau)"
 role = "regulator"
 owns = "Holds Safe Drinking Water Act primacy over 1,121 active public water systems (648 community systems), enforces federal arsenic/radionuclide/microbial/PFAS rules, and leads state military-plume PFAS investigations."
 cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 292k residents and lacks authority to force consolidation of insolvent rural mutual-domestic water associations."
@@ -23,7 +23,7 @@ source = "https://www.ose.state.nm.us/"
 [[body]]
 id = "nmfa"
 jurisdiction = "new_mexico"
-name = "New Mexico Finance Authority (NMFA â€” DWSRF & Water Trust Board)"
+name = "New Mexico Finance Authority (NMFA — DWSRF & Water Trust Board)"
 role = "funder"
 owns = "Administers New Mexico's Drinking Water State Revolving Fund (with NMED) and Water Project Fund grants/loans for municipal, regional, and mutual-domestic water infrastructure."
 cannot_do = "Small rural systems often lack engineering staff and rate-base capacity to apply for and repay loans against a $15.6B ($7,339/person) 20-year backlog."
@@ -44,7 +44,7 @@ jurisdiction = "new_mexico"
 name = "New Mexico Public Water Systems (648 Community Systems & Mutual Domestics)"
 role = "operator"
 owns = "Regional municipal authorities (Albuquerque ABCWUA 560k, Rio Rancho 107k, Las Cruces 98k, Santa Fe 91k) plus hundreds of small rural Mutual Domestic Water Consumers Associations (MDWCAs) pump aquifers and run treatment plants."
-cannot_do = "Tiny rural MDWCAs lack certified operators and scale â€” driving 134 health-based violators (20.7% of all CWS, #1 worst in the U.S.) and 57 EPA Serious Violators."
+cannot_do = "Tiny rural MDWCAs lack certified operators and scale — driving 134 health-based violators (20.7% of all CWS, #1 worst in the U.S.) and 57 EPA Serious Violators."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NM&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -154,20 +154,20 @@ scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "New Mexico carries a $15.6B 20-year EPA backlog ($7,339 per resident â€” one of the highest per-capita burdens in the U.S.), and tiny rural mutual-domestic utilities cannot borrow or raise rates enough to replace failing wells and treatment plants."
+bottleneck = "New Mexico carries a $15.6B 20-year EPA backlog ($7,339 per resident — one of the highest per-capita burdens in the U.S.), and tiny rural mutual-domestic utilities cannot borrow or raise rates enough to replace failing wells and treatment plants."
 source = "https://www.nmfinance.com/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
 id = "nm_20pct_health_violations"
-title = "20.7% of New Mexico community water systems violated health standards â€” the worst rate in the U.S."
+title = "20.7% of New Mexico community water systems violated health standards — the worst rate in the U.S."
 bodies = ["nmed_dwb", "nmfa", "local_utilities"]
 metrics = ["meets_standards", "water_systems"]
 standards = ["arsenic", "nitrate", "tthm", "haa5"]
 fixes = ["anion_ion_exchange", "iron_manganese_biofiltration", "centralized_ro"]
 cities = ["roswell", "rio_rancho"]
-what_drops = "EPA ECHO records 134 of 648 active New Mexico CWS (291,338 residents) with recent health-based SDWA violations and 57 EPA Serious Violators â€” including Groundwater Rule significant-deficiency violations in Roswell (Serious Violator) and Rio Rancho alongside dozens of rural mutual-domestic systems."
+what_drops = "EPA ECHO records 134 of 648 active New Mexico CWS (291,338 residents) with recent health-based SDWA violations and 57 EPA Serious Violators — including Groundwater Rule significant-deficiency violations in Roswell (Serious Violator) and Rio Rancho alongside dozens of rural mutual-domestic systems."
 state_lever = "Fund circuit-rider engineering teams through NMED/NMFA and tie Water Trust Board grants to regional mutual-domestic consolidation so small systems share certified operators and arsenic/disinfection treatment."
 benchmark_contrast = "Singapore maintains 100% WHO tap compliance under one statutory board; the Netherlands consolidated >200 utilities into 10 regional public companies at 99.83% compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NM&p_systyp=CWS&p_act=Y"
@@ -180,7 +180,7 @@ metrics = ["funding_need", "water_systems"]
 standards = ["arsenic", "pfoa", "pfos"]
 fixes = ["centralized_ro", "gac_filtration", "anion_ion_exchange"]
 cities = ["albuquerque", "roswell", "las_cruces"]
-what_drops = "EPA DWINSA ($3.31B) plus CWNS ($12.28B) totals $15.6B across 2.13 million residents ($7,339/person â€” #4 highest per-capita backlog in the U.S.), leaving rural drinking-water and wastewater upgrades chronically underfunded."
+what_drops = "EPA DWINSA ($3.31B) plus CWNS ($12.28B) totals $15.6B across 2.13 million residents ($7,339/person — #4 highest per-capita backlog in the U.S.), leaving rural drinking-water and wastewater upgrades chronically underfunded."
 state_lever = "Dedicate recurring state severance-tax / permanent-fund water grants through NMFA for high-poverty rural systems alongside 100% principal-forgiveness DWSRF awards."
 benchmark_contrast = "Israel finances bulk water treatment and transmission through one unified national utility (Mekorot) under full-cost national tariff pooling."
 source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"
@@ -200,7 +200,7 @@ source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-
 
 [[seam]]
 id = "nm_arid_scarcity_and_306l_use"
-title = "Arid Rio Grande & Ogallala basins average 306 L/person/day home use â€” double Israel's 152 L/day"
+title = "Arid Rio Grande & Ogallala basins average 306 L/person/day home use — double Israel's 152 L/day"
 bodies = ["nm_ose", "local_utilities"]
 metrics = ["home_use", "wastewater_reuse"]
 standards = ["nitrate", "arsenic"]

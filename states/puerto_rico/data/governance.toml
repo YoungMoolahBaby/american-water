@@ -5,7 +5,7 @@
 [[body]]
 id = "pr_doh"
 jurisdiction = "puerto_rico"
-name = "Puerto Rico Department of Health (Departamento de Salud â€” Safe Drinking Water Program)"
+name = "Puerto Rico Department of Health (Departamento de Salud — Safe Drinking Water Program)"
 role = "regulator"
 owns = "Holds SDWA primacy over 464 active public water systems (404 community water systems: 196 PRASA networks plus 208 rural non-PRASA systems) and administers Puerto Rico's Drinking Water SRF."
 cannot_do = "Lacks staffing and capital authority to directly rebuild 208 chronically non-compliant rural non-PRASA mountain systems or repair Puerto Rico's electrical grid."
@@ -63,7 +63,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs â€” achieving 100% WHO compliance and 7.2% leaks on a tropical island."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs — achieving 100% WHO compliance and 7.2% leaks on a tropical island."
 cannot_do = "Operates in a high-income sovereign city-state without Puerto Rico's mountainous rural non-PRASA topography."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -160,7 +160,7 @@ fixes = ["iron_manganese_biofiltration", "source_protection"]
 cities = ["san_juan_metro", "ponce", "aguadilla", "mayaguez"]
 what_drops = "239 of 404 active Puerto Rico CWS (59.2%) have 3-year health violations and 125 (30.9%) are EPA Serious Violators: 96.6% of rural non-PRASA community systems (201/208) fail federal health rules, while PRASA's flagship Metropolitano plant (1.08M) logged 58 IESWTR turbidity violations since 2020 (through Apr 2026) and Ponce logged 17."
 state_lever = "Dedicate 100%-forgivable federal IIJA/FEMA grants to interconnect or solar-microgrid-harden the 208 non-PRASA systems under regional circuit-rider operators, and tie PRASA capital disbursement to binding turbidity and generator-backup milestones."
-benchmark_contrast = "Singapore's PUB â€” a single tropical island public utility like PRASA â€” achieves 100% WHO tap compliance and 7.2% distribution losses."
+benchmark_contrast = "Singapore's PUB — a single tropical island public utility like PRASA — achieves 100% WHO tap compliance and 7.2% distribution losses."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_systyp=CWS&p_act=Y"
 
 [[seam]]
@@ -171,20 +171,20 @@ metrics = ["pfas"]
 standards = ["pfoa", "pfos", "pfhxs"]
 fixes = ["gac_filtration", "anion_ion_exchange", "pou_nsf53_carbon"]
 cities = ["san_juan_metro", "ponce", "aguadilla", "caguas"]
-what_drops = "EPA UCMR 5 found 28 of 99 tested Puerto Rico systems (1,832,897 residents, 60.6%) over 2024 EPA PFAS limits â€” including San Juan Metro (10.9 ppt PFOA, 7.8 ppt PFOS), Ponce Urbano (25.6 ppt PFOS, 16.7 ppt PFHxS, 5.1 ppt PFOA), Aguadilla (5.3 ppt PFOS), Caguas Norte (7.4 ppt PFOS), and Aibonito La Plata (46.7 ppt PFOS)."
+what_drops = "EPA UCMR 5 found 28 of 99 tested Puerto Rico systems (1,832,897 residents, 60.6%) over 2024 EPA PFAS limits — including San Juan Metro (10.9 ppt PFOA, 7.8 ppt PFOS), Ponce Urbano (25.6 ppt PFOS, 16.7 ppt PFHxS, 5.1 ppt PFOA), Aguadilla (5.3 ppt PFOS), Caguas Norte (7.4 ppt PFOS), and Aibonito La Plata (46.7 ppt PFOS)."
 state_lever = "Use BIL Emerging Contaminants grants and PFAS manufacturer settlement recoveries to add modular GAC/ion-exchange polishing at PRASA's 28 exceeding plants ahead of EPA's 2029 deadline."
-benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal cap â€” 23x stricter than Ponce's 47.4 ppt combined PFOS+PFHxS+PFOA peak."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal cap — 23x stricter than Ponce's 47.4 ppt combined PFOS+PFHxS+PFOA peak."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
 
 [[seam]]
 id = "pr_lead_leaching_and_island_leak_drain"
-title = "6â€“7 ppb tap lead in San Juan & Caguas + chronic pipe leaks & 369 L/day demand drain reservoir drought margins"
+title = "6–7 ppb tap lead in San Juan & Caguas + chronic pipe leaks & 369 L/day demand drain reservoir drought margins"
 bodies = ["pr_drna", "pr_doh", "local_utilities"]
 metrics = ["home_use", "water_loss", "lead_lines"]
 standards = ["lead"]
 fixes = ["corrosion_control", "lead_line_replacement", "pou_nsf53_carbon"]
 cities = ["caguas", "san_juan_metro"]
-what_drops = "Even with only 218 projected buried lead/GRR lines statewide, Caguas Norte hit 7.0 ppb 90th-percentile tap lead (Jun 2026) and San Juan Metro logged 6.0 ppb (2016) â€” both above the Netherlands' 5 ppb cap â€” while aging leaky mains and 369 L/day demand leave island reservoirs exposed to El Nino drought rationing."
+what_drops = "Even with only 218 projected buried lead/GRR lines statewide, Caguas Norte hit 7.0 ppb 90th-percentile tap lead (Jun 2026) and San Juan Metro logged 6.0 ppb (2016) — both above the Netherlands' 5 ppb cap — while aging leaky mains and 369 L/day demand leave island reservoirs exposed to El Nino drought rationing."
 state_lever = "Deploy active DMA pressure-management and leak-detection zones across PRASA's urban grid (cutting real losses from >50% toward <15%) while updating LCR sampling transparency and corrosion control across all major PRASA plants."
 benchmark_contrast = "The Netherlands caps tap lead at 5 ppb and holds non-revenue water to 6.5%; Singapore holds tropical island losses to 7.2% and home use to 141 L/day."
 source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/PR0005086/JSON"

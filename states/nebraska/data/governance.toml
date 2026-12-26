@@ -5,7 +5,7 @@
 [[body]]
 id = "ne_ndee"
 jurisdiction = "nebraska"
-name = "Nebraska Department of Environment and Energy (NDEE â€” Drinking Water & Water Wells Division)"
+name = "Nebraska Department of Environment and Energy (NDEE — Drinking Water & Water Wells Division)"
 role = "regulator"
 owns = "Holds SDWA primacy over 1,207 active public water systems (592 community systems), enforces lead, nitrate, uranium, and PFAS rules, and administers Nebraska's DWSRF and CWSRF financing."
 cannot_do = "Cannot enforce SDWA testing on 171,440 Nebraskans on private domestic wells and relies on local Natural Resources Districts to curb agricultural nitrate fertilizer leaching."
@@ -32,7 +32,7 @@ source = "https://www.nrdnet.org/"
 [[body]]
 id = "ne_dhhs"
 jurisdiction = "nebraska"
-name = "Nebraska Department of Health and Human Services (DHHS â€” Division of Public Health)"
+name = "Nebraska Department of Health and Human Services (DHHS — Division of Public Health)"
 role = "planner"
 owns = "Maintains Title 179 public-health drinking-water standards, laboratory certification, and childhood lead/nitrate health guidance."
 cannot_do = "Transferred day-to-day SDWA utility enforcement and SRF lending to NDEE."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -180,7 +180,7 @@ metrics = ["pfas"]
 standards = ["pfos", "pfhxs", "pfoa"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["grand_island", "north_platte", "hastings_ne"]
-what_drops = "EPA UCMR 5 identified 4 of 53 tested Nebraska utilities (108,085 residents, 7.6%) above federal PFAS limits â€” Grand Island (24.6 ppt PFHxS / 7.5 ppt PFOS), North Platte (17.0 ppt PFOS), Hastings (6.6 ppt PFOS), and Plattsmouth (18.5 ppt PFOS)."
+what_drops = "EPA UCMR 5 identified 4 of 53 tested Nebraska utilities (108,085 residents, 7.6%) above federal PFAS limits — Grand Island (24.6 ppt PFHxS / 7.5 ppt PFOS), North Platte (17.0 ppt PFOS), Hastings (6.6 ppt PFOS), and Plattsmouth (18.5 ppt PFOS)."
 state_lever = "Direct NDEE BIL Emerging Contaminants grants toward wellhead GAC/ion-exchange filtration in all four affected cities and trace upstream airfield/industrial AFFF sources."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater systems."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
@@ -193,7 +193,7 @@ metrics = ["meets_standards", "private_well_people"]
 standards = ["nitrate", "gross_alpha", "radium"]
 fixes = ["anion_ion_exchange", "centralized_ro", "pou_reverse_osmosis", "source_protection"]
 cities = ["hastings_ne", "grand_island"]
-what_drops = "Excess nitrogen fertilizer over sandy Platte/Big Blue aquifers oxidizes natural uranium into groundwater â€” producing two 2025 Combined Uranium MCL violations in Grand Island (an EPA Serious Violator), an Apr 2024 Nitrate MCL violation in Hastings, and widespread contamination across 171k unregulated private wells."
+what_drops = "Excess nitrogen fertilizer over sandy Platte/Big Blue aquifers oxidizes natural uranium into groundwater — producing two 2025 Combined Uranium MCL violations in Grand Island (an EPA Serious Violator), an Apr 2024 Nitrate MCL violation in Hastings, and widespread contamination across 171k unregulated private wells."
 state_lever = "Adopt enforceable statewide NRD fertilizer nitrogen budgets and cover-crop rules in nitrate-impaired wellhead protection zones, paired with private-well RO subsidies."
 benchmark_contrast = "Denmark enforces binding national nitrogen-quota and wellhead protection rules over ~99% groundwater supplies."
 source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NE3107902/IS_HEALTH_BASED_IND/Y/JSON"

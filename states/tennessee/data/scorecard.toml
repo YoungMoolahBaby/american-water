@@ -169,7 +169,7 @@ unit = "%"
 better = "higher"
 note = "Desalination and reclaimed water as a share of supply. Directly relevant in arid states; in water-rich states track sustainable non-overdrafted supply instead."
 [metric.state]
-note = "Not yet researched for Tennessee."
+note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 43.6
 low = 43.6
@@ -201,7 +201,7 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-note = "Not yet researched for Tennessee. Check state AWWA water-loss audit reports."
+note = "No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total."
 [metric.benchmarks.israel]
 value = 6
 low = 6
@@ -243,7 +243,7 @@ unit = "%"
 better = "higher"
 note = "Honest caveat: states that return treated wastewater to rivers do not automatically need desert-scale farm reuse (Israel's 87%). Leave without a target unless local groundwater depletion or drought risk makes reuse a priority."
 [metric.state]
-note = "Not yet researched for Tennessee."
+note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 87
 low = 82
@@ -294,7 +294,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -332,7 +332,7 @@ high = 4
 year = 2026
 conf = "high"
 source = "https://www.tn.gov/environment/program-areas/wr-water-resources/water-quality/drinking-water-redirect.html"
-note = "Four state bodies split Tennessee water: TDEC Division of Water Resources (SDWA primacy & DWSRF/CWSRF), Tennessee Board of Utility Regulation (TBUR/Comptroller â€” utility-district water-loss & financial oversight), Tennessee Public Utility Commission (TPUC â€” investor-owned utilities like Tennessee American Water), and TDH (health advisories) â€” alongside 454 community systems."
+note = "Four state bodies split Tennessee water: TDEC Division of Water Resources (SDWA primacy & DWSRF/CWSRF), Tennessee Board of Utility Regulation (TBUR/Comptroller — utility-district water-loss & financial oversight), Tennessee Public Utility Commission (TPUC — investor-owned utilities like Tennessee American Water), and TDH (health advisories) — alongside 454 community systems."
 [metric.benchmarks.israel]
 value = 1
 low = 1

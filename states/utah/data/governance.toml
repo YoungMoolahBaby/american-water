@@ -5,7 +5,7 @@
 [[body]]
 id = "ut_ddw"
 jurisdiction = "utah"
-name = "Utah DEQ â€” Division of Drinking Water & Drinking Water Board (DDW)"
+name = "Utah DEQ — Division of Drinking Water & Drinking Water Board (DDW)"
 role = "regulator"
 owns = "Holds SDWA primacy over 1,184 active public water systems (555 community systems), oversees PFAS and lead compliance, and administers Utah's Drinking Water SRF loans and disadvantaged-community grants."
 cannot_do = "Cannot regulate water-right diversions (State Engineer does) or enforce testing on 61,378 Utahns on private domestic wells."
@@ -14,7 +14,7 @@ source = "https://deq.utah.gov/division-drinking-water"
 [[body]]
 id = "ut_dwri"
 jurisdiction = "utah"
-name = "Utah DNR â€” Division of Water Rights (Office of the State Engineer)"
+name = "Utah DNR — Division of Water Rights (Office of the State Engineer)"
 role = "regulator"
 owns = "Administers surface-water and groundwater appropriation rights across the Great Salt Lake and Colorado River basins and licenses well drillers."
 cannot_do = "Does not enforce Safe Drinking Water Act health standards (DEQ/DDW does) or set retail municipal water rates."
@@ -23,7 +23,7 @@ source = "https://waterrights.utah.gov/"
 [[body]]
 id = "ut_dwre"
 jurisdiction = "utah"
-name = "Utah DNR â€” Division of Water Resources (DWRe)"
+name = "Utah DNR — Division of Water Resources (DWRe)"
 role = "planner"
 owns = "Leads long-range Utah water planning, Great Salt Lake watershed conservation programs, turf buybacks, and secondary-water metering grants."
 cannot_do = "Does not hold direct statutory power to override local property-tax subsidies that keep retail water rates artificially low."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -180,7 +180,7 @@ metrics = ["pfas"]
 standards = ["pfhxs", "pfos", "pfoa"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["salt_lake_city"]
-what_drops = "EPA UCMR 5 identified 4 of 129 tested Utah systems (409,152 residents, 11.7%) over 2024 EPA PFAS MCLs â€” overwhelmingly Salt Lake City (384k: 18.2 ppt PFHxS & 7.1 ppt PFOS), plus South Davis WD (12.0 ppt PFHxS), Park City (6.7 ppt PFOS / 4.8 ppt PFOA), and Hildale (26.0 ppt PFOS / 22.0 ppt PFHxS)."
+what_drops = "EPA UCMR 5 identified 4 of 129 tested Utah systems (409,152 residents, 11.7%) over 2024 EPA PFAS MCLs — overwhelmingly Salt Lake City (384k: 18.2 ppt PFHxS & 7.1 ppt PFOS), plus South Davis WD (12.0 ppt PFHxS), Park City (6.7 ppt PFOS / 4.8 ppt PFOA), and Hildale (26.0 ppt PFOS / 22.0 ppt PFHxS)."
 state_lever = "Deploy DEQ/DDW BIL Emerging Contaminants grants for wellhead GAC/ion-exchange treatment in Salt Lake City, Park City, and Hildale before EPA's 2029 deadline."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater systems."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

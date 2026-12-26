@@ -31,7 +31,7 @@ Three accounting rules keep this table honest:
 | Pennsylvania | Pennsylvania Public Water Utilities (1,849 Community Systems) | operator | Major municipal systems (Philadelphia 1.60M, PWSA 520k, Erie 220k), large investor-owned systems (Aqua PA Main 823k, PA American Pittsburgh 686k), and over 1,800 smaller authorities operate treatment plants and mains. | Hundreds of tiny rural authorities lack treatment scale (69 health-based violators and 53 EPA Serious Violators) and cannot regulate upstream industrial PFAS discharges or legacy military AFFF plumes. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -53,12 +53,12 @@ Three accounting rules keep this table honest:
 - **Visible right now in:** Philadelphia, SE PA Suburbs (Aqua PA Main)
 - **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), PFNA (PFAS)
 - **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
-- **What drops through the seam:** EPA UCMR 5 found 119 of 390 tested PA systems (4.79M residents) above EPA's 4 ppt / 10 ppt PFAS limits, including Philadelphia (8.1 ppt PFOA / 6.0 ppt PFOS) and Aqua PA Main (12.6 ppt PFOA / 12.0 ppt PFNA / 9.2 ppt PFOS) â€” both legally compliant under PA DEP's 2023 14 ppt PFOA / 18 ppt PFOS rule.
+- **What drops through the seam:** EPA UCMR 5 found 119 of 390 tested PA systems (4.79M residents) above EPA's 4 ppt / 10 ppt PFAS limits, including Philadelphia (8.1 ppt PFOA / 6.0 ppt PFOS) and Aqua PA Main (12.6 ppt PFOA / 12.0 ppt PFNA / 9.2 ppt PFOS) — both legally compliant under PA DEP's 2023 14 ppt PFOA / 18 ppt PFOS rule.
 - **Concrete Pennsylvania lever:** Align PA DEP's Safe Drinking Water PFAS rule with federal 4 ppt / 10 ppt MCLs, prioritize PENNVEST principal forgiveness for municipal GAC/IX upgrades, and curb industrial PFAS discharges in the Delaware and Schuylkill basins.
 - **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public water systems.
 - [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
-### 3.47 million Pennsylvanians (26.6% â€” #1 in the U.S.) drink from private wells with no statewide well code
+### 3.47 million Pennsylvanians (26.6% — #1 in the U.S.) drink from private wells with no statewide well code
 
 - **Bodies involved:** Pennsylvania Department of Environmental Protection (PA DEP)
 - **Visible right now in:** SE PA Suburbs (Aqua PA Main), Greater Pittsburgh (PA American)
@@ -86,7 +86,7 @@ Three accounting rules keep this table honest:
 - **Visible right now in:** Pittsburgh (PWSA), Erie
 - **Hazards affected:** Lead, PFOA (PFAS), PFOS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
 - **Scorecard measures:** Separate public water systems; Public water systems meeting every federal health standard; Drinking water and wastewater work needed over 20 years
-- **What drops through the seam:** Extreme municipal fragmentation across Pennsylvania's boroughs and townships leaves 1,849 community systems (7,318 total active PWS) struggling with compliance â€” 69 recorded health-based violations (72,119 residents) and 53 are EPA Serious Violators.
+- **What drops through the seam:** Extreme municipal fragmentation across Pennsylvania's boroughs and townships leaves 1,849 community systems (7,318 total active PWS) struggling with compliance — 69 recorded health-based violations (72,119 residents) and 53 are EPA Serious Violators.
 - **Concrete Pennsylvania lever:** Condition PENNVEST grants on regional joint-authority consolidation or bulk interconnection so distressed small utilities gain modern treatment and operator coverage without excessive privatization markups.
 - **Global benchmark contrast:** The Netherlands consolidated more than 200 local waterworks into 10 publicly owned regional companies reaching 99.83% statutory compliance.
 - [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PA&p_systyp=CWS&p_act=Y)
@@ -118,7 +118,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands

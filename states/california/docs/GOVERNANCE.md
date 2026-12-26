@@ -32,7 +32,7 @@ Three accounting rules keep this table honest:
 | California | California Local Water Utilities & Districts (3,063 Community Systems) | operator | Mega-city utilities (LADWP 3.88M, East Bay MUD 1.47M, San Diego 1.41M, San Jose Water 1.04M, Fresno 546k, Sacramento 528k) and ~3,000 smaller municipal, mutual, and private water companies operate local wells, treatment plants, and distribution pipes. | Small rural systems lack technical and financial scale to build arsenic, nitrate, 1,2,3-TCP, Chromium-6, or PFAS plants without permanent state grants or regional consolidation. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -65,7 +65,7 @@ Three accounting rules keep this table honest:
 - **Visible right now in:** Fresno, Sacramento
 - **Hazards affected:** Arsenic, Nitrate (as N)
 - **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems
-- **What drops through the seam:** EPA ECHO records 505 health-violating CA CWS and 32 Serious Violatorsâ€”concentrated in small, low-income Central Valley systems facing arsenic, agricultural nitrate, 1,2,3-TCP, and California's reinstated 10 ppb Chromium-6 MCL.
+- **What drops through the seam:** EPA ECHO records 505 health-violating CA CWS and 32 Serious Violators—concentrated in small, low-income Central Valley systems facing arsenic, agricultural nitrate, 1,2,3-TCP, and California's reinstated 10 ppb Chromium-6 MCL.
 - **Concrete California lever:** Use SB 200 SAFER authority and mandatory consolidation orders to fold chronically failing small systems into compliant regional municipal providers and expand CV-SALTS polluter-funded nitrate mitigation.
 - **Global benchmark contrast:** Singapore reaches 100% WHO tap compliance and the Netherlands reaches 99.83% across 10 consolidated regional public companies.
 - [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CA&p_systyp=CWS&p_act=Y)
@@ -123,7 +123,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands

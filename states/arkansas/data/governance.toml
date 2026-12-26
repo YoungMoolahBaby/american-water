@@ -5,7 +5,7 @@
 [[body]]
 id = "ar_adh_eng"
 jurisdiction = "arkansas"
-name = "Arkansas Department of Health (ADH â€” Engineering Section)"
+name = "Arkansas Department of Health (ADH — Engineering Section)"
 role = "regulator"
 owns = "Holds SDWA primacy over 859 active public water systems (661 community systems), conducts sanitary surveys and source-water vulnerability assessments, licenses operators, and ranks DWSRF public-health priorities."
 cannot_do = "Cannot enforce SDWA limits on 144,444 Arkansans on private domestic wells and does not directly administer SRF loan disbursements."
@@ -14,7 +14,7 @@ source = "https://www.healthy.arkansas.gov/programs-services/topics/engineering"
 [[body]]
 id = "ar_nrd"
 jurisdiction = "arkansas"
-name = "Arkansas Dept. of Agriculture â€” Natural Resources Division (NRD)"
+name = "Arkansas Dept. of Agriculture — Natural Resources Division (NRD)"
 role = "funder"
 owns = "Administers the Arkansas Water Plan, Drinking Water SRF and Clean Water SRF loans/grants, and state water development funds for rural and Delta irrigation/supply projects."
 cannot_do = "Does not hold SDWA enforcement primacy (ADH does) and faces $13.1B ($4,206/person) in statewide capital needs."
@@ -23,7 +23,7 @@ source = "https://www.agriculture.arkansas.gov/natural-resources/"
 [[body]]
 id = "ar_deq"
 jurisdiction = "arkansas"
-name = "Arkansas Division of Environmental Quality (DEQ â€” Dept. of Energy & Environment)"
+name = "Arkansas Division of Environmental Quality (DEQ — Dept. of Energy & Environment)"
 role = "regulator"
 owns = "Enforces Clean Water Act wastewater/stormwater discharge permits and ambient river/lake water-quality standards across Arkansas."
 cannot_do = "Does not regulate public drinking-water treatment plants (ADH does) or municipal water tariffs."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -154,7 +154,7 @@ scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers and repayable ADH/NRD SRF loans carry most of Arkansas's $13.1B 20-year water and wastewater backlog ($4,206/resident â€” $7.68B drinking water + $5.45B clean water) across 661 community systems."
+bottleneck = "Local ratepayers and repayable ADH/NRD SRF loans carry most of Arkansas's $13.1B 20-year water and wastewater backlog ($4,206/resident — $7.68B drinking water + $5.45B clean water) across 661 community systems."
 source = "https://www.agriculture.arkansas.gov/natural-resources/"
 
 # ------------------------------------------------------------- Structural seams
@@ -167,7 +167,7 @@ metrics = ["meets_standards", "water_systems"]
 standards = ["tthm", "haa5"]
 fixes = ["gac_filtration", "source_protection"]
 cities = ["little_rock", "fort_smith", "jonesboro"]
-what_drops = "While regional hubs like Central Arkansas Water and Northwest Arkansas's Beaver Water District deliver clean lake water, 54 smaller Arkansas systemsâ€”mostly rural towns and water associationsâ€”recorded EPA 3-yr health violations (heavily Stage 2 DBP/TTHM/HAA5 and treatment failures)."
+what_drops = "While regional hubs like Central Arkansas Water and Northwest Arkansas's Beaver Water District deliver clean lake water, 54 smaller Arkansas systems—mostly rural towns and water associations—recorded EPA 3-yr health violations (heavily Stage 2 DBP/TTHM/HAA5 and treatment failures)."
 state_lever = "Tie ADH/NRD DWSRF principal forgiveness to permanent consolidation of chronically failing rural water systems into regional authorities like CAW and Beaver Water District."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AR&p_systyp=CWS&p_act=Y"

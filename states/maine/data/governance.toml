@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -154,14 +154,14 @@ scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Maine ratepayers and repayable MMBB SRF loans carry most of the state's $6.0B 20-year water and wastewater backlog ($4,241/resident â€” $1.96B drinking water + $4.00B clean water), while rural private-well PFAS/arsenic remediation relies on dedicated DEP appropriations."
+bottleneck = "Maine ratepayers and repayable MMBB SRF loans carry most of the state's $6.0B 20-year water and wastewater backlog ($4,241/resident — $1.96B drinking water + $4.00B clean water), while rural private-well PFAS/arsenic remediation relies on dedicated DEP appropriations."
 source = "https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/pws/dwsrf.shtml"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
 id = "me_47pct_private_wells_arsenic_and_sludge_pfas"
-title = "660,497 Mainers (46.7% â€” #1 in U.S.) rely on unregulated private wells amid bedrock arsenic & sludge PFAS"
+title = "660,497 Mainers (46.7% — #1 in U.S.) rely on unregulated private wells amid bedrock arsenic & sludge PFAS"
 bodies = ["me_cdc_dwp", "me_dep"]
 metrics = ["private_well_people", "pfas"]
 standards = ["arsenic", "pfoa", "pfos"]
@@ -180,7 +180,7 @@ metrics = ["pfas", "meets_standards"]
 standards = ["pfoa", "pfos", "pfhxs"]
 fixes = ["gac_filtration", "anion_ion_exchange"]
 cities = ["sanford", "waterville_kwd"]
-what_drops = "EPA UCMR 5 identified 5 of 41 tested Maine utilities (55,766 residents, 10.5% tested) above EPA's 4 ppt limitsâ€”including Sanford (7.1 ppt PFOS / 6.8 ppt PFOA) and Kennebec WD (6.4 ppt PFOA)â€”which pass Maine's interim 20 ppt Maine-6 bridge but breach federal 4 ppt rules."
+what_drops = "EPA UCMR 5 identified 5 of 41 tested Maine utilities (55,766 residents, 10.5% tested) above EPA's 4 ppt limits—including Sanford (7.1 ppt PFOS / 6.8 ppt PFOA) and Kennebec WD (6.4 ppt PFOA)—which pass Maine's interim 20 ppt Maine-6 bridge but breach federal 4 ppt rules."
 state_lever = "Pair Chapter 231 enforcement with BIL Emerging Contaminants principal forgiveness so small water districts can build GAC/IX plants without severe MPUC rate shocks."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water systems."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

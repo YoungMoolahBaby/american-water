@@ -388,6 +388,10 @@ fn render_public_data_blind_spots(
     total_wells: f64,
 ) -> String {
     let total_j = all_rows.len();
+    let wl_meas = all_rows.iter().filter(|r| r.has_water_loss).count();
+    let wl_unmeas = total_j.saturating_sub(wl_meas);
+    let reuse_meas = all_rows.iter().filter(|r| r.has_wastewater_reuse).count();
+    let reuse_unmeas = total_j.saturating_sub(reuse_meas);
     let missing_lead_cities = cities.iter().filter(|c| c.lead_ppb.is_none()).count();
     let total_cities = cities.len();
     let wells_txt = fmt_millions_people(total_wells.round() as u64);
@@ -402,11 +406,11 @@ fn render_public_data_blind_spots(
       <div class="pillar-strip">
         <div class="pillar-box">
           <div class="pillar-title">Utility Water Loss (Leaks)</div>
-          <p class="small" style="margin:0.25rem 0 0"><strong>No national dataset.</strong> Neither EPA nor USGS collects uniform AWWA M36 water-loss audits across the {total_j} jurisdictions (only a handful of states publish statewide utility leak audits).</p>
+          <p class="small" style="margin:0.25rem 0 0"><strong>{wl_unmeas}/{total_j} unmeasured federally.</strong> Neither EPA nor USGS collects uniform AWWA M36 water-loss audits nationwide (only {wl_meas}/{total_j} states carry state-published audits in our dataset so far).</p>
         </div>
         <div class="pillar-box">
           <div class="pillar-title">Wastewater Reuse &amp; Drought Supply</div>
-          <p class="small" style="margin:0.25rem 0 0"><strong>0/{total_j} standardized federally.</strong> No agency publishes uniform state-by-state potable/non-potable reuse shares or weather-proof supply percentages comparable to Israel or Singapore.</p>
+          <p class="small" style="margin:0.25rem 0 0"><strong>{reuse_unmeas}/{total_j} unmeasured federally.</strong> No federal agency publishes uniform state-by-state potable/non-potable reuse shares or weather-proof supply percentages (only {reuse_meas}/{total_j} carries an official state reuse inventory so far).</p>
         </div>
         <div class="pillar-box">
           <div class="pillar-title">Private-Well Water Quality</div>

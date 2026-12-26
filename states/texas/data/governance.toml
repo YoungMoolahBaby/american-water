@@ -7,7 +7,7 @@ id = "tx_tceq"
 jurisdiction = "texas"
 name = "Texas Commission on Environmental Quality (TCEQ)"
 role = "regulator"
-owns = "Holds SDWA primacy over 7,190 active public water systems (4,631 community systems â€” #1 in U.S.), allocates surface-water rights, enforces drinking-water MCLs/boil-water notices, and tracks PFAS and arsenic compliance."
+owns = "Holds SDWA primacy over 7,190 active public water systems (4,631 community systems — #1 in U.S.), allocates surface-water rights, enforces drinking-water MCLs/boil-water notices, and tracks PFAS and arsenic compliance."
 cannot_do = "Cannot enforce SDWA limits on 1.32 million Texans on private domestic wells and does not control local groundwater pumping under Texas rule-of-capture law."
 source = "https://www.tceq.texas.gov/drinkingwater"
 
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -180,7 +180,7 @@ metrics = ["water_systems", "meets_standards", "funding_need"]
 standards = ["arsenic", "radium", "tthm", "haa5"]
 fixes = ["centralized_ro", "anion_ion_exchange", "radium_softening_hmo"]
 cities = ["houston", "austin", "fort_worth"]
-what_drops = "Texas leads the nation in both separate community water systems (4,631) and EPA Serious Violators (282), with 315 CWS (416k residents) failing health standardsâ€”heavily driven by rural arsenic, radium, and DBP violations plus extreme-weather plant outages (Houston May 2025 turbidity vio, Austin Feb 2022, Fort Worth Mar 2021)."
+what_drops = "Texas leads the nation in both separate community water systems (4,631) and EPA Serious Violators (282), with 315 CWS (416k residents) failing health standards—heavily driven by rural arsenic, radium, and DBP violations plus extreme-weather plant outages (Houston May 2025 turbidity vio, Austin Feb 2022, Fort Worth Mar 2021)."
 state_lever = "Tie Prop 4 Texas Water Fund grants to permanent consolidation of chronically failing small MUDs/WSCs and winterization/backup-power resilience standards."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=TX&p_systyp=CWS&p_act=Y"

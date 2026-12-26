@@ -5,7 +5,7 @@
 [[body]]
 id = "de_dhss_odw"
 jurisdiction = "delaware"
-name = "Delaware DHSS Division of Public Health â€” Office of Drinking Water (ODW)"
+name = "Delaware DHSS Division of Public Health — Office of Drinking Water (ODW)"
 role = "regulator"
 owns = "Holds SDWA primacy over 462 active public water systems (203 community systems), enforces Delaware's 2025 SB 72 PFAS MCLs and public reporting portal, and administers the Drinking Water State Revolving Fund (DWSRF)."
 cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 181,640 Delawareans (17.1%) and does not directly remediate industrial soil or groundwater plumes."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -167,7 +167,7 @@ metrics = ["pfas", "meets_standards"]
 standards = ["pfoa", "pfos", "pfhxs", "pfna"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["wilmington", "artesian_ncc", "veolia_delaware", "newark_de"]
-what_drops = "EPA UCMR 5 logged severe PFAS across New Castle County's four largest utilitiesâ€”Newark (25.3 ppt PFOA / 7.5 ppt PFOS), Veolia DE (24.4 ppt PFOA / 11.6 ppt PFNA prior to its June 2025 Stanton GAC plant), Artesian (23.1 ppt PFOA / 6.0 ppt PFOS / 8.9 ppt PFHxS), and Wilmington (9.9 ppt PFOA)â€”plus coastal Sussex County wellfields."
+what_drops = "EPA UCMR 5 logged severe PFAS across New Castle County's four largest utilities—Newark (25.3 ppt PFOA / 7.5 ppt PFOS), Veolia DE (24.4 ppt PFOA / 11.6 ppt PFNA prior to its June 2025 Stanton GAC plant), Artesian (23.1 ppt PFOA / 6.0 ppt PFOS / 8.9 ppt PFHxS), and Wilmington (9.9 ppt PFOA)—plus coastal Sussex County wellfields."
 state_lever = "Enforce SB 72 (2025) quarterly public reporting, pair DNREC HSCA polluter-pays enforcement with BIL Emerging Contaminants grants, and verify post-GAC non-detect performance across every New Castle and Sussex entry point."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public systems backed by proactive aquifer protection."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
@@ -206,7 +206,7 @@ metrics = ["private_well_people", "home_use"]
 standards = ["nitrate", "pfoa", "pfos"]
 fixes = ["pou_reverse_osmosis", "source_protection"]
 cities = ["dover", "artesian_ncc"]
-what_drops = "Over one in six Delaware residentsâ€”heavily concentrated in rural Kent and Sussex countiesâ€”drink from private wells outside SDWA rules amid agricultural nitrate, poultry/biosolids PFAS risks, and 303 L/day statewide home use (3.1x Denmark)."
+what_drops = "Over one in six Delaware residents—heavily concentrated in rural Kent and Sussex counties—drink from private wells outside SDWA rules amid agricultural nitrate, poultry/biosolids PFAS risks, and 303 L/day statewide home use (3.1x Denmark)."
 state_lever = "Mandate certified nitrate and PFAS testing at rural home sale, expand DNREC free private-well screening and POU-RO vouchers near AFFF/biosolids sites, and adopt tiered conservation tariffs."
 benchmark_contrast = "Denmark holds household water use to 97 L/person/day and the Netherlands connects >99.9% of households to audited public pipes."
 source = "https://doi.org/10.5066/F7TB15V5"

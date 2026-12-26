@@ -31,7 +31,7 @@ Three accounting rules keep this table honest:
 | Ohio | Ohio Local Public Water Systems (1,122 Community Systems) | operator | Regional municipal giants (Columbus 1.31M, Cleveland 1.31M, Cincinnati 800k, Toledo 360k, Akron 280k) alongside hundreds of small village systems operate plants, manage distribution mains, and fund local lead-line and PFAS upgrades. | Small systems lack treatment engineering scale (56 EPA Serious Violators statewide), and even major river/reservoir utilities cannot regulate upstream agricultural phosphorus or industrial PFAS discharges. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -53,18 +53,18 @@ Three accounting rules keep this table honest:
 - **Visible right now in:** Columbus, Cincinnati, Akron
 - **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
 - **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
-- **What drops through the seam:** EPA UCMR 5 recorded entry-point PFAS peaks above 4 ppt at 59 of 347 tested Ohio utilities â€” including three of the state's five largest metros: Akron (7.3 ppt PFOA), Cincinnati (6.1 ppt PFOS), and Columbus (5.3 ppt PFOA). Only Lake Erie systems (Cleveland, Toledo) tested non-detect.
+- **What drops through the seam:** EPA UCMR 5 recorded entry-point PFAS peaks above 4 ppt at 59 of 347 tested Ohio utilities — including three of the state's five largest metros: Akron (7.3 ppt PFOA), Cincinnati (6.1 ppt PFOS), and Columbus (5.3 ppt PFOA). Only Lake Erie systems (Cleveland, Toledo) tested non-detect.
 - **Concrete Ohio lever:** Accelerate WSRLA emerging-contaminant financing for regional GAC/ion-exchange media upgrades and impose industrial NPDES PFAS pretreatment limits on Scioto, Cuyahoga, and Ohio River dischargers.
 - **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across all public water systems.
 - [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
-### 406,565 buried lead/GRR service lines (34.2 per 1,000 residents â€” #3 in the U.S.) hide behind low 90th-pct lead tests
+### 406,565 buried lead/GRR service lines (34.2 per 1,000 residents — #3 in the U.S.) hide behind low 90th-pct lead tests
 
 - **Bodies involved:** Ohio Environmental Protection Agency (Ohio EPA); Ohio Water Development Authority (OWDA); Public Utilities Commission of Ohio (PUCO); Ohio Local Public Water Systems (1,122 Community Systems)
 - **Visible right now in:** Columbus, Cleveland, Cincinnati, Toledo, Akron
 - **Hazards affected:** Lead
 - **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
-- **What drops through the seam:** Ohio carries the third-highest lead service line density in the United States (337,371 lead + 69,194 GRR lines). Effective orthophosphate keeps 90th-percentile tap lead at 0.0â€“2.67 ppb across all five big cities, masking massive curb-to-tap replacement liability ahead of EPA's 2037 LCRI deadline.
+- **What drops through the seam:** Ohio carries the third-highest lead service line density in the United States (337,371 lead + 69,194 GRR lines). Effective orthophosphate keeps 90th-percentile tap lead at 0.0–2.67 ppb across all five big cities, masking massive curb-to-tap replacement liability ahead of EPA's 2037 LCRI deadline.
 - **Concrete Ohio lever:** Pair federal BIL WSRLA principal forgiveness with dedicated H2Ohio private-side replacement grants and mandatory full curb-to-tap replacement whenever mains are opened.
 - **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all lead service lines across 10 consolidated regional utilities.
 - [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
@@ -118,7 +118,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands

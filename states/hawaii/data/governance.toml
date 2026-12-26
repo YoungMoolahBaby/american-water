@@ -5,7 +5,7 @@
 [[body]]
 id = "hi_doh"
 jurisdiction = "hawaii"
-name = "Hawaii Department of Health (DOH) â€” Safe Drinking Water & Wastewater Branches"
+name = "Hawaii Department of Health (DOH) — Safe Drinking Water & Wastewater Branches"
 role = "regulator"
 owns = "Holds SDWA primacy over 134 active public water systems (118 community systems), administers Hawaii's DWSRF/CWSRF financing, oversees Red Hill remediation compliance, and leads Hawaii's Act 125 mandate to convert ~88,000 cesspools by 2050."
 cannot_do = "Cannot directly set island groundwater sustainable yields (DLNR CWRM does) or regulate private rainwater catchment systems serving rural Big Island and Maui homes."
@@ -14,7 +14,7 @@ source = "https://health.hawaii.gov/sdwb/"
 [[body]]
 id = "hi_cwrm"
 jurisdiction = "hawaii"
-name = "Hawaii DLNR â€” Commission on Water Resource Management (CWRM)"
+name = "Hawaii DLNR — Commission on Water Resource Management (CWRM)"
 role = "planner"
 owns = "Administers the State Water Code, sets sustainable yields for every volcanic island aquifer, designates Water Management Areas, enforces instream flow standards, and collects Act 169 utility water-loss audits."
 cannot_do = "Does not enforce Safe Drinking Water Act contaminant limits (DOH does) or build municipal treatment or sewer infrastructure."
@@ -63,7 +63,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Manages one compact island city-state rather than an archipelago of four counties."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -158,9 +158,9 @@ metrics = ["home_use", "weather_proof_supply", "wastewater_reuse"]
 standards = ["pfhxs", "tthm"]
 fixes = ["centralized_ro", "gac_filtration", "source_protection"]
 cities = ["honolulu", "waipahu_ewa", "wailuku_maui"]
-what_drops = "Hawaii's public-supply residential demand averages 545 L/person/day â€” 3.9x Singapore's 141 L/day â€” even as OÊ»ahu's Red Hill jet-fuel crisis forced Honolulu BWS to shut down Halawa Shaft (~20% of urban Honolulu capacity) and West Maui/Leeward basins face recurring drought and wildfire recovery."
+what_drops = "Hawaii's public-supply residential demand averages 545 L/person/day — 3.9x Singapore's 141 L/day — even as OÊ»ahu's Red Hill jet-fuel crisis forced Honolulu BWS to shut down Halawa Shaft (~20% of urban Honolulu capacity) and West Maui/Leeward basins face recurring drought and wildfire recovery."
 state_lever = "Pair steeper tiered conservation pricing with mandatory non-potable recycled-water dual plumbing for resorts/irrigation and CWRM-enforced water-loss caps across all four county boards."
-benchmark_contrast = "Singapore â€” a comparable tropical island â€” holds urban home use to 141 L/day and supplies up to 65% of demand via NEWater reuse and desalination."
+benchmark_contrast = "Singapore — a comparable tropical island — holds urban home use to 141 L/day and supplies up to 65% of demand via NEWater reuse and desalination."
 source = "https://dlnr.hawaii.gov/cwrm/"
 
 [[seam]]

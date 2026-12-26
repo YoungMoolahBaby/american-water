@@ -5,7 +5,7 @@
 [[body]]
 id = "ok_odeq"
 jurisdiction = "oklahoma"
-name = "Oklahoma Department of Environmental Quality (ODEQ â€” Water Quality Division)"
+name = "Oklahoma Department of Environmental Quality (ODEQ — Water Quality Division)"
 role = "regulator"
 owns = "Holds SDWA primacy over 1,290 active public water systems (885 community systems), issues treatment permits and enforcement orders, certifies water operators, and co-administers DWSRF project priority lists with OWRB."
 cannot_do = "Cannot enforce SDWA testing on 356,860 Oklahomans using private domestic wells and does not allocate surface or groundwater rights (OWRB does)."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -167,7 +167,7 @@ metrics = ["meets_standards", "water_systems", "funding_need"]
 standards = ["tthm", "haa5", "nitrate", "arsenic"]
 fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
 cities = ["stillwater", "norman", "oklahoma_city"]
-what_drops = "Oklahoma operates 885 community systems (1,290 total PWS), producing 101 health-violating CWS (11.2%, 102,629 residents) and 46 EPA Serious Violators â€” mostly small towns and Rural Water Districts hit by TTHM/HAA5, TOC, nitrate, and arsenic."
+what_drops = "Oklahoma operates 885 community systems (1,290 total PWS), producing 101 health-violating CWS (11.2%, 102,629 residents) and 46 EPA Serious Violators — mostly small towns and Rural Water Districts hit by TTHM/HAA5, TOC, nitrate, and arsenic."
 state_lever = "Tie OWRB/ODEQ principal-forgiveness grants to regional wholesale interconnections (linking distressed RWDs to OKC, Tulsa, and regional plants) and shared certified-operator pools."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=OK&p_systyp=CWS&p_act=Y"
@@ -180,7 +180,7 @@ metrics = ["pfas"]
 standards = ["pfos", "pfhxs", "pfoa"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["broken_arrow", "stillwater", "tulsa"]
-what_drops = "EPA UCMR 5 identified 13 of 166 tested Oklahoma systems (367,204 residents, 12.1%) above 2024 EPA PFAS MCLs â€” led by Verdigris River utilities Broken Arrow (51.3 ppt PFOS / 15.2 ppt PFHxS) and Wagoner Co. RWDs #4/#5 (29.5-34.0 ppt PFOS), plus Stillwater (8.6 ppt PFOS) and Edmond (6.4 ppt PFOS)."
+what_drops = "EPA UCMR 5 identified 13 of 166 tested Oklahoma systems (367,204 residents, 12.1%) above 2024 EPA PFAS MCLs — led by Verdigris River utilities Broken Arrow (51.3 ppt PFOS / 15.2 ppt PFHxS) and Wagoner Co. RWDs #4/#5 (29.5-34.0 ppt PFOS), plus Stillwater (8.6 ppt PFOS) and Edmond (6.4 ppt PFOS)."
 state_lever = "Trace and enforce upstream Verdigris River/airfield PFAS discharge controls while targeting ODEQ/OWRB BIL Emerging Contaminants grants toward regional GAC/ion-exchange upgrades."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water systems."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
@@ -193,7 +193,7 @@ metrics = ["state_agencies", "home_use"]
 standards = ["arsenic", "nitrate"]
 fixes = ["source_protection", "centralized_ro"]
 cities = ["oklahoma_city", "norman", "tulsa"]
-what_drops = "ODEQ regulates tap safety, OWRB permits groundwater/surface withdrawals and runs SRF bonds, and OCC polices oilfield saltwater injection â€” leaving drought allocation, Arbuckle-Simpson/Ogallala overdraft, and aquifer quality fragmented."
+what_drops = "ODEQ regulates tap safety, OWRB permits groundwater/surface withdrawals and runs SRF bonds, and OCC polices oilfield saltwater injection — leaving drought allocation, Arbuckle-Simpson/Ogallala overdraft, and aquifer quality fragmented."
 state_lever = "Integrate ODEQ source-water quality data directly into OWRB drought/allocation permits and OCC injection-well reviews under a unified Comprehensive Water Plan."
 benchmark_contrast = "Singapore's PUB and Israel's Water Authority integrate allocation, aquifer protection, treatment, and financing under one statutory body."
 source = "https://oklahoma.gov/owrb.html"

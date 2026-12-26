@@ -5,7 +5,7 @@
 [[body]]
 id = "oha_dws"
 jurisdiction = "oregon"
-name = "Oregon Health Authority (OHA â€” Drinking Water Services)"
+name = "Oregon Health Authority (OHA — Drinking Water Services)"
 role = "regulator"
 owns = "Holds Safe Drinking Water Act primacy over 2,537 active public water systems (948 community systems), enforces lead corrosion-control and surface-water filtration orders (including Portland's Bull Run filtration mandate), and prioritizes SDWRLF projects."
 cannot_do = "Cannot enforce public drinking-water MCLs on private domestic wells serving 632k rural Oregonians and does not allocate surface/groundwater rights."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -167,7 +167,7 @@ metrics = ["meets_standards", "funding_need"]
 standards = ["lead"]
 fixes = ["corrosion_control", "pou_nsf53_carbon"]
 cities = ["portland", "tualatin_valley", "eugene"]
-what_drops = "Oregon has virtually zero buried lead service lines (0 projected lead + 60 GRR), yet naturally soft, low-mineral Bull Run water still leaches indoor pre-1985 lead solder â€” keeping Portland (5.01 ppb) and Tualatin Valley (5.3 ppb) just over the Dutch 5 ppb cap while Portland builds a >$2B Bull Run Cryptosporidium filtration facility under OHA/EPA compliance order."
+what_drops = "Oregon has virtually zero buried lead service lines (0 projected lead + 60 GRR), yet naturally soft, low-mineral Bull Run water still leaches indoor pre-1985 lead solder — keeping Portland (5.01 ppb) and Tualatin Valley (5.3 ppb) just over the Dutch 5 ppb cap while Portland builds a >$2B Bull Run Cryptosporidium filtration facility under OHA/EPA compliance order."
 state_lever = "Pair OHA corrosion-control optimization with targeted point-of-use NSF-53 filter distributions for pre-1985 homes and WIFIA/SDWRLF financing for shared regional filtration."
 benchmark_contrast = "The Netherlands maintains <5 ppb tap lead across 10 regional utilities with stabilized, non-corrosive water chemistry."
 source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/OR4100657/JSON"
@@ -200,7 +200,7 @@ source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-
 
 [[seam]]
 id = "or_private_wells_632k_umatilla_nitrate"
-title = "631,538 rural Oregonians (14.8%) drink from private wells outside SDWA protection â€” highlighted by Lower Umatilla nitrate"
+title = "631,538 rural Oregonians (14.8%) drink from private wells outside SDWA protection — highlighted by Lower Umatilla nitrate"
 bodies = ["oha_dws", "oregon_deq", "oregon_owrd"]
 metrics = ["private_well_people"]
 standards = ["nitrate", "arsenic", "pfoa", "pfos"]

@@ -5,7 +5,7 @@
 [[body]]
 id = "wa_doh_odw"
 jurisdiction = "washington"
-name = "Washington State Department of Health (WA DOH â€” Office of Drinking Water)"
+name = "Washington State Department of Health (WA DOH — Office of Drinking Water)"
 role = "regulator"
 owns = "Holds Safe Drinking Water Act primacy over 4,753 active public water systems (2,373 community systems), enforces WAC 246-290 PFAS State Action Levels (10 ppt PFOA, 15 ppt PFOS, 9 ppt PFNA), and ranks DWSRF drinking-water grants/loans."
 cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 1.02 million Washingtonians and does not regulate upstream soil/groundwater contamination cleanups."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -180,7 +180,7 @@ metrics = ["water_systems", "funding_need", "meets_standards"]
 standards = ["arsenic", "nitrate", "pfoa", "pfos"]
 fixes = ["gac_filtration", "anion_ion_exchange"]
 cities = ["seattle", "tacoma", "spokane"]
-what_drops = "Washington has 4,753 active public water systems (2,373 community systems â€” nearly as many as California with one-fifth the population), straining operator coverage across tiny rural systems (23 EPA Serious Violators) alongside $16.3B in drinking-water and $18.6B in clean-water capital needs."
+what_drops = "Washington has 4,753 active public water systems (2,373 community systems — nearly as many as California with one-fifth the population), straining operator coverage across tiny rural systems (23 EPA Serious Violators) alongside $16.3B in drinking-water and $18.6B in clean-water capital needs."
 state_lever = "Tie WA DOH Satellite Management Agency (SMA) policies and DWSRF principal forgiveness to permanent consolidation of distressed small systems into county PUDs and regional municipal hubs."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance."
 source = "https://data.epa.gov/efservice/WATER_SYSTEM/STATE_CODE/WA/PWS_ACTIVITY_CODE/A/COUNT/JSON"
@@ -206,7 +206,7 @@ metrics = ["private_well_people"]
 standards = ["nitrate", "arsenic", "pfoa", "pfos"]
 fixes = ["pou_reverse_osmosis", "source_protection"]
 cities = ["spokane", "clark_pud"]
-what_drops = "Over one million rural Washington residents rely on private wells outside SDWA testing â€” including severe chronic dairy/farm nitrate contamination in the Lower Yakima Valley and military AFFF PFAS plumes around Whidbey Island and Fairchild AFB."
+what_drops = "Over one million rural Washington residents rely on private wells outside SDWA testing — including severe chronic dairy/farm nitrate contamination in the Lower Yakima Valley and military AFFF PFAS plumes around Whidbey Island and Fairchild AFB."
 state_lever = "Mandate certified nitrate, arsenic, and PFAS testing at rural property sale and expand state-funded point-of-use RO and public-water main extensions in designated Groundwater Management Areas."
 benchmark_contrast = "Singapore and the Netherlands connect >99.9% of households to continuously audited public networks."
 source = "https://doi.org/10.5066/F7TB15V5"

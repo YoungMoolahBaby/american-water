@@ -52,7 +52,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Lead service lines still in the ground** (`lead_lines`)
   - Most Arizona cities grew rapidly after lead pipes were phased out, so Arizona's lead-line count is far smaller than older Midwest states, though EPA LCRR inventories are still resolving unknown-material lines.
   - Target: Federal goal: zero lead service lines remaining by 2037.
-  - Arizona: 3,048, confidence high. EPA September 2025 Updated 7th DWINSA Service Line Projections: 0 projected lead + 3,048 galvanized requiring replacement (GRR) out of 2,586,124 projected service lines â€” confirming Arizona's post-lead growth era keeps lead-pipe exposure far below older Midwest states. [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+  - Arizona: 3,048, confidence high. EPA September 2025 Updated 7th DWINSA Service Line Projections: 0 projected lead + 3,048 galvanized requiring replacement (GRR) out of 2,586,124 projected service lines — confirming Arizona's post-lead growth era keeps lead-pipe exposure far below older Midwest states. [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
 
 **People served by water systems that tested above the federal PFAS limits** (`pfas`)
   - Tracks residents served by public water systems exceeding EPA's 2024 PFAS MCLs (PFOA/PFOS 4 ppt, PFHxS 10 ppt); military and industrial plumes affect parts of Tucson and Phoenix.
@@ -69,7 +69,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Arizona: 51.3, confidence high. EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 143 impaired out of 279 assessed water assessment units (349 total mapped units). [source](https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4)
 
 **Supply that does not depend on the weather** (`weather_proof_supply`)
-  - Unlike water-rich northern states, arid Arizona depends heavily on the over-allocated Colorado River (~36%â€“40% of total supply) and groundwater, making potable reuse, recharge, and brackish desalination directly relevant.
+  - Unlike water-rich northern states, arid Arizona depends heavily on the over-allocated Colorado River (~36%–40% of total supply) and groundwater, making potable reuse, recharge, and brackish desalination directly relevant.
   - Arizona: No single official statewide percentage combining potable reuse and desalination is published yet; ADWR/GPEC report reclaimed water supplies roughly 5% of Arizona's overall water portfolio (~12% in Greater Phoenix). [source](https://www.azwater.gov/)
   - Israel: 43.6 (range 43.6 to 46), confidence high. Desalinated seawater (21.1%) plus reclaimed effluents (22.5%) out of total national production in 2024. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf)
   - Singapore: 65, confidence medium. Capacity share: NEWater (up to 40%) plus desalination (up to 25%), targeting 85% by 2060. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
@@ -91,10 +91,10 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Singapore: 40 (range 23 to 40), confidence medium. A different measure: NEWater capacity as a share of total demand (up to 40%). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 
 **Water used at home, per person per day** (`home_use`)
-  - Outdoor turf and pools drive huge spreads across Arizona cities: Tucson has cut residential use to ~76â€“80 GPCD (~288â€“303 L/day) through desert xeriscaping, while older Phoenix suburbs still run 140â€“190+ GPCD.
+  - Outdoor turf and pools drive huge spreads across Arizona cities: Tucson has cut residential use to ~76–80 GPCD (~288–303 L/day) through desert xeriscaping, while older Phoenix suburbs still run 140–190+ GPCD.
   - Target: Singapore's 141 L/person/day household benchmark (global arid/urban best practice; Denmark reaches 97 L/day).
   - Arizona: 553 (range 288 to 719), confidence medium. ADWR reports ~146 gallons per capita per day (553 L/day) statewide residential average. Range spans Tucson (~76 GPCD / 288 L/day) up to high-turf Phoenix-area suburbs (~190 GPCD / 719 L/day). [source](https://www.azwater.gov/conservation/public-resources)
-  - Israel: 152, confidence medium. 55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
+  - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS household survey (target: 100 L/day by 2035). [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
   - Denmark: 97 (range 97 to 108), confidence medium. DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs. [source](https://www.danva.dk/vandital)

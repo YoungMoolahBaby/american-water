@@ -5,7 +5,7 @@
 [[body]]
 id = "nv_ndep"
 jurisdiction = "nevada"
-name = "Nevada Division of Environmental Protection (NDEP â€” Bureau of Safe Drinking Water & OFA)"
+name = "Nevada Division of Environmental Protection (NDEP — Bureau of Safe Drinking Water & OFA)"
 role = "regulator"
 owns = "Holds SDWA primacy over 669 active public water systems (228 community systems), enforces drinking-water health standards, and administers Nevada's DWSRF and CWSRF through the Office of Financial Assistance."
 cannot_do = "Cannot enforce SDWA testing on 192,557 Nevadans on private domestic wells and does not allocate surface-water or groundwater rights (State Engineer does)."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -167,7 +167,7 @@ metrics = ["pfas"]
 standards = ["pfos", "pfhxs", "pfoa"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["reno_tmwa", "elko"]
-what_drops = "EPA UCMR 5 found 3 of 59 tested Nevada utilities (488,064 residents, 16.0%) above 2024 EPA PFAS MCLs â€” almost entirely TMWA Reno/Sparks (442k: 20.0 ppt PFOS, 15.0 ppt PFHxS, 5.5 ppt PFOA), Elko (23k: 46.0 ppt PFOS, 29.0 ppt PFHxS, 5.9 ppt PFOA), and Fernley (23k: 5.6 ppt PFOS)."
+what_drops = "EPA UCMR 5 found 3 of 59 tested Nevada utilities (488,064 residents, 16.0%) above 2024 EPA PFAS MCLs — almost entirely TMWA Reno/Sparks (442k: 20.0 ppt PFOS, 15.0 ppt PFHxS, 5.5 ppt PFOA), Elko (23k: 46.0 ppt PFOS, 29.0 ppt PFHxS, 5.9 ppt PFOA), and Fernley (23k: 5.6 ppt PFOS)."
 state_lever = "Direct NDEP BIL Emerging Contaminants principal-forgiveness grants to Elko, Fernley, and TMWA wellhead treatment and pursue polluter-pays recovery from airfield/industrial AFFF sources."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater supplies."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
@@ -180,7 +180,7 @@ metrics = ["meets_standards", "water_systems", "funding_need"]
 standards = ["arsenic", "nitrate"]
 fixes = ["centralized_ro", "anion_ion_exchange"]
 cities = ["elko", "reno_tmwa"]
-what_drops = "While SNWA's regional grid delivers zero-violation water to 2.25M Clark County residents, 26 of 211 active Nevada CWS (12.3%, 16,029 residents) recorded 3-year health violations â€” largely small rural desert groundwater systems battling naturally occurring arsenic and nitrate."
+what_drops = "While SNWA's regional grid delivers zero-violation water to 2.25M Clark County residents, 26 of 211 active Nevada CWS (12.3%, 16,029 residents) recorded 3-year health violations — largely small rural desert groundwater systems battling naturally occurring arsenic and nitrate."
 state_lever = "Extend regional circuit-rider operations, shared brine/RO treatment, and NDEP grant-funded consolidation to distressed rural General Improvement Districts and small desert towns."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NV&p_systyp=CWS&p_act=Y"

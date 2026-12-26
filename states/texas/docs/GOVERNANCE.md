@@ -25,14 +25,14 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Texas | Texas Commission on Environmental Quality (TCEQ) | regulator | Holds SDWA primacy over 7,190 active public water systems (4,631 community systems â€” #1 in U.S.), allocates surface-water rights, enforces drinking-water MCLs/boil-water notices, and tracks PFAS and arsenic compliance. | Cannot enforce SDWA limits on 1.32 million Texans on private domestic wells and does not control local groundwater pumping under Texas rule-of-capture law. |
+| Texas | Texas Commission on Environmental Quality (TCEQ) | regulator | Holds SDWA primacy over 7,190 active public water systems (4,631 community systems — #1 in U.S.), allocates surface-water rights, enforces drinking-water MCLs/boil-water notices, and tracks PFAS and arsenic compliance. | Cannot enforce SDWA limits on 1.32 million Texans on private domestic wells and does not control local groundwater pumping under Texas rule-of-capture law. |
 | Texas | Texas Water Development Board (TWDB) | funder | Authors the 50-year Texas State Water Plan and administers DWSRF, CWSRF, SWIFT, and the voter-approved Texas Water Fund (backed by Nov 2025 Proposition 4 dedicating up to $1B/yr in sales tax revenue for 20 years starting Sept 2027). | Does not enforce drinking-water safety violations (TCEQ does) and cannot unilaterally consolidate insolvent small rural water utilities. |
 | Texas | Public Utility Commission of Texas (PUCT) | regulator | Regulates rates, service territories (CCNs), and acquisitions for investor-owned water and sewer utilities operating across Texas. | Does not regulate rates of municipal water utilities (Houston, SAWS, Dallas, Austin, Fort Worth) and does not set drinking-water health standards. |
 | Texas | Texas Groundwater Conservation Districts (~100 Local Districts) | regulator | Locally elected districts manage groundwater pumping rules, spacing, and aquifer depletion plans across regional basins under Texas's statutory rule-of-capture framework. | Fragmented county-level boundaries leave major shared aquifers unevenly regulated and do not enforce drinking-water tap quality. |
 | Texas | Texas Municipal Utilities, Water Supply Corps & MUDs (4,631 Community Systems) | operator | Mega-city utilities (Houston 2.97M, SAWS 2.64M, Dallas 1.36M, Austin 1.12M, Fort Worth 956k) plus >4,600 Municipal Utility Districts (MUDs), water supply corporations, and small towns operate reservoirs, wells, and pipes. | Hundreds of tiny rural systems and under-capitalized private utilities lack scale to fix chronic arsenic, radium, DBP, and aging-main failures. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -65,7 +65,7 @@ Three accounting rules keep this table honest:
 - **Visible right now in:** Houston, Austin, Fort Worth
 - **Hazards affected:** Arsenic, Combined Radium (226 + 228), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
 - **Scorecard measures:** Separate public water systems; Public water systems meeting every federal health standard; Drinking water and wastewater work needed over 20 years
-- **What drops through the seam:** Texas leads the nation in both separate community water systems (4,631) and EPA Serious Violators (282), with 315 CWS (416k residents) failing health standardsâ€”heavily driven by rural arsenic, radium, and DBP violations plus extreme-weather plant outages (Houston May 2025 turbidity vio, Austin Feb 2022, Fort Worth Mar 2021).
+- **What drops through the seam:** Texas leads the nation in both separate community water systems (4,631) and EPA Serious Violators (282), with 315 CWS (416k residents) failing health standards—heavily driven by rural arsenic, radium, and DBP violations plus extreme-weather plant outages (Houston May 2025 turbidity vio, Austin Feb 2022, Fort Worth Mar 2021).
 - **Concrete Texas lever:** Tie Prop 4 Texas Water Fund grants to permanent consolidation of chronically failing small MUDs/WSCs and winterization/backup-power resilience standards.
 - **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance.
 - [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=TX&p_systyp=CWS&p_act=Y)
@@ -95,7 +95,7 @@ Three accounting rules keep this table honest:
 ## Notes and sources
 
 **Texas Commission on Environmental Quality (TCEQ)** (`tx_tceq`) — Texas
-  - Owns: Holds SDWA primacy over 7,190 active public water systems (4,631 community systems â€” #1 in U.S.), allocates surface-water rights, enforces drinking-water MCLs/boil-water notices, and tracks PFAS and arsenic compliance.
+  - Owns: Holds SDWA primacy over 7,190 active public water systems (4,631 community systems — #1 in U.S.), allocates surface-water rights, enforces drinking-water MCLs/boil-water notices, and tracks PFAS and arsenic compliance.
   - Limit: Cannot enforce SDWA limits on 1.32 million Texans on private domestic wells and does not control local groundwater pumping under Texas rule-of-capture law. [source](https://www.tceq.texas.gov/drinkingwater)
 
 **Texas Water Development Board (TWDB)** (`tx_twdb`) — Texas
@@ -123,7 +123,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands

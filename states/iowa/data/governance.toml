@@ -14,7 +14,7 @@ source = "https://www.iowadnr.gov/Environmental-Protection/Water-Quality/Drinkin
 [[body]]
 id = "iowa_ifa"
 jurisdiction = "iowa"
-name = "Iowa Finance Authority (IFA â€” State Revolving Fund)"
+name = "Iowa Finance Authority (IFA — State Revolving Fund)"
 role = "funder"
 owns = "Co-administers Iowa's Drinking Water and Clean Water State Revolving Funds with Iowa DNR, issuing revenue bonds and low-interest loans plus BIL principal forgiveness for pipe and treatment upgrades."
 cannot_do = "Provides primarily repayable debt rather than recurring grants sized to Iowa's $22.4B ($6,917/person) 20-year water and wastewater backlog."
@@ -63,7 +63,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -145,14 +145,14 @@ scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Iowa carries a $22.4B 20-year EPA backlog ($6,917 per resident â€” top 6 highest per-capita burden in the U.S.) paid overwhelmingly by local ratepayers via IFA SRF debt and utility bonds."
+bottleneck = "Iowa carries a $22.4B 20-year EPA backlog ($6,917 per resident — top 6 highest per-capita burden in the U.S.) paid overwhelmingly by local ratepayers via IFA SRF debt and utility bonds."
 source = "https://www.iowasrf.com/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
 id = "ia_6917_per_capita_backlog"
-title = "$22.4B 20-year backlog ($6,917/resident â€” #6 highest per capita in U.S.) strains 1,083 small systems"
+title = "$22.4B 20-year backlog ($6,917/resident — #6 highest per capita in U.S.) strains 1,083 small systems"
 bodies = ["iowa_dnr", "iowa_ifa", "local_utilities"]
 metrics = ["funding_need", "water_systems"]
 standards = ["lead", "nitrate", "pfoa", "pfos", "pfhxs"]
@@ -184,7 +184,7 @@ metrics = ["lead_lines", "funding_need"]
 standards = ["lead"]
 fixes = ["lead_line_replacement", "corrosion_control"]
 cities = ["des_moines", "davenport", "cedar_rapids", "sioux_city", "waterloo"]
-what_drops = "Iowa ranks in the worst 10 states nationally for lead service line density (74,143 lead + 21,581 GRR lines). Orthophosphate keeps 90th-percentile tap lead low across major cities (0.0â€“2.0 ppb; Cedar Rapids dropped from 5.62 ppb in 2023 to 1.62 ppb in 2025), masking massive curb-to-tap removal costs ahead of 2037."
+what_drops = "Iowa ranks in the worst 10 states nationally for lead service line density (74,143 lead + 21,581 GRR lines). Orthophosphate keeps 90th-percentile tap lead low across major cities (0.0–2.0 ppb; Cedar Rapids dropped from 5.62 ppb in 2023 to 1.62 ppb in 2025), masking massive curb-to-tap removal costs ahead of 2037."
 state_lever = "Expand IFA BIL lead-service-line principal forgiveness and require full curb-to-tap replacement whenever mains or private lines are disturbed."
 benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all lead service lines across 10 consolidated regional utilities."
 source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
@@ -197,7 +197,7 @@ metrics = ["private_well_people"]
 standards = ["nitrate", "arsenic"]
 fixes = ["anion_ion_exchange", "source_protection", "pou_reverse_osmosis"]
 cities = ["des_moines", "cedar_rapids"]
-what_drops = "Intensive row-crop tile drainage drives recurring >10 ppm raw-river nitrate spikes in the Raccoon and Des Moines Rivers â€” forcing Des Moines Water Works to run expensive ion-exchange denitrification and triggering regional lawn bans â€” while 494k rural private-well Iowans (15.3%) have zero mandatory SDWA nitrate testing."
+what_drops = "Intensive row-crop tile drainage drives recurring >10 ppm raw-river nitrate spikes in the Raccoon and Des Moines Rivers — forcing Des Moines Water Works to run expensive ion-exchange denitrification and triggering regional lawn bans — while 494k rural private-well Iowans (15.3%) have zero mandatory SDWA nitrate testing."
 state_lever = "Pair measurable watershed nutrient-reduction targets and wetland/bioreactor funding upstream of drinking-water intakes with expanded county Grants-to-Counties private-well testing and RO cost-share."
 benchmark_contrast = "Denmark maps every drinking-water recharge zone nationally and protects groundwater capture zones to keep nitrate out of raw water before treatment."
 source = "https://doi.org/10.5066/F7TB15V5"

@@ -1927,6 +1927,50 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         );
     }
 
+    // Permanent zero-mojibake guard across all workspace TOML files and generated HTML
+    let mojibake_markers = ["\u{00e2}\u{20ac}", "\u{00c2}\u{00b3}", "\u{00c2}\u{00b5}", "\u{fffd}"];
+    let mut toml_dirs = vec![repo_root().join("data")];
+    for entry in std::fs::read_dir(repo_root().join("states")).unwrap() {
+        let p = entry.unwrap().path().join("data");
+        if p.is_dir() {
+            toml_dirs.push(p);
+        }
+    }
+    for dir in toml_dirs {
+        for sub in [dir.clone(), dir.join("cities")] {
+            if !sub.is_dir() {
+                continue;
+            }
+            for entry in std::fs::read_dir(&sub).unwrap() {
+                let path = entry.unwrap().path();
+                if path.extension().and_then(|e| e.to_str()) == Some("toml") {
+                    let raw = std::fs::read_to_string(&path).unwrap();
+                    for m in mojibake_markers {
+                        assert!(
+                            !raw.contains(m),
+                            "UTF-8 mojibake detected in {}",
+                            path.display()
+                        );
+                    }
+                }
+            }
+        }
+    }
+    for m in mojibake_markers {
+        assert!(
+            !index_html.contains(m),
+            "UTF-8 mojibake detected in site/index.html"
+        );
+    }
+
+    // Spot-check state-published water_loss (CA) & wastewater_reuse (FL) audits
+    let fl = ws.children.iter().find(|c| c.profile.id == "florida").unwrap();
+    let fl_reuse = fl.card.metric.iter().find(|m| m.id == "wastewater_reuse").unwrap();
+    assert_eq!(fl_reuse.state.value, Some(58.0));
+    let ca = ws.children.iter().find(|c| c.profile.id == "california").unwrap();
+    let ca_loss = ca.card.metric.iter().find(|m| m.id == "water_loss").unwrap();
+    assert_eq!(ca_loss.state.value, Some(8.5));
+
     // Introduce intentional drift between federal_triage and a federal-sourced scorecard metric
     let child = ws.children.iter_mut().find(|c| c.profile.id == "nebraska").unwrap();
     let pfas = child.card.metric.iter_mut().find(|m| m.id == "pfas").unwrap();

@@ -43,7 +43,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Public water systems meeting every federal health standard** (`meets_standards`)
   - Covers public systems only, not private wells or rainwater catchment. Federal standards do not cover every contaminant.
   - Target: Every public system meets every federal health standard.
-  - Hawaii: 100, confidence high. EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 0 of 118 active CWS recorded a health-based MCL, MRDL, or Treatment Technique violation and 0 EPA Serious Violators â€” though EPA's 3-year window falls after the Nov 2021 Red Hill Navy jet-fuel crisis that contaminated Joint Base Pearl Harbor-Hickam and forced Honolulu BWS to shut down its Halawa Shaft. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=HI&p_systyp=CWS&p_act=Y)
+  - Hawaii: 100, confidence high. EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 0 of 118 active CWS recorded a health-based MCL, MRDL, or Treatment Technique violation and 0 EPA Serious Violators — though EPA's 3-year window falls after the Nov 2021 Red Hill Navy jet-fuel crisis that contaminated Joint Base Pearl Harbor-Hickam and forced Honolulu BWS to shut down its Halawa Shaft. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=HI&p_systyp=CWS&p_act=Y)
   - Israel: 99.5, confidence high. A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf)
   - Singapore: 100, confidence high. A different measure: share of water tests meeting World Health Organization guidelines (100% for ten straight years). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 99.8 (range 99.8 to 99.9), confidence high. A different measure: share of statutory drinking-water measurements meeting Dutch Drinking Water Decree limits (99.83% in 2025). [source](https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025)
@@ -57,11 +57,11 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **People served by water systems that tested above the federal PFAS limits** (`pfas`)
   - Tracks residents served by public water systems exceeding EPA's 2024 PFAS MCLs.
   - Target: Nobody drinks water above enforceable PFAS limits.
-  - Hawaii: 0, confidence high. EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 0 of 45 tested Hawaii utilities (1,455,539 residents tested) recorded an entry-point sample above 2024 federal PFAS MCLs (Honolulu BWS recorded 3.0 ppt PFHxS â€” below EPA's 10 ppt MCL, though above Denmark's 2 ppt sum-of-4-PFAS cap). [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+  - Hawaii: 0, confidence high. EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 0 of 45 tested Hawaii utilities (1,455,539 residents tested) recorded an entry-point sample above 2024 federal PFAS MCLs (Honolulu BWS recorded 3.0 ppt PFHxS — below EPA's 10 ppt MCL, though above Denmark's 2 ppt sum-of-4-PFAS cap). [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
 **People drinking from private wells** (`private_well_people`)
   - Private domestic wells and household rainwater catchment systems are exempt from the federal Safe Drinking Water Act.
-  - Hawaii: 56,296, confidence high. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv, sum of county domestic self-supplied population DO-SSPop: 56,296 residents, 3.9% of population â€” primarily Big Island and Maui rainwater catchment and private wells exempt from SDWA testing). [source](https://doi.org/10.5066/F7TB15V5)
+  - Hawaii: 56,296, confidence high. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv, sum of county domestic self-supplied population DO-SSPop: 56,296 residents, 3.9% of population — primarily Big Island and Maui rainwater catchment and private wells exempt from SDWA testing). [source](https://doi.org/10.5066/F7TB15V5)
 
 **Assessed water bodies that fail at least one standard** (`impaired_waters`)
   - Clean Water Act Section 305(b) / 303(d) integrated water quality assessment.
@@ -70,14 +70,14 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **Supply that does not depend on the weather** (`weather_proof_supply`)
   - Desalination and reclaimed water as a share of supply. Directly relevant for island aquifers under drought and saltwater-intrusion stress.
-  - Hawaii: Not yet researched for Hawaii. Honolulu BWS runs the Honouliuli Water Recycling Facility and Kalaeloa Seawater Desalination project, but a uniform statewide share is not yet published.
+  - Hawaii: No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed.
   - Israel: 43.6 (range 43.6 to 46), confidence high. Desalinated seawater (21.1%) plus reclaimed effluents (22.5%) out of total national production in 2024. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf)
   - Singapore: 65, confidence medium. Capacity share: NEWater (up to 40%) plus desalination (up to 25%), targeting 85% by 2060. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 
 **Treated water lost between the plant and the customer** (`water_loss`)
   - Real physical leaks plus meter error and unbilled consumption.
   - Target: Netherlands' 6.5% unbilled water benchmark (Singapore achieves 7.2% across its island network).
-  - Hawaii: Not yet researched for Hawaii. Hawaii CWRM collects annual county water-loss audits under Act 169.
+  - Hawaii: No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed.
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
@@ -85,15 +85,15 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **Treated wastewater that is used again** (`wastewater_reuse`)
   - Island aquifers with limited freshwater recharge make Singapore's NEWater (40% of demand) and Israel's 87% reuse direct operational peers.
-  - Hawaii: Not yet researched for Hawaii.
+  - Hawaii: No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed.
   - Israel: 87 (range 82 to 90), confidence medium. Mostly reused for agriculture and recharge. [source](https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html)
   - Singapore: 40 (range 23 to 40), confidence medium. A different measure: NEWater capacity as a share of total demand (up to 40%). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 
 **Water used at home, per person per day** (`home_use`)
   - Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785.
   - Target: Denmark's 97 L/person/day household benchmark (vs. 123 L in the Netherlands and 141 L in Singapore).
-  - Hawaii: 545, confidence medium. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 144.0 gallons/person/day (545 L/day â€” 3.9x Singapore's 141 L/day island benchmark, amplified by year-round landscaping and tourism demand counted in residential public supply). Marked medium confidence because 2015 is the latest uniform national USGS series. [source](https://doi.org/10.5066/F7TB15V5)
-  - Israel: 152, confidence medium. 55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
+  - Hawaii: 545, confidence medium. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 144.0 gallons/person/day (545 L/day — 3.9x Singapore's 141 L/day island benchmark, amplified by year-round landscaping and tourism demand counted in residential public supply). Marked medium confidence because 2015 is the latest uniform national USGS series. [source](https://doi.org/10.5066/F7TB15V5)
+  - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS household survey (target: 100 L/day by 2035). [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
   - Denmark: 97 (range 97 to 108), confidence medium. DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs. [source](https://www.danva.dk/vandital)
@@ -101,7 +101,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **State and regional bodies that share responsibility for water** (`state_agencies`)
   - Count distinct state agencies and regional authorities splitting water quality, allocation, and financing.
   - Target: Singapore's PUB runs the full water loop under one statutory agency.
-  - Hawaii: 3, confidence high. Three state bodies split Hawaii water: Hawaii DOH (Safe Drinking Water & Wastewater Branches â€” SDWA primacy, SRF & cesspool conversion), DLNR Commission on Water Resource Management (CWRM â€” island aquifer sustainable yields & stream allocation), and Hawaii PUC (private water utilities) â€” alongside four county water boards/departments (Honolulu BWS, Maui DWS, Hawaii County DWS, Kauai DOW) and military utilities. [source](https://health.hawaii.gov/sdwb/)
+  - Hawaii: 3, confidence high. Three state bodies split Hawaii water: Hawaii DOH (Safe Drinking Water & Wastewater Branches — SDWA primacy, SRF & cesspool conversion), DLNR Commission on Water Resource Management (CWRM — island aquifer sustainable yields & stream allocation), and Hawaii PUC (private water utilities) — alongside four county water boards/departments (Honolulu BWS, Maui DWS, Hawaii County DWS, Kauai DOW) and military utilities. [source](https://health.hawaii.gov/sdwb/)
   - Israel: 1, confidence medium. Single Israel Water Authority since 2007. [source](https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf)
   - Singapore: 1, confidence high. PUB runs catchments, treatment, taps, sewers, recycling, and desalination. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
@@ -115,4 +115,4 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **Drinking water and wastewater work needed over 20 years** (`funding_need`)
   - Sum of EPA 7th Drinking Water Infrastructure Needs Survey (DWINSA) and 2022 Clean Watersheds Needs Survey (CWNS) 20-year state totals.
-  - Hawaii: 5.6, confidence high. Sum of EPA 7th DWINSA drinking-water need ($2,313 M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($3,336 M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf) â€” $3,943/resident driven by Oahu sewer consent-decree upgrades, island supply redundancy after Red Hill, and Act 125 cesspool conversion. [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
+  - Hawaii: 5.6, confidence high. Sum of EPA 7th DWINSA drinking-water need ($2,313 M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($3,336 M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf) — $3,943/resident driven by Oahu sewer consent-decree upgrades, island supply redundancy after Red Hill, and Act 125 cesspool conversion. [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)

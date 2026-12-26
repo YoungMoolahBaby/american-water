@@ -25,15 +25,15 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Illinois | Illinois Environmental Protection Agency (Illinois EPA â€” Bureau of Water) | regulator | Holds SDWA primacy over 4,733 active public water systems (1,784 community systems), enforces the 2021 Lead Service Line Replacement and Notification Act (P.A. 102-0613 banning partial replacements), and administers DWSRF and CWSRF financing. | Cannot enforce SDWA limits on 1.15 million Illinoisans on private domestic wells and cannot independently finance Chicago's ~400,000-pipe replacement cost without billions in federal/state capital. |
+| Illinois | Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water) | regulator | Holds SDWA primacy over 4,733 active public water systems (1,784 community systems), enforces the 2021 Lead Service Line Replacement and Notification Act (P.A. 102-0613 banning partial replacements), and administers DWSRF and CWSRF financing. | Cannot enforce SDWA limits on 1.15 million Illinoisans on private domestic wells and cannot independently finance Chicago's ~400,000-pipe replacement cost without billions in federal/state capital. |
 | Illinois | Illinois Pollution Control Board (IPCB) | regulator | Adopts binding Illinois drinking-water regulations and Part 620 groundwater quality standards (including expanded groundwater PFAS limits). | Quasi-legislative/judicial rulemaking board; does not operate water plants, inspect utilities, or distribute infrastructure grants. |
 | Illinois | Illinois Department of Public Health (IDPH) | regulator | Administers the Illinois Plumbing Code governing private-side lead service line replacements and oversees permitting and guidance for private domestic wells. | Does not hold SDWA public-water primacy and lacks mandatory periodic testing rules for existing private wells. |
-| Illinois | Illinois Department of Natural Resources (IDNR â€” Office of Water Resources) | regulator | Allocates Illinois's U.S. Supreme Court-capped Lake Michigan diversion shareâ€”critical as overdrafted sandstone-aquifer suburbs like Joliet switch to Lake Michigan water. | Does not regulate drinking-water treatment compliance or local utility tariffs. |
+| Illinois | Illinois Department of Natural Resources (IDNR — Office of Water Resources) | regulator | Allocates Illinois's U.S. Supreme Court-capped Lake Michigan diversion share—critical as overdrafted sandstone-aquifer suburbs like Joliet switch to Lake Michigan water. | Does not regulate drinking-water treatment compliance or local utility tariffs. |
 | Illinois | Illinois Commerce Commission (ICC) | regulator | Regulates rates, acquisitions, and capital cost recovery for investor-owned water utilities (led by Illinois American Water serving Peoria, Champaign, and East St. Louis). | Does not regulate municipal utilities (Chicago, Aurora, Joliet, Rockford) and does not set drinking-water health MCLs. |
 | Illinois | Illinois Municipal Utilities & Investor-Owned Companies (1,784 Community Systems) | operator | Chicago (2.72M plus Lake Michigan wholesale suburbs), Aurora (183k), Joliet (160k), Rockford (147k), Illinois American Water (Peoria 138k, Champaign 150k, East St. Louis 131k), and ~1,775 local utilities run Lake Michigan intakes, river plants, and wells. | Legacy cities like Chicago (~400k lead lines) and Aurora (25.7 ppb lead) face multi-billion-dollar full-replacement bills that overwhelm municipal rate bases without dedicated state/federal grants. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -42,16 +42,16 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Illinois Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | Illinois Environmental Protection Agency (Illinois EPA â€” Bureau of Water) | pipes & plants | revolving loan (repaid) | $44.29M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($11.66 M DWSRF + $32.63 M CWSRF = $44.29 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
-| Illinois Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | Illinois Environmental Protection Agency (Illinois EPA â€” Bureau of Water) | pipes & plants | revolving loan (repaid) | $188.1M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($75.53 M DWSRF + $112.54 M CWSRF = $188.07 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
-| Illinois Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | Illinois Environmental Protection Agency (Illinois EPA â€” Bureau of Water) | pipes & plants | grant / settlement | $32.9M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($23.19 M DWSRF + $9.71 M CWSRF = $32.90 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
+| Illinois Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water) | pipes & plants | revolving loan (repaid) | $44.29M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($11.66 M DWSRF + $32.63 M CWSRF = $44.29 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
+| Illinois Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water) | pipes & plants | revolving loan (repaid) | $188.1M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($75.53 M DWSRF + $112.54 M CWSRF = $188.07 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
+| Illinois Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water) | pipes & plants | grant / settlement | $32.9M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($23.19 M DWSRF + $9.71 M CWSRF = $32.90 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
 | Illinois Utility Rates, IEPA DWSRF/CWSRF & WIFIA Loans | Illinois Municipal Utilities & Investor-Owned Companies (1,784 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Even with federal WIFIA loans (such as Chicago's $336M loan) and BIL lead allotments, local ratepayers face a $33.6B 20-year water and sewer backlog ($22.2B drinking water + $11.4B clean water) dominated by replacing 631,642 lead/GRR pipes. |
 
 ## Structural seams (where problems fall through)
 
-### 631,642 buried lead/GRR pipes (#1 in U.S.) â€” all 5 major IL metros fail the Dutch 5 ppb lead cap
+### 631,642 buried lead/GRR pipes (#1 in U.S.) — all 5 major IL metros fail the Dutch 5 ppb lead cap
 
-- **Bodies involved:** Illinois Environmental Protection Agency (Illinois EPA â€” Bureau of Water); Illinois Department of Public Health (IDPH); Illinois Commerce Commission (ICC); Illinois Municipal Utilities & Investor-Owned Companies (1,784 Community Systems)
+- **Bodies involved:** Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water); Illinois Department of Public Health (IDPH); Illinois Commerce Commission (ICC); Illinois Municipal Utilities & Investor-Owned Companies (1,784 Community Systems)
 - **Visible right now in:** Chicago, Aurora, IL, Joliet, Rockford, Peoria (Illinois American Water)
 - **Hazards affected:** Lead
 - **Scorecard measures:** Lead service lines still in the ground; Drinking water and wastewater work needed over 20 years
@@ -62,7 +62,7 @@ Three accounting rules keep this table honest:
 
 ### Overdrafted deep sandstone aquifers force multi-billion-dollar Lake Michigan regional pipelines (Joliet)
 
-- **Bodies involved:** Illinois Department of Natural Resources (IDNR â€” Office of Water Resources); Illinois Environmental Protection Agency (Illinois EPA â€” Bureau of Water); Illinois Municipal Utilities & Investor-Owned Companies (1,784 Community Systems)
+- **Bodies involved:** Illinois Department of Natural Resources (IDNR — Office of Water Resources); Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water); Illinois Municipal Utilities & Investor-Owned Companies (1,784 Community Systems)
 - **Visible right now in:** Joliet, Chicago, Aurora, IL
 - **Hazards affected:** Combined Radium (226 + 228), Lead
 - **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Separate public water systems; Water used at home, per person per day
@@ -73,7 +73,7 @@ Three accounting rules keep this table honest:
 
 ### 73 health-violating CWS (38 Serious Violators) & localized river/groundwater PFAS (517k residents)
 
-- **Bodies involved:** Illinois Environmental Protection Agency (Illinois EPA â€” Bureau of Water); Illinois Pollution Control Board (IPCB); Illinois Commerce Commission (ICC); Illinois Municipal Utilities & Investor-Owned Companies (1,784 Community Systems)
+- **Bodies involved:** Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water); Illinois Pollution Control Board (IPCB); Illinois Commerce Commission (ICC); Illinois Municipal Utilities & Investor-Owned Companies (1,784 Community Systems)
 - **Visible right now in:** Peoria (Illinois American Water), Rockford
 - **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Combined Radium (226 + 228), Arsenic
 - **Scorecard measures:** Public water systems meeting every federal health standard; People served by water systems that tested above the federal PFAS limits; Separate public water systems
@@ -84,7 +84,7 @@ Three accounting rules keep this table honest:
 
 ### 1.15 million Illinoisans (9.1%) drink from unregulated private wells amid Corn Belt nitrate & natural arsenic
 
-- **Bodies involved:** Illinois Department of Public Health (IDPH); Illinois Environmental Protection Agency (Illinois EPA â€” Bureau of Water)
+- **Bodies involved:** Illinois Department of Public Health (IDPH); Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water)
 - **Visible right now in:** Rockford, Peoria (Illinois American Water)
 - **Hazards affected:** Nitrate (as N), Arsenic, Manganese
 - **Scorecard measures:** People drinking from private wells
@@ -95,7 +95,7 @@ Three accounting rules keep this table honest:
 
 ## Notes and sources
 
-**Illinois Environmental Protection Agency (Illinois EPA â€” Bureau of Water)** (`il_epa`) — Illinois
+**Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water)** (`il_epa`) — Illinois
   - Owns: Holds SDWA primacy over 4,733 active public water systems (1,784 community systems), enforces the 2021 Lead Service Line Replacement and Notification Act (P.A. 102-0613 banning partial replacements), and administers DWSRF and CWSRF financing.
   - Limit: Cannot enforce SDWA limits on 1.15 million Illinoisans on private domestic wells and cannot independently finance Chicago's ~400,000-pipe replacement cost without billions in federal/state capital. [source](https://epa.illinois.gov/topics/drinking-water.html)
 
@@ -107,8 +107,8 @@ Three accounting rules keep this table honest:
   - Owns: Administers the Illinois Plumbing Code governing private-side lead service line replacements and oversees permitting and guidance for private domestic wells.
   - Limit: Does not hold SDWA public-water primacy and lacks mandatory periodic testing rules for existing private wells. [source](https://dph.illinois.gov/topics-services/environmental-health-protection/private-water.html)
 
-**Illinois Department of Natural Resources (IDNR â€” Office of Water Resources)** (`il_dnr`) — Illinois
-  - Owns: Allocates Illinois's U.S. Supreme Court-capped Lake Michigan diversion shareâ€”critical as overdrafted sandstone-aquifer suburbs like Joliet switch to Lake Michigan water.
+**Illinois Department of Natural Resources (IDNR — Office of Water Resources)** (`il_dnr`) — Illinois
+  - Owns: Allocates Illinois's U.S. Supreme Court-capped Lake Michigan diversion share—critical as overdrafted sandstone-aquifer suburbs like Joliet switch to Lake Michigan water.
   - Limit: Does not regulate drinking-water treatment compliance or local utility tariffs. [source](https://dnr.illinois.gov/waterresources.html)
 
 **Illinois Commerce Commission (ICC)** (`il_cc`) — Illinois
@@ -128,7 +128,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands

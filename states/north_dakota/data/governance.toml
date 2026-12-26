@@ -5,7 +5,7 @@
 [[body]]
 id = "nd_deq"
 jurisdiction = "north_dakota"
-name = "North Dakota Department of Environmental Quality (NDDEQ â€” Division of Municipal Facilities)"
+name = "North Dakota Department of Environmental Quality (NDDEQ — Division of Municipal Facilities)"
 role = "regulator"
 owns = "Holds SDWA primacy over 407 active public water systems (317 community systems), enforces lead/copper and drinking-water compliance, and manages technical priority lists for DWSRF and CWSRF."
 cannot_do = "Cannot mandate testing on 46,353 North Dakotans on private domestic wells and does not build or allocate regional water supply pipelines (DWR/SWC does)."
@@ -23,7 +23,7 @@ source = "https://www.dwr.nd.gov/"
 [[body]]
 id = "nd_pfa"
 jurisdiction = "north_dakota"
-name = "North Dakota Public Finance Authority (PFA â€” Industrial Commission)"
+name = "North Dakota Public Finance Authority (PFA — Industrial Commission)"
 role = "funder"
 owns = "Issues revenue bonds and administers below-market loans and BIL principal forgiveness for North Dakota's DWSRF and CWSRF programs in partnership with NDDEQ."
 cannot_do = "Does not set environmental standards or directly operate municipal water utilities."
@@ -63,7 +63,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -145,7 +145,7 @@ scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "North Dakota faces the highest per-capita 20-year water/sewer need in the contiguous U.S. ($7,256/resident â€” $5.8B total: $3.17B drinking water + $2.62B clean water) across 799k people, requiring oil-tax Resources Trust grants alongside PFA SRF loans."
+bottleneck = "North Dakota faces the highest per-capita 20-year water/sewer need in the contiguous U.S. ($7,256/resident — $5.8B total: $3.17B drinking water + $2.62B clean water) across 799k people, requiring oil-tax Resources Trust grants alongside PFA SRF loans."
 source = "https://www.nd.gov/pfa/"
 
 # ------------------------------------------------------------- Structural seams
@@ -158,7 +158,7 @@ metrics = ["lead_lines"]
 standards = ["lead"]
 fixes = ["lead_line_replacement", "corrosion_control"]
 cities = ["minot", "grand_forks", "bismarck", "fargo"]
-what_drops = "EPA projects 9,272 lead + 778 GRR service lines across North Dakota; Minot rose to 13.5 ppb in 2024 (up from 10.8 ppb in 2021 â€” already over EPA's Nov 2027 10 ppb Action Level) and Grand Forks climbed to 8.91 ppb (failing Netherlands' 5 ppb cap)."
+what_drops = "EPA projects 9,272 lead + 778 GRR service lines across North Dakota; Minot rose to 13.5 ppb in 2024 (up from 10.8 ppb in 2021 — already over EPA's Nov 2027 10 ppb Action Level) and Grand Forks climbed to 8.91 ppb (failing Netherlands' 5 ppb cap)."
 state_lever = "Dedicate NDDEQ/PFA BIL Lead Service Line Replacement principal forgiveness and Resources Trust cost-share grants to full public-plus-private removal in Minot and Grand Forks before 2027."
 benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide."
 source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/ND5100660/JSON"
@@ -171,7 +171,7 @@ metrics = ["funding_need", "water_systems"]
 standards = ["tthm", "haa5"]
 fixes = ["gac_filtration", "centralized_ro", "source_protection"]
 cities = ["fargo", "grand_forks", "minot", "west_fargo"]
-what_drops = "North Dakota's $5.8B 20-year capital need equals $7,256 per resident â€” the steepest in the lower 48 â€” driven by multi-hundred-mile Missouri River drought-insurance pipelines (Red River Valley Water Supply & NAWS) and freeze-thaw pipe renewal."
+what_drops = "North Dakota's $5.8B 20-year capital need equals $7,256 per resident — the steepest in the lower 48 — driven by multi-hundred-mile Missouri River drought-insurance pipelines (Red River Valley Water Supply & NAWS) and freeze-thaw pipe renewal."
 state_lever = "Pair state Resources Trust Fund oil-extraction grants with binding regional wholesale governance and full-cost depreciation reserves so long pipelines stay solvent long-term."
 benchmark_contrast = "Israel's Mekorot operates a national bulk carrier backed by uniform national tariffs and metering under a single Water Authority."
 source = "https://www.dwr.nd.gov/"

@@ -536,6 +536,8 @@ impl StatePack {
                 .as_ref()
                 .and_then(|ex| ex.fixes.as_ref())
                 .map_or(0.0, |fx| fx.project.iter().map(|p| p.cost_million_high).sum()),
+            has_water_loss: metric_val("water_loss").is_some(),
+            has_wastewater_reuse: metric_val("wastewater_reuse").is_some(),
             measured_count: self
                 .card
                 .metric

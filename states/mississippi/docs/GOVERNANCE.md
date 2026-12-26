@@ -25,14 +25,14 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Mississippi | Mississippi State Department of Health (MSDH â€” Bureau of Public Water Supply) | regulator | Holds SDWA primacy over 1,171 active public water systems (988 community systems), administers the Drinking Water State Revolving Fund (DWSRF), and oversees operator certification and boil-water notices. | Cannot enforce SDWA limits on private domestic wells serving 434,766 Mississippians and cannot unilaterally stabilize insolvent municipal utilities without federal court intervention (as in Jackson). |
+| Mississippi | Mississippi State Department of Health (MSDH — Bureau of Public Water Supply) | regulator | Holds SDWA primacy over 1,171 active public water systems (988 community systems), administers the Drinking Water State Revolving Fund (DWSRF), and oversees operator certification and boil-water notices. | Cannot enforce SDWA limits on private domestic wells serving 434,766 Mississippians and cannot unilaterally stabilize insolvent municipal utilities without federal court intervention (as in Jackson). |
 | Mississippi | Mississippi Department of Environmental Quality (MDEQ) | regulator | Issues groundwater and surface-water withdrawal permits, enforces Clean Water Act wastewater/stormwater rules, and administers the Clean Water SRF (WPCRLF). | Does not hold public tap-water primacy (MSDH does) and does not set municipal or investor-owned utility rates. |
-| Mississippi | Mississippi Department of Finance and Administration (DFA â€” MCWI Grants) | funder | Administers Mississippi Municipality and County Water Infrastructure (MCWI) ARPA matching grants and state capital disbursals across local water and sewer authorities. | State-local grant disbursals have faced administrative bottlenecks and legal disputes over equitable access for distressed cities like Jackson. |
+| Mississippi | Mississippi Department of Finance and Administration (DFA — MCWI Grants) | funder | Administers Mississippi Municipality and County Water Infrastructure (MCWI) ARPA matching grants and state capital disbursals across local water and sewer authorities. | State-local grant disbursals have faced administrative bottlenecks and legal disputes over equitable access for distressed cities like Jackson. |
 | Mississippi | Mississippi Public Service Commission (MPSC) | regulator | Regulates rates and service certificates for investor-owned and certificated rural water associations outside municipal boundaries. | Does not regulate rates of municipal utilities (Jackson, Gulfport, Southaven, Hattiesburg, Oxford) or override federal court receivership orders. |
 | Mississippi | Mississippi Municipal Systems, Rural Associations & JXN Water (988 Community Systems) | operator | Jackson (190k under DOJ/EPA court-appointed manager JXN Water), Gulfport (75k), Southaven (56k), Hattiesburg (43k), Oxford (29k), and ~980 small town/rural systems run wells, plants, and distribution pipes. | Under-capitalized cities and rural water associations struggle to finance $10.1B in overdue pipe, plant, and lead-line repairs without sustained federal/state grant transfers. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -41,16 +41,16 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Mississippi Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | Mississippi State Department of Health (MSDH â€” Bureau of Public Water Supply) | pipes & plants | revolving loan (repaid) | $11.31M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($4.81 M DWSRF + $6.50 M CWSRF = $11.31 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
-| Mississippi Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | Mississippi State Department of Health (MSDH â€” Bureau of Public Water Supply) | pipes & plants | revolving loan (repaid) | $53.59M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($31.17 M DWSRF + $22.42 M CWSRF = $53.59 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
-| Mississippi Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | Mississippi State Department of Health (MSDH â€” Bureau of Public Water Supply) | pipes & plants | grant / settlement | $11.5M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($9.57 M DWSRF + $1.94 M CWSRF = $11.50 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
+| Mississippi Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | Mississippi State Department of Health (MSDH — Bureau of Public Water Supply) | pipes & plants | revolving loan (repaid) | $11.31M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($4.81 M DWSRF + $6.50 M CWSRF = $11.31 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
+| Mississippi Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | Mississippi State Department of Health (MSDH — Bureau of Public Water Supply) | pipes & plants | revolving loan (repaid) | $53.59M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($31.17 M DWSRF + $22.42 M CWSRF = $53.59 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
+| Mississippi Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | Mississippi State Department of Health (MSDH — Bureau of Public Water Supply) | pipes & plants | grant / settlement | $11.5M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($9.57 M DWSRF + $1.94 M CWSRF = $11.50 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
 | Mississippi Utility Rates, MSDH/MDEQ SRF & Emergency Jackson Federal Aid | Mississippi Municipal Systems, Rural Associations & JXN Water (988 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Emergency federal relief (~$600M initial Congressional package for Jackson) stabilized JXN Water operations temporarily, yet local ratepayers and repayable SRF loans face a $10.1B ($3,419/resident) statewide backlog ($8.12B drinking water + $1.93B clean water) across 988 community systems. |
 
 ## Structural seams (where problems fall through)
 
 ### Jackson federal receivership (JXN Water) & 23 health-violating CWS expose chronic under-investment
 
-- **Bodies involved:** Mississippi State Department of Health (MSDH â€” Bureau of Public Water Supply); Mississippi Department of Finance and Administration (DFA â€” MCWI Grants); Mississippi Municipal Systems, Rural Associations & JXN Water (988 Community Systems)
+- **Bodies involved:** Mississippi State Department of Health (MSDH — Bureau of Public Water Supply); Mississippi Department of Finance and Administration (DFA — MCWI Grants); Mississippi Municipal Systems, Rural Associations & JXN Water (988 Community Systems)
 - **Visible right now in:** Jackson (JXN Water), Hattiesburg
 - **Hazards affected:** Lead, Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
 - **Scorecard measures:** Public water systems meeting every federal health standard; Drinking water and wastewater work needed over 20 years; Separate public water systems
@@ -61,18 +61,18 @@ Three accounting rules keep this table honest:
 
 ### Hattiesburg hit 10.4 ppb tap lead (above 2027 EPA 10 ppb rule) & 26,692 lead/GRR pipes remain
 
-- **Bodies involved:** Mississippi State Department of Health (MSDH â€” Bureau of Public Water Supply); Mississippi Municipal Systems, Rural Associations & JXN Water (988 Community Systems)
+- **Bodies involved:** Mississippi State Department of Health (MSDH — Bureau of Public Water Supply); Mississippi Municipal Systems, Rural Associations & JXN Water (988 Community Systems)
 - **Visible right now in:** Hattiesburg, Jackson (JXN Water), Gulfport
 - **Hazards affected:** Lead
 - **Scorecard measures:** Lead service lines still in the ground
-- **What drops through the seam:** Hattiesburg jumped from 2.8 ppb (2020) to 10.4 ppb 90th-percentile tap lead (2023)â€”breaching the Netherlands' 5 ppb cap and EPA's upcoming 10 ppb LCRI thresholdâ€”while 26,692 projected lead/GRR service lines remain buried statewide.
+- **What drops through the seam:** Hattiesburg jumped from 2.8 ppb (2020) to 10.4 ppb 90th-percentile tap lead (2023)—breaching the Netherlands' 5 ppb cap and EPA's upcoming 10 ppb LCRI threshold—while 26,692 projected lead/GRR service lines remain buried statewide.
 - **Concrete Mississippi lever:** Target MSDH BIL LSLR principal-forgiveness grants to full public-and-private replacements in Hattiesburg, Jackson, and older river towns paired with verified orthophosphate corrosion control.
 - **Global benchmark contrast:** The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide.
 - [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MS0180008/JSON)
 
 ### Oxford's 72.2 ppt PFOS peak (18x EPA MCL) exposes localized groundwater PFAS plumes
 
-- **Bodies involved:** Mississippi State Department of Health (MSDH â€” Bureau of Public Water Supply); Mississippi Department of Environmental Quality (MDEQ); Mississippi Municipal Systems, Rural Associations & JXN Water (988 Community Systems)
+- **Bodies involved:** Mississippi State Department of Health (MSDH — Bureau of Public Water Supply); Mississippi Department of Environmental Quality (MDEQ); Mississippi Municipal Systems, Rural Associations & JXN Water (988 Community Systems)
 - **Visible right now in:** Oxford
 - **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
 - **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
@@ -83,7 +83,7 @@ Three accounting rules keep this table honest:
 
 ### 372 L/person/day home water use (3.8x Denmark) & 434,766 residents (14.7%) on unregulated private wells
 
-- **Bodies involved:** Mississippi Department of Environmental Quality (MDEQ); Mississippi State Department of Health (MSDH â€” Bureau of Public Water Supply); Mississippi Public Service Commission (MPSC)
+- **Bodies involved:** Mississippi Department of Environmental Quality (MDEQ); Mississippi State Department of Health (MSDH — Bureau of Public Water Supply); Mississippi Public Service Commission (MPSC)
 - **Visible right now in:** Jackson (JXN Water), Gulfport, Southaven
 - **Hazards affected:** Nitrate (as N), Arsenic
 - **Scorecard measures:** Water used at home, per person per day; People drinking from private wells; Treated water lost between the plant and the customer
@@ -94,7 +94,7 @@ Three accounting rules keep this table honest:
 
 ## Notes and sources
 
-**Mississippi State Department of Health (MSDH â€” Bureau of Public Water Supply)** (`ms_msdh`) — Mississippi
+**Mississippi State Department of Health (MSDH — Bureau of Public Water Supply)** (`ms_msdh`) — Mississippi
   - Owns: Holds SDWA primacy over 1,171 active public water systems (988 community systems), administers the Drinking Water State Revolving Fund (DWSRF), and oversees operator certification and boil-water notices.
   - Limit: Cannot enforce SDWA limits on private domestic wells serving 434,766 Mississippians and cannot unilaterally stabilize insolvent municipal utilities without federal court intervention (as in Jackson). [source](https://msdh.ms.gov/page/23,0,148.html)
 
@@ -102,7 +102,7 @@ Three accounting rules keep this table honest:
   - Owns: Issues groundwater and surface-water withdrawal permits, enforces Clean Water Act wastewater/stormwater rules, and administers the Clean Water SRF (WPCRLF).
   - Limit: Does not hold public tap-water primacy (MSDH does) and does not set municipal or investor-owned utility rates. [source](https://www.mdeq.ms.gov/water/)
 
-**Mississippi Department of Finance and Administration (DFA â€” MCWI Grants)** (`ms_dfa`) — Mississippi
+**Mississippi Department of Finance and Administration (DFA — MCWI Grants)** (`ms_dfa`) — Mississippi
   - Owns: Administers Mississippi Municipality and County Water Infrastructure (MCWI) ARPA matching grants and state capital disbursals across local water and sewer authorities.
   - Limit: State-local grant disbursals have faced administrative bottlenecks and legal disputes over equitable access for distressed cities like Jackson. [source](https://www.dfa.ms.gov/)
 
@@ -123,7 +123,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands

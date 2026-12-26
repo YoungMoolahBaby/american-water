@@ -5,7 +5,7 @@
 [[body]]
 id = "ak_dec"
 jurisdiction = "alaska"
-name = "Alaska Department of Environmental Conservation (DEC) â€” Drinking Water & Village Safe Water"
+name = "Alaska Department of Environmental Conservation (DEC) — Drinking Water & Village Safe Water"
 role = "regulator"
 owns = "Holds SDWA primacy over 1,288 active public water systems (408 community systems in ECHO), manages Alaska's DWSRF/CWSRF financing, investigates airport/military PFAS plumes, and co-administers rural Village Safe Water grants."
 cannot_do = "Cannot regulate water-right appropriations (DNR does), set municipal/private utility rates (RCA does), or enforce testing on 188,794 Alaskans on private wells and off-grid supply."
@@ -14,7 +14,7 @@ source = "https://dec.alaska.gov/eh/dw/"
 [[body]]
 id = "ak_dnr"
 jurisdiction = "alaska"
-name = "Alaska Department of Natural Resources (DNR) â€” Water Resources Section"
+name = "Alaska Department of Natural Resources (DNR) — Water Resources Section"
 role = "regulator"
 owns = "Administers surface-water and groundwater appropriation rights, well logs, and dam safety across Alaska's river basins and aquifers."
 cannot_do = "Does not enforce Safe Drinking Water Act health limits (DEC does) or finance municipal treatment upgrades."
@@ -63,7 +63,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a compact tropical island city-state without permafrost or off-road villages."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -160,7 +160,7 @@ fixes = ["gac_filtration", "anion_ion_exchange", "pou_nsf53_carbon"]
 cities = ["anchorage", "fairbanks", "college_fairbanks", "utqiagvik"]
 what_drops = "EPA UCMR 5 found 4 of 30 tested Alaska utilities (331,575 residents, 58.3% of tested population) above 2024 EPA PFAS MCLs: Anchorage (11.2 ppt PFHxS, 9.1 ppt PFOA), Fairbanks Golden Heart (5.4 ppt PFOA), College Utilities (10.5 ppt PFHxS, 6.4 ppt PFOA), and Utqiagvik/Barrow (46.3 ppt PFOS, 18.5 ppt PFHxS)."
 state_lever = "Pair federal DoD/FAA AFFF cost recovery and BIL Emerging Contaminants grants with DEC/RCA-approved GAC or ion-exchange treatment before EPA's 2029 deadline."
-benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal cap â€” 23x lower than Utqiagvik's 46.3 ppt PFOS peak."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal cap — 23x lower than Utqiagvik's 46.3 ppt PFOS peak."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
 
 [[seam]]
@@ -171,7 +171,7 @@ metrics = ["meets_standards", "water_systems", "funding_need"]
 standards = ["tthm", "haa5", "arsenic"]
 fixes = ["iron_manganese_biofiltration", "centralized_ro"]
 cities = ["utqiagvik", "juneau"]
-what_drops = "12.5% of active Alaska CWS (51 of 408) logged 3-year health violations and 76 (18.6%) are designated EPA Serious Violators â€” concentrated in tiny off-road rural and Arctic village systems (including Utqiagvik's Oct 2024 SWTR violation) facing permafrost thaw and operator shortages, alongside an $868M separate Alaska Native Village DWINSA backlog."
+what_drops = "12.5% of active Alaska CWS (51 of 408) logged 3-year health violations and 76 (18.6%) are designated EPA Serious Violators — concentrated in tiny off-road rural and Arctic village systems (including Utqiagvik's Oct 2024 SWTR violation) facing permafrost thaw and operator shortages, alongside an $868M separate Alaska Native Village DWINSA backlog."
 state_lever = "Consolidate remote operator support via regional circuit-rider/tribal health consortia (ANTHC/DEC) and align Village Safe Water grants with multi-year O&M funding rather than one-off capital builds."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AK&p_systyp=CWS&p_act=Y"
@@ -184,7 +184,7 @@ metrics = ["private_well_people", "home_use", "water_loss"]
 standards = ["arsenic", "nitrate", "pfoa"]
 fixes = ["pou_reverse_osmosis", "source_protection"]
 cities = ["fairbanks", "anchorage", "juneau"]
-what_drops = "188,794 Alaskans (25.6%) rely on private wells or self-supplied rural water exempt from the SDWA â€” exposing Interior/Mat-Su households to natural arsenic and AFFF PFAS plumes â€” while unmetered flat residential tariffs and winter freeze-bleed lines push public-supply home use to 424 L/day (4.4x Denmark)."
+what_drops = "188,794 Alaskans (25.6%) rely on private wells or self-supplied rural water exempt from the SDWA — exposing Interior/Mat-Su households to natural arsenic and AFFF PFAS plumes — while unmetered flat residential tariffs and winter freeze-bleed lines push public-supply home use to 424 L/day (4.4x Denmark)."
 state_lever = "Require point-of-sale arsenic/PFAS well testing via DNR/DEC, expand Fairbanks/North Pole piped-water extensions, and transition urban residential accounts to universal smart metering with leak alerts."
 benchmark_contrast = "Denmark holds residential use to 97 L/day and leaks to 6.9% through universal metering, volumetric tariffs, and national aquifer mapping."
 source = "https://doi.org/10.5066/F7TB15V5"

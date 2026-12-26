@@ -32,7 +32,7 @@ Three accounting rules keep this table honest:
 | Massachusetts | Massachusetts Municipal & Local Public Water Systems (529 Community Systems) | operator | Municipal water departments (Boston BWSC 676k, Worcester 207k, Springfield 169k, Lowell 120k, Cambridge 118k) and suburban town districts run local distribution pipes, lead-line replacement, and non-MWRA treatment plants. | Non-MWRA towns tapping local glacial aquifers and the Merrimack/Charles/Concord rivers face steep standalone PFAS and disinfection-byproduct treatment costs. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -54,7 +54,7 @@ Three accounting rules keep this table honest:
 - **Visible right now in:** Cambridge, Lowell, Boston (BWSC / MWRA)
 - **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
 - **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
-- **What drops through the seam:** While MWRA's Quabbin/Wachusett reservoirs keep Boston non-detect, 106 mostly local-well and river communities â€” including Cambridge (4.8 ppt PFOA) and Lowell (4.6 ppt PFOA) â€” passed MassDEP's 2020 20 ppt PFAS6 MCL yet exceed EPA's 2024 4 ppt federal limits.
+- **What drops through the seam:** While MWRA's Quabbin/Wachusett reservoirs keep Boston non-detect, 106 mostly local-well and river communities — including Cambridge (4.8 ppt PFOA) and Lowell (4.6 ppt PFOA) — passed MassDEP's 2020 20 ppt PFAS6 MCL yet exceed EPA's 2024 4 ppt federal limits.
 - **Concrete Massachusetts lever:** Expand Clean Water Trust 0%-interest PFAS loans and extend MWRA regional wholesale interconnections to PFAS-impacted MetroWest and South Shore towns where bulk hookups beat standalone plants.
 - **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across all public water systems.
 - [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
@@ -123,7 +123,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands

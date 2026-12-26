@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 6 behind, 3 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 7 behind, 2 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -26,7 +26,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | California | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| Treated water lost between the plant and the customer | no number | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 7.2% | **not measured** |
+| Treated water lost between the plant and the customer | 8.5% (2024) | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 7.2% | **behind** by 1.3% |
 | Treated wastewater that is used again | no number | 87% (2021) | 40% (2017) | n/a | n/a | 87% | **not measured** |
 | Water used at home, per person per day | 324 L (2015) | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 141 L | **behind** by 183 L |
 
@@ -70,14 +70,14 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **Supply that does not depend on the weather** (`weather_proof_supply`)
   - Desalination and reclaimed water as a share of supply. Directly relevant in arid states; in water-rich states track sustainable non-overdrafted supply instead.
-  - California: Not yet researched for California.
+  - California: No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed.
   - Israel: 43.6 (range 43.6 to 46), confidence high. Desalinated seawater (21.1%) plus reclaimed effluents (22.5%) out of total national production in 2024. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf)
   - Singapore: 65, confidence medium. Capacity share: NEWater (up to 40%) plus desalination (up to 25%), targeting 85% by 2060. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 
 **Treated water lost between the plant and the customer** (`water_loss`)
   - Real physical leaks plus meter error and unbilled consumption.
   - Target: Singapore's audited 7.2% drinking-water distribution loss (Netherlands reaches 6.5%).
-  - California: Not yet researched for California. Check state AWWA water-loss audit reports.
+  - California: 8.5 (range 8.5 to 9.2), confidence medium. California SB 555 urban retail water-supplier annual water-loss audits (DWR / SWRCB): ~8.5% volume-weighted Non-Revenue Water (9.1%–9.2% median utility NRW; ~418,000–428,000 AF/yr). Exceeds Singapore's 7.2% and Netherlands' 6.5% benchmarks. [source](https://www.waterboards.ca.gov/water_issues/programs/conservation_portal/water_loss_control.html)
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
@@ -86,7 +86,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Treated wastewater that is used again** (`wastewater_reuse`)
   - In arid states facing river or groundwater overdraft, Israel's 87% wastewater reuse (for agriculture and aquifer recharge) and Singapore's NEWater program are direct operational benchmarks.
   - Target: Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge.
-  - California: Not yet researched for California.
+  - California: No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed.
   - Israel: 87 (range 82 to 90), confidence medium. Mostly reused for agriculture and recharge. [source](https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html)
   - Singapore: 40 (range 23 to 40), confidence medium. A different measure: NEWater capacity as a share of total demand (up to 40%). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 
@@ -94,7 +94,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785.
   - Target: Singapore's 141 L/person/day household benchmark (global arid/urban best practice; Denmark reaches 97 L/day).
   - California: 324, confidence medium. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 85.6 gallons/person/day (324 L/day). Marked medium confidence because 2015 is the latest uniform national USGS state series. [source](https://doi.org/10.5066/F7TB15V5)
-  - Israel: 152, confidence medium. 55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
+  - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS household survey (target: 100 L/day by 2035). [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
   - Denmark: 97 (range 97 to 108), confidence medium. DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs. [source](https://www.danva.dk/vandital)
@@ -102,7 +102,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **State and regional bodies that share responsibility for water** (`state_agencies`)
   - Count distinct state agencies and regional authorities splitting water quality, allocation, and financing.
   - Target: Singapore's PUB runs the full water loop under one statutory agency.
-  - California: 4, confidence high. Four major state and regional bodies split California water: the State Water Resources Control Board (Division of Drinking Water primacy, 9 Regional Water Boards, SAFER, and SRF), the Department of Water Resources (DWR â€” State Water Project and SGMA groundwater), the California Public Utilities Commission (CPUC â€” investor-owned utility rates), and regional bulk wholesalers led by the Metropolitan Water District of Southern California (MWD, serving 19M residents). [source](https://www.waterboards.ca.gov/drinking_water/programs/)
+  - California: 4, confidence high. Four major state and regional bodies split California water: the State Water Resources Control Board (Division of Drinking Water primacy, 9 Regional Water Boards, SAFER, and SRF), the Department of Water Resources (DWR — State Water Project and SGMA groundwater), the California Public Utilities Commission (CPUC — investor-owned utility rates), and regional bulk wholesalers led by the Metropolitan Water District of Southern California (MWD, serving 19M residents). [source](https://www.waterboards.ca.gov/drinking_water/programs/)
   - Israel: 1, confidence medium. Single Israel Water Authority since 2007. [source](https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf)
   - Singapore: 1, confidence high. PUB runs catchments, treatment, taps, sewers, recycling, and desalination. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
