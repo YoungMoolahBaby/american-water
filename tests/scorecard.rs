@@ -1952,6 +1952,18 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
                             path.display()
                         );
                     }
+                    for line in raw.lines() {
+                        if line.trim_start().starts_with('#') {
+                            continue;
+                        }
+                        for leak in ["Override `[standard.legal]`", "Not yet researched", "will be added"] {
+                            assert!(
+                                !line.contains(leak),
+                                "template/placeholder text '{leak}' leaked into {}",
+                                path.display()
+                            );
+                        }
+                    }
                 }
             }
         }
@@ -1963,13 +1975,18 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         );
     }
 
-    // Spot-check state-published water_loss (CA) & wastewater_reuse (FL) audits
+    // Spot-check state-published water_loss (CA, PR) & wastewater_reuse (FL, CA) audits
     let fl = ws.children.iter().find(|c| c.profile.id == "florida").unwrap();
     let fl_reuse = fl.card.metric.iter().find(|m| m.id == "wastewater_reuse").unwrap();
     assert_eq!(fl_reuse.state.value, Some(58.0));
     let ca = ws.children.iter().find(|c| c.profile.id == "california").unwrap();
     let ca_loss = ca.card.metric.iter().find(|m| m.id == "water_loss").unwrap();
     assert_eq!(ca_loss.state.value, Some(8.5));
+    let ca_reuse = ca.card.metric.iter().find(|m| m.id == "wastewater_reuse").unwrap();
+    assert_eq!(ca_reuse.state.value, Some(24.0));
+    let pr = ws.children.iter().find(|c| c.profile.id == "puerto_rico").unwrap();
+    let pr_loss = pr.card.metric.iter().find(|m| m.id == "water_loss").unwrap();
+    assert_eq!(pr_loss.state.value, Some(65.0));
 
     // Introduce intentional drift between federal_triage and a federal-sourced scorecard metric
     let child = ws.children.iter_mut().find(|c| c.profile.id == "nebraska").unwrap();

@@ -39,11 +39,11 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfoa"
 name = "PFOA (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if Vermont enforces a stricter or earlier state MCL."
+why_gap = "Vermont enacted a binding 20 ppt sum-of-5 PFAS state MCL in 2020 ahead of EPA, now superseded downward by EPA's 4 ppt federal PFOA limit (effective 2029) against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
-source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+label = "EPA MCL (2029); VT DEC 20 ppt PFAS5 active now"
+source = "https://dec.vermont.gov/water/drinking-water/water-quality-monitoring/pfas"
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"
@@ -53,11 +53,11 @@ source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-d
 id = "pfos"
 name = "PFOS (PFAS)"
 unit = "ppt"
-why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+why_gap = "Vermont's 20 ppt sum-of-5 PFAS state MCL is active today, dropping to EPA's stricter 4 ppt individual PFOS limit in 2029 against a 0 ppt health goal."
 [standard.legal]
 value = 4.0
-label = "EPA MCL, effective 2029"
-source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+label = "EPA MCL (2029); VT DEC 20 ppt PFAS5 active now"
+source = "https://dec.vermont.gov/water/drinking-water/water-quality-monitoring/pfas"
 [standard.health]
 value = 0.0
 label = "EPA health goal (MCLG)"

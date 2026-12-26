@@ -12,8 +12,8 @@ Passing every federal drinking water test does not mean water meets health-based
 |---|---|---|---|
 | Lead | 15 ppb (EPA Action Level, 90th pct) | 0 ppb (EPA health goal (MCLG)) | **legal allows 15 ppb**, health goal is 0 |
 | Copper | 1,300 ppb (EPA Action Level, 90th pct) | 1,300 ppb (EPA health goal (MCLG)) | same bar |
-| PFOA (PFAS) | 4 ppt (EPA MCL, effective 2029) | 0 ppt (EPA health goal (MCLG)) | **legal allows 4 ppt**, health goal is 0 |
-| PFOS (PFAS) | 4 ppt (EPA MCL, effective 2029) | 0 ppt (EPA health goal (MCLG)) | **legal allows 4 ppt**, health goal is 0 |
+| PFOA (PFAS) | 4 ppt (EPA MCL (2029); WI DNR 70 ppt PFOA+PFOS active now) | 0 ppt (EPA health goal (MCLG)) | **legal allows 4 ppt**, health goal is 0 |
+| PFOS (PFAS) | 4 ppt (EPA MCL (2029); WI DNR 70 ppt PFOA+PFOS active now) | 0 ppt (EPA health goal (MCLG)) | **legal allows 4 ppt**, health goal is 0 |
 | PFHxS (PFAS) | 10 ppt (EPA MCL, effective 2029) | 10 ppt (EPA health goal (MCLG)) | same bar |
 | Arsenic | 10 ppb (EPA MCL) | 0 ppb (EPA health goal (MCLG)) | **legal allows 10 ppb**, health goal is 0 |
 | Nitrate (as N) | 10 ppm (EPA MCL) | 10 ppm (EPA health goal (MCLG)) | same bar |
@@ -170,13 +170,13 @@ Lake Michigan water tests non-detect for PFAS in EPA UCMR 5, but Milwaukee's 5.3
   - Health (EPA health goal (MCLG)): 1,300 ppb. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
 
 **PFOA (PFAS)** (`pfoa`)
-  - EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (lab detection limit, effective 2029). Override `[standard.legal]` if Wisconsin enforces a stricter or earlier state MCL.
-  - Legal (EPA MCL, effective 2029): 4 ppt. [source](https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos)
+  - Wisconsin DNR enacted a binding 70 ppt combined PFOA+PFOS state MCL in 2022, now superseded downward by EPA's 4 ppt federal PFOA limit (effective 2029) against a 0 ppt health goal.
+  - Legal (EPA MCL (2029); WI DNR 70 ppt PFOA+PFOS active now): 4 ppt. [source](https://dnr.wisconsin.gov/topic/PFAS/Standards.html)
   - Health (EPA health goal (MCLG)): 0 ppt. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
 
 **PFOS (PFAS)** (`pfos`)
-  - EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029).
-  - Legal (EPA MCL, effective 2029): 4 ppt. [source](https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos)
+  - Wisconsin DNR's 70 ppt combined PFOA+PFOS state MCL is active today, dropping to EPA's stricter 4 ppt individual PFOS limit in 2029 against a 0 ppt health goal.
+  - Legal (EPA MCL (2029); WI DNR 70 ppt PFOA+PFOS active now): 4 ppt. [source](https://dnr.wisconsin.gov/topic/PFAS/Standards.html)
   - Health (EPA health goal (MCLG)): 0 ppt. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
 
 **PFHxS (PFAS)** (`pfhxs`)

@@ -194,7 +194,13 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark (Singapore achieves 7.2% across its tropical island grid)."
 [metric.state]
-note = "Not yet researched in a uniform federal dataset for Puerto Rico (PRASA fiscal-plan filings report chronic non-revenue water losses exceeding 50% across aging mains, to be sourced directly from PRASA/FOMB audited reports)."
+value = 65
+low = 60
+high = 65
+year = 2025
+conf = "high"
+source = "https://oversightboard.pr.gov/"
+note = "Financial Oversight and Management Board (FOMB) Certified Fiscal Plan for PRASA: ~65% non-revenue water loss (physical main leaks plus commercial metering/billing losses, draining >$400M/yr and driving a ~$790M FEMA-backed AMI smart-meter replacement program)—roughly 10x the Netherlands' 6.5% benchmark."
 [metric.benchmarks.israel]
 value = 6
 low = 6

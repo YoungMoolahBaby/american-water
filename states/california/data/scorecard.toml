@@ -253,7 +253,13 @@ value = 87
 from = "israel"
 why = "Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge."
 [metric.state]
-note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
+value = 24
+low = 21
+high = 26
+year = 2023
+conf = "high"
+source = "https://www.waterboards.ca.gov/water_issues/programs/recycled_water/"
+note = "California SWRCB Volumetric Annual Report of Wastewater and Recycled Water: ~717k–749k acre-feet/yr of beneficial recycled water out of ~3.07M–3.35M AF/yr municipal wastewater (~21%–26% reused, with ~48%–50% still discharged to ocean/bays/estuaries)."
 [metric.benchmarks.israel]
 value = 87
 low = 82
