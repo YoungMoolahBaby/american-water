@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/standards.toml` and `data/cities/*.t
 
 Passing every federal drinking water test does not mean water meets health-based goals. Federal limits (MCLs and action levels) balance health against cost and lab detection limits; health goals (EPA MCLGs and Massachusetts Department of Environmental Protection (MassDEP) guidance values) are based on health alone.
 
-**12 hazards tracked: 1 has no legal limit at all, 6 have a legal limit looser than the health bar.**
+**14 hazards tracked: 1 has no legal limit at all, 8 have a legal limit looser than the health bar.**
 
 ## Legal bar vs. health bar
 
@@ -22,6 +22,8 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | 15 pCi/L (EPA MCL) | 0 pCi/L (EPA health goal (MCLG)) | **legal allows 15 pCi/L**, health goal is 0 |
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
+| Sum of 6 PFAS (MA State MCL) | 20 ppt (MassDEP MCL (310 CMR 22.07G)) | 0 ppt (EPA health goal (PFOA/PFOS MCLG)) | **legal allows 20 ppt**, health goal is 0 |
+| Perchlorate (MA State MCL) | 2 ppb (MassDEP MCL (310 CMR 22.06)) | 1 ppb (CA OEHHA Public Health Goal (1 ppb)) | **health bar is 2x stricter** |
 
 ## Boston Metro vs. global best-in-class
 
@@ -48,6 +50,8 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | — | — | — | — | — |
 | Total Trihalomethanes (TTHM) | — | — | — | — | — |
 | Haloacetic Acids (HAA5) | — | — | — | — | — |
+| Sum of 6 PFAS (MA State MCL) | — | — | — | — | — |
+| Perchlorate (MA State MCL) | — | — | — | — | — |
 
 ## Boston (BWSC / MWRA) (Boston Water and Sewer Commission (MWRA Wholesale), 2026)
 
@@ -221,3 +225,13 @@ New England's second-largest city holds 90th-percentile tap lead low at 2.0 ppb 
   - Regulated as a five-compound disinfection byproduct group at 60 ppb even though dichloroacetic acid has an EPA health goal of 0 ppb.
   - Legal (EPA MCL (LRAA)): 60 ppb. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
   - Health: No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb.
+
+**Sum of 6 PFAS (MA State MCL)** (`pfas6_ma`)
+  - Massachusetts enacted a binding 20 ppt combined PFAS6 MCL (PFOA, PFOS, PFNA, PFHxS, PFHpA, PFDA) in Oct 2020 ahead of EPA, now superseded downward by EPA's 2029 4 ppt individual PFOA/PFOS rules.
+  - Legal (MassDEP MCL (310 CMR 22.07G)): 20 ppt. [source](https://www.mass.gov/info-details/per-and-polyfluoroalkyl-substances-pfas)
+  - Health (EPA health goal (PFOA/PFOS MCLG)): 0 ppt. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
+
+**Perchlorate (MA State MCL)** (`perchlorate_ma`)
+  - Massachusetts enforces the strictest binding perchlorate MCL in the U.S. (2.0 ppb, active since 2006; EPA still has no federal perchlorate MCL) to protect infant thyroid development.
+  - Legal (MassDEP MCL (310 CMR 22.06)): 2 ppb. [source](https://www.mass.gov/guides/perchlorate-in-drinking-water)
+  - Health (CA OEHHA Public Health Goal (1 ppb)): 1 ppb. [source](https://oehha.ca.gov/water/public-health-goal/public-health-goal-perchlorate-drinking-water)

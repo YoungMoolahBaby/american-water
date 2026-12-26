@@ -182,6 +182,34 @@ value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
 
+[[standard]]
+id = "chromium_6"
+name = "Hexavalent Chromium (Cr-6, CA State MCL)"
+unit = "ppb"
+why_gap = "California reinstated the nation's only binding Hexavalent Chromium MCL (10 ppb, effective Oct 1, 2024; EPA only regulates total chromium at 100 ppb), yet California OEHHA's cancer-based Public Health Goal is 500x stricter at 0.02 ppb."
+[standard.legal]
+value = 10.0
+label = "CA SWRCB MCL (eff. Oct 2024)"
+source = "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/Chromium6.html"
+[standard.health]
+value = 0.02
+label = "CA OEHHA Public Health Goal (PHG)"
+source = "https://oehha.ca.gov/water/public-health-goal/hexavalent-chromium-phg"
+
+[[standard]]
+id = "tcp_123"
+name = "1,2,3-Trichloropropane (1,2,3-TCP, CA State MCL)"
+unit = "ppt"
+why_gap = "California enforces a binding 5 ppt (0.005 ppb) MCL for this legacy Central Valley soil-fumigant carcinogen (EPA has no federal MCL), while OEHHA's Public Health Goal is 0.7 ppt."
+[standard.legal]
+value = 5.0
+label = "CA SWRCB MCL (eff. Dec 2017)"
+source = "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/123TCP.html"
+[standard.health]
+value = 0.7
+label = "CA OEHHA Public Health Goal (PHG)"
+source = "https://oehha.ca.gov/water/public-health-goal/public-health-goal-123-trichloropropane-drinking-water"
+
 # ------------------------------------------------------------ Global benchmarks
 
 [[global_benchmark]]
@@ -198,7 +226,7 @@ source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-
 [[global_benchmark]]
 id = "ca_505_health_violators_vs_singapore"
 topic = "505 health-violating community systems (17.3% of CA CWS) despite reinstated 10 ppb Cr-6 & SAFER"
-standard_ids = ["arsenic", "nitrate", "lead"]
+standard_ids = ["arsenic", "nitrate", "lead", "chromium_6", "tcp_123"]
 flagship_now = "Los Angeles: 3.9 ppb lead (2023, down from 5.0 ppb in 2020); 0 active health violations across LA, San Diego, Fresno, Sacramento"
 metro_worst = "505 of 2,920 CA CWS (1.17M residents; 32 Serious Violators) failed federal health standards in EPA's 3-yr window—concentrated in Central Valley arsenic, nitrate & 1,2,3-TCP groundwater"
 global_best = "100% WHO tap compliance (Singapore) / 99.83% statutory compliance (Netherlands)"

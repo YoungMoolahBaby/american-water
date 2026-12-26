@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/standards.toml` and `data/cities/*.t
 
 Passing every federal drinking water test does not mean water meets health-based goals. Federal limits (MCLs and action levels) balance health against cost and lab detection limits; health goals (EPA MCLGs and California state health/environmental agency guidance values) are based on health alone.
 
-**13 hazards tracked: 1 has no legal limit at all, 6 have a legal limit looser than the health bar.**
+**15 hazards tracked: 1 has no legal limit at all, 8 have a legal limit looser than the health bar.**
 
 ## Legal bar vs. health bar
 
@@ -23,6 +23,8 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | 15 pCi/L (EPA MCL) | 0 pCi/L (EPA health goal (MCLG)) | **legal allows 15 pCi/L**, health goal is 0 |
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
+| Hexavalent Chromium (Cr-6, CA State MCL) | 10 ppb (CA SWRCB MCL (eff. Oct 2024)) | 0.02 ppb (CA OEHHA Public Health Goal (PHG)) | **health bar is 500x stricter** |
+| 1,2,3-Trichloropropane (1,2,3-TCP, CA State MCL) | 5 ppt (CA SWRCB MCL (eff. Dec 2017)) | 0.7 ppt (CA OEHHA Public Health Goal (PHG)) | **health bar is 7.1x stricter** |
 
 ## Los Angeles, Bay Area & Central Valley vs. global best-in-class
 
@@ -50,6 +52,8 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | — | — | — | — | — |
 | Total Trihalomethanes (TTHM) | — | — | — | — | — |
 | Haloacetic Acids (HAA5) | — | — | — | — | — |
+| Hexavalent Chromium (Cr-6, CA State MCL) | — | — | — | — | — |
+| 1,2,3-Trichloropropane (1,2,3-TCP, CA State MCL) | — | — | — | — | — |
 
 ## Fresno (City of Fresno Water Division, 2025)
 
@@ -227,3 +231,13 @@ Investor-owned utility regulated by CPUC serving 1.04M Silicon Valley residents.
   - Regulated as a five-compound disinfection byproduct group at 60 ppb even though dichloroacetic acid has an EPA health goal of 0 ppb.
   - Legal (EPA MCL (LRAA)): 60 ppb. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
   - Health: No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb.
+
+**Hexavalent Chromium (Cr-6, CA State MCL)** (`chromium_6`)
+  - California reinstated the nation's only binding Hexavalent Chromium MCL (10 ppb, effective Oct 1, 2024; EPA only regulates total chromium at 100 ppb), yet California OEHHA's cancer-based Public Health Goal is 500x stricter at 0.02 ppb.
+  - Legal (CA SWRCB MCL (eff. Oct 2024)): 10 ppb. [source](https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/Chromium6.html)
+  - Health (CA OEHHA Public Health Goal (PHG)): 0.02 ppb. [source](https://oehha.ca.gov/water/public-health-goal/hexavalent-chromium-phg)
+
+**1,2,3-Trichloropropane (1,2,3-TCP, CA State MCL)** (`tcp_123`)
+  - California enforces a binding 5 ppt (0.005 ppb) MCL for this legacy Central Valley soil-fumigant carcinogen (EPA has no federal MCL), while OEHHA's Public Health Goal is 0.7 ppt.
+  - Legal (CA SWRCB MCL (eff. Dec 2017)): 5 ppt. [source](https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/123TCP.html)
+  - Health (CA OEHHA Public Health Goal (PHG)): 0.7 ppt. [source](https://oehha.ca.gov/water/public-health-goal/public-health-goal-123-trichloropropane-drinking-water)

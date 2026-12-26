@@ -168,6 +168,34 @@ value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
 
+[[standard]]
+id = "pfas6_ma"
+name = "Sum of 6 PFAS (MA State MCL)"
+unit = "ppt"
+why_gap = "Massachusetts enacted a binding 20 ppt combined PFAS6 MCL (PFOA, PFOS, PFNA, PFHxS, PFHpA, PFDA) in Oct 2020 ahead of EPA, now superseded downward by EPA's 2029 4 ppt individual PFOA/PFOS rules."
+[standard.legal]
+value = 20.0
+label = "MassDEP MCL (310 CMR 22.07G)"
+source = "https://www.mass.gov/info-details/per-and-polyfluoroalkyl-substances-pfas"
+[standard.health]
+value = 0.0
+label = "EPA health goal (PFOA/PFOS MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "perchlorate_ma"
+name = "Perchlorate (MA State MCL)"
+unit = "ppb"
+why_gap = "Massachusetts enforces the strictest binding perchlorate MCL in the U.S. (2.0 ppb, active since 2006; EPA still has no federal perchlorate MCL) to protect infant thyroid development."
+[standard.legal]
+value = 2.0
+label = "MassDEP MCL (310 CMR 22.06)"
+source = "https://www.mass.gov/guides/perchlorate-in-drinking-water"
+[standard.health]
+value = 1.0
+label = "CA OEHHA Public Health Goal (1 ppb)"
+source = "https://oehha.ca.gov/water/public-health-goal/public-health-goal-perchlorate-drinking-water"
+
 # ------------------------------------------------------------ Global benchmarks
 
 [[global_benchmark]]
@@ -184,7 +212,7 @@ source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MA3035000/JSON"
 [[global_benchmark]]
 id = "ma_pfas6_to_4ppt_vs_denmark"
 topic = "PFAS jump from MassDEP's 20 ppt PFAS6 rule to EPA's 4 ppt limits"
-standard_ids = ["pfoa", "pfos", "pfhxs"]
+standard_ids = ["pfoa", "pfos", "pfhxs", "pfas6_ma"]
 flagship_now = "Boston (MWRA): non-detect PFAS; statewide: 2.21M MA residents (31.0% tested across 106 utilities) > EPA 4 ppt"
 metro_worst = "Cambridge: 4.8 ppt PFOA; Lowell: 4.6 ppt PFOA; 106 non-MWRA utilities exceed EPA 4 ppt while passing MA 20 ppt"
 global_best = "2.0 ppt legal limit (sum of 4 PFAS)"

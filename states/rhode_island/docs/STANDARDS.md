@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/standards.toml` and `data/cities/*.t
 
 Passing every federal drinking water test does not mean water meets health-based goals. Federal limits (MCLs and action levels) balance health against cost and lab detection limits; health goals (EPA MCLGs and Rhode Island Department of Health (RIDOH) guidance values) are based on health alone.
 
-**12 hazards tracked: 1 has no legal limit at all, 6 have a legal limit looser than the health bar.**
+**13 hazards tracked: 1 has no legal limit at all, 7 have a legal limit looser than the health bar.**
 
 ## Legal bar vs. health bar
 
@@ -22,6 +22,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | 15 pCi/L (EPA MCL) | 0 pCi/L (EPA health goal (MCLG)) | **legal allows 15 pCi/L**, health goal is 0 |
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
+| Sum of 6 PFAS (RI State MCL) | 20 ppt (RIDOH MCL (sum of 6 PFAS)) | 0 ppt (EPA health goal (PFOA/PFOS MCLG)) | **legal allows 20 ppt**, health goal is 0 |
 
 ## Providence · Kent County · Pawtucket · Newport vs. global best-in-class
 
@@ -48,6 +49,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | — | — | — | — | — |
 | Total Trihalomethanes (TTHM) | — | — | — | — | — |
 | Haloacetic Acids (HAA5) | — | — | — | — | — |
+| Sum of 6 PFAS (RI State MCL) | — | — | — | — | — |
 
 ## Kent County (Warwick / Coventry) (Kent County Water Authority, 2026)
 
@@ -215,3 +217,8 @@ Northern Rhode Island industrial mill city (~46k residents). EPA UCMR 5 July 202
   - Regulated as a five-compound disinfection byproduct group at 60 ppb even though dichloroacetic acid has an EPA health goal of 0 ppb.
   - Legal (EPA MCL (LRAA)): 60 ppb. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
   - Health: No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb.
+
+**Sum of 6 PFAS (RI State MCL)** (`pfas6_ri`)
+  - Rhode Island enacted a binding 20 ppt sum-of-6 PFAS state MCL (RIGL 46-32-2, enforced July 2024), 5x looser than EPA's 2029 4 ppt individual PFOA/PFOS limits.
+  - Legal (RIDOH MCL (sum of 6 PFAS)): 20 ppt. [source](https://health.ri.gov/water/about/pfas/)
+  - Health (EPA health goal (PFOA/PFOS MCLG)): 0 ppt. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)

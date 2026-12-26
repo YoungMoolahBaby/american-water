@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/standards.toml` and `data/cities/*.t
 
 Passing every federal drinking water test does not mean water meets health-based goals. Federal limits (MCLs and action levels) balance health against cost and lab detection limits; health goals (EPA MCLGs and Maine state health/environmental agency guidance values) are based on health alone.
 
-**12 hazards tracked: 1 has no legal limit at all, 6 have a legal limit looser than the health bar.**
+**13 hazards tracked: 1 has no legal limit at all, 7 have a legal limit looser than the health bar.**
 
 ## Legal bar vs. health bar
 
@@ -22,6 +22,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | 15 pCi/L (EPA MCL) | 0 pCi/L (EPA health goal (MCLG)) | **legal allows 15 pCi/L**, health goal is 0 |
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
+| Sum of 6 PFAS (ME State MCL) | 20 ppt (Maine CDC Ch. 231 Interim MCL (PFAS6)) | 0 ppt (EPA health goal (PFOA/PFOS MCLG)) | **legal allows 20 ppt**, health goal is 0 |
 
 ## Portland, Bangor, Kennebec & Southern Maine vs. global best-in-class
 
@@ -48,6 +49,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | — | — | — | — | — |
 | Total Trihalomethanes (TTHM) | — | — | — | — | — |
 | Haloacetic Acids (HAA5) | — | — | — | — | — |
+| Sum of 6 PFAS (ME State MCL) | — | — | — | — | — |
 
 ## Bangor (Bangor Water District, 2025)
 
@@ -218,3 +220,8 @@ Central Maine regional district serving 22.1k residents across Waterville, Winsl
   - Regulated as a five-compound disinfection byproduct group at 60 ppb even though dichloroacetic acid has an EPA health goal of 0 ppb.
   - Legal (EPA MCL (LRAA)): 60 ppb. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
   - Health: No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb.
+
+**Sum of 6 PFAS (ME State MCL)** (`pfas6_me`)
+  - Maine enacted a 20 ppt interim combined PFAS6 standard in 2021 (LD 129) ahead of EPA's 2024 4 ppt PFOA/PFOS rules while investigating >1,000 rural biosolids land-spreading sites.
+  - Legal (Maine CDC Ch. 231 Interim MCL (PFAS6)): 20 ppt. [source](https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/pws/pfas.shtml)
+  - Health (EPA health goal (PFOA/PFOS MCLG)): 0 ppt. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)

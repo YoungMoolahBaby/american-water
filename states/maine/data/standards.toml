@@ -167,12 +167,26 @@ value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
 
+[[standard]]
+id = "pfas6_me"
+name = "Sum of 6 PFAS (ME State MCL)"
+unit = "ppt"
+why_gap = "Maine enacted a 20 ppt interim combined PFAS6 standard in 2021 (LD 129) ahead of EPA's 2024 4 ppt PFOA/PFOS rules while investigating >1,000 rural biosolids land-spreading sites."
+[standard.legal]
+value = 20.0
+label = "Maine CDC Ch. 231 Interim MCL (PFAS6)"
+source = "https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/pws/pfas.shtml"
+[standard.health]
+value = 0.0
+label = "EPA health goal (PFOA/PFOS MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
 # ------------------------------------------------------------ Global benchmarks
 
 [[global_benchmark]]
 id = "me_47pct_private_wells_arsenic_biosolids_vs_netherlands"
 topic = "#1 U.S. private-well share (46.7% / 660k Mainers) exposed to bedrock arsenic & biosolids PFAS"
-standard_ids = ["arsenic", "pfoa", "pfos"]
+standard_ids = ["arsenic", "pfoa", "pfos", "pfas6_me"]
 flagship_now = "Portland (Sebago Lake): 1.5 ppb lead, non-detect PFAS; yet 660,497 rural Mainers (46.7% of state) sit completely outside SDWA oversight"
 metro_worst = "Sanford: 7.1 ppt PFOS / 6.8 ppt PFOA; Kennebec WD (Waterville): 6.4 ppt PFOA; >1,000 rural sludge/biosolids sites under Maine DEP PFAS investigation"
 global_best = "2.0 ppt legal PFAS limit (Denmark) & >99.9% audited public pipe coverage (Netherlands)"

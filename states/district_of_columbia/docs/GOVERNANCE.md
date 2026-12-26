@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of District of Columbia's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**4 District of Columbia bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 4 funding streams tracked, 2 structural seams identified.**
+**4 District of Columbia bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 4 funding streams tracked, 3 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -68,6 +68,17 @@ Three accounting rules keep this table honest:
 - **Concrete District of Columbia lever:** Require EPA Region 3 and DoD base commands to fix distribution water-age stagnation, flushing/re-chlorination controls, and Potomac DBP precursor removal at Washington Aqueduct.
 - **Global benchmark contrast:** Singapore's PUB operates treatment and distribution under one roof with 100% WHO compliance for ten straight years.
 - [source](https://data.epa.gov/efservice/VIOLATION/PWSID/DC0000003/IS_HEALTH_BASED_IND/Y/JSON)
+
+### 32.8% unbilled/non-revenue water loss & split USACE wholesale treatment vs. DC Water retail pipes
+
+- **Bodies involved:** U.S. Army Corps of Engineers — Washington Aqueduct; D.C. Department of Energy and Environment (DOEE); DC Water & Federal Consecutive Systems (4 Community Systems)
+- **Visible right now in:** Washington, D.C. (DC Water)
+- **Hazards affected:** Lead, Total Trihalomethanes (TTHM)
+- **Scorecard measures:** Treated water lost between the plant and the customer; Drinking water and wastewater work needed over 20 years
+- **What drops through the seam:** DC Water's FY 2025 ACFR Exhibit 18 shows 36,758 MG treated water pumped vs. 24,691 MG billed (32.83% unbilled/non-revenue water, up from 27.6% in FY 2016) across 1,300 miles of aging distribution mains, while the U.S. Army Corps of Engineers' Washington Aqueduct owns and runs Potomac raw-water treatment separately from DC Water's retail distribution grid.
+- **Concrete District of Columbia lever:** Pair DC Water's AWWA M36 digital-twin leak detection and AMI meter-to-cash remediation with unified Washington Aqueduct / DC Water capital governance and Secure the Source backup storage.
+- **Global benchmark contrast:** The Netherlands (6.5% NRW) and Singapore PUB (7.2% distribution loss) integrate treatment and distribution under unified asset accountability.
+- [source](https://www.dcwater.com/fy-2025-acfr)
 
 ## Notes and sources
 

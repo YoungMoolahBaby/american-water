@@ -182,6 +182,20 @@ value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
 
+[[standard]]
+id = "dioxane_14"
+name = "1,4-Dioxane (NY State MCL)"
+unit = "ppb"
+why_gap = "New York enforces the nation's first and only binding drinking-water MCL for 1,4-dioxane (1.0 ppb, effective Aug 2020; EPA has no federal MCL), targeting widespread Long Island industrial-solvent plumes against EPA's 0.35 ppb 1-in-10^6 cancer reference."
+[standard.legal]
+value = 1.0
+label = "NYSDOH MCL (eff. Aug 2020)"
+source = "https://www.health.ny.gov/environmental/water/drinking/14dioxane/"
+[standard.health]
+value = 0.35
+label = "EPA 10^-6 cancer risk reference"
+source = "https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/risk-evaluation-14-dioxane"
+
 # ------------------------------------------------------------ Global benchmarks
 
 [[global_benchmark]]
@@ -197,8 +211,8 @@ source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NY7003493/JSON"
 
 [[global_benchmark]]
 id = "ny_pfas_long_island_rockland_vs_denmark"
-topic = "PFAS in Long Island & Rockland aquifers"
-standard_ids = ["pfoa", "pfos", "pfhxs", "pfna"]
+topic = "PFAS & 1,4-Dioxane in Long Island & Rockland aquifers"
+standard_ids = ["pfoa", "pfos", "pfhxs", "pfna", "dioxane_14"]
 flagship_now = "NYC (Catskill/Delaware): non-detect PFAS; statewide: 2.46M New Yorkers (14.4% tested) > EPA 4 ppt"
 metro_worst = "Suffolk County: 17.4 ppt PFOS / 10.8 ppt PFHxS; Veolia NY: 14.0 ppt PFOA (4 active 2025–2026 10 ppt MCL violations)"
 global_best = "2.0 ppt legal limit (sum of 4 PFAS)"

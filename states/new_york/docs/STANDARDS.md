@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/standards.toml` and `data/cities/*.t
 
 Passing every federal drinking water test does not mean water meets health-based goals. Federal limits (MCLs and action levels) balance health against cost and lab detection limits; health goals (EPA MCLGs and New York State Department of Health (NYSDOH) guidance values) are based on health alone.
 
-**13 hazards tracked: 1 has no legal limit at all, 6 have a legal limit looser than the health bar.**
+**14 hazards tracked: 1 has no legal limit at all, 7 have a legal limit looser than the health bar.**
 
 ## Legal bar vs. health bar
 
@@ -23,13 +23,14 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | 15 pCi/L (EPA MCL) | 0 pCi/L (EPA health goal (MCLG)) | **legal allows 15 pCi/L**, health goal is 0 |
 | Total Trihalomethanes (TTHM) | 80 ppb (EPA MCL (LRAA)) | No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb. | group limit (individual goals down to 0) |
 | Haloacetic Acids (HAA5) | 60 ppb (EPA MCL (LRAA)) | No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb. | group limit (individual goals down to 0) |
+| 1,4-Dioxane (NY State MCL) | 1 ppb (NYSDOH MCL (eff. Aug 2020)) | 0.35 ppb (EPA 10^-6 cancer risk reference) | **health bar is 2.9x stricter** |
 
 ## New York City Metro vs. global best-in-class
 
 | Dimension | New York City now | Metro worst | Global best-in-class | Why it matters |
 |---|---|---|---|---|
 | NYC tap lead & 383,390 buried lead lines | NYC: 10.0 ppb 90th pct (Dec 2024; 11.0 ppb in 2022–2023) — 2x Dutch 5 ppb cap | NYC: 10.0 ppb; Monroe County: 5.0 ppb (383,390 projected NY lead/GRR lines) | **5.0 ppb legal cap; near-zero lead service lines** (Netherlands) | Even though NYC's Catskill/Delaware watershed is exceptionally clean at the source, legacy lead service lines and indoor plumbing push NYC's 90th-percentile tap lead to 10.0 ppb (right on EPA's 2027 10 ppb LCRI cliff and double the Dutch 5 ppb cap). [source](https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NY7003493/JSON) |
-| PFAS in Long Island & Rockland aquifers | NYC (Catskill/Delaware): non-detect PFAS; statewide: 2.46M New Yorkers (14.4% tested) > EPA 4 ppt | Suffolk County: 17.4 ppt PFOS / 10.8 ppt PFHxS; Veolia NY: 14.0 ppt PFOA (4 active 2025–2026 10 ppt MCL violations) | **2.0 ppt legal limit (sum of 4 PFAS)** (Denmark) | While NYC's protected mountain reservoirs test non-detect, Long Island's sole-source aquifer (Suffolk County) and Rockland County (Veolia NY) still breach both EPA's 4 ppt limits and NYSDOH's 2020 10 ppt state MCLs at peak wellheads. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip) |
+| PFAS & 1,4-Dioxane in Long Island & Rockland aquifers | NYC (Catskill/Delaware): non-detect PFAS; statewide: 2.46M New Yorkers (14.4% tested) > EPA 4 ppt | Suffolk County: 17.4 ppt PFOS / 10.8 ppt PFHxS; Veolia NY: 14.0 ppt PFOA (4 active 2025–2026 10 ppt MCL violations) | **2.0 ppt legal limit (sum of 4 PFAS)** (Denmark) | While NYC's protected mountain reservoirs test non-detect, Long Island's sole-source aquifer (Suffolk County) and Rockland County (Veolia NY) still breach both EPA's 4 ppt limits and NYSDOH's 2020 10 ppt state MCLs at peak wellheads. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip) |
 
 ## City comparison matrix
 
@@ -50,6 +51,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Gross Alpha Particle Activity | — | — | — | — | — |
 | Total Trihalomethanes (TTHM) | — | — | — | — | — |
 | Haloacetic Acids (HAA5) | — | — | — | — | — |
+| 1,4-Dioxane (NY State MCL) | — | — | — | — | — |
 
 ## Buffalo (Buffalo Water Authority, 2026)
 
@@ -242,3 +244,8 @@ Serving 270k suburban Rockland County residents with 3.0 ppb tap lead, Veolia Wa
   - Regulated as a five-compound disinfection byproduct group at 60 ppb even though dichloroacetic acid has an EPA health goal of 0 ppb.
   - Legal (EPA MCL (LRAA)): 60 ppb. [source](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations)
   - Health: No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb.
+
+**1,4-Dioxane (NY State MCL)** (`dioxane_14`)
+  - New York enforces the nation's first and only binding drinking-water MCL for 1,4-dioxane (1.0 ppb, effective Aug 2020; EPA has no federal MCL), targeting widespread Long Island industrial-solvent plumes against EPA's 0.35 ppb 1-in-10^6 cancer reference.
+  - Legal (NYSDOH MCL (eff. Aug 2020)): 1 ppb. [source](https://www.health.ny.gov/environmental/water/drinking/14dioxane/)
+  - Health (EPA 10^-6 cancer risk reference): 0.35 ppb. [source](https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/risk-evaluation-14-dioxane)

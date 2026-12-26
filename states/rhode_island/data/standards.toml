@@ -166,6 +166,20 @@ value = 60.0
 label = "EPA MCL (LRAA)"
 source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
 
+[[standard]]
+id = "pfas6_ri"
+name = "Sum of 6 PFAS (RI State MCL)"
+unit = "ppt"
+why_gap = "Rhode Island enacted a binding 20 ppt sum-of-6 PFAS state MCL (RIGL 46-32-2, enforced July 2024), 5x looser than EPA's 2029 4 ppt individual PFOA/PFOS limits."
+[standard.legal]
+value = 20.0
+label = "RIDOH MCL (sum of 6 PFAS)"
+source = "https://health.ri.gov/water/about/pfas/"
+[standard.health]
+value = 0.0
+label = "EPA health goal (PFOA/PFOS MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
 # ---------------------------------------------- Global best-in-class comparison
 
 [[global_benchmark]]
@@ -182,7 +196,7 @@ source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-servic
 [[global_benchmark]]
 id = "ri_pfas_vs_denmark"
 topic = "PFAS (Forever Chemicals)"
-standard_ids = ["pfoa", "pfos", "pfhxs"]
+standard_ids = ["pfoa", "pfos", "pfhxs", "pfas6_ri"]
 flagship_now = "Providence Water non-detect for PFAS (Scituate Reservoir)"
 metro_worst = "Kent County 6.3 ppt PFOA (7.5 peak); Woonsocket 5.8 ppt PFOA; 26.0% of tested RI residents > EPA 4 ppt"
 global_best = "Denmark 2 ppt legal limit (sum of 4 PFAS); Netherlands 4.4 ppt PEQ advisory"
