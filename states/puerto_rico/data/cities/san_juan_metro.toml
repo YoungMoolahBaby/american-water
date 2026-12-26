@@ -46,6 +46,26 @@ unit = "ppt"
 year = 2025
 note = "Not detected at UCMR 5 reporting limits through Jan 2025."
 
+[[reading]]
+standard = "tthm"
+value = 133.0
+low = 86.0
+high = 133.0
+unit = "ppb"
+year = 2021
+basis = "EPA SDWIS Stage 2 DBPR MCL violations (133 ppb Apr 2020, 125 ppb Jul 2020, 102 ppb Oct 2020, 86 ppb Jan 2021 vs. 80 ppb federal MCL)"
+note = "Failed EPA's 80 ppb federal TTHM legal limit across four consecutive quarters in 2020–2021."
+
+[[reading]]
+standard = "haa5"
+value = 62.0
+low = 61.0
+high = 62.0
+unit = "ppb"
+year = 2020
+basis = "EPA SDWIS Stage 2 DBPR MCL violations (62 ppb Apr 2020, 61 ppb Oct 2020 vs. 60 ppb federal MCL)"
+note = "Exceeded EPA's 60 ppb Haloacetic Acids (HAA5) federal legal limit in 2020."
+
 [[violation]]
 date = "2026-04-01"
 rule = "IESWTR (Rule 122)"

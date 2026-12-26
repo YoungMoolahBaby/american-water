@@ -43,10 +43,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 ### Newark (294,274 people)
 
-- **Open health/legal gaps (2):** PFOA (PFAS), Lead
+- **Open health/legal gaps (3):** PFOA (PFAS), Lead, Haloacetic Acids (HAA5)
 - **Current/planned projects:** Newark — Full Lead Service Line Replacement Program (>23,000 lines) ($120M–$195M, 2022)
 - **Closed by those projects:** Lead
-- **Still open after those projects:** PFOA (PFAS)
+- **Still open after those projects:** PFOA (PFAS), Haloacetic Acids (HAA5)
 - **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 

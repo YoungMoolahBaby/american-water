@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Louisiana capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Louisiana projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Louisiana projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | New Orleans (SWBNO) | New Orleans (SWBNO) — Citywide Lead Service Line Replacement (~85,000 lines) | $848M–$1,000M | $2,532–2,986/person | 2037 | under_construction | Initial $152M federal SRF loans (partially forgivable) + $848M unfunded gap |
+| Shreveport | Shreveport — T.L. Amiss Water Treatment Plant Ozone & DBP Reduction Upgrades | $36.5M | $190/person | 2025 | operating | Shreveport municipal water revenue bonds & Louisiana DWSRF |
 
 ## City gap-to-fix plans
 
@@ -59,8 +60,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Shreveport (192,378 people)
 
 - **Open health/legal gaps (2):** Total Trihalomethanes (TTHM), Lead
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** Shreveport — T.L. Amiss Water Treatment Plant Ozone & DBP Reduction Upgrades ($36.5M, 2025)
+- **Closed by those projects:** Total Trihalomethanes (TTHM)
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Tangipahoa Parish (75,873 people)
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **New Orleans (SWBNO) — Citywide Lead Service Line Replacement (~85,000 lines)** (`new_orleans_lslr_program`)
   - 10-year program targeting ~85,000 public and private lead service lines across Orleans Parish to meet EPA's 2037 deadline; $1B total estimate vs. $152M secured so far.
   - Funding: Initial $152M federal SRF loans (partially forgivable) + $848M unfunded gap. [source](https://www.swbno.org/Projects/LeadServiceLine)
+
+**Shreveport — T.L. Amiss Water Treatment Plant Ozone & DBP Reduction Upgrades** (`shreveport_amiss_ozone`)
+  - $36.5M ozone disinfection and organic-carbon removal upgrade at the T.L. Amiss WTP targeting recurring Cross Lake TTHM spikes (which reached 140–157 ppb in 2025–2026 EPA SDWIS compliance quarters during operational/disinfectant disruptions).
+  - Funding: Shreveport municipal water revenue bonds & Louisiana DWSRF. [source](https://www.shreveportla.gov/)

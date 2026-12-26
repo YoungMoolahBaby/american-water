@@ -129,3 +129,17 @@ years_low = 0.0
 years_high = 0.1
 tradeoffs = "Affordable interim tap protection for PFAS (San Juan, Ponce, Aguadilla, Caguas) and lead when cartridges are replaced on schedule; does not replace boil-water disinfection during turbidity outages."
 source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+
+
+[[project]]
+id = "prasa_fema_faast_recovery"
+city = "san_juan_metro"
+name = "PRASA — Federally Funded Drinking Water & System Recovery Portfolio (FEMA FAAST)"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 1400.0
+cost_million_high = 1400.0
+target_year = 2030
+status = "under_construction"
+funding = "FEMA FAAST / COR3 disaster recovery grants, CDBG-DR, EPA DWSRF & IIJA Emerging Contaminants ($11.4M EC-SDC)"
+source = "https://www.acueductospr.com/"
+note = "PRASA's ~$1.4B active federally supported recovery portfolio (within a broader ~$6B 10-year CIP, including $66.9M FEMA obligations for the Rio Blanco and Maricao WTPs) rehabilitating filtration plants, intakes, and distribution resilience island-wide."

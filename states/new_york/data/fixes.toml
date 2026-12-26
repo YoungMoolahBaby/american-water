@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "scwa_pfas_aop_program"
+city = "suffolk_county"
+name = "Suffolk County Water Authority — PFAS (GAC) & 1,4-Dioxane (AOP) Wellhead Program"
+fixes = ["gac_filtration"]
+cost_million_low = 177.0
+cost_million_high = 290.0
+target_year = 2029
+status = "under_construction"
+funding = "NY WIIA & federal grants ($116M+ awarded since 2019), 3M PFAS settlement ($170M through 2033) & SCWA bonds"
+source = "https://www.scwa.com/"
+note = "Multi-dozen wellhead GAC and Advanced Oxidation Process (AOP) treatment installations across Long Island's sole-source aquifers to meet NYSDOH's 10 ppt PFAS and 1 ppb 1,4-dioxane MCLs."

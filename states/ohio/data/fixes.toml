@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "columbus_home_road_wtp"
+city = "columbus"
+name = "Columbus — Home Road (Fourth) Water Treatment Plant & Transmission"
+fixes = ["gac_filtration", "centralized_ro"]
+cost_million_low = 1600.0
+cost_million_high = 2000.0
+target_year = 2031
+status = "design"
+funding = "Columbus municipal water revenue bonds, Ohio WSRLA DWSRF loans & EPA WIFIA financing"
+source = "https://www.columbus.gov/Services/Public-Utilities"
+note = "Central Ohio's planned fourth major water plant ($1.6B plant construction; ~$2.0B including major connecting transmission mains) adding modern multi-barrier treatment capacity."
+
+[[project]]
+id = "cleveland_water_lslr"
+city = "cleveland"
+name = "Cleveland Water — Citywide Lead Service Line Replacement Program"
+fixes = ["lead_line_replacement"]
+cost_million_low = 600.0
+cost_million_high = 700.0
+target_year = 2037
+status = "under_construction"
+funding = "Ohio EPA WSRLA / IIJA Lead Service Line grants & principal forgiveness ($61M+ awarded to date) & utility capital"
+source = "https://www.clevelandwater.com/your-water/water-quality-and-treatment/lead"
+note = "Multi-decade city and suburban lead service line replacement effort leveraging initial $61M+ federal BIL awards toward a $600M–$700M system-wide replacement need."

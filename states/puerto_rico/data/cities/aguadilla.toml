@@ -32,6 +32,26 @@ unit = "ppt"
 year = 2025
 note = "Not detected at UCMR 5 reporting limits through Dec 2025."
 
+[[reading]]
+standard = "tthm"
+value = 109.0
+low = 82.0
+high = 109.0
+unit = "ppb"
+year = 2020
+basis = "EPA SDWIS Stage 2 DBPR MCL violations (82 ppb Jan 2020, 109 ppb Apr 2020, 100 ppb Jul 2020 vs. 80 ppb federal MCL)"
+note = "Failed EPA's 80 ppb federal TTHM legal limit across three consecutive quarters in 2020."
+
+[[reading]]
+standard = "haa5"
+value = 70.0
+low = 62.0
+high = 70.0
+unit = "ppb"
+year = 2020
+basis = "EPA SDWIS Stage 2 DBPR MCL violations (66 ppb Jan 2020, 70 ppb Apr 2020, 62 ppb Jul 2020 vs. 60 ppb federal MCL)"
+note = "Failed EPA's 60 ppb federal HAA5 legal limit across three consecutive quarters in 2020."
+
 [[violation]]
 date = "2022-10-01"
 rule = "RTCR (Rule 111)"

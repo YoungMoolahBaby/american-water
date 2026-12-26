@@ -47,7 +47,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Combined Radium (226 + 228) | — | — | — | — | — |
 | Gross Alpha Particle Activity | — | — | — | — | — |
 | Total Trihalomethanes (TTHM) | — | — | — | — | — |
-| Haloacetic Acids (HAA5) | — | — | — | — | — |
+| Haloacetic Acids (HAA5) | **FAILS LEGAL** | — | — | — | — |
 
 ## Akron (Akron Water Supply Bureau, 2025)
 
@@ -55,7 +55,7 @@ PWSID `OH7700011` · ~280,000 people · Surface water (Upper Cuyahoga River — 
 
 Akron posted both a 7.3 ppt PFOA peak in EPA UCMR 5 (nearly 2x EPA's 4 ppt federal MCL) and a July 2025 health-based Haloacetic Acids (HAA5) MCL violation in EPA SDWIS; tap lead stays at 2.67 ppb.
 
-**Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
@@ -63,12 +63,17 @@ Akron posted both a 7.3 ppt PFOA peak in EPA UCMR 5 (nearly 2x EPA's 4 ppt feder
 | PFOA (PFAS) | 7.3 ppt (range 0–7.3), EPA UCMR 5 July 2026 archive entry-point peak (Jul 2023; 120 records, alongside 5.0 ppt PFBA) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Haloacetic Acids (HAA5) | 62 ppb, EPA SDWIS Stage 2 DBPR MCL violation (Jul 2025 LRAA = 62.0 ppb vs. 60 ppb federal MCL) | 60 ppb | group (down to 0) | **fails legal limit** |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2025-07-01** (Stage 2 DBPR (Rule 220) · Haloacetic Acids (HAA5)): EPA SDWIS health-based Stage 2 DBPR HAA5 MCL violation at 62.0 ppb LRAA (0.062 mg/L vs. 60 ppb federal MCL) beginning Jul 2025. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/OH7700011/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: Passes EPA and Dutch tap-lead caps; EPA SDWIS also logged a health-based HAA5 MCL violation (contaminant code 2456, violation code 02) beginning Jul 2025.
 - **PFOA (PFAS)**: Nearly 2x EPA's 4.0 ppt federal PFOA MCL (effective 2029) and 3.6x Denmark's 2 ppt sum-of-4-PFAS cap.
 - **PFOS (PFAS)**: Not detected in EPA UCMR 5 sampling (120 records through Dec 2023; all below 4.0 ppt MRL).
 - **PFHxS (PFAS)**: Not detected in EPA UCMR 5 sampling (120 records through Dec 2023; all below 3.0 ppt MRL).
+- **Haloacetic Acids (HAA5)**: Failed EPA's 60 ppb federal Haloacetic Acids (HAA5) legal limit in Q3 2025 in Lake Rockwell surface-water distribution.
 
 ## Cincinnati (Greater Cincinnati Water Works, 2026)
 

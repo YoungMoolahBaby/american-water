@@ -39,3 +39,20 @@ standard = "pfhxs"
 unit = "ppt"
 year = 2023
 note = "Not detected in EPA UCMR 5 sampling (120 records through Dec 2023; all below 3.0 ppt MRL)."
+
+[[reading]]
+standard = "haa5"
+value = 62.0
+low = 62.0
+high = 62.0
+unit = "ppb"
+year = 2025
+basis = "EPA SDWIS Stage 2 DBPR MCL violation (Jul 2025 LRAA = 62.0 ppb vs. 60 ppb federal MCL)"
+note = "Failed EPA's 60 ppb federal Haloacetic Acids (HAA5) legal limit in Q3 2025 in Lake Rockwell surface-water distribution."
+
+[[violation]]
+date = "2025-07-01"
+rule = "Stage 2 DBPR (Rule 220)"
+contaminant = "Haloacetic Acids (HAA5)"
+summary = "EPA SDWIS health-based Stage 2 DBPR HAA5 MCL violation at 62.0 ppb LRAA (0.062 mg/L vs. 60 ppb federal MCL) beginning Jul 2025."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/OH7700011/IS_HEALTH_BASED_IND/Y/JSON"

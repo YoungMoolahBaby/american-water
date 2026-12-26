@@ -129,3 +129,17 @@ years_low = 0.0
 years_high = 0.1
 tradeoffs = "Affordable interim tap protection for PFAS and lead when certified to NSF/ANSI 53, but fails if cartridges are not replaced on schedule."
 source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+
+
+[[project]]
+id = "moose_creek_pfas_pipeline"
+city = "fairbanks"
+name = "Moose Creek / Eielson AFB — North Pole PFAS Municipal Water Pipeline (Fairbanks Borough)"
+fixes = ["source_protection"]
+cost_million_low = 41.4
+cost_million_high = 41.4
+target_year = 2022
+status = "operating"
+funding = "U.S. Air Force Civil Engineer Center (AFCEC) / USACE federal remediation funding"
+source = "https://dec.alaska.gov/spar/csp/pfas/"
+note = "18-mile municipal water transmission and distribution pipeline connecting Moose Creek properties in the Fairbanks North Star Borough to City of North Pole water after AFFF PFAS plumes contaminated private wells near Eielson AFB."

@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "detroit_dwsd_lslr"
+city = "detroit"
+name = "DWSD — Citywide Lead Service Line Replacement Program"
+fixes = ["lead_line_replacement"]
+cost_million_low = 450.0
+cost_million_high = 800.0
+target_year = 2037
+status = "under_construction"
+funding = "Michigan EGLE DWSRF / IIJA Lead allotments, $100M ARPA/federal grants & DWSD capital bonds"
+source = "https://detroitmi.gov/departments/water-and-sewerage-department"
+note = "Multi-year full-replacement program targeting roughly 80,000 lead service lines across Detroit under Michigan's strict 20-year LSLR mandate."
+
+[[project]]
+id = "flint_fast_start_lslr"
+city = "flint"
+name = "Flint — FAST Start Lead & Galvanized Service Line Replacement"
+fixes = ["lead_line_replacement"]
+cost_million_low = 87.0
+cost_million_high = 100.0
+target_year = 2025
+status = "operating"
+funding = "Federal WIIN Act ($100M grant), State of Michigan appropriations & settlement funds"
+source = "https://www.michigan.gov/egle"
+note = "Completed inspection of >30,000 service lines and replacement of >11,000 lead and galvanized pipes across Flint after the 2014–2016 water crisis."

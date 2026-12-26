@@ -6,7 +6,7 @@ population = 270000
 source_water = "Surface water (Lake DeForest Reservoir) & Rockland County groundwater wells"
 year = 2026
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
-note = "Serving 270k suburban Rockland County residents with 3.0 ppb tap lead, Veolia Water NY recorded 14.0 ppt PFOA, 6.8 ppt PFOS, 6.2 ppt PFHxS, and 5.4 ppt PFNA in EPA UCMR 5 — and logged four active state PFOA MCL violations (10.4–11.3 ppt) in EPA SDWIS through April 2026 under NYSDOH's 10 ppt rule."
+note = "Serving 270k suburban Rockland County residents with 3.0 ppb tap lead, Veolia Water NY logged 16 health-based state PFAS MCL violations in EPA SDWIS from Oct 2023 through Apr 2026 — including 15.5 ppt PFOS (Jul 2025) and repeated 10.1–12.6 ppt PFOA exceedances (10.8 ppt in Apr 2026) under NYSDOH's 10 ppt rule, alongside 14.0 ppt PFOA, 6.2 ppt PFHxS, and 5.4 ppt PFNA in EPA UCMR 5."
 
 [[reading]]
 standard = "lead"
@@ -30,13 +30,13 @@ note = "3.5x EPA's 4.0 ppt federal PFOA MCL and actively breaching NYSDOH's bind
 
 [[reading]]
 standard = "pfos"
-value = 6.8
+value = 15.5
 low = 0.0
-high = 6.8
+high = 15.5
 unit = "ppt"
-year = 2024
-basis = "EPA UCMR 5 July 2026 archive entry-point peak (May 2023; alongside 12.0 ppt 6:2 FTS and 10.0 ppt PFPeA)"
-note = "Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029) while staying under NYSDOH's 10 ppt state MCL."
+year = 2025
+basis = "EPA SDWIS state PFOS MCL violation (15.5 ppt, Jul 2025, code 2805; 6.8 ppt in 2023 UCMR 5)"
+note = "Nearly 4x EPA's 4.0 ppt federal PFOS MCL (effective 2029) and breached NYSDOH's binding 10.0 ppt state PFOS MCL in Jul 2025."
 
 [[reading]]
 standard = "pfhxs"
@@ -57,3 +57,17 @@ unit = "ppt"
 year = 2024
 basis = "EPA UCMR 5 July 2026 archive entry-point peak (Dec 2023)"
 note = "Below EPA's 10.0 ppt PFNA MCL individually, adding to multi-compound PFAS exposure."
+
+[[violation]]
+date = "2026-04-01"
+rule = "NYSDOH PFAS Rule (Rule 500)"
+contaminant = "PFOA"
+summary = "Two EPA SDWIS health-based state PFOA MCL violations at 10.8 ppt and 10.7 ppt (vs. NYSDOH's 10.0 ppt MCL and EPA's 4.0 ppt 2029 MCL), extending a 16-violation streak from Oct 2023 through Apr 2026."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NY4303673/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2025-07-01"
+rule = "NYSDOH PFAS Rule (Rule 500)"
+contaminant = "PFOS & PFOA"
+summary = "EPA SDWIS health-based state MCL violations of 15.5 ppt PFOS (code 2805) and 12.6 ppt / 10.8 ppt PFOA (code 2806) recorded in Jul 2025."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NY4303673/IS_HEALTH_BASED_IND/Y/JSON"

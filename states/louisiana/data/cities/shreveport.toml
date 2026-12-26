@@ -4,19 +4,19 @@ utility = "City of Shreveport Water System"
 pwsid = "LA1017031"
 population = 192378
 source_water = "Cross Lake (surface water, supplemented by Twelve Mile Bayou)"
-year = 2025
+year = 2026
 source = "https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON"
-note = "Northwest Louisiana's largest system. EPA SDWIS logged 8 health-based violations since late 2022, including three consecutive Stage 2 DBP TTHM MCL violations (85–95 ppb LRAA vs. 80 ppb legal limit) and recurring surface-water turbidity/filtration treatment-technique violations through May 2024."
+note = "Northwest Louisiana's largest system. EPA SDWIS logged 21 health-based violations since 2020, escalating from 85–95 ppb TTHM violations in 2023 to four consecutive quarters of extreme Stage 2 DBPR TTHM MCL exceedances in 2025–2026 (140–157 ppb LRAA, nearly 2x EPA's 80 ppb legal limit), alongside recurring SWTR/IESWTR turbidity and filtration treatment-technique violations through Jan 2026."
 
 [[reading]]
 standard = "tthm"
-value = 95.0
+value = 157.0
 low = 85.0
-high = 95.0
+high = 157.0
 unit = "ppb"
-year = 2023
-basis = "EPA SDWIS Stage 2 DBP MCL violations (LRAA 95, 94, and 85 ppb across Q2–Q4 2023)"
-note = "Failed EPA's 80 ppb federal legal MCL across three consecutive quarters in EPA SDWIS records."
+year = 2026
+basis = "EPA SDWIS Stage 2 DBPR MCL violations (LRAA 144 ppb Apr 2025, 143 ppb Jul 2025, 157 ppb Oct 2025, 140 ppb Jan 2026; 85–95 ppb in 2023)"
+note = "Failed EPA's 80 ppb federal legal MCL across eight compliance quarters through Jan 2026, peaking at 157 ppb (nearly 2x the federal limit)."
 
 [[reading]]
 standard = "lead"
@@ -45,3 +45,24 @@ standard = "pfhxs"
 unit = "ppt"
 year = 2026
 note = "Not detected in EPA UCMR 5 July 2026 sampling."
+
+[[violation]]
+date = "2026-01-01"
+rule = "Stage 2 DBPR (Rule 220)"
+contaminant = "Total Trihalomethanes (TTHM)"
+summary = "EPA SDWIS health-based Stage 2 DBPR TTHM MCL violation at 140 ppb LRAA (vs. 80 ppb EPA MCL), following 157 ppb (Oct 2025), 143 ppb (Jul 2025), and 144 ppb (Apr 2025)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2026-01-01"
+rule = "IESWTR (Rule 122)"
+contaminant = "Surface Water Turbidity / Filtration"
+summary = "EPA SDWIS health-based IESWTR monthly combined filter effluent turbidity Treatment Technique violation (code 44) recorded in Jan 2026 (part of 21 health violations since 2020)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2025-03-01"
+rule = "SWTR (Rule 121)"
+contaminant = "Surface Water Filtration / Disinfection"
+summary = "Five consecutive EPA SDWIS health-based SWTR Treatment Technique violations (code 41) from Oct 2024 through Mar 2025."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON"

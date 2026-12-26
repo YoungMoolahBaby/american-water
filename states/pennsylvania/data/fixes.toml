@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "philadelphia_lslr_wifia"
+city = "philadelphia"
+name = "Philadelphia Water Dept — Lead Service Line & Water Infrastructure Package"
+fixes = ["lead_line_replacement"]
+cost_million_low = 500.0
+cost_million_high = 500.0
+target_year = 2037
+status = "under_construction"
+funding = "EPA WIFIA loan ($340M) + Pennsylvania BIL / PENNVEST funding ($160M)"
+source = "https://water.phila.gov/lead/"
+note = "$500M combined federal WIFIA and Pennsylvania BIL package financing accelerated lead service line replacements and distribution modernization across Philadelphia."
+
+[[project]]
+id = "pittsburgh_pwsa_lslr"
+city = "pittsburgh_pwsa"
+name = "PWSA — Community Lead Response Program"
+fixes = ["lead_line_replacement"]
+cost_million_low = 100.0
+cost_million_high = 150.0
+target_year = 2026
+status = "under_construction"
+funding = "PENNVEST grants & low-interest DWSRF loans plus PWSA capital bonds"
+source = "https://www.pgh2o.com/your-water/water-quality/lead"
+note = "Flagship public+private lead line removal program that has already replaced over 10,000 lead lines across Pittsburgh at no direct cost to residents."

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Michigan capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Michigan projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Michigan projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,6 +21,15 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFNA (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFNA (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
 
+## Real Michigan project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Detroit's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Detroit | DWSD — Citywide Lead Service Line Replacement Program | $450M–$800M | $704–1,252/person | 2037 | under_construction | Michigan EGLE DWSRF / IIJA Lead allotments, $100M ARPA/federal grants & DWSD capital bonds |
+| Flint | Flint — FAST Start Lead & Galvanized Service Line Replacement | $87M–$100M | $1,074–1,235/person | 2025 | operating | Federal WIIN Act ($100M grant), State of Michigan appropriations & settlement funds |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
@@ -28,14 +37,18 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Detroit (639,000 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** DWSD — Citywide Lead Service Line Replacement Program ($450M–$800M, 2037)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Flint (81,000 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Flint — FAST Start Lead & Galvanized Service Line Replacement ($87M–$100M, 2025)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -99,3 +112,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**DWSD — Citywide Lead Service Line Replacement Program** (`detroit_dwsd_lslr`)
+  - Multi-year full-replacement program targeting roughly 80,000 lead service lines across Detroit under Michigan's strict 20-year LSLR mandate.
+  - Funding: Michigan EGLE DWSRF / IIJA Lead allotments, $100M ARPA/federal grants & DWSD capital bonds. [source](https://detroitmi.gov/departments/water-and-sewerage-department)
+
+**Flint — FAST Start Lead & Galvanized Service Line Replacement** (`flint_fast_start_lslr`)
+  - Completed inspection of >30,000 service lines and replacement of >11,000 lead and galvanized pipes across Flint after the 2014–2016 water crisis.
+  - Funding: Federal WIIN Act ($100M grant), State of Michigan appropriations & settlement funds. [source](https://www.michigan.gov/egle)

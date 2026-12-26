@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "cheyenne_bopu_lslr"
+city = "cheyenne"
+name = "Cheyenne BOPU — Lead Service Line Inventory & Replacement Program"
+fixes = ["lead_line_replacement"]
+cost_million_low = 20.0
+cost_million_high = 100.0
+target_year = 2037
+status = "planned"
+funding = "Wyoming DWSRF IIJA Lead Service Line allotments & Cheyenne BOPU water rates"
+source = "https://www.cheyennebopu.org/"
+note = "Multi-year lead and galvanized-requiring-replacement service line verification and replacement program across Cheyenne's older core distribution zones."

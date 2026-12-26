@@ -12,11 +12,11 @@ note = "New Jersey's capital utility (serving Trenton, Ewing, Hamilton, Lawrence
 standard = "tthm"
 value = 81.0
 low = 81.0
-high = 81.0
+high = 82.0
 unit = "ppb"
 year = 2024
-basis = "EPA SDWIS Stage 2 DBP MCL violation (Q4 2024 LRAA = 81.0 ppb vs. 80 ppb limit)"
-note = "Failed EPA's 80 ppb federal legal MCL in dead-end distribution mains."
+basis = "EPA SDWIS Stage 2 DBP MCL violations (Q4 2024 LRAA = 81.0 ppb; Q3 2021 LRAA = 82.0 ppb vs. 80 ppb limit)"
+note = "Failed EPA's 80 ppb federal legal MCL in dead-end distribution mains in both 2021 and 2024."
 
 [[reading]]
 standard = "lead"
@@ -27,3 +27,24 @@ unit = "ppb"
 year = 2025
 basis = "EPA SDWIS LCR 90th percentile (6.0 ppb latest; 3.3–4.4 ppb in prior cycles)"
 note = "Passes EPA's 15 ppb Action Level, but exceeds EPA's 0 ppb health goal and the Dutch 5 ppb legal limit."
+
+[[violation]]
+date = "2024-10-01"
+rule = "Stage 2 DBPR (Rule 220)"
+contaminant = "Total Trihalomethanes (TTHM)"
+summary = "EPA SDWIS health-based Stage 2 DBPR TTHM MCL violation at 81.0 ppb LRAA (vs. 80 ppb EPA MCL), repeating an 82.0 ppb violation in Jul 2021."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1111001/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2021-07-01"
+rule = "IESWTR (Rule 122)"
+contaminant = "Surface Water Turbidity / Filtration"
+summary = "EPA SDWIS health-based IESWTR single combined filter effluent turbidity Treatment Technique violation (code 43) alongside an 82.0 ppb TTHM MCL violation."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1111001/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2021-01-01"
+rule = "LCR (Rule 350)"
+contaminant = "Lead and Copper Rule"
+summary = "EPA SDWIS health-based Lead and Copper Rule corrosion-control / treatment-technique violations (code 59 in Jan 2021; code 64 in May 2020)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1111001/IS_HEALTH_BASED_IND/Y/JSON"

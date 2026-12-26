@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Ohio capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Ohio projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Ohio projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,13 +21,22 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
 
+## Real Ohio project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Columbus's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Columbus | Columbus — Home Road (Fourth) Water Treatment Plant & Transmission | $1,600M–$2,000M | $1,222–1,527/person | 2031 | design | Columbus municipal water revenue bonds, Ohio WSRLA DWSRF loans & EPA WIFIA financing |
+| Cleveland | Cleveland Water — Citywide Lead Service Line Replacement Program | $600M–$700M | $458–535/person | 2037 | under_construction | Ohio EPA WSRLA / IIJA Lead Service Line grants & principal forgiveness ($61M+ awarded to date) & utility capital |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
 
 ### Akron (280,000 people)
 
-- **Open health/legal gaps (2):** Lead, PFOA (PFAS)
+- **Open health/legal gaps (3):** Lead, PFOA (PFAS), Haloacetic Acids (HAA5)
 - **Anchored capital projects in this dataset:** none yet.
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
@@ -42,15 +51,19 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Cleveland (1,308,955 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Cleveland Water — Citywide Lead Service Line Replacement Program ($600M–$700M, 2037)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Columbus (1,309,468 people)
 
 - **Open health/legal gaps (2):** Lead, PFOA (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** Columbus — Home Road (Fourth) Water Treatment Plant & Transmission ($1,600M–$2,000M, 2031)
+- **Closed by those projects:** PFOA (PFAS)
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Toledo (360,000 people)
@@ -99,3 +112,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Columbus — Home Road (Fourth) Water Treatment Plant & Transmission** (`columbus_home_road_wtp`)
+  - Central Ohio's planned fourth major water plant ($1.6B plant construction; ~$2.0B including major connecting transmission mains) adding modern multi-barrier treatment capacity.
+  - Funding: Columbus municipal water revenue bonds, Ohio WSRLA DWSRF loans & EPA WIFIA financing. [source](https://www.columbus.gov/Services/Public-Utilities)
+
+**Cleveland Water — Citywide Lead Service Line Replacement Program** (`cleveland_water_lslr`)
+  - Multi-decade city and suburban lead service line replacement effort leveraging initial $61M+ federal BIL awards toward a $600M–$700M system-wide replacement need.
+  - Funding: Ohio EPA WSRLA / IIJA Lead Service Line grants & principal forgiveness ($61M+ awarded to date) & utility capital. [source](https://www.clevelandwater.com/your-water/water-quality-and-treatment/lead)

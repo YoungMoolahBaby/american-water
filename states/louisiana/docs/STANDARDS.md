@@ -117,24 +117,29 @@ Louisiana's flagship river-water utility. EPA UCMR 5 July 2026 testing detected 
 - **Total Trihalomethanes (TTHM)**: Passes EPA's 80 ppb group legal limit.
 - **Haloacetic Acids (HAA5)**: Passes EPA's 60 ppb group legal limit.
 
-## Shreveport (City of Shreveport Water System, 2025)
+## Shreveport (City of Shreveport Water System, 2026)
 
 PWSID `LA1017031` · ~192,378 people · Cross Lake (surface water, supplemented by Twelve Mile Bayou). [Water quality report](https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON)
 
-Northwest Louisiana's largest system. EPA SDWIS logged 8 health-based violations since late 2022, including three consecutive Stage 2 DBP TTHM MCL violations (85–95 ppb LRAA vs. 80 ppb legal limit) and recurring surface-water turbidity/filtration treatment-technique violations through May 2024.
+Northwest Louisiana's largest system. EPA SDWIS logged 21 health-based violations since 2020, escalating from 85–95 ppb TTHM violations in 2023 to four consecutive quarters of extreme Stage 2 DBPR TTHM MCL exceedances in 2025–2026 (140–157 ppb LRAA, nearly 2x EPA's 80 ppb legal limit), alongside recurring SWTR/IESWTR turbidity and filtration treatment-technique violations through Jan 2026.
 
 **Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
-| Total Trihalomethanes (TTHM) | 95 ppb (range 85–95), EPA SDWIS Stage 2 DBP MCL violations (LRAA 95, 94, and 85 ppb across Q2–Q4 2023) | 80 ppb | group (down to 0) | **fails legal limit** |
+| Total Trihalomethanes (TTHM) | 157 ppb (range 85–157), EPA SDWIS Stage 2 DBPR MCL violations (LRAA 144 ppb Apr 2025, 143 ppb Jul 2025, 157 ppb Oct 2025, 140 ppb Jan 2026; 85–95 ppb in 2023) | 80 ppb | group (down to 0) | **fails legal limit** |
 | Lead | 1 ppb (range 0–1), EPA SDWIS LCR 90th percentile (0–1.0 ppb across recent compliance cycles) | 15 ppb | 0 ppb | **passes legal, fails health** |
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2026-01-01** (Stage 2 DBPR (Rule 220) · Total Trihalomethanes (TTHM)): EPA SDWIS health-based Stage 2 DBPR TTHM MCL violation at 140 ppb LRAA (vs. 80 ppb EPA MCL), following 157 ppb (Oct 2025), 143 ppb (Jul 2025), and 144 ppb (Apr 2025). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON)
+- **2026-01-01** (IESWTR (Rule 122) · Surface Water Turbidity / Filtration): EPA SDWIS health-based IESWTR monthly combined filter effluent turbidity Treatment Technique violation (code 44) recorded in Jan 2026 (part of 21 health violations since 2020). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON)
+- **2025-03-01** (SWTR (Rule 121) · Surface Water Filtration / Disinfection): Five consecutive EPA SDWIS health-based SWTR Treatment Technique violations (code 41) from Oct 2024 through Mar 2025. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/LA1017031/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
-- **Total Trihalomethanes (TTHM)**: Failed EPA's 80 ppb federal legal MCL across three consecutive quarters in EPA SDWIS records.
+- **Total Trihalomethanes (TTHM)**: Failed EPA's 80 ppb federal legal MCL across eight compliance quarters through Jan 2026, peaking at 157 ppb (nearly 2x the federal limit).
 - **Lead**: Well below EPA's 15 ppb Action Level, above EPA's 0 ppb health goal.
 - **PFOA (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.
 - **PFOS (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.

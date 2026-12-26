@@ -46,8 +46,8 @@ Passing every federal drinking water test does not mean water meets health-based
 | Manganese | — | — | — | — | — |
 | Combined Radium (226 + 228) | — | — | — | — | — |
 | Gross Alpha Particle Activity | — | — | — | — | — |
-| Total Trihalomethanes (TTHM) | — | — | — | — | — |
-| Haloacetic Acids (HAA5) | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | **FAILS LEGAL** | — | — | — | **FAILS LEGAL** |
+| Haloacetic Acids (HAA5) | **FAILS LEGAL** | — | — | — | **FAILS LEGAL** |
 
 ## Aguadilla (PRASA) (Puerto Rico Aqueduct and Sewer Authority (PRASA / AAA), 2025)
 
@@ -55,13 +55,15 @@ PWSID `PR0003293` · ~124,782 people · Surface water (Rio Culebrinas & Lago Gua
 
 Puerto Rico's #3 utility serving 125k Northwest residents. EPA UCMR 5 through Dec 2025 hit 5.3 ppt PFOS (1.3x EPA's 4 ppt MCL; no LCR lead entry reported in EPA SDWIS), while EPA SDWIS logged 13 health-based violations since 2020 — including an Oct 2022 RTCR E. coli MCL violation, Jul 2020 Stage 2 DBPR TTHM & HAA5 MCL violations, and repeated IESWTR turbidity failures.
 
-**Summary:** 1 legal failure, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 3 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFOS (PFAS) | 5.3 ppt, EPA UCMR 5 peak entry-point sample (through Dec 2025) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Total Trihalomethanes (TTHM) | 109 ppb (range 82–109), EPA SDWIS Stage 2 DBPR MCL violations (82 ppb Jan 2020, 109 ppb Apr 2020, 100 ppb Jul 2020 vs. 80 ppb federal MCL) | 80 ppb | group (down to 0) | **fails legal limit** |
+| Haloacetic Acids (HAA5) | 70 ppb (range 62–70), EPA SDWIS Stage 2 DBPR MCL violations (66 ppb Jan 2020, 70 ppb Apr 2020, 62 ppb Jul 2020 vs. 60 ppb federal MCL) | 60 ppb | group (down to 0) | **fails legal limit** |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
 - **2022-10-01** (RTCR (Rule 111) · E. coli (Revised Total Coliform Rule)): EPA SDWIS health-based RTCR E. coli MCL violation (code 1A) recorded in Oct 2022 (part of 13 health violations since 2020). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/PR0003293/IS_HEALTH_BASED_IND/Y/JSON)
@@ -72,6 +74,8 @@ Puerto Rico's #3 utility serving 125k Northwest residents. EPA UCMR 5 through De
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Dec 2025.
 - **PFOS (PFAS)**: 5.3 ppt PFOS peak in EPA UCMR 5 — 1.3x EPA's 4 ppt MCL (effective 2029) and 2.7x Denmark's 2 ppt cap.
 - **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits through Dec 2025.
+- **Total Trihalomethanes (TTHM)**: Failed EPA's 80 ppb federal TTHM legal limit across three consecutive quarters in 2020.
+- **Haloacetic Acids (HAA5)**: Failed EPA's 60 ppb federal HAA5 legal limit across three consecutive quarters in 2020.
 
 ## Caguas Norte (PRASA) (Puerto Rico Aqueduct and Sewer Authority (PRASA / AAA), 2026)
 
@@ -145,7 +149,7 @@ PWSID `PR0002591` · ~1,084,637 people · Surface water (Sergio Cuevas / Carraiz
 
 Puerto Rico's flagship system serving 1.08M residents across San Juan, Bayamon, Carolina, Guaynabo, and Trujillo Alto (34% of the entire island). EPA UCMR 5 through Jan 2025 hit 10.9 ppt PFOA (2.7x EPA's 4 ppt MCL) and 7.8 ppt PFOS (1.95x EPA's 4 ppt MCL); EPA SDWIS logs 58 health-based IESWTR turbidity/filtration violations since 2020 (through Apr 2026, EPA Serious Violator), and its last SDWIS LCR lead record (2016) was 6.0 ppb (>Dutch 5 ppb cap).
 
-**Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 4 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
@@ -153,6 +157,8 @@ Puerto Rico's flagship system serving 1.08M residents across San Juan, Bayamon, 
 | PFOA (PFAS) | 10.9 ppt, EPA UCMR 5 peak entry-point sample (through Jan 2025) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFOS (PFAS) | 7.8 ppt, EPA UCMR 5 peak entry-point sample (through Jan 2025) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Total Trihalomethanes (TTHM) | 133 ppb (range 86–133), EPA SDWIS Stage 2 DBPR MCL violations (133 ppb Apr 2020, 125 ppb Jul 2020, 102 ppb Oct 2020, 86 ppb Jan 2021 vs. 80 ppb federal MCL) | 80 ppb | group (down to 0) | **fails legal limit** |
+| Haloacetic Acids (HAA5) | 62 ppb (range 61–62), EPA SDWIS Stage 2 DBPR MCL violations (62 ppb Apr 2020, 61 ppb Oct 2020 vs. 60 ppb federal MCL) | 60 ppb | group (down to 0) | **fails legal limit** |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
 - **2026-04-01** (IESWTR (Rule 122) · Surface Water Turbidity / Filtration): EPA SDWIS health-based IESWTR single combined filter effluent turbidity Treatment Technique violation (code 43) — part of 58 health violations since 2020 (EPA Serious Violator). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/PR0002591/IS_HEALTH_BASED_IND/Y/JSON)
@@ -164,6 +170,8 @@ Puerto Rico's flagship system serving 1.08M residents across San Juan, Bayamon, 
 - **PFOA (PFAS)**: 10.9 ppt PFOA peak in EPA UCMR 5 — 2.7x EPA's 4 ppt MCL (effective 2029).
 - **PFOS (PFAS)**: 7.8 ppt PFOS peak in EPA UCMR 5 — 1.95x EPA's 4 ppt MCL (effective 2029; combined PFOA+PFOS reaches 18.7 ppt, 9.4x Denmark's 2 ppt cap).
 - **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits through Jan 2025.
+- **Total Trihalomethanes (TTHM)**: Failed EPA's 80 ppb federal TTHM legal limit across four consecutive quarters in 2020–2021.
+- **Haloacetic Acids (HAA5)**: Exceeded EPA's 60 ppb Haloacetic Acids (HAA5) federal legal limit in 2020.
 
 ## Standards notes and sources
 

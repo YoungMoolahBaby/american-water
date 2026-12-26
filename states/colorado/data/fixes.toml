@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "denver_lead_reduction"
+city = "denver"
+name = "Denver Water — Citywide Lead Reduction Program"
+fixes = ["lead_line_replacement", "corrosion_control"]
+cost_million_low = 685.0
+cost_million_high = 700.0
+target_year = 2035
+status = "under_construction"
+funding = "Denver Water rates/bonds + $76M federal Bipartisan Infrastructure Law (CO DWSRF) acceleration"
+source = "https://www.denverwater.org/your-water/water-quality/lead"
+note = "EPA variance-backed program pairing pH corrosion control, free NSF-53 pitcher filters, and full replacement of customer-owned lead lines at no direct charge to homeowners."

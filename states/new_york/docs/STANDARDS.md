@@ -136,6 +136,9 @@ America's largest groundwater supplier keeps tap lead very low at 1.25 ppb, but 
 | PFHxS (PFAS) | 10.8 ppt (range 0–10.8), EPA UCMR 5 July 2026 archive entry-point peak (Feb 2023) | 10 ppt | 10 ppt | **fails legal limit** |
 | PFNA (PFAS) | 5.7 ppt (range 0–5.7), EPA UCMR 5 July 2026 archive entry-point peak (Jul 2023) | 10 ppt | 10 ppt | passes both |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2020-07-01** (Phase II IOC Rule (Rule 333) · Asbestos (Fibers >10 um)): EPA SDWIS health-based Asbestos MCL violation at 26.62 million fibers/L (MFL) vs. EPA's 7.0 MFL legal limit (code 1094) recorded in Jul 2020. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NY5110526/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Passes EPA and Dutch tap-lead caps; well-protected corrosion control across Long Island distribution mains.
 - **PFOA (PFAS)**: Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029) while staying under NYSDOH's 2020 10 ppt state MCL.
@@ -147,7 +150,7 @@ America's largest groundwater supplier keeps tap lead very low at 1.25 ppb, but 
 
 PWSID `NY4303673` · ~270,000 people · Surface water (Lake DeForest Reservoir) & Rockland County groundwater wells. [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
-Serving 270k suburban Rockland County residents with 3.0 ppb tap lead, Veolia Water NY recorded 14.0 ppt PFOA, 6.8 ppt PFOS, 6.2 ppt PFHxS, and 5.4 ppt PFNA in EPA UCMR 5 — and logged four active state PFOA MCL violations (10.4–11.3 ppt) in EPA SDWIS through April 2026 under NYSDOH's 10 ppt rule.
+Serving 270k suburban Rockland County residents with 3.0 ppb tap lead, Veolia Water NY logged 16 health-based state PFAS MCL violations in EPA SDWIS from Oct 2023 through Apr 2026 — including 15.5 ppt PFOS (Jul 2025) and repeated 10.1–12.6 ppt PFOA exceedances (10.8 ppt in Apr 2026) under NYSDOH's 10 ppt rule, alongside 14.0 ppt PFOA, 6.2 ppt PFHxS, and 5.4 ppt PFNA in EPA UCMR 5.
 
 **Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
@@ -155,14 +158,18 @@ Serving 270k suburban Rockland County residents with 3.0 ppb tap lead, Veolia Wa
 |---|---|---|---|---|
 | Lead | 3 ppb, EPA SDWIS LCR 90th percentile (3.0 ppb across Dec 2023, Jun 2025, and Jun 2026 cycles) | 15 ppb | 0 ppb | **passes legal, fails health** |
 | PFOA (PFAS) | 14 ppt (range 0–14), EPA UCMR 5 entry-point peak (14.0 ppt, May 2023; 2,193 records) + EPA SDWIS active state MCL violations of 10.4–11.3 ppt (Oct 2025–Apr 2026, code 2806) | 4 ppt | 0 ppt | **fails legal limit** |
-| PFOS (PFAS) | 6.8 ppt (range 0–6.8), EPA UCMR 5 July 2026 archive entry-point peak (May 2023; alongside 12.0 ppt 6:2 FTS and 10.0 ppt PFPeA) | 4 ppt | 0 ppt | **fails legal limit** |
+| PFOS (PFAS) | 15.5 ppt (range 0–15.5), EPA SDWIS state PFOS MCL violation (15.5 ppt, Jul 2025, code 2805; 6.8 ppt in 2023 UCMR 5) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | 6.2 ppt (range 0–6.2), EPA UCMR 5 July 2026 archive entry-point peak (May 2023) | 10 ppt | 10 ppt | passes both |
 | PFNA (PFAS) | 5.4 ppt (range 0–5.4), EPA UCMR 5 July 2026 archive entry-point peak (Dec 2023) | 10 ppt | 10 ppt | passes both |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2026-04-01** (NYSDOH PFAS Rule (Rule 500) · PFOA): Two EPA SDWIS health-based state PFOA MCL violations at 10.8 ppt and 10.7 ppt (vs. NYSDOH's 10.0 ppt MCL and EPA's 4.0 ppt 2029 MCL), extending a 16-violation streak from Oct 2023 through Apr 2026. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NY4303673/IS_HEALTH_BASED_IND/Y/JSON)
+- **2025-07-01** (NYSDOH PFAS Rule (Rule 500) · PFOS & PFOA): EPA SDWIS health-based state MCL violations of 15.5 ppt PFOS (code 2805) and 12.6 ppt / 10.8 ppt PFOA (code 2806) recorded in Jul 2025. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NY4303673/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: Passes EPA and Dutch tap-lead limits.
 - **PFOA (PFAS)**: 3.5x EPA's 4.0 ppt federal PFOA MCL and actively breaching NYSDOH's binding 10.0 ppt state PFOA MCL across four compliance quarters into April 2026.
-- **PFOS (PFAS)**: Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029) while staying under NYSDOH's 10 ppt state MCL.
+- **PFOS (PFAS)**: Nearly 4x EPA's 4.0 ppt federal PFOS MCL (effective 2029) and breached NYSDOH's binding 10.0 ppt state PFOS MCL in Jul 2025.
 - **PFHxS (PFAS)**: Below EPA's 10.0 ppt PFHxS MCL, contributing to a 32.4 ppt combined sum-of-4-PFAS peak (16x Denmark's 2 ppt cap).
 - **PFNA (PFAS)**: Below EPA's 10.0 ppt PFNA MCL individually, adding to multi-compound PFAS exposure.
 

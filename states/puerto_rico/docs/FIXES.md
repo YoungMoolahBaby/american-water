@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Puerto Rico capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Puerto Rico projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 1 real Puerto Rico projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,13 +21,21 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate household protection against PFAS and lead, though unaffordable for lower-income households without subsidy. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for PFAS (San Juan, Ponce, Aguadilla, Caguas) and lead when cartridges are replaced on schedule; does not replace boil-water disinfection during turbidity outages. |
 
+## Real Puerto Rico project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than San Juan Metro's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| San Juan Metro (PRASA Metropolitano) | PRASA — Federally Funded Drinking Water & System Recovery Portfolio (FEMA FAAST) | $1,400M | $1,291/person | 2030 | under_construction | FEMA FAAST / COR3 disaster recovery grants, CDBG-DR, EPA DWSRF & IIJA Emerging Contaminants ($11.4M EC-SDC) |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
 
 ### Aguadilla (PRASA) (124,782 people)
 
-- **Open health/legal gaps (1):** PFOS (PFAS)
+- **Open health/legal gaps (3):** PFOS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
 - **Anchored capital projects in this dataset:** none yet.
 - **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
@@ -53,9 +61,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 ### San Juan Metro (PRASA Metropolitano) (1,084,637 people)
 
-- **Open health/legal gaps (3):** Lead, PFOA (PFAS), PFOS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Open health/legal gaps (5):** Lead, PFOA (PFAS), PFOS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Current/planned projects:** PRASA — Federally Funded Drinking Water & System Recovery Portfolio (FEMA FAAST) ($1,400M, 2030)
+- **Closed by those projects:** PFOA (PFAS), PFOS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ## Notes and sources
@@ -99,3 +109,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for PFAS (San Juan, Ponce, Aguadilla, Caguas) and lead when cartridges are replaced on schedule; does not replace boil-water disinfection during turbidity outages.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**PRASA — Federally Funded Drinking Water & System Recovery Portfolio (FEMA FAAST)** (`prasa_fema_faast_recovery`)
+  - PRASA's ~$1.4B active federally supported recovery portfolio (within a broader ~$6B 10-year CIP, including $66.9M FEMA obligations for the Rio Blanco and Maricao WTPs) rehabilitating filtration plants, intakes, and distribution resilience island-wide.
+  - Funding: FEMA FAAST / COR3 disaster recovery grants, CDBG-DR, EPA DWSRF & IIJA Emerging Contaminants ($11.4M EC-SDC). [source](https://www.acueductospr.com/)

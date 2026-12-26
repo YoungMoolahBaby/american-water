@@ -45,3 +45,27 @@ standard = "pfna"
 unit = "ppt"
 year = 2026
 note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
+
+[[reading]]
+standard = "haa5"
+value = 66.0
+low = 66.0
+high = 66.0
+unit = "ppb"
+year = 2020
+basis = "EPA SDWIS Stage 2 DBPR MCL violation (Jan 2020 LRAA = 66.0 ppb vs. 60 ppb federal MCL)"
+note = "Exceeded EPA's 60 ppb Haloacetic Acids (HAA5) legal limit in Q1 2020 prior to Pequannock plant optimization."
+
+[[violation]]
+date = "2022-07-01"
+rule = "LCR (Rule 350)"
+contaminant = "Lead and Copper Rule"
+summary = "EPA SDWIS health-based Lead and Copper Rule corrosion-control Treatment Technique violation (code 59) recorded in Jul 2022."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NJ0714001/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2020-01-01"
+rule = "Stage 2 DBPR (Rule 220)"
+contaminant = "Haloacetic Acids (HAA5)"
+summary = "EPA SDWIS health-based Stage 2 DBPR HAA5 MCL violation at 66.0 ppb LRAA (vs. 60 ppb EPA MCL), alongside Sep 2020 SWTR/IESWTR filtration Treatment Technique violations."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NJ0714001/IS_HEALTH_BASED_IND/Y/JSON"

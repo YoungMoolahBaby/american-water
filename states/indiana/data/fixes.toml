@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "indianapolis_citizens_lslr"
+city = "indianapolis"
+name = "Citizens Energy Group — Citywide Lead Service Line Replacement Program"
+fixes = ["lead_line_replacement"]
+cost_million_low = 490.0
+cost_million_high = 500.0
+target_year = 2037
+status = "under_construction"
+funding = "Indiana Finance Authority DWSRF / IIJA Lead allotments, municipal bonds & utility rates"
+source = "https://info.citizensenergygroup.com/lead"
+note = "Multi-year replacement program targeting an estimated 55,000–75,000 remaining lead and galvanized service lines across Indianapolis and Marion County."

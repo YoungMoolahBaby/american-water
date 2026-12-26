@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Illinois capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Illinois projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 1 real Illinois projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,6 +21,14 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
 
+## Real Illinois project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Chicago's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Chicago | Chicago — Citywide Lead Service Line Replacement Program | $12,000M–$14,000M | $4,410–5,145/person | 2047 | under_construction | EPA WIFIA, Illinois EPA DWSRF / IIJA Lead allotments & Chicago water revenue bonds |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
@@ -35,7 +43,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Chicago (2,721,308 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Chicago — Citywide Lead Service Line Replacement Program ($12,000M–$14,000M, 2047)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -101,3 +111,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Chicago — Citywide Lead Service Line Replacement Program** (`chicago_citywide_lslr`)
+  - America's largest municipal lead pipe backlog (>400,000 lines at ~$31k–$34k per replacement), highlighting the massive financing gap between federal IIJA grants and full LSLR cost.
+  - Funding: EPA WIFIA, Illinois EPA DWSRF / IIJA Lead allotments & Chicago water revenue bonds. [source](https://www.chicago.gov/city/en/depts/water.html)

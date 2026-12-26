@@ -51,7 +51,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Combined Radium (226 + 228) | — | — | — | **fails health** | — |
 | Gross Alpha Particle Activity | — | — | — | **fails health** | — |
 | Total Trihalomethanes (TTHM) | — | — | — | legal (group) | **FAILS LEGAL** |
-| Haloacetic Acids (HAA5) | — | — | — | legal (group) | — |
+| Haloacetic Acids (HAA5) | — | **FAILS LEGAL** | — | legal (group) | — |
 | Sodium | — | — | — | **unreg > health** | — |
 
 ## Hackensack / Bergen (Veolia NJ) (Veolia Water New Jersey — Hackensack System, 2026)
@@ -83,7 +83,7 @@ PWSID `NJ0714001` · ~294,274 people · Pequannock Watershed & Wanaque Reservoir
 
 National proof-of-concept for lead removal: Newark replaced ~23,000 lead service lines block-by-block and cut 90th-percentile tap lead to 0–4.03 ppb (passing both EPA's 15 ppb AL and the Dutch 5 ppb legal bar). However, EPA UCMR 5 July 2026 lab data show Newark's PFOA averaging 4.8 ppt (4.3–5.3 ppt) — exceeding EPA's 2029 4.0 ppt federal MCL.
 
-**Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
@@ -92,6 +92,11 @@ National proof-of-concept for lead removal: Newark replaced ~23,000 lead service
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 | PFNA (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Haloacetic Acids (HAA5) | 66 ppb, EPA SDWIS Stage 2 DBPR MCL violation (Jan 2020 LRAA = 66.0 ppb vs. 60 ppb federal MCL) | 60 ppb | group (down to 0) | **fails legal limit** |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2022-07-01** (LCR (Rule 350) · Lead and Copper Rule): EPA SDWIS health-based Lead and Copper Rule corrosion-control Treatment Technique violation (code 59) recorded in Jul 2022. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NJ0714001/IS_HEALTH_BASED_IND/Y/JSON)
+- **2020-01-01** (Stage 2 DBPR (Rule 220) · Haloacetic Acids (HAA5)): EPA SDWIS health-based Stage 2 DBPR HAA5 MCL violation at 66.0 ppb LRAA (vs. 60 ppb EPA MCL), alongside Sep 2020 SWTR/IESWTR filtration Treatment Technique violations. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NJ0714001/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **PFOA (PFAS)**: Passes NJDEP's 2020 14 ppt state MCL, but exceeds EPA's 4.0 ppt 2029 federal MCL and Denmark's 2 ppt legal limit.
@@ -99,6 +104,7 @@ National proof-of-concept for lead removal: Newark replaced ~23,000 lead service
 - **PFOS (PFAS)**: Not detected above MRL in EPA UCMR 5 July 2026 sampling.
 - **PFHxS (PFAS)**: Not detected above MRL in EPA UCMR 5 July 2026 sampling.
 - **PFNA (PFAS)**: Not detected above MRL in EPA UCMR 5 July 2026 sampling.
+- **Haloacetic Acids (HAA5)**: Exceeded EPA's 60 ppb Haloacetic Acids (HAA5) legal limit in Q1 2020 prior to Pequannock plant optimization.
 
 ## Passaic Valley (Paterson / Clifton) (Passaic Valley Water Commission (PVWC), 2026)
 
@@ -174,11 +180,16 @@ New Jersey's capital utility (serving Trenton, Ewing, Hamilton, Lawrence, and Ho
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
-| Total Trihalomethanes (TTHM) | 81 ppb, EPA SDWIS Stage 2 DBP MCL violation (Q4 2024 LRAA = 81.0 ppb vs. 80 ppb limit) | 80 ppb | group (down to 0) | **fails legal limit** |
+| Total Trihalomethanes (TTHM) | 81 ppb (range 81–82), EPA SDWIS Stage 2 DBP MCL violations (Q4 2024 LRAA = 81.0 ppb; Q3 2021 LRAA = 82.0 ppb vs. 80 ppb limit) | 80 ppb | group (down to 0) | **fails legal limit** |
 | Lead | 6 ppb (range 3.3–6), EPA SDWIS LCR 90th percentile (6.0 ppb latest; 3.3–4.4 ppb in prior cycles) | 15 ppb | 0 ppb | **passes legal, fails health** |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2024-10-01** (Stage 2 DBPR (Rule 220) · Total Trihalomethanes (TTHM)): EPA SDWIS health-based Stage 2 DBPR TTHM MCL violation at 81.0 ppb LRAA (vs. 80 ppb EPA MCL), repeating an 82.0 ppb violation in Jul 2021. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1111001/IS_HEALTH_BASED_IND/Y/JSON)
+- **2021-07-01** (IESWTR (Rule 122) · Surface Water Turbidity / Filtration): EPA SDWIS health-based IESWTR single combined filter effluent turbidity Treatment Technique violation (code 43) alongside an 82.0 ppb TTHM MCL violation. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1111001/IS_HEALTH_BASED_IND/Y/JSON)
+- **2021-01-01** (LCR (Rule 350) · Lead and Copper Rule): EPA SDWIS health-based Lead and Copper Rule corrosion-control / treatment-technique violations (code 59 in Jan 2021; code 64 in May 2020). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1111001/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
-- **Total Trihalomethanes (TTHM)**: Failed EPA's 80 ppb federal legal MCL in dead-end distribution mains.
+- **Total Trihalomethanes (TTHM)**: Failed EPA's 80 ppb federal legal MCL in dead-end distribution mains in both 2021 and 2024.
 - **Lead**: Passes EPA's 15 ppb Action Level, but exceeds EPA's 0 ppb health goal and the Dutch 5 ppb legal limit.
 
 ## Standards notes and sources

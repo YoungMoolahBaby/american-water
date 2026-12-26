@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "milwaukee_lslr_program"
+city = "milwaukee"
+name = "Milwaukee Water Works — Citywide Lead Service Line Replacement Program"
+fixes = ["lead_line_replacement"]
+cost_million_low = 630.0
+cost_million_high = 650.0
+target_year = 2037
+status = "under_construction"
+funding = "WI DNR Safe Drinking Water Loan Program (IIJA LSL principal forgiveness), ARPA & municipal water bonds"
+source = "https://city.milwaukee.gov/water/WaterQuality/LeadandWater"
+note = "Accelerated full-replacement program targeting ~65,000 remaining lead service lines across Milwaukee on a 2037 completion schedule."

@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "albuquerque_westside_reclamation"
+city = "albuquerque"
+name = "ABCWUA — West Side / Bosque Water Reclamation & Aquifer Resilience Program"
+fixes = ["source_protection", "centralized_ro"]
+cost_million_low = 300.0
+cost_million_high = 300.0
+target_year = 2032
+status = "design"
+funding = "ABCWUA water revenue bonds, federal WaterSMART/EPA appropriations & NM Water Trust Board"
+source = "https://www.abcwua.org/"
+note = "Multi-phase water reclamation and aquifer storage/recovery buildout strengthening central New Mexico's long-term Rio Grande and groundwater supply resilience."

@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "chicago_citywide_lslr"
+city = "chicago"
+name = "Chicago — Citywide Lead Service Line Replacement Program"
+fixes = ["lead_line_replacement"]
+cost_million_low = 12000.0
+cost_million_high = 14000.0
+target_year = 2047
+status = "under_construction"
+funding = "EPA WIFIA, Illinois EPA DWSRF / IIJA Lead allotments & Chicago water revenue bonds"
+source = "https://www.chicago.gov/city/en/depts/water.html"
+note = "America's largest municipal lead pipe backlog (>400,000 lines at ~$31k–$34k per replacement), highlighting the massive financing gap between federal IIJA grants and full LSLR cost."

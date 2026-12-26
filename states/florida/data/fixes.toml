@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "tampa_bay_regional_expansion"
+city = "tampa"
+name = "Tampa Bay Water — Regional Surface Water Plant Expansion & PFAS/TOC Upgrades"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 181.0
+cost_million_high = 239.0
+target_year = 2029
+status = "design"
+funding = "Tampa Bay Water revenue bonds, Southwest Florida Water Management District co-funding & FL DWSRF"
+source = "https://www.tampabaywater.org/"
+note = "$181M 12.5-MGD regional surface water treatment plant expansion inside a broader $239M multi-facility upgrade package addressing PFAS and total organic carbon (TOC) across regional wellfields."
+
+[[project]]
+id = "miami_hialeah_preston_upgrades"
+city = "miami"
+name = "Miami-Dade WASD — Hialeah / Preston Water Treatment Plant Capital Upgrades"
+fixes = ["gac_filtration", "centralized_ro"]
+cost_million_low = 256.0
+cost_million_high = 256.0
+target_year = 2031
+status = "under_construction"
+funding = "Miami-Dade WASD revenue bonds, FL DWSRF & EPA WIFIA financing"
+source = "https://www.miamidade.gov/global/water/home.page"
+note = "Multi-year treatment plant modernization across Miami-Dade's primary Biscayne Aquifer surface/groundwater plants ahead of federal 2029/2031 PFAS compliance deadlines."

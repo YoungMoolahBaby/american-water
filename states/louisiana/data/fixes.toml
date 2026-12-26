@@ -147,3 +147,17 @@ status = "under_construction"
 funding = "Initial $152M federal SRF loans (partially forgivable) + $848M unfunded gap"
 source = "https://www.swbno.org/Projects/LeadServiceLine"
 note = "10-year program targeting ~85,000 public and private lead service lines across Orleans Parish to meet EPA's 2037 deadline; $1B total estimate vs. $152M secured so far."
+
+
+[[project]]
+id = "shreveport_amiss_ozone"
+city = "shreveport"
+name = "Shreveport — T.L. Amiss Water Treatment Plant Ozone & DBP Reduction Upgrades"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 36.5
+cost_million_high = 36.5
+target_year = 2025
+status = "operating"
+funding = "Shreveport municipal water revenue bonds & Louisiana DWSRF"
+source = "https://www.shreveportla.gov/"
+note = "$36.5M ozone disinfection and organic-carbon removal upgrade at the T.L. Amiss WTP targeting recurring Cross Lake TTHM spikes (which reached 140–157 ppb in 2025–2026 EPA SDWIS compliance quarters during operational/disinfectant disruptions)."
