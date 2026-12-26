@@ -1,0 +1,103 @@
+# Alaska Regional Water Blueprint (2026–2036): Priority #5 National L4 Action Plan
+#
+# Sequenced 10-year subarctic & Arctic capital, AFFF PFAS remediation, seismic
+# redundancy, and off-road village support roadmap tying Alaska's verified 5-city
+# tap checks, 3 structural seams, and 2 Goodhart-gated CortenForge models
+# (`models/ak_fairbanks_pfas` + `models/ak_anchorage_arctic`) directly to AK DEC,
+# DNR, RCA, ANTHC/IHS, and DoD/FAA remediation levers.
+
+[meta]
+title = "Alaska Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #5 national triage action plan: eliminating 58.3% UCMR 5 airport/military AFFF PFAS exposure (including Utqiagvik's 46.3 ppt PFOS & Anchorage's 11.2 ppt PFHxS), hardening Anchorage's single-source Eklutna supply, and pairing off-road Arctic modular hubs with freeze-proof Interior pipelines."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every thermal-hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (19/19 Goodhart Gate checks passing across 370,101 residents) and 2025/2026 EPA UCMR 5 / SDWIS / AK DEC disclosures. Alaska's $2.1B state 20-year EPA capital backlog ($1.36B drinking water + $775M clean water) excludes an additional $868M in separately tracked Alaska Native Village drinking-water needs and off-road rural sanitation gaps; unlike Lower-48 states, roadless Arctic villages cannot be connected by inter-community pipes and require federal/state O&M-backed modular spares and circuit-rider operator pools alongside DoD/FAA AFFF cost recovery."
+
+[[pillar]]
+id = "anchorage_eklutna_seismic_and_utqiagvik_arctic_hubs"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–4 · Anchorage Seismic Backup & Utqiagvik 46 ppt PFOS"
+title = "Harden Ship Creek Seismic Backup, Deploy Urban AMI & Launch Off-Road Arctic Modular UF/IX Hubs"
+tagline = "Protect 221k Anchorage residents from Eklutna outages & slash Utqiagvik's 46.3 ppt PFOS by >95%"
+sandbox_model = "ak_anchorage_arctic"
+cities = ["anchorage", "utqiagvik", "juneau"]
+bodies = ["ak_dec", "ak_rca", "local_utilities"]
+seams = ["ak_58pct_pfas_afff_urban_and_arctic_plumes", "ak_76_serious_violators_and_village_gap"]
+capex_label = "$160.6M certified dual-regime buildout ($607/person)"
+savings_label = "Saves $27.4M capex & $95.9M 20-yr NPV vs. custom baseline; sustains 87% Anchorage supply in M7.1 outage ($8.37/mo)"
+what_model_proves = "CortenForge (models/ak_anchorage_arctic, 9/9 checks) proves leaving Anchorage 94% reliant on Eklutna with unmetered 424 L/day waste while funding custom air-freighted Arctic repairs locks in $188.0M capex ($415M NPV) and fails seismic and Utqiagvik compliance. Hardening 25.1 MGD of Ship Creek/well backup, deploying 86% urban AMI smart metering (424 -> 314 L/day), installing 21.6-min heated IX/GAC polishing (cutting Anchorage PFOA 9.1 -> 0.67 ppt and Utqiagvik PFOS 46.3 -> 2.15 ppt nominal / 2.80 ppt in 60.2 ppt snowmelt surges), and pooling 95% standardized Arctic modular UF skids + barge spares passes 9/9 checks including 3x glacial-silt turbidity (0.13 NTU)."
+concrete_action = "AWWU pairs Ship Creek seismic hardening and Anchorage supplemental-well IX/GAC with universal residential AMI meters, while AK DEC, ANTHC, and North Slope/rural cooperatives standardize modular UF/IX treatment skids and seasonal barge spare-parts hubs starting with Utqiagvik BUECI."
+policy_lever = "AK DEC Village Safe Water + Federal BIL Emerging Contaminants / DoD-FAA AFFF recovery + RCA rate recovery for urban AMI."
+source = "https://www.awwu.biz/"
+
+[[pillar]]
+id = "fairbanks_subarctic_pfas_backbone"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–4 · Interior Permafrost-Safe PFAS Backbone"
+title = "Extend Freeze-Protected Municipal Trunks & Central Indoor GAC/IX Across Fairbanks & College Plumes"
+tagline = "Replace perpetual -40F household POET filter sheds with an insulated R-6 recirculating backbone"
+sandbox_model = "ak_fairbanks_pfas"
+cities = ["fairbanks", "college_fairbanks"]
+bodies = ["ak_dec", "ak_rca", "local_utilities"]
+seams = ["ak_58pct_pfas_afff_urban_and_arctic_plumes", "ak_189k_private_wells_and_424l_flat_rate_use"]
+capex_label = "$74.8M certified subarctic backbone + central GAC/IX ($711/person)"
+savings_label = "Saves $23.7M capex & $128.8M 20-yr NPV vs. perpetual POET; survives -55F Polar Vortex at 38.1F ($9.98/mo)"
+what_model_proves = "CortenForge (models/ak_fairbanks_pfas, 10/10 checks) proves naive Lower-48 pipe designs literally freeze solid (<32F) during unseen -55F Fairbanks Polar Vortex 3 AM minimum flows, while perpetual household POET carbon sheds + siloed dual plants waste $98.5M capex ($234M NPV). A commercial 12-in AWWA R-6 polyurethane-insulated trunk (0.61 MGD heated recirculation) paired with 13.2-min centralized indoor GAC/IX at Golden Heart slashes College/Fairbanks PFOA (6.4 -> 1.17 ppt) and PFHxS (10.5 -> 2.10 ppt) while surviving -55F cold snaps (38.1F return) and +35% Interior fuel shocks."
+concrete_action = "Replicate the 18-mile $41.4M Moose Creek/North Pole municipal extension model across remaining Fairbanks North Star Borough and College AFFF plumes using centralized indoor Golden Heart GAC/IX capacity backed by 50% federal AFCEC/DoD/FAA remediation funds."
+policy_lever = "Federal DoD/AFCEC & FAA AFFF remediation cost recovery + AK DEC Contaminated Sites orders + RCA Golden Heart/College tariff coordination."
+source = "https://dec.alaska.gov/spar/csp/pfas/"
+
+[[pillar]]
+id = "rural_circuit_riders_and_village_om_endowment"
+order = 3
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Cure 76 EPA Serious Violators & $868M Village Gap"
+title = "Pair Village Safe Water Capital Grants with Regional Circuit-Rider Operator & O&M Funding"
+tagline = "End Alaska's 18.6% EPA Serious Violator rate across 408 CWS by funding Arctic O&M, not just concrete"
+sandbox_model = "ak_anchorage_arctic"
+cities = ["utqiagvik", "juneau"]
+bodies = ["ak_dec", "local_utilities"]
+seams = ["ak_76_serious_violators_and_village_gap"]
+capex_label = "$868M separate Alaska Native Village DWINSA need + regional O&M pool"
+savings_label = "Cures 51 health-violating CWS & 76 Serious Violators without stranding small villages with unaffordable diesel O&M"
+what_model_proves = "Our Arctic modular hub model proves off-road villages fail compliance not for lack of initial pipes, but because one-off proprietary equipment and air-freighted emergency parts bankrupt small rural rate bases; pooling standardized UF/IX skids, seasonal barge spares, and certified regional circuit-rider operators cuts remote O&M by 45%."
+concrete_action = "Align AK DEC Village Safe Water, EPA Tribal/Alaska Native Village set-asides, and IHS/ANTHC capital grants with mandatory standardized equipment specs and multi-year regional circuit-rider operator & SCADA remote-monitoring contracts."
+policy_lever = "AK DEC Village Safe Water + Federal IHS/ANTHC & EPA Alaska Native Village Sanitation Program coordination."
+source = "https://dec.alaska.gov/water/technical-assistance-and-financing/"
+
+[[pillar]]
+id = "urban_smart_metering_and_freeze_bleed_reform"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–6 · Cut 424 L/Day Flat-Rate & Freeze-Bleed Waste"
+title = "Replace Unmetered Flat Residential Tariffs & Open Freeze-Bleed Lines in Anchorage & Juneau"
+tagline = "Move from 424 L/person/day (4.4x Denmark) toward cold-climate peer efficiency without pipe freeze risk"
+sandbox_model = "ak_anchorage_arctic"
+cities = ["anchorage", "juneau"]
+bodies = ["ak_rca", "ak_dec", "local_utilities"]
+seams = ["ak_189k_private_wells_and_424l_flat_rate_use"]
+capex_label = "Universal residential AMI + thermostatic frost-bleed valves"
+savings_label = "Cuts urban demand ~26%–30% (424 -> ~314 L/day), directly shrinking Eklutna seismic backup & pumping energy"
+what_model_proves = "Transitioning Anchorage and Juneau from flat-rate unmetered residential bills and manual winter tap-running to smart AMI meters plus thermostatic temperature-actuated freeze-protection valves cuts wasted winter demand ~30% — which in our Anchorage model is what enables Ship Creek + wells to cover 87.4% of essential demand during a 7-day Eklutna earthquake outage."
+concrete_action = "Municipality of Anchorage, City and Borough of Juneau, and RCA phase in universal residential AMI smart metering with automated leak alerts and low-income thermostatic frost-valve retrofits, plus annual public AWWA M36 water-loss audits."
+policy_lever = "RCA certificated tariff modernization + Municipal utility assembly rate ordinances + AK DEC DWSRF efficiency loans."
+source = "https://rca.alaska.gov/"
+
+[[pillar]]
+id = "private_wells_arsenic_and_zero_lead_finish"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Protect 189k Private-Well Alaskans & Clear Final 4 GRR Lines"
+title = "Mandate Point-of-Sale Arsenic & PFAS Well Testing Across Interior/Mat-Su & Clear Alaska's Last 4 GRR Lines"
+tagline = "Protect 25.6% of Alaskans on private wells & make Alaska the first U.S. state at 0 buried lead/GRR lines"
+sandbox_model = "ak_fairbanks_pfas"
+cities = ["fairbanks", "anchorage"]
+bodies = ["ak_dnr", "ak_dec"]
+seams = ["ak_189k_private_wells_and_424l_flat_rate_use"]
+capex_label = "Point-of-sale well testing + low-income NSF-58/53 rebates + 4 GRR lines"
+savings_label = "Closes compliance blind spot for 188,794 self-supplied Alaskans & completes 100% lead-free public service lines"
+what_model_proves = "Alaska already has the lowest buried lead-line count in the United States (0 lead + 4 GRR lines statewide, 0.0 ppb tap lead in Anchorage, Juneau, and Utqiagvik), yet 188,794 Alaskans (25.6%) drink from unregulated private wells in natural arsenic and AFFF PFAS zones."
+concrete_action = "DNR and DEC require arsenic, nitrate, and PFAS testing on all Fairbanks, Mat-Su, and Kenai private-well real-estate transfers with low-income NSF-58 RO/carbon filter vouchers, while DEC verifies removal of the final 4 projected GRR service lines statewide."
+policy_lever = "AK DNR well-log & real-estate disclosure rules + AK DEC public-health well testing vouchers."
+source = "https://dnr.alaska.gov/mlw/water/"

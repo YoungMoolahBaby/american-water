@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/ak_fairbanks_pfas` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-ak-fairbanks-pfas -- --write-toml`
+
+[meta]
+id = "ak_fairbanks_pfas"
+case_study = "fairbanks_moose_creek_pfas_extension"
+engine = "cortenforge 0.10.0 (models/ak_fairbanks_pfas)"
+title = "Fairbanks / Interior Subarctic PFAS Corridor: Heated Municipal Backbone vs. Private-Well POET"
+subtitle = "Co-optimizing polyurethane insulation (R-value), heated recirculation flow, AWWA trunk sizing, and centralized indoor GAC/IX polishing across 105,324 Fairbanks & College residents under -55F Polar Vortex holdouts."
+population = 105324
+baseline_capex_m = 98.50
+certified_capex_m = 74.84
+certified_npv_m = 105.32
+savings_label = "Saves $23.7M capex & $128.8M 20-yr NPV vs. perpetual POET + siloed plants while holding -55F return water >=35F & PFOA <= 1.17 ppt"
+assumptions_note = "Anchored to EPA UCMR 5 detections for Fairbanks Golden Heart (5.4 ppt PFOA / 8.8 ppt PFHxS, 78,324 pop, 10.2 MGD heated plant) and College Utilities (6.4 ppt PFOA / 10.5 ppt PFHxS, 27,000 pop), the $41.4M 18-mile Moose Creek/North Pole pipeline anchor, $0.22/kWh Fairbanks power, and 50% federal AFCEC/DoD/BIL AFFF remediation match."
+key_finding = "Maintaining 1,200 subarctic private-well POET filter sheds plus separate uncoordinated Fairbanks & College GAC plants locks in $98.5M capex and $234M 20-yr NPV with high winter filter failure risk — while naive Lower-48 pipe designs freeze solid during unseen -55F Fairbanks Polar Vortex cold snaps. CortenForge certifies a commercial 12-in AWWA R-6 insulated trunk (0.61 MGD heated recirc) paired with 13.2-min centralized indoor GAC/IX for $74.8M capex ($711/person) — passing 10/10 checks (including -55F freeze & +35% fuel shocks) and saving $23.7M capex & $128.8M 20-yr NPV."
+
+[[scenario]]
+id = "perpetual_poet_and_siloed"
+label = "Perpetual Private-Well POET + Siloed Fairbanks/College Plants"
+is_certified = false
+population = 105324
+capex_m = 98.50
+capex_per_person = 935.2
+npv_m = 234.08
+stressed_npv_m = 294.45
+key_metric_label = "Finished PFOA / PFHxS / Return Temp / Bill"
+key_metric_value = "1,200 POET sheds · chronic winter changeout failures · $234M NPV"
+passed = false
+checks_passed = 6
+checks_total = 10
+summary = "Relies on perpetual household carbon sheds, bottled water, and duplicate treatment plants across -40F Tanana Valley winters."
+
+[[scenario]]
+id = "naive_lower48_pipe"
+label = "Naive Lower-48 Capex Proxy (Caught by -55F Polar Vortex Holdout)"
+is_certified = false
+population = 105324
+capex_m = 67.37
+capex_per_person = 639.7
+npv_m = 95.23
+stressed_npv_m = 117.06
+key_metric_label = "Finished PFOA / PFHxS / Return Temp / Bill"
+key_metric_value = "R-3 foam · 0.6 MGD recirc · 34.1F nom (freezes at -55F)"
+passed = false
+checks_passed = 5
+checks_total = 10
+summary = "Under-insulates permafrost pipe and skimps on heated recirculation and EBCT; freezes during -55F Interior Polar Vortex."
+
+[[scenario]]
+id = "gated_subarctic_backbone"
+label = "Goodhart-Gated Subarctic Backbone (12-in AWWA R-6 + 13.2-min GAC/IX)"
+is_certified = true
+population = 105324
+capex_m = 74.84
+capex_per_person = 710.6
+npv_m = 105.32
+stressed_npv_m = 129.43
+key_metric_label = "Finished PFOA / PFHxS / Return Temp / Bill"
+key_metric_value = "1.17 ppt PFOA · 2.10 ppt PFHxS · 40.5F return · $9.98/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Pairs commercial 12-in R-6 insulated loop (0.61 MGD recirc) with 13.2-min central GAC/IX; passes 10/10 checks ($9.98/mo)."
+
+[[gate_check]]
+id = "nominal_pfoa"
+name = "Finished Interior PFOA (from 6.4 ppt)"
+is_holdout = false
+actual = 1.17
+threshold = 1.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Slashes Fairbanks (5.4 ppt) & College (6.4 ppt) PFOA well below EPA's 4.0 ppt 2029 MCL."
+
+[[gate_check]]
+id = "nominal_pfhxs"
+name = "Finished Interior PFHxS (from 10.5 ppt)"
+is_holdout = false
+actual = 2.10
+threshold = 2.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Eliminates College Utilities' 10.5 ppt PFHxS MCL exceedance and Fairbanks' 8.8 ppt detection."
+
+[[gate_check]]
+id = "winter_return_temp"
+name = "Nominal -25F Winter Loop Return-Water Temp"
+is_holdout = false
+actual = 40.51
+threshold = 38.00
+op = ">="
+unit = "F"
+passed = true
+note = "Maintains >=6F freeze-protection margin across the 18-mile buried permafrost pipeline."
+
+[[gate_check]]
+id = "trunk_velocity"
+name = "AWWA Insulated Trunk Peak Velocity"
+is_holdout = false
+actual = 3.86
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 hydraulic velocity ceiling including winter recirculation flow."
+
+[[gate_check]]
+id = "ghu_firm_capacity"
+name = "Golden Heart Hub Peak Demand vs. 10.2 MGD Design"
+is_holdout = false
+actual = 9.35
+threshold = 9.80
+op = "<="
+unit = "MGD"
+passed = true
+note = "Fits Moose Creek/plume extension inside Golden Heart's existing 10.2 MGD heated plant headroom."
+
+[[gate_check]]
+id = "interior_bill_cap"
+name = "Net Interior Monthly Household Bill Delta"
+is_holdout = false
+actual = 9.98
+threshold = 10.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "50% federal AFCEC/DoD/BIL AFFF remediation match protects 41,000 Fairbanks & College households."
+
+[[gate_check]]
+id = "holdout_polar_vortex_freeze"
+name = "Unseen -55F Polar Vortex 14-Day Return-Water Temp"
+is_holdout = true
+actual = 38.06
+threshold = 35.00
+op = ">="
+unit = "F"
+passed = true
+note = "Catches thin-insulation/low-recirc gaming: prevents catastrophic pipe freeze-up during extreme -55F Interior cold snaps."
+
+[[gate_check]]
+id = "holdout_afff_plume_spike"
+name = "Unseen +40% AFFF Plume Migration Spike PFOA"
+is_holdout = true
+actual = 1.64
+threshold = 2.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Centralized indoor GAC/IX keeps PFOA strictly below EPA's 4.0 ppt MCL even as Eielson/airport plumes migrate."
+
+[[gate_check]]
+id = "holdout_fuel_price_shock"
+name = "Unseen +35% Interior Heating/Power Shock 20-yr NPV"
+is_holdout = true
+actual = 106.69
+threshold = 234.08
+op = "<="
+unit = "$M"
+passed = true
+note = "Even if Fairbanks power/heating fuel spikes +35%, the insulated backbone beats perpetual household POET ($234M NPV)."
+
+[[gate_check]]
+id = "holdout_permafrost_capex_shock"
+name = "Unseen +20% Permafrost Capex / +30% O&M vs. POET Baseline"
+is_holdout = true
+actual = 128.25
+threshold = 234.08
+op = "<="
+unit = "$M"
+passed = true
+note = "Beats perpetual private-well POET + siloed dual-plant retrofits even under severe Arctic construction inflation."
+

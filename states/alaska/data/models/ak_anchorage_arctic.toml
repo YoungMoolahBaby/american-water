@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/ak_anchorage_arctic` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-ak-anchorage-arctic -- --write-toml`
+
+[meta]
+id = "ak_anchorage_arctic"
+case_study = "anchorage_eklutna_redundancy_and_arctic_hubs"
+engine = "cortenforge 0.10.0 (models/ak_anchorage_arctic)"
+title = "Anchorage Seismic/PFAS Redundancy & Off-Road Arctic Modular Hubs (Utqiagvik / Juneau)"
+subtitle = "Co-optimizing Ship Creek seismic backup, urban AMI smart metering (424 -> <330 L/d), heated IX/GAC polishing (slashing Utqiagvik's 46.3 ppt PFOS >95%), and pooled Arctic barge spares/circuit-rider hubs across 264,777 residents."
+population = 264777
+baseline_capex_m = 188.00
+certified_capex_m = 160.63
+certified_npv_m = 318.96
+savings_label = "Saves $27.4M capex & $95.9M 20-yr NPV vs. unhardened custom-village baseline while sustaining >=85% Anchorage supply in M7.1 Eklutna outage & cutting Utqiagvik PFOS 46.3 -> 2.15 ppt"
+assumptions_note = "Anchored to Anchorage AWWU (221,351 pop; ~94% Eklutna single-source share; 9.1 ppt PFOA / 11.2 ppt PFHxS), Juneau (38,526 pop), Utqiagvik BUECI (4,900 pop; 46.3 ppt PFOS / 18.5 ppt PFHxS; Oct 2024 SWTR violation), USGS 424 L/d residential flat-rate use, and 32% federal BIL/AFFF/Village Safe Water grant match."
+key_finding = "Leaving Anchorage 94% dependent on Eklutna with unmetered 424 L/day waste while running custom air-freighted Arctic village repairs locks in $188.0M capex ($415M 20-yr NPV) and fails seismic and Utqiagvik PFOS compliance. CortenForge certifies 25.1 MGD of hardened Ship Creek/well backup, 86% urban AMI smart metering (314 L/day), 21.6-min heated IX/GAC polishing (slashing Utqiagvik 46.3 -> 2.15 ppt PFOS & Anchorage 9.1 -> 0.67 ppt PFOA), and 95% standardized Arctic modular UF/spares pooling for $160.6M capex ($607/person) — passing 9/9 checks and saving $27.4M capex & $95.9M 20-yr NPV."
+
+[[scenario]]
+id = "unhardened_custom_baseline"
+label = "Unhardened Eklutna Single-Source + Custom Off-Road Arctic Repairs"
+is_certified = false
+population = 264777
+capex_m = 188.00
+capex_per_person = 710.0
+npv_m = 414.88
+stressed_npv_m = 541.29
+key_metric_label = "ANC PFOA / UTQ PFOS / Home Use / Bill"
+key_metric_value = "94% Eklutna risk · 46.3 ppt Utqiagvik PFOS · 424 L/d · $415M NPV"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Leaves Anchorage vulnerable to an Eklutna seismic outage, burns flat-rate freeze-bleed waste, and pays custom air-freight O&M in Arctic villages."
+
+[[scenario]]
+id = "naive_urban_proxy"
+label = "Naive Urban Capex Proxy (Caught by Seismic & Utqiagvik Snowmelt Holdouts)"
+is_certified = false
+population = 264777
+capex_m = 56.07
+capex_per_person = 211.8
+npv_m = 213.84
+stressed_npv_m = 283.08
+key_metric_label = "ANC PFOA / UTQ PFOS / Home Use / Bill"
+key_metric_value = "10.0 MGD backup · 0% AMI · 13.9 ppt Utqiagvik PFOS (fails seismic/silt)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Skips Ship Creek seismic hardening, AMI metering, and Arctic modular pooling; fails Eklutna outage, glacial silt, and 60 ppt snowmelt holdouts."
+
+[[scenario]]
+id = "gated_anchorage_arctic_hub"
+label = "Goodhart-Gated Dual-Regime Plan (25 MGD Ship Creek + 86% AMI + 21.6-min IX/GAC + Arctic Pool)"
+is_certified = true
+population = 264777
+capex_m = 160.63
+capex_per_person = 606.7
+npv_m = 318.96
+stressed_npv_m = 414.54
+key_metric_label = "ANC PFOA / UTQ PFOS / Home Use / Bill"
+key_metric_value = "0.67 ppt ANC PFOA · 2.15 ppt UTQ PFOS · 314 L/d · $8.37/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Hardens 25.1 MGD Ship Creek backup + 86% AMI metering + 21.6-min IX/GAC + pooled Arctic modular hubs; passes 9/9 checks ($8.37/mo)."
+
+[[gate_check]]
+id = "anchorage_pfoa"
+name = "Anchorage Well Finished PFOA (from 9.1 ppt)"
+is_holdout = false
+actual = 0.67
+threshold = 1.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Slashes Anchorage's 9.1 ppt PFOA & 11.2 ppt PFHxS detections cleanly below EPA's 4.0/10.0 ppt 2029 MCLs."
+
+[[gate_check]]
+id = "utqiagvik_pfos"
+name = "Utqiagvik Finished PFOS (from 46.3 ppt)"
+is_holdout = false
+actual = 2.15
+threshold = 2.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Slashes Alaska's worst PFAS hotspot (46.3 ppt PFOS, 11.6x EPA MCL) >95% below EPA's 4.0 ppt limit."
+
+[[gate_check]]
+id = "urban_ami_demand"
+name = "Post-AMI Residential Water Use (from 424 L/d)"
+is_holdout = false
+actual = 314.19
+threshold = 330.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Universal smart metering & frost-protected leak valves cut unmetered flat-rate & freeze-bleed waste."
+
+[[gate_check]]
+id = "arctic_modular_pool"
+name = "Off-Road Arctic Modular & Circuit-Rider Coverage"
+is_holdout = false
+actual = 94.89
+threshold = 90.00
+op = ">="
+unit = "%"
+passed = true
+note = "Standardized UF/IX skids, pooled barge spares & shared certified operators cure Utqiagvik/village SWTR failures."
+
+[[gate_check]]
+id = "corridor_bill_cap"
+name = "Net Monthly Household Bill Delta (32% Federal Match)"
+is_holdout = false
+actual = 8.37
+threshold = 11.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Federal BIL/AFFF/Village Safe Water grants + pooled Arctic logistics keep bills affordable across 105,000 households."
+
+[[gate_check]]
+id = "holdout_eklutna_seismic_outage"
+name = "Unseen M7.1 Earthquake / 7-Day Eklutna Outage Coverage"
+is_holdout = true
+actual = 87.37
+threshold = 85.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ship Creek hardening + AMI demand reduction sustain >=85% essential winter supply when Eklutna is offline."
+
+[[gate_check]]
+id = "holdout_utqiagvik_snowmelt_pfos"
+name = "Unseen +30% Utqiagvik Snowmelt PFOS Surge (60.2 ppt Raw)"
+is_holdout = true
+actual = 2.80
+threshold = 3.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed IX/GAC gaming: keeps Arctic tap PFOS strictly under EPA's 4.0 ppt MCL during spring thaw plumes."
+
+[[gate_check]]
+id = "holdout_glacial_silt_turbidity"
+name = "Unseen 3x Glacial-Silt / Lagoon Turbidity Shock"
+is_holdout = true
+actual = 0.13
+threshold = 0.16
+op = "<="
+unit = "NTU"
+passed = true
+note = "Modular UF membranes prevent repeat Oct 2024 SWTR filtration violations during glacial-silt runoff."
+
+[[gate_check]]
+id = "holdout_arctic_freight_shock"
+name = "Unseen +25% Arctic Freight / +35% Diesel Shock vs. Custom Baseline"
+is_holdout = true
+actual = 414.54
+threshold = 414.88
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +25% Arctic freight & +35% diesel inflation, pooled modular hubs beat custom one-off village O&M ($415M NPV)."
+
