@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_pfas_aop_hub, MetroRedundancyLslrSpec, PfasAopHubSpec,
+use crate::archetypes::{CorridorSpec, 
+    MetroRedundancyLslrSpec, PfasAopHubSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let lewis_clark = MetroRedundancyLslrSpec {
         state_id: "south_dakota",
         model_id: "sd_lewis_clark_tri_state",
@@ -96,8 +96,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_sec_label: "Unseen +40% Street-Work Lead Disturbance Spike (8.4 ppb Raw)",
     };
 
-    Ok(vec![
-        run_metro_redundancy_lslr(&lewis_clark)?,
-        run_pfas_aop_hub(&west_river)?,
-    ])
+    vec![
+        CorridorSpec::MetroRedundancyLslr(Box::new(lewis_clark)),
+        CorridorSpec::PfasAopHub(Box::new(west_river)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

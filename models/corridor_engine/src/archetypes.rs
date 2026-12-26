@@ -8,7 +8,52 @@
 
 use cortenforge::sim::codesign::{InfeasibleDesign, OptError, ScalarObjective};
 
+use crate::coupled::{
+    run_maui_wildfire_cesspool, run_oahu_basal_lens, run_prasa_coupled_nrw_grid,
+    run_tribal_sw_haul_pipeline,
+};
 use crate::{pv_factor, run_adam, sq_pen, CorridorOutput, GateCheck, ScenarioRow};
+
+/// Unified specification enum covering all 72 engine & coupled non-Minnesota corridors.
+#[derive(Debug, Clone)]
+pub enum CorridorSpec {
+    PfasAopHub(Box<PfasAopHubSpec>),
+    MetroRedundancyLslr(Box<MetroRedundancyLslrSpec>),
+    AridReuseBrackish(Box<AridReuseBrackishSpec>),
+    RuralConsolidation(Box<RuralConsolidationSpec>),
+    PrasaCoupled,
+    OahuBasalLens,
+    MauiWildfireCesspool,
+    TribalSwHaulPipeline,
+}
+
+impl CorridorSpec {
+    pub fn model_id(&self) -> &'static str {
+        match self {
+            CorridorSpec::PfasAopHub(s) => s.model_id,
+            CorridorSpec::MetroRedundancyLslr(s) => s.model_id,
+            CorridorSpec::AridReuseBrackish(s) => s.model_id,
+            CorridorSpec::RuralConsolidation(s) => s.model_id,
+            CorridorSpec::PrasaCoupled => "pr_prasa_nrw_pfas_grid",
+            CorridorSpec::OahuBasalLens => "hi_oahu_red_hill_recovery",
+            CorridorSpec::MauiWildfireCesspool => "hi_neighbor_islands_wildfire_cesspool",
+            CorridorSpec::TribalSwHaulPipeline => "tribal_sw_navajo_hopi_pipelines",
+        }
+    }
+
+    pub fn run(&self) -> Result<CorridorOutput, OptError> {
+        match self {
+            CorridorSpec::PfasAopHub(s) => run_pfas_aop_hub(s),
+            CorridorSpec::MetroRedundancyLslr(s) => run_metro_redundancy_lslr(s),
+            CorridorSpec::AridReuseBrackish(s) => run_arid_reuse_brackish(s),
+            CorridorSpec::RuralConsolidation(s) => run_rural_consolidation(s),
+            CorridorSpec::PrasaCoupled => run_prasa_coupled_nrw_grid(),
+            CorridorSpec::OahuBasalLens => run_oahu_basal_lens(),
+            CorridorSpec::MauiWildfireCesspool => run_maui_wildfire_cesspool(),
+            CorridorSpec::TribalSwHaulPipeline => run_tribal_sw_haul_pipeline(),
+        }
+    }
+}
 
 // ============================================================================
 // Archetype 1: PfasAopHub (PFAS GAC+IX + UV-AOP / secondary + Blending Loop)
@@ -62,27 +107,27 @@ pub struct PfasAopHubSpec {
 }
 
 #[derive(Debug, Clone, Copy)]
-struct PfasAopDesign {
-    gac_ebct_min: f64,
-    aop_uv_dose_mj: f64,
-    trunk_diam_in: f64,
-    cure_lvl: f64,
+pub(crate) struct PfasAopDesign {
+    pub(crate) gac_ebct_min: f64,
+    pub(crate) aop_uv_dose_mj: f64,
+    pub(crate) trunk_diam_in: f64,
+    pub(crate) cure_lvl: f64,
 }
 
 #[derive(Debug, Clone, Copy)]
-struct PfasAopEval {
-    primary_pfas_ppt: f64,
-    secondary_val: f64,
-    cure_pct: f64,
-    trunk_velocity_fps: f64,
-    capex_m: f64,
-    npv_m: f64,
-    stressed_npv_m: f64,
-    monthly_bill_usd: f64,
+pub(crate) struct PfasAopEval {
+    pub(crate) primary_pfas_ppt: f64,
+    pub(crate) secondary_val: f64,
+    pub(crate) cure_pct: f64,
+    pub(crate) trunk_velocity_fps: f64,
+    pub(crate) capex_m: f64,
+    pub(crate) npv_m: f64,
+    pub(crate) stressed_npv_m: f64,
+    pub(crate) monthly_bill_usd: f64,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum SecondaryProcess {
+pub(crate) enum SecondaryProcess {
     UvAop,
     IonExchangeNitrate,
     AdsorptiveArsenic,
@@ -91,7 +136,7 @@ enum SecondaryProcess {
     OxidationGreensandMn,
 }
 
-fn infer_secondary_process(name: &str) -> SecondaryProcess {
+pub(crate) fn infer_secondary_process(name: &str) -> SecondaryProcess {
     let lower = name.to_lowercase();
     if lower.contains("lead") {
         SecondaryProcess::BlockLslrOcct
@@ -291,7 +336,7 @@ impl ScalarObjective for PfasAopObj {
     }
 }
 
-fn audit_pfas_aop(s: &PfasAopHubSpec, d: PfasAopDesign) -> (PfasAopEval, Vec<GateCheck>) {
+pub(crate) fn audit_pfas_aop(s: &PfasAopHubSpec, d: PfasAopDesign) -> (PfasAopEval, Vec<GateCheck>) {
     let nom = eval_pfas_aop(s, d, 1.0, 1.0, 1.0, 1.0, 1.0);
     let pfas_surge = eval_pfas_aop(s, d, 1.50, 1.0, 1.0, 1.0, 1.0);
     let sec_surge = eval_pfas_aop(s, d, 1.0, 1.40, 1.0, 1.0, 1.0);
@@ -657,6 +702,18 @@ pub fn run_pfas_aop_hub(s: &PfasAopHubSpec) -> Result<CorridorOutput, OptError> 
         min_capex_savings_m: s.min_capex_savings_m,
         min_npv_savings_m: s.min_npv_savings_m,
         baseline_npv_m,
+        certified_params: [
+            g_d.gac_ebct_min,
+            g_d.aop_uv_dose_mj,
+            g_d.trunk_diam_in,
+            g_d.cure_lvl * 100.0,
+        ],
+        naive_params: [
+            n_d.gac_ebct_min,
+            n_d.aop_uv_dose_mj,
+            n_d.trunk_diam_in,
+            n_d.cure_lvl * 100.0,
+        ],
     })
 }
 
@@ -710,27 +767,27 @@ pub struct AridReuseBrackishSpec {
 }
 
 #[derive(Debug, Clone, Copy)]
-struct AridReuseDesign {
-    reuse_asr_mgd: f64,
-    polish_ebct_min: f64,
-    trunk_diam_in: f64,
-    xeri_meter_lvl: f64,
+pub(crate) struct AridReuseDesign {
+    pub(crate) reuse_asr_mgd: f64,
+    pub(crate) polish_ebct_min: f64,
+    pub(crate) trunk_diam_in: f64,
+    pub(crate) xeri_meter_lvl: f64,
 }
 
 #[derive(Debug, Clone, Copy)]
-struct AridReuseEval {
-    finished_contam: f64,
-    post_home_use_lpd: f64,
-    supply_cov_pct: f64,
-    trunk_velocity_fps: f64,
-    capex_m: f64,
-    npv_m: f64,
-    stressed_npv_m: f64,
-    monthly_bill_usd: f64,
+pub(crate) struct AridReuseEval {
+    pub(crate) finished_contam: f64,
+    pub(crate) post_home_use_lpd: f64,
+    pub(crate) supply_cov_pct: f64,
+    pub(crate) trunk_velocity_fps: f64,
+    pub(crate) capex_m: f64,
+    pub(crate) npv_m: f64,
+    pub(crate) stressed_npv_m: f64,
+    pub(crate) monthly_bill_usd: f64,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum PolishProcess {
+pub(crate) enum PolishProcess {
     GacRoPfas,
     BrackishRoSalinity,
     AdsorptiveArsenic,
@@ -738,7 +795,7 @@ enum PolishProcess {
     PresedGacTurbidity,
 }
 
-fn infer_polish_process(name: &str) -> PolishProcess {
+pub(crate) fn infer_polish_process(name: &str) -> PolishProcess {
     let lower = name.to_lowercase();
     if lower.contains("lead") {
         PolishProcess::BlockLslrOcct
@@ -921,7 +978,7 @@ impl ScalarObjective for AridReuseObj {
     }
 }
 
-fn audit_arid_reuse(
+pub(crate) fn audit_arid_reuse(
     s: &AridReuseBrackishSpec,
     d: AridReuseDesign,
 ) -> (AridReuseEval, Vec<GateCheck>) {
@@ -1259,6 +1316,18 @@ pub fn run_arid_reuse_brackish(s: &AridReuseBrackishSpec) -> Result<CorridorOutp
         min_capex_savings_m: s.min_capex_savings_m,
         min_npv_savings_m: s.min_npv_savings_m,
         baseline_npv_m,
+        certified_params: [
+            g_d.reuse_asr_mgd,
+            g_d.polish_ebct_min,
+            g_d.trunk_diam_in,
+            g_d.xeri_meter_lvl * 100.0,
+        ],
+        naive_params: [
+            n_d.reuse_asr_mgd,
+            n_d.polish_ebct_min,
+            n_d.trunk_diam_in,
+            n_d.xeri_meter_lvl * 100.0,
+        ],
     })
 }
 
@@ -1313,23 +1382,23 @@ pub struct RuralConsolidationSpec {
 }
 
 #[derive(Debug, Clone, Copy)]
-struct RuralConsolDesign {
-    treat_ebct_min: f64,
-    storage_hr: f64,
-    trunk_diam_in: f64,
-    circuit_cure_lvl: f64,
+pub(crate) struct RuralConsolDesign {
+    pub(crate) treat_ebct_min: f64,
+    pub(crate) storage_hr: f64,
+    pub(crate) trunk_diam_in: f64,
+    pub(crate) circuit_cure_lvl: f64,
 }
 
 #[derive(Debug, Clone, Copy)]
-struct RuralConsolEval {
-    finished_contam: f64,
-    effective_storage_hr: f64,
-    cure_pct: f64,
-    trunk_velocity_fps: f64,
-    capex_m: f64,
-    npv_m: f64,
-    stressed_npv_m: f64,
-    monthly_bill_usd: f64,
+pub(crate) struct RuralConsolEval {
+    pub(crate) finished_contam: f64,
+    pub(crate) effective_storage_hr: f64,
+    pub(crate) cure_pct: f64,
+    pub(crate) trunk_velocity_fps: f64,
+    pub(crate) capex_m: f64,
+    pub(crate) npv_m: f64,
+    pub(crate) stressed_npv_m: f64,
+    pub(crate) monthly_bill_usd: f64,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1445,7 +1514,7 @@ impl ScalarObjective for RuralConsolObj {
     }
 }
 
-fn audit_rural_consol(
+pub(crate) fn audit_rural_consol(
     s: &RuralConsolidationSpec,
     d: RuralConsolDesign,
 ) -> (RuralConsolEval, Vec<GateCheck>) {
@@ -1769,6 +1838,18 @@ pub fn run_rural_consolidation(s: &RuralConsolidationSpec) -> Result<CorridorOut
         min_capex_savings_m: s.min_capex_savings_m,
         min_npv_savings_m: s.min_npv_savings_m,
         baseline_npv_m,
+        certified_params: [
+            g_d.treat_ebct_min,
+            g_d.storage_hr,
+            g_d.trunk_diam_in,
+            g_d.circuit_cure_lvl * 100.0,
+        ],
+        naive_params: [
+            n_d.treat_ebct_min,
+            n_d.storage_hr,
+            n_d.trunk_diam_in,
+            n_d.circuit_cure_lvl * 100.0,
+        ],
     })
 }
 
@@ -1818,23 +1899,23 @@ pub struct MetroRedundancyLslrSpec {
 }
 
 #[derive(Debug, Clone, Copy)]
-struct MetroLslrDesign {
-    backup_transfer_mgd: f64,
-    trunk_diam_in: f64,
-    lslr_years: f64,
-    occt_leak_lvl: f64,
+pub(crate) struct MetroLslrDesign {
+    pub(crate) backup_transfer_mgd: f64,
+    pub(crate) trunk_diam_in: f64,
+    pub(crate) lslr_years: f64,
+    pub(crate) occt_leak_lvl: f64,
 }
 
 #[derive(Debug, Clone, Copy)]
-struct MetroLslrEval {
-    post_lead_ppb: f64,
-    outage_cov_pct: f64,
-    occt_cure_pct: f64,
-    trunk_velocity_fps: f64,
-    capex_m: f64,
-    npv_m: f64,
-    stressed_npv_m: f64,
-    monthly_bill_usd: f64,
+pub(crate) struct MetroLslrEval {
+    pub(crate) post_lead_ppb: f64,
+    pub(crate) outage_cov_pct: f64,
+    pub(crate) occt_cure_pct: f64,
+    pub(crate) trunk_velocity_fps: f64,
+    pub(crate) capex_m: f64,
+    pub(crate) npv_m: f64,
+    pub(crate) stressed_npv_m: f64,
+    pub(crate) monthly_bill_usd: f64,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1960,7 +2041,7 @@ impl ScalarObjective for MetroLslrObj {
     }
 }
 
-fn audit_metro_lslr(
+pub(crate) fn audit_metro_lslr(
     s: &MetroRedundancyLslrSpec,
     d: MetroLslrDesign,
 ) -> (MetroLslrEval, Vec<GateCheck>) {
@@ -2275,6 +2356,18 @@ pub fn run_metro_redundancy_lslr(
         min_capex_savings_m: s.min_capex_savings_m,
         min_npv_savings_m: s.min_npv_savings_m,
         baseline_npv_m,
+        certified_params: [
+            g_d.backup_transfer_mgd,
+            g_d.trunk_diam_in,
+            g_d.lslr_years,
+            g_d.occt_leak_lvl * 100.0,
+        ],
+        naive_params: [
+            n_d.backup_transfer_mgd,
+            n_d.trunk_diam_in,
+            n_d.lslr_years,
+            n_d.occt_leak_lvl * 100.0,
+        ],
     })
 }
 

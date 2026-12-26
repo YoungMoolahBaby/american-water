@@ -101,6 +101,7 @@
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">10</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">3 seams</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="blueprint">Blueprint <span class="tab-count mono">10-yr</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="sandbox">Live Sandbox <span class="tab-count mono">WASM</span></button>
       </div>
     </nav>
   </header>
@@ -393,7 +394,7 @@
 <div class="seam-foot"><div class="tag-list"><span class="muted small">Cities:</span><a class="jump-chip" href="#tap/washington_dc" data-jump-city="washington_dc">Washington, D.C. (DC Water)</a><a class="jump-chip" href="#tap/joint_base_anacostia_bolling" data-jump-city="joint_base_anacostia_bolling">Joint Base Anacostia–Bolling</a><a class="jump-chip" href="#tap/washington_navy_yard" data-jump-city="washington_navy_yard">Washington Navy Yard (NSF)</a></div><a class="src-link" href="https://www.nab.usace.army.mil/Missions/Washington-Aqueduct/" target="_blank" rel="noopener noreferrer">nab.usace.army.mil &#8599;</a></div></article>
 </div>
 <div class="card" id="model-dc_potomac_lead_free_grid" data-state-model="dc_potomac_lead_free_grid">
-<div class="card-head"><div><h3 class="card-title">CortenForge L4 Model: National Capital Potomac Backup &amp; Lead Free DC Grid (DC Water, JBAB &amp; Navy Yard)</h3><p class="card-desc">Co-optimizing USACE Washington Aqueduct off-stream Potomac backup, Lead Free DC block LSLR (18,978 lead/GRR lines), and Navy Yard 85 ppb TTHM / JBAB consecutive-system cures across 669,534 residents.</p></div><span class="pill pill-pass mono">Goodhart Gate 9/9 (4 holdouts)</span></div>
+<div class="card-head"><div><h3 class="card-title">CortenForge L4 Model: National Capital Potomac Backup &amp; Lead Free DC Grid (DC Water, JBAB &amp; Navy Yard)</h3><p class="card-desc">Co-optimizing USACE Washington Aqueduct off-stream Potomac backup, Lead Free DC block LSLR (18,978 lead/GRR lines), and Navy Yard 85 ppb TTHM / JBAB consecutive-system cures across 669,534 residents.</p></div><div class="jur-pills"><a class="jump-chip" href="#sandbox/dc_potomac_lead_free_grid" data-jump-sandbox="dc_potomac_lead_free_grid">Try Live in WASM &rarr;</a><span class="pill pill-pass mono">Goodhart Gate 9/9 (4 holdouts)</span></div></div>
 <div class="callout-bar" style="margin-bottom:0.85rem"><div><strong>Key Finding:</strong> Ratepayer-Only Lead Free DC ($1.5B-$1.8B) &amp; Single-River Potomac Vulnerability locks in $1650.0M capex ($2166M 20-yr NPV) — while low-capex proxies drop to 66% drought-outage coverage and spike to 3.6 ppb tap lead during excavation. CortenForge certifies 61 MGD regional backup transfer via a 60-in AWWA trunk, 9.4-yr pooled block LSLR (6.5 -&gt; 1.25 ppb), and 100% OCCT/leak remediation for $1459.8M capex ($2180/person) — passing 9/9 checks at $14.96/mo and saving $190.2M capex &amp; $460.7M 20-yr NPV.</div><span class="pill pill-pass mono">Saves $190.2M capex &amp; $460.7M 20-yr NPV vs. piecemeal urban patches while cutting lead 6.5 -&gt; 1.25 ppb &amp; holding 100%+ drought-outage backup ($14.96/mo)</span></div>
 <p class="small muted" style="margin:0 0 0.75rem"><strong>Engine:</strong> <code>cortenforge 0.10.0 (models/corridor_engine/dc_potomac_lead_free_grid)</code> · <strong>Anchors vs. assumptions:</strong> Anchored to DC Water (632k; Lead Free DC $1.5B-$1.8B; 18,978 lead/GRR lines = 27.4/1k; $8,073/p #1 U.S. backlog), Joint Base Anacostia-Bolling (20k; 2 SDWIS vios), Washington Navy Yard (17k; 85 ppb TTHM; 3 SDWIS vios), and 45% federal BIL/USACE/DOD share.</p>
 <figure class="svg-chart-wrap"><figcaption class="small muted" style="margin-bottom:0.35rem"><strong>Chart:</strong> Capex (solid bar) and 20-year NPV (lighter bar) across scenarios for National Capital Potomac Backup &amp; Lead Free DC Grid (DC Water, JBAB &amp; Navy Yard). Green = Goodhart Gate PASS; red = FAIL (naive proxy or uncertified path).</figcaption><svg viewBox="0 0 740 196" class="data-svg" role="img" aria-label="National Capital Potomac Backup &amp; Lead Free DC Grid (DC Water, JBAB &amp; Navy Yard)">
@@ -780,24 +781,74 @@
 <div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">$1,459.8M certified National Capital Lead-Free &amp; Potomac grid ($2,180/person)</span> · Saves $190.2M capex &amp; $460.7M 20-yr NPV vs. ratepayer-only patchwork; sustains 100%+ Potomac spill backup ($14.96/mo)</div>
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> CortenForge (models/corridor_engine/dc_potomac_lead_free_grid, 9/9 checks) proves financing Lead Free DC ($1.5B–$1.8B) strictly on local water bills while relying on a single run-of-river Potomac intake locks in $1,650.0M capex ($2,166M NPV) — while slow proxies drop to 66% coverage during Potomac spill/drought shutdowns and stretch LSLR past 2037. Certifying 61 MGD off-stream/regional backup transfer via a 60-in AWWA trunk, 9.4-yr block LSLR (6.5 -&gt; 1.25 ppb), and 100% Navy Yard/JBAB consecutive-system remediation passes 9/9 checks at $14.96/mo.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> DC Water, USACE Washington Aqueduct, DOEE, and EPA Region 3 pair 52% federal BIL LSLR/USACE/DOD appropriations to accelerate block-by-block no-cost private-side lead removal and build off-stream Potomac intake redundancy. <span class="muted">(Lever: Federal BIL LSLR Capital Grants + USACE Washington Aqueduct Off-Stream Storage + EPA Region 3 Enforcement.)</span></div>
-<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (dc_potomac_lead_free_grid) &rarr;</a><a class="jump-chip" href="#tap/washington_dc" data-jump-city="washington_dc">Washington, D.C. (DC Water)</a><a class="jump-chip" href="#tap/joint_base_anacostia_bolling" data-jump-city="joint_base_anacostia_bolling">Joint Base Anacostia–Bolling</a><a class="jump-chip" href="#tap/washington_navy_yard" data-jump-city="washington_navy_yard">Washington Navy Yard (NSF)</a><span class="hazard-tag">dc_8073_per_capita_backlog_and_18978_lead_lines</span><span class="hazard-tag">dc_military_consecutive_system_violations</span></div><a class="src-link" href="https://www.dcwater.com/lead" target="_blank" rel="noopener noreferrer">dcwater.com &#8599;</a></div></article>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/dc_potomac_lead_free_grid" data-jump-sandbox="dc_potomac_lead_free_grid">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/washington_dc" data-jump-city="washington_dc">Washington, D.C. (DC Water)</a><a class="jump-chip" href="#tap/joint_base_anacostia_bolling" data-jump-city="joint_base_anacostia_bolling">Joint Base Anacostia–Bolling</a><a class="jump-chip" href="#tap/washington_navy_yard" data-jump-city="washington_navy_yard">Washington Navy Yard (NSF)</a><span class="hazard-tag">dc_8073_per_capita_backlog_and_18978_lead_lines</span><span class="hazard-tag">dc_military_consecutive_system_violations</span></div><a class="src-link" href="https://www.dcwater.com/lead" target="_blank" rel="noopener noreferrer">dcwater.com &#8599;</a></div></article>
 <article class="card seam-card" data-blueprint-pillar="cure_military_consecutive_system_dbp_violations"><div class="seam-top"><span class="seam-num mono">02</span><div><h3 class="seam-title">Mandate DOD Booster Re-Aeration, Tank Mixing &amp; Direct EPA Region 3 Base Audits</h3><div class="small muted">Years 1–3 · End Navy Yard (85 ppb TTHM / 3 Vios) &amp; JBAB (2 Vios) Compliance Failures · Eliminate all 5 SDWIS health violations at Washington Navy Yard &amp; Joint Base Anacostia-Bolling</div></div></div>
 <div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">DOD-funded tank mixing, GAC/aeration DBP strippers &amp; automated disinfectant monitoring</span> · Eliminates D.C.&#39;s sole CWS health-violator &amp; EPA Serious Violator status on federal installations</div>
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> DC Water itself holds zero recent SDWA health violations and non-detect PFAS, proving D.C.&#39;s 25% CWS violation rate stems from stagnant federal consecutive systems (Washington Navy Yard 85 ppb TTHM, 3 SDWIS violations; JBAB 2 violations).</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> EPA Region 3 and DOD enforce binding compliance schedules for automated tank turnover, residual boosting, and TTHM removal at Navy Yard and JBAB — or transfer base distribution operations to DC Water. <span class="muted">(Lever: EPA Region 3 SDWA Federal Facility Compliance Agreements + DOD Utility Privatization / DC Water Interconnects.)</span></div>
-<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (dc_potomac_lead_free_grid) &rarr;</a><a class="jump-chip" href="#tap/washington_navy_yard" data-jump-city="washington_navy_yard">Washington Navy Yard (NSF)</a><a class="jump-chip" href="#tap/joint_base_anacostia_bolling" data-jump-city="joint_base_anacostia_bolling">Joint Base Anacostia–Bolling</a><span class="hazard-tag">dc_military_consecutive_system_violations</span></div><a class="src-link" href="https://www.epa.gov/dc" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div></article>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/dc_potomac_lead_free_grid" data-jump-sandbox="dc_potomac_lead_free_grid">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/washington_navy_yard" data-jump-city="washington_navy_yard">Washington Navy Yard (NSF)</a><a class="jump-chip" href="#tap/joint_base_anacostia_bolling" data-jump-city="joint_base_anacostia_bolling">Joint Base Anacostia–Bolling</a><span class="hazard-tag">dc_military_consecutive_system_violations</span></div><a class="src-link" href="https://www.epa.gov/dc" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div></article>
 <article class="card seam-card" data-blueprint-pillar="close_8073_per_capita_federal_capital_gap"><div class="seam-top"><span class="seam-num mono">03</span><div><h3 class="seam-title">Establish Permanent Federal Capital Water-Infrastructure Match &amp; Clean Rivers CSO Finish</h3><div class="small muted">Years 2–8 · Bridge #1 U.S. Per-Capita Backlog ($8,073/Person) &amp; 100% Impaired Waterways · Replace expiring FY26 IIJA allotments &amp; finish Anacostia/Potomac Clean Rivers tunnel reductions</div></div></div>
 <div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">Permanent federal capital-city SRF/Clean Rivers match + AWWA M36 water-loss transparency</span> · Shields D.C. households from $5.6B 20-yr EPA backlog while restoring impaired Anacostia/Potomac segments</div>
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> D.C. carries $5.6B in EPA-documented 20-year water and CSO needs ($8,073/person — #1 highest per capita in the U.S.) and 100% impaired assessed urban waterways, while hosting tax-exempt federal facilities and monuments.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Pair permanent federal Clean Rivers / Lead Free DC appropriations with regional WSSC/Fairfax Potomac drought sharing and validated annual AWWA M36 water-loss reporting. <span class="muted">(Lever: Federal D.C. Clean Rivers &amp; Lead Free DC Appropriations + ICPRB Interstate Potomac Drought Sharing.)</span></div>
-<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (dc_potomac_lead_free_grid) &rarr;</a><a class="jump-chip" href="#tap/washington_dc" data-jump-city="washington_dc">Washington, D.C. (DC Water)</a><span class="hazard-tag">dc_8073_per_capita_backlog_and_18978_lead_lines</span></div><a class="src-link" href="https://doee.dc.gov/" target="_blank" rel="noopener noreferrer">doee.dc.gov &#8599;</a></div></article>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/dc_potomac_lead_free_grid" data-jump-sandbox="dc_potomac_lead_free_grid">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/washington_dc" data-jump-city="washington_dc">Washington, D.C. (DC Water)</a><span class="hazard-tag">dc_8073_per_capita_backlog_and_18978_lead_lines</span></div><a class="src-link" href="https://doee.dc.gov/" target="_blank" rel="noopener noreferrer">doee.dc.gov &#8599;</a></div></article>
+</div>
+</section>
+<section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>
+<div class="callout-bar">
+  <div>
+    <h2 class="callout-title">Live Engineering &amp; Policy Sandbox (Rust &rarr; WebAssembly)</h2>
+    <p class="callout-sub">Drag any treatment contact time, pipe size, storage, conservation, or federal/state grant slider below. Your browser executes the <strong>exact District of Columbia Rust physics and all 9 Goodhart Gate checks</strong> compiled from <code>models/corridor_engine</code> into <code>explorer.wasm</code> &mdash; zero duplicated math, sub-millisecond evaluation.</p>
+  </div>
+  <span class="pill pill-neutral mono" id="sb-engine-pill">Loading WASM&hellip;</span>
+</div>
+
+<div class="city-tabs" role="tablist" aria-label="Select a Rust WASM model">
+  <button type="button" class="city-tab active" role="tab" aria-selected="true" data-sb-model="dc_potomac_lead_free_grid"><strong>National Capital Potomac Backup &amp; Lead Free DC Grid (DC Water, JBAB &amp; Navy Yard)</strong> <span class="mono muted">9 checks</span></button>
+</div>
+
+<div class="card" id="sb-fallback" hidden>
+  <h3 class="card-title">WASM Sandbox requires HTTP/HTTPS</h3>
+  <p class="small muted" style="margin:0.35rem 0 0" id="sb-fallback-msg">Browsers block <code>fetch("explorer.wasm")</code> when opening local HTML via <code>file://</code>. View the live interactive sandbox on GitHub Pages or run any local static server in <code>site/</code>.</p>
+</div>
+
+<div class="sb-layout" id="sb-workspace">
+  <div class="card sb-controls-card">
+    <h3 class="card-title" id="sb-model-title">National Capital Potomac Backup &amp; Lead Free DC Grid (DC Water, JBAB &amp; Navy Yard)</h3>
+    <p class="card-desc" id="sb-model-desc" style="margin-bottom:0.75rem">Co-optimizing USACE Washington Aqueduct off-stream Potomac backup, Lead Free DC block LSLR (18,978 lead/GRR lines), and Navy Yard 85 ppb TTHM / JBAB consecutive-system cures across 669,534 residents.</p>
+    <div class="sb-presets-wrap">
+      <div class="small muted" style="margin-bottom:0.35rem;font-weight:600">One-click presets (including Goodhart failure traps):</div>
+      <div class="filter-group" id="sb-presets"></div>
+    </div>
+    <div class="sb-sliders" id="sb-controls"></div>
+  </div>
+
+  <div class="card sb-results-card">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title" style="margin:0">Live Goodhart Gate &amp; Cost Audit</h3>
+        <p class="card-desc" id="sb-eval-meta">Executing compiled Rust physics &amp; unseen holdout stress suite</p>
+      </div>
+      <span class="pill pill-neutral mono" id="sb-verdict-pill">&mdash;</span>
+    </div>
+    <div class="sb-kpi-grid" id="sb-kpis"></div>
+    <div class="sb-bars" id="sb-bars"></div>
+    <div class="table-wrap" style="margin-top:0.85rem">
+      <table class="data-table">
+        <thead>
+          <tr><th>Type</th><th>Check</th><th class="num">Actual</th><th class="num">Req.</th><th>Result</th><th>Margin &amp; Rationale</th></tr>
+        </thead>
+        <tbody id="sb-checks-body"></tbody>
+      </table>
+    </div>
+  </div>
 </div>
 </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/models/*.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>) via <code>cargo run -- site</code>.</div>
+      <div>Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/models/*.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>, plus live <code>explorer.wasm</code>) via <code>cargo run -- site</code>.</div>
       <div class="muted">Every number carries a range, year, confidence level, and primary source link. Gaps are left unmeasured rather than guessed.</div>
     </div>
   </footer>

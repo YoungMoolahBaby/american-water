@@ -616,6 +616,30 @@ pub extern "C" fn eval_joint_powers(
     ))
 }
 
+// =========================================================================
+// 6. All 102 Non-Minnesota L4 Corridors (`models/corridor_engine`)
+// =========================================================================
+
+/// Number of non-Minnesota L4 corridors registered in `models/corridor_engine` (102).
+#[unsafe(no_mangle)]
+pub extern "C" fn corridor_count() -> u32 {
+    american_water_corridor_engine::sandbox::corridor_count()
+}
+
+/// Write metadata, slider definitions & verified Certified/Naive presets JSON for corridor `idx`.
+#[unsafe(no_mangle)]
+pub extern "C" fn corridor_meta(idx: u32) -> usize {
+    store_json(american_water_corridor_engine::sandbox::corridor_meta_json(idx))
+}
+
+/// Evaluate live physics & Goodhart Gate checks for corridor `idx` at slider values `p0..p4`.
+#[unsafe(no_mangle)]
+pub extern "C" fn eval_corridor(idx: u32, p0: f64, p1: f64, p2: f64, p3: f64, p4: f64) -> usize {
+    store_json(american_water_corridor_engine::sandbox::eval_corridor_json(
+        idx, p0, p1, p2, p3, p4,
+    ))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -745,6 +769,9 @@ mod tests {
             "eval_east_metro",
             "eval_northeast_metro",
             "eval_joint_powers",
+            "corridor_count",
+            "corridor_meta",
+            "eval_corridor",
         ] {
             assert!(
                 exp.windows(sym.len()).any(|w| w == sym.as_bytes()),

@@ -42,48 +42,53 @@ pub mod washington;
 
 use cortenforge::sim::codesign::OptError;
 
+use crate::archetypes::CorridorSpec;
 use crate::CorridorOutput;
 
+pub fn all_specs() -> Vec<CorridorSpec> {
+    let mut out = Vec::with_capacity(72);
+    out.extend(new_york::specs());
+    out.extend(idaho::specs());
+    out.extend(iowa::specs());
+    out.extend(virginia::specs());
+    out.extend(south_carolina::specs());
+    out.extend(district_of_columbia::specs());
+    out.extend(washington::specs());
+    out.extend(delaware::specs());
+    out.extend(oregon::specs());
+    out.extend(massachusetts::specs());
+    out.extend(california::specs());
+    out.extend(alabama::specs());
+    out.extend(missouri::specs());
+    out.extend(maine::specs());
+    out.extend(north_carolina::specs());
+    out.extend(georgia::specs());
+    out.extend(montana::specs());
+    out.extend(mississippi::specs());
+    out.extend(illinois::specs());
+    out.extend(arkansas::specs());
+    out.extend(michigan::specs());
+    out.extend(texas::specs());
+    out.extend(kansas::specs());
+    out.extend(maryland::specs());
+    out.extend(puerto_rico::specs());
+    out.extend(oklahoma::specs());
+    out.extend(tennessee::specs());
+    out.extend(nevada::specs());
+    out.extend(arizona::specs());
+    out.extend(vermont::specs());
+    out.extend(kentucky::specs());
+    out.extend(utah::specs());
+    out.extend(north_dakota::specs());
+    out.extend(nebraska::specs());
+    out.extend(south_dakota::specs());
+    out.extend(hawaii::specs());
+    out.extend(tribal_nations::specs());
+    out
+}
+
 pub fn run_all_corridors() -> Result<Vec<CorridorOutput>, OptError> {
-    let mut out = Vec::new();
-    out.extend(new_york::run()?);
-    out.extend(idaho::run()?);
-    out.extend(iowa::run()?);
-    out.extend(virginia::run()?);
-    out.extend(south_carolina::run()?);
-    out.extend(district_of_columbia::run()?);
-    out.extend(washington::run()?);
-    out.extend(delaware::run()?);
-    out.extend(oregon::run()?);
-    out.extend(massachusetts::run()?);
-    out.extend(california::run()?);
-    out.extend(alabama::run()?);
-    out.extend(missouri::run()?);
-    out.extend(maine::run()?);
-    out.extend(north_carolina::run()?);
-    out.extend(georgia::run()?);
-    out.extend(montana::run()?);
-    out.extend(mississippi::run()?);
-    out.extend(illinois::run()?);
-    out.extend(arkansas::run()?);
-    out.extend(michigan::run()?);
-    out.extend(texas::run()?);
-    out.extend(kansas::run()?);
-    out.extend(maryland::run()?);
-    out.extend(puerto_rico::run()?);
-    out.extend(oklahoma::run()?);
-    out.extend(tennessee::run()?);
-    out.extend(nevada::run()?);
-    out.extend(arizona::run()?);
-    out.extend(vermont::run()?);
-    out.extend(kentucky::run()?);
-    out.extend(utah::run()?);
-    out.extend(north_dakota::run()?);
-    out.extend(nebraska::run()?);
-    out.extend(south_dakota::run()?);
-    out.extend(hawaii::run()?);
-    out.extend(tribal_nations::run()?);
-    Ok(out)
+    all_specs().iter().map(CorridorSpec::run).collect()
 }
 
 pub fn run_state_corridors(state_id: &str) -> Result<Vec<CorridorOutput>, OptError> {

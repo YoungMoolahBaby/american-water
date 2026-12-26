@@ -716,7 +716,8 @@ pub fn build_site_full(
             "        <button type=\"button\" class=\"nav-tab\" role=\"tab\" aria-selected=\"false\" data-nav=\"blueprint\">Blueprint <span class=\"tab-count mono\">10-yr</span></button>\n",
         );
     }
-    if profile.has_wasm_sandbox {
+    let has_sandbox = profile.has_wasm_sandbox || !state_models.is_empty();
+    if has_sandbox {
         html.push_str(
             "        <button type=\"button\" class=\"nav-tab\" role=\"tab\" aria-selected=\"false\" data-nav=\"sandbox\">Live Sandbox <span class=\"tab-count mono\">WASM</span></button>\n",
         );
@@ -798,12 +799,14 @@ pub fn build_site_full(
             profile,
         ));
     }
-    if profile.has_wasm_sandbox {
-        html.push_str(&render_sandbox_section(asset_prefix));
+    if has_sandbox {
+        html.push_str(&render_sandbox_section(asset_prefix, profile, state_models));
     }
 
     let footer_sources = if profile.has_wasm_sandbox {
         "Generated directly from validated TOML files (<code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>, plus verified CortenForge model snapshots &amp; <code>site/explorer.wasm</code>) via <code>cargo run -- site</code>."
+    } else if has_sandbox && blueprint.is_some() {
+        "Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/models/*.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>, plus live <code>explorer.wasm</code>) via <code>cargo run -- site</code>."
     } else if blueprint.is_some() {
         "Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/models/*.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>) via <code>cargo run -- site</code>."
     } else {

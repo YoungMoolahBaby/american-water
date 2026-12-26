@@ -4,13 +4,13 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_arid_reuse_brackish, run_metro_redundancy_lslr, AridReuseBrackishSpec,
+use crate::archetypes::{CorridorSpec, 
+    AridReuseBrackishSpec,
     MetroRedundancyLslrSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let yellowstone = AridReuseBrackishSpec {
         state_id: "montana",
         model_id: "mt_yellowstone_gallatin_hub",
@@ -95,8 +95,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         occt_note: "Pairs Kalispell GAC/AFFF polishing with circuit-rider & Hi-Line rural pipeline compliance cures.",
     };
 
-    Ok(vec![
-        run_arid_reuse_brackish(&yellowstone)?,
-        run_metro_redundancy_lslr(&western_hiline)?,
-    ])
+    vec![
+        CorridorSpec::AridReuseBrackish(Box::new(yellowstone)),
+        CorridorSpec::MetroRedundancyLslr(Box::new(western_hiline)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

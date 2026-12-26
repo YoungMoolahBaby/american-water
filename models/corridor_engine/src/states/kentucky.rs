@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_pfas_aop_hub, run_rural_consolidation, PfasAopHubSpec, RuralConsolidationSpec,
+use crate::archetypes::{CorridorSpec, 
+    PfasAopHubSpec, RuralConsolidationSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let golden_triangle = PfasAopHubSpec {
         state_id: "kentucky",
         model_id: "ky_golden_triangle_ohio_pfas",
@@ -101,8 +101,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_outage_label: "Unseen Multi-Day Mountain Flood Power-Outage Autonomy (+25% Draw)",
     };
 
-    Ok(vec![
-        run_pfas_aop_hub(&golden_triangle)?,
-        run_rural_consolidation(&eastern_ky)?,
-    ])
+    vec![
+        CorridorSpec::PfasAopHub(Box::new(golden_triangle)),
+        CorridorSpec::RuralConsolidation(Box::new(eastern_ky)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

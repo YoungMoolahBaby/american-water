@@ -4,10 +4,10 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{run_metro_redundancy_lslr, MetroRedundancyLslrSpec};
+use crate::archetypes::{CorridorSpec, MetroRedundancyLslrSpec};
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let dc_grid = MetroRedundancyLslrSpec {
         state_id: "district_of_columbia",
         model_id: "dc_potomac_lead_free_grid",
@@ -48,5 +48,9 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         occt_note: "Installs booster re-aeration/GAC & turnover controls eliminating federal base DBP/coliform violations.",
     };
 
-    Ok(vec![run_metro_redundancy_lslr(&dc_grid)?])
+    vec![CorridorSpec::MetroRedundancyLslr(Box::new(dc_grid))]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

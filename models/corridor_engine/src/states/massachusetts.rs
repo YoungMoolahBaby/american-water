@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_pfas_aop_hub, MetroRedundancyLslrSpec, PfasAopHubSpec,
+use crate::archetypes::{CorridorSpec, 
+    MetroRedundancyLslrSpec, PfasAopHubSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let mwra_metro = MetroRedundancyLslrSpec {
         state_id: "massachusetts",
         model_id: "ma_mwra_metro_pfas_and_lead",
@@ -96,8 +96,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_sec_label: "Unseen +40% Warm-Season Reservoir TOC / HAA5 Spike (104 ppb Raw)",
     };
 
-    Ok(vec![
-        run_metro_redundancy_lslr(&mwra_metro)?,
-        run_pfas_aop_hub(&gateway_hubs)?,
-    ])
+    vec![
+        CorridorSpec::MetroRedundancyLslr(Box::new(mwra_metro)),
+        CorridorSpec::PfasAopHub(Box::new(gateway_hubs)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

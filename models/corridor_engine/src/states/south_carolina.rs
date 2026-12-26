@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_pfas_aop_hub, MetroRedundancyLslrSpec, PfasAopHubSpec,
+use crate::archetypes::{CorridorSpec, 
+    MetroRedundancyLslrSpec, PfasAopHubSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let lowcountry_pfas = PfasAopHubSpec {
         state_id: "south_carolina",
         model_id: "sc_lowcountry_coastal_pfas",
@@ -96,8 +96,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         occt_note: "Eliminates recurring mill-town boil-water advisories and stabilizes Columbia disinfection chemistry.",
     };
 
-    Ok(vec![
-        run_pfas_aop_hub(&lowcountry_pfas)?,
-        run_metro_redundancy_lslr(&upstate_midlands)?,
-    ])
+    vec![
+        CorridorSpec::PfasAopHub(Box::new(lowcountry_pfas)),
+        CorridorSpec::MetroRedundancyLslr(Box::new(upstate_midlands)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

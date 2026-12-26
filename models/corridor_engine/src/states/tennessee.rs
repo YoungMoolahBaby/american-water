@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_pfas_aop_hub, MetroRedundancyLslrSpec, PfasAopHubSpec,
+use crate::archetypes::{CorridorSpec, 
+    MetroRedundancyLslrSpec, PfasAopHubSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let middle_tn = MetroRedundancyLslrSpec {
         state_id: "tennessee",
         model_id: "tn_middle_cumberland_hub",
@@ -96,8 +96,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_sec_label: "Unseen +40% PFHxS Co-Plume Spike (22.8 ppt Raw)",
     };
 
-    Ok(vec![
-        run_metro_redundancy_lslr(&middle_tn)?,
-        run_pfas_aop_hub(&west_east_tn)?,
-    ])
+    vec![
+        CorridorSpec::MetroRedundancyLslr(Box::new(middle_tn)),
+        CorridorSpec::PfasAopHub(Box::new(west_east_tn)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

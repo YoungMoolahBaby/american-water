@@ -4,11 +4,10 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{run_rural_consolidation, RuralConsolidationSpec};
-use crate::coupled::run_prasa_coupled_nrw_grid;
+use crate::archetypes::{CorridorSpec, RuralConsolidationSpec};
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let non_prasa = RuralConsolidationSpec {
         state_id: "puerto_rico",
         model_id: "pr_non_prasa_mountain_hubs",
@@ -54,8 +53,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_outage_label: "Unseen Multi-Day Island Grid Blackout Storage Autonomy (+25% Draw)",
     };
 
-    Ok(vec![
-        run_prasa_coupled_nrw_grid()?,
-        run_rural_consolidation(&non_prasa)?,
-    ])
+    vec![
+        CorridorSpec::PrasaCoupled,
+        CorridorSpec::RuralConsolidation(Box::new(non_prasa)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_pfas_aop_hub, MetroRedundancyLslrSpec, PfasAopHubSpec,
+use crate::archetypes::{CorridorSpec, 
+    MetroRedundancyLslrSpec, PfasAopHubSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let atlanta_lanier = MetroRedundancyLslrSpec {
         state_id: "georgia",
         model_id: "ga_metro_atlanta_lanier_grid",
@@ -96,8 +96,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_sec_label: "Unseen +40% Multi-Compound PFHxS Plume Spike (71.7 ppt Raw)",
     };
 
-    Ok(vec![
-        run_metro_redundancy_lslr(&atlanta_lanier)?,
-        run_pfas_aop_hub(&coastal_pfas)?,
-    ])
+    vec![
+        CorridorSpec::MetroRedundancyLslr(Box::new(atlanta_lanier)),
+        CorridorSpec::PfasAopHub(Box::new(coastal_pfas)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

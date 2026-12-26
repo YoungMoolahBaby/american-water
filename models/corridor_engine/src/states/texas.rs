@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_arid_reuse_brackish, run_pfas_aop_hub, AridReuseBrackishSpec, PfasAopHubSpec,
+use crate::archetypes::{CorridorSpec, 
+    AridReuseBrackishSpec, PfasAopHubSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let texas_triangle = AridReuseBrackishSpec {
         state_id: "texas",
         model_id: "tx_triangle_subsidence_reuse",
@@ -100,8 +100,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_sec_label: "Unseen +40% Fort Worth AFFF/PFHxS Spike (36.1 ppt Raw)",
     };
 
-    Ok(vec![
-        run_arid_reuse_brackish(&texas_triangle)?,
-        run_pfas_aop_hub(&dfw_pfas_rural)?,
-    ])
+    vec![
+        CorridorSpec::AridReuseBrackish(Box::new(texas_triangle)),
+        CorridorSpec::PfasAopHub(Box::new(dfw_pfas_rural)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

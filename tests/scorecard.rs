@@ -1322,6 +1322,10 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(dir_html.contains("vision-banner"), "American Water root should spotlight Minnesota's L4 Flagship Blueprint");
     assert!(mn_html.contains("vision-banner"), "Minnesota L4 page should display the national vision banner");
     assert!(mn_html.contains("data-wasm-src=\"../explorer.wasm\""), "Minnesota L4 sandbox must point to root ../explorer.wasm");
+    assert!(ne_html.contains("data-wasm-src=\"../explorer.wasm\""), "Child L4 state pages must point to root ../explorer.wasm");
+    assert!(ne_html.contains("data-sb-model="), "Child L4 state pages must render live WASM model tabs");
+    assert!(trb_html.contains("data-wasm-src=\"../explorer.wasm\""), "Tribal Nations overlay must expose live WASM sandbox");
+    assert!(trb_html.contains("data-sb-model=\"tribal_sw_navajo_hopi_pipelines\""), "Tribal Nations overlay must expose coupled SW pipeline WASM tab");
     assert!(mn_html.contains("rank-pill-link"), "Minnesota header should display national priority rank pill");
     assert!(mn_html.contains("L4 · Blueprint Apex (52)"));
     assert!(!mn_html.contains("L3 · Metro Tap States"));

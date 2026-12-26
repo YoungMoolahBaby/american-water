@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_arid_reuse_brackish, run_pfas_aop_hub, AridReuseBrackishSpec, PfasAopHubSpec,
+use crate::archetypes::{CorridorSpec, 
+    AridReuseBrackishSpec, PfasAopHubSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let central_ok = AridReuseBrackishSpec {
         state_id: "oklahoma",
         model_id: "ok_central_atoka_drought_hub",
@@ -100,8 +100,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_sec_label: "Unseen +40% PFHxS / DBP Precursor Spike (21.3 ppt Raw)",
     };
 
-    Ok(vec![
-        run_arid_reuse_brackish(&central_ok)?,
-        run_pfas_aop_hub(&tulsa_ne)?,
-    ])
+    vec![
+        CorridorSpec::AridReuseBrackish(Box::new(central_ok)),
+        CorridorSpec::PfasAopHub(Box::new(tulsa_ne)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

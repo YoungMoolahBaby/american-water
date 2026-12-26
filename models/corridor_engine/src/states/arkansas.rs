@@ -4,13 +4,13 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_rural_consolidation, MetroRedundancyLslrSpec,
+use crate::archetypes::{CorridorSpec, 
+    MetroRedundancyLslrSpec,
     RuralConsolidationSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let twin_anchors = MetroRedundancyLslrSpec {
         state_id: "arkansas",
         model_id: "ar_central_ozarks_wholesale",
@@ -96,8 +96,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_outage_label: "Unseen Ice-Storm Grid-Outage Storage Autonomy (+25% Draw)",
     };
 
-    Ok(vec![
-        run_metro_redundancy_lslr(&twin_anchors)?,
-        run_rural_consolidation(&delta_river)?,
-    ])
+    vec![
+        CorridorSpec::MetroRedundancyLslr(Box::new(twin_anchors)),
+        CorridorSpec::RuralConsolidation(Box::new(delta_river)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

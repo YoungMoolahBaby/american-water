@@ -4,13 +4,13 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_rural_consolidation, MetroRedundancyLslrSpec,
+use crate::archetypes::{CorridorSpec, 
+    MetroRedundancyLslrSpec,
     RuralConsolidationSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let portland_dual = MetroRedundancyLslrSpec {
         state_id: "oregon",
         model_id: "or_portland_willamette_dual",
@@ -96,8 +96,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_outage_label: "Unseen Cascade Wildfire Ash Intake-Closure Storage Autonomy (+25% Draw)",
     };
 
-    Ok(vec![
-        run_metro_redundancy_lslr(&portland_dual)?,
-        run_rural_consolidation(&willamette_deschutes)?,
-    ])
+    vec![
+        CorridorSpec::MetroRedundancyLslr(Box::new(portland_dual)),
+        CorridorSpec::RuralConsolidation(Box::new(willamette_deschutes)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

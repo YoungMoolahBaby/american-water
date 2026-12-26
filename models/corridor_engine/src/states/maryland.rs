@@ -4,10 +4,10 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{run_rural_consolidation, RuralConsolidationSpec};
+use crate::archetypes::{CorridorSpec, RuralConsolidationSpec};
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let central_md = RuralConsolidationSpec {
         state_id: "maryland",
         model_id: "md_central_baltimore_wssc_grid",
@@ -53,5 +53,9 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_outage_label: "Unseen Major Feeder-Main Break Storage Autonomy (+25% Draw)",
     };
 
-    Ok(vec![run_rural_consolidation(&central_md)?])
+    vec![CorridorSpec::RuralConsolidation(Box::new(central_md))]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

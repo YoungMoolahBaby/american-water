@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_pfas_aop_hub, run_rural_consolidation, PfasAopHubSpec, RuralConsolidationSpec,
+use crate::archetypes::{CorridorSpec, 
+    PfasAopHubSpec, RuralConsolidationSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let nova_fairfax = PfasAopHubSpec {
         state_id: "virginia",
         model_id: "va_nova_fairfax_potomac_pfas",
@@ -101,8 +101,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_outage_label: "Unseen Multi-Day Winter Storm Grid-Outage Autonomy (+25% Main-Break Draw)",
     };
 
-    Ok(vec![
-        run_pfas_aop_hub(&nova_fairfax)?,
-        run_rural_consolidation(&richmond_hampton)?,
-    ])
+    vec![
+        CorridorSpec::PfasAopHub(Box::new(nova_fairfax)),
+        CorridorSpec::RuralConsolidation(Box::new(richmond_hampton)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

@@ -17,6 +17,8 @@
 pub mod archetypes;
 pub mod bespoke;
 pub mod coupled;
+pub mod sandbox;
+pub mod sandbox_presets;
 pub mod states;
 
 use std::fmt::Write as _;
@@ -76,6 +78,8 @@ pub struct CorridorOutput {
     pub min_capex_savings_m: f64,
     pub min_npv_savings_m: f64,
     pub baseline_npv_m: f64,
+    pub certified_params: [f64; 4],
+    pub naive_params: [f64; 4],
 }
 
 impl CorridorOutput {

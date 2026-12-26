@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_pfas_aop_hub, MetroRedundancyLslrSpec, PfasAopHubSpec,
+use crate::archetypes::{CorridorSpec, 
+    MetroRedundancyLslrSpec, PfasAopHubSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let southern_me = PfasAopHubSpec {
         state_id: "maine",
         model_id: "me_southern_sebago_pfas",
@@ -96,8 +96,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         occt_note: "Pools certified operators across Penobscot/Kennebec towns and treats Waterville PFOA below 4 ppt.",
     };
 
-    Ok(vec![
-        run_pfas_aop_hub(&southern_me)?,
-        run_metro_redundancy_lslr(&central_north)?,
-    ])
+    vec![
+        CorridorSpec::PfasAopHub(Box::new(southern_me)),
+        CorridorSpec::MetroRedundancyLslr(Box::new(central_north)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

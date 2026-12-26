@@ -4,13 +4,13 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_rural_consolidation, MetroRedundancyLslrSpec,
+use crate::archetypes::{CorridorSpec, 
+    MetroRedundancyLslrSpec,
     RuralConsolidationSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let st_louis = MetroRedundancyLslrSpec {
         state_id: "missouri",
         model_id: "mo_st_louis_regional_lslr",
@@ -96,8 +96,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_outage_label: "Unseen Midwest Ice-Storm Power-Outage Storage Autonomy (+25% Draw)",
     };
 
-    Ok(vec![
-        run_metro_redundancy_lslr(&st_louis)?,
-        run_rural_consolidation(&kc_ozarks)?,
-    ])
+    vec![
+        CorridorSpec::MetroRedundancyLslr(Box::new(st_louis)),
+        CorridorSpec::RuralConsolidation(Box::new(kc_ozarks)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

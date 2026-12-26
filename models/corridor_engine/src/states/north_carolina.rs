@@ -4,10 +4,10 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{run_pfas_aop_hub, PfasAopHubSpec};
+use crate::archetypes::{CorridorSpec, PfasAopHubSpec};
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let cape_fear = PfasAopHubSpec {
         state_id: "north_carolina",
         model_id: "nc_cape_fear_haw_pfas",
@@ -100,8 +100,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_sec_label: "Unseen +40% Warm-Season Piedmont Reservoir DBP Spike (81.2 ppb Raw)",
     };
 
-    Ok(vec![
-        run_pfas_aop_hub(&cape_fear)?,
-        run_pfas_aop_hub(&piedmont)?,
-    ])
+    vec![
+        CorridorSpec::PfasAopHub(Box::new(cape_fear)),
+        CorridorSpec::PfasAopHub(Box::new(piedmont)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

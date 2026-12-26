@@ -6,12 +6,16 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::coupled::{run_maui_wildfire_cesspool, run_oahu_basal_lens};
+use crate::archetypes::CorridorSpec;
 use crate::CorridorOutput;
 
+pub fn specs() -> Vec<CorridorSpec> {
+    vec![
+        CorridorSpec::OahuBasalLens,
+        CorridorSpec::MauiWildfireCesspool,
+    ]
+}
+
 pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
-    Ok(vec![
-        run_oahu_basal_lens()?,
-        run_maui_wildfire_cesspool()?,
-    ])
+    specs().iter().map(CorridorSpec::run).collect()
 }

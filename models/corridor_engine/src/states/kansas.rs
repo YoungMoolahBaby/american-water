@@ -4,13 +4,13 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_arid_reuse_brackish, run_metro_redundancy_lslr, AridReuseBrackishSpec,
+use crate::archetypes::{CorridorSpec, 
+    AridReuseBrackishSpec,
     MetroRedundancyLslrSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let wichita_asr = AridReuseBrackishSpec {
         state_id: "kansas",
         model_id: "ks_wichita_equus_asr_hub",
@@ -95,8 +95,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         occt_note: "Pairs DoD-funded Fort Riley GAC+IX with regional rural water district mergers for 41 SVs.",
     };
 
-    Ok(vec![
-        run_arid_reuse_brackish(&wichita_asr)?,
-        run_metro_redundancy_lslr(&ne_waterone)?,
-    ])
+    vec![
+        CorridorSpec::AridReuseBrackish(Box::new(wichita_asr)),
+        CorridorSpec::MetroRedundancyLslr(Box::new(ne_waterone)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

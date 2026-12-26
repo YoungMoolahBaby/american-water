@@ -2,12 +2,13 @@
 name = "american-water-explorer-wasm"
 version = "0.1.0"
 edition = "2024"
-description = "Zero-drift Rust->WASM live physics & Goodhart Gate evaluator for American Water's five flagship Minnesota L4 engineering models"
+description = "Zero-drift Rust->WASM live physics & Goodhart Gate evaluator for all 107 American Water L4 engineering models across all 53 U.S. jurisdictions"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+american-water-corridor-engine = { path = "../corridor_engine" }
 american-water-interconnect = { path = "../interconnect" }
 american-water-east-metro = { path = "../east_metro" }
 american-water-northeast-metro = { path = "../northeast_metro" }

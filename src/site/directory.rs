@@ -711,7 +711,7 @@ pub fn build_national_directory_with_cities(
             r#"    <div class="vision-banner">
       <div class="vision-copy">
         <span class="pill pill-pass mono">L4 Flagship Blueprint</span>
-        <strong>{}</strong> is our fully modeled L4 engineering apex — 5 CortenForge Goodhart-gated regional models, a 10-year Twin Cities action plan, and a live Rust&rarr;WASM policy sandbox.
+        <strong>{}</strong> is our flagship L4 engineering apex — part of <strong>53/53 L4 jurisdictions (107 CortenForge Goodhart-gated models)</strong> all running live in your browser via Rust&rarr;WASM.
       </div>
       <a class="vision-cta" href="{}">Open {} L4 Blueprint &amp; Live WASM &rarr;</a>
     </div>

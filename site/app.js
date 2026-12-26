@@ -384,7 +384,8 @@
   };
 
   let wasmExports = null;
-  let activeSbModel = "st_paul";
+  const firstSbBtn = document.querySelector("[data-sb-model]");
+  let activeSbModel = (firstSbBtn && firstSbBtn.dataset.sbModel) || "st_paul";
   const sbState = {};
   Object.keys(SB_SPECS).forEach((k) => {
     sbState[k] = {};
@@ -475,6 +476,7 @@
   function runSandboxEval() {
     if (!wasmExports) return;
     const spec = SB_SPECS[activeSbModel];
+    if (!spec || !sbState[activeSbModel]) return;
     const t0 = performance.now();
     const len = spec.evalWasm(wasmExports, sbState[activeSbModel]);
     const data = readWasmJson(len);
@@ -520,15 +522,18 @@
   }
 
   function selectSandboxModel(modelId, pushHash) {
-    if (!SB_SPECS[modelId]) return;
+    const hasBtn = !!document.querySelector('[data-sb-model="' + modelId + '"]');
+    if (!SB_SPECS[modelId] && !hasBtn) return;
     activeSbModel = modelId;
     document.querySelectorAll("[data-sb-model]").forEach((btn) => {
       const on = btn.dataset.sbModel === modelId;
       btn.classList.toggle("active", on);
       btn.setAttribute("aria-selected", on ? "true" : "false");
     });
-    renderSandboxControls(modelId);
-    runSandboxEval();
+    if (SB_SPECS[modelId]) {
+      renderSandboxControls(modelId);
+      runSandboxEval();
+    }
     if (pushHash) history.replaceState(null, "", "#sandbox/" + modelId);
   }
 
@@ -545,11 +550,64 @@
     });
   });
 
+  function registerDynamicCorridorSpecs() {
+    if (!wasmExports || typeof wasmExports.corridor_count !== "function") return;
+    const pageModels = new Set(
+      Array.from(document.querySelectorAll("[data-sb-model]"))
+        .map((b) => b.dataset.sbModel)
+        .filter((id) => id && !SB_SPECS[id])
+    );
+    if (pageModels.size === 0) return;
+
+    const total = wasmExports.corridor_count();
+    for (let idx = 0; idx < total; idx++) {
+      const len = wasmExports.corridor_meta(idx);
+      const meta = readWasmJson(len);
+      if (!meta || !pageModels.has(meta.id)) continue;
+      const corridorIdx = idx;
+      SB_SPECS[meta.id] = {
+        title: meta.title,
+        desc: meta.desc,
+        controls: meta.controls.map((c) => {
+          const dec = typeof c.decimals === "number" ? c.decimals : 1;
+          const unit = c.unit || "";
+          return {
+            id: c.id,
+            label: c.label,
+            min: c.min,
+            max: c.max,
+            step: c.step,
+            val: c.val,
+            fmt: (v) => Number(v).toFixed(dec) + unit,
+          };
+        }),
+        presets: meta.presets || [],
+        evalWasm: (w, v) =>
+          w.eval_corridor(
+            corridorIdx,
+            Number(v.p0 || 0),
+            Number(v.p1 || 0),
+            Number(v.p2 || 0),
+            Number(v.p3 || 0),
+            Number(v.p4 || 0)
+          ),
+      };
+      sbState[meta.id] = {};
+      SB_SPECS[meta.id].controls.forEach((c) => {
+        sbState[meta.id][c.id] = c.val;
+      });
+      pageModels.delete(meta.id);
+      if (pageModels.size === 0) break;
+    }
+  }
+
   async function initWasmSandbox() {
     const pill = document.getElementById("sb-engine-pill");
     const fb = document.getElementById("sb-fallback");
     const ws = document.getElementById("sb-workspace");
-    renderSandboxControls(activeSbModel);
+    if (SB_SPECS[activeSbModel]) {
+      renderSandboxControls(activeSbModel);
+    }
     try {
       const sbEl = document.getElementById("view-sandbox");
       const wasmSrc = (sbEl && sbEl.dataset.wasmSrc) || "explorer.wasm";
@@ -558,12 +616,14 @@
       const bytes = await resp.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes, {});
       wasmExports = instance.exports;
+      registerDynamicCorridorSpecs();
       if (pill) {
         pill.className = "pill pill-pass mono";
         pill.textContent = "Rust WASM Active · Zero Drift";
       }
       if (fb) fb.hidden = true;
       if (ws) ws.hidden = false;
+      renderSandboxControls(activeSbModel);
       runSandboxEval();
     } catch (err) {
       if (pill) {

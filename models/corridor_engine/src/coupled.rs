@@ -20,30 +20,30 @@ use crate::{pv_factor, run_adam, sq_pen, CorridorOutput, GateCheck, ScenarioRow}
 // ============================================================================
 
 #[derive(Debug, Clone, Copy)]
-struct PrasaDesign {
+pub(crate) struct PrasaDesign {
     /// DMA acoustic leak/pressure/metering coverage (0..=1), cutting NRW 65% -> 20%.
-    dma_nrw_lvl: f64,
+    pub(crate) dma_nrw_lvl: f64,
     /// Post-filter GAC+IX EBCT on post-leak flow (min).
-    gac_ebct_min: f64,
+    pub(crate) gac_ebct_min: f64,
     /// AWWA regional blending trunk diameter (in).
-    trunk_diam_in: f64,
+    pub(crate) trunk_diam_in: f64,
     /// Dedicated N+1 hurricane plant backup power (MW).
-    backup_mw: f64,
+    pub(crate) backup_mw: f64,
 }
 
 #[derive(Debug, Clone, Copy)]
-struct PrasaEval {
-    nrw_pct: f64,
-    pumped_mgd: f64,
-    freed_mgd: f64,
-    finished_pfos_ppt: f64,
-    finished_tthm_ppb: f64,
-    hurricane_psi: f64,
-    trunk_velocity_fps: f64,
-    capex_m: f64,
-    npv_m: f64,
-    stressed_npv_m: f64,
-    monthly_bill_usd: f64,
+pub(crate) struct PrasaEval {
+    pub(crate) nrw_pct: f64,
+    pub(crate) pumped_mgd: f64,
+    pub(crate) freed_mgd: f64,
+    pub(crate) finished_pfos_ppt: f64,
+    pub(crate) finished_tthm_ppb: f64,
+    pub(crate) hurricane_psi: f64,
+    pub(crate) trunk_velocity_fps: f64,
+    pub(crate) capex_m: f64,
+    pub(crate) npv_m: f64,
+    pub(crate) stressed_npv_m: f64,
+    pub(crate) monthly_bill_usd: f64,
 }
 
 fn eval_prasa(
@@ -175,7 +175,7 @@ impl ScalarObjective for PrasaObj {
     }
 }
 
-fn audit_prasa(d: PrasaDesign) -> (PrasaEval, Vec<GateCheck>) {
+pub(crate) fn audit_prasa(d: PrasaDesign) -> (PrasaEval, Vec<GateCheck>) {
     let nom = eval_prasa(d, 1.0, 1.0, 1.0, 1.0);
     let pfas_surge = eval_prasa(d, 1.50, 1.0, 1.0, 1.0);
     let storm_toc = eval_prasa(d, 1.0, 1.40, 1.0, 1.0);
@@ -428,6 +428,8 @@ pub fn run_prasa_coupled_nrw_grid() -> Result<CorridorOutput, OptError> {
         min_capex_savings_m: 400.0,
         min_npv_savings_m: 850.0,
         baseline_npv_m,
+        certified_params: [g_d.dma_nrw_lvl * 100.0, g_d.gac_ebct_min, g_d.trunk_diam_in, g_d.backup_mw],
+        naive_params: [n_d.dma_nrw_lvl * 100.0, n_d.gac_ebct_min, n_d.trunk_diam_in, n_d.backup_mw],
     })
 }
 
@@ -436,28 +438,28 @@ pub fn run_prasa_coupled_nrw_grid() -> Result<CorridorOutput, OptError> {
 // ============================================================================
 
 #[derive(Debug, Clone, Copy)]
-struct OahuDesign {
+pub(crate) struct OahuDesign {
     /// Kalaeloa brackish RO desal + Honouliuli R-1 reuse replacement capacity (MGD).
-    desal_reuse_mgd: f64,
+    pub(crate) desal_reuse_mgd: f64,
     /// Inland Red Hill replacement wellfield & sentinel GAC/RO polishing (MGD).
-    inland_well_mgd: f64,
+    pub(crate) inland_well_mgd: f64,
     /// AWWA Oahu transmission spine diameter (in).
-    trunk_diam_in: f64,
+    pub(crate) trunk_diam_in: f64,
     /// Tiered island conservation & resort R-1 irrigation shift (0..=1).
-    conservation_lvl: f64,
+    pub(crate) conservation_lvl: f64,
 }
 
 #[derive(Debug, Clone, Copy)]
-struct OahuEval {
-    basal_chloride_mgl: f64,
-    sentinel_pfhxs_ppt: f64,
-    post_home_use_lpd: f64,
-    supply_cov_pct: f64,
-    trunk_velocity_fps: f64,
-    capex_m: f64,
-    npv_m: f64,
-    stressed_npv_m: f64,
-    monthly_bill_usd: f64,
+pub(crate) struct OahuEval {
+    pub(crate) basal_chloride_mgl: f64,
+    pub(crate) sentinel_pfhxs_ppt: f64,
+    pub(crate) post_home_use_lpd: f64,
+    pub(crate) supply_cov_pct: f64,
+    pub(crate) trunk_velocity_fps: f64,
+    pub(crate) capex_m: f64,
+    pub(crate) npv_m: f64,
+    pub(crate) stressed_npv_m: f64,
+    pub(crate) monthly_bill_usd: f64,
 }
 
 fn eval_oahu(
@@ -586,7 +588,7 @@ impl ScalarObjective for OahuObj {
     }
 }
 
-fn audit_oahu(d: OahuDesign) -> (OahuEval, Vec<GateCheck>) {
+pub(crate) fn audit_oahu(d: OahuDesign) -> (OahuEval, Vec<GateCheck>) {
     let nom = eval_oahu(d, 1.0, 1.0, 1.0, 1.0);
     let el_nino = eval_oahu(d, 0.72, 1.0, 1.0, 1.0); // -28% El Nino volcanic recharge drought!
     let plume = eval_oahu(d, 1.0, 2.0, 1.0, 1.0); // 2x Red Hill PFHxS/hydrocarbon migration!
@@ -840,6 +842,8 @@ pub fn run_oahu_basal_lens() -> Result<CorridorOutput, OptError> {
         min_capex_savings_m: 450.0,
         min_npv_savings_m: 900.0,
         baseline_npv_m,
+        certified_params: [g_d.desal_reuse_mgd, g_d.inland_well_mgd, g_d.trunk_diam_in, g_d.conservation_lvl * 100.0],
+        naive_params: [n_d.desal_reuse_mgd, n_d.inland_well_mgd, n_d.trunk_diam_in, n_d.conservation_lvl * 100.0],
     })
 }
 
@@ -848,28 +852,28 @@ pub fn run_oahu_basal_lens() -> Result<CorridorOutput, OptError> {
 // ============================================================================
 
 #[derive(Debug, Clone, Copy)]
-struct MauiWildfireDesign {
+pub(crate) struct MauiWildfireDesign {
     /// Hardened elevated fire-flow tank storage (MG).
-    fire_storage_mg: f64,
+    pub(crate) fire_storage_mg: f64,
     /// Dedicated N+1 diesel/solar booster backup power (MW).
-    backup_mw: f64,
+    pub(crate) backup_mw: f64,
     /// AWWA fire-resilient metallic trunk diameter (in).
-    trunk_diam_in: f64,
+    pub(crate) trunk_diam_in: f64,
     /// Act 125 priority coastal cesspool conversion + catchment UV share (0..=1).
-    cesspool_conv_lvl: f64,
+    pub(crate) cesspool_conv_lvl: f64,
 }
 
 #[derive(Debug, Clone, Copy)]
-struct MauiWildfireEval {
-    wildfire_psi: f64,
-    cesspool_nitrate_ppm: f64,
-    storage_hr: f64,
-    cesspool_pct: f64,
-    trunk_velocity_fps: f64,
-    capex_m: f64,
-    npv_m: f64,
-    stressed_npv_m: f64,
-    monthly_bill_usd: f64,
+pub(crate) struct MauiWildfireEval {
+    pub(crate) wildfire_psi: f64,
+    pub(crate) cesspool_nitrate_ppm: f64,
+    pub(crate) storage_hr: f64,
+    pub(crate) cesspool_pct: f64,
+    pub(crate) trunk_velocity_fps: f64,
+    pub(crate) capex_m: f64,
+    pub(crate) npv_m: f64,
+    pub(crate) stressed_npv_m: f64,
+    pub(crate) monthly_bill_usd: f64,
 }
 
 fn eval_maui_wildfire(
@@ -985,7 +989,7 @@ impl ScalarObjective for MauiWildfireObj {
     }
 }
 
-fn audit_maui_wildfire(d: MauiWildfireDesign) -> (MauiWildfireEval, Vec<GateCheck>) {
+pub(crate) fn audit_maui_wildfire(d: MauiWildfireDesign) -> (MauiWildfireEval, Vec<GateCheck>) {
     let nom = eval_maui_wildfire(d, 1.0, 1.0, 1.0, 1.0);
     let fire_holdout = eval_maui_wildfire(d, 1.35, 1.0, 1.0, 1.0); // +35% Lahaina-scale hydrant/line-break draw!
     let storm_n = eval_maui_wildfire(d, 1.0, 1.45, 1.0, 1.0); // +45% tropical storm cesspool nitrate flush!
@@ -1239,6 +1243,8 @@ pub fn run_maui_wildfire_cesspool() -> Result<CorridorOutput, OptError> {
         min_capex_savings_m: 60.0,
         min_npv_savings_m: 140.0,
         baseline_npv_m,
+        certified_params: [g_d.fire_storage_mg, g_d.backup_mw, g_d.trunk_diam_in, g_d.cesspool_conv_lvl * 100.0],
+        naive_params: [n_d.fire_storage_mg, n_d.backup_mw, n_d.trunk_diam_in, n_d.cesspool_conv_lvl * 100.0],
     })
 }
 
@@ -1247,29 +1253,29 @@ pub fn run_maui_wildfire_cesspool() -> Result<CorridorOutput, OptError> {
 // ============================================================================
 
 #[derive(Debug, Clone, Copy)]
-struct TribalSwDesign {
+pub(crate) struct TribalSwDesign {
     /// Share of unpiped Navajo/Hopi households connected to Navajo-Gallup / HAMP regional mains (0..=1).
-    piped_hookup_frac: f64,
+    pub(crate) piped_hookup_frac: f64,
     /// Granular ferric oxide (GFO) adsorptive-media EBCT for Hopi Polacca 18.0 ppb arsenic (min).
-    gfo_arsenic_ebct_min: f64,
+    pub(crate) gfo_arsenic_ebct_min: f64,
     /// AWWA regional transmission spine diameter (in).
-    trunk_diam_in: f64,
+    pub(crate) trunk_diam_in: f64,
     /// Anion-exchange nitrate/PFAS + Window Rock coagulation + permanent federal O&M trust level (0..=1).
-    ix_om_trust_lvl: f64,
+    pub(crate) ix_om_trust_lvl: f64,
 }
 
 #[derive(Debug, Clone, Copy)]
-struct TribalSwEval {
-    unpiped_share_pct: f64,
-    blended_household_water_cost_usd_mo: f64,
-    hopi_arsenic_ppb: f64,
-    pala_nitrate_ppm: f64,
-    window_rock_tthm_ppb: f64,
-    om_trust_pct: f64,
-    trunk_velocity_fps: f64,
-    capex_m: f64,
-    npv_m: f64,
-    stressed_npv_m: f64,
+pub(crate) struct TribalSwEval {
+    pub(crate) unpiped_share_pct: f64,
+    pub(crate) blended_household_water_cost_usd_mo: f64,
+    pub(crate) hopi_arsenic_ppb: f64,
+    pub(crate) pala_nitrate_ppm: f64,
+    pub(crate) window_rock_tthm_ppb: f64,
+    pub(crate) om_trust_pct: f64,
+    pub(crate) trunk_velocity_fps: f64,
+    pub(crate) capex_m: f64,
+    pub(crate) npv_m: f64,
+    pub(crate) stressed_npv_m: f64,
 }
 
 fn eval_tribal_sw(
@@ -1389,7 +1395,7 @@ impl ScalarObjective for TribalSwObj {
     }
 }
 
-fn audit_tribal_sw(d: TribalSwDesign) -> (TribalSwEval, Vec<GateCheck>) {
+pub(crate) fn audit_tribal_sw(d: TribalSwDesign) -> (TribalSwEval, Vec<GateCheck>) {
     let nom = eval_tribal_sw(d, 1.0, 1.0, 1.0, 1.0);
     let as_surge = eval_tribal_sw(d, 1.45, 1.0, 1.0, 1.0);
     let n_surge = eval_tribal_sw(d, 1.0, 1.40, 1.0, 1.0);
@@ -1642,5 +1648,7 @@ pub fn run_tribal_sw_haul_pipeline() -> Result<CorridorOutput, OptError> {
         min_capex_savings_m: 100.0,
         min_npv_savings_m: 400.0,
         baseline_npv_m,
+        certified_params: [g_d.piped_hookup_frac * 100.0, g_d.gfo_arsenic_ebct_min, g_d.trunk_diam_in, g_d.ix_om_trust_lvl * 100.0],
+        naive_params: [n_d.piped_hookup_frac * 100.0, n_d.gfo_arsenic_ebct_min, n_d.trunk_diam_in, n_d.ix_om_trust_lvl * 100.0],
     })
 }

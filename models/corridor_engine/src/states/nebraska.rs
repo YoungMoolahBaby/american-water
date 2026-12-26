@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_pfas_aop_hub, MetroRedundancyLslrSpec, PfasAopHubSpec,
+use crate::archetypes::{CorridorSpec, 
+    MetroRedundancyLslrSpec, PfasAopHubSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let i80_corridor = MetroRedundancyLslrSpec {
         state_id: "nebraska",
         model_id: "ne_omaha_lincoln_i80_lslr",
@@ -96,8 +96,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_sec_label: "Unseen +40% Spring Leaching Ag Nitrate Spike (15.4 ppm Raw)",
     };
 
-    Ok(vec![
-        run_metro_redundancy_lslr(&i80_corridor)?,
-        run_pfas_aop_hub(&central_nitrate)?,
-    ])
+    vec![
+        CorridorSpec::MetroRedundancyLslr(Box::new(i80_corridor)),
+        CorridorSpec::PfasAopHub(Box::new(central_nitrate)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

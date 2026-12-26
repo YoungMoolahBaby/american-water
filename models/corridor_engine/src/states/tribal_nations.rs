@@ -4,11 +4,10 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{run_metro_redundancy_lslr, MetroRedundancyLslrSpec};
-use crate::coupled::run_tribal_sw_haul_pipeline;
+use crate::archetypes::{CorridorSpec, MetroRedundancyLslrSpec};
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let plains_nw_tribal = MetroRedundancyLslrSpec {
         state_id: "tribal_nations",
         model_id: "tribal_plains_nw_om_hubs",
@@ -49,8 +48,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         occt_note: "Closes the federal IHS/EPA O&M funding gap alongside pooled GAC+IX for all 6 PFAS-exceeding Tribal CWS.",
     };
 
-    Ok(vec![
-        run_tribal_sw_haul_pipeline()?,
-        run_metro_redundancy_lslr(&plains_nw_tribal)?,
-    ])
+    vec![
+        CorridorSpec::TribalSwHaulPipeline,
+        CorridorSpec::MetroRedundancyLslr(Box::new(plains_nw_tribal)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

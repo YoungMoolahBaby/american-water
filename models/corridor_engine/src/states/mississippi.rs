@@ -4,10 +4,10 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{run_rural_consolidation, RuralConsolidationSpec};
+use crate::archetypes::{CorridorSpec, RuralConsolidationSpec};
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let jackson_jxn = RuralConsolidationSpec {
         state_id: "mississippi",
         model_id: "ms_jackson_jxn_turnaround",
@@ -98,8 +98,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_outage_label: "Unseen Gulf Hurricane Grid-Outage Storage Autonomy (+25% Draw)",
     };
 
-    Ok(vec![
-        run_rural_consolidation(&jackson_jxn)?,
-        run_rural_consolidation(&delta_gulf_oxford)?,
-    ])
+    vec![
+        CorridorSpec::RuralConsolidation(Box::new(jackson_jxn)),
+        CorridorSpec::RuralConsolidation(Box::new(delta_gulf_oxford)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

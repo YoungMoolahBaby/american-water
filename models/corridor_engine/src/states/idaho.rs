@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_arid_reuse_brackish, run_rural_consolidation, AridReuseBrackishSpec, RuralConsolidationSpec,
+use crate::archetypes::{CorridorSpec, 
+    AridReuseBrackishSpec, RuralConsolidationSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let treasure_valley = AridReuseBrackishSpec {
         state_id: "idaho",
         model_id: "id_treasure_valley_conjunctive",
@@ -99,8 +99,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_outage_label: "Unseen +25% Peak Summer Curtailment / Power-Outage Storage Autonomy",
     };
 
-    Ok(vec![
-        run_arid_reuse_brackish(&treasure_valley)?,
-        run_rural_consolidation(&snake_plain)?,
-    ])
+    vec![
+        CorridorSpec::AridReuseBrackish(Box::new(treasure_valley)),
+        CorridorSpec::RuralConsolidation(Box::new(snake_plain)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

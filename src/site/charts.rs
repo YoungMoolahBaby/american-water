@@ -1558,9 +1558,11 @@ pub(super) fn render_state_model_block(m: &StateModel) -> String {
     );
     let _ = writeln!(
         out,
-        "<div class=\"card-head\"><div><h3 class=\"card-title\">CortenForge L4 Model: {}</h3><p class=\"card-desc\">{}</p></div><span class=\"pill pill-pass mono\">Goodhart Gate {n_pass}/{n_tot} ({n_holdout} holdouts)</span></div>",
+        "<div class=\"card-head\"><div><h3 class=\"card-title\">CortenForge L4 Model: {}</h3><p class=\"card-desc\">{}</p></div><div class=\"jur-pills\"><a class=\"jump-chip\" href=\"#sandbox/{}\" data-jump-sandbox=\"{}\">Try Live in WASM &rarr;</a><span class=\"pill pill-pass mono\">Goodhart Gate {n_pass}/{n_tot} ({n_holdout} holdouts)</span></div></div>",
         esc(&m.meta.title),
         esc(&m.meta.subtitle),
+        esc(&m.meta.id),
+        esc(&m.meta.id),
     );
     let _ = writeln!(
         out,

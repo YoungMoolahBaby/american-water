@@ -4,10 +4,10 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{run_arid_reuse_brackish, AridReuseBrackishSpec};
+use crate::archetypes::{CorridorSpec, AridReuseBrackishSpec};
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let wasatch = AridReuseBrackishSpec {
         state_id: "utah",
         model_id: "ut_wasatch_front_gsl_conservation",
@@ -96,8 +96,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         drought_note: "Regional Reuse System, Sand Hollow banking & turf bans sustain >=100% St. George supply.",
     };
 
-    Ok(vec![
-        run_arid_reuse_brackish(&wasatch)?,
-        run_arid_reuse_brackish(&st_george)?,
-    ])
+    vec![
+        CorridorSpec::AridReuseBrackish(Box::new(wasatch)),
+        CorridorSpec::AridReuseBrackish(Box::new(st_george)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

@@ -12,12 +12,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_pfas_aop_hub, MetroRedundancyLslrSpec, PfasAopHubSpec,
+use crate::archetypes::{CorridorSpec, 
+    MetroRedundancyLslrSpec, PfasAopHubSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let li_pfas = PfasAopHubSpec {
         state_id: "new_york",
         model_id: "ny_long_island_pfas_aop",
@@ -104,8 +104,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         occt_note: "Cures MCWA's Jan 2025 LCR treatment violation while cutting aging upstate/urban distribution leaks.",
     };
 
-    Ok(vec![
-        run_pfas_aop_hub(&li_pfas)?,
-        run_metro_redundancy_lslr(&nyc_upstate)?,
-    ])
+    vec![
+        CorridorSpec::PfasAopHub(Box::new(li_pfas)),
+        CorridorSpec::MetroRedundancyLslr(Box::new(nyc_upstate)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

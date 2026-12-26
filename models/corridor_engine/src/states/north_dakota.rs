@@ -4,13 +4,13 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_arid_reuse_brackish, run_metro_redundancy_lslr, AridReuseBrackishSpec,
+use crate::archetypes::{CorridorSpec, 
+    AridReuseBrackishSpec,
     MetroRedundancyLslrSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let red_river = AridReuseBrackishSpec {
         state_id: "north_dakota",
         model_id: "nd_red_river_valley_rrvwsp",
@@ -95,8 +95,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         occt_note: "Preserves North Dakota's 0% UCMR 5 PFAS baseline while retiring all 10,050 legacy lead lines.",
     };
 
-    Ok(vec![
-        run_arid_reuse_brackish(&red_river)?,
-        run_metro_redundancy_lslr(&missouri_souris)?,
-    ])
+    vec![
+        CorridorSpec::AridReuseBrackish(Box::new(red_river)),
+        CorridorSpec::MetroRedundancyLslr(Box::new(missouri_souris)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

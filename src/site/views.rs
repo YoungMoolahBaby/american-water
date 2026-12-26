@@ -1606,6 +1606,18 @@ pub(super) fn render_blueprint_section(
                 esc(&p.sandbox_model),
                 esc(&p.sandbox_model),
             );
+        } else if !state_models.is_empty() {
+            let target_model = state_models
+                .iter()
+                .find(|m| m.meta.id == p.sandbox_model)
+                .map(|m| m.meta.id.as_str())
+                .unwrap_or(state_models[0].meta.id.as_str());
+            let _ = write!(
+                out,
+                "<a class=\"jump-chip\" href=\"#sandbox/{}\" data-jump-sandbox=\"{}\">Open Live WASM &rarr;</a>",
+                esc(target_model),
+                esc(target_model),
+            );
         } else {
             let _ = write!(
                 out,
@@ -1635,28 +1647,88 @@ pub(super) fn render_blueprint_section(
     out
 }
 
-pub(super) fn render_sandbox_section(asset_prefix: &str) -> String {
+pub(super) fn render_sandbox_section(
+    asset_prefix: &str,
+    profile: &Profile,
+    state_models: &[StateModel],
+) -> String {
     let wasm_src = format!("{asset_prefix}explorer.wasm");
-    format!(
-        r##"<section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="{}" hidden>"##,
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "<section id=\"view-sandbox\" class=\"view-panel\" data-view=\"sandbox\" data-wasm-src=\"{}\" hidden>",
         esc(&wasm_src),
-    ) + r##"
-<div class="callout-bar">
+    );
+    let total_checks: usize = if profile.has_wasm_sandbox {
+        59
+    } else {
+        state_models.iter().map(|m| m.gate_check.len()).sum()
+    };
+    let scope_note = if profile.has_wasm_sandbox {
+        "Drag any tariff, grant share, pipe size, or treatment lever below. Your browser executes the <strong>exact Rust physics and all 59 Goodhart Gate checks</strong> compiled from <code>models/*</code> into <code>explorer.wasm</code> &mdash; zero duplicated math, sub-millisecond evaluation.".to_string()
+    } else {
+        format!(
+            "Drag any treatment contact time, pipe size, storage, conservation, or federal/state grant slider below. Your browser executes the <strong>exact {} Rust physics and all {} Goodhart Gate checks</strong> compiled from <code>models/corridor_engine</code> into <code>explorer.wasm</code> &mdash; zero duplicated math, sub-millisecond evaluation.",
+            esc(&profile.name),
+            total_checks,
+        )
+    };
+    let _ = writeln!(
+        out,
+        r##"<div class="callout-bar">
   <div>
     <h2 class="callout-title">Live Engineering &amp; Policy Sandbox (Rust &rarr; WebAssembly)</h2>
-    <p class="callout-sub">Drag any tariff, grant share, pipe size, or treatment lever below. Your browser executes the <strong>exact Rust physics and all 59 Goodhart Gate checks</strong> compiled from <code>models/*</code> into <code>explorer.wasm</code> &mdash; zero duplicated math, sub-millisecond evaluation.</p>
+    <p class="callout-sub">{scope_note}</p>
   </div>
   <span class="pill pill-neutral mono" id="sb-engine-pill">Loading WASM&hellip;</span>
 </div>
+"##
+    );
 
-<div class="city-tabs" role="tablist" aria-label="Select a Rust WASM model">
-  <button type="button" class="city-tab active" role="tab" aria-selected="true" data-sb-model="st_paul"><strong>St. Paul Best-in-Class</strong> <span class="mono muted">12 checks</span></button>
+    out.push_str("<div class=\"city-tabs\" role=\"tablist\" aria-label=\"Select a Rust WASM model\">\n");
+    let (init_title, init_desc) = if profile.has_wasm_sandbox {
+        out.push_str(
+            r##"  <button type="button" class="city-tab active" role="tab" aria-selected="true" data-sb-model="st_paul"><strong>St. Paul Best-in-Class</strong> <span class="mono muted">12 checks</span></button>
   <button type="button" class="city-tab" role="tab" aria-selected="false" data-sb-model="interconnect"><strong>South St. Paul &harr; SPRWS</strong> <span class="mono muted">13 checks</span></button>
   <button type="button" class="city-tab" role="tab" aria-selected="false" data-sb-model="east_metro"><strong>East Metro 5-City</strong> <span class="mono muted">12 checks</span></button>
   <button type="button" class="city-tab" role="tab" aria-selected="false" data-sb-model="northeast_metro"><strong>Northeast Metro / WBL</strong> <span class="mono muted">13 checks</span></button>
   <button type="button" class="city-tab" role="tab" aria-selected="false" data-sb-model="joint_powers"><strong>Non-Settlement RO/GAC</strong> <span class="mono muted">9 checks</span></button>
-</div>
+"##,
+        );
+        (
+            "St. Paul (SPRWS) to Global Best-in-Class".to_string(),
+            "Test lead-line pace, McCarrons post-filter GAC, DMA leak sensors, LSLR grant share, and Phase-1 regional headroom sharing.".to_string(),
+        )
+    } else {
+        for (i, m) in state_models.iter().enumerate() {
+            let active_cls = if i == 0 { " active" } else { "" };
+            let aria = if i == 0 { "true" } else { "false" };
+            let short_lbl = m
+                .meta
+                .title
+                .split(':')
+                .next()
+                .unwrap_or(&m.meta.title)
+                .trim();
+            let _ = writeln!(
+                out,
+                "  <button type=\"button\" class=\"city-tab{active_cls}\" role=\"tab\" aria-selected=\"{aria}\" data-sb-model=\"{}\"><strong>{}</strong> <span class=\"mono muted\">{} checks</span></button>",
+                esc(&m.meta.id),
+                esc(short_lbl),
+                m.gate_check.len(),
+            );
+        }
+        let first = state_models.first();
+        (
+            first.map(|m| m.meta.title.clone()).unwrap_or_default(),
+            first.map(|m| m.meta.subtitle.clone()).unwrap_or_default(),
+        )
+    };
+    out.push_str("</div>\n");
 
+    let _ = write!(
+        out,
+        r##"
 <div class="card" id="sb-fallback" hidden>
   <h3 class="card-title">WASM Sandbox requires HTTP/HTTPS</h3>
   <p class="small muted" style="margin:0.35rem 0 0" id="sb-fallback-msg">Browsers block <code>fetch("explorer.wasm")</code> when opening local HTML via <code>file://</code>. View the live interactive sandbox on GitHub Pages or run any local static server in <code>site/</code>.</p>
@@ -1664,8 +1736,8 @@ pub(super) fn render_sandbox_section(asset_prefix: &str) -> String {
 
 <div class="sb-layout" id="sb-workspace">
   <div class="card sb-controls-card">
-    <h3 class="card-title" id="sb-model-title">St. Paul (SPRWS) to Global Best-in-Class</h3>
-    <p class="card-desc" id="sb-model-desc" style="margin-bottom:0.75rem">Test lead-line pace, McCarrons post-filter GAC, DMA leak sensors, LSLR grant share, and Phase-1 regional headroom sharing.</p>
+    <h3 class="card-title" id="sb-model-title">{}</h3>
+    <p class="card-desc" id="sb-model-desc" style="margin-bottom:0.75rem">{}</p>
     <div class="sb-presets-wrap">
       <div class="small muted" style="margin-bottom:0.35rem;font-weight:600">One-click presets (including Goodhart failure traps):</div>
       <div class="filter-group" id="sb-presets"></div>
@@ -1694,5 +1766,9 @@ pub(super) fn render_sandbox_section(asset_prefix: &str) -> String {
   </div>
 </div>
 </section>
-"##
+"##,
+        esc(&init_title),
+        esc(&init_desc),
+    );
+    out
 }

@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_pfas_aop_hub, run_rural_consolidation, PfasAopHubSpec, RuralConsolidationSpec,
+use crate::archetypes::{CorridorSpec, 
+    PfasAopHubSpec, RuralConsolidationSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let tn_valley = PfasAopHubSpec {
         state_id: "alabama",
         model_id: "al_tennessee_valley_pfas",
@@ -101,8 +101,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_outage_label: "Unseen Gulf Hurricane Grid-Outage Storage Autonomy (+25% Draw)",
     };
 
-    Ok(vec![
-        run_pfas_aop_hub(&tn_valley)?,
-        run_rural_consolidation(&central_gulf)?,
-    ])
+    vec![
+        CorridorSpec::PfasAopHub(Box::new(tn_valley)),
+        CorridorSpec::RuralConsolidation(Box::new(central_gulf)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

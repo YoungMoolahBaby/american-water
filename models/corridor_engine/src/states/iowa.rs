@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_pfas_aop_hub, run_rural_consolidation, PfasAopHubSpec, RuralConsolidationSpec,
+use crate::archetypes::{CorridorSpec, 
+    PfasAopHubSpec, RuralConsolidationSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let ciww_nitrate = RuralConsolidationSpec {
         state_id: "iowa",
         model_id: "ia_ciww_des_moines_nitrate",
@@ -101,8 +101,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         holdout_sec_label: "Unseen +40% Spring Alluvial Nitrate Runoff Spike (16.8 ppm Raw)",
     };
 
-    Ok(vec![
-        run_rural_consolidation(&ciww_nitrate)?,
-        run_pfas_aop_hub(&alluvial_pfas)?,
-    ])
+    vec![
+        CorridorSpec::RuralConsolidation(Box::new(ciww_nitrate)),
+        CorridorSpec::PfasAopHub(Box::new(alluvial_pfas)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }

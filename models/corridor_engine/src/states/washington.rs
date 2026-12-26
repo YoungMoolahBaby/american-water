@@ -4,12 +4,12 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_arid_reuse_brackish, run_pfas_aop_hub, AridReuseBrackishSpec, PfasAopHubSpec,
+use crate::archetypes::{CorridorSpec, 
+    AridReuseBrackishSpec, PfasAopHubSpec,
 };
 use crate::CorridorOutput;
 
-pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+pub fn specs() -> Vec<CorridorSpec> {
     let clark_pfas = PfasAopHubSpec {
         state_id: "washington",
         model_id: "wa_clark_county_pfas_hub",
@@ -100,8 +100,12 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         drought_note: "Regional Cedar/Tolt/Green River sharing + conservation sustain >=100% supply without summer well stress.",
     };
 
-    Ok(vec![
-        run_pfas_aop_hub(&clark_pfas)?,
-        run_arid_reuse_brackish(&puget_spokane)?,
-    ])
+    vec![
+        CorridorSpec::PfasAopHub(Box::new(clark_pfas)),
+        CorridorSpec::AridReuseBrackish(Box::new(puget_spokane)),
+    ]
+}
+
+pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
+    specs().iter().map(CorridorSpec::run).collect()
 }
