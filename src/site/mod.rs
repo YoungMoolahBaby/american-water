@@ -31,7 +31,7 @@ use crate::fixes::Fixes;
 use crate::governance::{FundingMechanism, Governance};
 use crate::profile::{JurisdictionKind, Profile, PyramidTier};
 use crate::regional::{
-    EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional,
+    EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional, StateModel,
 };
 use crate::standards::{
     concentration, CityReport, CityStatus, GapKind, StPaulUpgradeModel, Standard, Standards,
@@ -592,6 +592,51 @@ pub fn build_site_with_context(
     directory_href: &str,
     national_rank: Option<&NationalRankContext>,
 ) -> SiteBundle {
+    build_site_full(
+        scorecard,
+        standards,
+        cities,
+        fixes,
+        governance,
+        regional,
+        interconnect_model,
+        east_metro_model,
+        northeast_metro_model,
+        joint_powers_model,
+        st_paul_upgrade_model,
+        &[],
+        blueprint,
+        profile,
+        states,
+        tier,
+        asset_prefix,
+        directory_href,
+        national_rank,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn build_site_full(
+    scorecard: &Scorecard,
+    standards: &Standards,
+    cities: &[CityReport],
+    fixes: &Fixes,
+    governance: &Governance,
+    regional: Option<&Regional>,
+    interconnect_model: Option<&InterconnectModel>,
+    east_metro_model: Option<&EastMetroModel>,
+    northeast_metro_model: Option<&NortheastMetroModel>,
+    joint_powers_model: Option<&JointPowersModel>,
+    st_paul_upgrade_model: Option<&StPaulUpgradeModel>,
+    state_models: &[StateModel],
+    blueprint: Option<&Blueprint>,
+    profile: &Profile,
+    states: &[SiteStateLink],
+    tier: PyramidTier,
+    asset_prefix: &str,
+    directory_href: &str,
+    national_rank: Option<&NationalRankContext>,
+) -> SiteBundle {
     let mut html = String::new();
     let _ = write!(
         html,
@@ -699,12 +744,17 @@ pub fn build_site_with_context(
         } else {
             "Explore U.S. Map (50 States + DC &amp; PR)"
         };
+        let (badge_txt, lead_phrase) = if profile.has_wasm_sandbox {
+            ("L4 Flagship Blueprint", "is the flagship L4 blueprint")
+        } else {
+            ("L4 Engineering Blueprint", "is a Goodhart-gated L4 blueprint")
+        };
         let _ = write!(
             html,
             r#"    <div class="vision-banner">
       <div class="vision-copy">
-        <span class="pill pill-pass mono">L4 Flagship Blueprint</span>
-        <strong>{}</strong> is the flagship L4 blueprint inside <strong>American Water</strong> — an open, zero-drift drinking-water scorecard spanning <strong>{scope_phrase}</strong> and <strong>{} utilities</strong>.
+        <span class="pill pill-pass mono">{badge_txt}</span>
+        <strong>{}</strong> {lead_phrase} inside <strong>American Water</strong> — an open, zero-drift drinking-water scorecard spanning <strong>{scope_phrase}</strong> and <strong>{} utilities</strong>.
       </div>
       <a class="vision-cta" href="{}">{cta_phrase} &amp; {cities_total}-Utility Explorer &rarr;</a>
     </div>
@@ -726,6 +776,7 @@ pub fn build_site_with_context(
         east_metro_model,
         northeast_metro_model,
         joint_powers_model,
+        state_models,
         profile,
     ));
     html.push_str(&render_governance_section(governance, scorecard, standards, cities, fixes, profile));
@@ -738,7 +789,14 @@ pub fn build_site_with_context(
             joint_powers_model,
             st_paul_upgrade_model,
         );
-        html.push_str(&render_blueprint_section(bp, &rollup, cities, governance));
+        html.push_str(&render_blueprint_section(
+            bp,
+            &rollup,
+            state_models,
+            cities,
+            governance,
+            profile,
+        ));
     }
     if profile.has_wasm_sandbox {
         html.push_str(&render_sandbox_section(asset_prefix));
@@ -746,8 +804,10 @@ pub fn build_site_with_context(
 
     let footer_sources = if profile.has_wasm_sandbox {
         "Generated directly from validated TOML files (<code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>, plus verified CortenForge model snapshots &amp; <code>site/explorer.wasm</code>) via <code>cargo run -- site</code>."
+    } else if blueprint.is_some() {
+        "Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/models/*.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>) via <code>cargo run -- site</code>."
     } else {
-        "Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/governance.toml</code>) via <code>cargo run -- site</code>."
+        "Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/governance.toml</code>) via <code>cargo run -- site</code>."
     };
     let _ = write!(
         html,

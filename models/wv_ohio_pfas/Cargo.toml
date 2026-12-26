@@ -1,0 +1,9 @@
+[package]
+name = "american-water-wv-ohio-pfas"
+version = "0.1.0"
+edition = "2021"
+description = "Goodhart-gated CortenForge GAC Empty-Bed-Contact-Time (EBCT) & regional PFAS pooling model for Parkersburg and Wood County PSDs in the Mid-Ohio Valley C8/PFOA corridor (West Virginia L4)."
+publish = false
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

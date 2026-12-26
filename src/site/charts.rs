@@ -6,7 +6,7 @@ use super::{esc, source_pill};
 use crate::blueprint::BlueprintRollup;
 use crate::fixes::{format_millions, format_range, Fixes};
 use crate::regional::{
-    EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional,
+    EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional, StateModel,
 };
 use crate::standards::{concentration, CityReport, StPaulUpgradeModel};
 use crate::number;
@@ -1467,5 +1467,177 @@ pub(super) fn render_mccarrons_balance_svg(r: &BlueprintRollup) -> String {
 
     svg.push_str("</svg></figure>\n");
     svg
+}
+
+fn render_state_model_svg(m: &StateModel) -> String {
+    if m.scenario.is_empty() {
+        return String::new();
+    }
+    let max_val = m
+        .scenario
+        .iter()
+        .map(|s| s.capex_m.max(s.npv_m).max(s.stressed_npv_m))
+        .fold(1.0_f64, f64::max)
+        * 1.15;
+    let row_h = 46.0_f64;
+    let h = 44.0 + (m.scenario.len() as f64) * row_h + 14.0;
+    let x0 = 215.0_f64;
+    let bar_max_w = 405.0_f64;
+
+    let mut svg = String::new();
+    let _ = writeln!(
+        svg,
+        "<figure class=\"svg-chart-wrap\"><figcaption class=\"small muted\" style=\"margin-bottom:0.35rem\"><strong>Chart:</strong> Capex (solid bar) and 20-year NPV (lighter bar) across scenarios for {}. Green = Goodhart Gate PASS; red = FAIL (naive proxy or uncertified path).</figcaption><svg viewBox=\"0 0 740 {h:.0}\" class=\"data-svg\" role=\"img\" aria-label=\"{}\">",
+        esc(&m.meta.title),
+        esc(&m.meta.title),
+    );
+    svg.push_str(&format!("<rect x=\"0\" y=\"0\" width=\"740\" height=\"{h:.0}\" fill=\"#faf9f7\" rx=\"6\"/>"));
+    svg.push_str("<text x=\"16\" y=\"22\" font-size=\"11\" font-weight=\"700\" fill=\"#14191f\">Scenario Comparison: Capex vs. 20-yr NPV ($M)</text>");
+    svg.push_str("<rect x=\"480\" y=\"12\" width=\"10\" height=\"10\" fill=\"#0d6832\" rx=\"2\"/><text x=\"494\" y=\"21\" font-size=\"9.5\" fill=\"#14191f\">PASS Capex</text>");
+    svg.push_str("<rect x=\"562\" y=\"12\" width=\"10\" height=\"10\" fill=\"#dc2626\" rx=\"2\"/><text x=\"576\" y=\"21\" font-size=\"9.5\" fill=\"#14191f\">FAIL Capex</text>");
+    svg.push_str("<rect x=\"642\" y=\"12\" width=\"10\" height=\"10\" fill=\"#94a3b8\" opacity=\"0.55\" rx=\"2\"/><text x=\"656\" y=\"21\" font-size=\"9.5\" fill=\"#14191f\">20-yr NPV</text>");
+
+    for (i, s) in m.scenario.iter().enumerate() {
+        let y = 38.0 + (i as f64) * row_h;
+        let fill = if s.passed { "#0d6832" } else { "#dc2626" };
+        let w_cap = (s.capex_m / max_val) * bar_max_w;
+        let w_npv = (s.npv_m / max_val) * bar_max_w;
+        let short_lbl: String = s.label.chars().take(31).collect();
+        let _ = writeln!(
+            svg,
+            "<text x=\"206\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#14191f\">{}</text>",
+            y + 13.0,
+            esc(&short_lbl),
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"206\" y=\"{:.1}\" text-anchor=\"end\" font-size=\"8.8\" fill=\"{fill}\" font-family=\"ui-monospace,monospace\">{} {}/{}</text>",
+            y + 26.0,
+            if s.passed { "PASS" } else { "FAIL" },
+            s.checks_passed,
+            s.checks_total,
+        );
+        let _ = writeln!(
+            svg,
+            "<rect x=\"{x0:.1}\" y=\"{:.1}\" width=\"{w_cap:.1}\" height=\"13\" fill=\"{fill}\" rx=\"2\"/>",
+            y + 2.0,
+        );
+        let _ = writeln!(
+            svg,
+            "<rect x=\"{x0:.1}\" y=\"{:.1}\" width=\"{w_npv:.1}\" height=\"11\" fill=\"#64748b\" opacity=\"0.42\" rx=\"2\"/>",
+            y + 18.0,
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"630\" y=\"{:.1}\" font-size=\"9.5\" font-weight=\"700\" fill=\"{fill}\" font-family=\"ui-monospace,monospace\">${:.1}M cap</text>",
+            y + 12.0,
+            s.capex_m,
+        );
+        let _ = writeln!(
+            svg,
+            "<text x=\"630\" y=\"{:.1}\" font-size=\"9\" fill=\"#475569\" font-family=\"ui-monospace,monospace\">${:.1}M NPV</text>",
+            y + 26.0,
+            s.npv_m,
+        );
+    }
+
+    svg.push_str("</svg></figure>\n");
+    svg
+}
+
+pub(super) fn render_state_model_block(m: &StateModel) -> String {
+    let n_pass = m.gate_check.iter().filter(|c| c.passed).count();
+    let n_tot = m.gate_check.len();
+    let n_holdout = m.gate_check.iter().filter(|c| c.is_holdout).count();
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "<div class=\"card\" id=\"model-{}\" data-state-model=\"{}\">",
+        esc(&m.meta.id),
+        esc(&m.meta.id),
+    );
+    let _ = writeln!(
+        out,
+        "<div class=\"card-head\"><div><h3 class=\"card-title\">CortenForge L4 Model: {}</h3><p class=\"card-desc\">{}</p></div><span class=\"pill pill-pass mono\">Goodhart Gate {n_pass}/{n_tot} ({n_holdout} holdouts)</span></div>",
+        esc(&m.meta.title),
+        esc(&m.meta.subtitle),
+    );
+    let _ = writeln!(
+        out,
+        "<div class=\"callout-bar\" style=\"margin-bottom:0.85rem\"><div><strong>Key Finding:</strong> {}</div><span class=\"pill pill-pass mono\">{}</span></div>",
+        esc(&m.meta.key_finding),
+        esc(&m.meta.savings_label),
+    );
+    let _ = writeln!(
+        out,
+        "<p class=\"small muted\" style=\"margin:0 0 0.75rem\"><strong>Engine:</strong> <code>{}</code> · <strong>Anchors vs. assumptions:</strong> {}</p>",
+        esc(&m.meta.engine),
+        esc(&m.meta.assumptions_note),
+    );
+
+    out.push_str(&render_state_model_svg(m));
+
+    out.push_str("<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Scenario</th><th class=\"num\">Capex (2026$)</th><th class=\"num\">$/Person</th><th class=\"num\">20-yr NPV</th><th class=\"num\">Stressed NPV</th><th>Key Physics</th><th>Goodhart Gate</th></tr></thead><tbody>\n");
+    for s in &m.scenario {
+        let pill = if s.passed {
+            format!(
+                "<span class=\"pill pill-pass mono\">PASS {}/{}</span>",
+                s.checks_passed, s.checks_total
+            )
+        } else {
+            format!(
+                "<span class=\"pill pill-fail mono\">FAIL {}/{}</span>",
+                s.checks_passed, s.checks_total
+            )
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td><strong>{}</strong><div class=\"small muted\">{}</div></td><td class=\"num mono\"><strong>${:.1}M</strong></td><td class=\"num mono\">${}</td><td class=\"num mono\">${:.1}M</td><td class=\"num mono\">${:.1}M</td><td class=\"small mono\">{}</td><td>{}</td></tr>",
+            esc(&s.label),
+            esc(&s.summary),
+            s.capex_m,
+            esc(&number(s.capex_per_person.round())),
+            s.npv_m,
+            s.stressed_npv_m,
+            esc(&s.key_metric_value),
+            pill,
+        );
+    }
+    out.push_str("</tbody></table></div>\n");
+
+    let _ = writeln!(
+        out,
+        "<details class=\"ref-details\" style=\"margin-top:0.85rem;border-top:1px solid var(--border);padding-top:0.65rem\"><summary class=\"ref-summary\">Inspect all {} Goodhart Gate checks ({} code + {} unseen holdout shocks)</summary>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Type</th><th>Check</th><th class=\"num\">Actual</th><th class=\"num\">Requirement</th><th>Result</th><th>Margin &amp; Rationale</th></tr></thead><tbody>",
+        n_tot,
+        n_tot - n_holdout,
+        n_holdout,
+    );
+    for c in &m.gate_check {
+        let kind = if c.is_holdout {
+            "<span class=\"pill pill-warn mono\">HOLDOUT</span>"
+        } else {
+            "<span class=\"pill pill-group mono\">CODE</span>"
+        };
+        let res = if c.passed {
+            "<span class=\"pill pill-pass mono\">PASS</span>"
+        } else {
+            "<span class=\"pill pill-fail mono\">FAIL</span>"
+        };
+        let _ = writeln!(
+            out,
+            "<tr><td>{}</td><td><strong>{}</strong></td><td class=\"num mono\">{:.2} {}</td><td class=\"num mono\">{} {:.2} {}</td><td>{}</td><td class=\"small muted\">{}</td></tr>",
+            kind,
+            esc(&c.name),
+            c.actual,
+            esc(&c.unit),
+            esc(&c.op),
+            c.threshold,
+            esc(&c.unit),
+            res,
+            esc(&c.note),
+        );
+    }
+    out.push_str("</tbody></table></div></details>\n</div>\n");
+    out
 }
 

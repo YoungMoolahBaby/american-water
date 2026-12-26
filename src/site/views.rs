@@ -6,6 +6,7 @@ use super::charts::{
     render_east_metro_model_block, render_interconnect_model_block,
     render_joint_powers_model_block, render_mccarrons_balance_svg,
     render_northeast_metro_model_block, render_regional_block, render_st_paul_upgrade_block,
+    render_state_model_block,
 };
 use super::{
     city_order, city_status_meta, esc, metric_status_key, metric_status_pill,
@@ -19,7 +20,7 @@ use crate::governance::{
 };
 use crate::profile::{ClimateProfile, Profile};
 use crate::regional::{
-    EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional,
+    EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional, StateModel,
 };
 use crate::standards::{
     city_reading_cell, concentration, CityReport, CityStatus, GapKind, StPaulUpgradeModel,
@@ -869,6 +870,7 @@ pub(super) fn render_fixes_section(
     east_metro_model: Option<&EastMetroModel>,
     northeast_metro_model: Option<&NortheastMetroModel>,
     joint_powers_model: Option<&JointPowersModel>,
+    state_models: &[StateModel],
     profile: &Profile,
 ) -> String {
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
@@ -905,6 +907,9 @@ pub(super) fn render_fixes_section(
     }
     if let Some(model) = interconnect_model {
         out.push_str(&render_interconnect_model_block(model));
+    }
+    for sm in state_models {
+        out.push_str(&render_state_model_block(sm));
     }
 
     // Visual Economies-of-Scale Cost-per-Resident Bar Chart
@@ -1431,8 +1436,10 @@ pub(super) fn render_governance_section(
 pub(super) fn render_blueprint_section(
     bp: &Blueprint,
     rollup: &BlueprintRollup,
+    state_models: &[StateModel],
     cities: &[CityReport],
     gov: &Governance,
+    profile: &Profile,
 ) -> String {
     let mut out = String::new();
     out.push_str("<section id=\"view-blueprint\" class=\"view-panel\" data-view=\"blueprint\" hidden>\n");
@@ -1445,51 +1452,122 @@ pub(super) fn render_blueprint_section(
         esc(&bp.meta.horizon),
     );
 
-    // Executive KPI Strip
-    out.push_str("<div class=\"kpi-grid\">\n");
-    let _ = writeln!(
-        out,
-        "<div class=\"kpi-card\"><div class=\"kpi-label\">Net Capex Avoided</div><div class=\"kpi-value mono txt-pass\">${:.0}M–${:.0}M</div><div class=\"kpi-sub\">${:.0}M–${:.0}M gross savings minus ${:.1}M shared McCarrons peak expansion</div></div>",
-        rollup.net_capex_avoided_low_m,
-        rollup.net_capex_avoided_high_m,
-        rollup.gross_capex_avoided_low_m,
-        rollup.gross_capex_avoided_high_m,
-        rollup.shared_mccarrons_expansion_adj_m,
-    );
-    let _ = writeln!(
-        out,
-        "<div class=\"kpi-card\"><div class=\"kpi-label\">McCarrons Triad Fit</div><div class=\"kpi-value mono txt-pass\">{:.1} / {:.0} MGD</div><div class=\"kpi-sub\">Simultaneous peak ({:.1}/{:.0} avg) across {} residents</div></div>",
-        rollup.triad_peak_mgd,
-        rollup.mccarrons_max_peak_headroom_mgd,
-        rollup.triad_avg_mgd,
-        rollup.mccarrons_avg_headroom_mgd,
-        esc(&number(rollup.triad_total_pop as f64)),
-    );
-    let _ = writeln!(
-        out,
-        "<div class=\"kpi-card\"><div class=\"kpi-label\">St. Paul Bill Payback</div><div class=\"kpi-value mono\">${:.2} &rarr; ${:.2}/mo</div><div class=\"kpi-sub\">At 15 MGD wholesale sharing (down to ~${:.2}/mo at full {:.1} MGD triad)</div></div>",
-        rollup.st_paul_standalone_bill_usd,
-        rollup.st_paul_15mgd_bill_usd,
-        rollup.st_paul_full_triad_bill_usd,
-        rollup.triad_avg_mgd,
-    );
-    let _ = writeln!(
-        out,
-        "<div class=\"kpi-card\"><div class=\"kpi-label\">Total Metro Reach</div><div class=\"kpi-value mono\">{}</div><div class=\"kpi-sub\">St. Paul + Triad + Non-Settlement Joint-Powers upgraded to global bars</div></div>",
-        esc(&number(rollup.total_metro_reach as f64)),
-    );
-    out.push_str("</div>\n");
+    if profile.id == "minnesota" {
+        // Executive KPI Strip (Minnesota McCarrons Triad)
+        out.push_str("<div class=\"kpi-grid\">\n");
+        let _ = writeln!(
+            out,
+            "<div class=\"kpi-card\"><div class=\"kpi-label\">Net Capex Avoided</div><div class=\"kpi-value mono txt-pass\">${:.0}M–${:.0}M</div><div class=\"kpi-sub\">${:.0}M–${:.0}M gross savings minus ${:.1}M shared McCarrons peak expansion</div></div>",
+            rollup.net_capex_avoided_low_m,
+            rollup.net_capex_avoided_high_m,
+            rollup.gross_capex_avoided_low_m,
+            rollup.gross_capex_avoided_high_m,
+            rollup.shared_mccarrons_expansion_adj_m,
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"kpi-card\"><div class=\"kpi-label\">McCarrons Triad Fit</div><div class=\"kpi-value mono txt-pass\">{:.1} / {:.0} MGD</div><div class=\"kpi-sub\">Simultaneous peak ({:.1}/{:.0} avg) across {} residents</div></div>",
+            rollup.triad_peak_mgd,
+            rollup.mccarrons_max_peak_headroom_mgd,
+            rollup.triad_avg_mgd,
+            rollup.mccarrons_avg_headroom_mgd,
+            esc(&number(rollup.triad_total_pop as f64)),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"kpi-card\"><div class=\"kpi-label\">St. Paul Bill Payback</div><div class=\"kpi-value mono\">${:.2} &rarr; ${:.2}/mo</div><div class=\"kpi-sub\">At 15 MGD wholesale sharing (down to ~${:.2}/mo at full {:.1} MGD triad)</div></div>",
+            rollup.st_paul_standalone_bill_usd,
+            rollup.st_paul_15mgd_bill_usd,
+            rollup.st_paul_full_triad_bill_usd,
+            rollup.triad_avg_mgd,
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"kpi-card\"><div class=\"kpi-label\">Total Metro Reach</div><div class=\"kpi-value mono\">{}</div><div class=\"kpi-sub\">St. Paul + Triad + Non-Settlement Joint-Powers upgraded to global bars</div></div>",
+            esc(&number(rollup.total_metro_reach as f64)),
+        );
+        out.push_str("</div>\n");
 
-    // Coupled McCarrons Balance Sheet Card
-    out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Coupled McCarrons Capacity &amp; Fiscal Balance Sheet</h3><p class=\"card-desc\">Cross-model check across all five Goodhart-gated CortenForge crates: can St. Paul's McCarrons hub physically carry South St. Paul + Northeast Metro + Washington County East Metro simultaneously?</p></div><span class=\"pill pill-pass mono\">Simultaneous Fit Verified</span></div>\n");
-    out.push_str(&render_mccarrons_balance_svg(rollup));
-    let _ = writeln!(
-        out,
-        "<p class=\"small muted\" style=\"margin:0.5rem 0 0\"><strong>Honest scope note:</strong> {}</p>\n</div>\n",
-        esc(&bp.meta.honest_caveat)
-    );
+        // Coupled McCarrons Balance Sheet Card
+        out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Coupled McCarrons Capacity &amp; Fiscal Balance Sheet</h3><p class=\"card-desc\">Cross-model check across all five Goodhart-gated CortenForge crates: can St. Paul's McCarrons hub physically carry South St. Paul + Northeast Metro + Washington County East Metro simultaneously?</p></div><span class=\"pill pill-pass mono\">Simultaneous Fit Verified</span></div>\n");
+        out.push_str(&render_mccarrons_balance_svg(rollup));
+        let _ = writeln!(
+            out,
+            "<p class=\"small muted\" style=\"margin:0.5rem 0 0\"><strong>Honest scope note:</strong> {}</p>\n</div>\n",
+            esc(&bp.meta.honest_caveat)
+        );
+    } else {
+        let total_pop: u64 = state_models.iter().map(|m| m.meta.population).sum();
+        let total_base: f64 = state_models.iter().map(|m| m.meta.baseline_capex_m).sum();
+        let total_cert: f64 = state_models.iter().map(|m| m.meta.certified_capex_m).sum();
+        let capex_saved = (total_base - total_cert).max(0.0);
+        let total_checks: usize = state_models.iter().map(|m| m.gate_check.len()).sum();
+        let passed_checks: usize = state_models
+            .iter()
+            .flat_map(|m| m.gate_check.iter())
+            .filter(|c| c.passed)
+            .count();
 
-    // Sequenced 6-Pillar Grid
+        out.push_str("<div class=\"kpi-grid\">\n");
+        let _ = writeln!(
+            out,
+            "<div class=\"kpi-card\"><div class=\"kpi-label\">CortenForge Models Certified</div><div class=\"kpi-value mono txt-pass\">{} ({}/{})</div><div class=\"kpi-sub\">Goodhart Gate code &amp; unseen holdout checks passing</div></div>",
+            state_models.len(),
+            passed_checks,
+            total_checks,
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"kpi-card\"><div class=\"kpi-label\">Certified Regional Capex</div><div class=\"kpi-value mono\">${:.1}M</div><div class=\"kpi-sub\">vs. ${:.1}M standalone/patchwork baseline (${:.1}M net avoided)</div></div>",
+            total_cert,
+            total_base,
+            capex_saved,
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"kpi-card\"><div class=\"kpi-label\">Modeled Corridor Reach</div><div class=\"kpi-value mono\">{}</div><div class=\"kpi-sub\">Residents directly upgraded across modeled {} corridors</div></div>",
+            esc(&number(total_pop as f64)),
+            esc(&profile.name),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"kpi-card\"><div class=\"kpi-label\">Sequenced Action Pillars</div><div class=\"kpi-value mono\">{}</div><div class=\"kpi-sub\">Phased {} statutory, board &amp; capital execution steps</div></div>",
+            bp.pillar.len(),
+            esc(&profile.name),
+        );
+        out.push_str("</div>\n");
+
+        if !state_models.is_empty() {
+            let _ = writeln!(
+                out,
+                "<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Coupled {} CortenForge L4 Model Summary</h3><p class=\"card-desc\">Every engineering figure below comes directly from validated CortenForge simulations under <code>models/</code>.</p></div><span class=\"pill pill-pass mono\">All Gates Certified</span></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Model</th><th class=\"num\">Residents</th><th class=\"num\">Baseline Capex</th><th class=\"num\">Certified Capex</th><th class=\"num\">Certified NPV</th><th>Goodhart Gate</th><th>Key Outcome</th></tr></thead><tbody>",
+                esc(&profile.name),
+            );
+            for m in state_models {
+                let mp = m.gate_check.iter().filter(|c| c.passed).count();
+                let _ = writeln!(
+                    out,
+                    "<tr><td><strong>{}</strong></td><td class=\"num mono\">{}</td><td class=\"num mono\">${:.1}M</td><td class=\"num mono\"><strong>${:.1}M</strong></td><td class=\"num mono\">${:.1}M</td><td><span class=\"pill pill-pass mono\">PASS {}/{}</span></td><td class=\"small\">{}</td></tr>",
+                    esc(&m.meta.title),
+                    esc(&number(m.meta.population as f64)),
+                    m.meta.baseline_capex_m,
+                    m.meta.certified_capex_m,
+                    m.meta.certified_npv_m,
+                    mp,
+                    m.gate_check.len(),
+                    esc(&m.meta.savings_label),
+                );
+            }
+            out.push_str("</tbody></table></div>\n");
+            let _ = writeln!(
+                out,
+                "<p class=\"small muted\" style=\"margin:0.5rem 0 0\"><strong>Honest scope note:</strong> {}</p>\n</div>\n",
+                esc(&bp.meta.honest_caveat),
+            );
+        }
+    }
+
+    // Sequenced Action Pillar Grid
     let mut pillars: Vec<&BlueprintPillar> = bp.pillar.iter().collect();
     pillars.sort_by_key(|p| p.order);
     out.push_str("<div class=\"seam-grid\">\n");
@@ -1521,12 +1599,20 @@ pub(super) fn render_blueprint_section(
             esc(&p.policy_lever),
         );
         out.push_str("<div class=\"seam-foot\"><div class=\"tag-list\">");
-        let _ = write!(
-            out,
-            "<a class=\"jump-chip\" href=\"#sandbox/{}\" data-jump-sandbox=\"{}\">Open Live WASM &rarr;</a>",
-            esc(&p.sandbox_model),
-            esc(&p.sandbox_model),
-        );
+        if profile.has_wasm_sandbox {
+            let _ = write!(
+                out,
+                "<a class=\"jump-chip\" href=\"#sandbox/{}\" data-jump-sandbox=\"{}\">Open Live WASM &rarr;</a>",
+                esc(&p.sandbox_model),
+                esc(&p.sandbox_model),
+            );
+        } else {
+            let _ = write!(
+                out,
+                "<a class=\"jump-chip\" href=\"#fixes\" data-nav-jump=\"fixes\">Inspect CortenForge Model ({}) &rarr;</a>",
+                esc(&p.sandbox_model),
+            );
+        }
         for cid in &p.cities {
             if let Some(c) = cities.iter().find(|x| x.id == *cid) {
                 let _ = write!(

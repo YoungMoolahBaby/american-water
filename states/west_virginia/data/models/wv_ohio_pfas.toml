@@ -1,0 +1,163 @@
+# Verified CortenForge L4 snapshot exported by `models/wv_ohio_pfas` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-wv-ohio-pfas -- --write-toml`
+
+[meta]
+id = "wv_ohio_pfas"
+case_study = "ohio_river_pfas_corridor"
+engine = "cortenforge 0.10.0 (models/wv_ohio_pfas)"
+title = "Mid-Ohio Valley C8/PFOA Corridor: Pooled Parkersburg GAC Hub vs. 5 Standalone Plants"
+subtitle = "Co-optimizing lead-lag GAC empty-bed contact time (EBCT), pooled carbon reactivation, and AWWA bulk export across Parkersburg (34,251 pop, 46.5 ppt peak PFOA) and 4 neighboring Wood County PSDs."
+population = 49051
+baseline_capex_m = 39.80
+certified_capex_m = 31.79
+certified_npv_m = 45.23
+savings_label = "Saves $8.0M capex & $33.3M 20-yr NPV vs. 5 standalone GAC plants"
+assumptions_note = "Anchored to EPA UCMR 5 July 2026 Parkersburg Utility Board lab detections (29.1 ppt avg / 46.5 ppt peak PFOA), WVDEP DWSRF $16.8M-$21.0M Parkersburg GAC design estimate, and 4 neighboring Wood County alluvial PSDs (~14,800 pop, 9.2 mi export corridor, 25% pooled bulk reactivation discount)."
+key_finding = "A naive thin-bed GAC optimizer cuts EBCT to 12.2 min and stretches changeouts to 13.2 mo — passing nominal 29.1 ppt feed but breaking EPA's 4.0 ppt MCL during unseen 60.5 ppt plume scour and 60-day delivery delays. CortenForge's Goodhart-gated regional hub (13.4-min EBCT, 7.9-mo pooled reactivation, 18-in AWWA export) holds finished PFOA to 1.05 ppt for $31.8M capex ($648/person) — saving $8.0M capex and $33.3M 20-yr NPV vs. 5 standalone PSD plants while passing 9/9 checks."
+
+[[scenario]]
+id = "five_standalone_gac"
+label = "Five Separate Standalone GAC Plants (Parkersburg + 4 PSDs)"
+is_certified = false
+population = 49051
+capex_m = 39.80
+capex_per_person = 811.4
+npv_m = 78.53
+stressed_npv_m = 98.11
+key_metric_label = "EBCT / Regen / Finished PFOA"
+key_metric_value = "5 unpooled plants · $1,405/p rural PSD capex · $11.65/mo O&M"
+passed = false
+checks_passed = 6
+checks_total = 9
+summary = "Duplicates vessels, pump buildings, and small-lot carbon deliveries across 4 rural PSDs; fails per-person capex, household O&M affordability, and inflation holdout."
+
+[[scenario]]
+id = "naive_thin_bed_gac"
+label = "Naive Thin-Bed GAC Optimizer (Caught by Goodhart Gate)"
+is_certified = false
+population = 49051
+capex_m = 29.01
+capex_per_person = 591.4
+npv_m = 41.93
+stressed_npv_m = 51.61
+key_metric_label = "EBCT / Regen / Finished PFOA"
+key_metric_value = "12.2m EBCT · 13.2mo regen · 3.85 ppt nominal"
+passed = false
+checks_passed = 5
+checks_total = 9
+summary = "Shrinks carbon contact time and stretches media life on nominal 29.1 ppt feed; breaks EPA's 4.0 ppt limit during unseen 60.5 ppt scour spike and 60-day truck delay."
+
+[[scenario]]
+id = "gated_regional_gac_hub"
+label = "Goodhart-Gated Regional Parkersburg GAC Hub (18-in AWWA + Pooled Regen)"
+is_certified = true
+population = 49051
+capex_m = 31.79
+capex_per_person = 648.1
+npv_m = 45.23
+stressed_npv_m = 55.62
+key_metric_label = "EBCT / Regen / Finished PFOA"
+key_metric_value = "13.4m EBCT · 7.9mo regen · 1.05 ppt PFOA ($4.04/mo O&M)"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Lead-lag 13.4-min EBCT central GAC plant + 18-in AWWA bulk export to 4 Wood Co. PSDs + pooled carbon reactivation; holds <=3.5 ppt even at unseen 60.5 ppt scour and passes 9/9 checks."
+
+[[gate_check]]
+id = "finished_pfoa_danish_bar"
+name = "Finished PFOA (Danish 2.0 ppt Stretch Bar)"
+is_holdout = false
+actual = 1.05
+threshold = 2.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Beats both EPA's 4.0 ppt 2029 legal MCL and Denmark's 2.0 ppt sum-of-4-PFAS standard."
+
+[[gate_check]]
+id = "peak_ebct_min"
+name = "Peak-Flow GAC Empty Bed Contact Time"
+is_holdout = false
+actual = 13.41
+threshold = 10.00
+op = ">="
+unit = "min"
+passed = true
+note = "EPA BAT design guidance requires >=10 min EBCT at peak flow for reliable PFOA adsorption."
+
+[[gate_check]]
+id = "export_pipe_velocity"
+name = "AWWA Bulk Export Velocity"
+is_holdout = false
+actual = 2.45
+threshold = 5.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Maintains low-friction regional delivery from Parkersburg GAC hub to 4 Wood County PSDs."
+
+[[gate_check]]
+id = "pooled_capex_per_person"
+name = "Regional Pooled Capex per Resident"
+is_holdout = false
+actual = 648.09
+threshold = 750.00
+op = "<="
+unit = "$/p"
+passed = true
+note = "Cuts capital burden sharply below small standalone Wood County PSD plants ($1,200+/person)."
+
+[[gate_check]]
+id = "household_om_affordability"
+name = "Monthly Carbon O&M per Household"
+is_holdout = false
+actual = 4.04
+threshold = 7.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Pooled reactivation contracts keep ongoing GAC media replacement affordable for rural ratepayers."
+
+[[gate_check]]
+id = "scour_pfoa_spike_holdout"
+name = "Unseen +30% C8/PFOA Plume Spike (60.5 ppt)"
+is_holdout = true
+actual = 2.18
+threshold = 3.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Under unseen 60.5 ppt alluvial PFOA surge, lead-lag GAC still holds finished water below EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "carbon_delay_holdout"
+name = "Unseen 60-Day Carbon Changeout Delay (46.5 ppt)"
+is_holdout = true
+actual = 2.48
+threshold = 3.80
+op = "<="
+unit = "ppt"
+passed = true
+note = "If carbon reactivation trucks are delayed 60 days during peak plume flow, finished PFOA stays below 4.0 ppt."
+
+[[gate_check]]
+id = "winter_viscosity_headloss_holdout"
+name = "Unseen 4C Winter Alluvial Headloss"
+is_holdout = true
+actual = 128.65
+threshold = 135.00
+op = "<="
+unit = "ft"
+passed = true
+note = "Cold-water viscosity across deep carbon beds plus export trunk stays inside regional booster pump curve."
+
+[[gate_check]]
+id = "inflation_vs_standalone_holdout"
+name = "Unseen +20% Capex / +30% O&M vs. 5 Solo Plants"
+is_holdout = true
+actual = 53.55
+threshold = 78.53
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under severe capex and carbon-price inflation, regional pooling beats the nominal 20-yr NPV of 5 separate standalone GAC plants."

@@ -1,0 +1,9 @@
+[package]
+name = "american-water-wv-kanawha"
+version = "0.1.0"
+edition = "2021"
+description = "Goodhart-gated CortenForge model for Kanawha Valley secondary river intake, steep-terrain mountain PSD consolidation, DMA leak recovery, and outer-zone TTHM control (West Virginia L4)."
+publish = false
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

@@ -232,12 +232,21 @@ fn render_us_tile_map(rows: &[StateDirectoryRow], triage: &[ComputedTriage]) -> 
         out.push_str("          </a>\n");
     }
 
-    out.push_str(
-        r#"        </svg>
-      </div>
-      <div class="us-map-foot small muted">Gold dot marks the flagship <strong>L4 Blueprint Apex</strong> (Minnesota). All 51 other tracked U.S. jurisdictions (49 states + D.C. &amp; Puerto Rico) plus Tribal Nations are at <strong>L3.5 Metro Taps &amp; Regional Hubs</strong>.</div>
-    </div>
-"#,
+    let l4_names: Vec<&str> = rows
+        .iter()
+        .filter(|r| r.tier == PyramidTier::L4Blueprint)
+        .map(|r| r.name.as_str())
+        .collect();
+    let n_l3_map = rows.len().saturating_sub(l4_names.len());
+    let dot_word = if l4_names.len() == 1 {
+        "Gold dot marks the"
+    } else {
+        "Gold dots mark"
+    };
+    let _ = writeln!(
+        out,
+        "        </svg>\n      </div>\n      <div class=\"us-map-foot small muted\">{dot_word} <strong>L4 Blueprint</strong> apex ({}). All {n_l3_map} other tracked U.S. jurisdictions plus Tribal Nations are at <strong>L3.5 Metro Taps &amp; Regional Hubs</strong>.</div>\n    </div>",
+        esc(&l4_names.join(", ")),
     );
     out
 }
@@ -654,6 +663,7 @@ pub fn build_national_directory_with_cities(
 "#
     );
     html.push_str(&render_pyramid_topbar(states, "index.html", true, None));
+    let bp_word = if n_l4 == 1 { "blueprint" } else { "blueprints" };
     let _ = write!(
         html,
         r#"    <div class="container header-inner">
@@ -663,7 +673,7 @@ pub fn build_national_directory_with_cities(
       </div>
       <div class="meta-pills mono">
         <span>{n_total} jurisdictions + Tribal overlay</span>
-        <span>{n_l4} L4 blueprint</span>
+        <span>{n_l4} L4 {bp_word}</span>
         <span>{n_l3} L3.5 regional hubs</span>
         <span>{total_cities} utilities</span>
         <span>{total_hubs} hubs &middot; {total_corridors} corridors (+{} MGD)</span>

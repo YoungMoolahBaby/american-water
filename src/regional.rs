@@ -83,7 +83,7 @@ pub struct InterconnectScenario {
     pub summary: String,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct InterconnectGateCheck {
     pub id: String,
@@ -469,6 +469,149 @@ impl JointPowersModel {
     }
 }
 
+/// State-generic verified CortenForge L4 model snapshot (`data/models/<id>.toml`).
+/// Allows any U.S. jurisdiction to plug in Goodhart-gated physical & cost models
+/// without adding state-specific Rust structs to the root crate.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StateModel {
+    pub meta: StateModelMeta,
+    #[serde(default)]
+    pub scenario: Vec<StateModelScenario>,
+    #[serde(default)]
+    pub gate_check: Vec<InterconnectGateCheck>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StateModelMeta {
+    pub id: String,
+    pub case_study: String,
+    pub engine: String,
+    pub title: String,
+    pub subtitle: String,
+    pub population: u64,
+    pub baseline_capex_m: f64,
+    pub certified_capex_m: f64,
+    pub certified_npv_m: f64,
+    pub savings_label: String,
+    pub assumptions_note: String,
+    pub key_finding: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StateModelScenario {
+    pub id: String,
+    pub label: String,
+    pub is_certified: bool,
+    pub population: u64,
+    pub capex_m: f64,
+    pub capex_per_person: f64,
+    pub npv_m: f64,
+    pub stressed_npv_m: f64,
+    pub key_metric_label: String,
+    pub key_metric_value: String,
+    pub passed: bool,
+    pub checks_passed: usize,
+    pub checks_total: usize,
+    pub summary: String,
+}
+
+impl StateModel {
+    pub fn parse(text: &str) -> Result<Self, toml::de::Error> {
+        toml::from_str(text)
+    }
+
+    pub fn check(&self, regional: &Regional) -> Vec<String> {
+        let mut problems = Vec::new();
+        let label = if self.meta.id.trim().is_empty() {
+            "<empty>"
+        } else {
+            self.meta.id.as_str()
+        };
+        if !is_valid_id(&self.meta.id) {
+            problems.push(format!("state_model.{label}: invalid meta.id"));
+        }
+        if !regional
+            .case_study
+            .iter()
+            .any(|cs| cs.id == self.meta.case_study)
+        {
+            problems.push(format!(
+                "state_model.{label}: unknown regional case_study '{}'",
+                self.meta.case_study
+            ));
+        }
+        if !is_single_line_non_empty(&self.meta.title)
+            || !is_single_line_non_empty(&self.meta.engine)
+            || self.meta.key_finding.trim().is_empty()
+        {
+            problems.push(format!(
+                "state_model.{label}: title, engine, and key_finding cannot be blank"
+            ));
+        }
+        if self.meta.population == 0
+            || !self.meta.baseline_capex_m.is_finite()
+            || !self.meta.certified_capex_m.is_finite()
+            || !self.meta.certified_npv_m.is_finite()
+            || self.meta.certified_capex_m <= 0.0
+            || self.meta.certified_npv_m <= 0.0
+        {
+            problems.push(format!(
+                "state_model.{label}: population and cost fields must be positive finite numbers"
+            ));
+        }
+        if self.scenario.is_empty() {
+            problems.push(format!("state_model.{label}: no [[scenario]] entries"));
+        }
+        if self.gate_check.is_empty() {
+            problems.push(format!("state_model.{label}: no [[gate_check]] entries"));
+        }
+        let mut seen_scen = HashSet::new();
+        for s in &self.scenario {
+            if !is_valid_id(&s.id) {
+                problems.push(format!("state_model.{label}.scenario.{}: invalid id", s.id));
+            } else if !seen_scen.insert(s.id.as_str()) {
+                problems.push(format!(
+                    "state_model.{label}.scenario.{}: duplicate scenario id",
+                    s.id
+                ));
+            }
+            if s.checks_passed > s.checks_total || s.checks_total == 0 {
+                problems.push(format!(
+                    "state_model.{label}.scenario.{}: invalid check count {}/{}",
+                    s.id, s.checks_passed, s.checks_total
+                ));
+            }
+            if s.passed != (s.checks_passed == s.checks_total) {
+                problems.push(format!(
+                    "state_model.{label}.scenario.{}: passed flag inconsistent with check counts",
+                    s.id
+                ));
+            }
+            if !s.capex_m.is_finite()
+                || !s.npv_m.is_finite()
+                || !s.stressed_npv_m.is_finite()
+                || s.capex_m < 0.0
+                || s.npv_m < 0.0
+            {
+                problems.push(format!(
+                    "state_model.{label}.scenario.{}: cost fields must be non-negative finite numbers",
+                    s.id
+                ));
+            }
+        }
+        let has_certified_pass = self.scenario.iter().any(|s| s.is_certified && s.passed);
+        if !has_certified_pass {
+            problems.push(format!(
+                "state_model.{label}: must include at least one certified passing scenario"
+            ));
+        }
+        problems
+    }
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct RegionalHub {
@@ -828,6 +971,32 @@ pub fn regional_report_for(
     joint_powers: Option<&JointPowersModel>,
     profile: &Profile,
 ) -> String {
+    regional_report_with_models(
+        regional,
+        cities,
+        fixes,
+        model,
+        east_metro,
+        northeast_metro,
+        joint_powers,
+        &[],
+        profile,
+    )
+}
+
+/// Write `docs/REGIONAL.md` for any state, including state-generic `data/models/*.toml` CortenForge snapshots.
+#[allow(clippy::too_many_arguments)]
+pub fn regional_report_with_models(
+    regional: &Regional,
+    cities: &[CityReport],
+    fixes: &Fixes,
+    model: Option<&InterconnectModel>,
+    east_metro: Option<&EastMetroModel>,
+    northeast_metro: Option<&NortheastMetroModel>,
+    joint_powers: Option<&JointPowersModel>,
+    state_models: &[StateModel],
+    profile: &Profile,
+) -> String {
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
     let proj_map: HashMap<&str, &Project> = fixes.project.iter().map(|p| (p.id.as_str(), p)).collect();
     let rollup = regional.scale_rollup(cities, fixes);
@@ -1153,6 +1322,54 @@ pub fn regional_report_for(
                 s.npv_m,
                 s.ec_grant_coverage_pct,
                 verdict,
+            );
+        }
+    }
+
+    for sm in state_models {
+        let _ = writeln!(out, "\n## CortenForge Goodhart-gated physical model: {}\n", sm.meta.title);
+        let _ = writeln!(
+            out,
+            "Generated by `{}` (`data/models/{}.toml`). {}\n",
+            sm.meta.engine, sm.meta.id, sm.meta.key_finding
+        );
+        let _ = writeln!(out, "> **Anchors vs. assumptions:** {}\n", sm.meta.assumptions_note);
+        out.push_str("| Scenario | Capex (2026$) | $/Person | 20-yr NPV | Stressed NPV | Key Physics | Goodhart Gate |\n");
+        out.push_str("|---|---:|---:|---:|---:|---|---|\n");
+        for s in &sm.scenario {
+            let verdict = if s.passed {
+                format!("**PASS ({}/{})**", s.checks_passed, s.checks_total)
+            } else {
+                format!("FAIL ({}/{})", s.checks_passed, s.checks_total)
+            };
+            let _ = writeln!(
+                out,
+                "| {} | **${:.1}M** | ${} | ${:.1}M | ${:.1}M | {} | {} |",
+                escape_cell(&s.label),
+                s.capex_m,
+                number(s.capex_per_person.round()),
+                s.npv_m,
+                s.stressed_npv_m,
+                escape_cell(&s.key_metric_value),
+                verdict,
+            );
+        }
+        out.push_str("\n| Type | Goodhart Gate Check | Actual | Requirement | Result |\n");
+        out.push_str("|---|---|---:|---|---|\n");
+        for c in &sm.gate_check {
+            let kind = if c.is_holdout { "HOLDOUT" } else { "CODE" };
+            let res = if c.passed { "**PASS**" } else { "FAIL" };
+            let _ = writeln!(
+                out,
+                "| {} | {} | {:.2} {} | {} {:.2} {} | {} |",
+                kind,
+                escape_cell(&c.name),
+                c.actual,
+                escape_cell(&c.unit),
+                c.op,
+                c.threshold,
+                escape_cell(&c.unit),
+                res,
             );
         }
     }

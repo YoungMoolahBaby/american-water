@@ -4,8 +4,9 @@
 //! the five verified CortenForge model snapshots, and writes `docs/BLUEPRINT.md`.
 
 use crate::governance::Governance;
+use crate::profile::Profile;
 use crate::regional::{
-    EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional,
+    EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional, StateModel,
 };
 use crate::standards::{CityReport, StPaulUpgradeModel};
 use crate::{escape_cell, is_single_line_non_empty, is_valid_id, is_valid_url, number};
@@ -136,6 +137,16 @@ impl Blueprint {
     }
 
     pub fn check(&self, cities: &[CityReport], gov: &Governance) -> Vec<String> {
+        self.check_for(cities, gov, &[], &Profile::minnesota_default())
+    }
+
+    pub fn check_for(
+        &self,
+        cities: &[CityReport],
+        gov: &Governance,
+        state_models: &[StateModel],
+        profile: &Profile,
+    ) -> Vec<String> {
         let mut problems = Vec::new();
         if !is_single_line_non_empty(&self.meta.title) {
             problems.push("blueprint.meta.title cannot be blank".into());
@@ -147,6 +158,7 @@ impl Blueprint {
         let city_ids: HashSet<&str> = cities.iter().map(|c| c.id.as_str()).collect();
         let body_ids: HashSet<&str> = gov.body.iter().map(|b| b.id.as_str()).collect();
         let seam_ids: HashSet<&str> = gov.seam.iter().map(|s| s.id.as_str()).collect();
+        let model_ids: HashSet<&str> = state_models.iter().map(|m| m.meta.id.as_str()).collect();
         let mut seen_ids = HashSet::new();
 
         for p in &self.pillar {
@@ -160,10 +172,18 @@ impl Blueprint {
             if !is_single_line_non_empty(&p.title) {
                 problems.push(format!("{label}: title cannot be blank"));
             }
-            if !VALID_SANDBOX_MODELS.contains(&p.sandbox_model.as_str()) {
+            if profile.has_wasm_sandbox {
+                if !VALID_SANDBOX_MODELS.contains(&p.sandbox_model.as_str()) {
+                    problems.push(format!(
+                        "{label}: unknown sandbox_model '{}' (expected one of {:?})",
+                        p.sandbox_model, VALID_SANDBOX_MODELS
+                    ));
+                }
+            } else if p.sandbox_model != "regional" && !model_ids.contains(p.sandbox_model.as_str())
+            {
                 problems.push(format!(
-                    "{label}: unknown sandbox_model '{}' (expected one of {:?})",
-                    p.sandbox_model, VALID_SANDBOX_MODELS
+                    "{label}: unknown model ref '{}' (expected 'regional' or a data/models/*.toml id)",
+                    p.sandbox_model
                 ));
             }
             if !is_valid_url(&p.source) {
@@ -471,6 +491,109 @@ pub fn blueprint_report(
             let _ = writeln!(out, "- **Structural seams closed:** {}", titles.join("; "));
         }
         let _ = writeln!(out, "- **Interactive WASM Sandbox:** `#sandbox/{}` · [primary source]({})", p.sandbox_model, p.source);
+    }
+
+    out
+}
+
+/// Write `docs/BLUEPRINT.md` for any L4 state (Minnesota keeps its exact coupled McCarrons balance sheet;
+/// other L4 states compute their balance sheet live from `data/models/*.toml`).
+pub fn blueprint_report_for(
+    bp: &Blueprint,
+    rollup: &BlueprintRollup,
+    state_models: &[StateModel],
+    cities: &[CityReport],
+    gov: &Governance,
+    profile: &Profile,
+) -> String {
+    if profile.id == "minnesota" {
+        return blueprint_report(bp, rollup, cities, gov);
+    }
+
+    let mut out = String::new();
+    let _ = writeln!(out, "# {}\n", bp.meta.title);
+    let _ = writeln!(
+        out,
+        "Written by `cargo run -- report` from `data/blueprint.toml` and {} verified CortenForge model snapshot(s). Do not edit by hand.\n",
+        state_models.len()
+    );
+    let _ = writeln!(out, "{}\n", bp.meta.subtitle);
+    let _ = writeln!(out, "> **Honest scope note:** {}\n", bp.meta.honest_caveat);
+
+    if !state_models.is_empty() {
+        let total_pop: u64 = state_models.iter().map(|m| m.meta.population).sum();
+        let total_base: f64 = state_models.iter().map(|m| m.meta.baseline_capex_m).sum();
+        let total_cert: f64 = state_models.iter().map(|m| m.meta.certified_capex_m).sum();
+        let total_checks: usize = state_models.iter().map(|m| m.gate_check.len()).sum();
+        let passed_checks: usize = state_models
+            .iter()
+            .flat_map(|m| m.gate_check.iter())
+            .filter(|c| c.passed)
+            .count();
+
+        let _ = writeln!(
+            out,
+            "## Coupled {} CortenForge L4 Model Summary\n",
+            profile.name
+        );
+        let _ = writeln!(
+            out,
+            "Across **{} verified Goodhart-gated CortenForge model(s)** (**{}/{} checks passing**, covering **{} residents**): certified regionalized designs total **${:.1}M** capex vs. **${:.1}M** standalone/patchwork baseline.\n",
+            state_models.len(),
+            passed_checks,
+            total_checks,
+            number(total_pop as f64),
+            total_cert,
+            total_base,
+        );
+        out.push_str("| Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |\n");
+        out.push_str("|---|---:|---:|---:|---:|---|---|\n");
+        for m in state_models {
+            let n_pass = m.gate_check.iter().filter(|c| c.passed).count();
+            let _ = writeln!(
+                out,
+                "| {} | {} | ${:.1}M | **${:.1}M** | ${:.1}M | **PASS ({}/{})** | {} |",
+                escape_cell(&m.meta.title),
+                number(m.meta.population as f64),
+                m.meta.baseline_capex_m,
+                m.meta.certified_capex_m,
+                m.meta.certified_npv_m,
+                n_pass,
+                m.gate_check.len(),
+                escape_cell(&m.meta.savings_label),
+            );
+        }
+        out.push('\n');
+    }
+
+    out.push_str("## Sequenced 10-Year Action Plan\n");
+    let mut pillars: Vec<&BlueprintPillar> = bp.pillar.iter().collect();
+    pillars.sort_by_key(|p| p.order);
+
+    for p in pillars {
+        let _ = writeln!(out, "\n### {:02}. {} ({})\n", p.order, p.title, p.horizon_label);
+        let _ = writeln!(out, "*{}*\n", p.tagline);
+        let _ = writeln!(out, "- **Capital:** {} · **Savings / Impact:** {}", p.capex_label, p.savings_label);
+        let _ = writeln!(out, "- **What the Goodhart-gated model proves:** {}", p.what_model_proves);
+        let _ = writeln!(out, "- **Concrete next action:** {}", p.concrete_action);
+        let _ = writeln!(out, "- **{} statutory / board lever:** {}", profile.name, p.policy_lever);
+        if !p.cities.is_empty() {
+            let names: Vec<&str> = p
+                .cities
+                .iter()
+                .filter_map(|id| cities.iter().find(|c| c.id == *id).map(|c| c.name.as_str()))
+                .collect();
+            let _ = writeln!(out, "- **Cities anchored:** {}", escape_cell(&names.join(", ")));
+        }
+        if !p.seams.is_empty() {
+            let titles: Vec<&str> = p
+                .seams
+                .iter()
+                .filter_map(|id| gov.seam.iter().find(|s| s.id == *id).map(|s| s.title.as_str()))
+                .collect();
+            let _ = writeln!(out, "- **Structural seams closed:** {}", titles.join("; "));
+        }
+        let _ = writeln!(out, "- **CortenForge model:** `{}` · [primary source]({})", p.sandbox_model, p.source);
     }
 
     out

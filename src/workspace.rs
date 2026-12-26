@@ -5,16 +5,16 @@
 
 #![forbid(unsafe_code)]
 
-use crate::blueprint::{blueprint_report, compute_rollup, Blueprint};
+use crate::blueprint::{blueprint_report_for, compute_rollup, Blueprint};
 use crate::fixes::{fixes_report_for, Fixes};
 use crate::governance::{governance_report_for, Governance};
 use crate::profile::{Profile, PyramidTier};
 use crate::regional::{
-    regional_report_for, EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel,
-    Regional,
+    regional_report_with_models, EastMetroModel, InterconnectModel, JointPowersModel,
+    NortheastMetroModel, Regional, StateModel,
 };
 use crate::site::{
-    build_national_directory_with_cities, build_site_with_context, compute_pyramid_tier,
+    build_national_directory_with_cities, build_site_full, compute_pyramid_tier,
     national_rank_contexts, state_links_for, NationalCityRow, NationalRankContext, SiteBundle,
     SiteStateLink, StateDirectoryRow,
 };
@@ -37,6 +37,7 @@ pub struct ExtraData {
     pub northeast_metro_model: Option<NortheastMetroModel>,
     pub joint_powers_model: Option<JointPowersModel>,
     pub st_paul_upgrade_model: Option<StPaulUpgradeModel>,
+    pub state_models: Vec<StateModel>,
     pub blueprint: Option<Blueprint>,
 }
 
@@ -126,8 +127,29 @@ fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
             &data.join("st_paul_upgrade_model.toml"),
             StPaulUpgradeModel::parse,
         )?,
+        state_models: load_state_models(&data.join("models"))?,
         blueprint: load_optional_toml(&data.join("blueprint.toml"), Blueprint::parse)?,
     }))
+}
+
+fn load_state_models(models_dir: &Path) -> Result<Vec<StateModel>, String> {
+    if !models_dir.is_dir() {
+        return Ok(Vec::new());
+    }
+    let mut entries: Vec<PathBuf> = std::fs::read_dir(models_dir)
+        .map_err(|e| format!("cannot read {}: {e}", models_dir.display()))?
+        .filter_map(|entry| entry.ok().map(|e| e.path()))
+        .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("toml"))
+        .collect();
+    entries.sort();
+    let mut out = Vec::with_capacity(entries.len());
+    for path in entries {
+        let text = std::fs::read_to_string(&path)
+            .map_err(|e| format!("cannot read {}: {e}", path.display()))?;
+        let model = StateModel::parse(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+        out.push(model);
+    }
+    Ok(out)
 }
 
 pub fn report_is_current(page: &Path, expected: &str) -> Result<bool, std::io::Error> {
@@ -275,7 +297,12 @@ impl StatePack {
                         &self.profile,
                     ));
                     if let Some(bp) = &ex.blueprint {
-                        problems.extend(bp.check(&ex.cities, gov));
+                        problems.extend(bp.check_for(
+                            &ex.cities,
+                            gov,
+                            &ex.state_models,
+                            &self.profile,
+                        ));
                     }
                 } else if ex.blueprint.is_some() {
                     problems.push(
@@ -296,7 +323,15 @@ impl StatePack {
                     if let Some(jp) = &ex.joint_powers_model {
                         problems.extend(jp.check(reg));
                     }
+                    for sm in &ex.state_models {
+                        problems.extend(sm.check(reg));
+                    }
                 } else {
+                    if !ex.state_models.is_empty() {
+                        problems.push(
+                            "state_models: data/models/*.toml requires data/regional.toml".into(),
+                        );
+                    }
                     if ex.interconnect_model.is_some() {
                         problems.push(
                             "interconnect_model: data/interconnect_model.toml requires data/regional.toml"
@@ -383,7 +418,14 @@ impl StatePack {
                         );
                         ok &= check_doc_sync(
                             &docs.join("BLUEPRINT.md"),
-                            &blueprint_report(bp, &rollup, &ex.cities, gov),
+                            &blueprint_report_for(
+                                bp,
+                                &rollup,
+                                &ex.state_models,
+                                &ex.cities,
+                                gov,
+                                &self.profile,
+                            ),
                             fail_on_drift,
                         );
                     }
@@ -391,7 +433,7 @@ impl StatePack {
                 if let Some(reg) = &ex.regional {
                     ok &= check_doc_sync(
                         &docs.join("REGIONAL.md"),
-                        &regional_report_for(
+                        &regional_report_with_models(
                             reg,
                             &ex.cities,
                             fx,
@@ -399,6 +441,7 @@ impl StatePack {
                             ex.east_metro_model.as_ref(),
                             ex.northeast_metro_model.as_ref(),
                             ex.joint_powers_model.as_ref(),
+                            &ex.state_models,
                             &self.profile,
                         ),
                         fail_on_drift,
@@ -460,14 +503,21 @@ impl StatePack {
                         );
                         write_page(
                             "BLUEPRINT.md",
-                            blueprint_report(bp, &rollup, &ex.cities, gov),
+                            blueprint_report_for(
+                                bp,
+                                &rollup,
+                                &ex.state_models,
+                                &ex.cities,
+                                gov,
+                                &self.profile,
+                            ),
                         )?;
                     }
                 }
                 if let Some(reg) = &ex.regional {
                     write_page(
                         "REGIONAL.md",
-                        regional_report_for(
+                        regional_report_with_models(
                             reg,
                             &ex.cities,
                             fx,
@@ -475,6 +525,7 @@ impl StatePack {
                             ex.east_metro_model.as_ref(),
                             ex.northeast_metro_model.as_ref(),
                             ex.joint_powers_model.as_ref(),
+                            &ex.state_models,
                             &self.profile,
                         ),
                     )?;
@@ -589,7 +640,7 @@ impl StatePack {
             ));
         };
         let tier = self.pyramid_tier();
-        Ok(build_site_with_context(
+        Ok(build_site_full(
             &self.card,
             &ex.standards,
             &ex.cities,
@@ -601,6 +652,7 @@ impl StatePack {
             ex.northeast_metro_model.as_ref(),
             ex.joint_powers_model.as_ref(),
             ex.st_paul_upgrade_model.as_ref(),
+            &ex.state_models,
             ex.blueprint.as_ref(),
             &self.profile,
             states,

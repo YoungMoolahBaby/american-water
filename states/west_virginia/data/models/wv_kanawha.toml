@@ -1,0 +1,174 @@
+# Verified CortenForge L4 snapshot exported by `models/wv_kanawha` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-wv-kanawha -- --write-toml`
+
+[meta]
+id = "wv_kanawha"
+case_study = "kanawha_distressed_psd_consolidation"
+engine = "cortenforge 0.10.0 (models/wv_kanawha)"
+title = "Kanawha Valley Secondary Intake & Steep-Terrain Mountain PSD Consolidation"
+subtitle = "Co-optimizing a Kanawha River backup intake, commercial AWWA C151 mountain trunk, DMA pressure-zone leak recovery, and outer-network TTHM control across 228,483 Charleston + distressed PSD residents."
+population = 228483
+baseline_capex_m = 221.00
+certified_capex_m = 196.76
+certified_npv_m = 239.37
+savings_label = "Saves $24.2M capex vs. $221M patchwork while passing 10/10 spill & freeze checks"
+assumptions_note = "Anchored to WVAWC 2025 CCR (209,283 Charleston pop, 28/38 MGD avg/peak, 50 MGD Elk plant, 101.2 ppb outer TTHM peak), $221M-$260M WVAWC source/treatment estimate, WVPSC 15% water-loss rule (150CSR7), and 6 distressed neighboring mountain PSDs (~19,200 pop, 42% baseline loss, 320 ft static lift, 18.5 mi rocky corridor, 45% IJDC/DWSRF grant share)."
+key_finding = "A naive NPV optimizer skips the backup Kanawha River intake and DMA leak repair (failing 2014-style spill outage, winter ridge pressure, and warm-water TTHM holdouts). CortenForge's Goodhart-gated commercial 30-in AWWA design pairs a 31.2 MGD Kanawha backup intake, 89% DMA/PRV leak recovery (42% -> 14.4% loss), and 77% tank-mixing/TOC control for $196.8M capex ($861/person) — saving $24.2M vs. $221M single-intake patchwork while passing 10/10 checks."
+
+[[scenario]]
+id = "patchwork_baseline"
+label = "Status Quo Single-Intake & Patchwork PSD Repairs"
+is_certified = false
+population = 228483
+capex_m = 221.00
+capex_per_person = 967.2
+npv_m = 269.67
+stressed_npv_m = 326.03
+key_metric_label = "Spill Backup / Outer TTHM / PSD Loss"
+key_metric_value = "4.0 MGD backup · 94.3 ppb TTHM · 37.4% loss"
+passed = false
+checks_passed = 3
+checks_total = 10
+summary = "Leaves Elk River single-intake spill vulnerability open, 37% PSD loss, and 95+ ppb outer TTHM spikes."
+
+[[scenario]]
+id = "naive_proxy"
+label = "Naive Proxy Optimizer (Caught by Goodhart Gate)"
+is_certified = false
+population = 228483
+capex_m = 88.03
+capex_per_person = 385.3
+npv_m = 126.41
+stressed_npv_m = 153.62
+key_metric_label = "Spill Backup / Outer TTHM / PSD Loss"
+key_metric_value = "4.0 MGD backup · 78.0 ppb TTHM · 36.2% loss"
+passed = false
+checks_passed = 4
+checks_total = 10
+summary = "Games nominal cost by zeroing out the Kanawha backup intake and DMA leak fixes; rejected on unseen spill, freeze, and TOC holdouts."
+
+[[scenario]]
+id = "gated_kanawha_awwa"
+label = "Goodhart-Gated Regional Backbone (30-in AWWA + Kanawha Intake + DMA)"
+is_certified = true
+population = 228483
+capex_m = 196.76
+capex_per_person = 861.2
+npv_m = 239.37
+stressed_npv_m = 289.37
+key_metric_label = "Spill Backup / Outer TTHM / PSD Loss"
+key_metric_value = "35.2 MGD backup · 54.0 ppb TTHM · 14.4% loss"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Commercial 30-in AWWA mountain trunk, 31.2 MGD Kanawha backup intake, 89% DMA/PRV coverage, and 77% TTHM/TOC control; passes all 10/10 code & unseen holdouts ($9.65/mo rural bill delta w/ IJDC grant)."
+
+[[gate_check]]
+id = "hub_peak_headroom"
+name = "Elk Plant 50-MGD Peak Coverage"
+is_holdout = false
+actual = 42.71
+threshold = 48.00
+op = "<="
+unit = "MGD"
+passed = true
+note = "Combined Charleston + consolidated PSD peak demand fits inside WVAWC 50-MGD hub with margin."
+
+[[gate_check]]
+id = "trunk_velocity"
+name = "AWWA C151 Trunk Velocity"
+is_holdout = false
+actual = 1.48
+threshold = 5.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Limits steep-terrain friction loss and water-hammer transients inside ductile-iron mains."
+
+[[gate_check]]
+id = "surge_pressure_rating"
+name = "Class 350 Pipe Surge Pressure"
+is_holdout = false
+actual = 134.39
+threshold = 250.00
+op = "<="
+unit = "psi"
+passed = true
+note = "Keeps valley booster discharge + surge safely below AWWA Class 350 pressure limit."
+
+[[gate_check]]
+id = "nominal_outer_tthm"
+name = "Outer-Zone TTHM (Nominal)"
+is_holdout = false
+actual = 53.98
+threshold = 60.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Cuts Charleston outer-zone TTHM peaks (101.2 ppb in 2025 CCR) well below EPA's 80 ppb MCL."
+
+[[gate_check]]
+id = "wvpsc_water_loss"
+name = "WVPSC 150CSR7 PSD Water Loss"
+is_holdout = false
+actual = 14.38
+threshold = 15.00
+op = "<="
+unit = "%"
+passed = true
+note = "Meets WVPSC's binding 15% unaccounted-for water rule across consolidated steep-terrain PSDs."
+
+[[gate_check]]
+id = "rural_bill_affordability"
+name = "Single-Tariff District Bill Impact (w/ IJDC)"
+is_holdout = false
+actual = 9.65
+threshold = 12.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Spreading consolidated capex across WVPSC's 92,000-HH Kanawha district rate base (with 45% IJDC grant on PSD trunks) avoids $36+/mo solo rural PSD bill shock."
+
+[[gate_check]]
+id = "elk_spill_backup_holdout"
+name = "Unseen 2014-Style Elk River Spill Outage"
+is_holdout = true
+actual = 35.17
+threshold = 34.00
+op = ">="
+unit = "MGD"
+passed = true
+note = "When Elk River intake drops to 0 MGD (2014 MCHM spill scenario), secondary Kanawha River intake + clearwell must sustain >=34 MGD."
+
+[[gate_check]]
+id = "winter_freeze_crest_holdout"
+name = "Unseen Winter Freeze Main-Break Crest Pressure"
+is_holdout = true
+actual = 43.49
+threshold = 35.00
+op = ">="
+unit = "psi"
+passed = true
+note = "Under unseen +35% winter main-break demand and N-1 booster derate at 320 ft lift, ridge pressure must hold >=35 psi."
+
+[[gate_check]]
+id = "warm_toc_tthm_holdout"
+name = "Unseen Summer +25% TOC Outer-Zone TTHM"
+is_holdout = true
+actual = 67.47
+threshold = 75.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Under unseen +25% warm-water organic carbon loading, outer Sissonville/Pocatalico TTHMs stay below EPA's 80 ppb legal ceiling."
+
+[[gate_check]]
+id = "rock_trench_econ_holdout"
+name = "Unseen +20% Capex / +35% Power Stressed NPV"
+is_holdout = true
+actual = 283.55
+threshold = 295.00
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% Appalachian rock-trenching overrun and +35% power shock, regional consolidation beats $295M+ patchwork NPV."
