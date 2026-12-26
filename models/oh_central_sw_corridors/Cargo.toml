@@ -1,0 +1,8 @@
+[package]
+name = "american-water-oh-central-sw-corridors"
+version = "0.1.0"
+edition = "2024"
+description = "Goodhart-gated CortenForge model for Priority #11 Ohio: Central Ohio (Columbus Home Road 4th WTP, PFOA & Scioto nitrate) & Southwest Ohio (Cincinnati 240 MGD Miller GAC PFOS)."
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

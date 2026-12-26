@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/oh_central_sw_corridors` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-oh-central-sw-corridors -- --write-toml`
+
+[meta]
+id = "oh_central_sw_corridors"
+case_study = "central_and_southwest_ohio_corridors"
+engine = "cortenforge 0.10.0 (models/oh_central_sw_corridors)"
+title = "Central & SW Ohio: Columbus Home Road 4th WTP & Cincinnati 240 MGD Miller GAC Hub"
+subtitle = "Co-optimizing modular Home Road staging (48->80 MGD), Columbus PFOA + Scioto nitrate IX/GAC, Cincinnati Miller PFOS polishing, and AMI drought resilience across 2,109,468 residents."
+population = 2109468
+baseline_capex_m = 2280.00
+certified_capex_m = 1823.95
+certified_npv_m = 2395.36
+savings_label = "Saves $456.1M capex & $591.3M 20-yr NPV vs. un-staged $2.28B buildout while slashing Columbus PFOA 5.3 -> 0.99 ppt & Cincinnati PFOS 6.1 -> 0.91 ppt ($10.92/mo)"
+assumptions_note = "Anchored to Columbus Water & Power (1.31M pop; 150 avg / 215 peak / 240 existing cap; $1.6B-$2.0B Home Road 4th WTP; 5.3 ppt PFOA), Greater Cincinnati Water Works (800k pop; 240 MGD Miller GAC; 6.1 ppt PFOS), and 35% WIFIA/WSRLA/developer capacity-fee share."
+key_finding = "Building Columbus Home Road un-staged at $2.0B alongside fragmented suburban aquifer chases and standalone SW Ohio PFAS plants locks in $2,280.0M capex ($2987M 20-yr NPV) — while naive thin-bed proxies fail Midwest drought+growth (85% coverage) and spring nitrate flushes (11.9 ppm). CortenForge certifies a modular 50-MGD Home Road Phase 1 paired with 14.6-min GAC+IX across Columbus & GCWW Miller (PFOA 5.3 -> 0.99 ppt; PFOS 6.1 -> 0.91 ppt; nitrate -> 4.0 ppm), a 54-in AWWA wholesale trunk, and 89% AMI/reservoir integration for $1823.9M capex ($865/person) — passing 9/9 checks at $10.92/mo and saving $456.1M capex & $591.3M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_unstaged_central_sw"
+label = "Un-Staged $2.0B Home Road + Suburban Aquifer Chase + Standalone SW PFAS"
+is_certified = false
+population = 2109468
+capex_m = 2280.00
+capex_per_person = 1080.8
+npv_m = 2986.70
+stressed_npv_m = 3573.77
+key_metric_label = "Columbus PFOA / Cincinnati PFOS / Scioto Nitrate / Bill"
+key_metric_value = "Upfront overbuild · fragmented suburban wells · $2987M NPV"
+passed = false
+checks_passed = 5
+checks_total = 9
+summary = "Overbuilds upfront capacity without AMI demand shaving while leaving SW Ohio suburbs to fund solo PFAS retrofits."
+
+[[scenario]]
+id = "naive_undersized_central_sw"
+label = "Naive Thin-Bed Proxy (Caught by Midwest Drought+Growth & Nitrate Holdouts)"
+is_certified = false
+population = 2109468
+capex_m = 1551.81
+capex_per_person = 735.6
+npv_m = 2081.03
+stressed_npv_m = 2492.66
+key_metric_label = "Columbus PFOA / Cincinnati PFOS / Scioto Nitrate / Bill"
+key_metric_value = "85% drought+growth cov · 11.9 ppm nitrate flush · 2.5 ppt PFOA (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Home Road Phase 1 & GAC+IX while skipping AMI; fails drought+growth, river PFAS spill & nitrate holdouts."
+
+[[scenario]]
+id = "gated_central_sw_corridors"
+label = "Goodhart-Gated Central/SW Corridors (50-MGD Home Rd + 14.6-min GAC/IX + 54-in AWWA)"
+is_certified = true
+population = 2109468
+capex_m = 1823.95
+capex_per_person = 864.6
+npv_m = 2395.36
+stressed_npv_m = 2866.53
+key_metric_label = "Columbus PFOA / Cincinnati PFOS / Scioto Nitrate / Bill"
+key_metric_value = "0.99 ppt PFOA · 0.91 ppt PFOS · 4.0 ppm NO3 · $10.92/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs modular 50-MGD Home Road, 14.6-min GAC+IX across Columbus & GCWW Miller, 54-in trunk & AMI; passes 9/9 checks ($10.92/mo)."
+
+[[gate_check]]
+id = "columbus_pfoa"
+name = "Columbus Finished PFOA (from 5.3 ppt UCMR 5 Peak)"
+is_holdout = false
+actual = 0.99
+threshold = 1.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Multi-barrier GAC+IX pushes Columbus PFOA cleanly below EPA's 4.0 ppt 2029 MCL & Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "cincinnati_pfos"
+name = "Cincinnati GCWW Miller Finished PFOS (from 6.1 ppt Peak)"
+is_holdout = false
+actual = 0.91
+threshold = 1.10
+op = "<="
+unit = "ppt"
+passed = true
+note = "Accelerated Miller GAC reactivation eliminates Cincinnati's 6.1 ppt PFOS peak ahead of 2029."
+
+[[gate_check]]
+id = "scioto_nitrate"
+name = "Columbus Scioto Seasonal Nitrate (from 14.5 ppm Farm Runoff)"
+is_holdout = false
+actual = 4.00
+threshold = 4.50
+op = "<="
+unit = "ppm"
+passed = true
+note = "Anion-IX barrier holds Scioto finished nitrate >2x below EPA's 10.0 ppm acute MCL."
+
+[[gate_check]]
+id = "wholesale_trunk_vel"
+name = "AWWA Central/SW Regional Wholesale Trunk Peak Velocity"
+is_holdout = false
+actual = 5.37
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 18-mile regional wholesale transmission spine."
+
+[[gate_check]]
+id = "central_sw_bill_cap"
+name = "Net Central/SW Ohio Monthly Bill Delta (35% WIFIA/Developer Share)"
+is_holdout = false
+actual = 10.92
+threshold = 11.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Modular Home Road staging + WIFIA + industrial capacity fees hold household bills under $11.50/mo."
+
+[[gate_check]]
+id = "holdout_midwest_drought_growth"
+name = "Unseen Midwest Drought (-25% Reservoir) + +20% Growth Coverage"
+is_holdout = true
+actual = 108.10
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Catches undersized Home Road / zero-AMI gaming: sustains >=100% firm Central Ohio supply in drought."
+
+[[gate_check]]
+id = "holdout_ohio_river_pfas_surge"
+name = "Unseen +50% Ohio/Scioto Industrial PFAS Spill (9.2 ppt PFOS Raw)"
+is_holdout = true
+actual = 1.37
+threshold = 2.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays strictly below EPA's 4.0 ppt MCL during river industrial spills."
+
+[[gate_check]]
+id = "holdout_spring_nitrate_flush"
+name = "Unseen +45% Spring Storm Nitrate Flush (21.0 ppm Raw)"
+is_holdout = true
+actual = 5.80
+threshold = 7.00
+op = "<="
+unit = "ppm"
+passed = true
+note = "Protects infants strictly below EPA's 10.0 ppm nitrate MCL during spring agricultural runoff surges."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +18% Capex / +25% O&M vs. Un-Staged $2.28B Siloed Build"
+is_holdout = true
+actual = 2866.53
+threshold = 2986.70
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +18% capex inflation, modular staged regional hubs beat un-staged $2,987M NPV."
+

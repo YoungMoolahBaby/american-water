@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/oh_lake_erie_corridor` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-oh-lake-erie-corridor -- --write-toml`
+
+[meta]
+id = "oh_lake_erie_corridor"
+case_study = "lake_erie_surplus_vs_lslr_and_hab"
+engine = "cortenforge 0.10.0 (models/oh_lake_erie_corridor)"
+title = "Northern Ohio Lake Erie Corridor (Cleveland, Toledo & Akron): HAB, PFOA/HAA5 & 70k LSLR"
+subtitle = "Co-optimizing Ozone/BAC barriers for Toledo Western Basin HABs and Akron PFOA/HAA5, Cleveland 476 MGD backup interconnect, and pooled 70,000-line block LSLR across 1,948,955 residents."
+population = 1948955
+baseline_capex_m = 985.00
+certified_capex_m = 836.61
+certified_npv_m = 1123.19
+savings_label = "Saves $148.4M capex & $296.7M 20-yr NPV vs. siloed builds while eliminating Akron's 62 ppb HAA5 / 7.3 ppt PFOA & 2014-scale Toledo HAB risk ($5.13/mo)"
+assumptions_note = "Anchored to Cleveland Water (1.31M pop; 476 MGD Lake Erie hub; $600M-$700M LSLR), Toledo (360k pop; Western Basin HAB & 2023 turbidity vio), Akron (280k pop; 7.3 ppt PFOA & Jul 2025 62.0 ppb HAA5 MCL vio), and 40% Ohio EPA WSRLA/IIJA + H2Ohio grant share."
+key_finding = "Funding piecemeal core-city LSLR alongside standalone Akron PFAS/DBP plants and ad-hoc Toledo algal-bloom PAC dosing locks in $985.0M capex ($1420M 20-yr NPV) — while thin-bed proxies break EPA's 0.30 ug/L microcystin advisory (8.15 ug/L) in 2014-scale Lake Erie blooms and breach 60 ppb HAA5 (69 ppb) in Akron. CortenForge certifies 15.4-min Ozone+BAC (Toledo HAB -> 0.10 ug/L; Akron PFOA 7.3 -> 1.06 ppt; HAA5 62 -> 31.4 ppb), a commercial 42-in AWWA Cleveland-Akron backup trunk, 89% H2Ohio HAB telemetry, and 9.5-yr pooled block LSLR for $836.6M capex ($429/person) — passing 10/10 checks at $5.13/mo and saving $148.4M capex & $296.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_northern_ohio_builds"
+label = "Siloed Piecemeal LSLR ($700M) + Standalone Akron PFAS & Ad-Hoc Toledo PAC"
+is_certified = false
+population = 1948955
+capex_m = 985.00
+capex_per_person = 505.4
+npv_m = 1419.89
+stressed_npv_m = 1725.61
+key_metric_label = "Toledo Microcystin / Akron PFOA / HAA5 / Bill"
+key_metric_value = "Uncoordinated digs · Akron 62 ppb HAA5 · $1420M NPV"
+passed = false
+checks_passed = 4
+checks_total = 10
+summary = "Pays piecemeal excavation and separate HAB/PFAS chemical programs across Cuyahoga, Lucas, and Summit counties."
+
+[[scenario]]
+id = "naive_thin_bed_erie"
+label = "Naive Low-Capex Proxy (Caught by 2014-Scale Toledo HAB & Akron HAA5 Holdouts)"
+is_certified = false
+population = 1948955
+capex_m = 716.89
+capex_per_person = 367.8
+npv_m = 995.82
+stressed_npv_m = 1208.93
+key_metric_label = "Toledo Microcystin / Akron PFOA / HAA5 / Bill"
+key_metric_value = "8.15 ug/L HAB stress · 69 ppb HAA5 surge · 3.7 ppt PFOA (fails HAB/DBP)"
+passed = false
+checks_passed = 3
+checks_total = 10
+summary = "Under-sizes Ozone/BAC and skips H2Ohio HAB telemetry; triggers Toledo Do-Not-Drink microcystin & Akron HAA5 violations."
+
+[[scenario]]
+id = "gated_lake_erie_corridor"
+label = "Goodhart-Gated Lake Erie Corridor (15.4-min Ozone/BAC + 42-in AWWA + 9.5-yr Block LSLR)"
+is_certified = true
+population = 1948955
+capex_m = 836.61
+capex_per_person = 429.3
+npv_m = 1123.19
+stressed_npv_m = 1362.16
+key_metric_label = "Toledo Microcystin / Akron PFOA / HAA5 / Bill"
+key_metric_value = "0.10 ug/L MC · 1.06 ppt PFOA · 31.4 ppb HAA5 · $5.13/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Pairs 15.4-min Ozone+BAC, 42-in Cleveland-Akron backup trunk, H2Ohio telemetry & 9.5-yr block LSLR; passes 10/10 checks ($5.13/mo)."
+
+[[gate_check]]
+id = "toledo_microcystin"
+name = "Toledo Western Lake Erie Finished Microcystin (from 18 ug/L)"
+is_holdout = false
+actual = 0.10
+threshold = 0.15
+op = "<="
+unit = "ug/L"
+passed = true
+note = "Ozone + BAC barrier holds microcystin >2x below EPA's 0.30 ug/L preschool health advisory."
+
+[[gate_check]]
+id = "akron_pfoa"
+name = "Akron Finished PFOA (from 7.3 ppt UCMR 5 Peak)"
+is_holdout = false
+actual = 1.06
+threshold = 1.30
+op = "<="
+unit = "ppt"
+passed = true
+note = "Slashes Akron's 7.3 ppt PFOA peak cleanly below EPA's 4.0 ppt 2029 MCL & Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "akron_haa5"
+name = "Akron Finished HAA5 (from 62.0 ppb Jul 2025 MCL Violation)"
+is_holdout = false
+actual = 31.44
+threshold = 35.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Eliminates Akron's Jul 2025 Stage 2 DBPR HAA5 MCL violation with wide safety margin below 60 ppb."
+
+[[gate_check]]
+id = "lslr_2037_window"
+name = "70,000-Line Northern Ohio Block LSLR Completion Window"
+is_holdout = false
+actual = 9.49
+threshold = 10.50
+op = "<="
+unit = "yrs"
+passed = true
+note = "Clears Cuyahoga, Lucas & Summit County lead lines ahead of EPA's 2037 LCRI statutory deadline."
+
+[[gate_check]]
+id = "interconnect_vel"
+name = "AWWA Cleveland-Akron Backup Trunk Peak Velocity"
+is_holdout = false
+actual = 4.60
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 18-mile Lake Erie regional backup main."
+
+[[gate_check]]
+id = "northern_bill_cap"
+name = "Net Northern Ohio Monthly Bill Delta (40% WSRLA + H2Ohio)"
+is_holdout = false
+actual = 5.13
+threshold = 5.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Cleveland's 70-community customer scale + WSRLA/H2Ohio grants hold household bills under $5.50/mo."
+
+[[gate_check]]
+id = "holdout_2014_hab_bloom"
+name = "Unseen 2014-Toledo-Scale Severe HAB Bloom (45 ug/L Microcystin)"
+is_holdout = true
+actual = 0.26
+threshold = 0.28
+op = "<="
+unit = "ug/L"
+passed = true
+note = "Catches thin-filter / zero-telemetry gaming: prevents repeat 2014-style Toledo Do-Not-Drink shutdowns."
+
+[[gate_check]]
+id = "holdout_akron_toc_bloom"
+name = "Unseen +45% Lake Rockwell Summer TOC Surge Finished HAA5"
+is_holdout = true
+actual = 45.58
+threshold = 50.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Holds Akron HAA5 strictly below EPA's 60 ppb MCL even during warm reservoir algal-organic spikes."
+
+[[gate_check]]
+id = "holdout_winter_ice_vel"
+name = "Unseen +30% Lake Erie Ice-Snap Winter Main-Break Velocity"
+is_holdout = true
+actual = 5.98
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk absorbs northern Ohio winter freeze-break surges safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Northern Ohio Builds"
+is_holdout = true
+actual = 1362.16
+threshold = 1419.89
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional Lake Erie corridor beats siloed $1,420M NPV."
+
