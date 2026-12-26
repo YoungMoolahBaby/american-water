@@ -70,6 +70,9 @@ New Jersey's largest single drinking-water system (~793k residents across Bergen
 | Lead | 5.8 ppb (range 5.8–11), EPA SDWIS LCR 90th percentile (5.8 ppb latest; 7.1–11.0 ppb in prior cycles) | 15 ppb | 0 ppb | **passes legal, fails health** |
 | PFNA (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2021-01-01** (Lead and Copper Rule (Rule 350) · Lead and Copper Rule): EPA SDWIS health-based lead service line replacement / post-CCT compliance violation (code 64) recorded on 2021-01-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NJ0238001/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **PFOA (PFAS)**: More than double EPA's 4.0 ppt 2029 federal MCL on average (peak 14.0 ppt hits NJ's 2020 state limit); requires major PFAS treatment expansion.
 - **PFOS (PFAS)**: Exceeds EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal.
@@ -121,6 +124,9 @@ Major northern NJ regional public water commission serving Paterson, Passaic, an
 | PFHxS (PFAS) | 3.2 ppt (range 3.1–3.2), EPA UCMR 5 July 2026 entry-point samples (2 detections: 3.1–3.2 ppt) | 10 ppt | 10 ppt | passes both |
 | Lead | 1.6 ppb (range 1.6–4), EPA SDWIS LCR 90th percentile (1.62 ppb latest; 2.4–4.0 ppb in prior cycles) | 15 ppb | 0 ppb | **passes legal, fails health** |
 | PFNA (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2021-07-01** (Lead and Copper Rule (Rule 350) · Lead and Copper Rule): EPA SDWIS health-based Water Quality Parameter (WQP) corrosion-control non-compliance violation (code 59) recorded on 2021-07-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1605002/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **PFOA (PFAS)**: Passes NJDEP's 14 ppt state MCL, but fails EPA's 4.0 ppt 2029 federal MCL by ~2.5x on average.

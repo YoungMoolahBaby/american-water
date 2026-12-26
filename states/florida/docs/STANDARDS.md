@@ -136,6 +136,9 @@ Tap lead sits at 1.4 ppb (2023), but EPA UCMR 5 detected 20.0 ppt PFOS (5x EPA's
 | PFHxS (PFAS) | 6.4 ppt (range 0–6.4), EPA UCMR 5 July 2026 archive entry-point peak (May 2025) | 10 ppt | 10 ppt | passes both |
 | PFNA (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2023-12-01** (RTCR (Rule 111) · E. coli (Revised Total Coliform Rule)): EPA SDWIS health-based E. coli MCL violation (code 1A) recorded on 2023-12-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/FL4504393/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Passes EPA and Dutch tap-lead caps; EPA SDWIS logged one Dec 2023 Revised Total Coliform Rule violation (code 8000 / 1A).
 - **PFOA (PFAS)**: More than 2x EPA's 4.0 ppt federal PFOA MCL (effective 2029).

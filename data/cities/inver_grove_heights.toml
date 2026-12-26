@@ -115,3 +115,17 @@ unit = "ppm"
 year = 2024
 basis = "2024 sample"
 note = "Below EPA's 20 ppm low-sodium diet guidance leaving the plant, but the CCR notes 20–22 grain hardness means most homes run salt water softeners that raise tap sodium. Note: the printed 2025 CCR p. 7 misprints 'ppb' instead of 'ppm' for both Sodium (20 ppm guidance) and Sulfate (500 ppm guidance)."
+
+[[violation]]
+date = "2026-04-01"
+rule = "Radionuclides Rule (Rule 340)"
+contaminant = "Gross Alpha Particle Activity"
+summary = "7 EPA SDWIS health-based violations (running-annual-average MCL exceedance, code 02) recorded from 2024-10-01 through 2026-04-01 (peak recorded value 19.3 PCI/L)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/MN1190014/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2026-04-01"
+rule = "Radionuclides Rule (Rule 340)"
+contaminant = "Combined Radium (-226 & -228)"
+summary = "15 EPA SDWIS health-based violations (running-annual-average MCL exceedance, code 02) recorded from 2022-10-01 through 2026-04-01 (peak recorded value 6.2 PCI/L)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/MN1190014/IS_HEALTH_BASED_IND/Y/JSON"

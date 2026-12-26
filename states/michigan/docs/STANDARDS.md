@@ -86,6 +86,9 @@ After switching back to GLWA Great Lakes water and replacing over 10,000 lead an
 |---|---|---|---|---|
 | Lead | 6 ppb (range 3–6), 90th percentile (Jul–Dec 2025; 3 ppb Jan–Jun 2025) | 12 ppb | 0 ppb | **passes legal, fails health** |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2024-10-17** (Lead and Copper Rule Revisions (Rule 351) · Lead Service Line Inventory (LCRR)): EPA SDWIS health-based initial Lead Service Line Inventory (LSLI) compliance violation (code 2E) recorded on 2024-10-17. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MI0002310/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Meets Michigan's 12 ppb 2025 Action Level under 1st/5th-liter sampling, though still above the 0 ppb EPA MCLG and Dutch 5 ppb standard.
 

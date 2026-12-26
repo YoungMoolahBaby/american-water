@@ -68,6 +68,9 @@ Delaware's largest water utility (231k residents — over 21% of the state). EPA
 | PFNA (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 | Manganese | 78 ppb, EPA SDWIS Delaware state manganese exceedance (May 2020 = 0.078 mg/L / 78 ppb vs. 50 ppb state SMCL) | unregulated | 300 ppb | passes both |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2020-05-19** (State Primary/Secondary Rule (Rule 500) · Manganese (State Standard)): EPA SDWIS health-based single-sample MCL exceedance (code 01) recorded on 2020-05-19 (peak recorded value 0.078 MG/L). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/DE0000552/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: 0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS (unchanged from 1.0 ppb in 2023); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
 - **PFOA (PFAS)**: Max entry-point PFOA of 23.1 ppt is 5.8x EPA's and Delaware SB 72's 4.0 ppt MCL.
@@ -92,6 +95,9 @@ Delaware's state capital (39.5k residents in Kent County). Deep confined coastal
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 | PFNA (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 | Manganese | 100 ppb, EPA SDWIS Delaware state manganese exceedance (Feb 2023 = 0.100 mg/L / 100 ppb vs. 50 ppb state SMCL) | unregulated | 300 ppb | passes both |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2023-02-02** (State Primary/Secondary Rule (Rule 500) · Manganese (State Standard)): EPA SDWIS health-based single-sample MCL exceedance (code 01) recorded on 2023-02-02 (peak recorded value 0.1 MG/L). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/DE0000571/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 0.002 mg/L (2.0 ppb) 90th-percentile tap lead in EPA SDWIS (unchanged from 2.0 ppb in 2024); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.

@@ -85,6 +85,9 @@ Indiana's second-largest water system (~270k residents). Non-detect for PFAS in 
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2022-01-01** (Lead and Copper Rule (Rule 350) · Lead and Copper Rule): EPA SDWIS health-based Optimal Corrosion Control Treatment (OCCT) study/recommendation violation (code 57) recorded on 2022-01-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/IN5202020/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Passes EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal.
 - **PFOA (PFAS)**: Not detected in EPA UCMR 5 July 2026 sampling.

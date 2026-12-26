@@ -90,6 +90,9 @@ Lake Ontario supply tests non-detect for PFAS across 540 UCMR 5 records (only 12
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 | PFNA (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2025-01-01** (Lead and Copper Rule (Rule 350) · Lead and Copper Rule): EPA SDWIS health-based Optimal Corrosion Control Treatment (OCCT) installation/demonstration violation (code 58) recorded on 2025-01-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NY2701047/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Sits right at the Netherlands' 5.0 ppb legal cap; EPA SDWIS also logged a Jan 2025 Lead and Copper Rule treatment-technique violation (code 5000 / 58).
 - **PFOA (PFAS)**: Not detected in EPA UCMR 5 sampling (540 records through May 2024; all below 4.0 ppt MRL).

@@ -1783,11 +1783,13 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     assert_eq!(ws.children.len(), 52, "expected 51 core child jurisdictions + 1 Tribal overlay");
     assert_eq!(ws.validate(), Vec::<String>::new());
 
-    // Foundation degassing guarantees: all 52 core jurisdictions measure impaired_waters,
-    // zero jurisdictions retain "Not Yet Cataloged" funding placeholders, and ALL 53
-    // jurisdictions (50 states + D.C., Puerto Rico & Tribal Nations) carry verified
-    // real-world [[project]] capital cost anchors.
+    // Foundation degassing guarantees:
+    // 1. All 52 core jurisdictions measure impaired_waters from EPA ATTAINS / state IR.
+    // 2. All 53 jurisdictions carry >=4 structured funding streams with zero uncataloged placeholders.
+    // 3. All 53 jurisdictions carry verified real-world [[project]] capital cost anchors.
+    // 4. Structured EPA SDWIS health-violation parity across all 277 utilities (>=63 cities).
     let mut jurisdictions_with_projects = 0usize;
+    let mut cities_with_violations = 0usize;
     for pack in std::iter::once(&ws.primary).chain(ws.children.iter()) {
         if !pack.profile.kind.is_overlay() {
             let imp = pack.card.metric.iter().find(|m| m.id == "impaired_waters").unwrap();
@@ -1798,10 +1800,19 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
             );
         }
         if let Some(ex) = &pack.extra {
+            cities_with_violations += ex.cities.iter().filter(|c| !c.violation.is_empty()).count();
             if let Some(gov) = &ex.governance {
                 assert!(
-                    !gov.funding_stream.iter().any(|s| s.name.contains("Not Yet Cataloged")),
-                    "{}: funding_stream still contains 'Not Yet Cataloged' placeholder",
+                    gov.funding_stream.len() >= 4,
+                    "{}: expected >=4 funding streams (FY26 EPA SRF stack + local rates), got {}",
+                    pack.profile.id,
+                    gov.funding_stream.len()
+                );
+                assert!(
+                    !gov.funding_stream.iter().any(|s| {
+                        s.name.contains("Not Yet Cataloged") || s.name.contains("Uncataloged Split")
+                    }),
+                    "{}: funding_stream still contains an uncataloged placeholder",
                     pack.profile.id
                 );
             }
@@ -1818,6 +1829,10 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     assert_eq!(
         jurisdictions_with_projects, 53,
         "expected all 53 jurisdictions to have verified [[project]] anchors"
+    );
+    assert!(
+        cities_with_violations >= 63,
+        "expected >=63 utilities with structured SDWIS [[violation]] records, got {cities_with_violations}"
     );
 
     // Spot-check newly enriched EPA SDWIS non-lead/PFAS measured exceedances & violations

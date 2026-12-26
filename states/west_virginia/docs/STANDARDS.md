@@ -165,6 +165,9 @@ Ohio River Valley city near the historic Washington Works C8/PFOA fluoropolymer 
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2023-10-29** (Ground Water Rule (Rule 140) · Ground Water Rule (Deficiency / 4-Log Treatment)): 2 EPA SDWIS health-based violations (failure to address sanitary-survey significant deficiency (Treatment Technique), code 45) recorded on 2023-10-29. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/WV3305407/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **PFOA (PFAS)**: Fails EPA's 4.0 ppt federal MCL by more than 7x on average and 11.6x on peak; requires full-scale GAC or anion-exchange PFAS remediation ahead of 2029.
 - **PFOS (PFAS)**: Not detected in EPA UCMR 5 sampling (0/2 samples).

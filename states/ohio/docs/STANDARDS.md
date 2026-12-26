@@ -153,6 +153,9 @@ Western Lake Erie tests non-detect for regulated PFAS (only 5.0 ppt PFBA in UCMR
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2023-03-01** (IESWTR (Rule 122) · Surface Water Turbidity / Filtration): EPA SDWIS health-based monthly combined filter effluent turbidity Treatment Technique violation (code 44) recorded on 2023-03-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/OH4801411/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Passes EPA and Dutch tap-lead limits; EPA SDWIS logged one 2023 Surface Water Treatment Rule turbidity treatment-technique notice (code 0300).
 - **PFOA (PFAS)**: Not detected in EPA UCMR 5 sampling (120 records through Mar 2025; only unregulated PFBA detected at 5.0 ppt in Jun 2024).

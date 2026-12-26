@@ -67,6 +67,9 @@ Serving 823k suburban Philadelphia residents across Montgomery, Chester, Delawar
 | PFHxS (PFAS) | 7.7 ppt (range 0–7.7), EPA UCMR 5 July 2026 archive entry-point peak (Sep 2024; alongside 21.8 ppt PFPeA and 17.2 ppt PFHxA) | 10 ppt | 10 ppt | passes both |
 | PFNA (PFAS) | 12 ppt (range 0–12), EPA UCMR 5 July 2026 archive entry-point peak (Nov 2024) | 10 ppt | 10 ppt | **fails legal limit** |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2024-11-01** (Ground Water Rule (Rule 140) · Ground Water Rule (Deficiency / 4-Log Treatment)): EPA SDWIS health-based filtration / residual-disinfection Treatment Technique violation (code 41) recorded on 2024-11-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/PA1460073/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Passes EPA and Dutch tap-lead limits; EPA SDWIS logged one Nov 2024 treatment-technique violation (code 0700 / 41).
 - **PFOA (PFAS)**: Over 3x EPA's 4.0 ppt federal PFOA MCL (effective 2029), yet legally below PA DEP's 14 ppt state MCL.

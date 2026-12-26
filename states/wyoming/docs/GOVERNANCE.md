@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Wyoming's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**5 Wyoming bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
+**5 Wyoming bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 4 funding streams tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -17,9 +17,9 @@ Three accounting rules keep this table honest:
 |---|---|---|---|
 | **EPA 20-year pipe & plant need (annualized)** | **$115M/yr** ($2.3B / 20 yrs) | **Baseline need** | Utilities, state, federal |
 | Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
-| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
+| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | $7.38M/yr | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |
-| *Separate:* Finite one-time infrastructure pots | not yet cataloged | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
+| *Separate:* Finite one-time infrastructure pots | $45.79M total | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
 
 ## Who owns what: Wyoming vs. Israel, Singapore, Netherlands, and Denmark
 
@@ -41,7 +41,10 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Wyoming Local Water Rates, WWDC Grants & OSLI SRF Loans (Uncataloged Split) | 327 Community Water Systems (Municipal Utilities & Rural Water Districts) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Wyoming faces $2.3B in 20-year EPA pipe and plant need ($115M/yr, $3,907/resident); annual WWDC grant and OSLI DWSRF/CWSRF capacities are left unfabricated until extracted from Wyoming legislative biennial budgets. |
+| Wyoming Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | U.S. EPA Region 8 — Wyoming Drinking Water Program (Direct Federal Primacy) | pipes & plants | revolving loan (repaid) | $7.38M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($3.84 M DWSRF + $3.54 M CWSRF = $7.38 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
+| Wyoming Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | U.S. EPA Region 8 — Wyoming Drinking Water Program (Direct Federal Primacy) | pipes & plants | revolving loan (repaid) | $37.1M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $12.22 M CWSRF = $37.10 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
+| Wyoming Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | U.S. EPA Region 8 — Wyoming Drinking Water Program (Direct Federal Primacy) | pipes & plants | grant / settlement | $8.69M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $1.05 M CWSRF = $8.69 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
+| Wyoming Local Water Rates, WWDC Grants & OSLI SRF Loans | 327 Community Water Systems (Municipal Utilities & Rural Water Districts) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Wyoming faces $2.3B in 20-year EPA pipe and plant need ($115M/yr, $3,907/resident); annual WWDC grant and OSLI DWSRF/CWSRF capacities are left unfabricated until extracted from Wyoming legislative biennial budgets. |
 
 ## Structural seams (where problems fall through)
 
@@ -134,6 +137,18 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Wyoming Local Water Rates, WWDC Grants & OSLI SRF Loans (Uncataloged Split)** (`local_utility_rates`)
+**Wyoming Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)** (`wyoming_epa_srf_base_fy26`)
+  - pipes & plants · revolving loan (repaid) · recurring / yr · $7.38M/yr
+  - Bottleneck: Annual federal EPA base capitalization ($3.84 M DWSRF + $3.54 M CWSRF = $7.38 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Wyoming Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)** (`wyoming_iija_gen_supp_fy26`)
+  - pipes & plants · revolving loan (repaid) · one-time / finite pot · $37.1M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $12.22 M CWSRF = $37.10 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Wyoming Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)** (`wyoming_iija_ec_fy26`)
+  - pipes & plants · grant / settlement · one-time / finite pot · $8.69M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $1.05 M CWSRF = $8.69 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Wyoming Local Water Rates, WWDC Grants & OSLI SRF Loans** (`local_utility_rates`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
   - Bottleneck: Wyoming faces $2.3B in 20-year EPA pipe and plant need ($115M/yr, $3,907/resident); annual WWDC grant and OSLI DWSRF/CWSRF capacities are left unfabricated until extracted from Wyoming legislative biennial budgets. [source](https://wwdc.state.wy.us/)

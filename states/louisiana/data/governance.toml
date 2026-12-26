@@ -111,6 +111,46 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "louisiana_epa_srf_base_fy26"
+name = "Louisiana Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "la_ldh_oph"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 13.18
+annual_million_high = 13.18
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($5.24 M DWSRF + $7.93 M CWSRF = $13.18 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "louisiana_iija_gen_supp_fy26"
+name = "Louisiana Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "la_ldh_oph"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 61.33
+total_million_high = 61.33
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($33.98 M DWSRF + $27.35 M CWSRF = $61.33 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "louisiana_iija_ec_fy26"
+name = "Louisiana Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "la_ldh_oph"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 12.79
+total_million_high = 12.79
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($10.43 M DWSRF + $2.36 M CWSRF = $12.79 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+[[funding_stream]]
 id = "la_wsp_phase2_grants"
 name = "Louisiana Water Sector Program Phase II & Emergency Fund (Act 497)"
 administrator = "la_ocd_wsp"

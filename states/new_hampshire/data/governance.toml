@@ -101,8 +101,48 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "new_hampshire_epa_srf_base_fy26"
+name = "New Hampshire Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "nh_des"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 11.05
+annual_million_high = 11.05
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($3.84 M DWSRF + $7.21 M CWSRF = $11.05 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "new_hampshire_iija_gen_supp_fy26"
+name = "New Hampshire Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "nh_des"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 49.76
+total_million_high = 49.76
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $24.87 M CWSRF = $49.76 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "new_hampshire_iija_ec_fy26"
+name = "New Hampshire Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "nh_des"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 9.79
+total_million_high = 9.79
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $2.15 M CWSRF = $9.79 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+[[funding_stream]]
 id = "local_utility_rates"
-name = "New Hampshire Local Water Rates, DWGTF & NHDES SRF Loans (Uncataloged Split)"
+name = "New Hampshire Local Water Rates, DWGTF & NHDES SRF Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"

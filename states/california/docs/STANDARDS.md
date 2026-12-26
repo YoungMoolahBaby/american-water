@@ -152,6 +152,9 @@ Investor-owned utility regulated by CPUC serving 1.04M Silicon Valley residents.
 | PFOS (PFAS) | 6.2 ppt (range 0–6.2), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | 5.5 ppt (range 0–5.5), UCMR 5 max entry-point detection (EPA July 2026 archive) | 10 ppt | 10 ppt | passes both |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2023-06-01** (SWTR (Rule 121) · Surface Water Filtration / Disinfection): EPA SDWIS health-based filtration / residual-disinfection Treatment Technique violation (code 41) recorded on 2023-06-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/CA4310011/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: 0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2019, 2022, and 2025 monitoring periods.
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 monitoring through Aug 2023.

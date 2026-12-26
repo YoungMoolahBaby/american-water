@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of New Hampshire's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**4 New Hampshire bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 3 structural seams identified.**
+**4 New Hampshire bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 4 funding streams tracked, 3 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -17,9 +17,9 @@ Three accounting rules keep this table honest:
 |---|---|---|---|
 | **EPA 20-year pipe & plant need (annualized)** | **$335M/yr** ($6.7B / 20 yrs) | **Baseline need** | Utilities, state, federal |
 | Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
-| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
+| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | $11.05M/yr | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |
-| *Separate:* Finite one-time infrastructure pots | not yet cataloged | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
+| *Separate:* Finite one-time infrastructure pots | $59.55M total | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
 
 ## Who owns what: New Hampshire vs. Israel, Singapore, Netherlands, and Denmark
 
@@ -40,7 +40,10 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| New Hampshire Local Water Rates, DWGTF & NHDES SRF Loans (Uncataloged Split) | 706 Community Utilities (Manchester, Pennichuck, Municipal & Micro-Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | New Hampshire faces $6.7B in 20-year EPA pipe and plant need ($335M/yr, $4,734/resident — top 10 highest per capita in the Lower 48); annual DWGTF grant and NHDES SRF capacities are left unfabricated until extracted from NHDES annual reports. |
+| New Hampshire Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | New Hampshire Department of Environmental Services (NHDES — Water Division) | pipes & plants | revolving loan (repaid) | $11.05M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($3.84 M DWSRF + $7.21 M CWSRF = $11.05 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
+| New Hampshire Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | New Hampshire Department of Environmental Services (NHDES — Water Division) | pipes & plants | revolving loan (repaid) | $49.76M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $24.87 M CWSRF = $49.76 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
+| New Hampshire Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | New Hampshire Department of Environmental Services (NHDES — Water Division) | pipes & plants | grant / settlement | $9.79M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $2.15 M CWSRF = $9.79 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
+| New Hampshire Local Water Rates, DWGTF & NHDES SRF Loans | 706 Community Utilities (Manchester, Pennichuck, Municipal & Micro-Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | New Hampshire faces $6.7B in 20-year EPA pipe and plant need ($335M/yr, $4,734/resident — top 10 highest per capita in the Lower 48); annual DWGTF grant and NHDES SRF capacities are left unfabricated until extracted from NHDES annual reports. |
 
 ## Structural seams (where problems fall through)
 
@@ -118,6 +121,18 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**New Hampshire Local Water Rates, DWGTF & NHDES SRF Loans (Uncataloged Split)** (`local_utility_rates`)
+**New Hampshire Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)** (`new_hampshire_epa_srf_base_fy26`)
+  - pipes & plants · revolving loan (repaid) · recurring / yr · $11.05M/yr
+  - Bottleneck: Annual federal EPA base capitalization ($3.84 M DWSRF + $7.21 M CWSRF = $11.05 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**New Hampshire Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)** (`new_hampshire_iija_gen_supp_fy26`)
+  - pipes & plants · revolving loan (repaid) · one-time / finite pot · $49.76M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $24.87 M CWSRF = $49.76 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**New Hampshire Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)** (`new_hampshire_iija_ec_fy26`)
+  - pipes & plants · grant / settlement · one-time / finite pot · $9.79M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $2.15 M CWSRF = $9.79 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**New Hampshire Local Water Rates, DWGTF & NHDES SRF Loans** (`local_utility_rates`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
   - Bottleneck: New Hampshire faces $6.7B in 20-year EPA pipe and plant need ($335M/yr, $4,734/resident — top 10 highest per capita in the Lower 48); annual DWGTF grant and NHDES SRF capacities are left unfabricated until extracted from NHDES annual reports. [source](https://www.des.nh.gov/water/drinking-water)

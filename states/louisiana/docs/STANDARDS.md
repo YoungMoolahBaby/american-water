@@ -109,6 +109,9 @@ Louisiana's flagship river-water utility. EPA UCMR 5 July 2026 testing detected 
 | Total Trihalomethanes (TTHM) | 29 ppb (range 13–54), SWBNO Eastbank CCR highest LRAA (range 13–54 ppb) | 80 ppb | group (down to 0) | passes legal (group limit) |
 | Haloacetic Acids (HAA5) | 23 ppb (range 5–37), SWBNO Eastbank CCR highest LRAA (range 5–37 ppb) | 60 ppb | group (down to 0) | passes legal (group limit) |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2025-01-01** (IESWTR (Rule 122) · Surface Water Turbidity / Filtration): EPA SDWIS health-based monthly combined filter effluent turbidity Treatment Technique violation (code 44) recorded on 2025-01-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/LA1071009/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **PFOA (PFAS)**: Exceeds EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal.
 - **PFOS (PFAS)**: Exceeds EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal.
@@ -159,6 +162,10 @@ Louisiana's largest community water system flagged with active 3-year health-bas
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2026-05-24** (Ground Water Rule (Rule 140) · Ground Water Rule (Deficiency / 4-Log Treatment)): 4 EPA SDWIS health-based violations (failure to address sanitary-survey significant deficiency (Treatment Technique), code 45) recorded on 2026-05-24. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/LA1105008/IS_HEALTH_BASED_IND/Y/JSON)
+- **2024-10-17** (Lead and Copper Rule Revisions (Rule 351) · Lead Service Line Inventory (LCRR)): EPA SDWIS health-based initial Lead Service Line Inventory (LSLI) compliance violation (code 2E) recorded on 2024-10-17. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/LA1105008/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: Passes EPA's 15 ppb Action Level and Dutch 5 ppb bar, above EPA's 0 ppb health goal.

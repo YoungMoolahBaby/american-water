@@ -116,3 +116,10 @@ high = 17.6
 unit = "ppm"
 basis = "highest result"
 note = "Below EPA's 20 ppm low-sodium diet guidance before home water softening."
+
+[[violation]]
+date = "2021-10-01"
+rule = "Nitrate Rule (Rule 331)"
+contaminant = "Nitrate"
+summary = "EPA SDWIS health-based running-annual-average MCL exceedance (code 02) recorded on 2021-10-01 (peak recorded value 11.5 MG/L)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/MN1190012/IS_HEALTH_BASED_IND/Y/JSON"

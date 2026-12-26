@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Michigan's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**6 Michigan bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 2 funding streams tracked, 3 structural seams identified.**
+**6 Michigan bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 5 funding streams tracked, 3 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -17,9 +17,9 @@ Three accounting rules keep this table honest:
 |---|---|---|---|
 | **EPA 20-year pipe & plant need (annualized)** | **$1,565M/yr** ($31.3B / 20 yrs) | **Baseline need** | Utilities, state, federal |
 | Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
-| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
+| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | $39.79M/yr | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |
-| *Separate:* Finite one-time infrastructure pots | $143.5M total | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
+| *Separate:* Finite one-time infrastructure pots | $334M total | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
 
 ## Who owns what: Michigan vs. Israel, Singapore, Netherlands, and Denmark
 
@@ -40,6 +40,9 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
+| Michigan Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | Michigan Department of Environment, Great Lakes, and Energy (EGLE) | pipes & plants | revolving loan (repaid) | $39.79M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($8.77 M DWSRF + $31.02 M CWSRF = $39.79 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
+| Michigan Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | Michigan Department of Environment, Great Lakes, and Energy (EGLE) | pipes & plants | revolving loan (repaid) | $163.8M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($56.79 M DWSRF + $106.99 M CWSRF = $163.78 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
+| Michigan Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | Michigan Department of Environment, Great Lakes, and Energy (EGLE) | pipes & plants | grant / settlement | $26.67M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($17.43 M DWSRF + $9.24 M CWSRF = $26.67 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
 | Federal IIJA Lead Service Line Replacement Allotment (Michigan) | Michigan Department of Environment, Great Lakes, and Energy (EGLE) | pipes & plants | grant / settlement | $143.5M total (Recent single-year federal IIJA LSLR allotment cycle (excludes other FY2022–2026 cycles)) | Full lead service line replacement | Replacing ~294,000 lead and galvanized service lines at ~$10,000–$15,000/line requires roughly $3B–$4.4B — far exceeding temporary federal IIJA allotments. |
 | Michigan Local Water Rates, Municipal Bonds & EGLE SRF Loans | Michigan Local Community Water Systems (~1,385 systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Against $31.3B in 20-year EPA-surveyed infrastructure need (~$1.57B/yr), local water bills and repayable SRF loans carry most capital costs—driving severe affordability stress in older cities; exact recurring EGLE DWSRF/CWSRF annual figures will be added from EGLE's annual SRF report. |
 
@@ -117,6 +120,18 @@ Three accounting rules keep this table honest:
 **Danish Waterworks & National Groundwater Framework (DANVA / GEUS)** (`dk_waterworks_framework`) — Denmark
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, a 2 ppt sum-of-4-PFAS legal limit, and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
+
+**Michigan Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)** (`michigan_epa_srf_base_fy26`)
+  - pipes & plants · revolving loan (repaid) · recurring / yr · $39.79M/yr
+  - Bottleneck: Annual federal EPA base capitalization ($8.77 M DWSRF + $31.02 M CWSRF = $39.79 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Michigan Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)** (`michigan_iija_gen_supp_fy26`)
+  - pipes & plants · revolving loan (repaid) · one-time / finite pot · $163.8M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL General Supplemental allotment ($56.79 M DWSRF + $106.99 M CWSRF = $163.78 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Michigan Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)** (`michigan_iija_ec_fy26`)
+  - pipes & plants · grant / settlement · one-time / finite pot · $26.67M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($17.43 M DWSRF + $9.24 M CWSRF = $26.67 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
 
 **Federal IIJA Lead Service Line Replacement Allotment (Michigan)** (`iija_lslr_michigan`)
   - pipes & plants · grant / settlement · one-time / finite pot · $143.5M total (Recent single-year federal IIJA LSLR allotment cycle (excludes other FY2022–2026 cycles))

@@ -105,6 +105,9 @@ Phoenix's surface-plus-groundwater mix passes every EPA legal limit, but natural
 | Lead | 3 ppb (range 0–41.8), 90th percentile (2 of 56 sites > 15 ppb) | 15 ppb | 0 ppb | **passes legal, fails health** |
 | Total Trihalomethanes (TTHM) | 49 ppb (range 4–68), highest LRAA | 80 ppb | group (down to 0) | passes legal (group limit) |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2021-01-01** (IESWTR (Rule 122) · Surface Water Turbidity / Filtration): EPA SDWIS health-based single combined filter effluent turbidity Treatment Technique violation (code 43) recorded on 2021-01-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/AZ0407025/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Arsenic**: Passes EPA's 10 ppb legal limit, but fails EPA's 0 ppb health goal (MCLG).
 - **Lead**: Passes the 15 ppb EPA Action Level (2.7–3.0 ppb 90th pct), though individual older taps reached 41.8 ppb.

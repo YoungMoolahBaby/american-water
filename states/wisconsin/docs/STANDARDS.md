@@ -127,6 +127,9 @@ Early full lead-line removal keeps Madison's tap lead down at 1.8 ppb, but EPA U
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | 7.3 ppt (range 0–7.3), EPA UCMR 5 July 2026 archive entry-point peak (Apr 2024; alongside 46.5 ppt PFBA) | 10 ppt | 10 ppt | passes both |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2024-10-17** (Lead and Copper Rule Revisions (Rule 351) · Lead Service Line Inventory (LCRR)): EPA SDWIS health-based initial Lead Service Line Inventory (LSLI) compliance violation (code 2E) recorded on 2024-10-17. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/WI1130224/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Madison became an early national pioneer by replacing nearly all utility- and private-side lead service lines in the 2000s.
 - **PFOA (PFAS)**: Not detected in EPA UCMR 5 sampling (1,200 records through Apr 2024; all below 4.0 ppt MRL).

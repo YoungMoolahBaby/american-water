@@ -115,3 +115,17 @@ high = 6.27
 unit = "ppm"
 year = 2024
 basis = "2024 sample"
+
+[[violation]]
+date = "2020-01-01"
+rule = "Radionuclides Rule (Rule 340)"
+contaminant = "Gross Alpha Particle Activity"
+summary = "EPA SDWIS health-based running-annual-average MCL exceedance (code 02) recorded on 2020-01-01 (peak recorded value 14 PCI/L)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/MN1190020/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2020-01-01"
+rule = "Radionuclides Rule (Rule 340)"
+contaminant = "Combined Radium (-226 & -228)"
+summary = "EPA SDWIS health-based running-annual-average MCL exceedance (code 02) recorded on 2020-01-01 (peak recorded value 8.4 PCI/L)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/MN1190020/IS_HEALTH_BASED_IND/Y/JSON"

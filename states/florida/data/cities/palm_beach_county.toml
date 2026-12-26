@@ -53,3 +53,10 @@ standard = "pfna"
 unit = "ppt"
 year = 2025
 note = "Not detected in EPA UCMR 5 sampling (240 records through May 2025; all below 4.0 ppt MRL)."
+
+[[violation]]
+date = "2023-12-01"
+rule = "RTCR (Rule 111)"
+contaminant = "E. coli (Revised Total Coliform Rule)"
+summary = "EPA SDWIS health-based E. coli MCL violation (code 1A) recorded on 2023-12-01."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/FL4504393/IS_HEALTH_BASED_IND/Y/JSON"

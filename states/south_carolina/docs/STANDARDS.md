@@ -90,6 +90,9 @@ Charleston holds tap lead at 3.5 ppb (Dec 2024) but is flagged as an EPA Serious
 | PFOS (PFAS) | 6.5 ppt (range 0–6.5), EPA UCMR 5 July 2026 archive entry-point peak (Sep 2025; alongside 5.0 ppt PFPeA, 4.6 ppt PFHxA, 4.3 ppt PFBS) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2025-07-01** (Lead and Copper Rule (Rule 350) · Lead and Copper Rule): 2 EPA SDWIS health-based violations (Water Quality Parameter (WQP) corrosion-control non-compliance violation, code 59) recorded from 2025-01-01 through 2025-07-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/SC1010001/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Passes EPA and Dutch tap-lead caps, but EPA ECHO flags Charleston as a Serious Violator due to two 2025 LCR treatment-technique violations (code 5000 / 59).
 - **PFOA (PFAS)**: Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029).

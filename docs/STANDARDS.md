@@ -291,6 +291,9 @@ Dakota County groundwater system hit by both agricultural nitrate and 3M-area PF
 | Anatoxin-a (algal toxin) | not detected | unregulated | 0.1 ppb | not detected |
 | Sodium | 17.6 ppm (range 6.73–17.6), highest result | unregulated | 20 ppm | passes both |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2021-10-01** (Nitrate Rule (Rule 331) · Nitrate): EPA SDWIS health-based running-annual-average MCL exceedance (code 02) recorded on 2021-10-01 (peak recorded value 11.5 MG/L). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MN1190012/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: 0 of 30 homes exceeded 15 ppb. As of October 29, 2025, inventory had 2 lead lines, 145 galvanized requiring replacement, and 970 unknown.
 - **PFOA (PFAS)**: 4.5 times EPA's 4 ppt MCL (effective 2029; marked 'TBD in Future') and 75 times MDH's 0.24 ppt Health-Based Value. Three treatment plants are required for full-system removal.
@@ -329,6 +332,10 @@ Dakota County Jordan-aquifer groundwater system directly south of South St. Paul
 | Copper | 0.13 ppm (range 0.06–0.24), 90th pct of 30 homes | 1.3 ppm | 1.3 ppm | passes both |
 | Anatoxin-a (algal toxin) | not detected | unregulated | 0.1 ppb | not detected |
 | Sodium | 7.95 ppm, 2024 sample | unregulated | 20 ppm | passes both |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2026-04-01** (Radionuclides Rule (Rule 340) · Gross Alpha Particle Activity): 7 EPA SDWIS health-based violations (running-annual-average MCL exceedance, code 02) recorded from 2024-10-01 through 2026-04-01 (peak recorded value 19.3 PCI/L). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MN1190014/IS_HEALTH_BASED_IND/Y/JSON)
+- **2026-04-01** (Radionuclides Rule (Rule 340) · Combined Radium (-226 & -228)): 15 EPA SDWIS health-based violations (running-annual-average MCL exceedance, code 02) recorded from 2022-10-01 through 2026-04-01 (peak recorded value 6.2 PCI/L). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MN1190014/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 0 of 30 homes exceeded 15 ppb. Service line inventory as of Nov 17, 2025 listed 0 confirmed lead lines and 0 galvanized requiring replacement, but 1,757 lines of unknown material (out of 8,576 total).
@@ -530,6 +537,10 @@ Dakota County groundwater system directly south of St. Paul showing natural bedr
 | Anatoxin-a (algal toxin) | not detected | unregulated | 0.1 ppb | not detected |
 | Sodium | 6.27 ppm (range 5–6.27), 2024 sample | unregulated | 20 ppm | passes both |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2020-01-01** (Radionuclides Rule (Rule 340) · Gross Alpha Particle Activity): EPA SDWIS health-based running-annual-average MCL exceedance (code 02) recorded on 2020-01-01 (peak recorded value 14 PCI/L). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MN1190020/IS_HEALTH_BASED_IND/Y/JSON)
+- **2020-01-01** (Radionuclides Rule (Rule 340) · Combined Radium (-226 & -228)): EPA SDWIS health-based running-annual-average MCL exceedance (code 02) recorded on 2020-01-01 (peak recorded value 8.4 PCI/L). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MN1190020/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: 1 of 30 homes exceeded 15 ppb (peak 16.4 ppb). Oct 2025 inventory listed 737 lead lines, 174 galvanized requiring replacement, and 87 unknown; citywide no-cost replacement began in 2026 and cut the Dec 4, 2026 inventory to 473 lead, 109 galvanized requiring replacement, and 66 unknown.
 - **PFOA (PFAS)**: Above EPA's 4 ppt MCL (effective 2029) and 24 times MDH's 0.24 ppt Health-Based Value. City Council reviewed a PFAS treatment feasibility report in February 2026.
@@ -568,6 +579,9 @@ Serves ~450,000 people across St. Paul and 13 surrounding communities. SPRWS pas
 | Copper | 0.03 ppm (range 0–0.14), 90th pct of 105 homes | 1.3 ppm | 1.3 ppm | passes both |
 | Anatoxin-a (algal toxin) | 0.02 ppb (range 0–0.27), highest average | unregulated | 0.1 ppb | **peak above health bar** |
 | Sodium | 26.6 ppm, 2024 sample | unregulated | 20 ppm | **unregulated; above health bar** |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2022-04-01** (Lead and Copper Rule (Rule 350) · Lead and Copper Rule): EPA SDWIS health-based Water Quality Parameter (WQP) corrosion-control non-compliance violation (code 59) recorded on 2022-04-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MN1620026/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 2 of 105 sampled homes exceeded the 15 ppb action level, with a peak tap sample of 63.6 ppb. SPRWS replaced ~4,500 lead lines since 2022 and plans 2,249 more in 2026, with ~$250 million more needed to finish.

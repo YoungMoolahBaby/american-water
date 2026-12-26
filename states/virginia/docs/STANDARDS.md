@@ -127,6 +127,9 @@ Virginia's capital tests non-detect for PFAS across 120 EPA UCMR 5 records (thro
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2020-07-01** (Stage 1 DBPR (Rule 210) · Total Organic Carbon (DBP Precursors)): EPA SDWIS health-based insufficient Total Organic Carbon (DBP precursor) removal Treatment Technique violation (code 46) recorded on 2020-07-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/VA4760100/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Passes EPA's 15 ppb action level and Dutch 5 ppb cap; EPA SDWIS logged one Jul 2020 total organic carbon treatment-technique notice (code 2920 / 46).
 - **PFOA (PFAS)**: Not detected in EPA UCMR 5 sampling (120 records through Aug 2024; all below 4.0 ppt MRL).

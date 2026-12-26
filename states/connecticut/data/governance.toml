@@ -111,6 +111,46 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "connecticut_epa_srf_base_fy26"
+name = "Connecticut Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "ct_dph"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 12.68
+annual_million_high = 12.68
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($3.84 M DWSRF + $8.84 M CWSRF = $12.68 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "connecticut_iija_gen_supp_fy26"
+name = "Connecticut Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "ct_dph"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 55.37
+total_million_high = 55.37
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $30.48 M CWSRF = $55.37 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "connecticut_iija_ec_fy26"
+name = "Connecticut Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "ct_dph"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 10.27
+total_million_high = 10.27
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $2.63 M CWSRF = $10.27 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+[[funding_stream]]
 id = "local_utility_rates"
 name = "Connecticut Local Utility Water Rates & Revenue Bonds"
 administrator = "local_utilities"

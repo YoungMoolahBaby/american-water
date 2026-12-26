@@ -64,6 +64,9 @@ Texas's capital city utility (1.12M residents). EPA SDWIS records 0.0 ppb lead a
 | PFOS (PFAS) | 4.8 ppt (range 0–4.8), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | 6.2 ppt (range 0–6.2), UCMR 5 max entry-point detection (EPA July 2026 archive) | 10 ppt | 10 ppt | passes both |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2022-02-01** (IESWTR (Rule 122) · Surface Water Turbidity / Filtration): EPA SDWIS health-based single combined filter effluent turbidity Treatment Technique violation (code 43) recorded on 2022-02-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/TX2270001/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: 0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across consecutive 2018, 2021, and 2024 periods.
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through July 2024.
@@ -105,6 +108,9 @@ Serves 956k direct residents (plus >30 wholesale Tarrant County suburbs). EPA SD
 | PFOA (PFAS) | 8.3 ppt (range 0–8.3), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFOS (PFAS) | 7.3 ppt (range 0–7.3), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | 25.8 ppt (range 0–25.8), UCMR 5 max entry-point detection (EPA July 2026 archive) | 10 ppt | 10 ppt | **fails legal limit** |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2021-03-01** (LT1ESWTR (Rule 123) · Surface Water Turbidity / Filtration (LT1ESWTR)): EPA SDWIS health-based filtration / residual-disinfection Treatment Technique violation (code 41) recorded on 2021-03-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/TX2200012/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 0.003 mg/L (3.0 ppb) 90th-percentile tap lead in 2025 (down from 3.3 ppb in 2022 and 7.0 ppb in 2021).

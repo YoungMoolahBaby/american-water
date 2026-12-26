@@ -127,6 +127,9 @@ Rio Rancho holds tap lead at 2.0 ppb (2026) and tests non-detect for PFAS in UCM
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2026-03-23** (Ground Water Rule (Rule 140) · Ground Water Rule (Deficiency / 4-Log Treatment)): EPA SDWIS health-based failure to address sanitary-survey significant deficiency (Treatment Technique) (code 45) recorded on 2026-03-23. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NM3509623/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Passes EPA and Dutch tap-lead limits; note EPA SDWIS recorded a Mar 2026 Groundwater Rule health-based treatment violation (code 0700 / 45).
 - **PFOA (PFAS)**: Not detected in EPA UCMR 5 sampling (420 records through Jul 2025; all below 4.0 ppt MRL; elevated natural lithium reached 467 ug/L).
@@ -147,6 +150,9 @@ Despite 0.0 ppb tap lead (Dec 2024) and non-detect PFAS in UCMR 5, Roswell is fl
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2025-06-01** (Ground Water Rule (Rule 140) · Ground Water Rule (Deficiency / 4-Log Treatment)): 2 EPA SDWIS health-based violations (failure to address sanitary-survey significant deficiency (Treatment Technique), code 45) recorded on 2025-06-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NM3520203/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: Tap lead is non-detect, but EPA ECHO flags Roswell as a Serious Violator due to two Jun 2025 Groundwater Rule health-based violations (code 0700 / 45).

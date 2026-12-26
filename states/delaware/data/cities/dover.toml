@@ -53,3 +53,10 @@ unit = "ppb"
 year = 2023
 basis = "EPA SDWIS Delaware state manganese exceedance (Feb 2023 = 0.100 mg/L / 100 ppb vs. 50 ppb state SMCL)"
 note = "Exceeded Delaware's 50 ppb state manganese standard in Feb 2023 and reached the 100 ppb infant health benchmark."
+
+[[violation]]
+date = "2023-02-02"
+rule = "State Primary/Secondary Rule (Rule 500)"
+contaminant = "Manganese (State Standard)"
+summary = "EPA SDWIS health-based single-sample MCL exceedance (code 01) recorded on 2023-02-02 (peak recorded value 0.1 MG/L)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/DE0000571/IS_HEALTH_BASED_IND/Y/JSON"

@@ -85,6 +85,9 @@ Maine's second-largest water system (42.5k residents in York County, operated by
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2021-08-01** (IESWTR (Rule 122) · Surface Water Turbidity / Filtration): EPA SDWIS health-based monthly combined filter effluent turbidity Treatment Technique violation (code 44) recorded on 2021-08-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/ME0090170/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: 0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 5.78 ppb in June 2021).
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.

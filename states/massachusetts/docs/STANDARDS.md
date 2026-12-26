@@ -64,6 +64,9 @@ Protected MWRA reservoirs keep Boston completely non-detect for PFAS across 120 
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2020-11-01** (Lead and Copper Rule (Rule 350) · Lead and Copper Rule): EPA SDWIS health-based lead service line replacement / post-CCT compliance violation (code 64) recorded on 2020-11-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MA3035000/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Rebounded below EPA's 15 ppb limit in Jun 2026 after breaching it in Dec 2025, yet still exceeds the Netherlands' 5.0 ppb legal cap due to remaining lead service lines.
 - **PFOA (PFAS)**: Not detected in EPA UCMR 5 sampling (120 records through Oct 2024; all below 4.0 ppt MRL).

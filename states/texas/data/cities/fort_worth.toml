@@ -49,3 +49,10 @@ unit = "ppt"
 year = 2023
 basis = "UCMR 5 max entry-point detection (EPA July 2026 archive)"
 note = "Max entry-point PFHxS of 25.8 ppt is 2.6x EPA's 10.0 ppt MCL."
+
+[[violation]]
+date = "2021-03-01"
+rule = "LT1ESWTR (Rule 123)"
+contaminant = "Surface Water Turbidity / Filtration (LT1ESWTR)"
+summary = "EPA SDWIS health-based filtration / residual-disinfection Treatment Technique violation (code 41) recorded on 2021-03-01."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/TX2200012/IS_HEALTH_BASED_IND/Y/JSON"
