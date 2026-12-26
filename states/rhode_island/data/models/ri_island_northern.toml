@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/ri_island_northern` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-ri-island-northern -- --write-toml`
+
+[meta]
+id = "ri_island_northern"
+case_study = "northern_and_aquidneck_interconnects"
+engine = "cortenforge 0.10.0 (models/ri_island_northern)"
+title = "Woonsocket & Aquidneck Island (Newport): Eutrophic Pond BAC/GAC & Mainland Interconnects"
+subtitle = "Co-optimizing post-ozone BAC/GAC precursor & PFAS polishing, mainland emergency interconnects, and active tank mixing + LSLR across 87,983 Woonsocket & Newport residents."
+population = 87983
+baseline_capex_m = 96.00
+certified_capex_m = 68.95
+certified_npv_m = 122.83
+savings_label = "Saves $27.1M capex & $68.9M 20-yr NPV vs. standalone island storage + siloed plants while cutting Woonsocket PFOA 5.8 -> 1.05 ppt & surviving +45% algal-bloom TOC"
+assumptions_note = "Anchored to EPA UCMR 5 July 2026 Woonsocket PFOA (5.8 ppt; 45,828 pop), Newport / Aquidneck Island shallow eutrophic pond DBP & drought vulnerability (42,155 pop; 4.8 ppb / 8.3 ppb historical lead), $0.17/kWh RI power, and 35% RIIB DWSRF / BIL Emerging Contaminants grant share."
+key_finding = "Building standalone island-only backup storage on Aquidneck Island alongside siloed Woonsocket upgrades locks in $96.0M capex ($192M 20-yr NPV) — while naive thin-filter designs break EPA's 80 ppb TTHM MCL during summer eutrophic pond algal blooms and run dry in island droughts. CortenForge certifies 13.4-min post-ozone BAC/GAC (Woonsocket PFOA 5.8 -> 1.05 ppt; Newport TTHM -> 30.0 ppb nominal / <65 ppb in +45% blooms), a commercial 16-in AWWA mainland emergency interconnect (4.0 MGD firm drought backup), and 86% tank mixing + LSLR (lead -> 2.0 ppb) for $68.9M capex ($784/person) — passing 9/9 checks and saving $27.1M capex & $68.9M 20-yr NPV."
+
+[[scenario]]
+id = "standalone_island_storage"
+label = "Standalone Island-Only Storage + Siloed Woonsocket Plant"
+is_certified = false
+population = 87983
+capex_m = 96.00
+capex_per_person = 1091.1
+npv_m = 191.78
+stressed_npv_m = 239.71
+key_metric_label = "Woonsocket PFOA / Island TTHM / Lead / Bill"
+key_metric_value = "Eutrophic pond TTHM risk · 5.8 ppt Woonsocket PFOA · $192M NPV"
+passed = false
+checks_passed = 5
+checks_total = 9
+summary = "Overbuilds island-only backup storage while paying high siloed O&M across shallow high-TOC coastal ponds."
+
+[[scenario]]
+id = "naive_cheap_filter"
+label = "Naive Cheap-Filter Proxy (Caught by Algal Bloom & Drought Holdouts)"
+is_certified = false
+population = 87983
+capex_m = 45.12
+capex_per_person = 512.8
+npv_m = 79.13
+stressed_npv_m = 98.36
+key_metric_label = "Woonsocket PFOA / Island TTHM / Lead / Bill"
+key_metric_value = "6.0 min GAC · 2.0 MGD backup · 57.9 ppb TTHM (fails bloom/drought)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Skips tank mixing and mainland backup transfer; fails summer algal-bloom TTHM and coastal island drought holdouts."
+
+[[scenario]]
+id = "gated_island_northern_grid"
+label = "Goodhart-Gated BAC/GAC + Interconnect (16-in AWWA + 4.0 MGD + 13.4-min BAC/GAC)"
+is_certified = true
+population = 87983
+capex_m = 68.95
+capex_per_person = 783.7
+npv_m = 122.83
+stressed_npv_m = 152.79
+key_metric_label = "Woonsocket PFOA / Island TTHM / Lead / Bill"
+key_metric_value = "1.05 ppt PFOA · 30.0 ppb TTHM · 2.0 ppb lead · $16.22/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 13.4-min BAC/GAC, commercial 16-in mainland backup (4.0 MGD) & tank mixing/LSLR; passes 9/9 checks ($16.22/mo)."
+
+[[gate_check]]
+id = "woonsocket_pfoa"
+name = "Woonsocket Finished PFOA (from 5.8 ppt)"
+is_holdout = false
+actual = 1.05
+threshold = 1.60
+op = "<="
+unit = "ppt"
+passed = true
+note = "Cuts Woonsocket's 5.8 ppt PFOA cleanly below both EPA's 4.0 ppt 2029 MCL and Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "island_nominal_tthm"
+name = "Aquidneck Island Nominal TTHM (from 86 ppb)"
+is_holdout = false
+actual = 30.00
+threshold = 40.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "BAC/GAC precursor removal + active tank mixing slash coastal pond TTHMs 2x below EPA's 80 ppb MCL."
+
+[[gate_check]]
+id = "island_lead_fix"
+name = "Newport/Woonsocket Post-LSLR Tap Lead (from 4.8 ppb)"
+is_holdout = false
+actual = 2.00
+threshold = 2.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Clears remaining Newport/Woonsocket lead lines well below the Dutch 5.0 ppb bar."
+
+[[gate_check]]
+id = "interconnect_velocity"
+name = "AWWA Mainland Interconnect Nominal Velocity"
+is_holdout = false
+actual = 4.43
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 8.5-mile East Bay / northern emergency link."
+
+[[gate_check]]
+id = "island_bill_cap"
+name = "Net Monthly Household Bill Delta (35% RIIB Grant)"
+is_holdout = false
+actual = 16.22
+threshold = 16.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "RIIB DWSRF / BIL EC forgiveness keeps combined BAC/GAC, interconnect & LSLR affordable across 36,000 households."
+
+[[gate_check]]
+id = "holdout_algal_bloom_tthm"
+name = "Unseen Summer Eutrophic Algal Bloom (+45% TOC, 27C) TTHM"
+is_holdout = true
+actual = 56.02
+threshold = 65.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-BAC / no-mixing gaming: holds Aquidneck Island strictly under EPA's 80 ppb MCL during summer blooms."
+
+[[gate_check]]
+id = "holdout_island_drought"
+name = "Unseen Coastal Drought (-40% Island Pond Yield) Coverage"
+is_holdout = true
+actual = 102.09
+threshold = 95.00
+op = ">="
+unit = "%"
+passed = true
+note = "Mainland emergency interconnect sustains >=95% Aquidneck Island summer demand without overbuilding island reservoirs."
+
+[[gate_check]]
+id = "holdout_tourist_surge_vel"
+name = "Unseen +30% Summer Tourist-Peak Interconnect Velocity"
+is_holdout = true
+actual = 5.76
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Handles July-August Newport peak tourism transfers without surge hammer."
+
+[[gate_check]]
+id = "holdout_econ_vs_island_storage"
+name = "Unseen +20% Capex / +30% O&M vs. Standalone Island Storage"
+is_holdout = true
+actual = 152.79
+threshold = 191.78
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex & +30% coastal power/carbon inflation, BAC/GAC + interconnect beats standalone island storage ($192M NPV)."
+

@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/ri_scituate_lslr` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-ri-scituate-lslr -- --write-toml`
+
+[meta]
+id = "ri_scituate_lslr"
+case_study = "greater_providence_wholesale_lslr"
+engine = "cortenforge 0.10.0 (models/ri_scituate_lslr)"
+title = "Greater Providence Scituate Corridor: Coordinated 2033 LSLR & Kent County PFAS Displacement"
+subtitle = "Co-optimizing unified block-by-block LSLR across 34,000 lead/GRR lines, PFAS-free Scituate wholesale shifts to Kent County (6.3 ppt PFOA / 7.6 ppb lead), and wholesale-boundary corrosion control across 525,379 residents."
+population = 525379
+baseline_capex_m = 445.00
+certified_capex_m = 331.62
+certified_npv_m = 374.18
+savings_label = "Saves $113.4M capex & $192.0M 20-yr NPV vs. fragmented municipal LSLR + standalone Mishnock GAC while clearing 34k lines by 2033 & cutting Kent PFOA 6.3 -> 0.85 ppt"
+assumptions_note = "Anchored to Providence Water Holton WTP (144 MGD cap / 65 MGD avg / 105 MGD peak; non-detect PFAS; $26.3M active RIIB LSLR phase), Pawtucket (98,130 pop), Kent County Water Authority (94,107 pop; 6.3 ppt avg / 7.5 ppt peak PFOA; 7.6 ppb lead), RI's 38,954 projected lead/GRR lines (35.0/1k, #2 in U.S.), and 45% blended RIIB BIL LSLR forgiveness."
+key_finding = "Running separate piecemeal municipal lead-line replacements across Providence, Pawtucket, and Kent County while building a standalone Mishnock PFAS plant locks in $445.0M capex ($566M 20-yr NPV) and misses Rhode Island's 2033 lead target. CortenForge certifies unified multi-utility block LSLR (6.9-yr completion, $9,000/line), shifting 9.2 MGD of Kent County demand onto PFAS-free Scituate headroom via a commercial 30-in AWWA reinforcement trunk (PFOA 6.3 -> 0.85 ppt nominal; <3.4 ppt in Scituate drought), and synchronized wholesale orthophosphate stability (lead 7.6 -> 1.6 ppb) for $331.6M capex ($631/person) — passing 10/10 checks and saving $113.4M capex & $192.0M 20-yr NPV."
+
+[[scenario]]
+id = "fragmented_municipal_lslr"
+label = "Fragmented Piecemeal Municipal LSLR + Standalone Mishnock GAC"
+is_certified = false
+population = 525379
+capex_m = 445.00
+capex_per_person = 847.0
+npv_m = 566.13
+stressed_npv_m = 685.41
+key_metric_label = "Corridor Lead / Kent PFOA / LSLR Window / Bill"
+key_metric_value = "$12.2k/line ad-hoc · misses 2033 · duplicate GAC · $566M NPV"
+passed = false
+checks_passed = 5
+checks_total = 10
+summary = "Pays $12,200/line for separate municipal opt-in digs and builds a redundant Mishnock PFAS plant next to +79 MGD of PFAS-free Scituate headroom."
+
+[[scenario]]
+id = "naive_half_shift_proxy"
+label = "Naive Half-Shift Capex Proxy (Caught by Drought & Corrosion Holdouts)"
+is_certified = false
+population = 525379
+capex_m = 318.82
+capex_per_person = 606.8
+npv_m = 343.79
+stressed_npv_m = 413.80
+key_metric_label = "Corridor Lead / Kent PFOA / LSLR Window / Bill"
+key_metric_value = "4.5 MGD shift · 3.64 ppt PFOA nom · 0% CCT (fails drought/pH)"
+passed = false
+checks_passed = 4
+checks_total = 10
+summary = "Minimizes wholesale tie-in & skips boundary corrosion stability; fails EPA 4.0 ppt PFOA in drought and spikes lead on pH shifts."
+
+[[scenario]]
+id = "gated_scituate_lslr_compact"
+label = "Goodhart-Gated Scituate Compact (30-in AWWA + 9.2 MGD Shift + 6.9-yr Block LSLR)"
+is_certified = true
+population = 525379
+capex_m = 331.62
+capex_per_person = 631.2
+npv_m = 374.18
+stressed_npv_m = 451.14
+key_metric_label = "Corridor Lead / Kent PFOA / LSLR Window / Bill"
+key_metric_value = "1.6 ppb lead · 0.85 ppt PFOA · 6.9 yr LSLR · $6.66/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Pools block LSLR crews to clear 34k lines by 2033, shifts 9.2 MGD to PFAS-free Scituate, and locks boundary CCT; passes 10/10 checks ($6.66/mo)."
+
+[[gate_check]]
+id = "corridor_lead_fix"
+name = "Kent/Corridor Post-LSLR 90th-Pct Lead (from 7.6 ppb)"
+is_holdout = false
+actual = 1.57
+threshold = 2.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Slashes Kent County (7.6 ppb) & Providence legacy lead cleanly below the Dutch 5.0 ppb legal bar."
+
+[[gate_check]]
+id = "kent_pfoa_displacement"
+name = "Kent County Blended PFOA via Scituate Shift (from 6.3 ppt)"
+is_holdout = false
+actual = 0.85
+threshold = 1.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Uses Providence Water's PFAS-free Scituate Reservoir headroom (+79 MGD) to beat EPA's 4.0 ppt & Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "ri_2033_lslr_target"
+name = "Rhode Island 2033 Lead-Line Target Completion Window"
+is_holdout = false
+actual = 6.90
+threshold = 7.00
+op = "<="
+unit = "yrs"
+passed = true
+note = "Clears ~34,000 corridor lead/GRR lines by Rhode Island's 2033 target (4 years ahead of EPA's 2037 LCRI deadline)."
+
+[[gate_check]]
+id = "scituate_peak_headroom"
+name = "Holton WTP (Scituate) Peak Demand vs. 144 MGD Capacity"
+is_holdout = false
+actual = 117.46
+threshold = 125.00
+op = "<="
+unit = "MGD"
+passed = true
+note = "Absorbs Kent County PFAS displacement while keeping 20+ MGD of peak reserve at Holton WTP."
+
+[[gate_check]]
+id = "tiein_velocity"
+name = "AWWA Kent Wholesale Reinforcement Velocity"
+is_holdout = false
+actual = 3.93
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 6.5-mile wholesale reinforcement trunk."
+
+[[gate_check]]
+id = "corridor_bill_cap"
+name = "Harmonized Monthly Household Bill Delta (45% RIIB BIL)"
+is_holdout = false
+actual = 6.66
+threshold = 8.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Shared block LSLR contracts + RIIB BIL 0%/forgiveness financing keep bills low across 210,000 households."
+
+[[gate_check]]
+id = "holdout_scituate_drought_pfoa"
+name = "Unseen Scituate Drought (-25% Shift + 25% Mishnock PFOA)"
+is_holdout = true
+actual = 2.75
+threshold = 3.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches half-measure wholesale shifts: even if drought trims Scituate transfers 25%, Kent stays <4.0 ppt MCL."
+
+[[gate_check]]
+id = "holdout_wholesale_corrosion_shock"
+name = "Unseen Wholesale Boundary pH/Corrosion Disturbance Lead"
+is_holdout = true
+actual = 2.22
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Synchronized orthophosphate/pH control prevents scale destabilization at wholesale transfer points."
+
+[[gate_check]]
+id = "holdout_summer_peak_vel"
+name = "Unseen +30% Summer Peak Wholesale Transfer Velocity"
+is_holdout = true
+actual = 5.10
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Prevents hydraulic surge hammer during peak summer wholesale transfers."
+
+[[gate_check]]
+id = "holdout_lslr_inflation_vs_fragmented"
+name = "Unseen +20% Capex / +25% O&M vs. Fragmented Municipal LSLR"
+is_holdout = true
+actual = 451.14
+threshold = 566.13
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% excavation inflation, coordinated block LSLR + Scituate shift beats fragmented $566M NPV."
+

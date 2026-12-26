@@ -13,7 +13,7 @@ jurisdiction = "rhode_island"
 name = "Rhode Island Department of Health (RIDOH — Center for Drinking Water Quality)"
 role = "regulator"
 owns = "Holds Safe Drinking Water Act primacy for 88 active community systems; enforces Rhode Island's 20 ppt PFAS6 MCL, oversees the Lead Poisoning Prevention Act / 2033 lead service line inventory and replacement program, and prioritizes DWSRF projects."
-cannot_do = "Cannot enforce public drinking-water MCLs on ~112,265 private domestic well residents and does not directly fund capital construction."
+cannot_do = "Cannot enforce public drinking-water MCLs on ~112,853 private domestic well residents and does not directly fund capital construction."
 source = "https://health.ri.gov/water/"
 
 [[body]]
@@ -49,7 +49,7 @@ jurisdiction = "rhode_island"
 name = "88 Community Utilities (Providence Water, Kent County, Pawtucket, & Local Boards)"
 role = "operator"
 owns = "Providence Water supplies ~333k residents (~30% of RI directly plus wholesale customers) from the protected Scituate Reservoir, alongside regional authorities (Kent County, Bristol County) and municipal divisions (Pawtucket, Woonsocket, Newport)."
-cannot_do = "Carry 38,998 projected lead/GRR lines (35.0 per 1,000 residents — #2 worst density in the Lower 48) plus 11 PFAS-exceeding utilities needing treatment upgrades ahead of 2029."
+cannot_do = "Carry 38,954 projected lead/GRR lines (35.0 per 1,000 residents — #2 worst density in the Lower 48) plus 11 PFAS-exceeding utilities needing treatment upgrades ahead of 2029."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=RI&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
@@ -158,14 +158,14 @@ scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Rhode Island faces $4.3B in 20-year EPA pipe and plant need ($215M/yr, $3,858/resident) plus 38,998 buried lead lines; exact annual RIIB DWSRF/CWSRF and state grant totals are left unfabricated until extracted from RIIB annual financial reports."
+bottleneck = "Rhode Island faces $4.3B in 20-year EPA pipe and plant need ($215M/yr, $3,858/resident) plus 38,954 buried lead lines; exact annual RIIB DWSRF/CWSRF and state grant totals are left unfabricated until extracted from RIIB annual financial reports."
 source = "https://www.riib.org/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
 id = "ri_lead_density_crisis"
-title = "38,998 buried lead/GRR lines (35.0 per 1k residents — #2 worst density in the U.S.)"
+title = "38,954 buried lead/GRR lines (35.0 per 1k residents — #2 worst density in the U.S.)"
 bodies = ["ri_doh", "ri_ib", "ri_puc_wrb", "local_utilities"]
 metrics = ["lead_lines", "funding_need"]
 standards = ["lead"]
@@ -191,13 +191,13 @@ source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-
 
 [[seam]]
 id = "ri_small_systems_and_wells"
-title = "Small non-municipal CWS violations and 112,265 unregulated private-well residents (10.1%)"
+title = "Small non-municipal CWS violations and 112,853 unregulated private-well residents (10.1%)"
 bodies = ["ri_doh", "ri_dem", "local_utilities"]
 metrics = ["meets_standards", "private_well_people"]
 standards = ["arsenic", "manganese", "pfoa"]
 fixes = ["pou_reverse_osmosis", "source_protection"]
 cities = ["pawtucket"]
-what_drops = "All 8 major Rhode Island utilities met federal health rules over 3 years, while 5 tiny non-municipal systems (4 EPA Serious Violators) drive the state's 5.7% CWS violation rate — and 112,265 rural western RI residents rely on unregulated private wells vulnerable to bedrock arsenic, radon, and PFAS."
+what_drops = "All 8 major Rhode Island utilities met federal health rules over 3 years, while 5 tiny non-municipal systems (4 EPA Serious Violators) drive the state's 5.7% CWS violation rate — and 112,853 rural western RI residents rely on unregulated private wells vulnerable to bedrock arsenic, radon, and PFAS."
 state_lever = "Require RIDOH/WRB consolidation of chronically failing micro-systems and fund free PFAS/arsenic private-well testing across rural western Rhode Island."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional companies with nearly 100% piped coverage."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=RI&p_systyp=CWS&p_act=Y"
