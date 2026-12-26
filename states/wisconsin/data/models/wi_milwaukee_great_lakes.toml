@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/wi_milwaukee_great_lakes` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-wi-milwaukee-great-lakes -- --write-toml`
+
+[meta]
+id = "wi_milwaukee_great_lakes"
+case_study = "se_wisconsin_lake_michigan_regionalization"
+engine = "cortenforge 0.10.0 (models/wi_milwaukee_great_lakes)"
+title = "SE Wisconsin Lake Michigan Backbone: Milwaukee 380 MGD Hub, Return Flow & 65,000-Line LSLR"
+subtitle = "Co-optimizing Milwaukee Water Works' 225+ MGD spare Lake Michigan capacity, Great Lakes Compact return-flow pipelines, deep-aquifer radium retirement, and 65,000-line block LSLR across 626,000 residents."
+population = 626000
+baseline_capex_m = 785.00
+certified_capex_m = 667.01
+certified_npv_m = 793.31
+savings_label = "Saves $118.0M capex & $243.1M 20-yr NPV vs. siloed LSLR + suburban radium plants while clearing 65k Milwaukee lines in 9.5 yrs ($2.71/mo core bill)"
+assumptions_note = "Anchored to Milwaukee Water Works (626,000 pop; Linnwood 275 + Howard Ave 105 = 380 MGD Lake Michigan cap; 95 avg / 155 peak MGD; non-detect PFAS; 5.3 ppb SDWIS lead; $630M-$650M 65k LSLR), Waukesha 2023 Great Lakes Compact return-flow precedent, 45% WI DNR SDWLP forgiveness, and PSC wholesale revenue sharing."
+key_finding = "Leaving Milwaukee ratepayers to shoulder $640M in piecemeal LSLR alone while straddling-county suburbs build $145M in standalone deep-sandstone radium plants locks in $785.0M capex ($1036M 20-yr NPV) — while naive proxies skip mandatory Great Lakes Compact return-flow piping (0% return). CortenForge certifies a commercial 42-in AWWA Lake Michigan wholesale & return-flow corridor (19.9 MGD export, 99% Compact return, radium 8.5 -> 1.3 pCi/L), urban AMI (218 -> 177 L/d), and 9.5-yr block LSLR (lead 5.3 -> 1.2 ppb) for $667.0M capex ($1066/person) — passing 10/10 checks at $2.71/mo and saving $118.0M capex & $243.1M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_milwaukee_and_radium_wells"
+label = "Siloed Milwaukee Piecemeal LSLR ($640M) + Standalone Suburban Radium Plants"
+is_certified = false
+population = 626000
+capex_m = 785.00
+capex_per_person = 1254.0
+npv_m = 1036.42
+stressed_npv_m = 1256.28
+key_metric_label = "Milwaukee Lead / Suburban Radium / Compact Return / Bill"
+key_metric_value = "Core-city bears LSLR alone · 8.5 pCi/L radium wells · $1036M NPV"
+passed = false
+checks_passed = 5
+checks_total = 10
+summary = "Leaves Milwaukee's 225 MGD spare Lake Michigan capacity idle while legacy core ratepayers shoulder LSLR alone."
+
+[[scenario]]
+id = "naive_no_return_proxy"
+label = "Naive Low-Capex Proxy (Caught by Great Lakes Compact Return-Flow & Radium Holdouts)"
+is_certified = false
+population = 626000
+capex_m = 560.43
+capex_per_person = 895.3
+npv_m = 661.93
+stressed_npv_m = 799.39
+key_metric_label = "Milwaukee Lead / Suburban Radium / Compact Return / Bill"
+key_metric_value = "6.7 pCi/L Ra · 0% Compact return · 218 L/d (fails Compact/radium)"
+passed = false
+checks_passed = 7
+checks_total = 10
+summary = "Skips Great Lakes Compact return-flow piping, AMI metering & full suburban radium displacement."
+
+[[scenario]]
+id = "gated_se_wi_great_lakes"
+label = "Goodhart-Gated SE WI Lake Michigan Backbone (42-in AWWA + 19.9 MGD + 9.5-yr Block LSLR)"
+is_certified = true
+population = 626000
+capex_m = 667.01
+capex_per_person = 1065.5
+npv_m = 793.31
+stressed_npv_m = 958.29
+key_metric_label = "Milwaukee Lead / Suburban Radium / Compact Return / Bill"
+key_metric_value = "1.2 ppb lead · 1.3 pCi/L Ra · 99% Compact · $2.71/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Pairs 42-in Lake Michigan wholesale (19.9 MGD), 99% Compact return flow, AMI & 9.5-yr block LSLR; passes 10/10 checks ($2.71/mo)."
+
+[[gate_check]]
+id = "milwaukee_lead_fix"
+name = "Milwaukee Post-LSLR 90th-Pct Lead (from 5.3 ppb)"
+is_holdout = false
+actual = 1.22
+threshold = 1.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Clears ~65,000 Milwaukee lead lines, dropping tap lead from 5.3 ppb cleanly below the Dutch 5.0 ppb bar."
+
+[[gate_check]]
+id = "lslr_2037_window"
+name = "65,000-Line Full Milwaukee LSLR Completion Window"
+is_holdout = false
+actual = 9.49
+threshold = 10.50
+op = "<="
+unit = "yrs"
+passed = true
+note = "Meets EPA's 2037 LCRI statutory deadline through coordinated neighborhood excavation blocks."
+
+[[gate_check]]
+id = "suburban_radium_retired"
+name = "Straddling-County Post-Wholesale Radium (from 8.5 pCi/L)"
+is_holdout = false
+actual = 1.25
+threshold = 1.50
+op = "<="
+unit = "pCi/L"
+passed = true
+note = "Lake Michigan wholesale permanently retires deep sandstone radium wells cleanly below EPA's 5.0 pCi/L MCL."
+
+[[gate_check]]
+id = "wholesale_trunk_vel"
+name = "AWWA SE Wisconsin Wholesale Trunk Peak Velocity"
+is_holdout = false
+actual = 4.64
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 16-mile Milwaukee-Waukesha wholesale corridor."
+
+[[gate_check]]
+id = "urban_ami_use"
+name = "Post-AMI Milwaukee Home Water Use (from 218 L/d)"
+is_holdout = false
+actual = 176.90
+threshold = 190.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "AMI metering & DMA leak detection curb water loss and align with Great Lakes Compact conservation rules."
+
+[[gate_check]]
+id = "milwaukee_bill_cap"
+name = "Net Core Milwaukee Monthly Bill Delta (Wholesale + 45% SDWLP)"
+is_holdout = false
+actual = 2.71
+threshold = 6.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "PSC wholesale margins + WI DNR SDWLP forgiveness protect legacy Milwaukee households during 65k LSLR."
+
+[[gate_check]]
+id = "holdout_great_lakes_compact"
+name = "Unseen Great Lakes Compact Treated Return-Flow Audit"
+is_holdout = true
+actual = 99.23
+threshold = 98.00
+op = ">="
+unit = "%"
+passed = true
+note = "Enforces mandatory 100% Great Lakes Compact return flow (modeled on Waukesha's 2023 pipeline)."
+
+[[gate_check]]
+id = "holdout_subzero_winter_vel"
+name = "Unseen +30% Polar-Vortex Winter Main-Break Velocity"
+is_holdout = true
+actual = 6.04
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk absorbs Lake Michigan subzero main-break surges safely."
+
+[[gate_check]]
+id = "holdout_hub_headroom"
+name = "Unseen +25% Summer Peak vs. 380 MGD Linnwood/Howard Cap"
+is_holdout = true
+actual = 208.69
+threshold = 260.00
+op = "<="
+unit = "MGD"
+passed = true
+note = "Retains >120 MGD reserve headroom inside Milwaukee's 380 MGD Lake Michigan filtration plants."
+
+[[gate_check]]
+id = "holdout_inflation_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed LSLR + Radium Wells"
+is_holdout = true
+actual = 958.29
+threshold = 1036.42
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% excavation inflation, Milwaukee Lake Michigan backbone beats siloed $1,036M NPV."
+
