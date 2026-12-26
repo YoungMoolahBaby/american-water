@@ -77,7 +77,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Treated water lost between the plant and the customer** (`water_loss`)
   - Real physical leaks plus meter error and unbilled consumption.
   - Target: Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes.
-  - West Virginia: No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total.
+  - West Virginia: West Virginia PSC CSR §150-7-7.6 and W. Va. Code §16-1-9c require every water utility to report annual water loss and file remediation plans whenever losses exceed 15% (many rural PSDs report 30%–50%+), but PSC tracks filings per utility rather than publishing one official statewide weighted percentage; left blank rather than guessed. [source](https://www.psc.state.wv.us/)
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)

@@ -77,7 +77,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Treated water lost between the plant and the customer** (`water_loss`)
   - Real physical leaks plus meter error and unbilled consumption.
   - Target: Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes.
-  - North Carolina: No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total.
+  - North Carolina: North Carolina N.C.G.S. § 143-355(l) requires public water systems serving >=1,000 connections or >=3,000 residents to file Local Water Supply Plans with NCDEQ tracking supply, demand, and leak-control BMPs, but NCDEQ does not publish one statewide weighted water-loss percentage; left blank rather than guessed. [source](https://www.ncwater.org/Water_Supply_Planning/Local_Water_Supply_Plan/)
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)

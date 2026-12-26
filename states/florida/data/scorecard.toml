@@ -201,7 +201,8 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-note = "No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total."
+source = "https://www.sfwmd.gov/doing-business-with-us/permits/water-use-permits"
+note = "Florida's regional Water Management Districts (SFWMD, SWFWMD, SJRWMD) benchmark utility unaccounted-for water around 10%–12% in Consumptive Use Permits, but Florida DEP does not compile one official statewide weighted water-loss percentage across districts; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 6
 low = 6

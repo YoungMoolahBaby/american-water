@@ -201,7 +201,8 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-note = "No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total."
+source = "https://dnr.illinois.gov/waterresources/lakemichiganwaterallocation.html"
+note = "Illinois 17 Ill. Admin. Code § 3730.307 requires all Lake Michigan allocation permittees (~200 northeastern IL systems serving >6.5M people) to hold non-revenue water <=10% or file a Water System Improvement Plan, but IDNR does not publish a single statewide weighted average covering downstate systems; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 6
 low = 6

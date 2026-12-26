@@ -1,4 +1,4 @@
-//! 52-jurisdiction National Pyramid Directory (site/index.html: 50 states + D.C. & Puerto Rico).
+//! 53-jurisdiction National Pyramid Directory (site/index.html: 50 states, D.C., Puerto Rico & Tribal Nations Federal Overlay).
 
 #![forbid(unsafe_code)]
 

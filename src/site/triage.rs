@@ -1,4 +1,4 @@
-//! Uniform 6-pillar federal priority triage math for the 52-jurisdiction national directory.
+//! Uniform 6-pillar federal priority triage math for the 53-jurisdiction national directory (52 core jurisdictions + Tribal Nations Federal Overlay).
 
 #![forbid(unsafe_code)]
 

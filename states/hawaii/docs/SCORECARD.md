@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 2 at level, 4 behind, 2 not measured, 4 with no target yet.**
+**12 measures: 2 at level, 5 behind, 1 not measured, 4 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -26,7 +26,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | Hawaii | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| Treated water lost between the plant and the customer | no number | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 6.5% | **not measured** |
+| Treated water lost between the plant and the customer | 12.2% (2022) | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 6.5% | **behind** by 5.7% |
 | Treated wastewater that is used again | 14.1% (2022) | 87% (2021) | 40% (2017) | n/a | n/a | none yet | no target yet |
 | Water used at home, per person per day | 545 L (2015) | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 97 L | **behind** by 448 L |
 
@@ -77,7 +77,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Treated water lost between the plant and the customer** (`water_loss`)
   - Real physical leaks plus meter error and unbilled consumption.
   - Target: Netherlands' 6.5% unbilled water benchmark (Singapore achieves 7.2% across its island network).
-  - Hawaii: Hawaii Act 169 requires Level-1 validated AWWA water loss audits from ~100 public potable water systems to CWRM annually, but CWRM does not publish one official statewide weighted percentage; left blank rather than guessed. [source](https://dlnr.hawaii.gov/cwrm/planning/hiwateraudit/)
+  - Hawaii: 12.2 (range 11 to 14), confidence medium. HI CWRM CY 2022 Water Audit Program Summary (Act 169 validated audits) reports 28 MGD real physical water losses out of 230 MGD water supplied (12.2%) across evaluated systems: Oahu 23/163 MGD (14.1%), Kauai 2/13 MGD (15.4%), Maui 4/46 MGD (8.7%), and Hawaii County 0.4/8 MGD (5.0%). A slightly narrower measure than full NRW: covers physical real losses across county/Act 169 potable systems and excludes surface-water-only systems and apparent losses. [source](https://dlnr.hawaii.gov/cwrm/planning/hiwateraudit/)
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)

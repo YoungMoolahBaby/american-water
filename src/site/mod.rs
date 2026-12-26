@@ -1,4 +1,4 @@
-//! Pure-Rust static site generator for state water scorecards and the 52-jurisdiction national pyramid.
+//! Pure-Rust static site generator for state water scorecards and the 53-jurisdiction national pyramid (50 states, D.C., Puerto Rico & Tribal Nations).
 //!
 //! Renders an editorial data site directly from validated TOML packs (Profile,
 //! Scorecard, Standards, CityReport, Fixes, Governance, plus optional

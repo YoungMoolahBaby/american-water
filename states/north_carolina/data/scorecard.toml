@@ -201,7 +201,8 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-note = "No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total."
+source = "https://www.ncwater.org/Water_Supply_Planning/Local_Water_Supply_Plan/"
+note = "North Carolina N.C.G.S. § 143-355(l) requires public water systems serving >=1,000 connections or >=3,000 residents to file Local Water Supply Plans with NCDEQ tracking supply, demand, and leak-control BMPs, but NCDEQ does not publish one statewide weighted water-loss percentage; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 6
 low = 6

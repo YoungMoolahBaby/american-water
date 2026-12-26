@@ -194,8 +194,13 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark (Singapore achieves 7.2% across its island network)."
 [metric.state]
+value = 12.2
+low = 11.0
+high = 14.0
+year = 2022
+conf = "medium"
 source = "https://dlnr.hawaii.gov/cwrm/planning/hiwateraudit/"
-note = "Hawaii Act 169 requires Level-1 validated AWWA water loss audits from ~100 public potable water systems to CWRM annually, but CWRM does not publish one official statewide weighted percentage; left blank rather than guessed."
+note = "HI CWRM CY 2022 Water Audit Program Summary (Act 169 validated audits) reports 28 MGD real physical water losses out of 230 MGD water supplied (12.2%) across evaluated systems: Oahu 23/163 MGD (14.1%), Kauai 2/13 MGD (15.4%), Maui 4/46 MGD (8.7%), and Hawaii County 0.4/8 MGD (5.0%). A slightly narrower measure than full NRW: covers physical real losses across county/Act 169 potable systems and excludes surface-water-only systems and apparent losses."
 [metric.benchmarks.israel]
 value = 6
 low = 6
