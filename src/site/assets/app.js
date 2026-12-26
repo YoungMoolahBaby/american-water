@@ -1232,7 +1232,27 @@
     }
   }
 
-  // National All-3,221-County Search (site/index.html -> counties_index.json)
+  // Shared lazy loader for 34,877-entry 5-digit ZIP -> County/Tribal FIPS index
+  let zipsCache = null;
+  let zipsPromise = null;
+  function ensureZipsIndex(url) {
+    if (zipsCache) return Promise.resolve(zipsCache);
+    if (!zipsPromise) {
+      zipsPromise = fetch(url || "zips_index.json")
+        .then((r) => (r.ok ? r.json() : {}))
+        .then((obj) => {
+          zipsCache = obj || {};
+          return zipsCache;
+        })
+        .catch(() => {
+          zipsCache = {};
+          return zipsCache;
+        });
+    }
+    return zipsPromise;
+  }
+
+  // National All-3,221-County + 34,877-ZIP Search (site/index.html -> counties_index.json + zips_index.json)
   const ncsSection = document.getElementById("national-county-search");
   if (ncsSection) {
     let ncsData = null;
@@ -1251,8 +1271,18 @@
     function renderNcs() {
       if (!ncsData || !ncsTbody) return;
       const q = (ncsSearchEl ? ncsSearchEl.value : "").trim().toLowerCase();
+      const isZip5 = /^\d{5}$/.test(q);
+      if (isZip5 && !zipsCache) {
+        if (ncsStatus) ncsStatus.textContent = "Looking up ZIP " + q + " across 34,877 U.S. ZIP codes…";
+        ensureZipsIndex(ncsSection.dataset.zipsIndex || "zips_index.json").then(() => renderNcs());
+        return;
+      }
+      const zipFipsList = isZip5 && zipsCache && zipsCache[q] ? zipsCache[q].split(",") : null;
       const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
       const matches = ncsData.counties.filter((c) => {
+        if (zipFipsList) {
+          return zipFipsList.includes(c.fips);
+        }
         if (ncsFilter === "pfas" && c.pex <= 0) return false;
         if (ncsFilter === "lead5" && c.l5 <= 0) return false;
         if (ncsFilter === "vio" && c.vio <= 0) return false;
@@ -1268,6 +1298,9 @@
         }
         return true;
       }).sort((a, b) => {
+        if (zipFipsList) {
+          return zipFipsList.indexOf(a.fips) - zipFipsList.indexOf(b.fips);
+        }
         if (ncsSort === "pfas") return (b.pfas || -1) - (a.pfas || -1) || b.pop - a.pop;
         if (ncsSort === "lead") return (b.lead || -1) - (a.lead || -1) || b.pop - a.pop;
         if (ncsSort === "vio") return b.vio - a.vio || b.pop - a.pop;
@@ -1280,9 +1313,14 @@
 
       const shown = matches.slice(0, ncsLimit);
       if (ncsStatus) {
-        const trbTxt = ncsData.total_tribal_regions ? " + " + ncsData.total_tribal_regions + " Tribal regions" : "";
-        const wellTxt = ncsData.total_wells ? " · " + (ncsData.total_wells / 1e6).toFixed(1) + "M on private wells" : "";
-        ncsStatus.textContent = "Showing " + shown.length.toLocaleString() + " of " + matches.length.toLocaleString() + " matches (" + ncsData.total_counties.toLocaleString() + " counties" + trbTxt + " · " + ncsData.total_cws.toLocaleString() + " active CWS" + wellTxt + ")";
+        if (zipFipsList) {
+          const names = shown.map((c) => c.name + (c.ov ? " (Tribal Overlay)" : ", " + c.sh)).join(" + ");
+          ncsStatus.innerHTML = '<strong>ZIP ' + escHtml(q) + ' &rarr; ' + escHtml(names) + '</strong> (Census 2020 ZCTA + EPA SDWIS) &mdash; click <strong>Inspect</strong> to see every public water utility, violation cause &amp; private-well share.';
+        } else {
+          const trbTxt = ncsData.total_tribal_regions ? " + " + ncsData.total_tribal_regions + " Tribal regions" : "";
+          const wellTxt = ncsData.total_wells ? " · " + (ncsData.total_wells / 1e6).toFixed(1) + "M on private wells" : "";
+          ncsStatus.textContent = "Showing " + shown.length.toLocaleString() + " of " + matches.length.toLocaleString() + " matches (" + ncsData.total_counties.toLocaleString() + " counties" + trbTxt + " · " + ncsData.total_cws.toLocaleString() + " active CWS" + wellTxt + ")";
+        }
       }
       ncsTbody.innerHTML = shown.map((c) => {
         const href = c.st + "/index.html#counties/" + c.fips;
@@ -1489,8 +1527,14 @@
     function renderCountyList() {
       if (!ctyData) return;
       const q = (ctySearchEl ? ctySearchEl.value : "").trim().toLowerCase();
+      const isZip5 = /^\d{5}$/.test(q);
+      if (isZip5 && !zipsCache && ctySection.dataset.zipsSrc) {
+        ensureZipsIndex(ctySection.dataset.zipsSrc).then(() => renderCountyList());
+        return;
+      }
+      const zipFips = isZip5 && zipsCache && zipsCache[q] ? zipsCache[q].split(",") : null;
       let matchFipsByUtil = null;
-      if (q) {
+      if (q && !zipFips) {
         matchFipsByUtil = new Set();
         ctyData.utilities.forEach((u) => {
           const vcStr = Array.isArray(u.vio_causes) ? u.vio_causes.join(" ").toLowerCase() : "";
@@ -1498,6 +1542,7 @@
         });
       }
       const list = ctyData.counties.filter((c) => {
+        if (zipFips) return zipFips.includes(c.fips);
         if (ctyFilter === "pfas" && c.pfas_ex <= 0) return false;
         if (ctyFilter === "lead" && c.lead_gt5 <= 0) return false;
         if (ctyFilter === "vio" && c.vio_cws <= 0) return false;

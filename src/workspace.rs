@@ -6,7 +6,7 @@
 #![forbid(unsafe_code)]
 
 use crate::blueprint::{blueprint_report_for, compute_rollup, Blueprint};
-use crate::counties::{build_national_index_json, CountyDataset};
+use crate::counties::{build_national_index_json, CountyDataset, ZipCrosswalk};
 use crate::fixes::{fixes_report_for, Fixes};
 use crate::governance::{governance_report_for, Governance};
 use crate::profile::{Profile, PyramidTier};
@@ -56,6 +56,7 @@ pub struct NationalWorkspace {
     pub root: PathBuf,
     pub primary: StatePack,
     pub children: Vec<StatePack>,
+    pub zips: Option<ZipCrosswalk>,
 }
 
 fn load_optional_toml<T, E: std::fmt::Display>(
@@ -1003,10 +1004,19 @@ impl NationalWorkspace {
     pub fn load(root: PathBuf) -> Result<Self, String> {
         let primary = StatePack::load(root.clone())?;
         let children = discover_child_states(&root)?;
+        let zips_path = root.join("data").join("zips.tsv");
+        let zips = if zips_path.is_file() {
+            let text = std::fs::read_to_string(&zips_path)
+                .map_err(|e| format!("cannot read {}: {e}", zips_path.display()))?;
+            Some(ZipCrosswalk::parse_tsv(&text)?)
+        } else {
+            None
+        };
         Ok(Self {
             root,
             primary,
             children,
+            zips,
         })
     }
 
@@ -1024,6 +1034,22 @@ impl NationalWorkspace {
             for p in child.validate() {
                 problems.push(format!("[{}] {p}", child.profile.id));
             }
+        }
+        if let Some(zips) = &self.zips {
+            let mut valid_fips: HashSet<&str> = HashSet::new();
+            if let Some(cty) = self.primary.extra.as_ref().and_then(|e| e.counties.as_ref()) {
+                for c in &cty.county {
+                    valid_fips.insert(c.fips.as_str());
+                }
+            }
+            for child in &self.children {
+                if let Some(cty) = child.extra.as_ref().and_then(|e| e.counties.as_ref()) {
+                    for c in &cty.county {
+                        valid_fips.insert(c.fips.as_str());
+                    }
+                }
+            }
+            problems.extend(zips.check(&valid_fips));
         }
         problems
     }
@@ -1204,6 +1230,10 @@ impl NationalWorkspace {
         } else {
             Some(build_national_index_json(&packs))
         }
+    }
+
+    pub fn build_zips_index_json(&self) -> Option<String> {
+        self.zips.as_ref().map(ZipCrosswalk::to_json)
     }
 }
 

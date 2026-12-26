@@ -1684,8 +1684,9 @@ pub(super) fn render_counties_section(
         ""
     };
 
+    let zips_src = format!("{asset_prefix}zips_index.json");
     format!(
-        r##"<section id="view-counties" class="view-panel" data-view="counties" data-counties-src="counties.json" data-wasm-src="{}" hidden>
+        r##"<section id="view-counties" class="view-panel" data-view="counties" data-counties-src="counties.json" data-zips-src="{zips_src}" data-wasm-src="{}" hidden>
 <div class="callout-bar">
   <div>
     <h2 class="callout-title">All {} {} {unit_pl} &amp; {} Active Community Water Systems</h2>
@@ -1733,7 +1734,7 @@ pub(super) fn render_counties_section(
     <button type="button" class="chip" data-cty-sort="pop">Population</button>
   </div>
   <div class="toolbar-right">
-    <input type="search" id="cty-search" class="search-input" placeholder="Search {unit_sg_lc}, utility, PWSID, or Arsenic/Nitrate..." aria-label="Search {unit_pl_lc} or utilities">
+    <input type="search" id="cty-search" class="search-input" placeholder="Search 5-digit ZIP, {unit_sg_lc}, utility, PWSID, or Arsenic..." aria-label="Search {unit_pl_lc} or utilities">
   </div>
 </div>
 

@@ -1342,6 +1342,11 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(nat_cty_idx.contains("\"total_cws\":49213"), "counties_index.json must cover all 49,213 mapped active CWS");
     assert!(nat_cty_idx.contains("\"total_wells\":42449742"), "counties_index.json must carry exact USGS 2015 private-well total (42,449,742 across 3,219 counties)");
     assert!(mn_cty_json.contains("\"usgs_year\":2015"), "Minnesota counties.json must carry USGS 2015 metadata");
+    let zips_idx = std::fs::read_to_string(repo_root().join("site").join("zips_index.json")).expect("read site/zips_index.json");
+    assert!(zips_idx.contains("\"55101\":\"27123\""), "zips_index.json must map St. Paul 55101 -> Ramsey County 27123");
+    assert!(zips_idx.contains("\"77002\":\"48201\""), "zips_index.json must map Houston 77002 -> Harris County 48201");
+    assert!(zips_idx.contains("\"00901\":\"72127\""), "zips_index.json must map San Juan 00901 -> San Juan Municipio 72127");
+    assert!(zips_idx.contains("\"86515\":\"35031,99009\""), "zips_index.json must map Window Rock 86515 -> McKinley County + Tribal Region 9");
     assert!(nat_cty_idx.contains("\"fips\":\"27123\"") && nat_cty_idx.contains("\"fips\":\"06037\"") && nat_cty_idx.contains("\"fips\":\"48201\"") && nat_cty_idx.contains("\"fips\":\"72127\"") && nat_cty_idx.contains("\"fips\":\"99000\""), "counties_index.json must include MN, CA, TX, PR, and Tribal Navajo Nation");
     assert!(nat_cty_idx.contains("\"vc\":["), "counties_index.json must include health-violation cause arrays");
     assert!(dir_html.contains("id=\"national-county-search\""), "site/index.html must render National All-County Search");

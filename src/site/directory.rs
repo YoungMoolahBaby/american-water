@@ -968,7 +968,7 @@ pub fn build_national_directory_with_cities(
         <strong>{}</strong> is our flagship L4 engineering apex — part of <strong>53/53 L4 jurisdictions (107 CortenForge Goodhart-gated models)</strong> all running live in your browser via Rust&rarr;WASM.
       </div>
       <div class="vision-actions">
-        <a class="vision-cta" href="#national-county-search">Search {} U.S. Counties &darr;</a>
+        <a class="vision-cta" href="#national-county-search">Search ZIP or {} Counties &darr;</a>
         <a class="vision-cta" href="#national-funding-tool">Compare States &amp; Allocate Funding &darr;</a>
         <a class="vision-cta" href="{}">Open {} L4 Blueprint &amp; Live WASM &rarr;</a>
       </div>
@@ -1460,11 +1460,11 @@ pub fn build_national_directory_with_cities(
     if total_counties > 0 {
         let _ = write!(
             html,
-            r##"    <section class="card nc-card" id="national-county-search" data-counties-index="counties_index.json" aria-label="National All-County Search">
+            r##"    <section class="card nc-card" id="national-county-search" data-counties-index="counties_index.json" data-zips-index="zips_index.json" aria-label="National All-County Search">
       <div class="card-head">
         <div>
-          <h2 class="section-h2" style="margin:0">Search Every U.S. County, Parish &amp; Tribal Region ({} Counties + 10 Tribal Regions · {} Active CWS)</h2>
-          <p class="card-desc">100% of U.S. jurisdictions (50 states, D.C., Puerto Rico &amp; Indian Country) — compiled directly from EPA ECHO/SDWIS (<code>2026Q3</code>), EPA UCMR 5 (<code>July 2026</code>), USGS 2015 county private-well &amp; domestic water use, and U.S. Census. Search by county, Tribal region, FIPS, or violation cause (e.g. <code>Arsenic</code>, <code>Nitrate</code>, <code>TTHM</code>, <code>Radium</code>) and click any row to inspect every utility inside it.</p>
+          <h2 class="section-h2" style="margin:0">Search Any U.S. ZIP, County, Parish &amp; Tribal Region ({} Counties + 10 Tribal Regions · {} Active CWS)</h2>
+          <p class="card-desc">100% of U.S. jurisdictions (50 states, D.C., Puerto Rico &amp; Indian Country) — compiled directly from EPA ECHO/SDWIS (<code>2026Q3</code>), EPA UCMR 5 (<code>July 2026</code>), USGS 2015 private-well &amp; domestic water use, and U.S. Census 2020 ZCTAs (34,877 ZIPs). Type any <strong>5-digit ZIP</strong> (e.g. <code>55101</code>, <code>86515</code>, <code>77002</code>), county, Tribal region, or violation cause (<code>Arsenic</code>, <code>Nitrate</code>, <code>TTHM</code>, <code>Radium</code>).</p>
         </div>
       </div>
       <div class="toolbar">
@@ -1488,7 +1488,7 @@ pub fn build_national_directory_with_cities(
           <button type="button" class="chip" data-ncs-sort="pop">Population</button>
         </div>
         <div class="toolbar-right">
-          <input type="search" id="ncs-search" class="search-input" placeholder="Search county, Tribal region, or Arsenic / Nitrate / TTHM..." aria-label="Search all U.S. counties">
+          <input type="search" id="ncs-search" class="search-input" placeholder="Type 5-digit ZIP (55101), county, Tribal region, or Arsenic..." aria-label="Search by ZIP, county, Tribal region, or contaminant">
         </div>
       </div>
       <div class="small muted" id="ncs-status" style="margin-bottom:0.5rem">Loading {}-county + Tribal index&hellip;</div>

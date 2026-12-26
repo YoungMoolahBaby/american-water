@@ -321,6 +321,14 @@ fn main() -> ExitCode {
                     }
                     println!("wrote {}", path.display());
                 }
+                if let Some(zips_json) = ws.build_zips_index_json() {
+                    let path = site_root.join("zips_index.json");
+                    if let Err(e) = std::fs::write(&path, zips_json) {
+                        eprintln!("cannot write {}: {e}", path.display());
+                        return ExitCode::FAILURE;
+                    }
+                    println!("wrote {}", path.display());
+                }
                 let primary_links = ws.state_links(&ws.primary.profile.id);
                 let primary_site_dir = site_root.join(&ws.primary.profile.id);
                 if let Err(e) = ws.primary.write_site(
@@ -389,6 +397,23 @@ fn main() -> ExitCode {
                     if let Some(expected_idx) = ws.build_counties_index_json() {
                         let p = site_root.join("counties_index.json");
                         match report_is_current(&p, &expected_idx) {
+                            Ok(true) => {}
+                            Ok(false) => {
+                                eprintln!(
+                                    "problem: {} is out of date; run `cargo run -- site`",
+                                    p.display()
+                                );
+                                ok = false;
+                            }
+                            Err(e) => {
+                                eprintln!("cannot read {}: {e}", p.display());
+                                ok = false;
+                            }
+                        }
+                    }
+                    if let Some(expected_zips) = ws.build_zips_index_json() {
+                        let p = site_root.join("zips_index.json");
+                        match report_is_current(&p, &expected_zips) {
                             Ok(true) => {}
                             Ok(false) => {
                                 eprintln!(

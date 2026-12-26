@@ -397,3 +397,80 @@ fn opt_str(v: Option<&str>) -> String {
         None => "null".into(),
     }
 }
+
+/// Compact U.S. 5-digit ZIP -> County FIPS & Tribal Region crosswalk (`data/zips.tsv`).
+#[derive(Debug, Clone)]
+pub struct ZipCrosswalk {
+    pub entries: Vec<(String, Vec<String>)>,
+}
+
+impl ZipCrosswalk {
+    pub fn parse_tsv(text: &str) -> Result<Self, String> {
+        let mut entries = Vec::with_capacity(35_000);
+        for (idx, raw_line) in text.lines().enumerate() {
+            let line = raw_line.trim();
+            if line.is_empty() || line.starts_with('#') {
+                continue;
+            }
+            let Some((zip, rhs)) = line.split_once('\t') else {
+                return Err(format!("zips.tsv:{}: expected <zip>\\t<fips,...>", idx + 1));
+            };
+            let fips_list: Vec<String> = rhs
+                .split(',')
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .collect();
+            if fips_list.is_empty() {
+                return Err(format!("zips.tsv:{}: empty FIPS list for ZIP '{zip}'", idx + 1));
+            }
+            entries.push((zip.trim().to_string(), fips_list));
+        }
+        Ok(Self { entries })
+    }
+
+    pub fn check(&self, valid_fips: &HashSet<&str>) -> Vec<String> {
+        let mut problems = Vec::new();
+        if self.entries.is_empty() {
+            problems.push("zips.tsv: no ZIP entries".into());
+            return problems;
+        }
+        let mut seen = HashSet::with_capacity(self.entries.len());
+        for (zip, fips_list) in &self.entries {
+            if zip.len() != 5 || !zip.chars().all(|c| c.is_ascii_digit()) {
+                problems.push(format!("zips.tsv: invalid 5-digit ZIP '{zip}'"));
+            }
+            if !seen.insert(zip.as_str()) {
+                problems.push(format!("zips.tsv: duplicate ZIP '{zip}'"));
+            }
+            for f in fips_list {
+                if !valid_fips.contains(f.as_str()) {
+                    problems.push(format!("zips.tsv: ZIP '{zip}' references unknown county/region FIPS '{f}'"));
+                }
+            }
+        }
+        problems
+    }
+
+    /// Emit compact UTF-8 JSON (`site/zips_index.json`): `{"55101":"27123","86515":"35031,99009",...}`.
+    pub fn to_json(&self) -> String {
+        let mut out = String::with_capacity(self.entries.len() * 18 + 2);
+        out.push('{');
+        for (i, (zip, fips_list)) in self.entries.iter().enumerate() {
+            if i > 0 {
+                out.push(',');
+            }
+            out.push('"');
+            out.push_str(zip);
+            out.push_str("\":\"");
+            for (j, f) in fips_list.iter().enumerate() {
+                if j > 0 {
+                    out.push(',');
+                }
+                out.push_str(f);
+            }
+            out.push('"');
+        }
+        out.push('}');
+        out
+    }
+}
