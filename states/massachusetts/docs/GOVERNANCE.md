@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Massachusetts's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**5 Massachusetts bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
+**5 Massachusetts bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 4 funding streams tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -17,9 +17,9 @@ Three accounting rules keep this table honest:
 |---|---|---|---|
 | **EPA 20-year pipe & plant need (annualized)** | **$1,845M/yr** ($36.9B / 20 yrs) | **Baseline need** | Utilities, state, federal |
 | Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
-| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
+| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | $32.74M/yr | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |
-| *Separate:* Finite one-time infrastructure pots | not yet cataloged | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
+| *Separate:* Finite one-time infrastructure pots | $161.6M total | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
 
 ## Who owns what: Massachusetts vs. Israel, Singapore, Netherlands, and Denmark
 
@@ -32,7 +32,7 @@ Three accounting rules keep this table honest:
 | Massachusetts | Massachusetts Municipal & Local Public Water Systems (529 Community Systems) | operator | Municipal water departments (Boston BWSC 676k, Worcester 207k, Springfield 169k, Lowell 120k, Cambridge 118k) and suburban town districts run local distribution pipes, lead-line replacement, and non-MWRA treatment plants. | Non-MWRA towns tapping local glacial aquifers and the Merrimack/Charles/Concord rivers face steep standalone PFAS and disinfection-byproduct treatment costs. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -41,7 +41,10 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Massachusetts Utility Rates, MWRA Assessments & Clean Water Trust Loans (Annual State Grants Not Yet Cataloged) | Massachusetts Municipal & Local Public Water Systems (529 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable Clean Water Trust SRF loans carry most of Massachusetts' $36.9B 20-year backlog ($5,158/resident), spanning Boston/older-city lead lines, Springfield's DBP plant upgrades, and 106 PFAS-impacted non-MWRA utilities. |
+| Massachusetts Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | Massachusetts Department of Environmental Protection (MassDEP) | pipes & plants | revolving loan (repaid) | $32.74M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($8.25 M DWSRF + $24.50 M CWSRF = $32.74 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
+| Massachusetts Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | Massachusetts Department of Environmental Protection (MassDEP) | pipes & plants | revolving loan (repaid) | $137.9M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($53.44 M DWSRF + $84.48 M CWSRF = $137.92 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
+| Massachusetts Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | Massachusetts Department of Environmental Protection (MassDEP) | pipes & plants | grant / settlement | $23.7M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($16.40 M DWSRF + $7.29 M CWSRF = $23.70 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
+| Massachusetts Utility Rates, MWRA Assessments & Clean Water Trust Loans | Massachusetts Municipal & Local Public Water Systems (529 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable Clean Water Trust SRF loans carry most of Massachusetts' $36.9B 20-year backlog ($5,158/resident), spanning Boston/older-city lead lines, Springfield's DBP plant upgrades, and 106 PFAS-impacted non-MWRA utilities. |
 
 ## Structural seams (where problems fall through)
 
@@ -51,7 +54,7 @@ Three accounting rules keep this table honest:
 - **Visible right now in:** Cambridge, Lowell, Boston (BWSC / MWRA)
 - **Hazards affected:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
 - **Scorecard measures:** People served by water systems that tested above the federal PFAS limits; Public water systems meeting every federal health standard
-- **What drops through the seam:** While MWRA's Quabbin/Wachusett reservoirs keep Boston non-detect, 106 mostly local-well and river communities — including Cambridge (4.8 ppt PFOA) and Lowell (4.6 ppt PFOA) — passed MassDEP's 2020 20 ppt PFAS6 MCL yet exceed EPA's 2024 4 ppt federal limits.
+- **What drops through the seam:** While MWRA's Quabbin/Wachusett reservoirs keep Boston non-detect, 106 mostly local-well and river communities â€” including Cambridge (4.8 ppt PFOA) and Lowell (4.6 ppt PFOA) â€” passed MassDEP's 2020 20 ppt PFAS6 MCL yet exceed EPA's 2024 4 ppt federal limits.
 - **Concrete Massachusetts lever:** Expand Clean Water Trust 0%-interest PFAS loans and extend MWRA regional wholesale interconnections to PFAS-impacted MetroWest and South Shore towns where bulk hookups beat standalone plants.
 - **Global benchmark contrast:** Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across all public water systems.
 - [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
@@ -120,7 +123,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands
@@ -135,6 +138,18 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Massachusetts Utility Rates, MWRA Assessments & Clean Water Trust Loans (Annual State Grants Not Yet Cataloged)** (`ma_local_rates_and_cwt`)
+**Massachusetts Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)** (`massachusetts_epa_srf_base_fy26`)
+  - pipes & plants · revolving loan (repaid) · recurring / yr · $32.74M/yr
+  - Bottleneck: Annual federal EPA base capitalization ($8.25 M DWSRF + $24.50 M CWSRF = $32.74 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Massachusetts Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)** (`massachusetts_iija_gen_supp_fy26`)
+  - pipes & plants · revolving loan (repaid) · one-time / finite pot · $137.9M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL General Supplemental allotment ($53.44 M DWSRF + $84.48 M CWSRF = $137.92 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Massachusetts Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)** (`massachusetts_iija_ec_fy26`)
+  - pipes & plants · grant / settlement · one-time / finite pot · $23.7M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($16.40 M DWSRF + $7.29 M CWSRF = $23.70 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Massachusetts Utility Rates, MWRA Assessments & Clean Water Trust Loans** (`ma_local_rates_and_cwt`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
   - Bottleneck: Local ratepayers and repayable Clean Water Trust SRF loans carry most of Massachusetts' $36.9B 20-year backlog ($5,158/resident), spanning Boston/older-city lead lines, Springfield's DBP plant upgrades, and 106 PFAS-impacted non-MWRA utilities. [source](https://www.mass.gov/orgs/the-massachusetts-clean-water-trust)

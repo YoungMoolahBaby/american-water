@@ -5,7 +5,7 @@
 [[body]]
 id = "ut_ddw"
 jurisdiction = "utah"
-name = "Utah DEQ — Division of Drinking Water & Drinking Water Board (DDW)"
+name = "Utah DEQ â€” Division of Drinking Water & Drinking Water Board (DDW)"
 role = "regulator"
 owns = "Holds SDWA primacy over 1,184 active public water systems (555 community systems), oversees PFAS and lead compliance, and administers Utah's Drinking Water SRF loans and disadvantaged-community grants."
 cannot_do = "Cannot regulate water-right diversions (State Engineer does) or enforce testing on 61,378 Utahns on private domestic wells."
@@ -14,7 +14,7 @@ source = "https://deq.utah.gov/division-drinking-water"
 [[body]]
 id = "ut_dwri"
 jurisdiction = "utah"
-name = "Utah DNR — Division of Water Rights (Office of the State Engineer)"
+name = "Utah DNR â€” Division of Water Rights (Office of the State Engineer)"
 role = "regulator"
 owns = "Administers surface-water and groundwater appropriation rights across the Great Salt Lake and Colorado River basins and licenses well drillers."
 cannot_do = "Does not enforce Safe Drinking Water Act health standards (DEQ/DDW does) or set retail municipal water rates."
@@ -23,7 +23,7 @@ source = "https://waterrights.utah.gov/"
 [[body]]
 id = "ut_dwre"
 jurisdiction = "utah"
-name = "Utah DNR — Division of Water Resources (DWRe)"
+name = "Utah DNR â€” Division of Water Resources (DWRe)"
 role = "planner"
 owns = "Leads long-range Utah water planning, Great Salt Lake watershed conservation programs, turf buybacks, and secondary-water metering grants."
 cannot_do = "Does not hold direct statutory power to override local property-tax subsidies that keep retail water rates artificially low."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,8 +106,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "utah_epa_srf_base_fy26"
+name = "Utah Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "ut_ddw"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 7.64
+annual_million_high = 7.64
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($3.84 M DWSRF + $3.80 M CWSRF = $7.64 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "utah_iija_gen_supp_fy26"
+name = "Utah Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "ut_ddw"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 38.00
+total_million_high = 38.00
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $13.11 M CWSRF = $38.00 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "utah_iija_ec_fy26"
+name = "Utah Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "ut_ddw"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 8.77
+total_million_high = 8.77
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $1.13 M CWSRF = $8.77 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "ut_local_rates_property_tax_and_ddw_srf"
-name = "Utah Utility Rates, Water Conservancy Property Taxes & DEQ/DDW SRF (Full Annual Grants Not Yet Cataloged)"
+name = "Utah Utility Rates, Water Conservancy Property Taxes & DEQ/DDW SRF"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -139,7 +180,7 @@ metrics = ["pfas"]
 standards = ["pfhxs", "pfos", "pfoa"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["salt_lake_city"]
-what_drops = "EPA UCMR 5 identified 4 of 129 tested Utah systems (409,152 residents, 11.7%) over 2024 EPA PFAS MCLs — overwhelmingly Salt Lake City (384k: 18.2 ppt PFHxS & 7.1 ppt PFOS), plus South Davis WD (12.0 ppt PFHxS), Park City (6.7 ppt PFOS / 4.8 ppt PFOA), and Hildale (26.0 ppt PFOS / 22.0 ppt PFHxS)."
+what_drops = "EPA UCMR 5 identified 4 of 129 tested Utah systems (409,152 residents, 11.7%) over 2024 EPA PFAS MCLs â€” overwhelmingly Salt Lake City (384k: 18.2 ppt PFHxS & 7.1 ppt PFOS), plus South Davis WD (12.0 ppt PFHxS), Park City (6.7 ppt PFOS / 4.8 ppt PFOA), and Hildale (26.0 ppt PFOS / 22.0 ppt PFHxS)."
 state_lever = "Deploy DEQ/DDW BIL Emerging Contaminants grants for wellhead GAC/ion-exchange treatment in Salt Lake City, Park City, and Hildale before EPA's 2029 deadline."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater systems."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

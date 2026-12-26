@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,8 +106,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "california_epa_srf_base_fy26"
+name = "California Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "ca_swrcb_ddw"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 93.05
+annual_million_high = 93.05
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($41.45 M DWSRF + $51.60 M CWSRF = $93.05 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "california_iija_gen_supp_fy26"
+name = "California Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "ca_swrcb_ddw"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 446.47
+total_million_high = 446.47
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($268.50 M DWSRF + $177.97 M CWSRF = $446.47 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "california_iija_ec_fy26"
+name = "California Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "ca_swrcb_ddw"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 97.79
+total_million_high = 97.79
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($82.43 M DWSRF + $15.36 M CWSRF = $97.79 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "ca_local_rates_srf_safer"
-name = "California Utility Rates, SWRCB DWSRF/CWSRF & SB 200 SAFER Fund (Full Annual Grant Ledger Not Yet Cataloged)"
+name = "California Utility Rates, SWRCB DWSRF/CWSRF & SB 200 SAFER Fund"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -139,7 +180,7 @@ metrics = ["meets_standards", "water_systems"]
 standards = ["arsenic", "nitrate"]
 fixes = ["anion_ion_exchange", "centralized_ro", "source_protection"]
 cities = ["fresno", "sacramento"]
-what_drops = "EPA ECHO records 505 health-violating CA CWS and 32 Serious Violators—concentrated in small, low-income Central Valley systems facing arsenic, agricultural nitrate, 1,2,3-TCP, and California's reinstated 10 ppb Chromium-6 MCL."
+what_drops = "EPA ECHO records 505 health-violating CA CWS and 32 Serious Violatorsâ€”concentrated in small, low-income Central Valley systems facing arsenic, agricultural nitrate, 1,2,3-TCP, and California's reinstated 10 ppb Chromium-6 MCL."
 state_lever = "Use SB 200 SAFER authority and mandatory consolidation orders to fold chronically failing small systems into compliant regional municipal providers and expand CV-SALTS polluter-funded nitrate mitigation."
 benchmark_contrast = "Singapore reaches 100% WHO tap compliance and the Netherlands reaches 99.83% across 10 consolidated regional public companies."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CA&p_systyp=CWS&p_act=Y"

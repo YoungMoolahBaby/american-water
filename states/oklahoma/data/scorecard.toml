@@ -153,7 +153,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet researched for Oklahoma. Check EPA ATTAINS or the state's biennial Integrated Report."
+value = 70.7
+low = 70.7
+high = 70.7
+year = 2024
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2024 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 824 impaired out of 1,166 assessed water assessment units (4,206 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -288,7 +294,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -326,7 +332,7 @@ high = 4
 year = 2026
 conf = "high"
 source = "https://www.deq.ok.gov/water-quality-division/"
-note = "Four state bodies split Oklahoma water: ODEQ Water Quality Division (SDWA primacy & DWSRF technical review), Oklahoma Water Resources Board (OWRB — water rights, Comprehensive Water Plan & DWSRF/CWSRF financing), Oklahoma Corporation Commission (OCC — oilfield brine aquifer protection & private utility rates), and OSDH (health advisories) — alongside 885 community systems."
+note = "Four state bodies split Oklahoma water: ODEQ Water Quality Division (SDWA primacy & DWSRF technical review), Oklahoma Water Resources Board (OWRB â€” water rights, Comprehensive Water Plan & DWSRF/CWSRF financing), Oklahoma Corporation Commission (OCC â€” oilfield brine aquifer protection & private utility rates), and OSDH (health advisories) â€” alongside 885 community systems."
 [metric.benchmarks.israel]
 value = 1
 low = 1

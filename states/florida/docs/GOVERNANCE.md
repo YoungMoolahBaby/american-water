@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Florida's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**5 Florida bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
+**5 Florida bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 4 funding streams tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -17,9 +17,9 @@ Three accounting rules keep this table honest:
 |---|---|---|---|
 | **EPA 20-year pipe & plant need (annualized)** | **$3,665M/yr** ($73.3B / 20 yrs) | **Baseline need** | Utilities, state, federal |
 | Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
-| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
+| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | $38.22M/yr | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |
-| *Separate:* Finite one-time infrastructure pots | not yet cataloged | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
+| *Separate:* Finite one-time infrastructure pots | $208.6M total | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
 
 ## Who owns what: Florida vs. Israel, Singapore, Netherlands, and Denmark
 
@@ -32,7 +32,7 @@ Three accounting rules keep this table honest:
 | Florida | Florida Public Water Utilities (1,598 Community Systems) | operator | Large county/municipal systems (Miami-Dade 2.38M, JEA 827k, Tampa 734k, Palm Beach County 671k, Orlando OUC 536k) plus over 1,500 smaller systems operate wellfields, reverse-osmosis/lime-softening plants, and distribution mains. | Small systems struggle with sustained compliance (164 EPA Serious Violators statewide), and even major utilities tapping unconfined coastal aquifers cannot prevent upstream AFFF, landfill, or septic PFAS plumes. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -41,11 +41,14 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Florida Utility Rates & FDEP DWSRF Loans (Annual State Grants Not Yet Cataloged) | Florida Public Water Utilities (1,598 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable FDEP DWSRF/CWSRF loans carry most of Florida's $73.3B 20-year backlog ($3,125/resident — #3 largest in the U.S.), while federal BIL Emerging Contaminants funds only partially offset PFAS plant retrofits across 160 affected utilities. |
+| Florida Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | Florida Department of Environmental Protection (FDEP) | pipes & plants | revolving loan (repaid) | $38.22M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($13.86 M DWSRF + $24.35 M CWSRF = $38.22 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
+| Florida Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | Florida Department of Environmental Protection (FDEP) | pipes & plants | revolving loan (repaid) | $173.8M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($89.82 M DWSRF + $84.00 M CWSRF = $173.81 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
+| Florida Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | Florida Department of Environmental Protection (FDEP) | pipes & plants | grant / settlement | $34.82M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($27.57 M DWSRF + $7.25 M CWSRF = $34.82 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
+| Florida Utility Rates & FDEP DWSRF Loans | Florida Public Water Utilities (1,598 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable FDEP DWSRF/CWSRF loans carry most of Florida's $73.3B 20-year backlog ($3,125/resident â€” #3 largest in the U.S.), while federal BIL Emerging Contaminants funds only partially offset PFAS plant retrofits across 160 affected utilities. |
 
 ## Structural seams (where problems fall through)
 
-### 11.10 million Floridians (52.1% tested — #1 in the U.S.) drink from systems above EPA's 4 ppt PFAS MCLs
+### 11.10 million Floridians (52.1% tested â€” #1 in the U.S.) drink from systems above EPA's 4 ppt PFAS MCLs
 
 - **Bodies involved:** Florida Department of Environmental Protection (FDEP); Five Florida Regional Water Management Districts (SFWMD, SWFWMD, SJRWMD, SRWMD, NWFWMD); Florida Public Water Utilities (1,598 Community Systems)
 - **Visible right now in:** Miami-Dade (MDWASA), Palm Beach County, Tampa
@@ -62,7 +65,7 @@ Three accounting rules keep this table honest:
 - **Visible right now in:** Palm Beach County
 - **Hazards affected:** Lead, Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
 - **Scorecard measures:** Public water systems meeting every federal health standard; Separate public water systems
-- **What drops through the seam:** Even though Florida's five largest metro systems stay largely violation-free, 164 mostly small and private community systems across Florida are flagged as EPA Serious Violators (10.3% of active CWS — top 3 worst rate in the U.S.), exposing gaps in small-system monitoring, reporting, and enforcement.
+- **What drops through the seam:** Even though Florida's five largest metro systems stay largely violation-free, 164 mostly small and private community systems across Florida are flagged as EPA Serious Violators (10.3% of active CWS â€” top 3 worst rate in the U.S.), exposing gaps in small-system monitoring, reporting, and enforcement.
 - **Concrete Florida lever:** Use FDEP receivership and FPSC regional acquisition/interconnection authority to fold chronically failing small systems into financially capable county or regional utilities.
 - **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance.
 - [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=FL&p_systyp=CWS&p_act=Y)
@@ -120,7 +123,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands
@@ -135,6 +138,18 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Florida Utility Rates & FDEP DWSRF Loans (Annual State Grants Not Yet Cataloged)** (`fl_local_rates_and_dwsrf`)
+**Florida Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)** (`florida_epa_srf_base_fy26`)
+  - pipes & plants · revolving loan (repaid) · recurring / yr · $38.22M/yr
+  - Bottleneck: Annual federal EPA base capitalization ($13.86 M DWSRF + $24.35 M CWSRF = $38.22 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Florida Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)** (`florida_iija_gen_supp_fy26`)
+  - pipes & plants · revolving loan (repaid) · one-time / finite pot · $173.8M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL General Supplemental allotment ($89.82 M DWSRF + $84.00 M CWSRF = $173.81 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Florida Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)** (`florida_iija_ec_fy26`)
+  - pipes & plants · grant / settlement · one-time / finite pot · $34.82M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($27.57 M DWSRF + $7.25 M CWSRF = $34.82 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Florida Utility Rates & FDEP DWSRF Loans** (`fl_local_rates_and_dwsrf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
-  - Bottleneck: Local ratepayers and repayable FDEP DWSRF/CWSRF loans carry most of Florida's $73.3B 20-year backlog ($3,125/resident — #3 largest in the U.S.), while federal BIL Emerging Contaminants funds only partially offset PFAS plant retrofits across 160 affected utilities. [source](https://floridadep.gov/wra/srf)
+  - Bottleneck: Local ratepayers and repayable FDEP DWSRF/CWSRF loans carry most of Florida's $73.3B 20-year backlog ($3,125/resident â€” #3 largest in the U.S.), while federal BIL Emerging Contaminants funds only partially offset PFAS plant retrofits across 160 affected utilities. [source](https://floridadep.gov/wra/srf)

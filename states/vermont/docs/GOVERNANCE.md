@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Vermont's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**4 Vermont bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
+**4 Vermont bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 4 funding streams tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -17,21 +17,21 @@ Three accounting rules keep this table honest:
 |---|---|---|---|
 | **EPA 20-year pipe & plant need (annualized)** | **$195M/yr** ($3.9B / 20 yrs) | **Baseline need** | Utilities, state, federal |
 | Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
-| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
+| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | $7.38M/yr | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |
-| *Separate:* Finite one-time infrastructure pots | not yet cataloged | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
+| *Separate:* Finite one-time infrastructure pots | $45.79M total | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
 
 ## Who owns what: Vermont vs. Israel, Singapore, Netherlands, and Denmark
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Vermont | Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division | regulator | Holds SDWA primacy over 1,253 active public water systems (377 community systems), enforces Vermont's pioneering 20 ppt sum-of-5-PFAS MCL, and administers DWSRF and CWSRF financing alongside the Vermont Bond Bank. | Cannot mandate recurring testing on the 243,796 Vermonters (37.8%) relying on private domestic bedrock wells. |
+| Vermont | Vermont Agency of Natural Resources â€” DEC Drinking Water & Groundwater Protection Division | regulator | Holds SDWA primacy over 1,253 active public water systems (377 community systems), enforces Vermont's pioneering 20 ppt sum-of-5-PFAS MCL, and administers DWSRF and CWSRF financing alongside the Vermont Bond Bank. | Cannot mandate recurring testing on the 243,796 Vermonters (37.8%) relying on private domestic bedrock wells. |
 | Vermont | Vermont Department of Health (VDH) | planner | Sets state drinking-water health advisories (PFAS, arsenic, manganese, uranium, radon) and runs private-well testing guidance and lab kits for rural homeowners. | Does not enforce Safe Drinking Water Act rules or finance municipal water mains. |
 | Vermont | Vermont Public Utility Commission (VPUC) | regulator | Regulates rates, service territories, and financing for private investor-owned water utilities operating in Vermont. | Does not regulate municipal water departments or fire districts (Burlington, South Burlington, Rutland, Barre, Bennington), which serve most public-water customers. |
 | Vermont | Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems) | operator | Regional Lake Champlain systems (Burlington 42k, Champlain Water District / South Burlington 19.5k), town systems (Rutland 18.5k, Barre 14k, Bennington 13.3k), and ~370 tiny village and fire-district systems run intakes and pipes. | Tiny rural ratepayer bases struggle to absorb flood-resilience upgrades, Lake Champlain phosphorus sewer rules, and $6,050/resident capital needs without heavy state grants. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -40,13 +40,16 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Vermont Utility Rates, ANR/DEC DWSRF/CWSRF & Vermont Bond Bank (Full Annual Grants Not Yet Cataloged) | Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers carry a heavy $6,050/resident 20-year water and wastewater backlog ($3.9B total: $1.78B drinking water + $2.10B clean water across just 645k residents), compounded by Lake Champlain phosphorus rules and flood recovery. |
+| Vermont Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | Vermont Agency of Natural Resources â€” DEC Drinking Water & Groundwater Protection Division | pipes & plants | revolving loan (repaid) | $7.38M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($3.84 M DWSRF + $3.54 M CWSRF = $7.38 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
+| Vermont Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | Vermont Agency of Natural Resources â€” DEC Drinking Water & Groundwater Protection Division | pipes & plants | revolving loan (repaid) | $37.1M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $12.22 M CWSRF = $37.10 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
+| Vermont Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | Vermont Agency of Natural Resources â€” DEC Drinking Water & Groundwater Protection Division | pipes & plants | grant / settlement | $8.69M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $1.05 M CWSRF = $8.69 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
+| Vermont Utility Rates, ANR/DEC DWSRF/CWSRF & Vermont Bond Bank | Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers carry a heavy $6,050/resident 20-year water and wastewater backlog ($3.9B total: $1.78B drinking water + $2.10B clean water across just 645k residents), compounded by Lake Champlain phosphorus rules and flood recovery. |
 
 ## Structural seams (where problems fall through)
 
 ### 37.8% of Vermonters (243,796 residents) rely on unregulated bedrock private wells
 
-- **Bodies involved:** Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division; Vermont Department of Health (VDH)
+- **Bodies involved:** Vermont Agency of Natural Resources â€” DEC Drinking Water & Groundwater Protection Division; Vermont Department of Health (VDH)
 - **Visible right now in:** Bennington, Rutland, Barre
 - **Hazards affected:** Arsenic, Nitrate (as N), Sum of 5 PFAS (VT State MCL)
 - **Scorecard measures:** People drinking from private wells
@@ -57,7 +60,7 @@ Three accounting rules keep this table honest:
 
 ### $6,050/resident backlog ($3.9B) across 377 tiny rural systems & recurring flood damage
 
-- **Bodies involved:** Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division; Vermont Public Utility Commission (VPUC); Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems)
+- **Bodies involved:** Vermont Agency of Natural Resources â€” DEC Drinking Water & Groundwater Protection Division; Vermont Public Utility Commission (VPUC); Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems)
 - **Visible right now in:** Barre, Rutland, Burlington
 - **Hazards affected:** Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
 - **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Separate public water systems; Public water systems meeting every federal health standard
@@ -68,7 +71,7 @@ Three accounting rules keep this table honest:
 
 ### Vermont's 20 ppt sum-of-5-PFAS MCL cleaned major public taps, now transitioning to EPA's 4 ppt limits
 
-- **Bodies involved:** Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division; Vermont Department of Health (VDH); Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems)
+- **Bodies involved:** Vermont Agency of Natural Resources â€” DEC Drinking Water & Groundwater Protection Division; Vermont Department of Health (VDH); Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems)
 - **Visible right now in:** Bennington, Burlington, South Burlington (Champlain Water District)
 - **Hazards affected:** Sum of 5 PFAS (VT State MCL), PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
 - **Scorecard measures:** People served by water systems that tested above the federal PFAS limits
@@ -79,7 +82,7 @@ Three accounting rules keep this table honest:
 
 ### Bennington's drop from 13.2 ppb (2023) to 1.2 ppb (2026) shows corrosion/pipe discipline across 1,587 GRR lines
 
-- **Bodies involved:** Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division; Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems)
+- **Bodies involved:** Vermont Agency of Natural Resources â€” DEC Drinking Water & Groundwater Protection Division; Vermont Municipal Water Departments, Fire Districts & Small Systems (377 Community Systems)
 - **Visible right now in:** Bennington, Burlington
 - **Hazards affected:** Lead
 - **Scorecard measures:** Lead service lines still in the ground; Water used at home, per person per day
@@ -90,7 +93,7 @@ Three accounting rules keep this table honest:
 
 ## Notes and sources
 
-**Vermont Agency of Natural Resources — DEC Drinking Water & Groundwater Protection Division** (`vt_dec`) — Vermont
+**Vermont Agency of Natural Resources â€” DEC Drinking Water & Groundwater Protection Division** (`vt_dec`) — Vermont
   - Owns: Holds SDWA primacy over 1,253 active public water systems (377 community systems), enforces Vermont's pioneering 20 ppt sum-of-5-PFAS MCL, and administers DWSRF and CWSRF financing alongside the Vermont Bond Bank.
   - Limit: Cannot mandate recurring testing on the 243,796 Vermonters (37.8%) relying on private domestic bedrock wells. [source](https://dec.vermont.gov/water)
 
@@ -115,7 +118,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands
@@ -130,6 +133,18 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Vermont Utility Rates, ANR/DEC DWSRF/CWSRF & Vermont Bond Bank (Full Annual Grants Not Yet Cataloged)** (`vt_local_rates_and_dec_srf`)
+**Vermont Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)** (`vermont_epa_srf_base_fy26`)
+  - pipes & plants · revolving loan (repaid) · recurring / yr · $7.38M/yr
+  - Bottleneck: Annual federal EPA base capitalization ($3.84 M DWSRF + $3.54 M CWSRF = $7.38 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Vermont Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)** (`vermont_iija_gen_supp_fy26`)
+  - pipes & plants · revolving loan (repaid) · one-time / finite pot · $37.1M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $12.22 M CWSRF = $37.10 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Vermont Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)** (`vermont_iija_ec_fy26`)
+  - pipes & plants · grant / settlement · one-time / finite pot · $8.69M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $1.05 M CWSRF = $8.69 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Vermont Utility Rates, ANR/DEC DWSRF/CWSRF & Vermont Bond Bank** (`vt_local_rates_and_dec_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
   - Bottleneck: Local ratepayers carry a heavy $6,050/resident 20-year water and wastewater backlog ($3.9B total: $1.78B drinking water + $2.10B clean water across just 645k residents), compounded by Lake Champlain phosphorus rules and flood recovery. [source](https://dec.vermont.gov/water-investment/water-financing/srf)

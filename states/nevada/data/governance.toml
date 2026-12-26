@@ -5,7 +5,7 @@
 [[body]]
 id = "nv_ndep"
 jurisdiction = "nevada"
-name = "Nevada Division of Environmental Protection (NDEP — Bureau of Safe Drinking Water & OFA)"
+name = "Nevada Division of Environmental Protection (NDEP â€” Bureau of Safe Drinking Water & OFA)"
 role = "regulator"
 owns = "Holds SDWA primacy over 669 active public water systems (228 community systems), enforces drinking-water health standards, and administers Nevada's DWSRF and CWSRF through the Office of Financial Assistance."
 cannot_do = "Cannot enforce SDWA testing on 192,557 Nevadans on private domestic wells and does not allocate surface-water or groundwater rights (State Engineer does)."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,8 +106,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "nevada_epa_srf_base_fy26"
+name = "Nevada Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "nv_ndep"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 7.53
+annual_million_high = 7.53
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($3.98 M DWSRF + $3.54 M CWSRF = $7.53 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "nevada_iija_gen_supp_fy26"
+name = "Nevada Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "nv_ndep"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 38.02
+total_million_high = 38.02
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($25.80 M DWSRF + $12.22 M CWSRF = $38.02 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "nevada_iija_ec_fy26"
+name = "Nevada Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "nv_ndep"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 8.98
+total_million_high = 8.98
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.92 M DWSRF + $1.05 M CWSRF = $8.98 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "nv_local_rates_and_ndep_srf"
-name = "Nevada Utility Rates, SNWA Regional Financing & NDEP DWSRF/CWSRF (Full Annual Grants Not Yet Cataloged)"
+name = "Nevada Utility Rates, SNWA Regional Financing & NDEP DWSRF/CWSRF"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -126,7 +167,7 @@ metrics = ["pfas"]
 standards = ["pfos", "pfhxs", "pfoa"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["reno_tmwa", "elko"]
-what_drops = "EPA UCMR 5 found 3 of 59 tested Nevada utilities (488,064 residents, 16.0%) above 2024 EPA PFAS MCLs — almost entirely TMWA Reno/Sparks (442k: 20.0 ppt PFOS, 15.0 ppt PFHxS, 5.5 ppt PFOA), Elko (23k: 46.0 ppt PFOS, 29.0 ppt PFHxS, 5.9 ppt PFOA), and Fernley (23k: 5.6 ppt PFOS)."
+what_drops = "EPA UCMR 5 found 3 of 59 tested Nevada utilities (488,064 residents, 16.0%) above 2024 EPA PFAS MCLs â€” almost entirely TMWA Reno/Sparks (442k: 20.0 ppt PFOS, 15.0 ppt PFHxS, 5.5 ppt PFOA), Elko (23k: 46.0 ppt PFOS, 29.0 ppt PFHxS, 5.9 ppt PFOA), and Fernley (23k: 5.6 ppt PFOS)."
 state_lever = "Direct NDEP BIL Emerging Contaminants principal-forgiveness grants to Elko, Fernley, and TMWA wellhead treatment and pursue polluter-pays recovery from airfield/industrial AFFF sources."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater supplies."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
@@ -139,7 +180,7 @@ metrics = ["meets_standards", "water_systems", "funding_need"]
 standards = ["arsenic", "nitrate"]
 fixes = ["centralized_ro", "anion_ion_exchange"]
 cities = ["elko", "reno_tmwa"]
-what_drops = "While SNWA's regional grid delivers zero-violation water to 2.25M Clark County residents, 26 of 211 active Nevada CWS (12.3%, 16,029 residents) recorded 3-year health violations — largely small rural desert groundwater systems battling naturally occurring arsenic and nitrate."
+what_drops = "While SNWA's regional grid delivers zero-violation water to 2.25M Clark County residents, 26 of 211 active Nevada CWS (12.3%, 16,029 residents) recorded 3-year health violations â€” largely small rural desert groundwater systems battling naturally occurring arsenic and nitrate."
 state_lever = "Extend regional circuit-rider operations, shared brine/RO treatment, and NDEP grant-funded consolidation to distressed rural General Improvement Districts and small desert towns."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NV&p_systyp=CWS&p_act=Y"

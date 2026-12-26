@@ -63,7 +63,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -97,8 +97,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "ohio_epa_srf_base_fy26"
+name = "Ohio Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "ohio_epa"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 49.29
+annual_million_high = 49.29
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($8.68 M DWSRF + $40.62 M CWSRF = $49.29 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "ohio_iija_gen_supp_fy26"
+name = "Ohio Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "ohio_epa"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 196.29
+total_million_high = 196.29
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($56.20 M DWSRF + $140.08 M CWSRF = $196.29 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "ohio_iija_ec_fy26"
+name = "Ohio Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "ohio_epa"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 29.34
+total_million_high = 29.34
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($17.25 M DWSRF + $12.09 M CWSRF = $29.34 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "oh_local_rates_and_wsrla"
-name = "Ohio Local Water Rates, OWDA Bonds & WSRLA Loans (Annual State Grants Not Yet Cataloged)"
+name = "Ohio Local Water Rates, OWDA Bonds & WSRLA Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -117,20 +158,20 @@ metrics = ["pfas", "meets_standards"]
 standards = ["pfoa", "pfos", "pfhxs"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["columbus", "cincinnati", "akron"]
-what_drops = "EPA UCMR 5 recorded entry-point PFAS peaks above 4 ppt at 59 of 347 tested Ohio utilities — including three of the state's five largest metros: Akron (7.3 ppt PFOA), Cincinnati (6.1 ppt PFOS), and Columbus (5.3 ppt PFOA). Only Lake Erie systems (Cleveland, Toledo) tested non-detect."
+what_drops = "EPA UCMR 5 recorded entry-point PFAS peaks above 4 ppt at 59 of 347 tested Ohio utilities â€” including three of the state's five largest metros: Akron (7.3 ppt PFOA), Cincinnati (6.1 ppt PFOS), and Columbus (5.3 ppt PFOA). Only Lake Erie systems (Cleveland, Toledo) tested non-detect."
 state_lever = "Accelerate WSRLA emerging-contaminant financing for regional GAC/ion-exchange media upgrades and impose industrial NPDES PFAS pretreatment limits on Scioto, Cuyahoga, and Ohio River dischargers."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across all public water systems."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
 
 [[seam]]
 id = "oh_lead_density_406k"
-title = "406,565 buried lead/GRR service lines (34.2 per 1,000 residents — #3 in the U.S.) hide behind low 90th-pct lead tests"
+title = "406,565 buried lead/GRR service lines (34.2 per 1,000 residents â€” #3 in the U.S.) hide behind low 90th-pct lead tests"
 bodies = ["ohio_epa", "owda", "puco", "local_utilities"]
 metrics = ["lead_lines", "funding_need"]
 standards = ["lead"]
 fixes = ["lead_line_replacement", "corrosion_control"]
 cities = ["columbus", "cleveland", "cincinnati", "toledo", "akron"]
-what_drops = "Ohio carries the third-highest lead service line density in the United States (337,371 lead + 69,194 GRR lines). Effective orthophosphate keeps 90th-percentile tap lead at 0.0–2.67 ppb across all five big cities, masking massive curb-to-tap replacement liability ahead of EPA's 2037 LCRI deadline."
+what_drops = "Ohio carries the third-highest lead service line density in the United States (337,371 lead + 69,194 GRR lines). Effective orthophosphate keeps 90th-percentile tap lead at 0.0â€“2.67 ppb across all five big cities, masking massive curb-to-tap replacement liability ahead of EPA's 2037 LCRI deadline."
 state_lever = "Pair federal BIL WSRLA principal forgiveness with dedicated H2Ohio private-side replacement grants and mandatory full curb-to-tap replacement whenever mains are opened."
 benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all lead service lines across 10 consolidated regional utilities."
 source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"

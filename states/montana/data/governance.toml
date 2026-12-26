@@ -5,7 +5,7 @@
 [[body]]
 id = "mt_deq"
 jurisdiction = "montana"
-name = "Montana Department of Environmental Quality (MT DEQ — Public Water Supply)"
+name = "Montana Department of Environmental Quality (MT DEQ â€” Public Water Supply)"
 role = "regulator"
 owns = "Holds SDWA primacy over 2,216 active public water systems (816 community systems), coordinates the Montana PFAS Action Plan, and conducts technical review for DWSRF and CWSRF projects."
 cannot_do = "Cannot enforce federal SDWA limits on 304,630 Montanans (26.6%) drinking from private domestic wells and does not issue water-rights appropriations."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,27 +106,68 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "montana_epa_srf_base_fy26"
+name = "Montana Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "mt_deq"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 7.38
+annual_million_high = 7.38
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($3.84 M DWSRF + $3.54 M CWSRF = $7.38 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "montana_iija_gen_supp_fy26"
+name = "Montana Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "mt_deq"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 37.10
+total_million_high = 37.10
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $12.22 M CWSRF = $37.10 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "montana_iija_ec_fy26"
+name = "Montana Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "mt_deq"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 8.69
+total_million_high = 8.69
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $1.05 M CWSRF = $8.69 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "mt_local_rates_and_dnrc_srf"
-name = "Montana Utility Rates, DEQ/DNRC DWSRF/CWSRF & RRGL Grants (Full Annual Grants Not Yet Cataloged)"
+name = "Montana Utility Rates, DEQ/DNRC DWSRF/CWSRF & RRGL Grants"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers and repayable DEQ/DNRC SRF loans carry most of Montana's $2.7B 20-year water and wastewater need ($2,359/resident — $2.33B drinking water + $0.35B clean water) across 816 small, geographically dispersed community systems."
+bottleneck = "Local ratepayers and repayable DEQ/DNRC SRF loans carry most of Montana's $2.7B 20-year water and wastewater need ($2,359/resident â€” $2.33B drinking water + $0.35B clean water) across 816 small, geographically dispersed community systems."
 source = "https://dnrc.mt.gov/Water-Resources/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
 id = "mt_great_falls_12ppb_lead_and_4k_lines"
-title = "Great Falls rose to 12.0 ppb tap lead (Jun 2026 — over 2027 EPA 10 ppb limit) alongside 4,037 lead/GRR pipes"
+title = "Great Falls rose to 12.0 ppb tap lead (Jun 2026 â€” over 2027 EPA 10 ppb limit) alongside 4,037 lead/GRR pipes"
 bodies = ["mt_deq", "mt_dnrc", "local_utilities"]
 metrics = ["lead_lines"]
 standards = ["lead"]
 fixes = ["lead_line_replacement", "corrosion_control"]
 cities = ["great_falls", "billings"]
-what_drops = "Great Falls' 90th-percentile tap lead climbed from 7.0 ppb (Jun 2025) to 8.0 ppb (Dec 2025) to 12.0 ppb (Jun 2026)—breaching both the Netherlands' 5 ppb cap and EPA's Nov 2027 10 ppb LCRI threshold—while 4,037 projected lead/GRR service lines remain statewide."
+what_drops = "Great Falls' 90th-percentile tap lead climbed from 7.0 ppb (Jun 2025) to 8.0 ppb (Dec 2025) to 12.0 ppb (Jun 2026)â€”breaching both the Netherlands' 5 ppb cap and EPA's Nov 2027 10 ppb LCRI thresholdâ€”while 4,037 projected lead/GRR service lines remain statewide."
 state_lever = "Deploy DEQ/DNRC BIL LSLR principal-forgiveness grants to accelerate full lead/GRR replacements and corrosion-control optimization in Great Falls and legacy mining/rail towns."
 benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide."
 source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MT0000525/JSON"
@@ -165,7 +206,7 @@ metrics = ["pfas"]
 standards = ["pfoa", "pfos", "pfhxs"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["kalispell"]
-what_drops = "While Montana's major river systems test non-detect, Kalispell's Flathead Valley groundwater exceeded EPA's 4 ppt PFOS MCL at 6.6 ppt PFOS / 5.0 ppt PFHxS—accounting for nearly all of Montana's 25k residents over federal PFAS limits."
+what_drops = "While Montana's major river systems test non-detect, Kalispell's Flathead Valley groundwater exceeded EPA's 4 ppt PFOS MCL at 6.6 ppt PFOS / 5.0 ppt PFHxSâ€”accounting for nearly all of Montana's 25k residents over federal PFAS limits."
 state_lever = "Direct DEQ BIL Emerging Contaminants grants to wellhead GAC/IX treatment in Kalispell and expand source remediation around military/airport AFFF sites."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater supplies."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

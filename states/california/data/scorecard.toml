@@ -153,7 +153,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet researched for California. Check EPA ATTAINS or the state's biennial Integrated Report."
+value = 63.9
+low = 63.9
+high = 63.9
+year = 2026
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 1,404 impaired out of 2,198 assessed water assessment units (3,809 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -292,7 +298,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -330,7 +336,7 @@ high = 4
 year = 2026
 conf = "high"
 source = "https://www.waterboards.ca.gov/drinking_water/programs/"
-note = "Four major state and regional bodies split California water: the State Water Resources Control Board (Division of Drinking Water primacy, 9 Regional Water Boards, SAFER, and SRF), the Department of Water Resources (DWR — State Water Project and SGMA groundwater), the California Public Utilities Commission (CPUC — investor-owned utility rates), and regional bulk wholesalers led by the Metropolitan Water District of Southern California (MWD, serving 19M residents)."
+note = "Four major state and regional bodies split California water: the State Water Resources Control Board (Division of Drinking Water primacy, 9 Regional Water Boards, SAFER, and SRF), the Department of Water Resources (DWR â€” State Water Project and SGMA groundwater), the California Public Utilities Commission (CPUC â€” investor-owned utility rates), and regional bulk wholesalers led by the Metropolitan Water District of Southern California (MWD, serving 19M residents)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

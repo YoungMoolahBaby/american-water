@@ -134,16 +134,16 @@ tradeoffs = "Affordable interim tap protection for lead and PFAS when certified 
 source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
 
 # --------------------------------------------------------- State project anchors
-# Add real capital projects here once matching cities exist in `data/cities/`:
-#
-# [[project]]
-# id = "example_pfas_plant"
-# city = "new_orleans"
-# name = "Example PFAS Treatment Plant"
-# fixes = ["gac_filtration"]
-# cost_million_low = 50.0
-# cost_million_high = 65.0
-# target_year = 2028
-# status = "design"
-# funding = "DWSRF loan + local water rates"
-# source = "https://example.gov/water-project"
+
+[[project]]
+id = "new_orleans_lslr_program"
+city = "new_orleans"
+name = "New Orleans (SWBNO) — Citywide Lead Service Line Replacement (~85,000 lines)"
+fixes = ["lead_line_replacement"]
+cost_million_low = 848.0
+cost_million_high = 1000.0
+target_year = 2037
+status = "under_construction"
+funding = "Initial $152M federal SRF loans (partially forgivable) + $848M unfunded gap"
+source = "https://www.swbno.org/Projects/LeadServiceLine"
+note = "10-year program targeting ~85,000 public and private lead service lines across Orleans Parish to meet EPA's 2037 deadline; $1B total estimate vs. $152M secured so far."

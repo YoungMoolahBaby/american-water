@@ -5,7 +5,7 @@
 [[body]]
 id = "ga_epd"
 jurisdiction = "georgia"
-name = "Georgia Environmental Protection Division (GA EPD — Watershed Protection Branch)"
+name = "Georgia Environmental Protection Division (GA EPD â€” Watershed Protection Branch)"
 role = "regulator"
 owns = "Holds SDWA primacy over 2,380 active public water systems (1,722 community systems), issues river and groundwater withdrawal permits across Chattahoochee/Coosa/Savannah basins, and conducts targeted PFAS sampling."
 cannot_do = "Cannot enforce SDWA limits on 1.51 million Georgians on private domestic wells and currently relies on EPA's 2029 federal PFAS MCL rather than binding state limits."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,14 +106,55 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "georgia_epa_srf_base_fy26"
+name = "Georgia Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "ga_epd"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 22.62
+annual_million_high = 22.62
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($10.42 M DWSRF + $12.20 M CWSRF = $22.62 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "georgia_iija_gen_supp_fy26"
+name = "Georgia Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "ga_epd"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 109.56
+total_million_high = 109.56
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($67.48 M DWSRF + $42.07 M CWSRF = $109.56 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "georgia_iija_ec_fy26"
+name = "Georgia Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "ga_epd"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 24.35
+total_million_high = 24.35
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($20.72 M DWSRF + $3.63 M CWSRF = $24.35 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "ga_local_rates_and_gefa_srf"
-name = "Georgia Utility Rates & GEFA DWSRF/CWSRF Loans (Annual State Grants Not Yet Cataloged)"
+name = "Georgia Utility Rates & GEFA DWSRF/CWSRF Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers and repayable GEFA SRF loans carry almost all of Georgia's $45.2B 20-year water and wastewater backlog ($3,999/resident — $19.7B drinking water + $25.6B clean water), with polluter settlements (such as Rome's $280M Coosa River carpet-mill settlement) and federal BIL grants offsetting only isolated corridors."
+bottleneck = "Local ratepayers and repayable GEFA SRF loans carry almost all of Georgia's $45.2B 20-year water and wastewater backlog ($3,999/resident â€” $19.7B drinking water + $25.6B clean water), with polluter settlements (such as Rome's $280M Coosa River carpet-mill settlement) and federal BIL grants offsetting only isolated corridors."
 source = "https://gefa.georgia.gov/water-resources"
 
 # ------------------------------------------------------------- Structural seams

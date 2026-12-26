@@ -153,7 +153,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet researched for Vermont. Check EPA ATTAINS or the state's biennial Integrated Report."
+value = 30.3
+low = 30.3
+high = 30.3
+year = 2024
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2024 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 346 impaired out of 1,142 assessed water assessment units (1,142 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -288,7 +294,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -326,7 +332,7 @@ high = 3
 year = 2026
 conf = "high"
 source = "https://dec.vermont.gov/water"
-note = "Three state bodies split Vermont water: ANR/DEC Drinking Water & Groundwater Protection Division (SDWA primacy, Vermont's 20 ppt sum-of-5-PFAS MCL & DWSRF/CWSRF with Vermont Bond Bank), Vermont Department of Health (VDH — private-well advisories for 244k residents), and Vermont Public Utility Commission (investor-owned utilities) — alongside 377 community systems."
+note = "Three state bodies split Vermont water: ANR/DEC Drinking Water & Groundwater Protection Division (SDWA primacy, Vermont's 20 ppt sum-of-5-PFAS MCL & DWSRF/CWSRF with Vermont Bond Bank), Vermont Department of Health (VDH â€” private-well advisories for 244k residents), and Vermont Public Utility Commission (investor-owned utilities) â€” alongside 377 community systems."
 [metric.benchmarks.israel]
 value = 1
 low = 1

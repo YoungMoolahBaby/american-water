@@ -57,19 +57,19 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **People served by water systems that tested above the federal PFAS limits** (`pfas`)
   - Tracks residents served by Tribal public water systems exceeding EPA's 2024 PFAS MCLs.
   - Target: Nobody drinks water above enforceable PFAS limits.
-  - Tribal Nations (Indian Country): 51,854, confidence high. EPA UCMR 5 July 2026 occurrence archive (EPA Regions 01-10 + NN primacy) joined to EPA ECHO Indian Country active CWS populations: 6 of 115 tested Tribal systems (51,854 residents, 7.8% of 668,359 tested population) recorded an entry-point sample above 2024 federal PFAS MCLs — led by Mashantucket Pequot, CT (22.2k, 7.4 ppt PFOA), Pala North, CA (14.3k, 6.1 ppt PFOA), Rincon Northern, CA (7.0k, 8.9 ppt PFOS / 5.6 ppt PFOA), Pottawatomie Co. RWD #3, OK (5.8k, 4.1 ppt PFOS), and Fort Washakie / Wind River, WY (2.6k, 9.3 ppt PFOA). [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+  - Tribal Nations (Indian Country): 51,854, confidence high. EPA UCMR 5 July 2026 occurrence archive (EPA Regions 01-10 + NN primacy) joined to EPA ECHO Indian Country active CWS populations: 6 of 115 tested Tribal systems (51,854 residents, 7.8% of 668,359 tested population) recorded an entry-point sample above 2024 federal PFAS MCLs â€” led by Mashantucket Pequot, CT (22.2k, 7.4 ppt PFOA), Pala North, CA (14.3k, 6.1 ppt PFOA), Rincon Northern, CA (7.0k, 8.9 ppt PFOS / 5.6 ppt PFOA), Pottawatomie Co. RWD #3, OK (5.8k, 4.1 ppt PFOS), and Fort Washakie / Wind River, WY (2.6k, 9.3 ppt PFOA). [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
 **People drinking from private wells or unpiped hauled water** (`private_well_people`)
   - Private wells and unpiped hauled-water homes are exempt from the federal Safe Drinking Water Act.
-  - Tribal Nations (Indian Country): Not broken out in USGS 2015 county water-use tables. Separately, the Indian Health Service (IHS) Sanitation Deficiency System Annual Report to Congress tracks over 100,000 American Indian and Alaska Native homes requiring safe water or sanitation facilities — including thousands of homes lacking indoor piped water altogether (notably across the Navajo Nation and rural Alaska Native Villages).
+  - Tribal Nations (Indian Country): Not broken out in USGS 2015 county water-use tables. Separately, the Indian Health Service (IHS) Sanitation Deficiency System Annual Report to Congress tracks over 100,000 American Indian and Alaska Native homes requiring safe water or sanitation facilities â€” including thousands of homes lacking indoor piped water altogether (notably across the Navajo Nation and rural Alaska Native Villages).
 
 **Assessed water bodies that fail at least one standard** (`impaired_waters`)
   - Clean Water Act Section 305(b) / 303(d) integrated water quality assessment.
   - Target: Clean Water Act goal: every assessed water body meets its standards.
-  - Tribal Nations (Indian Country): No uniform nationwide Indian Country % exists: only a subset of Tribes hold Clean Water Act Treatment-in-the-Same-Manner-as-a-State (TAS) water-quality standards and report to EPA ATTAINS.
+  - Tribal Nations (Indian Country): No uniform nationwide Indian Country % exists because only a small subset of the 574 Tribes hold Clean Water Act TAS assessment reporting in EPA ATTAINS (among those reporting in EPA ATTAINS MapServer Table 4, 135 of 229 assessed Tribal water units — 59.0% — are impaired).
 
 **Supply that does not depend on the weather** (`weather_proof_supply`)
-  - Desalination and reclaimed water as a share of supply — directly relevant for arid Southwest Tribes facing Colorado River and aquifer depletion.
+  - Desalination and reclaimed water as a share of supply â€” directly relevant for arid Southwest Tribes facing Colorado River and aquifer depletion.
   - Tribal Nations (Indian Country): Not measured uniformly across all 574 federally recognized Tribes.
   - Israel: 43.6 (range 43.6 to 46), confidence high. Desalinated seawater (21.1%) plus reclaimed effluents (22.5%) out of total national production in 2024. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf)
   - Singapore: 65, confidence medium. Capacity share: NEWater (up to 40%) plus desalination (up to 25%), targeting 85% by 2060. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
@@ -93,7 +93,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785.
   - Target: Denmark's 97 L/person/day household benchmark (note: unpiped water-hauling homes on reservations often survive on a fraction of basic WHO health minimums).
   - Tribal Nations (Indian Country): Not published as an Indian Country total in USGS 2015 county water-use tables.
-  - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
+  - Israel: 152, confidence medium. 55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS household survey (target: 100 L/day by 2035). [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
   - Denmark: 97 (range 97 to 108), confidence medium. DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs. [source](https://www.danva.dk/vandital)
@@ -101,7 +101,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Federal and Tribal bodies that share responsibility for water** (`state_agencies`)
   - Count distinct federal and Tribal institutional layers splitting SDWA primacy, construction, water rights, and O&M.
   - Target: Singapore's PUB runs the full water loop under one statutory agency.
-  - Tribal Nations (Indian Country): 5, confidence high. Five separate federal/Tribal agency layers split Indian Country water: U.S. EPA Regions 1-10 (direct SDWA primacy over 599 Tribal CWS + Tribal DWSRF set-asides), Navajo Nation EPA (sole Tribe with SDWA primacy, 149 CWS), Indian Health Service (IHS Sanitation Facilities Construction & SDS), Bureau of Indian Affairs / Education (water rights, trust land & BIE school systems), and USDA Rural Development / Bureau of Reclamation — alongside 574 Tribal governments. [source](https://www.epa.gov/tribal/drinking-water-grants-tribes)
+  - Tribal Nations (Indian Country): 5, confidence high. Five separate federal/Tribal agency layers split Indian Country water: U.S. EPA Regions 1-10 (direct SDWA primacy over 599 Tribal CWS + Tribal DWSRF set-asides), Navajo Nation EPA (sole Tribe with SDWA primacy, 149 CWS), Indian Health Service (IHS Sanitation Facilities Construction & SDS), Bureau of Indian Affairs / Education (water rights, trust land & BIE school systems), and USDA Rural Development / Bureau of Reclamation â€” alongside 574 Tribal governments. [source](https://www.epa.gov/tribal/drinking-water-grants-tribes)
   - Israel: 1, confidence medium. Single Israel Water Authority since 2007. [source](https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf)
   - Singapore: 1, confidence high. PUB runs catchments, treatment, taps, sewers, recycling, and desalination. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 

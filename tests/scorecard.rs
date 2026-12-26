@@ -1757,6 +1757,14 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(trb_html.contains("9.3 ppt"));
     assert!(trb_html.contains("vio-alert"));
     assert!(!trb_html.contains("$0M/yr"), "Tribal Nations must never fabricate $0M/yr");
+    assert!(wv_html.contains("Parkersburg Utility Board"));
+    assert!(la_html.contains("Citywide Lead Service Line Replacement"));
+    assert!(nj_html.contains("Newark — Full Lead Service Line Replacement"));
+    assert!(dc_html.contains("Lead Free DC Program"));
+    assert!(trb_html.contains("Navajo-Gallup Water Supply Project"));
+    assert!(trb_html.contains("Hopi Arsenic Mitigation Project"));
+    assert!(!ut_html.contains("Not Yet Cataloged"), "FY26 EPA SRF stacks should replace all funding placeholders");
+    assert!(ut_html.contains("60.1%"), "Utah EPA ATTAINS impaired_waters should render");
 
     // CLI `verify` passes across root + 51 child jurisdictions + 1 Tribal Federal Overlay (52 children)
     let bin = env!("CARGO_BIN_EXE_american-water");
@@ -1774,6 +1782,28 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     let mut ws = NationalWorkspace::load(repo_root()).unwrap();
     assert_eq!(ws.children.len(), 52, "expected 51 core child jurisdictions + 1 Tribal overlay");
     assert_eq!(ws.validate(), Vec::<String>::new());
+
+    // Foundation degassing guarantees: all 52 core jurisdictions measure impaired_waters,
+    // and zero jurisdictions retain "Not Yet Cataloged" funding placeholders.
+    for pack in std::iter::once(&ws.primary).chain(ws.children.iter()) {
+        if !pack.profile.kind.is_overlay() {
+            let imp = pack.card.metric.iter().find(|m| m.id == "impaired_waters").unwrap();
+            assert!(
+                imp.state.value.is_some(),
+                "{}: impaired_waters must be measured from EPA ATTAINS / state IR",
+                pack.profile.id
+            );
+        }
+        if let Some(ex) = &pack.extra {
+            if let Some(gov) = &ex.governance {
+                assert!(
+                    !gov.funding_stream.iter().any(|s| s.name.contains("Not Yet Cataloged")),
+                    "{}: funding_stream still contains 'Not Yet Cataloged' placeholder",
+                    pack.profile.id
+                );
+            }
+        }
+    }
 
     // Introduce intentional drift between federal_triage and a federal-sourced scorecard metric
     let child = ws.children.iter_mut().find(|c| c.profile.id == "nebraska").unwrap();

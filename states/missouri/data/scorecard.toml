@@ -153,7 +153,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet researched for Missouri. Check EPA ATTAINS or the state's biennial Integrated Report."
+value = 48.6
+low = 48.6
+high = 48.6
+year = 2026
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 479 impaired out of 986 assessed water assessment units (4,756 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -288,7 +294,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -326,7 +332,7 @@ high = 3
 year = 2026
 conf = "high"
 source = "https://dnr.mo.gov/water/business-industry-other-entities/technical-assistance-guidance/public-drinking-water"
-note = "Three state agencies split Missouri water oversight: the Missouri Department of Natural Resources (MoDNR — SDWA primacy, Clean Water Act permits, well-driller rules, and DWSRF/CWSRF financing), the Missouri Public Service Commission (MoPSC — rates for investor-owned utilities like Missouri American Water serving 1.11M St. Louis County residents), and the Missouri Department of Health and Senior Services (DHSS — private-well advisories and childhood lead screening)."
+note = "Three state agencies split Missouri water oversight: the Missouri Department of Natural Resources (MoDNR â€” SDWA primacy, Clean Water Act permits, well-driller rules, and DWSRF/CWSRF financing), the Missouri Public Service Commission (MoPSC â€” rates for investor-owned utilities like Missouri American Water serving 1.11M St. Louis County residents), and the Missouri Department of Health and Senior Services (DHSS â€” private-well advisories and childhood lead screening)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

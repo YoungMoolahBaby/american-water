@@ -134,16 +134,29 @@ tradeoffs = "Affordable interim tap protection for lead and PFAS when certified 
 source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
 
 # --------------------------------------------------------- State project anchors
-# Add real capital projects here once matching cities exist in `data/cities/`:
-#
-# [[project]]
-# id = "example_pfas_plant"
-# city = "charleston"
-# name = "Example PFAS Treatment Plant"
-# fixes = ["gac_filtration"]
-# cost_million_low = 50.0
-# cost_million_high = 65.0
-# target_year = 2028
-# status = "design"
-# funding = "DWSRF loan + local water rates"
-# source = "https://example.gov/water-project"
+
+[[project]]
+id = "parkersburg_pfas_gac"
+city = "parkersburg"
+name = "Parkersburg Utility Board — PFAS Granular Activated Carbon (GAC) Plant"
+fixes = ["gac_filtration"]
+cost_million_low = 16.8
+cost_million_high = 21.0
+target_year = 2028
+status = "design"
+funding = "WVDEP DWSRF priority list & Emerging Contaminants grants"
+source = "https://dep.wv.gov/WWE/Programs/SRF/Pages/default.aspx"
+note = "Installs post-filter GAC contactors, pump station, and chemical feed building to remove Ohio River Valley PFAS downstream of Parkersburg's existing sand filters."
+
+[[project]]
+id = "wvaw_kanawha_source_pfas"
+city = "charleston"
+name = "WV American Water — Kanawha Valley System-Wide PFAS & Source Upgrades"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 221.0
+cost_million_high = 260.0
+target_year = 2029
+status = "planned"
+funding = "Investor-owned utility rate base & PSC-approved capital surcharges"
+source = "https://www.amwater.com/wvaw/"
+note = "Preliminary engineering estimates for system-wide treatment and alternative-supply upgrades across the Charleston / Kanawha Valley network."

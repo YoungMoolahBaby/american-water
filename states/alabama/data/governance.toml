@@ -43,7 +43,7 @@ id = "local_utilities"
 jurisdiction = "alabama"
 name = "Alabama Water Boards & Municipal Utilities (545 Community Systems)"
 role = "operator"
-owns = "Major boards and utilities (Central Alabama Water 653k — restructured from Birmingham Water Works by Act No. 2025-297; Huntsville 310k; Mobile MAWSS 279k; Montgomery 276k; Florence 78k) and ~540 local authorities operate river intakes, treatment plants, and distribution pipes."
+owns = "Major boards and utilities (Central Alabama Water 653k â€” restructured from Birmingham Water Works by Act No. 2025-297; Huntsville 310k; Mobile MAWSS 279k; Montgomery 276k; Florence 78k) and ~540 local authorities operate river intakes, treatment plants, and distribution pipes."
 cannot_do = "Downstream Tennessee and Coosa river utilities cannot directly stop upstream industrial fluorochemical and textile PFAS discharges without ADEM/EPA permit enforcement."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AL&p_systyp=CWS&p_act=Y"
 
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,8 +106,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "alabama_epa_srf_base_fy26"
+name = "Alabama Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "al_adem"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 14.85
+annual_million_high = 14.85
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($6.78 M DWSRF + $8.07 M CWSRF = $14.85 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "alabama_iija_gen_supp_fy26"
+name = "Alabama Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "al_adem"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 71.77
+total_million_high = 71.77
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($43.95 M DWSRF + $27.82 M CWSRF = $71.77 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "alabama_iija_ec_fy26"
+name = "Alabama Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "al_adem"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 15.89
+total_million_high = 15.89
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($13.49 M DWSRF + $2.40 M CWSRF = $15.89 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "al_local_rates_and_srf"
-name = "Alabama Utility Rates & ADEM DWSRF/CWSRF Loans (Annual State Grants Not Yet Cataloged)"
+name = "Alabama Utility Rates & ADEM DWSRF/CWSRF Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"

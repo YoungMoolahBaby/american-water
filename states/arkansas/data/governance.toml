@@ -5,7 +5,7 @@
 [[body]]
 id = "ar_adh_eng"
 jurisdiction = "arkansas"
-name = "Arkansas Department of Health (ADH — Engineering Section)"
+name = "Arkansas Department of Health (ADH â€” Engineering Section)"
 role = "regulator"
 owns = "Holds SDWA primacy over 859 active public water systems (661 community systems), conducts sanitary surveys and source-water vulnerability assessments, licenses operators, and ranks DWSRF public-health priorities."
 cannot_do = "Cannot enforce SDWA limits on 144,444 Arkansans on private domestic wells and does not directly administer SRF loan disbursements."
@@ -14,7 +14,7 @@ source = "https://www.healthy.arkansas.gov/programs-services/topics/engineering"
 [[body]]
 id = "ar_nrd"
 jurisdiction = "arkansas"
-name = "Arkansas Dept. of Agriculture — Natural Resources Division (NRD)"
+name = "Arkansas Dept. of Agriculture â€” Natural Resources Division (NRD)"
 role = "funder"
 owns = "Administers the Arkansas Water Plan, Drinking Water SRF and Clean Water SRF loans/grants, and state water development funds for rural and Delta irrigation/supply projects."
 cannot_do = "Does not hold SDWA enforcement primacy (ADH does) and faces $13.1B ($4,206/person) in statewide capital needs."
@@ -23,7 +23,7 @@ source = "https://www.agriculture.arkansas.gov/natural-resources/"
 [[body]]
 id = "ar_deq"
 jurisdiction = "arkansas"
-name = "Arkansas Division of Environmental Quality (DEQ — Dept. of Energy & Environment)"
+name = "Arkansas Division of Environmental Quality (DEQ â€” Dept. of Energy & Environment)"
 role = "regulator"
 owns = "Enforces Clean Water Act wastewater/stormwater discharge permits and ambient river/lake water-quality standards across Arkansas."
 cannot_do = "Does not regulate public drinking-water treatment plants (ADH does) or municipal water tariffs."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,14 +106,55 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "arkansas_epa_srf_base_fy26"
+name = "Arkansas Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "ar_adh_eng"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 9.32
+annual_million_high = 9.32
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($4.60 M DWSRF + $4.72 M CWSRF = $9.32 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "arkansas_iija_gen_supp_fy26"
+name = "Arkansas Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "ar_adh_eng"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 46.08
+total_million_high = 46.08
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($29.80 M DWSRF + $16.28 M CWSRF = $46.08 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "arkansas_iija_ec_fy26"
+name = "Arkansas Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "ar_adh_eng"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 10.55
+total_million_high = 10.55
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($9.15 M DWSRF + $1.40 M CWSRF = $10.55 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "ar_local_rates_and_nrd_srf"
-name = "Arkansas Utility Rates & ADH/NRD DWSRF/CWSRF Loans (Annual State Grants Not Yet Cataloged)"
+name = "Arkansas Utility Rates & ADH/NRD DWSRF/CWSRF Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers and repayable ADH/NRD SRF loans carry most of Arkansas's $13.1B 20-year water and wastewater backlog ($4,206/resident — $7.68B drinking water + $5.45B clean water) across 661 community systems."
+bottleneck = "Local ratepayers and repayable ADH/NRD SRF loans carry most of Arkansas's $13.1B 20-year water and wastewater backlog ($4,206/resident â€” $7.68B drinking water + $5.45B clean water) across 661 community systems."
 source = "https://www.agriculture.arkansas.gov/natural-resources/"
 
 # ------------------------------------------------------------- Structural seams
@@ -126,7 +167,7 @@ metrics = ["meets_standards", "water_systems"]
 standards = ["tthm", "haa5"]
 fixes = ["gac_filtration", "source_protection"]
 cities = ["little_rock", "fort_smith", "jonesboro"]
-what_drops = "While regional hubs like Central Arkansas Water and Northwest Arkansas's Beaver Water District deliver clean lake water, 54 smaller Arkansas systems—mostly rural towns and water associations—recorded EPA 3-yr health violations (heavily Stage 2 DBP/TTHM/HAA5 and treatment failures)."
+what_drops = "While regional hubs like Central Arkansas Water and Northwest Arkansas's Beaver Water District deliver clean lake water, 54 smaller Arkansas systemsâ€”mostly rural towns and water associationsâ€”recorded EPA 3-yr health violations (heavily Stage 2 DBP/TTHM/HAA5 and treatment failures)."
 state_lever = "Tie ADH/NRD DWSRF principal forgiveness to permanent consolidation of chronically failing rural water systems into regional authorities like CAW and Beaver Water District."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AR&p_systyp=CWS&p_act=Y"

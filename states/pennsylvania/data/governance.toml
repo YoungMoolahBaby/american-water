@@ -63,7 +63,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -97,8 +97,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "pennsylvania_epa_srf_base_fy26"
+name = "Pennsylvania Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "pa_dep"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 41.26
+annual_million_high = 41.26
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($12.68 M DWSRF + $28.58 M CWSRF = $41.26 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "pennsylvania_iija_gen_supp_fy26"
+name = "Pennsylvania Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "pa_dep"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 180.68
+total_million_high = 180.68
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($82.11 M DWSRF + $98.57 M CWSRF = $180.68 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "pennsylvania_iija_ec_fy26"
+name = "Pennsylvania Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "pa_dep"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 33.71
+total_million_high = 33.71
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($25.20 M DWSRF + $8.51 M CWSRF = $33.71 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "pa_local_rates_and_pennvest"
-name = "Pennsylvania Utility Rates & PENNVEST SRF Loans (Annual State Grants Not Yet Cataloged)"
+name = "Pennsylvania Utility Rates & PENNVEST SRF Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -117,14 +158,14 @@ metrics = ["pfas", "meets_standards"]
 standards = ["pfoa", "pfos", "pfhxs", "pfna"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["philadelphia", "aqua_pa_main"]
-what_drops = "EPA UCMR 5 found 119 of 390 tested PA systems (4.79M residents) above EPA's 4 ppt / 10 ppt PFAS limits, including Philadelphia (8.1 ppt PFOA / 6.0 ppt PFOS) and Aqua PA Main (12.6 ppt PFOA / 12.0 ppt PFNA / 9.2 ppt PFOS) — both legally compliant under PA DEP's 2023 14 ppt PFOA / 18 ppt PFOS rule."
+what_drops = "EPA UCMR 5 found 119 of 390 tested PA systems (4.79M residents) above EPA's 4 ppt / 10 ppt PFAS limits, including Philadelphia (8.1 ppt PFOA / 6.0 ppt PFOS) and Aqua PA Main (12.6 ppt PFOA / 12.0 ppt PFNA / 9.2 ppt PFOS) â€” both legally compliant under PA DEP's 2023 14 ppt PFOA / 18 ppt PFOS rule."
 state_lever = "Align PA DEP's Safe Drinking Water PFAS rule with federal 4 ppt / 10 ppt MCLs, prioritize PENNVEST principal forgiveness for municipal GAC/IX upgrades, and curb industrial PFAS discharges in the Delaware and Schuylkill basins."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public water systems."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
 
 [[seam]]
 id = "pa_private_wells_347m"
-title = "3.47 million Pennsylvanians (26.6% — #1 in the U.S.) drink from private wells with no statewide well code"
+title = "3.47 million Pennsylvanians (26.6% â€” #1 in the U.S.) drink from private wells with no statewide well code"
 bodies = ["pa_dep"]
 metrics = ["private_well_people"]
 standards = ["arsenic", "nitrate", "pfoa", "pfos"]
@@ -156,7 +197,7 @@ metrics = ["water_systems", "meets_standards", "funding_need"]
 standards = ["lead", "pfoa", "pfos", "tthm", "haa5"]
 fixes = ["gac_filtration", "lead_line_replacement"]
 cities = ["pittsburgh_pwsa", "erie"]
-what_drops = "Extreme municipal fragmentation across Pennsylvania's boroughs and townships leaves 1,849 community systems (7,318 total active PWS) struggling with compliance — 69 recorded health-based violations (72,119 residents) and 53 are EPA Serious Violators."
+what_drops = "Extreme municipal fragmentation across Pennsylvania's boroughs and townships leaves 1,849 community systems (7,318 total active PWS) struggling with compliance â€” 69 recorded health-based violations (72,119 residents) and 53 are EPA Serious Violators."
 state_lever = "Condition PENNVEST grants on regional joint-authority consolidation or bulk interconnection so distressed small utilities gain modern treatment and operator coverage without excessive privatization markups."
 benchmark_contrast = "The Netherlands consolidated more than 200 local waterworks into 10 publicly owned regional companies reaching 99.83% statutory compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PA&p_systyp=CWS&p_act=Y"

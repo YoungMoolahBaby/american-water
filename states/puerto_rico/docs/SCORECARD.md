@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 5 behind, 4 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 6 behind, 3 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -19,7 +19,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | Puerto Rico | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| Assessed water bodies that fail at least one standard | no number | n/a | n/a | n/a | n/a | 0% | **not measured** |
+| Assessed water bodies that fail at least one standard | 100% (2024) | n/a | n/a | n/a | n/a | 0% | **behind** by 100% |
 | Supply that does not depend on the weather | no number | 43.6% (2024) | 65% (2017) | n/a | n/a | none yet | **not measured** |
 
 ## Using it well
@@ -43,7 +43,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Public water systems meeting every federal health standard** (`meets_standards`)
   - Covers public systems only, not private wells. Federal standards do not cover every contaminant.
   - Target: Every public system meets every federal health standard.
-  - Puerto Rico: 40.8, confidence high. EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 239 of 404 active CWS (59.2% — worst compliance rate of all 52 tracked U.S. jurisdictions) recorded health-based violations (130,915 residents directly flagged), with 125 EPA Serious Violators (30.9%). Breakdown: 201 of 208 rural non-PRASA community systems (96.6%) and 38 of 196 PRASA systems have health violations. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_systyp=CWS&p_act=Y)
+  - Puerto Rico: 40.8, confidence high. EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 239 of 404 active CWS (59.2% â€” worst compliance rate of all 52 tracked U.S. jurisdictions) recorded health-based violations (130,915 residents directly flagged), with 125 EPA Serious Violators (30.9%). Breakdown: 201 of 208 rural non-PRASA community systems (96.6%) and 38 of 196 PRASA systems have health violations. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_systyp=CWS&p_act=Y)
   - Israel: 99.5, confidence high. A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard. [source](https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf)
   - Singapore: 100, confidence high. A different measure: share of water tests meeting World Health Organization guidelines (100% for ten straight years). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 99.8 (range 99.8 to 99.9), confidence high. A different measure: share of statutory drinking-water measurements meeting Dutch Drinking Water Decree limits (99.83% in 2025). [source](https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025)
@@ -57,16 +57,16 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **People served by water systems that tested above the federal PFAS limits** (`pfas`)
   - Tracks residents served by public water systems exceeding EPA's 2024 PFAS MCLs.
   - Target: Nobody drinks water above enforceable PFAS limits.
-  - Puerto Rico: 1,832,897, confidence high. EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 28 of 99 tested Puerto Rico utilities (1,832,897 residents — 60.6% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs, including PRASA Metropolitano (1.08M: 10.9 ppt PFOA, 7.8 ppt PFOS), Aguadilla (125k: 5.3 ppt PFOS), Ponce Urbano (114k: 25.6 ppt PFOS, 16.7 ppt PFHxS, 5.1 ppt PFOA), Caguas Norte (47k: 7.4 ppt PFOS), and Aibonito La Plata (16k: 46.7 ppt PFOS). [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+  - Puerto Rico: 1,832,897, confidence high. EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 28 of 99 tested Puerto Rico utilities (1,832,897 residents â€” 60.6% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs, including PRASA Metropolitano (1.08M: 10.9 ppt PFOA, 7.8 ppt PFOS), Aguadilla (125k: 5.3 ppt PFOS), Ponce Urbano (114k: 25.6 ppt PFOS, 16.7 ppt PFHxS, 5.1 ppt PFOA), Caguas Norte (47k: 7.4 ppt PFOS), and Aibonito La Plata (16k: 46.7 ppt PFOS). [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
 **People drinking from private wells** (`private_well_people`)
   - Private domestic wells are exempt from the federal Safe Drinking Water Act.
-  - Puerto Rico: 4,708, confidence high. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv, sum of 78 municipios domestic self-supplied population DO-SSPop: 4,708 residents, 0.1% of population — rural non-PRASA community systems are counted as public CWS under SDWA). [source](https://doi.org/10.5066/F7TB15V5)
+  - Puerto Rico: 4,708, confidence high. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv, sum of 78 municipios domestic self-supplied population DO-SSPop: 4,708 residents, 0.1% of population â€” rural non-PRASA community systems are counted as public CWS under SDWA). [source](https://doi.org/10.5066/F7TB15V5)
 
 **Assessed water bodies that fail at least one standard** (`impaired_waters`)
   - Clean Water Act Section 305(b) / 303(d) integrated water quality assessment.
   - Target: Clean Water Act goal: every assessed water body meets its standards.
-  - Puerto Rico: Not yet researched for Puerto Rico. Check EPA ATTAINS or Puerto Rico DRNA biennial Integrated Report.
+  - Puerto Rico: 100, confidence high. EPA ATTAINS (2024 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 307 impaired out of 307 assessed water assessment units (336 total mapped units) (every assessed water body in the 2024 Clean Water Act Integrated Report failed at least one designated use). [source](https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4)
 
 **Supply that does not depend on the weather** (`weather_proof_supply`)
   - Desalination and reclaimed water as a share of supply. Directly relevant for an island vulnerable to severe droughts (such as 2015 Carraizo/La Plata rationing) and hurricane turbidity shocks.
@@ -92,8 +92,8 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Water used at home, per person per day** (`home_use`)
   - Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785.
   - Target: Denmark's 97 L/person/day household benchmark (vs. 123 L in the Netherlands and 141 L in Singapore).
-  - Puerto Rico: 369, confidence medium. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 97.5 gallons/person/day (369 L/day — 2.6x Singapore's 141 L/day). Marked medium confidence because 2015 is the latest uniform national USGS series. [source](https://doi.org/10.5066/F7TB15V5)
-  - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
+  - Puerto Rico: 369, confidence medium. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 97.5 gallons/person/day (369 L/day â€” 2.6x Singapore's 141 L/day). Marked medium confidence because 2015 is the latest uniform national USGS series. [source](https://doi.org/10.5066/F7TB15V5)
+  - Israel: 152, confidence medium. 55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS household survey (target: 100 L/day by 2035). [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
   - Denmark: 97 (range 97 to 108), confidence medium. DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs. [source](https://www.danva.dk/vandital)
@@ -115,4 +115,4 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **Drinking water and wastewater work needed over 20 years** (`funding_need`)
   - Sum of EPA 7th Drinking Water Infrastructure Needs Survey (DWINSA) and 2022 Clean Watersheds Needs Survey (CWNS) 20-year totals.
-  - Puerto Rico: 6.4, confidence high. Sum of EPA 7th DWINSA drinking-water need ($3,670 M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($2,711 M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf) — reflecting chronic hurricane, turbidity, power-backup, and pipe-loss rehabilitation needs across PRASA and non-PRASA systems. [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
+  - Puerto Rico: 6.4, confidence high. Sum of EPA 7th DWINSA drinking-water need ($3,670 M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($2,711 M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf) â€” reflecting chronic hurricane, turbidity, power-backup, and pipe-loss rehabilitation needs across PRASA and non-PRASA systems. [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)

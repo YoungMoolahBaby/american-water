@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 5 behind, 4 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 6 behind, 3 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -19,7 +19,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | Alaska | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| Assessed water bodies that fail at least one standard | no number | n/a | n/a | n/a | n/a | 0% | **not measured** |
+| Assessed water bodies that fail at least one standard | 37.4% (2026) | n/a | n/a | n/a | n/a | 0% | **behind** by 37.4% |
 | Supply that does not depend on the weather | no number | 43.6% (2024) | 65% (2017) | n/a | n/a | none yet | **not measured** |
 
 ## Using it well
@@ -52,12 +52,12 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Lead service lines still in the ground** (`lead_lines`)
   - EPA's Lead and Copper Rule Improvements set a national 2037 deadline for replacing lead service lines.
   - Target: Federal goal: zero lead service lines remaining.
-  - Alaska: 4, confidence high. EPA September 2025 Updated 7th DWINSA Service Line Projections: 0 projected lead + 4 galvanized requiring replacement (GRR) out of 125,838 total projected service lines — the lowest buried lead-line count in the United States. [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
+  - Alaska: 4, confidence high. EPA September 2025 Updated 7th DWINSA Service Line Projections: 0 projected lead + 4 galvanized requiring replacement (GRR) out of 125,838 total projected service lines â€” the lowest buried lead-line count in the United States. [source](https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx)
 
 **People served by water systems that tested above the federal PFAS limits** (`pfas`)
   - Tracks residents served by public water systems exceeding EPA's 2024 PFAS MCLs (or stricter state PFAS MCLs where applicable).
   - Target: Nobody drinks water above enforceable PFAS limits.
-  - Alaska: 331,575, confidence high. EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 4 of 30 tested utilities (331,575 residents, 58.3% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs — Anchorage (221k), Fairbanks/Golden Heart (78k), College Utilities (27k), and Utqiagvik/Barrow (4.9k). Single-sample peaks can exceed running-annual-average compliance totals. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
+  - Alaska: 331,575, confidence high. EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 4 of 30 tested utilities (331,575 residents, 58.3% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs â€” Anchorage (221k), Fairbanks/Golden Heart (78k), College Utilities (27k), and Utqiagvik/Barrow (4.9k). Single-sample peaks can exceed running-annual-average compliance totals. [source](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
 **People drinking from private wells** (`private_well_people`)
   - Private domestic wells are exempt from the federal Safe Drinking Water Act.
@@ -66,7 +66,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Assessed water bodies that fail at least one standard** (`impaired_waters`)
   - Clean Water Act Section 305(b) / 303(d) integrated water quality assessment.
   - Target: Clean Water Act goal: every assessed water body meets its standards.
-  - Alaska: Not yet researched for Alaska. Check EPA ATTAINS or Alaska DEC's biennial Integrated Water Quality Monitoring and Assessment Report.
+  - Alaska: 37.4, confidence high. EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 67 impaired out of 179 assessed water assessment units (626 total mapped units). [source](https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4)
 
 **Supply that does not depend on the weather** (`weather_proof_supply`)
   - Desalination and reclaimed water as a share of supply. Directly relevant in arid states; in water-rich cold-climate states track permafrost-resilient, year-round piped supply instead.
@@ -93,7 +93,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785.
   - Target: Denmark's 97 L/person/day household benchmark (vs. 123 L in the Netherlands and 141 L in Singapore).
   - Alaska: 424, confidence medium. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 112.1 gallons/person/day (424 L/day), inflated in subarctic cities by winter freeze-prevention bleed lines and flat-rate unmetered residential tariffs in Anchorage and Juneau. Marked medium confidence because 2015 is the latest uniform national USGS series. [source](https://doi.org/10.5066/F7TB15V5)
-  - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
+  - Israel: 152, confidence medium. 55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS household survey (target: 100 L/day by 2035). [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
   - Denmark: 97 (range 97 to 108), confidence medium. DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs. [source](https://www.danva.dk/vandital)
@@ -101,7 +101,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **State and regional bodies that share responsibility for water** (`state_agencies`)
   - Count distinct state agencies and regional authorities splitting water quality, allocation, and financing.
   - Target: Singapore's PUB runs the full water loop under one statutory agency.
-  - Alaska: 3, confidence high. Three state bodies split Alaska water: Alaska DEC (SDWA primacy, Village Safe Water & DWSRF/CWSRF), Alaska DNR Water Resources Section (water rights & well logs), and Regulatory Commission of Alaska (RCA — water/wastewater utility rate regulation) — alongside federal Indian Health Service/ANTHC rural village sanitation programs and 408 active community water systems. [source](https://dec.alaska.gov/eh/dw/)
+  - Alaska: 3, confidence high. Three state bodies split Alaska water: Alaska DEC (SDWA primacy, Village Safe Water & DWSRF/CWSRF), Alaska DNR Water Resources Section (water rights & well logs), and Regulatory Commission of Alaska (RCA â€” water/wastewater utility rate regulation) â€” alongside federal Indian Health Service/ANTHC rural village sanitation programs and 408 active community water systems. [source](https://dec.alaska.gov/eh/dw/)
   - Israel: 1, confidence medium. Single Israel Water Authority since 2007. [source](https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf)
   - Singapore: 1, confidence high. PUB runs catchments, treatment, taps, sewers, recycling, and desalination. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 

@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,14 +106,55 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "new_york_epa_srf_base_fy26"
+name = "New York Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "nysdoh"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 97.58
+annual_million_high = 97.58
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($17.95 M DWSRF + $79.63 M CWSRF = $97.58 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "new_york_iija_gen_supp_fy26"
+name = "New York Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "nysdoh"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 390.91
+total_million_high = 390.91
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($116.25 M DWSRF + $274.66 M CWSRF = $390.91 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "new_york_iija_ec_fy26"
+name = "New York Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "nysdoh"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 59.40
+total_million_high = 59.40
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($35.69 M DWSRF + $23.71 M CWSRF = $59.40 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "ny_local_rates_and_efc"
-name = "New York Local Water Rates & EFC SRF/WIIA Financing (Annual State Grants Not Yet Cataloged)"
+name = "New York Local Water Rates & EFC SRF/WIIA Financing"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers and municipal debt shoulder most of New York's $89.1B 20-year backlog ($4,454/resident — #2 largest total backlog in the U.S.), spanning NYC water tunnels, 383,390 lead/GRR lines, and Long Island/Hudson Valley PFAS plants."
+bottleneck = "Local ratepayers and municipal debt shoulder most of New York's $89.1B 20-year backlog ($4,454/resident â€” #2 largest total backlog in the U.S.), spanning NYC water tunnels, 383,390 lead/GRR lines, and Long Island/Hudson Valley PFAS plants."
 source = "https://efc.ny.gov/"
 
 # ------------------------------------------------------------- Structural seams
@@ -126,7 +167,7 @@ metrics = ["lead_lines", "funding_need"]
 standards = ["lead"]
 fixes = ["lead_line_replacement", "corrosion_control"]
 cities = ["new_york_city", "monroe_county", "buffalo"]
-what_drops = "NYC's Catskill/Delaware mountain water arrives pristine at the city gate, yet private lead service lines push NYC's 90th-percentile tap lead to 10.0 ppb (Dec 2024; 11.0 ppb in 2022–2023) — right on EPA's Nov 2027 10 ppb LCRI action level — while Monroe County sits at 5.0 ppb and 383,390 lead/GRR lines remain buried statewide."
+what_drops = "NYC's Catskill/Delaware mountain water arrives pristine at the city gate, yet private lead service lines push NYC's 90th-percentile tap lead to 10.0 ppb (Dec 2024; 11.0 ppb in 2022â€“2023) â€” right on EPA's Nov 2027 10 ppb LCRI action level â€” while Monroe County sits at 5.0 ppb and 383,390 lead/GRR lines remain buried statewide."
 state_lever = "Fund full curb-to-tap private-side lead-line replacement through NYC DEP and EFC WIIA/BIL grants so property-owner cost barriers stop stalling replacement ahead of 2037."
 benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all lead service lines across 10 consolidated regional utilities."
 source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/NY7003493/JSON"
@@ -139,7 +180,7 @@ metrics = ["pfas", "meets_standards"]
 standards = ["pfoa", "pfos", "pfhxs", "pfna"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["suffolk_county", "veolia_ny"]
-what_drops = "While NYC's upstate reservoirs test non-detect for PFAS, EPA UCMR 5 found 52 NY utilities (2.46M residents, 14.4% tested) over EPA's 4 ppt limits — including Suffolk County (17.4 ppt PFOS / 10.8 ppt PFHxS / 6.5 ppt PFOA) and Veolia Water NY (14.0 ppt PFOA peak plus four active 2025–Apr 2026 NYSDOH 10 ppt PFOA MCL violations)."
+what_drops = "While NYC's upstate reservoirs test non-detect for PFAS, EPA UCMR 5 found 52 NY utilities (2.46M residents, 14.4% tested) over EPA's 4 ppt limits â€” including Suffolk County (17.4 ppt PFOS / 10.8 ppt PFHxS / 6.5 ppt PFOA) and Veolia Water NY (14.0 ppt PFOA peak plus four active 2025â€“Apr 2026 NYSDOH 10 ppt PFOA MCL violations)."
 state_lever = "Finalize NYSDOH's proposed 4 ppt PFOA/PFOS update, enforce NYSDEC Superfund polluter-pays cost recovery against Long Island and Hudson Valley PFAS sources, and prioritize EFC emerging-contaminant grants for affected wellfields."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across ~99% groundwater utilities backed by national aquifer mapping."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
@@ -165,7 +206,7 @@ metrics = ["private_well_people"]
 standards = ["arsenic", "nitrate", "pfoa", "pfos"]
 fixes = ["pou_reverse_osmosis", "source_protection"]
 cities = ["suffolk_county", "veolia_ny"]
-what_drops = "One in eight New Yorkers relies on a private domestic well exempt from NYSDOH public-system MCL testing — exposing rural Hudson Valley, Finger Lakes, and Eastern Long Island households to unmonitored PFAS, nitrate, and arsenic."
+what_drops = "One in eight New Yorkers relies on a private domestic well exempt from NYSDOH public-system MCL testing â€” exposing rural Hudson Valley, Finger Lakes, and Eastern Long Island households to unmonitored PFAS, nitrate, and arsenic."
 state_lever = "Require certified water-quality testing at rural home sale statewide (expanding existing local county ordinances) and subsidize point-of-use treatment or public-main extensions near mapped NYSDEC plumes."
 benchmark_contrast = "Singapore and the Netherlands connect >99.9% of households to audited public networks."
 source = "https://doi.org/10.5066/F7TB15V5"

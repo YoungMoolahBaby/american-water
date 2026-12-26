@@ -5,7 +5,7 @@
 [[body]]
 id = "hi_doh"
 jurisdiction = "hawaii"
-name = "Hawaii Department of Health (DOH) — Safe Drinking Water & Wastewater Branches"
+name = "Hawaii Department of Health (DOH) â€” Safe Drinking Water & Wastewater Branches"
 role = "regulator"
 owns = "Holds SDWA primacy over 134 active public water systems (118 community systems), administers Hawaii's DWSRF/CWSRF financing, oversees Red Hill remediation compliance, and leads Hawaii's Act 125 mandate to convert ~88,000 cesspools by 2050."
 cannot_do = "Cannot directly set island groundwater sustainable yields (DLNR CWRM does) or regulate private rainwater catchment systems serving rural Big Island and Maui homes."
@@ -14,7 +14,7 @@ source = "https://health.hawaii.gov/sdwb/"
 [[body]]
 id = "hi_cwrm"
 jurisdiction = "hawaii"
-name = "Hawaii DLNR — Commission on Water Resource Management (CWRM)"
+name = "Hawaii DLNR â€” Commission on Water Resource Management (CWRM)"
 role = "planner"
 owns = "Administers the State Water Code, sets sustainable yields for every volcanic island aquifer, designates Water Management Areas, enforces instream flow standards, and collects Act 169 utility water-loss audits."
 cannot_do = "Does not enforce Safe Drinking Water Act contaminant limits (DOH does) or build municipal treatment or sewer infrastructure."
@@ -34,7 +34,7 @@ id = "local_utilities"
 jurisdiction = "hawaii"
 name = "Hawaii County Water Boards & Military Systems (118 Community Systems)"
 role = "operator"
-owns = "Four consolidated county agencies (Honolulu BWS 849k across its two main Oʻahu grids, Maui DWS, Hawaii County DWS, Kauai DOW) plus federal military systems (Joint Base Pearl Harbor-Hickam, Schofield Barracks) manage island basal aquifers, tunnels, and surface intakes."
+owns = "Four consolidated county agencies (Honolulu BWS 849k across its two main OÊ»ahu grids, Maui DWS, Hawaii County DWS, Kauai DOW) plus federal military systems (Joint Base Pearl Harbor-Hickam, Schofield Barracks) manage island basal aquifers, tunnels, and surface intakes."
 cannot_do = "County water agencies cannot force military fuel-storage closures unilaterally or fund homeowner cesspool conversions without state/federal subsidies."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=HI&p_systyp=CWS&p_act=Y"
 
@@ -63,7 +63,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Manages one compact island city-state rather than an archipelago of four counties."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -97,29 +97,70 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "hawaii_epa_srf_base_fy26"
+name = "Hawaii Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "hi_doh"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 9.43
+annual_million_high = 9.43
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($3.84 M DWSRF + $5.59 M CWSRF = $9.43 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "hawaii_iija_gen_supp_fy26"
+name = "Hawaii Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "hi_doh"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 44.16
+total_million_high = 44.16
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $19.27 M CWSRF = $44.16 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "hawaii_iija_ec_fy26"
+name = "Hawaii Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "hi_doh"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 9.30
+total_million_high = 9.30
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $1.66 M CWSRF = $9.30 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "hi_county_rates_and_doh_srf"
-name = "Hawaii County Water/Sewer Rates, DOH SRF & Cesspool Financing (Full Annual Grants Not Yet Cataloged)"
+name = "Hawaii County Water/Sewer Rates, DOH SRF & Cesspool Financing"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "County ratepayers and DOH SRF loans carry Hawaii's $5.6B 20-year backlog ($3,908/resident: $3.34B clean water + $2.31B drinking water), compounded by homeowner cesspool-conversion costs and post-Red Hill Oʻahu supply replacement."
+bottleneck = "County ratepayers and DOH SRF loans carry Hawaii's $5.6B 20-year backlog ($3,908/resident: $3.34B clean water + $2.31B drinking water), compounded by homeowner cesspool-conversion costs and post-Red Hill OÊ»ahu supply replacement."
 source = "https://health.hawaii.gov/wastewater/financial-support-programs/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
 id = "hi_545l_island_use_and_red_hill_resilience"
-title = "545 L/day home water use (3.9x Singapore) collides with Oʻahu Red Hill supply loss & island drought"
+title = "545 L/day home water use (3.9x Singapore) collides with OÊ»ahu Red Hill supply loss & island drought"
 bodies = ["hi_cwrm", "hi_doh", "local_utilities"]
 metrics = ["home_use", "weather_proof_supply", "wastewater_reuse"]
 standards = ["pfhxs", "tthm"]
 fixes = ["centralized_ro", "gac_filtration", "source_protection"]
 cities = ["honolulu", "waipahu_ewa", "wailuku_maui"]
-what_drops = "Hawaii's public-supply residential demand averages 545 L/person/day — 3.9x Singapore's 141 L/day — even as Oʻahu's Red Hill jet-fuel crisis forced Honolulu BWS to shut down Halawa Shaft (~20% of urban Honolulu capacity) and West Maui/Leeward basins face recurring drought and wildfire recovery."
+what_drops = "Hawaii's public-supply residential demand averages 545 L/person/day â€” 3.9x Singapore's 141 L/day â€” even as OÊ»ahu's Red Hill jet-fuel crisis forced Honolulu BWS to shut down Halawa Shaft (~20% of urban Honolulu capacity) and West Maui/Leeward basins face recurring drought and wildfire recovery."
 state_lever = "Pair steeper tiered conservation pricing with mandatory non-potable recycled-water dual plumbing for resorts/irrigation and CWRM-enforced water-loss caps across all four county boards."
-benchmark_contrast = "Singapore — a comparable tropical island — holds urban home use to 141 L/day and supplies up to 65% of demand via NEWater reuse and desalination."
+benchmark_contrast = "Singapore â€” a comparable tropical island â€” holds urban home use to 141 L/day and supplies up to 65% of demand via NEWater reuse and desalination."
 source = "https://dlnr.hawaii.gov/cwrm/"
 
 [[seam]]
@@ -131,7 +172,7 @@ standards = ["nitrate"]
 fixes = ["source_protection", "centralized_ro"]
 cities = ["hilo", "wailuku_maui", "lihue_kapaa", "honolulu"]
 what_drops = "EPA's 2022 CWNS ranked Hawaii among the top 5 states in per-capita secondary wastewater ($693/p) and conveyance ($1,448/p) needs ($3.34B clean water + $2.31B drinking water), while ~88,000 unlined cesspools leach nitrogen and pathogens toward reefs and wells ahead of Hawaii's 2050 Act 125 conversion deadline."
-state_lever = "Scale DOH/HGIA low-interest cesspool-conversion loans and tiered tax credits for Priority 1 coastal/aquifer zones while targeting sewer extensions in dense rural pockets on Big Island, Maui, and Kauaʻi."
+state_lever = "Scale DOH/HGIA low-interest cesspool-conversion loans and tiered tax credits for Priority 1 coastal/aquifer zones while targeting sewer extensions in dense rural pockets on Big Island, Maui, and KauaÊ»i."
 benchmark_contrast = "Singapore and the Netherlands maintain near-100% centralized sewerage tied directly to drinking-water catchment protection."
 source = "https://health.hawaii.gov/wastewater/"
 

@@ -129,3 +129,18 @@ years_low = 0.0
 years_high = 0.1
 tradeoffs = "Affordable interim tap protection for homes with remaining lead service lines or elevated TTHMs when cartridges are replaced on schedule."
 source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+
+# --------------------------------------------------------- District project anchors
+
+[[project]]
+id = "dc_lead_free_dc"
+city = "washington_dc"
+name = "DC Water — Lead Free DC Program (42,000+ lead, galvanized & brass lines)"
+fixes = ["lead_line_replacement"]
+cost_million_low = 1500.0
+cost_million_high = 1800.0
+target_year = 2037
+status = "under_construction"
+funding = "DC Water revenue bonds, federal IIJA LSLR grants & DOEE DWSRF"
+source = "https://www.dcwater.com/lead"
+note = "Initial 2023 estimate of $1.5B rose to $1.8B after adding ~9,000 brass lines and updated urban excavation/restoration bid costs."

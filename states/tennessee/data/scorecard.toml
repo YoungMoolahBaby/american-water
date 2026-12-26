@@ -153,7 +153,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet researched for Tennessee. Check EPA ATTAINS or the state's biennial Integrated Report."
+value = 67.7
+low = 67.7
+high = 67.7
+year = 2026
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 2,026 impaired out of 2,994 assessed water assessment units (5,849 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -288,7 +294,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -326,7 +332,7 @@ high = 4
 year = 2026
 conf = "high"
 source = "https://www.tn.gov/environment/program-areas/wr-water-resources/water-quality/drinking-water-redirect.html"
-note = "Four state bodies split Tennessee water: TDEC Division of Water Resources (SDWA primacy & DWSRF/CWSRF), Tennessee Board of Utility Regulation (TBUR/Comptroller — utility-district water-loss & financial oversight), Tennessee Public Utility Commission (TPUC — investor-owned utilities like Tennessee American Water), and TDH (health advisories) — alongside 454 community systems."
+note = "Four state bodies split Tennessee water: TDEC Division of Water Resources (SDWA primacy & DWSRF/CWSRF), Tennessee Board of Utility Regulation (TBUR/Comptroller â€” utility-district water-loss & financial oversight), Tennessee Public Utility Commission (TPUC â€” investor-owned utilities like Tennessee American Water), and TDH (health advisories) â€” alongside 454 community systems."
 [metric.benchmarks.israel]
 value = 1
 low = 1

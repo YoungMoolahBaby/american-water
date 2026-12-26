@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 5 behind, 4 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 6 behind, 3 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -19,7 +19,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | Texas | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| Assessed water bodies that fail at least one standard | no number | n/a | n/a | n/a | n/a | 0% | **not measured** |
+| Assessed water bodies that fail at least one standard | 43.2% (2026) | n/a | n/a | n/a | n/a | 0% | **behind** by 43.2% |
 | Supply that does not depend on the weather | no number | 43.6% (2024) | 65% (2017) | n/a | n/a | none yet | **not measured** |
 
 ## Using it well
@@ -66,7 +66,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Assessed water bodies that fail at least one standard** (`impaired_waters`)
   - Clean Water Act Section 305(b) / 303(d) integrated water quality assessment.
   - Target: Clean Water Act goal: every assessed water body meets its standards.
-  - Texas: Not yet researched for Texas. Check EPA ATTAINS or the state's biennial Integrated Report.
+  - Texas: 43.2, confidence high. EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 979 impaired out of 2,264 assessed water assessment units (2,673 total mapped units). [source](https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4)
 
 **Supply that does not depend on the weather** (`weather_proof_supply`)
   - Desalination and reclaimed water as a share of supply. Directly relevant in arid states; in water-rich states track sustainable non-overdrafted supply instead.
@@ -93,7 +93,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
   - Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785.
   - Target: Denmark's 97 L/person/day household benchmark (vs. 123 L in the Netherlands and 141 L in Singapore).
   - Texas: 308, confidence medium. USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 81.2 gallons/person/day (308 L/day). Marked medium confidence because 2015 is the latest uniform national USGS state series. [source](https://doi.org/10.5066/F7TB15V5)
-  - Israel: 152, confidence medium. 55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
+  - Israel: 152, confidence medium. 55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data. [source](https://jerusaleminstitute.org.il/en/blog/water_consumption/)
   - Singapore: 141 (range 141 to 142), confidence high. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 123 (range 117 to 123), confidence high. Vewin/CBS household survey (target: 100 L/day by 2035). [source](https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/)
   - Denmark: 97 (range 97 to 108), confidence medium. DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs. [source](https://www.danva.dk/vandital)
@@ -101,7 +101,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **State and regional bodies that share responsibility for water** (`state_agencies`)
   - Count distinct state agencies and regional authorities splitting water quality, allocation, and financing.
   - Target: Singapore's PUB runs the full water loop under one statutory agency.
-  - Texas: 4, confidence high. Four state and regional layers split Texas water: TCEQ (SDWA primacy over 7,190 public systems and surface-water rights), the Texas Water Development Board (TWDB — State Water Plan, DWSRF/CWSRF, and the Prop 4 $1B/yr Texas Water Fund), the Public Utility Commission of Texas (PUCT — investor-owned water rates and CCN service areas), and ~100 local Groundwater Conservation Districts under rule-of-capture law. [source](https://www.tceq.texas.gov/drinkingwater)
+  - Texas: 4, confidence high. Four state and regional layers split Texas water: TCEQ (SDWA primacy over 7,190 public systems and surface-water rights), the Texas Water Development Board (TWDB â€” State Water Plan, DWSRF/CWSRF, and the Prop 4 $1B/yr Texas Water Fund), the Public Utility Commission of Texas (PUCT â€” investor-owned water rates and CCN service areas), and ~100 local Groundwater Conservation Districts under rule-of-capture law. [source](https://www.tceq.texas.gov/drinkingwater)
   - Israel: 1, confidence medium. Single Israel Water Authority since 2007. [source](https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf)
   - Singapore: 1, confidence high. PUB runs catchments, treatment, taps, sewers, recycling, and desalination. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 

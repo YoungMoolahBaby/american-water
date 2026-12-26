@@ -5,7 +5,7 @@
 [[body]]
 id = "ms_msdh"
 jurisdiction = "mississippi"
-name = "Mississippi State Department of Health (MSDH — Bureau of Public Water Supply)"
+name = "Mississippi State Department of Health (MSDH â€” Bureau of Public Water Supply)"
 role = "regulator"
 owns = "Holds SDWA primacy over 1,171 active public water systems (988 community systems), administers the Drinking Water State Revolving Fund (DWSRF), and oversees operator certification and boil-water notices."
 cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 434,766 Mississippians and cannot unilaterally stabilize insolvent municipal utilities without federal court intervention (as in Jackson)."
@@ -23,7 +23,7 @@ source = "https://www.mdeq.ms.gov/water/"
 [[body]]
 id = "ms_dfa"
 jurisdiction = "mississippi"
-name = "Mississippi Department of Finance and Administration (DFA — MCWI Grants)"
+name = "Mississippi Department of Finance and Administration (DFA â€” MCWI Grants)"
 role = "funder"
 owns = "Administers Mississippi Municipality and County Water Infrastructure (MCWI) ARPA matching grants and state capital disbursals across local water and sewer authorities."
 cannot_do = "State-local grant disbursals have faced administrative bottlenecks and legal disputes over equitable access for distressed cities like Jackson."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,8 +106,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "mississippi_epa_srf_base_fy26"
+name = "Mississippi Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "ms_msdh"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 11.31
+annual_million_high = 11.31
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($4.81 M DWSRF + $6.50 M CWSRF = $11.31 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "mississippi_iija_gen_supp_fy26"
+name = "Mississippi Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "ms_msdh"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 53.59
+total_million_high = 53.59
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($31.17 M DWSRF + $22.42 M CWSRF = $53.59 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "mississippi_iija_ec_fy26"
+name = "Mississippi Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "ms_msdh"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 11.50
+total_million_high = 11.50
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($9.57 M DWSRF + $1.94 M CWSRF = $11.50 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "ms_local_rates_srf_and_jxn_federal"
-name = "Mississippi Utility Rates, MSDH/MDEQ SRF & Emergency Jackson Federal Aid (Annual State Grants Not Yet Cataloged)"
+name = "Mississippi Utility Rates, MSDH/MDEQ SRF & Emergency Jackson Federal Aid"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -139,7 +180,7 @@ metrics = ["lead_lines"]
 standards = ["lead"]
 fixes = ["lead_line_replacement", "corrosion_control"]
 cities = ["hattiesburg", "jackson", "gulfport"]
-what_drops = "Hattiesburg jumped from 2.8 ppb (2020) to 10.4 ppb 90th-percentile tap lead (2023)—breaching the Netherlands' 5 ppb cap and EPA's upcoming 10 ppb LCRI threshold—while 26,692 projected lead/GRR service lines remain buried statewide."
+what_drops = "Hattiesburg jumped from 2.8 ppb (2020) to 10.4 ppb 90th-percentile tap lead (2023)â€”breaching the Netherlands' 5 ppb cap and EPA's upcoming 10 ppb LCRI thresholdâ€”while 26,692 projected lead/GRR service lines remain buried statewide."
 state_lever = "Target MSDH BIL LSLR principal-forgiveness grants to full public-and-private replacements in Hattiesburg, Jackson, and older river towns paired with verified orthophosphate corrosion control."
 benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide."
 source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/MS0180008/JSON"

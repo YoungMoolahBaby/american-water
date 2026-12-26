@@ -5,7 +5,7 @@
 [[body]]
 id = "sd_danr"
 jurisdiction = "south_dakota"
-name = "South Dakota Department of Agriculture and Natural Resources (DANR — Drinking Water Program)"
+name = "South Dakota Department of Agriculture and Natural Resources (DANR â€” Drinking Water Program)"
 role = "regulator"
 owns = "Consolidated environmental and water-rights agency holding SDWA primacy over 718 active public water systems (512 community systems), issuing water-right permits, and managing technical review for DWSRF and CWSRF."
 cannot_do = "Cannot enforce SDWA limits on 128,711 South Dakotans using private domestic wells or on sovereign tribal water systems regulated directly by EPA Region 8."
@@ -54,7 +54,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -88,8 +88,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "south_dakota_epa_srf_base_fy26"
+name = "South Dakota Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "sd_danr"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 7.38
+annual_million_high = 7.38
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($3.84 M DWSRF + $3.54 M CWSRF = $7.38 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "south_dakota_iija_gen_supp_fy26"
+name = "South Dakota Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "sd_danr"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 37.10
+total_million_high = 37.10
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($24.89 M DWSRF + $12.22 M CWSRF = $37.10 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "south_dakota_iija_ec_fy26"
+name = "South Dakota Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "sd_danr"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 8.69
+total_million_high = 8.69
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($7.64 M DWSRF + $1.05 M CWSRF = $8.69 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "sd_local_rates_and_danr_bwnr_srf"
-name = "South Dakota Utility Rates, DANR/BWNR DWSRF/CWSRF & State Water Plan Grants (Full Annual Grants Not Yet Cataloged)"
+name = "South Dakota Utility Rates, DANR/BWNR DWSRF/CWSRF & State Water Plan Grants"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -121,7 +162,7 @@ metrics = ["lead_lines"]
 standards = ["lead"]
 fixes = ["lead_line_replacement", "corrosion_control"]
 cities = ["brookings", "rapid_city", "sioux_falls"]
-what_drops = "EPA projects 3,435 lead + 1,596 GRR lines across South Dakota; Brookings improved from 14.0 ppb (2021) to 8.0 ppb (2023) and Rapid City rose to 6.0 ppb (2024) — both still above the Netherlands' 5 ppb cap."
+what_drops = "EPA projects 3,435 lead + 1,596 GRR lines across South Dakota; Brookings improved from 14.0 ppb (2021) to 8.0 ppb (2023) and Rapid City rose to 6.0 ppb (2024) â€” both still above the Netherlands' 5 ppb cap."
 state_lever = "Use DANR/BWNR BIL Lead Service Line Replacement principal forgiveness to eliminate all 5,031 projected lead/GRR pipes in Brookings, Rapid City, and older Plains towns before 2037."
 benchmark_contrast = "The Netherlands enforces a 5 ppb lead cap and eliminated nearly all buried lead service lines nationwide."
 source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"

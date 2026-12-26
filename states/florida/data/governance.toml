@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,21 +106,62 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "florida_epa_srf_base_fy26"
+name = "Florida Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "fl_dep"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 38.22
+annual_million_high = 38.22
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($13.86 M DWSRF + $24.35 M CWSRF = $38.22 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "florida_iija_gen_supp_fy26"
+name = "Florida Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "fl_dep"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 173.81
+total_million_high = 173.81
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($89.82 M DWSRF + $84.00 M CWSRF = $173.81 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "florida_iija_ec_fy26"
+name = "Florida Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "fl_dep"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 34.82
+total_million_high = 34.82
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($27.57 M DWSRF + $7.25 M CWSRF = $34.82 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "fl_local_rates_and_dwsrf"
-name = "Florida Utility Rates & FDEP DWSRF Loans (Annual State Grants Not Yet Cataloged)"
+name = "Florida Utility Rates & FDEP DWSRF Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers and repayable FDEP DWSRF/CWSRF loans carry most of Florida's $73.3B 20-year backlog ($3,125/resident — #3 largest in the U.S.), while federal BIL Emerging Contaminants funds only partially offset PFAS plant retrofits across 160 affected utilities."
+bottleneck = "Local ratepayers and repayable FDEP DWSRF/CWSRF loans carry most of Florida's $73.3B 20-year backlog ($3,125/resident â€” #3 largest in the U.S.), while federal BIL Emerging Contaminants funds only partially offset PFAS plant retrofits across 160 affected utilities."
 source = "https://floridadep.gov/wra/srf"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
 id = "fl_pfas_11m_shallow_aquifers"
-title = "11.10 million Floridians (52.1% tested — #1 in the U.S.) drink from systems above EPA's 4 ppt PFAS MCLs"
+title = "11.10 million Floridians (52.1% tested â€” #1 in the U.S.) drink from systems above EPA's 4 ppt PFAS MCLs"
 bodies = ["fl_dep", "fl_wmds", "local_utilities"]
 metrics = ["pfas", "meets_standards"]
 standards = ["pfoa", "pfos", "pfhxs", "pfna"]
@@ -139,7 +180,7 @@ metrics = ["meets_standards", "water_systems"]
 standards = ["lead", "tthm", "haa5"]
 fixes = ["gac_filtration", "corrosion_control"]
 cities = ["palm_beach_county"]
-what_drops = "Even though Florida's five largest metro systems stay largely violation-free, 164 mostly small and private community systems across Florida are flagged as EPA Serious Violators (10.3% of active CWS — top 3 worst rate in the U.S.), exposing gaps in small-system monitoring, reporting, and enforcement."
+what_drops = "Even though Florida's five largest metro systems stay largely violation-free, 164 mostly small and private community systems across Florida are flagged as EPA Serious Violators (10.3% of active CWS â€” top 3 worst rate in the U.S.), exposing gaps in small-system monitoring, reporting, and enforcement."
 state_lever = "Use FDEP receivership and FPSC regional acquisition/interconnection authority to fold chronically failing small systems into financially capable county or regional utilities."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=FL&p_systyp=CWS&p_act=Y"

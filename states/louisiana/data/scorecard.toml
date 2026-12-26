@@ -153,7 +153,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet researched for Louisiana. Check EPA ATTAINS or the state's biennial Integrated Report."
+value = 84.4
+low = 84.4
+high = 84.4
+year = 2026
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 422 impaired out of 500 assessed water assessment units (506 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -288,7 +294,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -326,7 +332,7 @@ high = 4
 year = 2026
 conf = "high"
 source = "https://ldh.la.gov/page/4815"
-note = "Four state bodies split drinking-water primacy, source-water permits, grant financing, and private-utility rate regulation: Louisiana Dept. of Health (LDH/OPH, SDWA primacy, Act 98 A–F Water Grades & DWRLF), LDEQ (CWA/NPDES & CWSRF), Office of Community Development (Water Sector Program & CWEF grants), and Louisiana Public Service Commission (private utilities only)."
+note = "Four state bodies split drinking-water primacy, source-water permits, grant financing, and private-utility rate regulation: Louisiana Dept. of Health (LDH/OPH, SDWA primacy, Act 98 Aâ€“F Water Grades & DWRLF), LDEQ (CWA/NPDES & CWSRF), Office of Community Development (Water Sector Program & CWEF grants), and Louisiana Public Service Commission (private utilities only)."
 [metric.benchmarks.israel]
 value = 1
 low = 1

@@ -114,7 +114,7 @@ high = 51854
 year = 2026
 conf = "high"
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
-note = "EPA UCMR 5 July 2026 occurrence archive (EPA Regions 01-10 + NN primacy) joined to EPA ECHO Indian Country active CWS populations: 6 of 115 tested Tribal systems (51,854 residents, 7.8% of 668,359 tested population) recorded an entry-point sample above 2024 federal PFAS MCLs — led by Mashantucket Pequot, CT (22.2k, 7.4 ppt PFOA), Pala North, CA (14.3k, 6.1 ppt PFOA), Rincon Northern, CA (7.0k, 8.9 ppt PFOS / 5.6 ppt PFOA), Pottawatomie Co. RWD #3, OK (5.8k, 4.1 ppt PFOS), and Fort Washakie / Wind River, WY (2.6k, 9.3 ppt PFOA)."
+note = "EPA UCMR 5 July 2026 occurrence archive (EPA Regions 01-10 + NN primacy) joined to EPA ECHO Indian Country active CWS populations: 6 of 115 tested Tribal systems (51,854 residents, 7.8% of 668,359 tested population) recorded an entry-point sample above 2024 federal PFAS MCLs â€” led by Mashantucket Pequot, CT (22.2k, 7.4 ppt PFOA), Pala North, CA (14.3k, 6.1 ppt PFOA), Rincon Northern, CA (7.0k, 8.9 ppt PFOS / 5.6 ppt PFOA), Pottawatomie Co. RWD #3, OK (5.8k, 4.1 ppt PFOS), and Fort Washakie / Wind River, WY (2.6k, 9.3 ppt PFOA)."
 
 [[metric]]
 id = "private_well_people"
@@ -124,7 +124,7 @@ unit = "people"
 better = "lower"
 note = "Private wells and unpiped hauled-water homes are exempt from the federal Safe Drinking Water Act."
 [metric.state]
-note = "Not broken out in USGS 2015 county water-use tables. Separately, the Indian Health Service (IHS) Sanitation Deficiency System Annual Report to Congress tracks over 100,000 American Indian and Alaska Native homes requiring safe water or sanitation facilities — including thousands of homes lacking indoor piped water altogether (notably across the Navajo Nation and rural Alaska Native Villages)."
+note = "Not broken out in USGS 2015 county water-use tables. Separately, the Indian Health Service (IHS) Sanitation Deficiency System Annual Report to Congress tracks over 100,000 American Indian and Alaska Native homes requiring safe water or sanitation facilities â€” including thousands of homes lacking indoor piped water altogether (notably across the Navajo Nation and rural Alaska Native Villages)."
 
 # ------------------------------------------------- Rivers, lakes and groundwater
 
@@ -140,7 +140,7 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "No uniform nationwide Indian Country % exists: only a subset of Tribes hold Clean Water Act Treatment-in-the-Same-Manner-as-a-State (TAS) water-quality standards and report to EPA ATTAINS."
+note = "No uniform nationwide Indian Country % exists because only a small subset of the 574 Tribes hold Clean Water Act TAS assessment reporting in EPA ATTAINS (among those reporting in EPA ATTAINS MapServer Table 4, 135 of 229 assessed Tribal water units — 59.0% — are impaired)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -148,7 +148,7 @@ theme = "Rivers, lakes and groundwater"
 name = "Supply that does not depend on the weather"
 unit = "%"
 better = "higher"
-note = "Desalination and reclaimed water as a share of supply — directly relevant for arid Southwest Tribes facing Colorado River and aquifer depletion."
+note = "Desalination and reclaimed water as a share of supply â€” directly relevant for arid Southwest Tribes facing Colorado River and aquifer depletion."
 [metric.state]
 note = "Not measured uniformly across all 574 federally recognized Tribes."
 [metric.benchmarks.israel]
@@ -269,7 +269,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -307,7 +307,7 @@ high = 5
 year = 2026
 conf = "high"
 source = "https://www.epa.gov/tribal/drinking-water-grants-tribes"
-note = "Five separate federal/Tribal agency layers split Indian Country water: U.S. EPA Regions 1-10 (direct SDWA primacy over 599 Tribal CWS + Tribal DWSRF set-asides), Navajo Nation EPA (sole Tribe with SDWA primacy, 149 CWS), Indian Health Service (IHS Sanitation Facilities Construction & SDS), Bureau of Indian Affairs / Education (water rights, trust land & BIE school systems), and USDA Rural Development / Bureau of Reclamation — alongside 574 Tribal governments."
+note = "Five separate federal/Tribal agency layers split Indian Country water: U.S. EPA Regions 1-10 (direct SDWA primacy over 599 Tribal CWS + Tribal DWSRF set-asides), Navajo Nation EPA (sole Tribe with SDWA primacy, 149 CWS), Indian Health Service (IHS Sanitation Facilities Construction & SDS), Bureau of Indian Affairs / Education (water rights, trust land & BIE school systems), and USDA Rural Development / Bureau of Reclamation â€” alongside 574 Tribal governments."
 [metric.benchmarks.israel]
 value = 1
 low = 1

@@ -5,7 +5,7 @@
 [[body]]
 id = "mo_dnr"
 jurisdiction = "missouri"
-name = "Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch)"
+name = "Missouri Department of Natural Resources (MoDNR â€” Public Drinking Water Branch)"
 role = "regulator"
 owns = "Holds SDWA primacy over 3,035 active public water systems (1,693 community systems), enforces Lead Service Line Inventories, tracks public PFAS sampling, and administers DWSRF and CWSRF infrastructure financing."
 cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 821,343 Missourians and does not set municipal or investor-owned utility rates."
@@ -16,7 +16,7 @@ id = "mo_psc"
 jurisdiction = "missouri"
 name = "Missouri Public Service Commission (MoPSC)"
 role = "regulator"
-owns = "Regulates rates, service territories, and lead/infrastructure surcharges for investor-owned utilities—led by Missouri American Water serving 1.11M St. Louis/St. Charles County residents plus St. Joseph and Joplin."
+owns = "Regulates rates, service territories, and lead/infrastructure surcharges for investor-owned utilitiesâ€”led by Missouri American Water serving 1.11M St. Louis/St. Charles County residents plus St. Joseph and Joplin."
 cannot_do = "Does not regulate municipal utilities or public water supply districts (Kansas City, St. Louis City, Springfield, Columbia)."
 source = "https://psc.mo.gov/Water/"
 
@@ -63,7 +63,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -97,8 +97,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "missouri_epa_srf_base_fy26"
+name = "Missouri Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "mo_dnr"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 26.26
+annual_million_high = 26.26
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($6.26 M DWSRF + $20.00 M CWSRF = $26.26 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "missouri_iija_gen_supp_fy26"
+name = "Missouri Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "mo_dnr"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 109.50
+total_million_high = 109.50
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($40.52 M DWSRF + $68.98 M CWSRF = $109.50 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "missouri_iija_ec_fy26"
+name = "Missouri Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "mo_dnr"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 18.39
+total_million_high = 18.39
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($12.44 M DWSRF + $5.95 M CWSRF = $18.39 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "mo_local_rates_and_srf"
-name = "Missouri Utility Rates, MoPSC Tariffs & MoDNR DWSRF/CWSRF Loans (Annual State Grants Not Yet Cataloged)"
+name = "Missouri Utility Rates, MoPSC Tariffs & MoDNR DWSRF/CWSRF Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -143,7 +184,7 @@ metrics = ["pfas"]
 standards = ["pfoa", "pfos", "pfhxs"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["springfield_mo"]
-what_drops = "While Missouri and Mississippi river plants test non-detect in Kansas City and St. Louis, Springfield (City Utilities) hit 4.3 ppt PFOS in UCMR 5—part of 9 Missouri utilities serving 305k residents over EPA's 4 ppt limits."
+what_drops = "While Missouri and Mississippi river plants test non-detect in Kansas City and St. Louis, Springfield (City Utilities) hit 4.3 ppt PFOS in UCMR 5â€”part of 9 Missouri utilities serving 305k residents over EPA's 4 ppt limits."
 state_lever = "Expand MoDNR public PFAS source-tracking in vulnerable Ozarks karst watersheds and prioritize BIL Emerging Contaminants grants for early GAC/IX upgrades."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public drinking-water systems."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real West Virginia capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real West Virginia projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real West Virginia projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,6 +21,15 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5), Sodium | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
 
+## Real West Virginia project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Charleston's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Parkersburg | Parkersburg Utility Board — PFAS Granular Activated Carbon (GAC) Plant | $16.8M–$21M | $490–613/person | 2028 | design | WVDEP DWSRF priority list & Emerging Contaminants grants |
+| Charleston (Kanawha Valley) | WV American Water — Kanawha Valley System-Wide PFAS & Source Upgrades | $221M–$260M | $1,056–1,242/person | 2029 | planned | Investor-owned utility rate base & PSC-approved capital surcharges |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
@@ -28,7 +37,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Charleston (Kanawha Valley) (209,283 people)
 
 - **Open health/legal gaps (2):** Gross Alpha Particle Activity, Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** WV American Water — Kanawha Valley System-Wide PFAS & Source Upgrades ($221M–$260M, 2029)
+- **Closed by those projects:** none
+- **Still open after those projects:** Gross Alpha Particle Activity, Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Radium removal (HMO media or cation softening); Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -49,7 +60,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Parkersburg (34,251 people)
 
 - **Open health/legal gaps (1):** PFOA (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Parkersburg Utility Board — PFAS Granular Activated Carbon (GAC) Plant ($16.8M–$21M, 2028)
+- **Closed by those projects:** PFOA (PFAS)
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -99,3 +112,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Parkersburg Utility Board — PFAS Granular Activated Carbon (GAC) Plant** (`parkersburg_pfas_gac`)
+  - Installs post-filter GAC contactors, pump station, and chemical feed building to remove Ohio River Valley PFAS downstream of Parkersburg's existing sand filters.
+  - Funding: WVDEP DWSRF priority list & Emerging Contaminants grants. [source](https://dep.wv.gov/WWE/Programs/SRF/Pages/default.aspx)
+
+**WV American Water — Kanawha Valley System-Wide PFAS & Source Upgrades** (`wvaw_kanawha_source_pfas`)
+  - Preliminary engineering estimates for system-wide treatment and alternative-supply upgrades across the Charleston / Kanawha Valley network.
+  - Funding: Investor-owned utility rate base & PSC-approved capital surcharges. [source](https://www.amwater.com/wvaw/)

@@ -42,7 +42,7 @@ high = 100.0
 year = 2026
 conf = "high"
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=HI&p_systyp=CWS&p_act=Y"
-note = "EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 0 of 118 active CWS recorded a health-based MCL, MRDL, or Treatment Technique violation and 0 EPA Serious Violators — though EPA's 3-year window falls after the Nov 2021 Red Hill Navy jet-fuel crisis that contaminated Joint Base Pearl Harbor-Hickam and forced Honolulu BWS to shut down its Halawa Shaft."
+note = "EPA ECHO/SDWIS active Community Water Systems (3-year health-based SDWA compliance window): 0 of 118 active CWS recorded a health-based MCL, MRDL, or Treatment Technique violation and 0 EPA Serious Violators â€” though EPA's 3-year window falls after the Nov 2021 Red Hill Navy jet-fuel crisis that contaminated Joint Base Pearl Harbor-Hickam and forced Honolulu BWS to shut down its Halawa Shaft."
 [metric.benchmarks.israel]
 value = 99.5
 low = 99.5
@@ -114,7 +114,7 @@ high = 0
 year = 2026
 conf = "high"
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
-note = "EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 0 of 45 tested Hawaii utilities (1,455,539 residents tested) recorded an entry-point sample above 2024 federal PFAS MCLs (Honolulu BWS recorded 3.0 ppt PFHxS — below EPA's 10 ppt MCL, though above Denmark's 2 ppt sum-of-4-PFAS cap)."
+note = "EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 0 of 45 tested Hawaii utilities (1,455,539 residents tested) recorded an entry-point sample above 2024 federal PFAS MCLs (Honolulu BWS recorded 3.0 ppt PFHxS â€” below EPA's 10 ppt MCL, though above Denmark's 2 ppt sum-of-4-PFAS cap)."
 
 [[metric]]
 id = "private_well_people"
@@ -130,7 +130,7 @@ high = 56296
 year = 2015
 conf = "high"
 source = "https://doi.org/10.5066/F7TB15V5"
-note = "USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv, sum of county domestic self-supplied population DO-SSPop: 56,296 residents, 3.9% of population — primarily Big Island and Maui rainwater catchment and private wells exempt from SDWA testing)."
+note = "USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv, sum of county domestic self-supplied population DO-SSPop: 56,296 residents, 3.9% of population â€” primarily Big Island and Maui rainwater catchment and private wells exempt from SDWA testing)."
 
 # ------------------------------------------------- Rivers, lakes and groundwater
 
@@ -146,7 +146,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet researched for Hawaii. Check EPA ATTAINS or Hawaii DOH Clean Water Branch biennial Integrated Report."
+value = 82.5
+low = 82.5
+high = 82.5
+year = 2026
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 348 impaired out of 422 assessed water assessment units (631 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -266,7 +272,7 @@ high = 545
 year = 2015
 conf = "medium"
 source = "https://doi.org/10.5066/F7TB15V5"
-note = "USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 144.0 gallons/person/day (545 L/day — 3.9x Singapore's 141 L/day island benchmark, amplified by year-round landscaping and tourism demand counted in residential public supply). Marked medium confidence because 2015 is the latest uniform national USGS series."
+note = "USGS 2015 County-Level Water Use dataset (usco2015v2.0.csv): public-supply domestic deliveries average 144.0 gallons/person/day (545 L/day â€” 3.9x Singapore's 141 L/day island benchmark, amplified by year-round landscaping and tourism demand counted in residential public supply). Marked medium confidence because 2015 is the latest uniform national USGS series."
 [metric.benchmarks.singapore]
 value = 141
 low = 141
@@ -281,7 +287,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -319,7 +325,7 @@ high = 3
 year = 2026
 conf = "high"
 source = "https://health.hawaii.gov/sdwb/"
-note = "Three state bodies split Hawaii water: Hawaii DOH (Safe Drinking Water & Wastewater Branches — SDWA primacy, SRF & cesspool conversion), DLNR Commission on Water Resource Management (CWRM — island aquifer sustainable yields & stream allocation), and Hawaii PUC (private water utilities) — alongside four county water boards/departments (Honolulu BWS, Maui DWS, Hawaii County DWS, Kauai DOW) and military utilities."
+note = "Three state bodies split Hawaii water: Hawaii DOH (Safe Drinking Water & Wastewater Branches â€” SDWA primacy, SRF & cesspool conversion), DLNR Commission on Water Resource Management (CWRM â€” island aquifer sustainable yields & stream allocation), and Hawaii PUC (private water utilities) â€” alongside four county water boards/departments (Honolulu BWS, Maui DWS, Hawaii County DWS, Kauai DOW) and military utilities."
 [metric.benchmarks.israel]
 value = 1
 low = 1
@@ -399,4 +405,4 @@ high = 5.6
 year = 2022
 conf = "high"
 source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"
-note = "Sum of EPA 7th DWINSA drinking-water need ($2,313 M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($3,336 M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf) — $3,943/resident driven by Oahu sewer consent-decree upgrades, island supply redundancy after Red Hill, and Act 125 cesspool conversion."
+note = "Sum of EPA 7th DWINSA drinking-water need ($2,313 M, Jan 2021 dollars) and EPA 2022 CWNS Report to Congress Table 2 clean-water need ($3,336 M, Jan 2022 dollars; https://www.epa.gov/system/files/documents/2024-05/2022-cwns-report-to-congress.pdf) â€” $3,943/resident driven by Oahu sewer consent-decree upgrades, island supply redundancy after Red Hill, and Act 125 cesspool conversion."

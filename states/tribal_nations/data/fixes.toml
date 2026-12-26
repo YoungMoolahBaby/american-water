@@ -129,3 +129,31 @@ years_low = 0.0
 years_high = 0.1
 tradeoffs = "Affordable interim tap protection for lead, PFOA, and TTHMs, but does NOT remove arsenic or nitrate (requiring RO or anion exchange)."
 source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+
+# --------------------------------------------------------- Tribal project anchors
+
+[[project]]
+id = "navajo_gallup_water_supply"
+city = "navajo_shiprock"
+name = "Navajo-Gallup Water Supply Project (Bureau of Reclamation / NTUA)"
+fixes = ["source_protection", "centralized_ro"]
+cost_million_low = 1350.0
+cost_million_high = 1900.0
+target_year = 2029
+status = "under_construction"
+funding = "Congressional San Juan River Basin Water Rights Settlement (P.L. 111-11) & IIJA"
+source = "https://www.usbr.gov/uc/progact/navajo-gallup/"
+note = "300-mile regional surface-water pipeline delivering San Juan River water to ~250,000 future residents across 43 Navajo chapters, Jicarilla Apache Nation, and Gallup, NM."
+
+[[project]]
+id = "hopi_arsenic_mitigation_project"
+city = "hopi_polacca"
+name = "Hopi Arsenic Mitigation Project (HAMP — EPA / IHS / BIA)"
+fixes = ["anion_ion_exchange", "iron_manganese_biofiltration"]
+cost_million_low = 25.0
+cost_million_high = 25.0
+target_year = 2027
+status = "under_construction"
+funding = "Federal EPA DWIG-TSA, IHS Sanitation Facilities Construction & BIA grants"
+source = "https://www.epa.gov/tribal/drinking-water-grants-tribes"
+note = "Multi-phase new wells, pipelines, and treatment infrastructure to end chronic >10 ppb arsenic MCL exceedances across Hopi villages including Polacca."

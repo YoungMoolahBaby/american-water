@@ -5,7 +5,7 @@
 [[body]]
 id = "il_epa"
 jurisdiction = "illinois"
-name = "Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water)"
+name = "Illinois Environmental Protection Agency (Illinois EPA â€” Bureau of Water)"
 role = "regulator"
 owns = "Holds SDWA primacy over 4,733 active public water systems (1,784 community systems), enforces the 2021 Lead Service Line Replacement and Notification Act (P.A. 102-0613 banning partial replacements), and administers DWSRF and CWSRF financing."
 cannot_do = "Cannot enforce SDWA limits on 1.15 million Illinoisans on private domestic wells and cannot independently finance Chicago's ~400,000-pipe replacement cost without billions in federal/state capital."
@@ -32,9 +32,9 @@ source = "https://dph.illinois.gov/topics-services/environmental-health-protecti
 [[body]]
 id = "il_dnr"
 jurisdiction = "illinois"
-name = "Illinois Department of Natural Resources (IDNR — Office of Water Resources)"
+name = "Illinois Department of Natural Resources (IDNR â€” Office of Water Resources)"
 role = "regulator"
-owns = "Allocates Illinois's U.S. Supreme Court-capped Lake Michigan diversion share—critical as overdrafted sandstone-aquifer suburbs like Joliet switch to Lake Michigan water."
+owns = "Allocates Illinois's U.S. Supreme Court-capped Lake Michigan diversion shareâ€”critical as overdrafted sandstone-aquifer suburbs like Joliet switch to Lake Michigan water."
 cannot_do = "Does not regulate drinking-water treatment compliance or local utility tariffs."
 source = "https://dnr.illinois.gov/waterresources.html"
 
@@ -81,7 +81,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -115,8 +115,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "illinois_epa_srf_base_fy26"
+name = "Illinois Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "il_epa"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 44.29
+annual_million_high = 44.29
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($11.66 M DWSRF + $32.63 M CWSRF = $44.29 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "illinois_iija_gen_supp_fy26"
+name = "Illinois Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "il_epa"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 188.07
+total_million_high = 188.07
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($75.53 M DWSRF + $112.54 M CWSRF = $188.07 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "illinois_iija_ec_fy26"
+name = "Illinois Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "il_epa"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 32.90
+total_million_high = 32.90
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($23.19 M DWSRF + $9.71 M CWSRF = $32.90 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "il_local_rates_srf_and_wifia"
-name = "Illinois Utility Rates, IEPA DWSRF/CWSRF & WIFIA Loans (Full Annual State Grants Not Yet Cataloged)"
+name = "Illinois Utility Rates, IEPA DWSRF/CWSRF & WIFIA Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -129,7 +170,7 @@ source = "https://epa.illinois.gov/topics/grants-loans/state-revolving-fund.html
 
 [[seam]]
 id = "il_632k_lead_pipes_all_five_metros_fail_dutch_cap"
-title = "631,642 buried lead/GRR pipes (#1 in U.S.) — all 5 major IL metros fail the Dutch 5 ppb lead cap"
+title = "631,642 buried lead/GRR pipes (#1 in U.S.) â€” all 5 major IL metros fail the Dutch 5 ppb lead cap"
 bodies = ["il_epa", "il_dph", "il_cc", "local_utilities"]
 metrics = ["lead_lines", "funding_need"]
 standards = ["lead"]

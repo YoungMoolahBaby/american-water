@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real District of Columbia capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real District of Columbia projects anchored, 3 cities analyzed.**
+**10 fixes cataloged, 1 real District of Columbia projects anchored, 3 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,6 +21,14 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use protection for lead and TTHMs, though shifting upkeep onto households. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for homes with remaining lead service lines or elevated TTHMs when cartridges are replaced on schedule. |
 
+## Real District of Columbia project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Washington, D.C.'s regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Washington, D.C. (DC Water) | DC Water — Lead Free DC Program (42,000+ lead, galvanized & brass lines) | $1,500M–$1,800M | $2,372–2,847/person | 2037 | under_construction | DC Water revenue bonds, federal IIJA LSLR grants & DOEE DWSRF |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
@@ -35,7 +43,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Washington, D.C. (DC Water) (632,323 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** DC Water — Lead Free DC Program (42,000+ lead, galvanized & brass lines) ($1,500M–$1,800M, 2037)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement (Lead Free DC); Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -87,3 +97,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for homes with remaining lead service lines or elevated TTHMs when cartridges are replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**DC Water — Lead Free DC Program (42,000+ lead, galvanized & brass lines)** (`dc_lead_free_dc`)
+  - Initial 2023 estimate of $1.5B rose to $1.8B after adding ~9,000 brass lines and updated urban excavation/restoration bid costs.
+  - Funding: DC Water revenue bonds, federal IIJA LSLR grants & DOEE DWSRF. [source](https://www.dcwater.com/lead)

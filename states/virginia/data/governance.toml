@@ -5,7 +5,7 @@
 [[body]]
 id = "vdh_odw"
 jurisdiction = "virginia"
-name = "Virginia Department of Health (VDH — Office of Drinking Water)"
+name = "Virginia Department of Health (VDH â€” Office of Drinking Water)"
 role = "regulator"
 owns = "Holds Safe Drinking Water Act primacy over 2,809 active public water systems (1,056 community systems), administers Virginia's Drinking Water State Revolving Fund (DWSRF), and refers PFAS MCL exceedances to VDEQ for upstream source tracing."
 cannot_do = "Cannot enforce SDWA tap-water standards on private domestic wells serving 1.56 million Virginians and does not regulate industrial wastewater discharges."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,14 +106,55 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "virginia_epa_srf_base_fy26"
+name = "Virginia Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "vdh_odw"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 20.19
+annual_million_high = 20.19
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($5.43 M DWSRF + $14.77 M CWSRF = $20.19 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "virginia_iija_gen_supp_fy26"
+name = "Virginia Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "vdh_odw"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 86.07
+total_million_high = 86.07
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($35.15 M DWSRF + $50.92 M CWSRF = $86.07 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "virginia_iija_ec_fy26"
+name = "Virginia Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "vdh_odw"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 15.18
+total_million_high = 15.18
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($10.79 M DWSRF + $4.40 M CWSRF = $15.18 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "va_local_rates_and_srf"
-name = "Virginia Local Water Rates & VDH/VRA SRF Loans (Annual State Grants Not Yet Cataloged)"
+name = "Virginia Local Water Rates & VDH/VRA SRF Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Local ratepayers and VRA-administered SRF debt carry most of Virginia's $55.2B 20-year backlog ($6,216/resident — #7 highest per capita in the U.S.), dominated by $45.8B in clean-water/Chesapeake Bay upgrades plus $9.4B in drinking-water/PFAS plant retrofits."
+bottleneck = "Local ratepayers and VRA-administered SRF debt carry most of Virginia's $55.2B 20-year backlog ($6,216/resident â€” #7 highest per capita in the U.S.), dominated by $45.8B in clean-water/Chesapeake Bay upgrades plus $9.4B in drinking-water/PFAS plant retrofits."
 source = "https://www.vdh.virginia.gov/drinking-water/fcap/"
 
 # ------------------------------------------------------------- Structural seams
@@ -133,7 +174,7 @@ source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-
 
 [[seam]]
 id = "va_55b_backlog_and_plant_resilience"
-title = "$55.2B 20-year backlog ($6,216/resident — #7 in U.S.) pairs Chesapeake Bay CSO costs with aging drinking-water plants"
+title = "$55.2B 20-year backlog ($6,216/resident â€” #7 in U.S.) pairs Chesapeake Bay CSO costs with aging drinking-water plants"
 bodies = ["vdh_odw", "virginia_deq", "virginia_vra", "local_utilities"]
 metrics = ["funding_need", "water_systems"]
 standards = ["tthm", "haa5", "pfoa", "pfos"]
@@ -152,7 +193,7 @@ metrics = ["private_well_people"]
 standards = ["nitrate", "arsenic", "pfoa", "pfos"]
 fixes = ["pou_reverse_osmosis", "source_protection"]
 cities = ["roanoke_wvwa", "richmond"]
-what_drops = "More than one in six Virginians drinks from an unregulated private well across the Piedmont, Shenandoah Valley, and Coastal Plain — exposed to agricultural nitrate, karst bacteria, and localized industrial/military PFAS plumes with zero mandatory recurring testing."
+what_drops = "More than one in six Virginians drinks from an unregulated private well across the Piedmont, Shenandoah Valley, and Coastal Plain â€” exposed to agricultural nitrate, karst bacteria, and localized industrial/military PFAS plumes with zero mandatory recurring testing."
 state_lever = "Require certified water-quality testing at rural property transfer and expand VDH private-well testing and point-of-use RO assistance near VDEQ-mapped PFAS and karst nitrate hotspots."
 benchmark_contrast = "Singapore and the Netherlands connect >99.9% of households to continuously audited public networks."
 source = "https://doi.org/10.5066/F7TB15V5"

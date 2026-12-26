@@ -99,7 +99,7 @@ high = 3048
 year = 2025
 conf = "high"
 source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
-note = "EPA September 2025 Updated 7th DWINSA Service Line Projections: 0 projected lead + 3,048 galvanized requiring replacement (GRR) out of 2,586,124 projected service lines — confirming Arizona's post-lead growth era keeps lead-pipe exposure far below older Midwest states."
+note = "EPA September 2025 Updated 7th DWINSA Service Line Projections: 0 projected lead + 3,048 galvanized requiring replacement (GRR) out of 2,586,124 projected service lines â€” confirming Arizona's post-lead growth era keeps lead-pipe exposure far below older Midwest states."
 
 [[metric]]
 id = "pfas"
@@ -151,8 +151,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet extracted from ADEQ's biennial Clean Water Act Integrated Report."
-source = "https://www.azdeq.gov/water-quality"
+value = 51.3
+low = 51.3
+high = 51.3
+year = 2026
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 143 impaired out of 279 assessed water assessment units (349 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -160,7 +165,7 @@ theme = "Rivers, lakes and groundwater"
 name = "Supply that does not depend on the weather"
 unit = "%"
 better = "higher"
-note = "Unlike water-rich northern states, arid Arizona depends heavily on the over-allocated Colorado River (~36%–40% of total supply) and groundwater, making potable reuse, recharge, and brackish desalination directly relevant."
+note = "Unlike water-rich northern states, arid Arizona depends heavily on the over-allocated Colorado River (~36%â€“40% of total supply) and groundwater, making potable reuse, recharge, and brackish desalination directly relevant."
 [metric.state]
 note = "No single official statewide percentage combining potable reuse and desalination is published yet; ADWR/GPEC report reclaimed water supplies roughly 5% of Arizona's overall water portfolio (~12% in Greater Phoenix)."
 source = "https://www.azwater.gov/"
@@ -267,7 +272,7 @@ theme = "Using it well"
 name = "Water used at home, per person per day"
 unit = "L"
 better = "lower"
-note = "Outdoor turf and pools drive huge spreads across Arizona cities: Tucson has cut residential use to ~76–80 GPCD (~288–303 L/day) through desert xeriscaping, while older Phoenix suburbs still run 140–190+ GPCD."
+note = "Outdoor turf and pools drive huge spreads across Arizona cities: Tucson has cut residential use to ~76â€“80 GPCD (~288â€“303 L/day) through desert xeriscaping, while older Phoenix suburbs still run 140â€“190+ GPCD."
 [metric.target]
 value = 141
 from = "singapore"
@@ -294,7 +299,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117

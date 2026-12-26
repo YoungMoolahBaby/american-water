@@ -5,7 +5,7 @@
 [[body]]
 id = "tn_tdec"
 jurisdiction = "tennessee"
-name = "Tennessee Department of Environment and Conservation (TDEC — Division of Water Resources)"
+name = "Tennessee Department of Environment and Conservation (TDEC â€” Division of Water Resources)"
 role = "regulator"
 owns = "Holds SDWA primacy over 1,999 active public water systems (454 community systems), administers Tennessee's DWSRF and CWSRF loan/grant programs, oversees lead service line inventories, and tracks statewide PFAS occurrence."
 cannot_do = "Cannot mandate testing on 594,482 Tennesseans using private domestic wells and does not set utility rates."
@@ -14,7 +14,7 @@ source = "https://www.tn.gov/environment/program-areas/wr-water-resources/water-
 [[body]]
 id = "tn_tbur"
 jurisdiction = "tennessee"
-name = "Tennessee Board of Utility Regulation (TBUR — Comptroller of the Treasury)"
+name = "Tennessee Board of Utility Regulation (TBUR â€” Comptroller of the Treasury)"
 role = "regulator"
 owns = "Monitors financial solvency, water-loss audits, and forced/voluntary mergers for distressed municipal water systems and Tennessee utility districts."
 cannot_do = "Does not hold SDWA health enforcement primacy (TDEC does) or directly operate treatment plants."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,8 +106,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "tennessee_epa_srf_base_fy26"
+name = "Tennessee Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "tn_tdec"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 16.95
+annual_million_high = 16.95
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($6.47 M DWSRF + $10.48 M CWSRF = $16.95 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "tennessee_iija_gen_supp_fy26"
+name = "Tennessee Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "tn_tdec"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 78.04
+total_million_high = 78.04
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($41.90 M DWSRF + $36.15 M CWSRF = $78.04 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "tennessee_iija_ec_fy26"
+name = "Tennessee Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "tn_tdec"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 15.98
+total_million_high = 15.98
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($12.86 M DWSRF + $3.12 M CWSRF = $15.98 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "tn_local_rates_and_tdec_srf"
-name = "Tennessee Utility Rates & TDEC DWSRF/CWSRF Loans (Full Annual Grants Not Yet Cataloged)"
+name = "Tennessee Utility Rates & TDEC DWSRF/CWSRF Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -126,7 +167,7 @@ metrics = ["pfas"]
 standards = ["pfoa", "pfos", "pfhxs"]
 fixes = ["gac_filtration", "anion_ion_exchange", "source_protection"]
 cities = ["jackson_tn", "chattanooga", "knoxville"]
-what_drops = "EPA UCMR 5 detected 37 of 277 tested Tennessee systems (1,016,845 residents) over 2024 EPA PFAS MCLs — led by Jackson (20.0 ppt PFOS / 16.3 ppt PFHxS), Fort Campbell (33.6 ppt PFHxS / 27.3 ppt PFOS), Savannah Valley UD (35.0 ppt PFOA), Murfreesboro (6.0 ppt PFOA), and Kingsport (5.9 ppt PFOS)."
+what_drops = "EPA UCMR 5 detected 37 of 277 tested Tennessee systems (1,016,845 residents) over 2024 EPA PFAS MCLs â€” led by Jackson (20.0 ppt PFOS / 16.3 ppt PFHxS), Fort Campbell (33.6 ppt PFHxS / 27.3 ppt PFOS), Savannah Valley UD (35.0 ppt PFOA), Murfreesboro (6.0 ppt PFOA), and Kingsport (5.9 ppt PFOS)."
 state_lever = "Target TDEC BIL Emerging Contaminants principal-forgiveness grants to the 37 affected utilities and enforce upstream industrial/AFFF source controls along the Tennessee, Duck, and Stones Rivers."
 benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal limit across public groundwater systems."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

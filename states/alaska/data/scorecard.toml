@@ -94,7 +94,7 @@ high = 4
 year = 2025
 conf = "high"
 source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
-note = "EPA September 2025 Updated 7th DWINSA Service Line Projections: 0 projected lead + 4 galvanized requiring replacement (GRR) out of 125,838 total projected service lines — the lowest buried lead-line count in the United States."
+note = "EPA September 2025 Updated 7th DWINSA Service Line Projections: 0 projected lead + 4 galvanized requiring replacement (GRR) out of 125,838 total projected service lines â€” the lowest buried lead-line count in the United States."
 
 [[metric]]
 id = "pfas"
@@ -114,7 +114,7 @@ high = 331575
 year = 2026
 conf = "high"
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
-note = "EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 4 of 30 tested utilities (331,575 residents, 58.3% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs — Anchorage (221k), Fairbanks/Golden Heart (78k), College Utilities (27k), and Utqiagvik/Barrow (4.9k). Single-sample peaks can exceed running-annual-average compliance totals."
+note = "EPA UCMR 5 July 2026 occurrence archive joined to EPA ECHO active CWS populations: 4 of 30 tested utilities (331,575 residents, 58.3% of tested population) recorded at least one entry-point sample above 2024 federal PFAS MCLs â€” Anchorage (221k), Fairbanks/Golden Heart (78k), College Utilities (27k), and Utqiagvik/Barrow (4.9k). Single-sample peaks can exceed running-annual-average compliance totals."
 
 [[metric]]
 id = "private_well_people"
@@ -146,7 +146,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet researched for Alaska. Check EPA ATTAINS or Alaska DEC's biennial Integrated Water Quality Monitoring and Assessment Report."
+value = 37.4
+low = 37.4
+high = 37.4
+year = 2026
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 67 impaired out of 179 assessed water assessment units (626 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -281,7 +287,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -319,7 +325,7 @@ high = 3
 year = 2026
 conf = "high"
 source = "https://dec.alaska.gov/eh/dw/"
-note = "Three state bodies split Alaska water: Alaska DEC (SDWA primacy, Village Safe Water & DWSRF/CWSRF), Alaska DNR Water Resources Section (water rights & well logs), and Regulatory Commission of Alaska (RCA — water/wastewater utility rate regulation) — alongside federal Indian Health Service/ANTHC rural village sanitation programs and 408 active community water systems."
+note = "Three state bodies split Alaska water: Alaska DEC (SDWA primacy, Village Safe Water & DWSRF/CWSRF), Alaska DNR Water Resources Section (water rights & well logs), and Regulatory Commission of Alaska (RCA â€” water/wastewater utility rate regulation) â€” alongside federal Indian Health Service/ANTHC rural village sanitation programs and 408 active community water systems."
 [metric.benchmarks.israel]
 value = 1
 low = 1

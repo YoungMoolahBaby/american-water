@@ -7,7 +7,7 @@ id = "tx_tceq"
 jurisdiction = "texas"
 name = "Texas Commission on Environmental Quality (TCEQ)"
 role = "regulator"
-owns = "Holds SDWA primacy over 7,190 active public water systems (4,631 community systems — #1 in U.S.), allocates surface-water rights, enforces drinking-water MCLs/boil-water notices, and tracks PFAS and arsenic compliance."
+owns = "Holds SDWA primacy over 7,190 active public water systems (4,631 community systems â€” #1 in U.S.), allocates surface-water rights, enforces drinking-water MCLs/boil-water notices, and tracks PFAS and arsenic compliance."
 cannot_do = "Cannot enforce SDWA limits on 1.32 million Texans on private domestic wells and does not control local groundwater pumping under Texas rule-of-capture law."
 source = "https://www.tceq.texas.gov/drinkingwater"
 
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,8 +106,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "texas_epa_srf_base_fy26"
+name = "Texas Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "tx_tceq"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 63.61
+annual_million_high = 63.61
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($30.63 M DWSRF + $32.98 M CWSRF = $63.61 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "texas_iija_gen_supp_fy26"
+name = "Texas Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "tx_tceq"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 312.16
+total_million_high = 312.16
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($198.43 M DWSRF + $113.73 M CWSRF = $312.16 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "texas_iija_ec_fy26"
+name = "Texas Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "tx_tceq"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 70.73
+total_million_high = 70.73
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($60.91 M DWSRF + $9.82 M CWSRF = $70.73 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "tx_local_rates_twdb_srf_prop4"
-name = "Texas Utility Rates, TWDB SRF & Voter-Approved Prop 4 Texas Water Fund (Full Annual Grants Not Yet Cataloged)"
+name = "Texas Utility Rates, TWDB SRF & Voter-Approved Prop 4 Texas Water Fund"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -139,7 +180,7 @@ metrics = ["water_systems", "meets_standards", "funding_need"]
 standards = ["arsenic", "radium", "tthm", "haa5"]
 fixes = ["centralized_ro", "anion_ion_exchange", "radium_softening_hmo"]
 cities = ["houston", "austin", "fort_worth"]
-what_drops = "Texas leads the nation in both separate community water systems (4,631) and EPA Serious Violators (282), with 315 CWS (416k residents) failing health standards—heavily driven by rural arsenic, radium, and DBP violations plus extreme-weather plant outages (Houston May 2025 turbidity vio, Austin Feb 2022, Fort Worth Mar 2021)."
+what_drops = "Texas leads the nation in both separate community water systems (4,631) and EPA Serious Violators (282), with 315 CWS (416k residents) failing health standardsâ€”heavily driven by rural arsenic, radium, and DBP violations plus extreme-weather plant outages (Houston May 2025 turbidity vio, Austin Feb 2022, Fort Worth Mar 2021)."
 state_lever = "Tie Prop 4 Texas Water Fund grants to permanent consolidation of chronically failing small MUDs/WSCs and winterization/backup-power resilience standards."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% compliance."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=TX&p_systyp=CWS&p_act=Y"

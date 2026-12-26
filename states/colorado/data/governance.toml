@@ -5,7 +5,7 @@
 [[body]]
 id = "cdphe_wqcd"
 jurisdiction = "colorado"
-name = "Colorado Department of Public Health and Environment (CDPHE — Water Quality Control Division)"
+name = "Colorado Department of Public Health and Environment (CDPHE â€” Water Quality Control Division)"
 role = "regulator"
 owns = "Holds Safe Drinking Water Act primacy over 2,276 active public water systems (1,060 community systems), enforces drinking-water MCLs and PFAS monitoring rules, and oversees Denver Water's EPA lead variance."
 cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 286k rural/mountain residents and does not allocate prior-appropriation river water rights."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,8 +106,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "colorado_epa_srf_base_fy26"
+name = "Colorado Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "cdphe_wqcd"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 12.50
+annual_million_high = 12.50
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($6.73 M DWSRF + $5.77 M CWSRF = $12.50 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "colorado_iija_gen_supp_fy26"
+name = "Colorado Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "cdphe_wqcd"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 63.50
+total_million_high = 63.50
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($43.60 M DWSRF + $19.90 M CWSRF = $63.50 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "colorado_iija_ec_fy26"
+name = "Colorado Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "cdphe_wqcd"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 15.10
+total_million_high = 15.10
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($13.38 M DWSRF + $1.72 M CWSRF = $15.10 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "co_local_rates_and_cwrpda"
-name = "Colorado Local Water Rates & CWRPDA DWRF Loans (Annual State Grants Not Yet Cataloged)"
+name = "Colorado Local Water Rates & CWRPDA DWRF Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -126,7 +167,7 @@ metrics = ["home_use", "wastewater_reuse"]
 standards = ["pfoa", "pfos"]
 fixes = ["centralized_ro", "source_protection"]
 cities = ["denver", "aurora", "colorado_springs", "westminster"]
-what_drops = "Colorado public-supply domestic deliveries average 466 L/person/day (123.1 GPCD — top-10 highest in the U.S.) even as Front Range cities depend heavily on over-allocated Colorado River trans-basin diversions and declining snowpack."
+what_drops = "Colorado public-supply domestic deliveries average 466 L/person/day (123.1 GPCD â€” top-10 highest in the U.S.) even as Front Range cities depend heavily on over-allocated Colorado River trans-basin diversions and declining snowpack."
 state_lever = "Scale CWCB turf-removal mandates, universal tiered outdoor-irrigation pricing, and direct/indirect potable reuse (expanding Aurora's Prairie Waters model with advanced GAC/RO PFAS polishing)."
 benchmark_contrast = "Singapore holds home water use to 141 L/day with 40% NEWater capacity; Israel holds home use to 152 L/day with 87% wastewater reuse."
 source = "https://doi.org/10.5066/F7TB15V5"

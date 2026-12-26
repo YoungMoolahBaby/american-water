@@ -5,7 +5,7 @@
 [[body]]
 id = "tribal_epa_regions"
 jurisdiction = "tribal_nations"
-name = "U.S. EPA Regions 1–10 (Direct Tribal SDWA Primacy & Drinking Water Grants)"
+name = "U.S. EPA Regions 1â€“10 (Direct Tribal SDWA Primacy & Drinking Water Grants)"
 role = "regulator"
 owns = "Directly enforces the Safe Drinking Water Act over 599 of 748 active Tribal Community Water Systems (908 total PWS across Regions 1-10) and distributes the federal Tribal DWSRF set-aside (DWIG-TSA)."
 cannot_do = "Cannot directly fund ongoing local utility operations and maintenance (O&M) or adjudicate Tribal water-rights settlements."
@@ -16,14 +16,14 @@ id = "tribal_nnepa"
 jurisdiction = "tribal_nations"
 name = "Navajo Nation EPA (Sole Tribe with SDWA Primacy)"
 role = "regulator"
-owns = "Holds Treatment-in-the-Same-Manner-as-a-State (TAS) SDWA primacy over 149 active CWS (170 PWS, 162,158 residents) across Arizona, New Mexico, and Utah — the only Tribe in the U.S. with PWSS primacy."
+owns = "Holds Treatment-in-the-Same-Manner-as-a-State (TAS) SDWA primacy over 149 active CWS (170 PWS, 162,158 residents) across Arizona, New Mexico, and Utah â€” the only Tribe in the U.S. with PWSS primacy."
 cannot_do = "Cannot alone finance the $668M drinking-water backlog or connect thousands of remote off-grid Navajo homes without IHS and Congressional water-settlement funding."
 source = "https://www.epa.gov/tribal/drinking-water-grants-tribes"
 
 [[body]]
 id = "tribal_ihs"
 jurisdiction = "tribal_nations"
-name = "Indian Health Service (IHS) — Sanitation Facilities Construction (SFC)"
+name = "Indian Health Service (IHS) â€” Sanitation Facilities Construction (SFC)"
 role = "funder"
 owns = "Maintains the national Sanitation Deficiency System (SDS) inventory and designs/builds piped water, wells, and septic/sewer infrastructure for American Indian and Alaska Native homes (receiving $3.5B in IIJA one-time funding)."
 cannot_do = "Statutorily barred from funding ongoing operations, operator salaries, or chemical/media replacement once pipes and plants are handed over to Tribal utilities."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, treatment, distribution, wastewater, reuse, and unified tariffs (100% WHO compliance)."
+owns = "Single national statutory board running the entire water loopâ€”catchments, treatment, distribution, wastewater, reuse, and unified tariffs (100% WHO compliance)."
 cannot_do = "Operates in a compact city-state rather than vast rural reservation geographies."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,6 +106,47 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "tribal_nations_epa_srf_base_fy26"
+name = "EPA Tribal SRF Base Set-Aside Grants (FY 2026: DWSRF + CWSRF)"
+administrator = "tribal_epa_regions"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "recurring"
+annual_million_low = 22.87
+annual_million_high = 22.87
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Direct federal Tribal SRF base set-aside ($8.09 M DWSRF + $14.78 M CWSRF = $22.87 M/yr in FY 2026) — covers capital only, excluding ongoing utility O&M and dwarfed by the $4.07B EPA 7th DWINSA drinking-water need alone."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "tribal_nations_iija_gen_supp_fy26"
+name = "Tribal Nations (Indian Country) Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "tribal_epa_regions"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 104.12
+total_million_high = 104.12
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Final FY 2026 IIJA/BIL Tribal set-aside ($52.06 M DWSRF + $52.06 M CWSRF = $104.12 M direct grants) — expires after FY 2026 unless reauthorized by Congress and excludes recurring operator O&M."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "tribal_nations_iija_ec_fy26"
+name = "Tribal Nations (Indian Country) Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "tribal_epa_regions"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 20.50
+total_million_high = 20.50
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants Tribal set-aside ($16.00 M DWSRF + $4.50 M CWSRF = $20.50 M, 100% grant) for PFAS and emerging contaminants — expires after FY 2026 and does not cover ongoing GAC/resin replacement."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "tribal_ihs_epa_grants_and_rates"
 name = "Tribal Utility Rates, EPA DWIG-TSA & IHS Sanitation Facilities Construction (O&M Unfunded)"
 administrator = "tribal_ihs"
@@ -120,13 +161,13 @@ source = "https://www.epa.gov/tribal/drinking-water-grants-tribes"
 
 [[seam]]
 id = "tribal_16pct_health_vio_arsenic_nitrate_lead"
-title = "16.4% of Tribal CWS (123/748) fail health rules & 86 Serious Violators — Hopi arsenic, Pala nitrate, Warm Springs lead"
+title = "16.4% of Tribal CWS (123/748) fail health rules & 86 Serious Violators â€” Hopi arsenic, Pala nitrate, Warm Springs lead"
 bodies = ["tribal_epa_regions", "tribal_nnepa", "local_utilities"]
 metrics = ["meets_standards", "water_systems"]
 standards = ["arsenic", "nitrate", "lead", "tthm"]
 fixes = ["anion_ion_exchange", "lead_line_replacement", "corrosion_control", "gac_filtration"]
 cities = ["hopi_polacca", "pala_north", "warm_springs", "standing_rock", "navajo_window_rock"]
-what_drops = "EPA ECHO records 123 of 748 active Tribal CWS (184,060 residents) with 3-year health violations and 86 EPA Serious Violators (11.5%) — spanning Hopi Polacca (16 straight quarters >10 ppb arsenic, peaking 60.8 ppb; 22 violations), Pala North (12.5 ppm nitrate MCL), Warm Springs (14.0 ppb lead, 9 LT2ESWTR violations), Standing Rock (6.27 ppb lead), and Navajo Window Rock (84.4 ppb TTHM MCL)."
+what_drops = "EPA ECHO records 123 of 748 active Tribal CWS (184,060 residents) with 3-year health violations and 86 EPA Serious Violators (11.5%) â€” spanning Hopi Polacca (16 straight quarters >10 ppb arsenic, peaking 60.8 ppb; 22 violations), Pala North (12.5 ppm nitrate MCL), Warm Springs (14.0 ppb lead, 9 LT2ESWTR violations), Standing Rock (6.27 ppb lead), and Navajo Window Rock (84.4 ppb TTHM MCL)."
 state_lever = "Authorize permanent federal O&M, certified operator-circuit-rider, and chemical/media-replacement funding alongside IHS/EPA capital grants, and expand Tribal SDWA primacy technical support."
 benchmark_contrast = "The Netherlands achieves 99.83% statutory compliance and a 5 ppb lead cap through consolidated regional utilities with guaranteed O&M cost recovery."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_ico=Y&p_systyp=CWS&p_act=Y"
@@ -152,7 +193,7 @@ metrics = ["pfas"]
 standards = ["pfoa", "pfos", "pfhxs"]
 fixes = ["gac_filtration", "anion_ion_exchange", "pou_nsf53_carbon"]
 cities = ["mashantucket_pequot", "pala_north", "fort_washakie"]
-what_drops = "EPA UCMR 5 identified 6 of 115 tested Tribal systems (51,854 residents) above 2024 EPA PFAS limits — including Mashantucket Pequot, CT (22.2k, 7.4 ppt PFOA), Pala North, CA (14.3k, 6.1 ppt PFOA), Rincon Northern, CA (7.0k, 8.9 ppt PFOS / 5.6 ppt PFOA), and Fort Washakie / Wind River, WY (2.6k, 9.3 ppt PFOA) — while 633 smaller Tribal CWS were never tested in UCMR 5."
+what_drops = "EPA UCMR 5 identified 6 of 115 tested Tribal systems (51,854 residents) above 2024 EPA PFAS limits â€” including Mashantucket Pequot, CT (22.2k, 7.4 ppt PFOA), Pala North, CA (14.3k, 6.1 ppt PFOA), Rincon Northern, CA (7.0k, 8.9 ppt PFOS / 5.6 ppt PFOA), and Fort Washakie / Wind River, WY (2.6k, 9.3 ppt PFOA) â€” while 633 smaller Tribal CWS were never tested in UCMR 5."
 state_lever = "Reserve 100%-forgivable federal Emerging Contaminants grants for both capital GAC/ion-exchange builds and multi-year carbon/resin replacement on Tribal systems, and fund baseline PFAS testing for untested small Tribal CWS."
-benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal cap — nearly 5x stricter than Fort Washakie's 9.3 ppt PFOA peak."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal cap â€” nearly 5x stricter than Fort Washakie's 9.3 ppt PFOA peak."
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

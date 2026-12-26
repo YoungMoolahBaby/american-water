@@ -153,7 +153,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet researched for Nevada. Check EPA ATTAINS or the state's biennial Integrated Report."
+value = 51.8
+low = 51.8
+high = 51.8
+year = 2024
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2024 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 248 impaired out of 479 assessed water assessment units (705 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -292,7 +298,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -330,7 +336,7 @@ high = 4
 year = 2026
 conf = "high"
 source = "https://ndep.nv.gov/water/drinking-water"
-note = "Four state and regional bodies split Nevada water: NDEP Bureau of Safe Drinking Water & Office of Financial Assistance (SDWA primacy & DWSRF/CWSRF), Nevada Division of Water Resources / State Engineer (surface & groundwater rights), Southern Nevada Water Authority (SNWA — Colorado River regional wholesale & conservation), and PUCN (investor-owned utilities) — alongside 228 community systems."
+note = "Four state and regional bodies split Nevada water: NDEP Bureau of Safe Drinking Water & Office of Financial Assistance (SDWA primacy & DWSRF/CWSRF), Nevada Division of Water Resources / State Engineer (surface & groundwater rights), Southern Nevada Water Authority (SNWA â€” Colorado River regional wholesale & conservation), and PUCN (investor-owned utilities) â€” alongside 228 community systems."
 [metric.benchmarks.israel]
 value = 1
 low = 1

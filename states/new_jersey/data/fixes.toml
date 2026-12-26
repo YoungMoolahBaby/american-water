@@ -134,16 +134,29 @@ tradeoffs = "Affordable interim tap protection for lead and PFAS when certified 
 source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
 
 # --------------------------------------------------------- State project anchors
-# Add real capital projects here once matching cities exist in `data/cities/`:
-#
-# [[project]]
-# id = "example_pfas_plant"
-# city = "newark"
-# name = "Example PFAS Treatment Plant"
-# fixes = ["gac_filtration"]
-# cost_million_low = 50.0
-# cost_million_high = 65.0
-# target_year = 2028
-# status = "design"
-# funding = "DWSRF loan + local water rates"
-# source = "https://example.gov/water-project"
+
+[[project]]
+id = "newark_lslr_completed"
+city = "newark"
+name = "Newark — Full Lead Service Line Replacement Program (>23,000 lines)"
+fixes = ["lead_line_replacement"]
+cost_million_low = 120.0
+cost_million_high = 195.0
+target_year = 2022
+status = "operating"
+funding = "$120M Essex County bond + $75M NJ I-Bank SRF backed by $155M Port Authority lease"
+source = "https://www.njib.gov/"
+note = "National benchmark: replaced >23,000 lead service lines in under 3 years at zero direct charge to homeowners via mandatory municipal right-of-entry ordinances."
+
+[[project]]
+id = "trenton_lslr_program"
+city = "trenton"
+name = "Trenton Water Works — Multi-Phase Lead Service Line Replacement"
+fixes = ["lead_line_replacement"]
+cost_million_low = 70.0
+cost_million_high = 175.0
+target_year = 2031
+status = "under_construction"
+funding = "NJ Water Bank SRF loans & principal forgiveness ($70M+ invested across >11,000 lines)"
+source = "https://www.njib.gov/"
+note = "Multi-phase replacement toward New Jersey's binding 2031 lead-line elimination deadline (Phase 6 closed $15.2M NJ Water Bank financing)."

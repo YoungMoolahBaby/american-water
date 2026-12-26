@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/governance.toml`, `data/scorecard.to
 
 This page maps who legally owns each piece of Alabama's water system, where capital funding actually comes from, and where water quality or supply problems fall between agencies.
 
-**5 Alabama bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 1 funding stream tracked, 4 structural seams identified.**
+**5 Alabama bodies/actor groups mapped (vs. Israel, Singapore, Netherlands, and Denmark), 4 funding streams tracked, 4 structural seams identified.**
 
 ## Capital funding reality check
 
@@ -17,9 +17,9 @@ Three accounting rules keep this table honest:
 |---|---|---|---|
 | **EPA 20-year pipe & plant need (annualized)** | **$810M/yr** ($16.2B / 20 yrs) | **Baseline need** | Utilities, state, federal |
 | Recurring state infrastructure grants | not yet cataloged | Yes — directly lowers local bills | State appropriations & grants |
-| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | not yet cataloged | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
+| Recurring low-interest loans (DWSRF + CWSRF sustainable capacity) | $14.85M/yr | Financing only — **repaid by water bills** | Local utility ratepayers (lower interest) |
 | *Separate:* Recurring watershed & source protection | not yet cataloged | **No** — lakes, farms, monitoring & source protection | State / regional watershed funding |
-| *Separate:* Finite one-time infrastructure pots | not yet cataloged | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
+| *Separate:* Finite one-time infrastructure pots | $87.66M total | **Temporary** — expires or restricted by geography | State appropriations, federal IIJA, or settlements |
 
 ## Who owns what: Alabama vs. Israel, Singapore, Netherlands, and Denmark
 
@@ -29,10 +29,10 @@ Three accounting rules keep this table honest:
 | Alabama | ADECA Office of Water Resources (OWR) | regulator | Tracks statewide surface-water and groundwater withdrawals, coordinates interstate river-basin compacts (ACF/ACT), and manages Alabama drought response and water-use reporting. | Does not enforce drinking-water health standards (ADEM does) and does not finance municipal water plants. |
 | Alabama | Alabama Department of Public Health (ADPH) | regulator | Regulates onsite wastewater/septic systems and issues health guidance for rural households on unregulated private domestic wells. | Does not hold SDWA public-water primacy and lacks mandatory point-of-sale testing authority for private wells. |
 | Alabama | Alabama Public Service Commission (PSC) | regulator | Regulates rates and service terms for investor-owned private water utilities operating in Alabama. | Does not regulate municipal water boards or regional authorities (Central Alabama Water, Huntsville, Mobile, Montgomery, Florence). |
-| Alabama | Alabama Water Boards & Municipal Utilities (545 Community Systems) | operator | Major boards and utilities (Central Alabama Water 653k — restructured from Birmingham Water Works by Act No. 2025-297; Huntsville 310k; Mobile MAWSS 279k; Montgomery 276k; Florence 78k) and ~540 local authorities operate river intakes, treatment plants, and distribution pipes. | Downstream Tennessee and Coosa river utilities cannot directly stop upstream industrial fluorochemical and textile PFAS discharges without ADEM/EPA permit enforcement. |
+| Alabama | Alabama Water Boards & Municipal Utilities (545 Community Systems) | operator | Major boards and utilities (Central Alabama Water 653k â€” restructured from Birmingham Water Works by Act No. 2025-297; Huntsville 310k; Mobile MAWSS 279k; Montgomery 276k; Florence 78k) and ~540 local authorities operate river intakes, treatment plants, and distribution pipes. | Downstream Tennessee and Coosa river utilities cannot directly stop upstream industrial fluorochemical and textile PFAS discharges without ADEM/EPA permit enforcement. |
 | Israel | Israel Water Authority | regulator | Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations. | Relies on coastal Mediterranean desalination access that landlocked states do not share. |
 | Israel | Mekorot (Israel National Water Company) | operator | National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations. | Operates bulk supply rather than local household service lines. |
-| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
+| Singapore | PUB, Singapore's National Water Agency | operator | Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs. | Operates in a dense island city-state with sea outfall for brine. |
 | Netherlands | 10 Dutch Public Regional Drinking Water Companies (Vewin) | operator | Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs. | Do not directly regulate upstream farm runoff or industrial PFAS discharges. |
 | Netherlands | Human Environment and Transport Inspectorate (ILT, Netherlands) | regulator | National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities. | Cannot directly remediate indoor private plumbing or transboundary river inflows. |
 | Denmark | Danish Waterworks & National Groundwater Framework (DANVA / GEUS) | operator | Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax. | Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. |
@@ -41,7 +41,10 @@ Three accounting rules keep this table honest:
 
 | Stream | Administrator | Scope | Mechanism | Scale | Eligible fixes | Key bottleneck |
 |---|---|---|---|---|---|---|
-| Alabama Utility Rates & ADEM DWSRF/CWSRF Loans (Annual State Grants Not Yet Cataloged) | Alabama Water Boards & Municipal Utilities (545 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable ADEM DWSRF/CWSRF loans carry most of Alabama's $16.2B 20-year water and wastewater backlog ($3,120/resident), with EPA BIL Emerging Contaminants grants covering only a slice of Tennessee/Coosa River PFAS treatment builds. |
+| Alabama Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF) | Alabama Department of Environmental Management (ADEM) | pipes & plants | revolving loan (repaid) | $14.85M/yr | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Annual federal EPA base capitalization ($6.78 M DWSRF + $8.07 M CWSRF = $14.85 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. |
+| Alabama Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF) | Alabama Department of Environmental Management (ADEM) | pipes & plants | revolving loan (repaid) | $71.77M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Temporary FY 2026 IIJA/BIL General Supplemental allotment ($43.95 M DWSRF + $27.82 M CWSRF = $71.77 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. |
+| Alabama Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant) | Alabama Department of Environmental Management (ADEM) | pipes & plants | grant / settlement | $15.89M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)) | Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant | Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($13.49 M DWSRF + $2.40 M CWSRF = $15.89 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. |
+| Alabama Utility Rates & ADEM DWSRF/CWSRF Loans | Alabama Water Boards & Municipal Utilities (545 Community Systems) | pipes & plants | local rates / out-of-pocket | residual (no statewide total) | Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Radium removal (HMO media or cation softening); Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection | Local ratepayers and repayable ADEM DWSRF/CWSRF loans carry most of Alabama's $16.2B 20-year water and wastewater backlog ($3,120/resident), with EPA BIL Emerging Contaminants grants covering only a slice of Tennessee/Coosa River PFAS treatment builds. |
 
 ## Structural seams (where problems fall through)
 
@@ -108,7 +111,7 @@ Three accounting rules keep this table honest:
   - Limit: Does not regulate municipal water boards or regional authorities (Central Alabama Water, Huntsville, Mobile, Montgomery, Florence). [source](https://psc.alabama.gov/)
 
 **Alabama Water Boards & Municipal Utilities (545 Community Systems)** (`local_utilities`) — Alabama
-  - Owns: Major boards and utilities (Central Alabama Water 653k — restructured from Birmingham Water Works by Act No. 2025-297; Huntsville 310k; Mobile MAWSS 279k; Montgomery 276k; Florence 78k) and ~540 local authorities operate river intakes, treatment plants, and distribution pipes.
+  - Owns: Major boards and utilities (Central Alabama Water 653k â€” restructured from Birmingham Water Works by Act No. 2025-297; Huntsville 310k; Mobile MAWSS 279k; Montgomery 276k; Florence 78k) and ~540 local authorities operate river intakes, treatment plants, and distribution pipes.
   - Limit: Downstream Tennessee and Coosa river utilities cannot directly stop upstream industrial fluorochemical and textile PFAS discharges without ADEM/EPA permit enforcement. [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AL&p_systyp=CWS&p_act=Y)
 
 **Israel Water Authority** (`israel_water_authority`) — Israel
@@ -120,7 +123,7 @@ Three accounting rules keep this table honest:
   - Limit: Operates bulk supply rather than local household service lines. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
 
 **PUB, Singapore's National Water Agency** (`singapore_pub`) — Singapore
-  - Owns: Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
+  - Owns: Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs.
   - Limit: Operates in a dense island city-state with sea outfall for brine. [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
 
 **10 Dutch Public Regional Drinking Water Companies (Vewin)** (`nl_drinking_water_companies`) — Netherlands
@@ -135,6 +138,18 @@ Three accounting rules keep this table honest:
   - Owns: Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax.
   - Limit: Reliance on minimally treated groundwater makes wellfields sensitive to legacy farm pesticides and nitrate. [source](https://www.danva.dk/vandital)
 
-**Alabama Utility Rates & ADEM DWSRF/CWSRF Loans (Annual State Grants Not Yet Cataloged)** (`al_local_rates_and_srf`)
+**Alabama Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)** (`alabama_epa_srf_base_fy26`)
+  - pipes & plants · revolving loan (repaid) · recurring / yr · $14.85M/yr
+  - Bottleneck: Annual federal EPA base capitalization ($6.78 M DWSRF + $8.07 M CWSRF = $14.85 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Alabama Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)** (`alabama_iija_gen_supp_fy26`)
+  - pipes & plants · revolving loan (repaid) · one-time / finite pot · $71.77M total (FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL General Supplemental allotment ($43.95 M DWSRF + $27.82 M CWSRF = $71.77 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Alabama Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)** (`alabama_iija_ec_fy26`)
+  - pipes & plants · grant / settlement · one-time / finite pot · $15.89M total (FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness))
+  - Bottleneck: Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($13.49 M DWSRF + $2.40 M CWSRF = $15.89 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex. [source](https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf)
+
+**Alabama Utility Rates & ADEM DWSRF/CWSRF Loans** (`al_local_rates_and_srf`)
   - pipes & plants · local rates / out-of-pocket · recurring / yr · residual (no statewide total)
   - Bottleneck: Local ratepayers and repayable ADEM DWSRF/CWSRF loans carry most of Alabama's $16.2B 20-year water and wastewater backlog ($3,120/resident), with EPA BIL Emerging Contaminants grants covering only a slice of Tennessee/Coosa River PFAS treatment builds. [source](https://adem.alabama.gov/programs/water/srf.cnt)

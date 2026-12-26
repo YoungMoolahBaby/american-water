@@ -153,7 +153,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet researched for Utah. Check EPA ATTAINS or the state's biennial Integrated Report."
+value = 60.1
+low = 60.1
+high = 60.1
+year = 2026
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 432 impaired out of 719 assessed water assessment units (918 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -292,7 +298,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -330,7 +336,7 @@ high = 4
 year = 2026
 conf = "high"
 source = "https://deq.utah.gov/division-drinking-water"
-note = "Four state bodies split Utah water: DEQ Division of Drinking Water & Drinking Water Board (SDWA primacy & DWSRF), DNR Division of Water Rights / State Engineer (water rights & well drillers), DNR Division of Water Resources (statewide water planning, Great Salt Lake conservation & secondary-water metering), and Utah PSC (investor-owned utilities) — alongside 555 community utilities and regional water conservancy districts."
+note = "Four state bodies split Utah water: DEQ Division of Drinking Water & Drinking Water Board (SDWA primacy & DWSRF), DNR Division of Water Rights / State Engineer (water rights & well drillers), DNR Division of Water Resources (statewide water planning, Great Salt Lake conservation & secondary-water metering), and Utah PSC (investor-owned utilities) â€” alongside 555 community utilities and regional water conservancy districts."
 [metric.benchmarks.israel]
 value = 1
 low = 1

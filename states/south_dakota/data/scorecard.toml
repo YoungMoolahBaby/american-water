@@ -153,7 +153,13 @@ value = 0
 from = "standard"
 why = "Clean Water Act goal: every assessed water body meets its standards."
 [metric.state]
-note = "Not yet researched for South Dakota. Check EPA ATTAINS or the state's biennial Integrated Report."
+value = 73.7
+low = 73.7
+high = 73.7
+year = 2026
+conf = "high"
+source = "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/MapServer/4"
+note = "EPA ATTAINS (2026 Clean Water Act Section 305(b)/303(d) Integrated Report, Assessment Attribute Summary Table): 263 impaired out of 357 assessed water assessment units (371 total mapped units)."
 
 [[metric]]
 id = "weather_proof_supply"
@@ -288,7 +294,7 @@ high = 152
 year = 2020
 conf = "medium"
 source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
-note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+note = "55.7 mÂ³ per person in 2020 (152 L/day) from Israel CBS household data."
 [metric.benchmarks.netherlands]
 value = 123
 low = 117
@@ -326,7 +332,7 @@ high = 2
 year = 2026
 conf = "high"
 source = "https://danr.sd.gov/OfficeOfWater/DrinkingWater/default.aspx"
-note = "Two state bodies split South Dakota water: South Dakota Dept. of Agriculture and Natural Resources (DANR — Drinking Water Program SDWA primacy, water rights & SRF technical administration) and the Board of Water and Natural Resources (BWNR — State Water Plan approvals, DWSRF/CWSRF awards & Consolidated Water Facilities grants) — alongside 512 community utilities."
+note = "Two state bodies split South Dakota water: South Dakota Dept. of Agriculture and Natural Resources (DANR â€” Drinking Water Program SDWA primacy, water rights & SRF technical administration) and the Board of Water and Natural Resources (BWNR â€” State Water Plan approvals, DWSRF/CWSRF awards & Consolidated Water Facilities grants) â€” alongside 512 community utilities."
 [metric.benchmarks.israel]
 value = 1
 low = 1

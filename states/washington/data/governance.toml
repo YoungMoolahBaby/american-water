@@ -5,7 +5,7 @@
 [[body]]
 id = "wa_doh_odw"
 jurisdiction = "washington"
-name = "Washington State Department of Health (WA DOH — Office of Drinking Water)"
+name = "Washington State Department of Health (WA DOH â€” Office of Drinking Water)"
 role = "regulator"
 owns = "Holds Safe Drinking Water Act primacy over 4,753 active public water systems (2,373 community systems), enforces WAC 246-290 PFAS State Action Levels (10 ppt PFOA, 15 ppt PFOS, 9 ppt PFNA), and ranks DWSRF drinking-water grants/loans."
 cannot_do = "Cannot enforce SDWA limits on private domestic wells serving 1.02 million Washingtonians and does not regulate upstream soil/groundwater contamination cleanups."
@@ -72,7 +72,7 @@ id = "singapore_pub"
 jurisdiction = "singapore"
 name = "PUB, Singapore's National Water Agency"
 role = "operator"
-owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+owns = "Single national statutory board running the entire water loopâ€”catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
 cannot_do = "Operates in a dense island city-state with sea outfall for brine."
 source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
 
@@ -106,8 +106,49 @@ source = "https://www.danva.dk/vandital"
 # -------------------------------------------------------------- Funding streams
 
 [[funding_stream]]
+id = "washington_epa_srf_base_fy26"
+name = "Washington Federal EPA SRF Base Capitalization (FY 2026: DWSRF + CWSRF)"
+administrator = "wa_doh_odw"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "recurring"
+annual_million_low = 21.34
+annual_million_high = 21.34
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Annual federal EPA base capitalization ($8.80 M DWSRF + $12.55 M CWSRF = $21.34 M/yr in FY 2026, before 20% state match and internal loan repayments); primarily funds repayable SRF loans (with 14%–35% DWSRF & 10%–30% CWSRF principal forgiveness) and is dwarfed by the 20-year capital backlog."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "washington_iija_gen_supp_fy26"
+name = "Washington Federal IIJA SRF General Supplemental (FY 2026: DWSRF + CWSRF)"
+administrator = "wa_doh_odw"
+scope = "infrastructure"
+mechanism = "loan"
+cadence = "one_time"
+total_million_low = 100.26
+total_million_high = 100.26
+period_note = "FY 2026 final IIJA/BIL allotment cycle (49% required disadvantaged-community subsidy)"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Temporary FY 2026 IIJA/BIL General Supplemental allotment ($56.99 M DWSRF + $43.27 M CWSRF = $100.26 M; 49% mandatory disadvantaged-community grant/forgiveness, 51% SRF loan) — expires after FY 2026 and cannot be counted as permanent recurring funding."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
+id = "washington_iija_ec_fy26"
+name = "Washington Federal IIJA Emerging Contaminants / PFAS (FY 2026: 100% Grant)"
+administrator = "wa_doh_odw"
+scope = "infrastructure"
+mechanism = "grant"
+cadence = "one_time"
+total_million_low = 21.23
+total_million_high = 21.23
+period_note = "FY 2026 final IIJA/BIL Emerging Contaminants allotment cycle (100% grant/principal forgiveness)"
+eligible_fixes = ["gac_filtration", "anion_ion_exchange", "centralized_ro"]
+bottleneck = "Temporary FY 2026 IIJA/BIL Emerging Contaminants allotment ($17.50 M DWSRF + $3.74 M CWSRF = $21.23 M, 100% grant/principal forgiveness) for PFAS and emerging contaminants — expires after FY 2026 and covers only a fraction of statewide PFAS capex."
+source = "https://www.epa.gov/system/files/documents/2026-04/fy-2026-allotments-tables-2026_0.pdf"
+
+[[funding_stream]]
 id = "wa_local_rates_and_dwsrf"
-name = "Washington Utility Rates, DOH DWSRF & Public Works Board Loans (Annual State Grants Not Yet Cataloged)"
+name = "Washington Utility Rates, DOH DWSRF & Public Works Board Loans"
 administrator = "local_utilities"
 scope = "infrastructure"
 mechanism = "rates"
@@ -139,7 +180,7 @@ metrics = ["water_systems", "funding_need", "meets_standards"]
 standards = ["arsenic", "nitrate", "pfoa", "pfos"]
 fixes = ["gac_filtration", "anion_ion_exchange"]
 cities = ["seattle", "tacoma", "spokane"]
-what_drops = "Washington has 4,753 active public water systems (2,373 community systems — nearly as many as California with one-fifth the population), straining operator coverage across tiny rural systems (23 EPA Serious Violators) alongside $16.3B in drinking-water and $18.6B in clean-water capital needs."
+what_drops = "Washington has 4,753 active public water systems (2,373 community systems â€” nearly as many as California with one-fifth the population), straining operator coverage across tiny rural systems (23 EPA Serious Violators) alongside $16.3B in drinking-water and $18.6B in clean-water capital needs."
 state_lever = "Tie WA DOH Satellite Management Agency (SMA) policies and DWSRF principal forgiveness to permanent consolidation of distressed small systems into county PUDs and regional municipal hubs."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance."
 source = "https://data.epa.gov/efservice/WATER_SYSTEM/STATE_CODE/WA/PWS_ACTIVITY_CODE/A/COUNT/JSON"
@@ -165,7 +206,7 @@ metrics = ["private_well_people"]
 standards = ["nitrate", "arsenic", "pfoa", "pfos"]
 fixes = ["pou_reverse_osmosis", "source_protection"]
 cities = ["spokane", "clark_pud"]
-what_drops = "Over one million rural Washington residents rely on private wells outside SDWA testing — including severe chronic dairy/farm nitrate contamination in the Lower Yakima Valley and military AFFF PFAS plumes around Whidbey Island and Fairchild AFB."
+what_drops = "Over one million rural Washington residents rely on private wells outside SDWA testing â€” including severe chronic dairy/farm nitrate contamination in the Lower Yakima Valley and military AFFF PFAS plumes around Whidbey Island and Fairchild AFB."
 state_lever = "Mandate certified nitrate, arsenic, and PFAS testing at rural property sale and expand state-funded point-of-use RO and public-water main extensions in designated Groundwater Management Areas."
 benchmark_contrast = "Singapore and the Netherlands connect >99.9% of households to continuously audited public networks."
 source = "https://doi.org/10.5066/F7TB15V5"
