@@ -1,0 +1,9348 @@
+[meta]
+state_id = "tribal_nations"
+state_name = "Tribal Nations (Indian Country)"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2026
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://echo.epa.gov/tools/data-downloads"
+
+[[county]]
+fips = "99000"
+name = "Navajo Nation EPA (Tribal Primacy)"
+population = 162158
+cws_count = 149
+small_cws_count = 139
+cws_pop_served = 162158
+gw_cws_count = 133
+sw_cws_count = 16
+health_vio_cws = 13
+serious_vio_cws = 0
+health_vio_total = 36
+top_vio_causes = ["Arsenic", "Coliform", "TTHM"]
+max_lead_ppb = 42
+lead_over_5ppb_cws = 7
+max_pfas_ppt = 6.1
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 0
+pfas_tested_cws = 13
+
+[[county]]
+fips = "99001"
+name = "EPA Region 1 — New England Tribes"
+population = 54221
+cws_count = 3
+small_cws_count = 1
+cws_pop_served = 54221
+gw_cws_count = 1
+sw_cws_count = 2
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 2.6
+lead_over_5ppb_cws = 0
+max_pfas_ppt = 7.4
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 2
+
+[[county]]
+fips = "99002"
+name = "EPA Region 2 — NY & NJ Tribes"
+population = 12387
+cws_count = 7
+small_cws_count = 5
+cws_pop_served = 12387
+gw_cws_count = 5
+sw_cws_count = 2
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 2.5
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "99004"
+name = "EPA Region 4 — Southeast Tribes"
+population = 67093
+cws_count = 14
+small_cws_count = 8
+cws_pop_served = 67093
+gw_cws_count = 13
+sw_cws_count = 1
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 3
+top_vio_causes = ["LCR", "Coliform"]
+max_lead_ppb = 19
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "99005"
+name = "EPA Region 5 — Great Lakes Tribes"
+population = 118530
+cws_count = 73
+small_cws_count = 63
+cws_pop_served = 118530
+gw_cws_count = 71
+sw_cws_count = 2
+health_vio_cws = 9
+serious_vio_cws = 0
+health_vio_total = 17
+top_vio_causes = ["GW Rule", "LCR", "Arsenic"]
+max_lead_ppb = 13.3
+lead_over_5ppb_cws = 7
+pfas_exceed_cws = 0
+pfas_tested_cws = 12
+
+[[county]]
+fips = "99006"
+name = "EPA Region 6 — South Central Tribes"
+population = 132382
+cws_count = 52
+small_cws_count = 38
+cws_pop_served = 132382
+gw_cws_count = 44
+sw_cws_count = 8
+health_vio_cws = 6
+serious_vio_cws = 0
+health_vio_total = 18
+top_vio_causes = ["Arsenic", "GW Rule", "Gross Alpha"]
+max_lead_ppb = 9.5
+lead_over_5ppb_cws = 5
+max_pfas_ppt = 4.1
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 14
+
+[[county]]
+fips = "99007"
+name = "EPA Region 7 — Plains Tribes"
+population = 12722
+cws_count = 16
+small_cws_count = 15
+cws_pop_served = 12722
+gw_cws_count = 15
+sw_cws_count = 1
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 35
+top_vio_causes = ["GW Rule", "Coliform", "DBP/TOC"]
+max_lead_ppb = 2.4
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "99008"
+name = "EPA Region 8 — Mountain & Northern Plains Tribes"
+population = 138953
+cws_count = 118
+small_cws_count = 107
+cws_pop_served = 138953
+gw_cws_count = 66
+sw_cws_count = 52
+health_vio_cws = 25
+serious_vio_cws = 0
+health_vio_total = 76
+top_vio_causes = ["Coliform", "Disinfectant", "LCR"]
+max_lead_ppb = 10
+lead_over_5ppb_cws = 4
+max_pfas_ppt = 9.3
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 13
+
+[[county]]
+fips = "99009"
+name = "EPA Region 9 — Southwest & Pacific Tribes"
+population = 368951
+cws_count = 233
+small_cws_count = 208
+cws_pop_served = 368951
+gw_cws_count = 204
+sw_cws_count = 29
+health_vio_cws = 85
+serious_vio_cws = 0
+health_vio_total = 299
+top_vio_causes = ["GW Rule", "LCR", "Arsenic"]
+max_lead_ppb = 17
+lead_over_5ppb_cws = 17
+max_pfas_ppt = 8.9
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 2
+pfas_tested_cws = 26
+
+[[county]]
+fips = "99010"
+name = "EPA Region 10 — Pacific NW & Alaska Tribes"
+population = 55594
+cws_count = 83
+small_cws_count = 80
+cws_pop_served = 55594
+gw_cws_count = 74
+sw_cws_count = 9
+health_vio_cws = 38
+serious_vio_cws = 0
+health_vio_total = 111
+top_vio_causes = ["LCR", "GW Rule", "Coliform"]
+max_lead_ppb = 21
+lead_over_5ppb_cws = 14
+pfas_exceed_cws = 0
+pfas_tested_cws = 6
+
+[[utility]]
+pwsid = "NN3500245"
+name = "Farmington Rural-Shiprock-Beclabito NTUA"
+county_fips = "99000"
+population = 15233
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403000"
+name = "Fort Defiance-Window Rock-St Michaels NTUA"
+county_fips = "99000"
+population = 12869
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["Coliform", "TTHM"]
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400174"
+name = "Chinle-Many Farms-Del Muerto NTUA"
+county_fips = "99000"
+population = 8458
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400206"
+name = "Tuba City NTUA"
+county_fips = "99000"
+population = 6276
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403004"
+name = "Pinon-District 4 NTUA"
+county_fips = "99000"
+population = 5195
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400342"
+name = "Dilkon-Indian Wells-Greasewood-White Cone NTUA"
+county_fips = "99000"
+population = 4986
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["TTHM"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500211"
+name = "Mariano Lake-Pinedale-Church Rock NTUA"
+county_fips = "99000"
+population = 4562
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503039"
+name = "Crownpoint-Littlewater-Three Mile Point NTUA"
+county_fips = "99000"
+population = 3950
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403001"
+name = "Ganado-Burnside-Cornfield-Steamboat NTUA"
+county_fips = "99000"
+population = 3947
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_peak_ppt = 6.1
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403003"
+name = "Kayenta NTUA"
+county_fips = "99000"
+population = 3844
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403033"
+name = "Leupp-Birdsprings-Tolani Lake NTUA"
+county_fips = "99000"
+population = 2100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500292"
+name = "Bread Springs-Chichiltah NTUA"
+county_fips = "99000"
+population = 2066
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0433001"
+name = "Tuba City Boarding School BIA"
+county_fips = "99000"
+population = 2040
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400399"
+name = "Sweetwater NTUA"
+county_fips = "99000"
+population = 2014
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503059"
+name = "Sanostee-Tocito NTUA"
+county_fips = "99000"
+population = 1953
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403102"
+name = "New Lands NTUA"
+county_fips = "99000"
+population = 1905
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500261"
+name = "Twin Lakes NTUA"
+county_fips = "99000"
+population = 1833
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500237"
+name = "Tohatchi-Mexican Springs-Twin Lakes NTUA"
+county_fips = "99000"
+population = 1669
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403047"
+name = "Lukachukai NTUA"
+county_fips = "99000"
+population = 1659
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500277"
+name = "Defiance NTUA"
+county_fips = "99000"
+population = 1659
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500335"
+name = "Red Rock NTUA"
+county_fips = "99000"
+population = 1652
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500303"
+name = "Thoreau West-John Willie Camp-Baca NTUA"
+county_fips = "99000"
+population = 1611
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400348"
+name = "Kaibeto NTUA"
+county_fips = "99000"
+population = 1590
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0435008"
+name = "Many Farms Community School BIA"
+county_fips = "99000"
+population = 1506
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4900220"
+name = "Aneth NTUA"
+county_fips = "99000"
+population = 1481
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400815"
+name = "Kayenta Sandstone Housing"
+county_fips = "99000"
+population = 1375
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400283"
+name = "Inscription House-Navajo Mountain NTUA"
+county_fips = "99000"
+population = 1368
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403021"
+name = "Cottonwood-Tselani NTUA"
+county_fips = "99000"
+population = 1334
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500287"
+name = "Canoncito"
+county_fips = "99000"
+population = 1326
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400290"
+name = "Chilchinbeto NTUA"
+county_fips = "99000"
+population = 1276
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4900224"
+name = "Oljato NTUA"
+county_fips = "99000"
+population = 1276
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403005"
+name = "Tsaile-Dine College NTUA"
+county_fips = "99000"
+population = 1190
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500268"
+name = "Naschitti-Bisola NTUA"
+county_fips = "99000"
+population = 1173
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400326"
+name = "Shonto Junction NTUA"
+county_fips = "99000"
+population = 1146
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400379"
+name = "Tonalea-Red Lake NTUA"
+county_fips = "99000"
+population = 1146
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503063"
+name = "Carson-Huerfano NTUA"
+county_fips = "99000"
+population = 1142
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403009"
+name = "Gap-Cedar Ridge NTUA"
+county_fips = "99000"
+population = 1125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403006"
+name = "LeChee NTUA"
+county_fips = "99000"
+population = 1115
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["TTHM"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503041"
+name = "Ojo Encino North NTUA"
+county_fips = "99000"
+population = 1108
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403100"
+name = "Jeddito NTUA"
+county_fips = "99000"
+population = 1105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400296"
+name = "Dennehotso NTUA"
+county_fips = "99000"
+population = 1040
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403048"
+name = "Rock Point NTUA"
+county_fips = "99000"
+population = 1029
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3534023"
+name = "Crownpoint Boarding School BIA"
+county_fips = "99000"
+population = 1024
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4903017"
+name = "Red Mesa NTUA"
+county_fips = "99000"
+population = 1023
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500250"
+name = "Pinehill Community and School"
+county_fips = "99000"
+population = 1007
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403811"
+name = "Hard Rock NTUA"
+county_fips = "99000"
+population = 982
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403026"
+name = "Klagetoh NTUA"
+county_fips = "99000"
+population = 971
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400280"
+name = "Houck-Querino Canyon NTUA"
+county_fips = "99000"
+population = 971
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500256"
+name = "Casamero Lake-Smith Lake NTUA"
+county_fips = "99000"
+population = 906
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503028"
+name = "Toadlena NTUA"
+county_fips = "99000"
+population = 903
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400299"
+name = "Red Mesa Public Schools"
+county_fips = "99000"
+population = 900
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403023"
+name = "Round Rock NTUA"
+county_fips = "99000"
+population = 876
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400181"
+name = "Tsehootsooi Middle School"
+county_fips = "99000"
+population = 875
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500278"
+name = "Tsa Yah Toh NTUA"
+county_fips = "99000"
+population = 865
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503031"
+name = "Narbona Pass NTUA"
+county_fips = "99000"
+population = 862
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400397"
+name = "Nazlini NTUA"
+county_fips = "99000"
+population = 862
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403025"
+name = "Sawmill NTUA"
+county_fips = "99000"
+population = 838
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500258"
+name = "Iyanbito NTUA"
+county_fips = "99000"
+population = 797
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400321"
+name = "Kinlichee NTUA"
+county_fips = "99000"
+population = 787
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500285"
+name = "Alamo-Alamo Community"
+county_fips = "99000"
+population = 785
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500296"
+name = "Nageezi NTUA"
+county_fips = "99000"
+population = 763
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0435011"
+name = "Rock Point Community School BIA"
+county_fips = "99000"
+population = 758
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403058"
+name = "Red Valley North NTUA"
+county_fips = "99000"
+population = 756
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403055"
+name = "Teec Nos Pos NTUA"
+county_fips = "99000"
+population = 752
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3510007"
+name = "Thoreau High School"
+county_fips = "99000"
+population = 746
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 6.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403010"
+name = "Cameron NTUA"
+county_fips = "99000"
+population = 742
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503029"
+name = "Standing Rock NTUA"
+county_fips = "99000"
+population = 739
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403027"
+name = "Cove NTUA"
+county_fips = "99000"
+population = 728
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0436008"
+name = "Greasewood Springs Community Boarding School BIA"
+county_fips = "99000"
+population = 720
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503012"
+name = "Crystal NTUA"
+county_fips = "99000"
+population = 715
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4900227"
+name = "Monument Valley Utah Schools"
+county_fips = "99000"
+population = 700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400289"
+name = "Ganado Public Schools"
+county_fips = "99000"
+population = 684
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0433016"
+name = "Shonto Preparatory Boarding School BIA"
+county_fips = "99000"
+population = 664
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500274"
+name = "Coyote Canyon-Bass Lake NTUA"
+county_fips = "99000"
+population = 622
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503016"
+name = "Newcomb NTUA"
+county_fips = "99000"
+population = 602
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0435012"
+name = "Lukachukai Community School new"
+county_fips = "99000"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0433008"
+name = "Kayenta Community Boarding School BIA"
+county_fips = "99000"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0435010"
+name = "Pinon Community Dormitory School BIA"
+county_fips = "99000"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400209"
+name = "White Mesa NTUA"
+county_fips = "99000"
+population = 496
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500269"
+name = "White Rock-Lake Valley NTUA"
+county_fips = "99000"
+population = 492
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0436006"
+name = "Dilcon Community Boarding School BIA"
+county_fips = "99000"
+population = 473
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503045"
+name = "Dzilth-Na-O-Dith-Hle NTUA"
+county_fips = "99000"
+population = 462
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400396"
+name = "Rough Rock NTUA"
+county_fips = "99000"
+population = 455
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4903018"
+name = "Montezuma Creek NTUA"
+county_fips = "99000"
+population = 424
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400253"
+name = "Kitsillie-Black Mesa NTUA"
+county_fips = "99000"
+population = 414
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0433007"
+name = "Kaibeto (Upper) Boarding School BIA"
+county_fips = "99000"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500264"
+name = "Buffalo Springs NTUA"
+county_fips = "99000"
+population = 397
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400322"
+name = "Shonto NTUA"
+county_fips = "99000"
+population = 397
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403024"
+name = "Round Rock Elementary School"
+county_fips = "99000"
+population = 396
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400207"
+name = "Coal Mine Mesa NTUA"
+county_fips = "99000"
+population = 393
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403015"
+name = "Oak Springs NTUA (south of Hunters Point)"
+county_fips = "99000"
+population = 390
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500254"
+name = "Baca-Haystack NTUA"
+county_fips = "99000"
+population = 376
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503057"
+name = "Mittenrock NTUA"
+county_fips = "99000"
+population = 352
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400320"
+name = "Ganado Mission - Sage Memorial Hospital"
+county_fips = "99000"
+population = 349
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3536003"
+name = "Chuska Community Boarding School BIA"
+county_fips = "99000"
+population = 348
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400814"
+name = "Coppermine NTUA"
+county_fips = "99000"
+population = 342
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0435006"
+name = "Low Mountain Boarding School BIA"
+county_fips = "99000"
+population = 339
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400812"
+name = "Wheatfields NTUA"
+county_fips = "99000"
+population = 321
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4900222"
+name = "Monument Valley Mission - Hospital"
+county_fips = "99000"
+population = 303
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 1.5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4903071"
+name = "Todahaidekani NTUA"
+county_fips = "99000"
+population = 301
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0433004"
+name = "Dennehotso Boarding School BIA"
+county_fips = "99000"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0432010"
+name = "Teec Nos Pos Community Boarding School BIA"
+county_fips = "99000"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0433013"
+name = "Tonalea (Red Lake) Day School BIA"
+county_fips = "99000"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4900225"
+name = "Gouldings Trading Post and Lodge"
+county_fips = "99000"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4903072"
+name = "Mexican Water NTUA"
+county_fips = "99000"
+population = 294
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500279"
+name = "Ramah-Sunset Valley RNUA"
+county_fips = "99000"
+population = 294
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500239"
+name = "Whitehorse Lake NTUA"
+county_fips = "99000"
+population = 277
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400825"
+name = "Long House Valley NTUA"
+county_fips = "99000"
+population = 277
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500267"
+name = "Mexican Springs West Rural NTUA"
+county_fips = "99000"
+population = 257
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0433015"
+name = "Rocky Ridge Boarding School BIA"
+county_fips = "99000"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0436019"
+name = "Seba Dalkai Boarding School BIA"
+county_fips = "99000"
+population = 250
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["TTHM"]
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0433009"
+name = "Leupp Contract Boarding School BIA"
+county_fips = "99000"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3536005"
+name = "Crystal Community Boarding School BIA"
+county_fips = "99000"
+population = 248
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500299"
+name = "Tohatchi Public School"
+county_fips = "99000"
+population = 240
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4903032"
+name = "Mexican Hat NTUA"
+county_fips = "99000"
+population = 239
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400182"
+name = "Forest Lake NTUA"
+county_fips = "99000"
+population = 233
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0435009"
+name = "Nazlini Community Boarding School BIA"
+county_fips = "99000"
+population = 230
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400813"
+name = "Pine Springs NTUA"
+county_fips = "99000"
+population = 222
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403060"
+name = "Chinle USD 24 Administration Center"
+county_fips = "99000"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0436024"
+name = "Wide Ruins Community Boarding School BIA"
+county_fips = "99000"
+population = 215
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500280"
+name = "Ramah-Mountain View RNUA"
+county_fips = "99000"
+population = 215
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4903074"
+name = "Casa Del Eco Mesa NTUA"
+county_fips = "99000"
+population = 211
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500286"
+name = "Alamo-Alamo Springs"
+county_fips = "99000"
+population = 210
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3532011"
+name = "Toadlena Boarding School BIA"
+county_fips = "99000"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0435112"
+name = "Rough Rock Demonstration School BIA"
+county_fips = "99000"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4932002"
+name = "Aneth Community School BIA"
+county_fips = "99000"
+population = 192
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0435004"
+name = "Cottonwood Day School BIA"
+county_fips = "99000"
+population = 185
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400286"
+name = "White Post Mission NTUA"
+county_fips = "99000"
+population = 185
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0436011"
+name = "Hunters Point Boarding School BIA"
+county_fips = "99000"
+population = 173
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500251"
+name = "Ramah-Ramah Rural RNUA"
+county_fips = "99000"
+population = 165
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4933011"
+name = "Navajo Mountain Community Boarding School BIA"
+county_fips = "99000"
+population = 163
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3534012"
+name = "Mariano Lake Community School BIA"
+county_fips = "99000"
+population = 160
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0433002"
+name = "Chilchinbeto Community Day School BIA"
+county_fips = "99000"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503054"
+name = "Keyah 1 NAPI NTUA"
+county_fips = "99000"
+population = 133
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0436018"
+name = "Pine Springs Day School BIA"
+county_fips = "99000"
+population = 122
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3532003"
+name = "Beclabito Day School BIA"
+county_fips = "99000"
+population = 120
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3534015"
+name = "Former Pueblo Pintado Boarding School BIA"
+county_fips = "99000"
+population = 103
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3532006"
+name = "Nenahnezad Community School BIA"
+county_fips = "99000"
+population = 80
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0436014"
+name = "Kinlichee Staff Housing BIA"
+county_fips = "99000"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 42
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500266"
+name = "Ramona Smith Water Users Group Inc"
+county_fips = "99000"
+population = 77
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400208"
+name = "Rare Metals NTUA"
+county_fips = "99000"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403008"
+name = "Moenave Community"
+county_fips = "99000"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN4903073"
+name = "Cane Valley NTUA"
+county_fips = "99000"
+population = 58
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0403022"
+name = "Canyon De Chelly National Monument"
+county_fips = "99000"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0432007"
+name = "Red Rock (Red Valley) Day School BIA"
+county_fips = "99000"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3503060"
+name = "Casamero Cup NTUA"
+county_fips = "99000"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3510002"
+name = "Boardman Loop NTUA"
+county_fips = "99000"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN0400824"
+name = "Baby Rocks NTUA"
+county_fips = "99000"
+population = 44
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NN3500329"
+name = "Alamo-Chavez Springs"
+county_fips = "99000"
+population = 28
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "010109005"
+name = "Mohegan Tribal Utility Authority"
+county_fips = "99001"
+population = 31961
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "010106001"
+name = "Mashantucket Pequot Water System"
+county_fips = "99001"
+population = 22171
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_peak_ppt = 7.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "010307001"
+name = "Aquinnah Wampanoag"
+county_fips = "99001"
+population = 89
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "020000005"
+name = "SAINT REGIS MOHAWK TRIBE"
+county_fips = "99002"
+population = 5500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "020000008"
+name = "CATTARAUGUS CWS"
+county_fips = "99002"
+population = 4999
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "020000012"
+name = "ONONDAGA NATION WS"
+county_fips = "99002"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "020000001"
+name = "JIMMERSONTOWN WS"
+county_fips = "99002"
+population = 296
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "020000004"
+name = "STEAMBURG WS"
+county_fips = "99002"
+population = 288
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "020000016"
+name = "SULLIVAN HOLLOW"
+county_fips = "99002"
+population = 64
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "020011102"
+name = "SHELTON TRAILER PARK"
+county_fips = "99002"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "043740039"
+name = "CHEROKEE WATER SYSTEM"
+county_fips = "99004"
+population = 16203
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "042800003"
+name = "CHOCTAW - PEARL RIVER"
+county_fips = "99004"
+population = 16106
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "041200003"
+name = "SEMINOLE UTILITIES HOLLYWOOD"
+county_fips = "99004"
+population = 9300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "041200001"
+name = "SEMINOLE - BRIGHTON RESERVATION"
+county_fips = "99004"
+population = 6538
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.41
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "040000002"
+name = "POARCH CREEK UTILITIES - WEST"
+county_fips = "99004"
+population = 5961
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "041200004"
+name = "SEMINOLE UTILITIES IMMOKALEE"
+county_fips = "99004"
+population = 5221
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.45
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "042800002"
+name = "CHOCTAW - CONEHATTA"
+county_fips = "99004"
+population = 2144
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "041200002"
+name = "SEMINOLE - BIG CYPRESS"
+county_fips = "99004"
+population = 2132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.74
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "042800004"
+name = "CHOCTAW - TUCKER"
+county_fips = "99004"
+population = 1114
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "041210001"
+name = "MICCOSUKEE TRIBE OF INDIANS"
+county_fips = "99004"
+population = 955
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 1.35
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "042800001"
+name = "CHOCTAW - BOGUE CHITTO"
+county_fips = "99004"
+population = 919
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 19
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "043700056"
+name = "CHEROKEE - ROUGH BRANCH WATER SYSTEM"
+county_fips = "99004"
+population = 233
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "043740040"
+name = "CHEROKEE- 3200 ACRE COMMUNITY WS"
+county_fips = "99004"
+population = 164
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "043740043"
+name = "CHEROKEE - SNOWBIRD/CORNSILK COMMUNITY"
+county_fips = "99004"
+population = 103
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294506"
+name = "SOUTH WATER TREATMENT PLANT (SWTP)"
+county_fips = "99005"
+population = 24959
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293201"
+name = "MT. PLEASANT"
+county_fips = "99005"
+population = 10198
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293603"
+name = "EAST BAY WATER WORKS"
+county_fips = "99005"
+population = 7284
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294502"
+name = "PRAIRIE ISLAND"
+county_fips = "99005"
+population = 6699
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295011"
+name = "SAND PILLOW"
+county_fips = "99005"
+population = 5230
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295703"
+name = "ONEIDA #1 OR SITE #1"
+county_fips = "99005"
+population = 4393
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293611"
+name = "HANNAHVILLE COMMUNITY"
+county_fips = "99005"
+population = 4382
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294301"
+name = "VINELAND"
+county_fips = "99005"
+population = 4220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.96
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294503"
+name = "LOWER SIOUX"
+county_fips = "99005"
+population = 4000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295508"
+name = "KESHENA"
+county_fips = "99005"
+population = 3960
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.65
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295310"
+name = "DRY TOWN"
+county_fips = "99005"
+population = 3030
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295401"
+name = "LAC DU FLAMBEAU"
+county_fips = "99005"
+population = 2962
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.69
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295003"
+name = "SOUTH-CENTRAL WATER SYSTEM"
+county_fips = "99005"
+population = 2805
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293702"
+name = "LITTLE RIVER TRIBAL WATER SYSTEM"
+county_fips = "99005"
+population = 2802
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293601"
+name = "PESHAWBESTOWN"
+county_fips = "99005"
+population = 2135
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294602"
+name = "REDBY/RED LAKE"
+county_fips = "99005"
+population = 2099
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294214"
+name = "NORTHSIDE"
+county_fips = "99005"
+population = 2086
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.14
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295015"
+name = "CEX' HA CI"
+county_fips = "99005"
+population = 2002
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294902"
+name = "UPPER SIOUX COMMUNITY"
+county_fips = "99005"
+population = 1900
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295102"
+name = "NEW ODANAH"
+county_fips = "99005"
+population = 1839
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293401"
+name = "LAC VIEUX DESERT"
+county_fips = "99005"
+population = 1740
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295802"
+name = "RED CLIFF NORTH"
+county_fips = "99005"
+population = 1562
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295902"
+name = "HERTEL WEST"
+county_fips = "99005"
+population = 1281
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295601"
+name = "MOLE LAKE"
+county_fips = "99005"
+population = 1260
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295510"
+name = "NEOPIT"
+county_fips = "99005"
+population = 1162
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293304"
+name = "ACORN TRAIL"
+county_fips = "99005"
+population = 1090
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.92
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293101"
+name = "BAY MILLS"
+county_fips = "99005"
+population = 857
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295201"
+name = "STONE LAKE COMMUNITY"
+county_fips = "99005"
+population = 851
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294101"
+name = "GRAND PORTAGE"
+county_fips = "99005"
+population = 820
+source_type = "SW"
+health_vio_3yr = 5
+serious_violator = false
+vio_causes = ["SWTR", "LCR"]
+lead_90th_ppb = 13.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295205"
+name = "CARTER COMMUNITY"
+county_fips = "99005"
+population = 634
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295704"
+name = "RIDGELAND"
+county_fips = "99005"
+population = 608
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294701"
+name = "NAYTAHWAUSH"
+county_fips = "99005"
+population = 462
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294402"
+name = "VERMILION"
+county_fips = "99005"
+population = 450
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["Arsenic", "GW Rule"]
+lead_90th_ppb = 4.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294804"
+name = "REGIONAL DRINKING WATER SYSTEM"
+county_fips = "99005"
+population = 434
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294704"
+name = "WHITE EARTH"
+county_fips = "99005"
+population = 388
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294603"
+name = "PONEMAH"
+county_fips = "99005"
+population = 371
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293302"
+name = "ZEBA"
+county_fips = "99005"
+population = 350
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294305"
+name = "HINCKLEY"
+county_fips = "99005"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294201"
+name = "BALL CLUB"
+county_fips = "99005"
+population = 333
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.71
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295103"
+name = "BIRCH HILL"
+county_fips = "99005"
+population = 322
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295507"
+name = "MIDDLE VILLAGE"
+county_fips = "99005"
+population = 310
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294501"
+name = "NORTH WATER TREATMENT PLANT (NWTP)"
+county_fips = "99005"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294401"
+name = "NETT LAKE"
+county_fips = "99005"
+population = 295
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1.73
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293901"
+name = "PINE CREEK RESERVATION"
+county_fips = "99005"
+population = 271
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295104"
+name = "FRANKS FIELD"
+county_fips = "99005"
+population = 242
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.34
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293504"
+name = "HESSEL"
+county_fips = "99005"
+population = 240
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295013"
+name = "HO CHUNK VILLAGE"
+county_fips = "99005"
+population = 196
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294204"
+name = "INGER"
+county_fips = "99005"
+population = 186
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.54
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295301"
+name = "NEW POST"
+county_fips = "99005"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293501"
+name = "MANISTIQUE"
+county_fips = "99005"
+population = 147
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295901"
+name = "MAPLE PLAIN"
+county_fips = "99005"
+population = 144
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293802"
+name = "MTIGWAAKIIS"
+county_fips = "99005"
+population = 133
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295016"
+name = "HO-CHUNK CHE-NUNK"
+county_fips = "99005"
+population = 132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295012"
+name = "INDIAN HEIGHTS"
+county_fips = "99005"
+population = 126
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294202"
+name = "BENA"
+county_fips = "99005"
+population = 112
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294205"
+name = "PLANTATION"
+county_fips = "99005"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295505"
+name = "RED WING"
+county_fips = "99005"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295509"
+name = "ZOAR"
+county_fips = "99005"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.45
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294802"
+name = "RIDGE ROAD"
+county_fips = "99005"
+population = 99
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293801"
+name = "WAH WAHS NOO DA KE"
+county_fips = "99005"
+population = 99
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294702"
+name = "PONSFORD/PINE POINT"
+county_fips = "99005"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294405"
+name = "PALMQUIST"
+county_fips = "99005"
+population = 82
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295504"
+name = "TRAILER COURT"
+county_fips = "99005"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294703"
+name = "RICE LAKE"
+county_fips = "99005"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295706"
+name = "HILLSIDE"
+county_fips = "99005"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294404"
+name = "INDIAN POINT"
+county_fips = "99005"
+population = 61
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.83
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294304"
+name = "APPLE ORCHARD"
+county_fips = "99005"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055293502"
+name = "WETMORE"
+county_fips = "99005"
+population = 52
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294705"
+name = "ELBOW LAKE"
+county_fips = "99005"
+population = 50
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["LCR", "GW Rule"]
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294207"
+name = "OAK POINT"
+county_fips = "99005"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.06
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295207"
+name = "BLACKWELL COMMUNITY"
+county_fips = "99005"
+population = 39
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.2
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055295705"
+name = "SAND HILL"
+county_fips = "99005"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.71
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "055294208"
+name = "OLD AGENCY"
+county_fips = "99005"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.04
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063506008"
+name = "Mescalero Inn Of The Mt. Gods"
+county_fips = "99006"
+population = 14542
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063501124"
+name = "Zuni Pueblo"
+county_fips = "99006"
+population = 11888
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "061620001"
+name = "Kickapoo Traditional Tribe"
+county_fips = "99006"
+population = 9384
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063501109"
+name = "Isleta Eastside"
+county_fips = "99006"
+population = 8941
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "062004336"
+name = "Chickasaw Winstar Casino"
+county_fips = "99006"
+population = 8376
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "061800001"
+name = "Tunica-Biloxi Tribe of LA"
+county_fips = "99006"
+population = 8103
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "061020808"
+name = "Pottawatomie Co. Rwd #3 (dale Plant)"
+county_fips = "99006"
+population = 5780
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_peak_ppt = 4.1
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "063500120"
+name = "Santo Domingo Pueblo"
+county_fips = "99006"
+population = 5328
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063503111"
+name = "Laguna Valley"
+county_fips = "99006"
+population = 4500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063503109"
+name = "Isleta Shea-whiff"
+county_fips = "99006"
+population = 4403
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063501160"
+name = "San Felipe Pueblo"
+county_fips = "99006"
+population = 4335
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "061870043"
+name = "Alabama Coushatta #1 (Eastside)"
+county_fips = "99006"
+population = 4104
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.2
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063503115"
+name = "San Felipe Black Mesa Casino"
+county_fips = "99006"
+population = 3789
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063501100"
+name = "Pojoaque South"
+county_fips = "99006"
+population = 3644
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 1.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500110"
+name = "Jemez Pueblo"
+county_fips = "99006"
+population = 3200
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["TTHM"]
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500006"
+name = "Jicarilla Dulce"
+county_fips = "99006"
+population = 3064
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500191"
+name = "Taos Pueblo"
+county_fips = "99006"
+population = 2652
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500166"
+name = "Santa Clara Pueblo"
+county_fips = "99006"
+population = 2500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063501001"
+name = "Acoma Main"
+county_fips = "99006"
+population = 2374
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["GW Rule", "Gross Alpha"]
+lead_90th_ppb = 0.8
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063501117"
+name = "Ohkay Owingeh"
+county_fips = "99006"
+population = 2200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063501233"
+name = "Mescalero Community"
+county_fips = "99006"
+population = 1961
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "062005883"
+name = "Wyandotte Nation"
+county_fips = "99006"
+population = 1886
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500108"
+name = "Cochiti Pueblo"
+county_fips = "99006"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063503233"
+name = "Mescalero Carrizo"
+county_fips = "99006"
+population = 951
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "061870124"
+name = "Alabama Coushatta #2 (Westside)"
+county_fips = "99006"
+population = 950
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063503013"
+name = "Mescalero Goat Summit"
+county_fips = "99006"
+population = 845
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500119"
+name = "Nambe Pueblo"
+county_fips = "99006"
+population = 800
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+vio_causes = ["Arsenic", "Uranium"]
+lead_90th_ppb = 1.4
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500122"
+name = "Tesuque Pueblo"
+county_fips = "99006"
+population = 800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "061000101"
+name = "Eastern Shawnee"
+county_fips = "99006"
+population = 796
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500123"
+name = "Zia Pueblo"
+county_fips = "99006"
+population = 775
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 0.5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063504118"
+name = "Santa Ana Eastside"
+county_fips = "99006"
+population = 759
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063502111"
+name = "Laguna Paguate"
+county_fips = "99006"
+population = 757
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063502233"
+name = "Mescalero Windmill"
+county_fips = "99006"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500116"
+name = "San Ildefonso Pueblo"
+county_fips = "99006"
+population = 608
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "062004183"
+name = "Kickapoo Housing Complex"
+county_fips = "99006"
+population = 499
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500114"
+name = "Sandia Pueblo"
+county_fips = "99006"
+population = 490
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "062002156"
+name = "Cherokee Kenwood Water District"
+county_fips = "99006"
+population = 487
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "064026001"
+name = "Pawnee Tribal Complex"
+county_fips = "99006"
+population = 485
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "062004108"
+name = "Sac & Fox Nation"
+county_fips = "99006"
+population = 479
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063568423"
+name = "Cochiti Lake"
+county_fips = "99006"
+population = 450
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0.5
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063506193"
+name = "Tesuque Mobile Home Community"
+county_fips = "99006"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "062005885"
+name = "Tonkawa Tribe Of Oklahoma"
+county_fips = "99006"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063003614"
+name = "Ponca Tribe Of Oklahoma"
+county_fips = "99006"
+population = 360
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063507009"
+name = "Mescalero Eight Canyon"
+county_fips = "99006"
+population = 333
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063006122"
+name = "Jones Academy"
+county_fips = "99006"
+population = 290
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063501111"
+name = "Laguna Encinal"
+county_fips = "99006"
+population = 236
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063506233"
+name = "Mescalero Fence Canyon"
+county_fips = "99006"
+population = 173
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500113"
+name = "Picuris Pueblo"
+county_fips = "99006"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063502084"
+name = "Isleta Los Charcos"
+county_fips = "99006"
+population = 114
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063509008"
+name = "Mescalero Nogal Canyon"
+county_fips = "99006"
+population = 33
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063500007"
+name = "Jicarilla South Woodyard"
+county_fips = "99006"
+population = 33
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "063507011"
+name = "Mescalero Whitetail"
+county_fips = "99006"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "070000003"
+name = "SAC & FOX (MESKWAKI) IN IOWA"
+county_fips = "99007"
+population = 4765
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "070000007"
+name = "OMAHA TRIBE PWS"
+county_fips = "99007"
+population = 1800
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0.78
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "073117308"
+name = "PENDER, VILLAGE OF"
+county_fips = "99007"
+population = 1100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "073104305"
+name = "EMERSON, VILLAGE OF"
+county_fips = "99007"
+population = 820
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "070000005"
+name = "WINNEBAGO, VILLAGE OF"
+county_fips = "99007"
+population = 787
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.37
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "073117301"
+name = "WALTHILL, VILLAGE OF"
+county_fips = "99007"
+population = 780
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "070000004"
+name = "SANTEE UTILITY COMMISSION"
+county_fips = "99007"
+population = 725
+source_type = "GW"
+health_vio_3yr = 10
+serious_violator = false
+vio_causes = ["GW Rule", "Coliform"]
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "070000002"
+name = "KICKAPOO TRIBAL WATERWORKS"
+county_fips = "99007"
+population = 520
+source_type = "SW"
+health_vio_3yr = 22
+serious_violator = false
+vio_causes = ["SWTR", "DBP/TOC", "TTHM"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "073120301"
+name = "THURSTON CO RURAL WATER"
+county_fips = "99007"
+population = 448
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "070000008"
+name = "IOWA TRIBE OF KS & NE"
+county_fips = "99007"
+population = 192
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "070000010"
+name = "WINNEBAGO TRIBE- THUNDER WAY HOUSING"
+county_fips = "99007"
+population = 160
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "070000006"
+name = "WINNEBAGO TRIBE POW WOW GROUNDS"
+county_fips = "99007"
+population = 160
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.53
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "073117307"
+name = "ROSALIE, VILLAGE OF"
+county_fips = "99007"
+population = 156
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "070000025"
+name = "WINNEBAGO TRIBE MISSION NORTH"
+county_fips = "99007"
+population = 145
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "073117303"
+name = "THURSTON, VILLAGE OF"
+county_fips = "99007"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "070000013"
+name = "SAC & FOX NATION OF MISSOURI"
+county_fips = "99007"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890023"
+name = "BELCOURT-TURTLE MTN RURAL WATER SYSTEM"
+county_fips = "99008"
+population = 13500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690475"
+name = "PINE RIDGE WATER SYSTEM"
+county_fips = "99008"
+population = 7482
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690510"
+name = "STANDING ROCK RURAL WATER SYSTEM"
+county_fips = "99008"
+population = 6839
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["SWTR"]
+lead_90th_ppb = 6.27
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690474"
+name = "KYLE WATER SYSTEM"
+county_fips = "99008"
+population = 6526
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690516"
+name = "SICANGU MNI WICONI RURAL WATER SYSTEM"
+county_fips = "99008"
+population = 5610
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690528"
+name = "ROSEBUD RURAL WATER SYSTEM"
+county_fips = "99008"
+population = 5500
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0.35
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090091"
+name = "TOWN OF BROWNING"
+county_fips = "99008"
+population = 4671
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890025"
+name = "SPIRIT LAKE WATER MANAGEMENT RWS"
+county_fips = "99008"
+population = 4400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "085690004"
+name = "ARAPAHOE COMM WATER SYSTEM"
+county_fips = "99008"
+population = 4100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084990002"
+name = "URIAH HEEPS SPRING WATER SYSTEM"
+county_fips = "99008"
+population = 3750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690480"
+name = "OGLALA RWS PIPELINE"
+county_fips = "99008"
+population = 3562
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090051"
+name = "POPLAR, CITY OF"
+county_fips = "99008"
+population = 3025
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090058"
+name = "WOLF POINT CITY OF"
+county_fips = "99008"
+population = 3000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "085690003"
+name = "FORT WASHAKIE"
+county_fips = "99008"
+population = 2620
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_peak_ppt = 9.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "083090064"
+name = "LAME DEER WATER SYSTEM"
+county_fips = "99008"
+population = 2605
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090041"
+name = "FORT BELKNAP AGENCY WATER SYSTEM"
+county_fips = "99008"
+population = 2600
+source_type = "SW"
+health_vio_3yr = 25
+serious_violator = false
+vio_causes = ["DBP/TOC", "TTHM"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890029"
+name = "NEW TOWN, CITY OF"
+county_fips = "99008"
+population = 2528
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690532"
+name = "MISSION WATER SYSTEM"
+county_fips = "99008"
+population = 2500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.59
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690020"
+name = "ST. FRANCIS"
+county_fips = "99008"
+population = 2450
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0.18
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890026"
+name = "DAKOTA MAGIC CASINO"
+county_fips = "99008"
+population = 2360
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690021"
+name = "WANBLEE EAST"
+county_fips = "99008"
+population = 2179
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090011"
+name = "CROW AGENCY WATER SYSTEM"
+county_fips = "99008"
+population = 2057
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "080890010"
+name = "TOWAOC WATER SYSTEM"
+county_fips = "99008"
+population = 2020
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["TTHM"]
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090075"
+name = "ROCKY BOY'S RURAL WATER"
+county_fips = "99008"
+population = 2000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "085690002"
+name = "ETHETE WATER SYSTEM"
+county_fips = "99008"
+population = 1950
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["SWTR"]
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "080890001"
+name = "IGNACIO-SOUTHERN UTE RURAL WATER SYSTEM"
+county_fips = "99008"
+population = 1777
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090050"
+name = "ASSINIBOINE & SIOUX RURAL WATER SYSTEM"
+county_fips = "99008"
+population = 1726
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690022"
+name = "WHITE HORSE CREEK WATER SYSTEM"
+county_fips = "99008"
+population = 1690
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690441"
+name = "LOWER BRULE RURAL WATER SUPPLY SYSTEM"
+county_fips = "99008"
+population = 1637
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090090"
+name = "TWO MEDICINE WATER - EAST GLACIER"
+county_fips = "99008"
+population = 1504
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["SWTR"]
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890016"
+name = "LITTLE SHELL"
+county_fips = "99008"
+population = 1500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690538"
+name = "WOLF CREEK SCHOOL"
+county_fips = "99008"
+population = 1450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090079"
+name = "ROCKY BOY AGENCY WATER SYSTEM"
+county_fips = "99008"
+population = 1442
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690440"
+name = "FORT THOMPSON WATER SYSTEM"
+county_fips = "99008"
+population = 1375
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.66
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890015"
+name = "FOUR BEARS WATER SYSTEM"
+county_fips = "99008"
+population = 1200
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.82
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690458"
+name = "OLD AGENCY WATER SYSTEM"
+county_fips = "99008"
+population = 1180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.65
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890001"
+name = "MANDAREE WATER PLANT"
+county_fips = "99008"
+population = 1034
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.48
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890002"
+name = "WHITE SHIELD WATER TREATMENT PLANT"
+county_fips = "99008"
+population = 952
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890030"
+name = "PARSHALL, CITY OF"
+county_fips = "99008"
+population = 884
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.96
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090044"
+name = "HAYS/WHITE COW CANYON WS"
+county_fips = "99008"
+population = 840
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084990003"
+name = "WHITEROCKS WATER SYSTEM"
+county_fips = "99008"
+population = 812
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890003"
+name = "TWIN BUTTES WATER PLANT"
+county_fips = "99008"
+population = 792
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.98
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690471"
+name = "WANBLEE WATER SYSTEM"
+county_fips = "99008"
+population = 773
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890017"
+name = "PARSHALL-LUCKY MOUND"
+county_fips = "99008"
+population = 720
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["TTHM"]
+lead_90th_ppb = 1.31
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "085690008"
+name = "ARAPAHOE INDUSTRIAL PARK"
+county_fips = "99008"
+population = 650
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090004"
+name = "BEDROCKBABB WATER SYSTEM"
+county_fips = "99008"
+population = 645
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090063"
+name = "BUSBY COMMUNITY WATER SYSTEM"
+county_fips = "99008"
+population = 535
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690437"
+name = "CROW CREEK TRIBAL SCHOOL"
+county_fips = "99008"
+population = 516
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.47
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690512"
+name = "RED CLOUD SCHOOL"
+county_fips = "99008"
+population = 501
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084990004"
+name = "WHITE MESA WATER SYSTEM"
+county_fips = "99008"
+population = 460
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090053"
+name = "FRAZER WATER SYSTEM"
+county_fips = "99008"
+population = 452
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690468"
+name = "CRAZY HORSE SCHOOL"
+county_fips = "99008"
+population = 428
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690481"
+name = "ALLEN WATER SYSTEM"
+county_fips = "99008"
+population = 420
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690533"
+name = "MARTY WATER SYSTEM"
+county_fips = "99008"
+population = 420
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["Disinfectant"]
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090012"
+name = "PRYOR WATER SYSTEM"
+county_fips = "99008"
+population = 406
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090005"
+name = "HEART BUTTE WATER SYSTEM"
+county_fips = "99008"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690466"
+name = "AMERICAN HORSE SCHOOL"
+county_fips = "99008"
+population = 400
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090074"
+name = "EAGLEMAN COMMUNITY WATER"
+county_fips = "99008"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690465"
+name = "FLANDREAU SCHOOL"
+county_fips = "99008"
+population = 375
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090057"
+name = "BROCKTON, TOWN OF"
+county_fips = "99008"
+population = 375
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090031"
+name = "ST IGNATIUS (MISSION) SO.SIDE"
+county_fips = "99008"
+population = 356
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690033"
+name = "SUNRISE WATER SYSTEM"
+county_fips = "99008"
+population = 340
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690485"
+name = "PINE RIDGE HOSPITAL"
+county_fips = "99008"
+population = 316
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090008"
+name = "SEVILLE WATER SYSTEM"
+county_fips = "99008"
+population = 300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090014"
+name = "WYOLA WATER SYSTEM"
+county_fips = "99008"
+population = 281
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690467"
+name = "WOUNDED KNEE DISTRICT SCHOOL"
+county_fips = "99008"
+population = 280
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090036"
+name = "PACHE WATER SYSTEM"
+county_fips = "99008"
+population = 276
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690457"
+name = "LONG HOLLOW WATER SYSTEM"
+county_fips = "99008"
+population = 265
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690534"
+name = "LAKE ANDES TRIBAL HOUSING WATER SYSTEM"
+county_fips = "99008"
+population = 264
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["Disinfectant"]
+lead_90th_ppb = 4.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690478"
+name = "WOUNDED KNEE WATER SYSTEM"
+county_fips = "99008"
+population = 255
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090007"
+name = "STARR SCHOOL WATER SYSTEM"
+county_fips = "99008"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090009"
+name = "HEART BUTTE SCHOOL"
+county_fips = "99008"
+population = 250
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690460"
+name = "ENEMY SWIM WATER SYSTEM"
+county_fips = "99008"
+population = 230
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090032"
+name = "TURTLE LAKE WATER SYSTEM"
+county_fips = "99008"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090047"
+name = "MNIHNAPA WATER SYSTEM"
+county_fips = "99008"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090024"
+name = "ELMO WATER SYSTEM"
+county_fips = "99008"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690027"
+name = "PIERRE INDIAN LEARNING CENTER"
+county_fips = "99008"
+population = 214
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090061"
+name = "ASHLAND COMMUNITY WATER SYSTEM"
+county_fips = "99008"
+population = 210
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090034"
+name = "DIXON, TOWN OF"
+county_fips = "99008"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690536"
+name = "WAGNER SOUTH HOUSING WATER SYSTEM"
+county_fips = "99008"
+population = 200
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["Disinfectant"]
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690025"
+name = "EAGLE NEST HOMES"
+county_fips = "99008"
+population = 195
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690535"
+name = "WAGNER NORTH HOUSING WATER SYSTEM"
+county_fips = "99008"
+population = 180
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["Disinfectant"]
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690526"
+name = "SOUTH IDEAL"
+county_fips = "99008"
+population = 176
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890040"
+name = "SELFRIDGE, CITY OF"
+county_fips = "99008"
+population = 160
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.57
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690439"
+name = "CROW CREEK SIOUX TRIBE WATER SYSTEM"
+county_fips = "99008"
+population = 130
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090052"
+name = "FORT KIPP SUBDIVISION WATER SYSTEM"
+county_fips = "99008"
+population = 130
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690461"
+name = "PEEVER FLATS WATER SYSTEM"
+county_fips = "99008"
+population = 129
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.19
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690032"
+name = "RED ROCKS WATER SYSTEM"
+county_fips = "99008"
+population = 125
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090027"
+name = "ARLEE"
+county_fips = "99008"
+population = 124
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090309"
+name = "BIG ARM WATER SYSTEM"
+county_fips = "99008"
+population = 116
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690484"
+name = "WAKPAMNI WATER SYSTEM"
+county_fips = "99008"
+population = 104
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090033"
+name = "WOODCOCK WATER SYSTEM"
+county_fips = "99008"
+population = 101
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090062"
+name = "BIRNEY VILLAGE"
+county_fips = "99008"
+population = 96
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690472"
+name = "POTATO CREEK WATER SYSTEM"
+county_fips = "99008"
+population = 95
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690456"
+name = "RED IRON LAKE WATER SYSTEM"
+county_fips = "99008"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090029"
+name = "MISSION DAM WATER SYSTEM"
+county_fips = "99008"
+population = 87
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090030"
+name = "SCHLEY WATER SYSTEM"
+county_fips = "99008"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090045"
+name = "OLD HAYS"
+county_fips = "99008"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690438"
+name = "BIG BEND WATER SYSTEM"
+county_fips = "99008"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.18
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690029"
+name = "NORTH MARTIN WATER SYSTEM"
+county_fips = "99008"
+population = 78
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890041"
+name = "SOLEN, CITY OF"
+county_fips = "99008"
+population = 72
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.39
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090023"
+name = "DIXON (OLD AGENCY)"
+county_fips = "99008"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090305"
+name = "CHIEF MARTIN CHARLO HOMESITE"
+county_fips = "99008"
+population = 66
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090002"
+name = "BLACKFEET DORM. WATER SYSTEM"
+county_fips = "99008"
+population = 66
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083890042"
+name = "WARWICK CITY OF"
+county_fips = "99008"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690030"
+name = "NORTH ALLEN WATER SYSTEM"
+county_fips = "99008"
+population = 65
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690483"
+name = "WOLF CREEK WATER SYSTEM"
+county_fips = "99008"
+population = 65
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690462"
+name = "FINLEY HEIGHTS WATER SYSTEM"
+county_fips = "99008"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.35
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690463"
+name = "VEBLEN FLATS"
+county_fips = "99008"
+population = 60
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 0.31
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090003"
+name = "BLACKFOOT WATER SYSTEM"
+county_fips = "99008"
+population = 56
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690498"
+name = "MILK`S CAMP WATER SYSTEM"
+county_fips = "99008"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090026"
+name = "HOULE VILLA WATER SYSTEM"
+county_fips = "99008"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090025"
+name = "EVARO WATER SYSTEM"
+county_fips = "99008"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090021"
+name = "CLARICE PAUL WATER SYSTEM"
+county_fips = "99008"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090038"
+name = "GRAY WOLF VILLAGE"
+county_fips = "99008"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090312"
+name = "HOT SPRINGS COURT"
+county_fips = "99008"
+population = 26
+source_type = "GW"
+health_vio_3yr = 11
+serious_violator = false
+vio_causes = ["Fluoride"]
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "084690026"
+name = "MNI WICONI WTP / CORELINE"
+county_fips = "99008"
+population = 25
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "083090022"
+name = "DAYTON WATER SYSTEM"
+county_fips = "99008"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605013"
+name = "Pechanga"
+county_fips = "99009"
+population = 29100
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400692"
+name = "GRIC DPW Wild Horse Pass"
+county_fips = "99009"
+population = 22795
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400109"
+name = "Salt River Public Works"
+county_fips = "99009"
+population = 20951
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600142"
+name = "Morongo"
+county_fips = "99009"
+population = 16000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400693"
+name = "WMATUA Miner Flat"
+county_fips = "99009"
+population = 15570
+source_type = "SW"
+health_vio_3yr = 11
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605153"
+name = "Pala North"
+county_fips = "99009"
+population = 14280
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+vio_causes = ["GW Rule", "Nitrate"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_peak_ppt = 6.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "090605107"
+name = "Yocha Dehe Potable Water System"
+county_fips = "99009"
+population = 12800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605024"
+name = "Sycuan"
+county_fips = "99009"
+population = 12350
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400090"
+name = "Ak-Chin Village"
+county_fips = "99009"
+population = 11646
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["DBP/TOC", "SWTR"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600058"
+name = "Red Hawk Casino - Shingle Springs"
+county_fips = "99009"
+population = 11268
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600154"
+name = "Table Mountain Rancheria"
+county_fips = "99009"
+population = 10675
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600158"
+name = "Viejas Community System"
+county_fips = "99009"
+population = 9600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400114"
+name = "SCUA Upper Seven Mile"
+county_fips = "99009"
+population = 8478
+source_type = "GW"
+health_vio_3yr = 11
+serious_violator = false
+vio_causes = ["GW Rule", "Coliform"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400088"
+name = "Fort McDowell Community"
+county_fips = "99009"
+population = 7260
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 3.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600147"
+name = "Rincon Northern"
+county_fips = "99009"
+population = 7003
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_peak_ppt = 8.9
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "090605012"
+name = "Pauma"
+county_fips = "99009"
+population = 5700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400089"
+name = "Quechan Utility"
+county_fips = "99009"
+population = 5660
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 6.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400047"
+name = "GRIC DPW Sacaton"
+county_fips = "99009"
+population = 5307
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400042"
+name = "Sells Intertie"
+county_fips = "99009"
+population = 4000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400106"
+name = "Polacca"
+county_fips = "99009"
+population = 3890
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+vio_causes = ["GW Rule", "Arsenic", "Coliform"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600226"
+name = "Big River Development"
+county_fips = "99009"
+population = 3550
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 2.7
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605126"
+name = "Hoopa Valley-Wide System"
+county_fips = "99009"
+population = 3500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400051"
+name = "Colorado River Regional Water System"
+county_fips = "99009"
+population = 3476
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605047"
+name = "Colusa Southern System"
+county_fips = "99009"
+population = 3474
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090415013"
+name = "Town of Parker"
+county_fips = "99009"
+population = 3360
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400300"
+name = "Arizona Village"
+county_fips = "99009"
+population = 3211
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["Coliform", "GW Rule"]
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400110"
+name = "SCUA Bylas"
+county_fips = "99009"
+population = 3160
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+vio_causes = ["GW Rule", "Coliform", "SWTR"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400101"
+name = "Grand Canyon West"
+county_fips = "99009"
+population = 3120
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 2.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400302"
+name = "Avi Casino"
+county_fips = "99009"
+population = 3001
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600151"
+name = "Soboba"
+county_fips = "99009"
+population = 3000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400076"
+name = "WMATUA Hondah-McNary"
+county_fips = "99009"
+population = 2988
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600122"
+name = "Bishop Paiute-Shoshone Tribe"
+county_fips = "99009"
+population = 2735
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400092"
+name = "GRIC DPW Casa Blanca_Bapchule"
+county_fips = "99009"
+population = 2603
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400243"
+name = "WMATUA Cibecue"
+county_fips = "99009"
+population = 2590
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400343"
+name = "Tonto Apache"
+county_fips = "99009"
+population = 2580
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400096"
+name = "GRIC DPW Stotonic"
+county_fips = "99009"
+population = 2566
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600156"
+name = "Tule River Reservation Main"
+county_fips = "99009"
+population = 2560
+source_type = "SW"
+health_vio_3yr = 9
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200373"
+name = "Las Vegas Paiute Snow Mountain"
+county_fips = "99009"
+population = 2340
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400116"
+name = "Yavapai Apache - Middle Verde"
+county_fips = "99009"
+population = 2200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600125"
+name = "Chemehuevi Water"
+county_fips = "99009"
+population = 2200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400740"
+name = "San Carlos Apache Health Center"
+county_fips = "99009"
+population = 2085
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605083"
+name = "Redding Rancheria"
+county_fips = "99009"
+population = 2015
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 5
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400108"
+name = "Peach Springs"
+county_fips = "99009"
+population = 1865
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093503042"
+name = "Torreon-Ojo Encino East - NTUA"
+county_fips = "99009"
+population = 1864
+source_type = "SW"
+health_vio_3yr = 6
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 2.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400104"
+name = "Upper Moenkopi"
+county_fips = "99009"
+population = 1740
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400700"
+name = "Hotevilla Village"
+county_fips = "99009"
+population = 1601
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093500302"
+name = "Rock Springs Community - NTUA"
+county_fips = "99009"
+population = 1574
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605125"
+name = "Bear River/Singley Hill"
+county_fips = "99009"
+population = 1530
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400035"
+name = "San Xavier West"
+county_fips = "99009"
+population = 1511
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400259"
+name = "Shungopavi"
+county_fips = "99009"
+population = 1430
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["GW Rule", "Arsenic", "LCR"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400226"
+name = "Greater Santa Rosa Regional"
+county_fips = "99009"
+population = 1352
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400001"
+name = "Topawa Intertie"
+county_fips = "99009"
+population = 1318
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400105"
+name = "Kykotsmovi"
+county_fips = "99009"
+population = 1302
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600237"
+name = "California Village"
+county_fips = "99009"
+population = 1290
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605017"
+name = "San Pasqual District A"
+county_fips = "99009"
+population = 1225
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200166"
+name = "Fallon-Paiute Shoshone Tribe"
+county_fips = "99009"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600118"
+name = "Barona North"
+county_fips = "99009"
+population = 1171
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400020"
+name = "Vaya Chin Intertie"
+county_fips = "99009"
+population = 1151
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400228"
+name = "Mission View Mobile Home Park (Tucson Water Consec"
+county_fips = "99009"
+population = 1125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400676"
+name = "Cocopah Bend RV & Golf Resort"
+county_fips = "99009"
+population = 1095
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605007"
+name = "La Jolla Eastern"
+county_fips = "99009"
+population = 1076
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400395"
+name = "Hopi High School - BIA"
+county_fips = "99009"
+population = 1005
+source_type = "GW"
+health_vio_3yr = 21
+serious_violator = false
+vio_causes = ["GW Rule", "Fluoride", "Arsenic"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600148"
+name = "Santa Rosa Rancheria"
+county_fips = "99009"
+population = 1000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200169"
+name = "Wadsworth"
+county_fips = "99009"
+population = 950
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400687"
+name = "Bacavi Village"
+county_fips = "99009"
+population = 943
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400054"
+name = "BIA Keams Canyon"
+county_fips = "99009"
+population = 925
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093534021"
+name = "Wingate High School - BIE"
+county_fips = "99009"
+population = 900
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400102"
+name = "Havasupai Village"
+county_fips = "99009"
+population = 885
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600030"
+name = "Coyote Valley System"
+county_fips = "99009"
+population = 850
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605129"
+name = "Oasis Mobile Home Park"
+county_fips = "99009"
+population = 826
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093534022"
+name = "Wingate Elementary School (New) - BIE"
+county_fips = "99009"
+population = 800
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 3.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200168"
+name = "Nixon"
+county_fips = "99009"
+population = 800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400006"
+name = "Covered Wells Regional"
+county_fips = "99009"
+population = 740
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605080"
+name = "San Pasqual District B"
+county_fips = "99009"
+population = 705
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400112"
+name = "SCUA Lower Peridot"
+county_fips = "99009"
+population = 702
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+vio_causes = ["GW Rule", "Coliform"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200360"
+name = "Walker River Paiute Tribe"
+county_fips = "99009"
+population = 662
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400706"
+name = "Salt River Lehi"
+county_fips = "99009"
+population = 652
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400301"
+name = "Mesquite Creek"
+county_fips = "99009"
+population = 650
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605119"
+name = "Bear River - Tish Non Village"
+county_fips = "99009"
+population = 650
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400049"
+name = "Dishchii Bikoh Community School - BIA Charter"
+county_fips = "99009"
+population = 622
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200369"
+name = "Hungry Valley (Reno-Sparks)"
+county_fips = "99009"
+population = 620
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600145"
+name = "Point Arena Rancheria"
+county_fips = "99009"
+population = 616
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400699"
+name = "SCUA Beverly Hills"
+county_fips = "99009"
+population = 612
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400107"
+name = "Sipaulovi (Lower Sipaulovi/Lower Mishongnovi)"
+county_fips = "99009"
+population = 609
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600260"
+name = "Lytton Rancheria Water System"
+county_fips = "99009"
+population = 600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600120"
+name = "Big Pine Paiute Band"
+county_fips = "99009"
+population = 600
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["DBP/TOC"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400239"
+name = "SCUA Cutter"
+county_fips = "99009"
+population = 574
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400119"
+name = "Yavapai Apache - Clarkdale"
+county_fips = "99009"
+population = 555
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093534020"
+name = "Fort Wingate Community"
+county_fips = "99009"
+population = 550
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600138"
+name = "Lone Pine"
+county_fips = "99009"
+population = 535
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200171"
+name = "Yerington (Campbell Ranch)"
+county_fips = "99009"
+population = 512
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["Arsenic", "LCR"]
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400394"
+name = "Mishongnovi (Upper Sipaulovi/Upper Mishongnovi)"
+county_fips = "99009"
+population = 490
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600141"
+name = "Middletown Rancheria Community Water System"
+county_fips = "99009"
+population = 487
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400030"
+name = "Pisinemo Intertie"
+county_fips = "99009"
+population = 472
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400393"
+name = "Lower Moencopi -  Spring Source"
+county_fips = "99009"
+population = 465
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1.1
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200379"
+name = "Reno Sparks Indian Colony"
+county_fips = "99009"
+population = 457
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200165"
+name = "Ft. McDermitt Paiute-Shoshone - Lower"
+county_fips = "99009"
+population = 456
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093534001"
+name = "Eastern Navajo Agency - BIE"
+county_fips = "99009"
+population = 455
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 9.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200162"
+name = "Washoe Tribe Dresslerville Community"
+county_fips = "99009"
+population = 452
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200372"
+name = "Duck Valley Newtown"
+county_fips = "99009"
+population = 450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200161"
+name = "Washoe Tribe Carson Colony"
+county_fips = "99009"
+population = 450
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400041"
+name = "Kerwo Intertie"
+county_fips = "99009"
+population = 441
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400003"
+name = "Chui Chu"
+county_fips = "99009"
+population = 420
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605164"
+name = "Big Valley Rancheria Water District"
+county_fips = "99009"
+population = 417
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605015"
+name = "Round Valley Piner"
+county_fips = "99009"
+population = 409
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600121"
+name = "Big Sandy Rancheria"
+county_fips = "99009"
+population = 408
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+vio_causes = ["GW Rule", "Uranium"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400274"
+name = "Kaibab Village"
+county_fips = "99009"
+population = 407
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093534024"
+name = "Dzilthnaodithhle Boarding School - BIE"
+county_fips = "99009"
+population = 400
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605045"
+name = "Campo Church Road System (HUD Homes)"
+county_fips = "99009"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400227"
+name = "San Xavier Ord (East)"
+county_fips = "99009"
+population = 390
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400316"
+name = "Hopi Veterans Center"
+county_fips = "99009"
+population = 388
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 6.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605130"
+name = "Torres-Martinez Clinic"
+county_fips = "99009"
+population = 379
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600202"
+name = "Havasu Water Company"
+county_fips = "99009"
+population = 361
+source_type = "SW"
+health_vio_3yr = 29
+serious_violator = false
+vio_causes = ["SWTR", "TTHM", "LCR"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600144"
+name = "Pala South"
+county_fips = "99009"
+population = 360
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600227"
+name = "Lost Lake Resort"
+county_fips = "99009"
+population = 355
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400111"
+name = "SCUA Lower Peridot Bush"
+county_fips = "99009"
+population = 342
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400040"
+name = "Little Tucson"
+county_fips = "99009"
+population = 328
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600150"
+name = "Santa Ysabel Main"
+county_fips = "99009"
+population = 325
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400071"
+name = "Cocopah West"
+county_fips = "99009"
+population = 325
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600146"
+name = "Rincon Paradise Creek"
+county_fips = "99009"
+population = 305
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605120"
+name = "Mitomkai Tribal Water System"
+county_fips = "99009"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605143"
+name = "Yurok - Terwer Water System"
+county_fips = "99009"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605008"
+name = "La Jolla Western"
+county_fips = "99009"
+population = 296
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400215"
+name = "TOCC"
+county_fips = "99009"
+population = 280
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400073"
+name = "Cocopah East"
+county_fips = "99009"
+population = 280
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605160"
+name = "DD Mobile Home Park"
+county_fips = "99009"
+population = 275
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["Arsenic", "GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400242"
+name = "SCUA Upper Peridot"
+county_fips = "99009"
+population = 275
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600194"
+name = "River Reflections Estates"
+county_fips = "99009"
+population = 267
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400057"
+name = "Second Mesa Day School - BIA"
+county_fips = "99009"
+population = 255
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200362"
+name = "Sutcliffe"
+county_fips = "99009"
+population = 250
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600362"
+name = "Washoe Tribe Woodfords"
+county_fips = "99009"
+population = 250
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600133"
+name = "Shanel Tribal Utility District"
+county_fips = "99009"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400220"
+name = "Comobabi Intertie"
+county_fips = "99009"
+population = 240
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400273"
+name = "SCUA Skill Center"
+county_fips = "99009"
+population = 234
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605124"
+name = "Table Bluff (New) Reservation"
+county_fips = "99009"
+population = 230
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400244"
+name = "WMATUA Carrizo"
+county_fips = "99009"
+population = 228
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 1.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600159"
+name = "Utu Utu Gwaitu Paiute Tribe"
+county_fips = "99009"
+population = 222
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605060"
+name = "Howonquet Community(Smith River)"
+county_fips = "99009"
+population = 220
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605014"
+name = "Yurok - Requa"
+county_fips = "99009"
+population = 215
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600126"
+name = "Cold Springs Main"
+county_fips = "99009"
+population = 209
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605019"
+name = "Santa Rosa Reservation"
+county_fips = "99009"
+population = 205
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200364"
+name = "Battle Mountain"
+county_fips = "99009"
+population = 195
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 17
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605150"
+name = "Susanville Upper Rancheria"
+county_fips = "99009"
+population = 190
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400118"
+name = "Yavapai Apache - Camp Verde"
+county_fips = "99009"
+population = 177
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600130"
+name = "Bermuda Palms"
+county_fips = "99009"
+population = 172
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200163"
+name = "Duckwater"
+county_fips = "99009"
+population = 166
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400018"
+name = "Santa Rosa Ranch Intertie"
+county_fips = "99009"
+population = 165
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093534011"
+name = "Pueblo Pintado Community School (New) - BIA"
+county_fips = "99009"
+population = 160
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600135"
+name = "Kashia"
+county_fips = "99009"
+population = 153
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605118"
+name = "Redwood Valley Rancheria"
+county_fips = "99009"
+population = 152
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605004"
+name = "Grindstone Rancheria"
+county_fips = "99009"
+population = 150
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["SWTR"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400037"
+name = "Kaka"
+county_fips = "99009"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200067"
+name = "Duck Valley Owyhee"
+county_fips = "99009"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200359"
+name = "Washoe Tribe Stewart"
+county_fips = "99009"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400036"
+name = "San Pedro"
+county_fips = "99009"
+population = 135
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400038"
+name = "Vamori"
+county_fips = "99009"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605006"
+name = "Yurok - Weitchpec"
+county_fips = "99009"
+population = 120
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["SWTR"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600129"
+name = "Fort Independence"
+county_fips = "99009"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400029"
+name = "Cowlic"
+county_fips = "99009"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093534003"
+name = "Dibe Yazhi Habitiin (Borrego Pass) Day School-BIE"
+county_fips = "99009"
+population = 120
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["GW Rule", "Coliform"]
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605147"
+name = "Los Coyotes"
+county_fips = "99009"
+population = 114
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605116"
+name = "Torres-Martinez Avenue 64"
+county_fips = "99009"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200164"
+name = "Ft. McDermitt Paiute-Shoshone - Upper"
+county_fips = "99009"
+population = 110
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["Coliform", "GW Rule"]
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400004"
+name = "Fresnal"
+county_fips = "99009"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600057"
+name = "Old Campo"
+county_fips = "99009"
+population = 102
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600139"
+name = "Manchester Rancheria"
+county_fips = "99009"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400695"
+name = "Salt River North Mesa"
+county_fips = "99009"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200376"
+name = "Las Vegas Paiute Colony"
+county_fips = "99009"
+population = 100
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605025"
+name = "Upper Lake Hardisty System"
+county_fips = "99009"
+population = 98
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090408027"
+name = "Moccasin Domestic Water Improvement District"
+county_fips = "99009"
+population = 96
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600134"
+name = "Yurok - Wautec"
+county_fips = "99009"
+population = 96
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["SWTR"]
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605062"
+name = "Pit River Montgomery Creek Rancheria"
+county_fips = "99009"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400277"
+name = "Six Mile and Steamboat Village"
+county_fips = "99009"
+population = 88
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600128"
+name = "Fort Bidwell Reservation"
+county_fips = "99009"
+population = 88
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605073"
+name = "Round Valley Agency"
+county_fips = "99009"
+population = 84
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605132"
+name = "Mesa Grande - Black Canyon"
+county_fips = "99009"
+population = 81
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400027"
+name = "Ventana"
+county_fips = "99009"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605102"
+name = "Shackleford Creek Community Water System"
+county_fips = "99009"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400016"
+name = "Kohatk"
+county_fips = "99009"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605033"
+name = "Yurok - Kepel"
+county_fips = "99009"
+population = 76
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["SWTR", "GW Rule"]
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605146"
+name = "La Posta Upper"
+county_fips = "99009"
+population = 73
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Nitrate"]
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600038"
+name = "Montano Ranch"
+county_fips = "99009"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400008"
+name = "Charco 27"
+county_fips = "99009"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605057"
+name = "Pulikla Tribe"
+county_fips = "99009"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605122"
+name = "Turner Trailer Park"
+county_fips = "99009"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605121"
+name = "Arviso - Mobile Home Park"
+county_fips = "99009"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600021"
+name = "Toledo MHP"
+county_fips = "99009"
+population = 68
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605145"
+name = "Rancho Villanueva LLC"
+county_fips = "99009"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400019"
+name = "New Fields"
+county_fips = "99009"
+population = 67
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605046"
+name = "Colusa Northern System"
+county_fips = "99009"
+population = 67
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093534006"
+name = "Hanaadli Huerfano Boarding School - BIE"
+county_fips = "99009"
+population = 65
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400005"
+name = "Queens Well"
+county_fips = "99009"
+population = 64
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600059"
+name = "South Campo"
+county_fips = "99009"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605041"
+name = "Pit River XL Rancheria"
+county_fips = "99009"
+population = 61
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600033"
+name = "Aguirre MHP"
+county_fips = "99009"
+population = 60
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605021"
+name = "Original Sherwood Valley Rancheria"
+county_fips = "99009"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600056"
+name = "La Posta Lower Community"
+county_fips = "99009"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600115"
+name = "San Felipe Water System"
+county_fips = "99009"
+population = 52
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600036"
+name = "Ramon Zaragoza Water"
+county_fips = "99009"
+population = 51
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600043"
+name = "Angelique Maelee Properties"
+county_fips = "99009"
+population = 50
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+vio_causes = ["Arsenic"]
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600034"
+name = "El Mesquite MHP"
+county_fips = "99009"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600029"
+name = "Gamez MHP"
+county_fips = "99009"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600035"
+name = "Ruiz MHP"
+county_fips = "99009"
+population = 46
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600040"
+name = "Rodriguez MHP"
+county_fips = "99009"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600027"
+name = "Castro Ranch"
+county_fips = "99009"
+population = 44
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605011"
+name = "Mesa Grande (Tract 2)"
+county_fips = "99009"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600032"
+name = "Ranchos Los Ferro MHP"
+county_fips = "99009"
+population = 41
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600022"
+name = "Gonzalez MHP"
+county_fips = "99009"
+population = 41
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400231"
+name = "Jackrabbit"
+county_fips = "99009"
+population = 40
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200177"
+name = "Goshute (Upper)"
+county_fips = "99009"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200173"
+name = "Goshute (Lower)"
+county_fips = "99009"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400032"
+name = "Gunsight (Schuchuligk)"
+county_fips = "99009"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200366"
+name = "South Fork (Te-Moak)"
+county_fips = "99009"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400304"
+name = "Avi Kwa Ame Farms North"
+county_fips = "99009"
+population = 40
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600026"
+name = "Sandoval MHP"
+county_fips = "99009"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605154"
+name = "Indian Village"
+county_fips = "99009"
+population = 35
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["DBP/TOC"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605168"
+name = "Duro Water System"
+county_fips = "99009"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600042"
+name = "Vargas MHP"
+county_fips = "99009"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605077"
+name = "Cold Springs Subdivision"
+county_fips = "99009"
+population = 35
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400691"
+name = "GRIC DPW Aerodyne"
+county_fips = "99009"
+population = 35
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600039"
+name = "Desert Rose MHP"
+county_fips = "99009"
+population = 30
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+vio_causes = ["Coliform"]
+lead_90th_ppb = 2.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600161"
+name = "Yurok - McCoy - Kenek"
+county_fips = "99009"
+population = 30
+source_type = "SW"
+health_vio_3yr = 9
+serious_violator = false
+vio_causes = ["SWTR"]
+lead_90th_ppb = 6.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600023"
+name = "Arellano MHP"
+county_fips = "99009"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605169"
+name = "Tuolumne Me-Wuk Ridgeline"
+county_fips = "99009"
+population = 30
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600041"
+name = "La Cienega MHP"
+county_fips = "99009"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "093200172"
+name = "Yomba Indian Reservation"
+county_fips = "99009"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10.8
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090605074"
+name = "Tule River Apple Valley"
+county_fips = "99009"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600031"
+name = "Barajas MHP"
+county_fips = "99009"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600037"
+name = "Garcia MHP"
+county_fips = "99009"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400056"
+name = "HUC Side Rock Well Field"
+county_fips = "99009"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090600025"
+name = "Mora MHP"
+county_fips = "99009"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400063"
+name = "BIA Truxton Agency"
+county_fips = "99009"
+population = 16
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "090400315"
+name = "HUC Regional Water System"
+county_fips = "99009"
+population = 0
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300003"
+name = "TULALIP BAY WATER DIST #1"
+county_fips = "99010"
+population = 5968
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "104101247"
+name = "WARM SPRINGS WATER TREATMENT PLANT"
+county_fips = "99010"
+population = 3800
+source_type = "SW"
+health_vio_3yr = 9
+serious_violator = false
+vio_causes = ["SWTR", "LCR"]
+lead_90th_ppb = 14
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300002"
+name = "LUMMI TRIBAL WATER DISTRICT"
+county_fips = "99010"
+population = 3699
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300013"
+name = "MUCKLESHOOT"
+county_fips = "99010"
+population = 3250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300014"
+name = "NISQUALLY-LESCHI & WEST NISQUALLY"
+county_fips = "99010"
+population = 3200
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 2.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "101612109"
+name = "FORT HALL"
+county_fips = "99010"
+population = 2850
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300018"
+name = "TAHOLAH"
+county_fips = "99010"
+population = 1600
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "100211202"
+name = "METLAKATLA"
+county_fips = "99010"
+population = 1575
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["SWTR", "LCR"]
+lead_90th_ppb = 2.05
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300015"
+name = "PORT GAMBLE SKLALLAM"
+county_fips = "99010"
+population = 1509
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300090"
+name = "PORT SUSAN CAMP CLUB #1"
+county_fips = "99010"
+population = 1500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.61
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300146"
+name = "SQUAXIN CONSOLIDATED"
+county_fips = "99010"
+population = 1500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.11
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "104111101"
+name = "CTUIR PWD MISSION"
+county_fips = "99010"
+population = 1310
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300012"
+name = "MAKAH NEAH BAY"
+county_fips = "99010"
+population = 1300
+source_type = "SW"
+health_vio_3yr = 12
+serious_violator = false
+vio_causes = ["TTHM", "DBP/TOC", "HAA5"]
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300032"
+name = "SWINOMISH"
+county_fips = "99010"
+population = 1212
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.71
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300020"
+name = "SKOKOMISH"
+county_fips = "99010"
+population = 1150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300092"
+name = "PORT SUSAN CAMP CLUB #3"
+county_fips = "99010"
+population = 1000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300091"
+name = "PORT SUSAN CAMP CLUB #2"
+county_fips = "99010"
+population = 1000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300025"
+name = "TRIBAL COMPLEX"
+county_fips = "99010"
+population = 907
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300026"
+name = "WHITE SWAN"
+county_fips = "99010"
+population = 900
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300019"
+name = "SHOALWATER BAY"
+county_fips = "99010"
+population = 898
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300016"
+name = "QUILEUTE WATER SYSTEM"
+county_fips = "99010"
+population = 885
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300042"
+name = "ADAMS VIEW"
+county_fips = "99010"
+population = 790
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300027"
+name = "CHEHALIS TRIBAL HOUSING"
+county_fips = "99010"
+population = 620
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 11.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300022"
+name = "WELLPINIT"
+county_fips = "99010"
+population = 525
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 4.54
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105388889"
+name = "MT. VISTA - DUNGENESS GOLF COURSE"
+county_fips = "99010"
+population = 517
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "101612110"
+name = "PLUMMER TRIBAL COMMUNITY"
+county_fips = "99010"
+population = 515
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 3.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300087"
+name = "LOWER ELWHA VALLEY"
+county_fips = "99010"
+population = 511
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300031"
+name = "SACKMAN"
+county_fips = "99010"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "101612108"
+name = "BIA NORTH IDAHO"
+county_fips = "99010"
+population = 490
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300123"
+name = "TWO RIVERS RESORT"
+county_fips = "99010"
+population = 480
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "104101136"
+name = "SILETZ"
+county_fips = "99010"
+population = 475
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300007"
+name = "NESPELEM AGENCY"
+county_fips = "99010"
+population = 445
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0.78
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300008"
+name = "OMAK HUD"
+county_fips = "99010"
+population = 380
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300089"
+name = "CUYAMACA"
+county_fips = "99010"
+population = 375
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 1.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300048"
+name = "UPPER SKAGIT"
+county_fips = "99010"
+population = 365
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "101600001"
+name = "DESMET"
+county_fips = "99010"
+population = 355
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 6.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "104101102"
+name = "SIMNASHO SCHOOLIE"
+county_fips = "99010"
+population = 350
+source_type = "GW"
+health_vio_3yr = 12
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 21
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300006"
+name = "KELLER"
+county_fips = "99010"
+population = 340
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 6.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300036"
+name = "KALISPEL"
+county_fips = "99010"
+population = 330
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300021"
+name = "MCCOY LAKE"
+county_fips = "99010"
+population = 325
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "104101132"
+name = "BIE CHEMAWA INDIAN SCHOOL"
+county_fips = "99010"
+population = 320
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "101600010"
+name = "BIG SKY N. SUBDIVISION"
+county_fips = "99010"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105338102"
+name = "PARKER"
+county_fips = "99010"
+population = 300
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["TTHM"]
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105311103"
+name = "MARTHA BOARDMAN"
+county_fips = "99010"
+population = 295
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 1.11
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300047"
+name = "ROCKY RIVER ROAD COMMUNITY SITE"
+county_fips = "99010"
+population = 260
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "101600003"
+name = "SOUTH LAPWAI"
+county_fips = "99010"
+population = 235
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300127"
+name = "FORT SIMCOE JOB CORPS CTR"
+county_fips = "99010"
+population = 230
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300009"
+name = "PASCHAL SHERMAN INDIAN SCHOOL"
+county_fips = "99010"
+population = 220
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 2.17
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105311107"
+name = "ELWHA HEIGHTS"
+county_fips = "99010"
+population = 216
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300133"
+name = "QUI NAI ELT VILLAGE"
+county_fips = "99010"
+population = 207
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "101611104"
+name = "KAMIAH"
+county_fips = "99010"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300017"
+name = "QUEETS"
+county_fips = "99010"
+population = 200
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+vio_causes = ["GW Rule"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300086"
+name = "OLYMPIC PARK TRAILER COURT"
+county_fips = "99010"
+population = 169
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105338100"
+name = "FORD-NEWHOUSE LANE"
+county_fips = "99010"
+population = 160
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "104101100"
+name = "BURNS PAIUTE"
+county_fips = "99010"
+population = 155
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+vio_causes = ["Coliform", "GW Rule", "LCR"]
+lead_90th_ppb = 1.04
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300028"
+name = "5 CEDARS"
+county_fips = "99010"
+population = 150
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["Nitrate"]
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300088"
+name = "RUTSATZ ROAD"
+county_fips = "99010"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300141"
+name = "SULWHANON"
+county_fips = "99010"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "104121121"
+name = "OAK FLATS"
+county_fips = "99010"
+population = 140
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "104101101"
+name = "SIDWALTER"
+county_fips = "99010"
+population = 130
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 7.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300051"
+name = "WOLF POINT"
+county_fips = "99010"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300011"
+name = "HOH TRIBE"
+county_fips = "99010"
+population = 120
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["Coliform", "GW Rule"]
+lead_90th_ppb = 4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300115"
+name = "SEATONS GROVE"
+county_fips = "99010"
+population = 115
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 2.76
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300058"
+name = "RESERVATION ROAD"
+county_fips = "99010"
+population = 110
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "101611105"
+name = "NORTH LAPWAI"
+county_fips = "99010"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300081"
+name = "SANTIAGO WATER ASSOCIATION"
+county_fips = "99010"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300033"
+name = "MALOTT"
+county_fips = "99010"
+population = 95
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300144"
+name = "MADISON ESTATES"
+county_fips = "99010"
+population = 86
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105311106"
+name = "SAUK-SUIATTLE"
+county_fips = "99010"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300085"
+name = "INDIANOLA"
+county_fips = "99010"
+population = 78
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105314113"
+name = "GEORGE LANE"
+county_fips = "99010"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105338109"
+name = "WEE WUN"
+county_fips = "99010"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "104101133"
+name = "BIA CELILO VILLAGE"
+county_fips = "99010"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300024"
+name = "GEORGEVILLE"
+county_fips = "99010"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105338111"
+name = "VOSPER PLACE SUBDIVISION"
+county_fips = "99010"
+population = 68
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 7.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "101600002"
+name = "COEUR D'ALENE SUB-AGENCY"
+county_fips = "99010"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 0.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300109"
+name = "BEACH"
+county_fips = "99010"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300073"
+name = "B & D MOBILE COURT"
+county_fips = "99010"
+population = 45
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+vio_causes = ["LCR"]
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300135"
+name = "DELIA JIMICUM WATER DISTRICT"
+county_fips = "99010"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300117"
+name = "KWONESUM"
+county_fips = "99010"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300010"
+name = "TWIN LAKES HUD"
+county_fips = "99010"
+population = 42
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+vio_causes = ["GW Rule", "LCR"]
+lead_90th_ppb = 1.98
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300155"
+name = "TULARE ESTATES"
+county_fips = "99010"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "105300120"
+name = "WHISPERING CEDARS"
+county_fips = "99010"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.5
+lead_year = 2026
+pfas_exceeds_epa = false
+

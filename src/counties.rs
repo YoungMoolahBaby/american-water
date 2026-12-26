@@ -55,6 +55,8 @@ pub struct CountyRecord {
     pub health_vio_cws: u32,
     pub serious_vio_cws: u32,
     pub health_vio_total: u32,
+    #[serde(default)]
+    pub top_vio_causes: Vec<String>,
     pub max_lead_ppb: Option<f64>,
     pub lead_over_5ppb_cws: u32,
     pub max_pfas_ppt: Option<f64>,
@@ -73,6 +75,8 @@ pub struct UtilityRecord {
     pub source_type: String,
     pub health_vio_3yr: u32,
     pub serious_violator: bool,
+    #[serde(default)]
+    pub vio_causes: Vec<String>,
     pub lead_90th_ppb: Option<f64>,
     pub lead_year: Option<u16>,
     pub pfas_peak_ppt: Option<f64>,
@@ -192,7 +196,7 @@ impl CountyDataset {
             }
             let _ = write!(
                 out,
-                "{{\"fips\":{},\"name\":{},\"pop\":{},\"wells\":{},\"home_l\":{},\"cws\":{},\"small_cws\":{},\"cws_pop\":{},\"gw\":{},\"sw\":{},\"vio_cws\":{},\"sv_cws\":{},\"vio_tot\":{},\"lead\":{},\"lead_gt5\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{},\"pfas_test\":{}}}",
+                "{{\"fips\":{},\"name\":{},\"pop\":{},\"wells\":{},\"home_l\":{},\"cws\":{},\"small_cws\":{},\"cws_pop\":{},\"gw\":{},\"sw\":{},\"vio_cws\":{},\"sv_cws\":{},\"vio_tot\":{},\"vio_causes\":{},\"lead\":{},\"lead_gt5\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{},\"pfas_test\":{}}}",
                 json_str(&c.fips),
                 json_str(&c.name),
                 c.population,
@@ -206,6 +210,7 @@ impl CountyDataset {
                 c.health_vio_cws,
                 c.serious_vio_cws,
                 c.health_vio_total,
+                json_str_array(&c.top_vio_causes),
                 opt_f64(c.max_lead_ppb, 2),
                 c.lead_over_5ppb_cws,
                 opt_f64(c.max_pfas_ppt, 2),
@@ -221,7 +226,7 @@ impl CountyDataset {
             }
             let _ = write!(
                 out,
-                "{{\"pwsid\":{},\"name\":{},\"fips\":{},\"pop\":{},\"src\":{},\"vio\":{},\"sv\":{},\"lead\":{},\"lead_yr\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{}}}",
+                "{{\"pwsid\":{},\"name\":{},\"fips\":{},\"pop\":{},\"src\":{},\"vio\":{},\"sv\":{},\"vio_causes\":{},\"lead\":{},\"lead_yr\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{}}}",
                 json_str(&u.pwsid),
                 json_str(&u.name),
                 json_str(&u.county_fips),
@@ -229,6 +234,7 @@ impl CountyDataset {
                 json_str(&u.source_type),
                 u.health_vio_3yr,
                 u.serious_violator,
+                json_str_array(&u.vio_causes),
                 opt_f64(u.lead_90th_ppb, 2),
                 opt_u16(u.lead_year),
                 opt_f64(u.pfas_peak_ppt, 2),
@@ -241,17 +247,24 @@ impl CountyDataset {
     }
 }
 
-/// Build the unified national all-county search index (`site/counties_index.json`)
+/// Build the unified national all-county & Tribal region search index (`site/counties_index.json`)
 /// across every jurisdiction that ships `data/counties.toml`.
-pub fn build_national_index_json(packs: &[(&str, &str, &CountyDataset)]) -> String {
-    let mut rows: Vec<(&str, &str, &CountyRecord, f64)> = Vec::new();
+pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -> String {
+    let mut rows: Vec<(&str, &str, bool, &CountyRecord, f64)> = Vec::new();
+    let mut total_counties: usize = 0;
+    let mut total_tribal_regions: usize = 0;
     let mut total_cws: usize = 0;
     let mut total_vio_cws: u64 = 0;
     let mut total_pfas_ex: u64 = 0;
     let mut total_lead_gt5: u64 = 0;
 
-    for &(st_id, st_short, ds) in packs {
+    for &(st_id, st_short, is_overlay, ds) in packs {
         total_cws += ds.utility.len();
+        if is_overlay {
+            total_tribal_regions += ds.county.len();
+        } else {
+            total_counties += ds.county.len();
+        }
         for c in &ds.county {
             total_vio_cws += u64::from(c.health_vio_cws);
             total_pfas_ex += u64::from(c.pfas_exceed_cws);
@@ -262,42 +275,45 @@ pub fn build_national_index_json(packs: &[(&str, &str, &CountyDataset)]) -> Stri
                 + c.max_pfas_ppt.unwrap_or(0.0).min(100.0) * 0.8
                 + c.max_lead_ppb.unwrap_or(0.0).min(50.0) * 1.0
                 + f64::from(c.small_cws_count) * 0.4;
-            rows.push((st_id, st_short, c, risk));
+            rows.push((st_id, st_short, is_overlay, c, risk));
         }
     }
 
     rows.sort_by(|a, b| {
-        b.3.partial_cmp(&a.3)
+        b.4.partial_cmp(&a.4)
             .unwrap_or(std::cmp::Ordering::Equal)
-            .then_with(|| b.2.population.cmp(&a.2.population))
-            .then_with(|| a.2.fips.cmp(&b.2.fips))
+            .then_with(|| b.3.population.cmp(&a.3.population))
+            .then_with(|| a.3.fips.cmp(&b.3.fips))
     });
 
-    let mut out = String::with_capacity(rows.len() * 145 + 160);
+    let mut out = String::with_capacity(rows.len() * 170 + 200);
     let _ = write!(
         out,
-        "{{\"total_counties\":{},\"total_cws\":{},\"total_vio_cws\":{},\"total_pfas_ex\":{},\"total_lead_gt5\":{},\"counties\":[",
-        rows.len(),
+        "{{\"total_counties\":{},\"total_tribal_regions\":{},\"total_cws\":{},\"total_vio_cws\":{},\"total_pfas_ex\":{},\"total_lead_gt5\":{},\"counties\":[",
+        total_counties,
+        total_tribal_regions,
         total_cws,
         total_vio_cws,
         total_pfas_ex,
         total_lead_gt5,
     );
-    for (i, &(st_id, st_short, c, _)) in rows.iter().enumerate() {
+    for (i, &(st_id, st_short, is_overlay, c, _)) in rows.iter().enumerate() {
         if i > 0 {
             out.push(',');
         }
         let _ = write!(
             out,
-            "{{\"fips\":{},\"name\":{},\"st\":{},\"sh\":{},\"pop\":{},\"cws\":{},\"sm\":{},\"vio\":{},\"lead\":{},\"l5\":{},\"pfas\":{},\"pn\":{},\"pex\":{}}}",
+            "{{\"fips\":{},\"name\":{},\"st\":{},\"sh\":{},\"ov\":{},\"pop\":{},\"cws\":{},\"sm\":{},\"vio\":{},\"vc\":{},\"lead\":{},\"l5\":{},\"pfas\":{},\"pn\":{},\"pex\":{}}}",
             json_str(&c.fips),
             json_str(&c.name),
             json_str(st_id),
             json_str(st_short),
+            if is_overlay { 1 } else { 0 },
             c.population,
             c.cws_count,
             c.small_cws_count,
             c.health_vio_cws,
+            json_str_array(&c.top_vio_causes),
             opt_f64(c.max_lead_ppb, 1),
             c.lead_over_5ppb_cws,
             opt_f64(c.max_pfas_ppt, 1),
@@ -306,6 +322,22 @@ pub fn build_national_index_json(packs: &[(&str, &str, &CountyDataset)]) -> Stri
         );
     }
     out.push_str("]}");
+    out
+}
+
+fn json_str_array(items: &[String]) -> String {
+    if items.is_empty() {
+        return "[]".into();
+    }
+    let mut out = String::with_capacity(items.len() * 12 + 2);
+    out.push('[');
+    for (i, s) in items.iter().enumerate() {
+        if i > 0 {
+            out.push(',');
+        }
+        out.push_str(&json_str(s));
+    }
+    out.push(']');
     out
 }
 

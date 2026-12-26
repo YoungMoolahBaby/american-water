@@ -1662,22 +1662,27 @@ pub(super) fn render_counties_section(
     let n_lead_gt5: u32 = cty.county.iter().map(|c| c.lead_over_5ppb_cws).sum();
     let n_lead_rep = cty.utility.iter().filter(|u| u.lead_90th_ppb.is_some()).count();
     let wasm_src = format!("{asset_prefix}explorer.wasm");
+    let is_ov = profile.kind.is_overlay();
+    let unit_pl = if is_ov { "Tribal Primacy Regions" } else { "Counties" };
+    let unit_sg = if is_ov { "Region" } else { "County" };
+    let unit_pl_lc = if is_ov { "regions" } else { "counties" };
+    let unit_sg_lc = if is_ov { "region" } else { "county" };
 
     format!(
         r##"<section id="view-counties" class="view-panel" data-view="counties" data-counties-src="counties.json" data-wasm-src="{}" hidden>
 <div class="callout-bar">
   <div>
-    <h2 class="callout-title">All {} {} Counties &amp; {} Active Community Water Systems</h2>
-    <p class="callout-sub">100% primary federal records ({} &middot; {} &middot; U.S. Census {}). Search any county, small town, or PWSID below—click any county to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
+    <h2 class="callout-title">All {} {} {unit_pl} &amp; {} Active Community Water Systems</h2>
+    <p class="callout-sub">100% primary federal records ({} &middot; {} &middot; U.S. Census {}). Search any {unit_sg_lc}, town, utility, PWSID, or violation contaminant (e.g. Arsenic, Nitrate, TTHM) below—click any row to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
   </div>
-  <span class="pill pill-pass mono" id="cty-status-pill">{} Counties &middot; {} CWS</span>
+  <span class="pill pill-pass mono" id="cty-status-pill">{} {unit_pl} &middot; {} CWS</span>
 </div>
 
 <div class="kpi-grid" style="margin-bottom:1rem">
   <article class="kpi-card">
-    <div class="kpi-label">Counties covered</div>
+    <div class="kpi-label">{unit_pl} covered</div>
     <div class="kpi-big mono">{n_counties} / {n_counties}</div>
-    <div class="kpi-foot">Zero unmapped systems across {n_cws} active community water systems</div>
+    <div class="kpi-foot">{n_cws} active community water systems mapped from EPA SDWIS</div>
   </article>
   <article class="kpi-card">
     <div class="kpi-label">Small-system fragmentation</div>
@@ -1687,7 +1692,7 @@ pub(super) fn render_counties_section(
   <article class="kpi-card">
     <div class="kpi-label">3-yr SDWIS health violations</div>
     <div class="kpi-big mono txt-warn">{n_vio_cws} CWS</div>
-    <div class="kpi-foot">Across {n_vio_counties} counties (EPA ECHO SDWA 3-yr health-based window)</div>
+    <div class="kpi-foot">Across {n_vio_counties} {unit_pl_lc} (EPA ECHO SDWA 3-yr health-based window)</div>
   </article>
   <article class="kpi-card">
     <div class="kpi-label">LCR lead &amp; UCMR 5 PFAS</div>
@@ -1697,14 +1702,14 @@ pub(super) fn render_counties_section(
 </div>
 
 <div class="toolbar">
-  <div class="filter-group" role="group" aria-label="Filter counties">
+  <div class="filter-group" role="group" aria-label="Filter {unit_pl_lc}">
     <button type="button" class="chip active" data-cty-filter="all">All {n_counties}</button>
     <button type="button" class="chip" data-cty-filter="pfas">PFAS &gt; MCL</button>
     <button type="button" class="chip" data-cty-filter="lead">Lead &gt; 5 ppb</button>
     <button type="button" class="chip" data-cty-filter="vio">3-Yr Health Vio</button>
     <button type="button" class="chip" data-cty-filter="frag">10+ Small CWS</button>
   </div>
-  <div class="filter-group" role="group" aria-label="Sort counties">
+  <div class="filter-group" role="group" aria-label="Sort {unit_pl_lc}">
     <button type="button" class="chip active" data-cty-sort="risk">Sort: Risk</button>
     <button type="button" class="chip" data-cty-sort="pfas">Peak PFAS</button>
     <button type="button" class="chip" data-cty-sort="lead">Peak Lead</button>
@@ -1712,23 +1717,23 @@ pub(super) fn render_counties_section(
     <button type="button" class="chip" data-cty-sort="pop">Population</button>
   </div>
   <div class="toolbar-right">
-    <input type="search" id="cty-search" class="search-input" placeholder="Search county, town, utility, or PWSID..." aria-label="Search counties or utilities">
+    <input type="search" id="cty-search" class="search-input" placeholder="Search {unit_sg_lc}, utility, PWSID, or Arsenic/Nitrate..." aria-label="Search {unit_pl_lc} or utilities">
   </div>
 </div>
 
 <div class="card" id="cty-fallback" hidden>
-  <h3 class="card-title">County Explorer requires HTTP/HTTPS</h3>
+  <h3 class="card-title">{unit_sg} Explorer requires HTTP/HTTPS</h3>
   <p class="small muted" style="margin:0.35rem 0 0" id="cty-fallback-msg">Browsers block <code>fetch("counties.json")</code> on <code>file://</code>. Open via GitHub Pages or a local static HTTP server in <code>site/</code>.</p>
 </div>
 
 <div class="cty-layout" id="cty-workspace">
   <div class="card cty-list-card">
-    <div class="small muted" style="margin-bottom:0.45rem">Click any county row to inspect all public water systems &amp; run live screening physics:</div>
+    <div class="small muted" style="margin-bottom:0.45rem">Click any {unit_sg_lc} row to inspect all public water systems &amp; run live screening physics:</div>
     <div class="table-wrap cty-table-scroll">
       <table class="data-table cty-table">
         <thead>
           <tr>
-            <th>County</th>
+            <th>{unit_sg}</th>
             <th class="num">Pop</th>
             <th class="num">CWS</th>
             <th class="num">Vio</th>

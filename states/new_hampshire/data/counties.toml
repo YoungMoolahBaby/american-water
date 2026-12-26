@@ -20,6 +20,7 @@ sw_cws_count = 5
 health_vio_cws = 4
 serious_vio_cws = 0
 health_vio_total = 20
+top_vio_causes = ["Coliform", "GW Rule", "HAA5"]
 max_lead_ppb = 210
 lead_over_5ppb_cws = 9
 pfas_exceed_cws = 0
@@ -37,6 +38,7 @@ sw_cws_count = 3
 health_vio_cws = 18
 serious_vio_cws = 0
 health_vio_total = 44
+top_vio_causes = ["Coliform", "LCR", "Beryllium"]
 max_lead_ppb = 199
 lead_over_5ppb_cws = 19
 pfas_exceed_cws = 0
@@ -90,6 +92,7 @@ sw_cws_count = 7
 health_vio_cws = 5
 serious_vio_cws = 0
 health_vio_total = 13
+top_vio_causes = ["Coliform", "Nitrate", "Radium"]
 max_lead_ppb = 37
 lead_over_5ppb_cws = 12
 pfas_exceed_cws = 0
@@ -107,6 +110,7 @@ sw_cws_count = 13
 health_vio_cws = 10
 serious_vio_cws = 0
 health_vio_total = 21
+top_vio_causes = ["Coliform", "Arsenic", "HAA5"]
 max_lead_ppb = 110
 lead_over_5ppb_cws = 7
 max_pfas_ppt = 9
@@ -126,6 +130,7 @@ sw_cws_count = 6
 health_vio_cws = 6
 serious_vio_cws = 0
 health_vio_total = 28
+top_vio_causes = ["GW Rule", "SWTR", "TTHM"]
 max_lead_ppb = 381
 lead_over_5ppb_cws = 6
 max_pfas_ppt = 6.5
@@ -145,6 +150,7 @@ sw_cws_count = 18
 health_vio_cws = 17
 serious_vio_cws = 0
 health_vio_total = 22
+top_vio_causes = ["Coliform", "Arsenic", "LCR"]
 max_lead_ppb = 225
 lead_over_5ppb_cws = 11
 max_pfas_ppt = 8.5
@@ -164,6 +170,7 @@ sw_cws_count = 4
 health_vio_cws = 6
 serious_vio_cws = 0
 health_vio_total = 8
+top_vio_causes = ["Arsenic", "Benzene", "Coliform"]
 max_lead_ppb = 43
 lead_over_5ppb_cws = 3
 pfas_exceed_cws = 0
@@ -181,6 +188,7 @@ sw_cws_count = 3
 health_vio_cws = 1
 serious_vio_cws = 0
 health_vio_total = 1
+top_vio_causes = ["SWTR"]
 max_lead_ppb = 19
 lead_over_5ppb_cws = 3
 pfas_exceed_cws = 0
@@ -250,6 +258,7 @@ population = 1440
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -260,6 +269,7 @@ population = 600
 source_type = "SW"
 health_vio_3yr = 17
 serious_violator = false
+vio_causes = ["HAA5", "TTHM", "SWTR"]
 lead_90th_ppb = 23
 lead_year = 2020
 pfas_exceeds_epa = false
@@ -486,6 +496,7 @@ population = 138
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Radium"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -662,6 +673,7 @@ population = 90
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -960,6 +972,7 @@ population = 2060
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -970,6 +983,7 @@ population = 1425
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["LCR"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -980,6 +994,7 @@ population = 1200
 source_type = "GW"
 health_vio_3yr = 5
 serious_violator = false
+vio_causes = ["Uranium"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -1014,6 +1029,7 @@ population = 625
 source_type = "SW"
 health_vio_3yr = 4
 serious_violator = false
+vio_causes = ["HAA5", "GW Rule"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -1054,6 +1070,7 @@ population = 480
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -1074,6 +1091,7 @@ population = 385
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 lead_90th_ppb = 16
 lead_year = 2019
 pfas_exceeds_epa = false
@@ -1158,6 +1176,7 @@ population = 258
 source_type = "GW"
 health_vio_3yr = 4
 serious_violator = false
+vio_causes = ["Radium"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -1210,6 +1229,7 @@ population = 213
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 lead_90th_ppb = 20
 lead_year = 2017
 pfas_exceeds_epa = false
@@ -1242,6 +1262,7 @@ population = 175
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Beryllium"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -1272,6 +1293,7 @@ population = 165
 source_type = "GW"
 health_vio_3yr = 3
 serious_violator = false
+vio_causes = ["Uranium", "Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -1294,6 +1316,7 @@ population = 159
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Arsenic"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -1388,6 +1411,7 @@ population = 125
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Gross Alpha"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -1736,6 +1760,7 @@ population = 58
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -1746,6 +1771,7 @@ population = 58
 source_type = "GW"
 health_vio_3yr = 6
 serious_violator = false
+vio_causes = ["Beryllium"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -1778,6 +1804,7 @@ population = 50
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["LCR"]
 lead_90th_ppb = 199
 lead_year = 2024
 pfas_exceeds_epa = false
@@ -1790,6 +1817,7 @@ population = 50
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Fluoride"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -1952,6 +1980,7 @@ population = 30
 source_type = "GW"
 health_vio_3yr = 3
 serious_violator = false
+vio_causes = ["Gross Alpha"]
 lead_90th_ppb = 16
 lead_year = 2020
 pfas_exceeds_epa = false
@@ -1964,6 +1993,7 @@ population = 30
 source_type = "GW"
 health_vio_3yr = 3
 serious_violator = false
+vio_causes = ["Radium", "LCR"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -2706,6 +2736,7 @@ population = 1750
 source_type = "SW"
 health_vio_3yr = 3
 serious_violator = false
+vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -2726,6 +2757,7 @@ population = 1345
 source_type = "GW"
 health_vio_3yr = 4
 serious_violator = false
+vio_causes = ["Uranium"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -3046,6 +3078,7 @@ population = 125
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -3138,6 +3171,7 @@ population = 66
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Radium"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -3240,6 +3274,7 @@ population = 48
 source_type = "GW"
 health_vio_3yr = 4
 serious_violator = false
+vio_causes = ["Nitrate"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -3464,6 +3499,7 @@ population = 3250
 source_type = "SW"
 health_vio_3yr = 3
 serious_violator = false
+vio_causes = ["HAA5"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -3588,6 +3624,7 @@ population = 472
 source_type = "SW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["TTHM"]
 lead_90th_ppb = 18
 lead_year = 2020
 pfas_exceeds_epa = false
@@ -3620,6 +3657,7 @@ population = 300
 source_type = "GW"
 health_vio_3yr = 4
 serious_violator = false
+vio_causes = ["TTHM", "HAA5"]
 lead_90th_ppb = 66
 lead_year = 2017
 pfas_exceeds_epa = false
@@ -3642,6 +3680,7 @@ population = 280
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Coliform", "LCR"]
 lead_90th_ppb = 46
 lead_year = 2024
 pfas_exceeds_epa = false
@@ -3684,6 +3723,7 @@ population = 200
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Arsenic"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -3734,6 +3774,7 @@ population = 123
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -3966,6 +4007,7 @@ population = 63
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["LCR"]
 lead_90th_ppb = 16
 lead_year = 2023
 pfas_exceeds_epa = false
@@ -4058,6 +4100,7 @@ population = 48
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Arsenic"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -4108,6 +4151,7 @@ population = 36
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Antimony"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -4138,6 +4182,7 @@ population = 25
 source_type = "GW"
 health_vio_3yr = 3
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -4262,6 +4307,7 @@ population = 1600
 source_type = "SW"
 health_vio_3yr = 19
 serious_violator = false
+vio_causes = ["HAA5", "TTHM", "SWTR"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -4302,6 +4348,7 @@ population = 650
 source_type = "SW"
 health_vio_3yr = 5
 serious_violator = false
+vio_causes = ["TTHM", "GW Rule", "SWTR"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -4332,6 +4379,7 @@ population = 370
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Arsenic"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -4536,6 +4584,7 @@ population = 99
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -4598,6 +4647,7 @@ population = 75
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -4700,6 +4750,7 @@ population = 51
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Uranium"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -4874,6 +4925,7 @@ population = 12236
 source_type = "SW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["TTHM"]
 lead_90th_ppb = 0
 lead_year = 2024
 pfas_peak_ppt = 6
@@ -5296,6 +5348,7 @@ population = 207
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -5346,6 +5399,7 @@ population = 200
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -5476,6 +5530,7 @@ population = 155
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Radium"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -5636,6 +5691,7 @@ population = 124
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -5706,6 +5762,7 @@ population = 115
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -5806,6 +5863,7 @@ population = 110
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Arsenic"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -5918,6 +5976,7 @@ population = 99
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -6138,6 +6197,7 @@ population = 85
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Arsenic"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -6220,6 +6280,7 @@ population = 72
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -6372,6 +6433,7 @@ population = 58
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 lead_90th_ppb = 16
 lead_year = 2024
 pfas_exceeds_epa = false
@@ -6414,6 +6476,7 @@ population = 55
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Uranium"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -6670,6 +6733,7 @@ population = 38
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Arsenic"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -6680,6 +6744,7 @@ population = 38
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["LCR"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -6712,6 +6777,7 @@ population = 35
 source_type = "GW"
 health_vio_3yr = 3
 serious_violator = false
+vio_causes = ["Arsenic", "LCR"]
 lead_90th_ppb = 18
 lead_year = 2023
 pfas_exceeds_epa = false
@@ -6806,6 +6872,7 @@ population = 26
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["LCR"]
 lead_90th_ppb = 19
 lead_year = 2024
 pfas_exceeds_epa = false
@@ -6828,6 +6895,7 @@ population = 25
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Uranium"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -6916,6 +6984,7 @@ population = 1688
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Benzene"]
 lead_90th_ppb = 43
 lead_year = 2017
 pfas_exceeds_epa = false
@@ -6958,6 +7027,7 @@ population = 235
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -7188,6 +7258,7 @@ population = 53
 source_type = "GW"
 health_vio_3yr = 2
 serious_violator = false
+vio_causes = ["Arsenic"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -7230,6 +7301,7 @@ population = 45
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["Arsenic"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -7280,6 +7352,7 @@ population = 35
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["DEHP"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -7300,6 +7373,7 @@ population = 31
 source_type = "GW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["LCR"]
 pfas_exceeds_epa = false
 
 [[utility]]
@@ -7352,6 +7426,7 @@ population = 9000
 source_type = "SW"
 health_vio_3yr = 1
 serious_violator = false
+vio_causes = ["SWTR"]
 lead_90th_ppb = 2
 lead_year = 2024
 pfas_exceeds_epa = false

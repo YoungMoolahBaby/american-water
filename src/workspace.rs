@@ -578,11 +578,14 @@ impl StatePack {
             private_well_people: metric_val("private_well_people"),
             home_use_l: metric_val("home_use"),
             cities_count: self.extra.as_ref().map_or(0, |ex| ex.cities.len()),
-            counties_count: self
-                .extra
-                .as_ref()
-                .and_then(|ex| ex.counties.as_ref())
-                .map_or(0, |cty| cty.county.len()),
+            counties_count: if self.profile.kind.is_overlay() {
+                0
+            } else {
+                self.extra
+                    .as_ref()
+                    .and_then(|ex| ex.counties.as_ref())
+                    .map_or(0, |cty| cty.county.len())
+            },
             active_cws_count: self
                 .extra
                 .as_ref()
@@ -1177,11 +1180,12 @@ impl NationalWorkspace {
     }
 
     pub fn build_counties_index_json(&self) -> Option<String> {
-        let mut packs: Vec<(&str, &str, &CountyDataset)> = Vec::new();
+        let mut packs: Vec<(&str, &str, bool, &CountyDataset)> = Vec::new();
         if let Some(cty) = self.primary.extra.as_ref().and_then(|ex| ex.counties.as_ref()) {
             packs.push((
                 self.primary.profile.id.as_str(),
                 self.primary.profile.short_name.as_str(),
+                self.primary.profile.kind.is_overlay(),
                 cty,
             ));
         }
@@ -1190,6 +1194,7 @@ impl NationalWorkspace {
                 packs.push((
                     child.profile.id.as_str(),
                     child.profile.short_name.as_str(),
+                    child.profile.kind.is_overlay(),
                     cty,
                 ));
             }

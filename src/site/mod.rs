@@ -712,9 +712,14 @@ pub fn build_site_full(
         cities.len(),
     );
     if let Some(cty) = counties {
+        let cty_lbl = if profile.kind.is_overlay() {
+            "All Tribal Regions"
+        } else {
+            "All Counties"
+        };
         let _ = writeln!(
             html,
-            "        <button type=\"button\" class=\"nav-tab\" role=\"tab\" aria-selected=\"false\" data-nav=\"counties\">All Counties <span class=\"tab-count mono\">{} &middot; {} CWS</span></button>",
+            "        <button type=\"button\" class=\"nav-tab\" role=\"tab\" aria-selected=\"false\" data-nav=\"counties\">{cty_lbl} <span class=\"tab-count mono\">{} &middot; {} CWS</span></button>",
             cty.county.len(),
             cty.utility.len(),
         );

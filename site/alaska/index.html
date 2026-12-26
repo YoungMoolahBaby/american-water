@@ -98,7 +98,7 @@
       <div class="container nav-inner" role="tablist">
         <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-nav="scorecard">Scorecard <span class="tab-count mono">12</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">5 cities</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="counties">All Counties <span class="tab-count mono">30 &middot; 377 CWS</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="counties">All Counties <span class="tab-count mono">30 &middot; 407 CWS</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">10</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">3 seams</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="blueprint">Blueprint <span class="tab-count mono">10-yr</span></button>
@@ -425,32 +425,32 @@
 <section id="view-counties" class="view-panel" data-view="counties" data-counties-src="counties.json" data-wasm-src="../explorer.wasm" hidden>
 <div class="callout-bar">
   <div>
-    <h2 class="callout-title">All 30 Alaska Counties &amp; 377 Active Community Water Systems</h2>
-    <p class="callout-sub">100% primary federal records (2026Q3 &middot; July 2026 &middot; U.S. Census 2024). Search any county, small town, or PWSID below—click any county to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
+    <h2 class="callout-title">All 30 Alaska Counties &amp; 407 Active Community Water Systems</h2>
+    <p class="callout-sub">100% primary federal records (2026Q3 &middot; July 2026 &middot; U.S. Census 2024). Search any county, town, utility, PWSID, or violation contaminant (e.g. Arsenic, Nitrate, TTHM) below—click any row to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
   </div>
-  <span class="pill pill-pass mono" id="cty-status-pill">30 Counties &middot; 377 CWS</span>
+  <span class="pill pill-pass mono" id="cty-status-pill">30 Counties &middot; 407 CWS</span>
 </div>
 
 <div class="kpi-grid" style="margin-bottom:1rem">
   <article class="kpi-card">
     <div class="kpi-label">Counties covered</div>
     <div class="kpi-big mono">30 / 30</div>
-    <div class="kpi-foot">Zero unmapped systems across 377 active community water systems</div>
+    <div class="kpi-foot">407 active community water systems mapped from EPA SDWIS</div>
   </article>
   <article class="kpi-card">
     <div class="kpi-label">Small-system fragmentation</div>
-    <div class="kpi-big mono">354</div>
+    <div class="kpi-big mono">383</div>
     <div class="kpi-foot">Active CWS serving &le;3,300 residents (94% of all Alaska public systems)</div>
   </article>
   <article class="kpi-card">
     <div class="kpi-label">3-yr SDWIS health violations</div>
-    <div class="kpi-big mono txt-warn">137 CWS</div>
-    <div class="kpi-foot">Across 20 counties (EPA ECHO SDWA 3-yr health-based window)</div>
+    <div class="kpi-big mono txt-warn">153 CWS</div>
+    <div class="kpi-foot">Across 23 counties (EPA ECHO SDWA 3-yr health-based window)</div>
   </article>
   <article class="kpi-card">
     <div class="kpi-label">LCR lead &amp; UCMR 5 PFAS</div>
-    <div class="kpi-big mono txt-fail">4 PFAS &middot; 51 Lead</div>
-    <div class="kpi-foot">4 CWS &gt; 2024 EPA PFAS MCLs · 51 CWS &gt; 5 ppb lead (367 w/ PB90)</div>
+    <div class="kpi-big mono txt-fail">4 PFAS &middot; 53 Lead</div>
+    <div class="kpi-foot">4 CWS &gt; 2024 EPA PFAS MCLs · 53 CWS &gt; 5 ppb lead (396 w/ PB90)</div>
   </article>
 </div>
 
@@ -470,7 +470,7 @@
     <button type="button" class="chip" data-cty-sort="pop">Population</button>
   </div>
   <div class="toolbar-right">
-    <input type="search" id="cty-search" class="search-input" placeholder="Search county, town, utility, or PWSID..." aria-label="Search counties or utilities">
+    <input type="search" id="cty-search" class="search-input" placeholder="Search county, utility, PWSID, or Arsenic/Nitrate..." aria-label="Search counties or utilities">
   </div>
 </div>
 
@@ -502,7 +502,7 @@
   <div class="cty-detail-col" id="cty-detail-col">
     <div class="card" id="cty-dossier-head">
       <h3 class="card-title" id="cty-sel-name">Select a county</h3>
-      <p class="card-desc" id="cty-sel-meta">Loading 30 counties and 377 active water systems&hellip;</p>
+      <p class="card-desc" id="cty-sel-meta">Loading 30 counties and 407 active water systems&hellip;</p>
       <div class="sb-kpi-grid" id="cty-sel-kpis" style="margin-top:0.75rem"></div>
     </div>
 

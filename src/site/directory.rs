@@ -1463,8 +1463,8 @@ pub fn build_national_directory_with_cities(
             r##"    <section class="card nc-card" id="national-county-search" data-counties-index="counties_index.json" aria-label="National All-County Search">
       <div class="card-head">
         <div>
-          <h2 class="section-h2" style="margin:0">Search Every U.S. County &amp; Parish ({} Counties · {} Active CWS)</h2>
-          <p class="card-desc">Every county, parish, borough, independent city, and Puerto Rico municipio across all 50 states, D.C., and PR — compiled directly from EPA ECHO/SDWIS (<code>2026Q3</code>), EPA UCMR 5 (<code>July 2026</code>), and U.S. Census. Click any county to open its full utility roster and live Rust&rarr;WASM screening sliders.</p>
+          <h2 class="section-h2" style="margin:0">Search Every U.S. County, Parish &amp; Tribal Region ({} Counties + 10 Tribal Regions · {} Active CWS)</h2>
+          <p class="card-desc">100% of U.S. jurisdictions (50 states, D.C., Puerto Rico &amp; Indian Country) — compiled directly from EPA ECHO/SDWIS (<code>2026Q3</code>), EPA UCMR 5 (<code>July 2026</code>), and U.S. Census. Search by county, Tribal region, FIPS, or violation cause (e.g. <code>Arsenic</code>, <code>Nitrate</code>, <code>TTHM</code>, <code>Radium</code>) and click any row to inspect every utility inside it.</p>
         </div>
       </div>
       <div class="toolbar">
@@ -1474,6 +1474,7 @@ pub fn build_national_directory_with_cities(
           <button type="button" class="chip" data-ncs-filter="lead5">Lead &gt; 5 ppb</button>
           <button type="button" class="chip" data-ncs-filter="vio">3-Yr Health Vio</button>
           <button type="button" class="chip" data-ncs-filter="frag">15+ Small CWS</button>
+          <button type="button" class="chip" data-ncs-filter="tribal">Tribal Regions</button>
         </div>
         <div class="filter-group" role="group" aria-label="Sort all U.S. counties">
           <button type="button" class="chip active" data-ncs-sort="risk">Sort: Priority Risk</button>
@@ -1484,18 +1485,18 @@ pub fn build_national_directory_with_cities(
           <button type="button" class="chip" data-ncs-sort="pop">Population</button>
         </div>
         <div class="toolbar-right">
-          <input type="search" id="ncs-search" class="search-input" placeholder="Search county, parish, state (e.g. Ramsey MN, Harris TX, FIPS)..." aria-label="Search all U.S. counties">
+          <input type="search" id="ncs-search" class="search-input" placeholder="Search county, Tribal region, or Arsenic / Nitrate / TTHM..." aria-label="Search all U.S. counties">
         </div>
       </div>
-      <div class="small muted" id="ncs-status" style="margin-bottom:0.5rem">Loading {}-county index&hellip;</div>
+      <div class="small muted" id="ncs-status" style="margin-bottom:0.5rem">Loading {}-county + Tribal index&hellip;</div>
       <div class="table-wrap">
         <table class="data-table" id="ncs-table">
           <thead>
             <tr>
-              <th>County / Parish &amp; State</th>
+              <th>County / Parish / Tribal Region</th>
               <th class="num">Population</th>
               <th class="num">Active CWS</th>
-              <th class="num">3-Yr Health Vio</th>
+              <th class="num">3-Yr Health Vio &amp; Causes</th>
               <th class="num">Peak Lead (90th)</th>
               <th class="num">Peak UCMR 5 PFAS</th>
               <th>Explore</th>

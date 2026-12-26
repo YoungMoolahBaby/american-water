@@ -98,7 +98,7 @@
       <div class="container nav-inner" role="tablist">
         <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-nav="scorecard">Scorecard <span class="tab-count mono">12</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">5 cities</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="counties">All Counties <span class="tab-count mono">78 &middot; 399 CWS</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="counties">All Counties <span class="tab-count mono">78 &middot; 404 CWS</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">10</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">3 seams</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="blueprint">Blueprint <span class="tab-count mono">10-yr</span></button>
@@ -430,32 +430,32 @@
 <section id="view-counties" class="view-panel" data-view="counties" data-counties-src="counties.json" data-wasm-src="../explorer.wasm" hidden>
 <div class="callout-bar">
   <div>
-    <h2 class="callout-title">All 78 Puerto Rico Counties &amp; 399 Active Community Water Systems</h2>
-    <p class="callout-sub">100% primary federal records (2026Q3 &middot; July 2026 &middot; U.S. Census 2024). Search any county, small town, or PWSID below—click any county to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
+    <h2 class="callout-title">All 78 Puerto Rico Counties &amp; 404 Active Community Water Systems</h2>
+    <p class="callout-sub">100% primary federal records (2026Q3 &middot; July 2026 &middot; U.S. Census 2024). Search any county, town, utility, PWSID, or violation contaminant (e.g. Arsenic, Nitrate, TTHM) below—click any row to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
   </div>
-  <span class="pill pill-pass mono" id="cty-status-pill">78 Counties &middot; 399 CWS</span>
+  <span class="pill pill-pass mono" id="cty-status-pill">78 Counties &middot; 404 CWS</span>
 </div>
 
 <div class="kpi-grid" style="margin-bottom:1rem">
   <article class="kpi-card">
     <div class="kpi-label">Counties covered</div>
     <div class="kpi-big mono">78 / 78</div>
-    <div class="kpi-foot">Zero unmapped systems across 399 active community water systems</div>
+    <div class="kpi-foot">404 active community water systems mapped from EPA SDWIS</div>
   </article>
   <article class="kpi-card">
     <div class="kpi-label">Small-system fragmentation</div>
-    <div class="kpi-big mono">301</div>
-    <div class="kpi-foot">Active CWS serving &le;3,300 residents (75% of all Puerto Rico public systems)</div>
+    <div class="kpi-big mono">306</div>
+    <div class="kpi-foot">Active CWS serving &le;3,300 residents (76% of all Puerto Rico public systems)</div>
   </article>
   <article class="kpi-card">
     <div class="kpi-label">3-yr SDWIS health violations</div>
-    <div class="kpi-big mono txt-warn">246 CWS</div>
+    <div class="kpi-big mono txt-warn">251 CWS</div>
     <div class="kpi-foot">Across 49 counties (EPA ECHO SDWA 3-yr health-based window)</div>
   </article>
   <article class="kpi-card">
     <div class="kpi-label">LCR lead &amp; UCMR 5 PFAS</div>
-    <div class="kpi-big mono txt-fail">26 PFAS &middot; 54 Lead</div>
-    <div class="kpi-foot">26 CWS &gt; 2024 EPA PFAS MCLs · 54 CWS &gt; 5 ppb lead (107 w/ PB90)</div>
+    <div class="kpi-big mono txt-fail">26 PFAS &middot; 55 Lead</div>
+    <div class="kpi-foot">26 CWS &gt; 2024 EPA PFAS MCLs · 55 CWS &gt; 5 ppb lead (111 w/ PB90)</div>
   </article>
 </div>
 
@@ -475,7 +475,7 @@
     <button type="button" class="chip" data-cty-sort="pop">Population</button>
   </div>
   <div class="toolbar-right">
-    <input type="search" id="cty-search" class="search-input" placeholder="Search county, town, utility, or PWSID..." aria-label="Search counties or utilities">
+    <input type="search" id="cty-search" class="search-input" placeholder="Search county, utility, PWSID, or Arsenic/Nitrate..." aria-label="Search counties or utilities">
   </div>
 </div>
 
@@ -507,7 +507,7 @@
   <div class="cty-detail-col" id="cty-detail-col">
     <div class="card" id="cty-dossier-head">
       <h3 class="card-title" id="cty-sel-name">Select a county</h3>
-      <p class="card-desc" id="cty-sel-meta">Loading 78 counties and 399 active water systems&hellip;</p>
+      <p class="card-desc" id="cty-sel-meta">Loading 78 counties and 404 active water systems&hellip;</p>
       <div class="sb-kpi-grid" id="cty-sel-kpis" style="margin-top:0.75rem"></div>
     </div>
 

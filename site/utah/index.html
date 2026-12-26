@@ -425,7 +425,7 @@
 <div class="callout-bar">
   <div>
     <h2 class="callout-title">All 29 Utah Counties &amp; 502 Active Community Water Systems</h2>
-    <p class="callout-sub">100% primary federal records (2026Q3 &middot; July 2026 &middot; U.S. Census 2024). Search any county, small town, or PWSID below—click any county to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
+    <p class="callout-sub">100% primary federal records (2026Q3 &middot; July 2026 &middot; U.S. Census 2024). Search any county, town, utility, PWSID, or violation contaminant (e.g. Arsenic, Nitrate, TTHM) below—click any row to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
   </div>
   <span class="pill pill-pass mono" id="cty-status-pill">29 Counties &middot; 502 CWS</span>
 </div>
@@ -434,7 +434,7 @@
   <article class="kpi-card">
     <div class="kpi-label">Counties covered</div>
     <div class="kpi-big mono">29 / 29</div>
-    <div class="kpi-foot">Zero unmapped systems across 502 active community water systems</div>
+    <div class="kpi-foot">502 active community water systems mapped from EPA SDWIS</div>
   </article>
   <article class="kpi-card">
     <div class="kpi-label">Small-system fragmentation</div>
@@ -469,7 +469,7 @@
     <button type="button" class="chip" data-cty-sort="pop">Population</button>
   </div>
   <div class="toolbar-right">
-    <input type="search" id="cty-search" class="search-input" placeholder="Search county, town, utility, or PWSID..." aria-label="Search counties or utilities">
+    <input type="search" id="cty-search" class="search-input" placeholder="Search county, utility, PWSID, or Arsenic/Nitrate..." aria-label="Search counties or utilities">
   </div>
 </div>
 
