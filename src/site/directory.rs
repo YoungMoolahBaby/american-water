@@ -1461,16 +1461,19 @@ pub fn build_national_directory_with_cities(
     if total_counties > 0 {
         let _ = write!(
             html,
-            r##"    <section class="card nc-card" id="national-county-search" data-counties-index="counties_index.json" data-zips-index="zips_index.json" aria-label="National All-County Search">
+            r##"    <section class="card nc-card" id="national-county-search" data-counties-index="counties_index.json" data-zips-index="zips_index.json" aria-label="National All-County Search and Comparator">
       <div class="card-head">
         <div>
-          <h2 class="section-h2" style="margin:0">Search Any U.S. ZIP, County, Parish &amp; Tribal Region ({} Counties + 10 Tribal Regions · {} Active CWS)</h2>
-          <p class="card-desc">100% of U.S. jurisdictions (50 states, D.C., Puerto Rico &amp; Indian Country) — compiled directly from EPA ECHO/SDWIS (<code>2026Q3</code>), EPA UCMR 5 (<code>July 2026</code>), USGS 2015 private-well &amp; domestic water use, and U.S. Census 2020 ZCTAs (34,877 ZIPs). Type any <strong>5-digit ZIP</strong> (e.g. <code>55101</code>, <code>86515</code>, <code>77002</code>), county, Tribal region, or violation cause (<code>Arsenic</code>, <code>Nitrate</code>, <code>TTHM</code>, <code>Radium</code>).</p>
+          <h2 class="section-h2" style="margin:0">Search &amp; Compare Any U.S. ZIP, County, Parish &amp; Tribal Region ({} Counties + 10 Tribal Regions · {} Active CWS)</h2>
+          <p class="card-desc">100% of U.S. jurisdictions (50 states, D.C., Puerto Rico &amp; Indian Country) — compiled directly from EPA ECHO/SDWIS (<code>2026Q3</code>), EPA UCMR 5 (<code>July 2026</code>), USGS 2015 private-well &amp; domestic water use, Census 2024 MHI/DAC, and U.S. Census 2020 ZCTAs (34,877 ZIPs). Search any <strong>5-digit ZIP</strong> (e.g. <code>55101</code>, <code>86515</code>, <code>77002</code>), county, Tribal region, or violation cause, or compare any 2&ndash;4 counties side-by-side.</p>
         </div>
-        <div class="filter-group no-print">
-          <button type="button" class="chip" id="ncs-export-csv">Export Filtered CSV</button>
+        <div class="filter-group no-print" role="tablist" aria-label="County explorer mode">
+          <button type="button" class="chip active" role="tab" aria-selected="true" data-ncs-tab="search">Search &amp; Filter</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" data-ncs-tab="compare">Compare 2&ndash;4 Counties</button>
         </div>
       </div>
+
+      <div id="ncs-panel-search" data-ncs-panel="search">
       <div class="toolbar">
         <div class="filter-group" role="group" aria-label="Filter all U.S. counties">
           <button type="button" class="chip active" data-ncs-filter="all">All <span class="mono">{}</span></button>
@@ -1507,6 +1510,7 @@ pub fn build_national_directory_with_cities(
         </div>
         <div class="toolbar-right">
           <input type="search" id="ncs-search" class="search-input" placeholder="Type 5-digit ZIP (55101), county, Tribal region, or Arsenic..." aria-label="Search by ZIP, county, Tribal region, or contaminant">
+          <button type="button" class="chip no-print" id="ncs-export-csv">Export Filtered CSV</button>
         </div>
       </div>
       <div class="small muted" id="ncs-status" style="margin-bottom:0.5rem">Loading {}-county + Tribal index&hellip;</div>
@@ -1529,6 +1533,39 @@ pub fn build_national_directory_with_cities(
       </div>
       <div class="nc-more-wrap">
         <button type="button" class="chip" id="ncs-more" hidden>Show more counties</button>
+      </div>
+      </div>
+
+      <div id="ncs-panel-compare" data-ncs-panel="compare" hidden>
+        <div class="sb-presets-wrap" style="margin-bottom:0.8rem">
+          <div class="small muted" style="margin-bottom:0.35rem;font-weight:600">One-click county &amp; Tribal region matchups (or click <strong>+ Compare</strong> on any search row):</div>
+          <div class="filter-group" id="ncs-cmp-presets">
+            <button type="button" class="chip active" data-ncs-matchup="27123,27163,27037,27053">Twin Cities Metro (Ramsey &middot; Washington &middot; Dakota &middot; Hennepin)</button>
+            <button type="button" class="chip" data-ncs-matchup="54039,72127,99009,28049">Acute Crisis Tier (Kanawha WV &middot; San Juan PR &middot; SW Tribes &middot; Hinds MS)</button>
+            <button type="button" class="chip" data-ncs-matchup="27163,04013,06059,10003">PFAS &amp; Lithium Hotspots (Washington MN &middot; Maricopa AZ &middot; Orange CA &middot; New Castle DE)</button>
+            <button type="button" class="chip" data-ncs-matchup="06029,06107,53077,27109">Private-Well &amp; Ag Belt (Kern CA &middot; Tulare CA &middot; Yakima WA &middot; Olmsted MN)</button>
+          </div>
+        </div>
+        <div class="nt-cmp-selectors ncs-cmp-selectors no-print">
+          <label class="nt-sel-wrap"><span class="small muted">County / Region A</span><input type="search" id="ncs-cmp-0" class="state-select ncs-cmp-input" list="ncs-cmp-datalist" placeholder="Type county, state or FIPS..."></label>
+          <label class="nt-sel-wrap"><span class="small muted">County / Region B</span><input type="search" id="ncs-cmp-1" class="state-select ncs-cmp-input" list="ncs-cmp-datalist" placeholder="Type county, state or FIPS..."></label>
+          <label class="nt-sel-wrap"><span class="small muted">County / Region C (optional)</span><input type="search" id="ncs-cmp-2" class="state-select ncs-cmp-input" list="ncs-cmp-datalist" placeholder="Leave blank for 2-way..."></label>
+          <label class="nt-sel-wrap"><span class="small muted">County / Region D (optional)</span><input type="search" id="ncs-cmp-3" class="state-select ncs-cmp-input" list="ncs-cmp-datalist" placeholder="Leave blank for 3-way..."></label>
+        </div>
+        <datalist id="ncs-cmp-datalist"></datalist>
+        <div class="toolbar no-print" style="margin-top:0.75rem">
+          <div class="small muted" id="ncs-cmp-status">Compare any 2&ndash;4 U.S. counties or Tribal regions side-by-side across 16 primary federal metrics.</div>
+          <div class="toolbar-right">
+            <button type="button" class="chip" id="ncs-cmp-export-csv">Export Comparison CSV</button>
+            <button type="button" class="chip" id="ncs-cmp-print" data-print-brief>Print / Save Comparison (PDF)</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:0.5rem">
+          <table class="data-table nt-cmp-table" id="ncs-cmp-table">
+            <thead id="ncs-cmp-thead"></thead>
+            <tbody id="ncs-cmp-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 "##,

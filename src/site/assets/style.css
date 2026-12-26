@@ -1473,7 +1473,9 @@ code {
   .jump-chip {
     display: none !important;
   }
-  .view-panel[hidden] { display: none !important; }
+  .view-panel[hidden],
+  [data-ncs-panel][hidden],
+  [data-nt-panel][hidden] { display: none !important; }
   .container { max-width: 100%; padding: 0; }
   .cty-layout, .nt-alloc-layout { display: block !important; }
   .cty-utils-scroll, .nt-table-scroll, .table-wrap {

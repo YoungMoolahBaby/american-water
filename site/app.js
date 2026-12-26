@@ -1328,15 +1328,181 @@
   const ncsSection = document.getElementById("national-county-search");
   if (ncsSection) {
     let ncsData = null;
+    let ncsByFips = {};
+    let ncsLabelToFips = {};
     let ncsFilter = "all";
     let ncsSort = "risk";
     let ncsLimit = 25;
     let lastNcsMatches = [];
+    let ncsCmpFips = ["27123", "27163", "27037", "27053"];
     const ncsSearchEl = document.getElementById("ncs-search");
     const ncsStatus = document.getElementById("ncs-status");
     const ncsTbody = document.getElementById("ncs-tbody");
     const ncsMore = document.getElementById("ncs-more");
     const ncsExportBtn = document.getElementById("ncs-export-csv");
+    const ncsCmpInputs = [0, 1, 2, 3].map((i) => document.getElementById("ncs-cmp-" + i));
+    const ncsCmpExportBtn = document.getElementById("ncs-cmp-export-csv");
+
+    function showNcsTab(target) {
+      document.querySelectorAll("[data-ncs-tab]").forEach((b) => {
+        const on = b.dataset.ncsTab === target;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll("[data-ncs-panel]").forEach((p) => {
+        p.hidden = p.dataset.ncsPanel !== target;
+      });
+      if (target === "compare") renderNcsCompare();
+    }
+
+    document.querySelectorAll("[data-ncs-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => showNcsTab(btn.dataset.ncsTab));
+    });
+
+    function ncsCountyLabel(c) {
+      return c.name + ", " + c.sh + " (" + c.fips + ")";
+    }
+
+    function resolveCountyInput(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+      if (ncsByFips[s]) return s;
+      const m = s.match(/\((\d{5})\)\s*$/) || s.match(/\b(\d{5})\b/);
+      if (m && ncsByFips[m[1]]) return m[1];
+      const low = s.toLowerCase();
+      if (ncsLabelToFips[low]) return ncsLabelToFips[low];
+      if (ncsData) {
+        const hit = ncsData.counties.find((c) => ncsCountyLabel(c).toLowerCase().includes(low));
+        if (hit) return hit.fips;
+      }
+      return "";
+    }
+
+    const NCS_CMP_SPECS = [
+      { label: "Jurisdiction & FIPS", dir: "none", val: () => null, fmt: (c) => (c.ov ? "Federal Tribal Overlay" : c.st.replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase())) + " · FIPS " + c.fips },
+      { label: "Population (Census 2024)", dir: "none", val: () => null, fmt: (c) => c.pop.toLocaleString() },
+      { label: "Median Household Income & DAC", dir: "high", val: (c) => c.mhi, fmt: (c) => (c.mhi ? "$" + c.mhi.toLocaleString() : "—") + (c.pov !== null ? " · " + c.pov.toFixed(1) + "% pov" : "") + (c.dac ? " · DAC Eligible" : "") },
+      { label: "Unregulated Private Wells (USGS)", dir: "low", val: (c) => (c.w !== null && c.pop > 0 ? (c.w / c.pop) * 100 : null), fmt: (c) => (c.w !== null ? c.w.toLocaleString() + " (" + (c.pop > 0 ? Math.min(100, (c.w / c.pop) * 100).toFixed(1) + "%" : "—") + ")" : "—") },
+      { label: "Home Water Use (vs. DK 97 L/d)", dir: "low", val: (c) => c.hl, fmt: (c) => (c.hl !== null ? Math.round(c.hl) + " L/person/day" : "—") },
+      { label: "Active Public Systems (Small <=3.3k)", dir: "low", val: (c) => c.sm, fmt: (c) => c.cws + " CWS (" + c.sm + " small)" },
+      { label: "Physical Interconnects & Untreated GW", dir: "low", val: (c) => c.ut || 0, fmt: (c) => (c.wh || 0) + " hubs · " + (c.wb || 0) + " buyers · " + (c.ut || 0) + " untreated GW" },
+      { label: "Inspector Significant Deficiencies", dir: "low", val: (c) => c.sd || 0, fmt: (c) => (c.sd || 0) + " CWS" + (Array.isArray(c.da) && c.da.length > 0 ? " (" + c.da.slice(0, 3).join(", ") + ")" : "") },
+      { label: "3-Yr SDWIS Health Violations", dir: "low", val: (c) => c.vio, fmt: (c) => c.vio + " CWS" + (Array.isArray(c.vc) && c.vc.length > 0 ? " (" + c.vc.slice(0, 3).join(", ") + ")" : "") },
+      { label: "Open Violations & MCL Peaks", dir: "low", val: (c) => c.ovio || 0, fmt: (c) => (c.ovio || 0) + " open" + (Array.isArray(c.mp) && c.mp.length > 0 ? " · " + c.mp.slice(0, 2).join("; ") : "") },
+      { label: "Formal Enforcement Orders (2023+)", dir: "low", val: (c) => c.enf || 0, fmt: (c) => (c.enf || 0) + " CWS under EPA/State orders" },
+      { label: "Tier-1 Acute 24-Hr Notices (2023+)", dir: "low", val: (c) => c.t1 || 0, fmt: (c) => (c.t1 || 0) + " CWS" },
+      { label: "Peak LCR Lead 90th (vs. NL 5 ppb)", dir: "low", val: (c) => c.lead, fmt: (c) => (c.lead !== null ? c.lead.toFixed(1) + " ppb (" + c.l5 + " >5 ppb)" : "—") },
+      { label: "EPA Known/Potential LSL Notices", dir: "low", val: (c) => c.lsl || 0, fmt: (c) => (c.lsl || 0) + " CWS reported PBSL/LALE" },
+      { label: "Peak UCMR 5 Regulated PFAS", dir: "low", val: (c) => c.pfas, fmt: (c) => (c.pfas !== null ? c.pfas.toFixed(1) + " ppt " + (c.pn || "") + " (" + c.pex + " > MCL)" : "Non-detect / Untested") },
+      { label: "UCMR 5 Short-Chain PFAS & Lithium", dir: "low", val: (c) => Math.max(c.up_ppt || 0, c.li || 0) || null, fmt: (c) => {
+        const parts = [];
+        if (c.up > 0 && c.up_ppt !== null) parts.push(c.up_ppt.toFixed(1) + " ppt " + (c.up_nm || "unreg") + " (" + c.up + " CWS)");
+        if (c.li !== null) parts.push("Li " + c.li.toFixed(0) + " ppb (" + (c.li10 || 0) + " >=10)");
+        return parts.length > 0 ? parts.join(" · ") : "—";
+      } },
+      { label: "County Dossier & Live 10-Check WASM", dir: "none", val: () => null, html: true, fmt: (c) => '<a class="jump-chip" href="' + escHtml(c.st + "/index.html#counties/" + c.fips) + '">Inspect &amp; Run WASM &rarr;</a>' },
+    ];
+
+    function syncCmpInputs() {
+      ncsCmpInputs.forEach((inp, idx) => {
+        if (!inp) return;
+        const c = ncsByFips[ncsCmpFips[idx] || ""];
+        inp.value = c ? ncsCountyLabel(c) : "";
+      });
+    }
+
+    function renderNcsCompare() {
+      const thead = document.getElementById("ncs-cmp-thead");
+      const tbody = document.getElementById("ncs-cmp-tbody");
+      const stEl = document.getElementById("ncs-cmp-status");
+      if (!thead || !tbody || !ncsData) return;
+      const picked = ncsCmpFips.map((f) => ncsByFips[f]).filter(Boolean);
+      if (picked.length === 0) {
+        thead.innerHTML = "";
+        tbody.innerHTML = '<tr><td class="muted">Select 2 to 4 counties or Tribal regions above to compare side-by-side.</td></tr>';
+        return;
+      }
+      if (stEl) {
+        stEl.textContent = "Comparing " + picked.length + " jurisdictions: " + picked.map((c) => c.name + " (" + c.sh + ")").join(" vs. ");
+      }
+      thead.innerHTML = '<tr><th>Primary Federal Metric</th>' + picked.map((c) =>
+        '<th><a class="state-link" href="' + escHtml(c.st + "/index.html#counties/" + c.fips) + '"><strong>' + escHtml(c.name) + '</strong></a><div class="small muted mono">' + escHtml(c.sh) + ' · FIPS ' + escHtml(c.fips) + (c.dac ? ' · DAC' : '') + '</div></th>'
+      ).join("") + '</tr>';
+
+      tbody.innerHTML = NCS_CMP_SPECS.map((row) => {
+        const nums = picked.map((c) => row.val(c)).filter((v) => v !== null && v !== undefined && Number.isFinite(v));
+        const hasSpread = nums.length >= 2 && Math.max(...nums) > Math.min(...nums);
+        const bestVal = hasSpread ? (row.dir === "low" ? Math.min(...nums) : row.dir === "high" ? Math.max(...nums) : null) : null;
+        const worstVal = hasSpread ? (row.dir === "low" ? Math.max(...nums) : row.dir === "high" ? Math.min(...nums) : null) : null;
+        return '<tr><td><strong>' + escHtml(row.label) + '</strong></td>' + picked.map((c) => {
+          const v = row.val(c);
+          let cls = "mono small";
+          if (v !== null && v !== undefined && bestVal !== null && Math.abs(v - bestVal) < 1e-9) cls += " nt-best";
+          else if (v !== null && v !== undefined && worstVal !== null && Math.abs(v - worstVal) < 1e-9) cls += " nt-worst";
+          const content = row.html ? row.fmt(c) : escHtml(row.fmt(c));
+          return '<td class="' + cls + '">' + content + '</td>';
+        }).join("") + '</tr>';
+      }).join("");
+    }
+
+    function setNcsMatchup(fipsList) {
+      ncsCmpFips = [0, 1, 2, 3].map((i) => (fipsList[i] && ncsByFips[fipsList[i]] ? fipsList[i] : ""));
+      syncCmpInputs();
+      renderNcsCompare();
+    }
+
+    function pinCountyToCompare(fips) {
+      if (!ncsByFips[fips]) return;
+      if (!ncsCmpFips.includes(fips)) {
+        const emptyIdx = ncsCmpFips.findIndex((f) => !f);
+        if (emptyIdx >= 0) ncsCmpFips[emptyIdx] = fips;
+        else ncsCmpFips[3] = fips;
+      }
+      document.querySelectorAll("[data-ncs-matchup]").forEach((b) => b.classList.remove("active"));
+      syncCmpInputs();
+      showNcsTab("compare");
+      const tbl = document.getElementById("ncs-cmp-table");
+      if (tbl) tbl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    ncsCmpInputs.forEach((inp, idx) => {
+      if (!inp) return;
+      const onPick = () => {
+        const val = inp.value.trim();
+        if (!val) {
+          ncsCmpFips[idx] = "";
+          renderNcsCompare();
+          return;
+        }
+        const f = resolveCountyInput(val);
+        if (f) {
+          ncsCmpFips[idx] = f;
+          document.querySelectorAll("[data-ncs-matchup]").forEach((b) => b.classList.remove("active"));
+          renderNcsCompare();
+        }
+      };
+      inp.addEventListener("change", onPick);
+      inp.addEventListener("input", () => {
+        if (!inp.value.trim() || /\(\d{5}\)\s*$/.test(inp.value.trim()) || /^\d{5}$/.test(inp.value.trim())) onPick();
+      });
+    });
+
+    document.querySelectorAll("[data-ncs-matchup]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-ncs-matchup]").forEach((b) => b.classList.toggle("active", b === btn));
+        setNcsMatchup((btn.dataset.ncsMatchup || "").split(","));
+      });
+    });
+
+    if (ncsCmpExportBtn) {
+      ncsCmpExportBtn.addEventListener("click", () => {
+        const picked = ncsCmpFips.map((f) => ncsByFips[f]).filter(Boolean);
+        if (!picked.length) return;
+        const headers = ["metric"].concat(picked.map((c) => c.name + " (" + c.sh + " " + c.fips + ")"));
+        const rows = NCS_CMP_SPECS.filter((s) => !s.html).map((s) => [s.label].concat(picked.map((c) => s.fmt(c))));
+        downloadCsv("american-water-county-comparison.csv", headers, rows);
+      });
+    }
 
     function ncsRisk(c) {
       return (c.pex * 50) + (c.vio * 18) + (c.l5 * 14) + (Math.min(c.pfas || 0, 100) * 0.8) + (Math.min(c.lead || 0, 50) * 1.0) + (c.sm * 0.4);
@@ -1451,8 +1617,11 @@
           + '<td class="num">' + vioCell + '</td>'
           + '<td class="num mono">' + leadCell + '</td>'
           + '<td class="num">' + pfasCell + '</td>'
-          + '<td><a class="jump-chip" href="' + escHtml(href) + '">Inspect &rarr;</a></td></tr>';
+          + '<td><div class="filter-group" style="gap:0.25rem"><a class="jump-chip" href="' + escHtml(href) + '">Inspect &rarr;</a><button type="button" class="jump-chip no-print" data-ncs-pin="' + escHtml(c.fips) + '">+ Compare</button></div></td></tr>';
       }).join("");
+      ncsTbody.querySelectorAll("[data-ncs-pin]").forEach((btn) => {
+        btn.addEventListener("click", () => pinCountyToCompare(btn.dataset.ncsPin));
+      });
 
       if (ncsMore) {
         if (matches.length > ncsLimit) {
@@ -1580,6 +1749,23 @@
         const resp = await fetch(src);
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         ncsData = await resp.json();
+        ncsByFips = {};
+        ncsLabelToFips = {};
+        const dl = document.getElementById("ncs-cmp-datalist");
+        const frag = dl ? document.createDocumentFragment() : null;
+        ncsData.counties.forEach((c) => {
+          ncsByFips[c.fips] = c;
+          const lbl = ncsCountyLabel(c);
+          ncsLabelToFips[lbl.toLowerCase()] = c.fips;
+          if (frag) {
+            const opt = document.createElement("option");
+            opt.value = lbl;
+            frag.appendChild(opt);
+          }
+        });
+        if (dl && frag) dl.appendChild(frag);
+        syncCmpInputs();
+        renderNcsCompare();
         renderNcs();
       } catch (err) {
         if (ncsStatus) {

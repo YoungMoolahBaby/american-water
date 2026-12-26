@@ -2424,10 +2424,14 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         );
     }
 
-    // One-click CSV export & Print-to-PDF board briefing hooks across hub + jurisdictions
+    // One-click CSV export, Print-to-PDF board briefing & 2-4 County Comparator hooks across hub + jurisdictions
     assert!(
-        index_html.contains("id=\"ncs-export-csv\"") && index_html.contains("id=\"nt-export-csv\""),
-        "site/index.html missing CSV export buttons"
+        index_html.contains("id=\"ncs-export-csv\"")
+            && index_html.contains("id=\"nt-export-csv\"")
+            && index_html.contains("id=\"ncs-panel-compare\"")
+            && index_html.contains("id=\"ncs-cmp-export-csv\"")
+            && index_html.contains("id=\"ncs-cmp-datalist\""),
+        "site/index.html missing CSV export or 2-4 County Comparator hooks"
     );
     let mn_html = std::fs::read_to_string(repo_root().join("site/minnesota/index.html")).unwrap();
     assert!(
@@ -2440,8 +2444,9 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     assert!(
         app_js.contains("function downloadCsv(")
             && app_js.contains("data-print-brief")
-            && app_js.contains("eval_county_screening_v3"),
-        "site/app.js missing RFC-4180 downloadCsv, print briefing handler, or v3 WASM hook"
+            && app_js.contains("eval_county_screening_v3")
+            && app_js.contains("function renderNcsCompare("),
+        "site/app.js missing RFC-4180 downloadCsv, print handler, v3 WASM hook, or County Comparator"
     );
     let idx_json = std::fs::read_to_string(repo_root().join("site/counties_index.json")).unwrap();
     assert!(
