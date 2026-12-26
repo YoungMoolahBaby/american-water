@@ -511,8 +511,16 @@
 
   <div class="cty-detail-col" id="cty-detail-col">
     <div class="card" id="cty-dossier-head">
-      <h3 class="card-title" id="cty-sel-name">Select a county</h3>
-      <p class="card-desc" id="cty-sel-meta">Loading 23 counties and 323 active water systems&hellip;</p>
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="cty-sel-name" style="margin:0">Select a county</h3>
+          <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 23 counties and 323 active water systems&hellip;</p>
+        </div>
+        <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
+          <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
+        </div>
+      </div>
       <div class="sb-kpi-grid" id="cty-sel-kpis" style="margin-top:0.75rem"></div>
     </div>
 
@@ -1038,7 +1046,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Wyoming Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #6 national triage action plan: slashing 667 L/day arid home water use (4.7x Singapore), cutting Cheyenne&#39;s 15.0 ppb tap lead before EPA&#39;s Nov 2027 10 ppb LCRI bar, fixing Riverton&#39;s 37.0 ppt PFHxS hotspot, and scaling CWRWS-style WWDC Joint Powers Boards.</p></div><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span></div>
+<div class="callout-bar"><div><h2 class="callout-title">Wyoming Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #6 national triage action plan: slashing 667 L/day arid home water use (4.7x Singapore), cutting Cheyenne&#39;s 15.0 ppb tap lead before EPA&#39;s Nov 2027 10 ppb LCRI bar, fixing Riverton&#39;s 37.0 ppt PFHxS hotspot, and scaling CWRWS-style WWDC Joint Powers Boards.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$145.3M</div><div class="kpi-sub">vs. $210.0M standalone/patchwork baseline ($64.7M net avoided)</div></div>

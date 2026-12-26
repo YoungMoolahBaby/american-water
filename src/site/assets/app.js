@@ -1,6 +1,42 @@
 (function () {
   "use strict";
 
+  function csvCell(v) {
+    if (v === null || v === undefined) return "";
+    const s = String(v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function downloadCsv(filename, headers, rows) {
+    const lines = [headers.map(csvCell).join(",")];
+    for (let i = 0; i < rows.length; i++) {
+      lines.push(rows[i].map(csvCell).join(","));
+    }
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n") + "\r\n"], {
+      type: "text/csv;charset=utf-8;",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function slugifyName(s) {
+    return String(s || "export")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "export";
+  }
+
+  document.querySelectorAll("[data-print-brief]").forEach((btn) => {
+    btn.addEventListener("click", () => window.print());
+  });
+
   const navTabs = Array.from(document.querySelectorAll("[data-nav]"));
   const panels = Array.from(document.querySelectorAll("[data-view]"));
   const views = panels.map((p) => p.dataset.view);
@@ -979,7 +1015,9 @@
     const wEquityEl = document.getElementById("nt-w-equity");
     const regEffEl = document.getElementById("nt-regional-eff");
     const allocSearchEl = document.getElementById("nt-alloc-search");
+    const ntExportBtn = document.getElementById("nt-export-csv");
     let allocSort = "alloc";
+    let lastAllocResults = [];
 
     const sumCore = (fn) => coreRows.reduce((acc, r) => acc + Math.max(0, fn(r)), 0) || 1;
     const totNeedCore = sumCore((r) => r.need_bn);
@@ -1118,6 +1156,7 @@
           return b.awardM - a.awardM;
         });
 
+      lastAllocResults = sorted;
       const tbody = document.getElementById("nt-alloc-tbody");
       if (tbody) {
         tbody.innerHTML = sorted.map((x) => {
@@ -1161,6 +1200,39 @@
         renderAllocator();
       });
     });
+
+    if (ntExportBtn) {
+      ntExportBtn.addEventListener("click", () => {
+        if (!lastAllocResults.length) return;
+        const headers = [
+          "jurisdiction",
+          "short",
+          "is_tribal_overlay",
+          "population",
+          "simulated_award_usd_m",
+          "usd_per_resident_yr",
+          "fy26_base_srf_usd_m",
+          "shift_vs_base_x",
+          "effective_20yr_backlog_usd_bn",
+          "annual_need_covered_pct",
+          "years_to_clear",
+        ];
+        const rows = lastAllocResults.map((x) => [
+          x.r.name,
+          x.r.short,
+          x.r.overlay ? "yes" : "no",
+          x.r.pop,
+          x.awardM.toFixed(2),
+          Math.round(x.perCap),
+          x.r.srf_base_m.toFixed(2),
+          x.mult.toFixed(2),
+          x.effBn.toFixed(2),
+          x.covPct.toFixed(1),
+          x.yrs > 500 ? ">500" : x.yrs.toFixed(1),
+        ]);
+        downloadCsv("american-water-funding-allocation.csv", headers, rows);
+      });
+    }
 
     // ---- Part B: Head-to-Head Jurisdiction Comparator (2-4 of 53) ----
     const cmpSels = [0, 1, 2, 3].map((i) => document.getElementById("nt-cmp-" + i));
@@ -1259,10 +1331,12 @@
     let ncsFilter = "all";
     let ncsSort = "risk";
     let ncsLimit = 25;
+    let lastNcsMatches = [];
     const ncsSearchEl = document.getElementById("ncs-search");
     const ncsStatus = document.getElementById("ncs-status");
     const ncsTbody = document.getElementById("ncs-tbody");
     const ncsMore = document.getElementById("ncs-more");
+    const ncsExportBtn = document.getElementById("ncs-export-csv");
 
     function ncsRisk(c) {
       return (c.pex * 50) + (c.vio * 18) + (c.l5 * 14) + (Math.min(c.pfas || 0, 100) * 0.8) + (Math.min(c.lead || 0, 50) * 1.0) + (c.sm * 0.4);
@@ -1325,6 +1399,7 @@
         return ncsRisk(b) - ncsRisk(a) || b.pop - a.pop;
       });
 
+      lastNcsMatches = matches;
       const shown = matches.slice(0, ncsLimit);
       if (ncsStatus) {
         if (zipFipsList) {
@@ -1407,6 +1482,81 @@
       ncsMore.addEventListener("click", () => {
         ncsLimit += 50;
         renderNcs();
+      });
+    }
+    if (ncsExportBtn) {
+      ncsExportBtn.addEventListener("click", () => {
+        if (!lastNcsMatches.length) return;
+        const headers = [
+          "fips",
+          "name",
+          "state_id",
+          "state_short",
+          "is_tribal_overlay",
+          "population",
+          "median_income_usd",
+          "poverty_pct",
+          "dac_eligible",
+          "private_well_pop",
+          "home_use_lpd",
+          "active_cws",
+          "small_cws",
+          "wholesale_buyers",
+          "wholesale_hubs",
+          "untreated_gw_cws",
+          "sig_def_cws",
+          "top_def_areas",
+          "health_vio_cws",
+          "open_vio_cws",
+          "top_vio_causes",
+          "top_mcl_peaks",
+          "max_lead_ppb",
+          "lead_over_5ppb_cws",
+          "max_pfas_ppt",
+          "max_pfas_name",
+          "pfas_exceed_cws",
+          "unreg_pfas_cws",
+          "max_unreg_pfas_ppt",
+          "max_unreg_pfas_name",
+          "max_lithium_ppb",
+          "lithium_over_10ppb_cws",
+        ];
+        const rows = lastNcsMatches.map((c) => [
+          c.fips,
+          c.name,
+          c.st,
+          c.sh,
+          c.ov ? "yes" : "no",
+          c.pop,
+          c.mhi !== null ? c.mhi : "",
+          c.pov !== null ? c.pov : "",
+          c.dac ? "yes" : "no",
+          c.w !== null ? c.w : "",
+          c.hl !== null ? c.hl : "",
+          c.cws,
+          c.sm,
+          c.wb || 0,
+          c.wh || 0,
+          c.ut || 0,
+          c.sd || 0,
+          Array.isArray(c.da) ? c.da.join("; ") : "",
+          c.vio,
+          c.ovio || 0,
+          Array.isArray(c.vc) ? c.vc.join("; ") : "",
+          Array.isArray(c.mp) ? c.mp.join("; ") : "",
+          c.lead !== null ? c.lead : "",
+          c.l5,
+          c.pfas !== null ? c.pfas : "",
+          c.pn || "",
+          c.pex,
+          c.up || 0,
+          c.up_ppt !== null ? c.up_ppt : "",
+          c.up_nm || "",
+          c.li !== null ? c.li : "",
+          c.li10 || 0,
+        ]);
+        const tag = ncsFilter === "all" ? "all" : ncsFilter;
+        downloadCsv("american-water-counties-" + slugifyName(tag) + ".csv", headers, rows);
       });
     }
 
@@ -1727,6 +1877,70 @@
       });
     });
     if (ctySearchEl) ctySearchEl.addEventListener("input", renderCountyList);
+    const ctyExportBtn = document.getElementById("cty-export-csv");
+    if (ctyExportBtn) {
+      ctyExportBtn.addEventListener("click", () => {
+        if (!ctyData || !activeFips) return;
+        const c = ctyData.counties.find((x) => x.fips === activeFips);
+        const utils = ctyData.utilities.filter((u) => u.fips === activeFips);
+        if (!c || !utils.length) return;
+        const headers = [
+          "county_fips",
+          "county_name",
+          "pwsid",
+          "utility_name",
+          "population",
+          "source_type",
+          "wholesale_seller_pwsid",
+          "wholesale_seller_name",
+          "wholesale_buyers_count",
+          "untreated_gw",
+          "health_vio_3yr",
+          "open_vio",
+          "serious_violator",
+          "vio_causes",
+          "mcl_peaks",
+          "survey_deficiencies",
+          "lead_90th_ppb",
+          "lead_year",
+          "pfas_peak_ppt",
+          "pfas_peak_name",
+          "pfas_exceeds_epa_mcl",
+          "unreg_pfas_count",
+          "unreg_pfas_peak_ppt",
+          "unreg_pfas_peak_name",
+          "lithium_peak_ppb",
+        ];
+        const rows = utils.map((u) => [
+          c.fips,
+          c.name,
+          u.pwsid,
+          u.name,
+          u.pop,
+          u.src,
+          u.seller_id || "",
+          u.seller || "",
+          u.buyers || 0,
+          u.ut ? "yes" : "no",
+          u.vio,
+          u.ovio || 0,
+          u.sv ? "yes" : "no",
+          Array.isArray(u.vio_causes) ? u.vio_causes.join("; ") : "",
+          Array.isArray(u.mp) ? u.mp.join("; ") : "",
+          Array.isArray(u.sd) ? u.sd.join("; ") : "",
+          u.lead !== null ? u.lead : "",
+          u.lead_yr !== null ? u.lead_yr : "",
+          u.pfas !== null ? u.pfas : "",
+          u.pfas_name || "",
+          u.pfas_ex ? "yes" : "no",
+          u.up_n || 0,
+          u.up_ppt !== null ? u.up_ppt : "",
+          u.up_nm || "",
+          u.li !== null ? u.li : "",
+        ]);
+        downloadCsv(slugifyName(c.name) + "-" + c.fips + "-utilities.csv", headers, rows);
+      });
+    }
     [sConsol, sEbct, sLslr, sWell, sGrant].forEach((el) => {
       if (el) el.addEventListener("input", runCountyWasm);
     });

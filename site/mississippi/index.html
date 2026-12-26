@@ -513,8 +513,16 @@
 
   <div class="cty-detail-col" id="cty-detail-col">
     <div class="card" id="cty-dossier-head">
-      <h3 class="card-title" id="cty-sel-name">Select a county</h3>
-      <p class="card-desc" id="cty-sel-meta">Loading 82 counties and 1011 active water systems&hellip;</p>
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="cty-sel-name" style="margin:0">Select a county</h3>
+          <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 82 counties and 1011 active water systems&hellip;</p>
+        </div>
+        <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
+          <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
+        </div>
+      </div>
       <div class="sb-kpi-grid" id="cty-sel-kpis" style="margin-top:0.75rem"></div>
     </div>
 
@@ -1039,7 +1047,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Mississippi Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #33 national triage action plan: locking in permanent independent regional governance and 60-hr freeze autonomy for Jackson (JXN Water, curing 92.0 ppb TTHM / 69.0 ppb HAA5), retiring Hattiesburg&#39;s 10.4 ppb lead (&gt;2027 EPA LCRI) and 26,692 statewide lead lines, slashing Oxford&#39;s 72.2 ppt PFOS / 13.6 ppt PFHxS, consolidating 1,015 fragmented CWS (23 violators / 7 serious violators), and curbing 372 L/day home use.</p></div><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span></div>
+<div class="callout-bar"><div><h2 class="callout-title">Mississippi Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #33 national triage action plan: locking in permanent independent regional governance and 60-hr freeze autonomy for Jackson (JXN Water, curing 92.0 ppb TTHM / 69.0 ppb HAA5), retiring Hattiesburg&#39;s 10.4 ppb lead (&gt;2027 EPA LCRI) and 26,692 statewide lead lines, slashing Oxford&#39;s 72.2 ppt PFOS / 13.6 ppt PFHxS, consolidating 1,015 fragmented CWS (23 violators / 7 serious violators), and curbing 372 L/day home use.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$905.7M</div><div class="kpi-sub">vs. $1100.0M standalone/patchwork baseline ($194.3M net avoided)</div></div>

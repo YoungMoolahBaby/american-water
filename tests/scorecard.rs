@@ -2424,6 +2424,24 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         );
     }
 
+    // One-click CSV export & Print-to-PDF board briefing hooks across hub + jurisdictions
+    assert!(
+        index_html.contains("id=\"ncs-export-csv\"") && index_html.contains("id=\"nt-export-csv\""),
+        "site/index.html missing CSV export buttons"
+    );
+    let mn_html = std::fs::read_to_string(repo_root().join("site/minnesota/index.html")).unwrap();
+    assert!(
+        mn_html.contains("id=\"cty-export-csv\"")
+            && mn_html.contains("id=\"cty-print-brief\"")
+            && mn_html.contains("id=\"bp-print-brief\""),
+        "site/minnesota/index.html missing county/blueprint export & print buttons"
+    );
+    let app_js = std::fs::read_to_string(repo_root().join("site/app.js")).unwrap();
+    assert!(
+        app_js.contains("function downloadCsv(") && app_js.contains("data-print-brief"),
+        "site/app.js missing RFC-4180 downloadCsv or print briefing handler"
+    );
+
     // Spot-check state-published water_loss (CA, PR) & wastewater_reuse (FL, CA) audits
     let fl = ws.children.iter().find(|c| c.profile.id == "florida").unwrap();
     let fl_reuse = fl.card.metric.iter().find(|m| m.id == "wastewater_reuse").unwrap();

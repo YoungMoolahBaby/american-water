@@ -508,8 +508,16 @@
 
   <div class="cty-detail-col" id="cty-detail-col">
     <div class="card" id="cty-dossier-head">
-      <h3 class="card-title" id="cty-sel-name">Select a county</h3>
-      <p class="card-desc" id="cty-sel-meta">Loading 56 counties and 804 active water systems&hellip;</p>
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="cty-sel-name" style="margin:0">Select a county</h3>
+          <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 56 counties and 804 active water systems&hellip;</p>
+        </div>
+        <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
+          <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
+        </div>
+      </div>
       <div class="sb-kpi-grid" id="cty-sel-kpis" style="margin-top:0.75rem"></div>
     </div>
 
@@ -1036,7 +1044,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Montana Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #32 national triage action plan: retiring Great Falls&#39; 12.0 ppb lead exceedance (above EPA&#39;s 2027 10 ppb LCRI bar) alongside 4,037 statewide lead/GRR lines and Kalispell&#39;s 6.6 ppt PFOS / 5.0 ppt PFHxS, fortifying Billings &amp; Bozeman against snowpack drought and Yellowstone spill/wildfire risk while cutting arid 448 L/day home use, consolidating 851 fragmented CWS (24 violators / 8 serious violators), and protecting 304,630 private-well Montanans (26.6%).</p></div><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span></div>
+<div class="callout-bar"><div><h2 class="callout-title">Montana Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #32 national triage action plan: retiring Great Falls&#39; 12.0 ppb lead exceedance (above EPA&#39;s 2027 10 ppb LCRI bar) alongside 4,037 statewide lead/GRR lines and Kalispell&#39;s 6.6 ppt PFOS / 5.0 ppt PFHxS, fortifying Billings &amp; Bozeman against snowpack drought and Yellowstone spill/wildfire risk while cutting arid 448 L/day home use, consolidating 851 fragmented CWS (24 violators / 8 serious violators), and protecting 304,630 private-well Montanans (26.6%).</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$456.3M</div><div class="kpi-sub">vs. $600.0M standalone/patchwork baseline ($143.7M net avoided)</div></div>

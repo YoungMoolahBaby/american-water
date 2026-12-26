@@ -514,8 +514,16 @@
 
   <div class="cty-detail-col" id="cty-detail-col">
     <div class="card" id="cty-dossier-head">
-      <h3 class="card-title" id="cty-sel-name">Select a county</h3>
-      <p class="card-desc" id="cty-sel-meta">Loading 78 counties and 404 active water systems&hellip;</p>
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="cty-sel-name" style="margin:0">Select a county</h3>
+          <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 78 counties and 404 active water systems&hellip;</p>
+        </div>
+        <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
+          <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
+        </div>
+      </div>
       <div class="sb-kpi-grid" id="cty-sel-kpis" style="margin-top:0.75rem"></div>
     </div>
 
@@ -1052,7 +1060,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Puerto Rico Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #40 national triage action plan: slashing PRASA&#39;s catastrophic 65% Non-Revenue Water loss via DMA metering and hurricane-hardened power, treating 28 PFAS-exceeding PRASA systems (1.83M residents / 60.6% tested — led by Ponce 25.6 ppt PFOS &amp; San Juan 10.9 ppt PFOA) and 133 ppb San Juan TTHM, and curing America&#39;s worst CWS health-violation rate (59.2% / 239 systems / 125 serious violators) across ~240 mountain Non-PRASA communities.</p></div><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span></div>
+<div class="callout-bar"><div><h2 class="callout-title">Puerto Rico Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #40 national triage action plan: slashing PRASA&#39;s catastrophic 65% Non-Revenue Water loss via DMA metering and hurricane-hardened power, treating 28 PFAS-exceeding PRASA systems (1.83M residents / 60.6% tested — led by Ponce 25.6 ppt PFOS &amp; San Juan 10.9 ppt PFOA) and 133 ppb San Juan TTHM, and curing America&#39;s worst CWS health-violation rate (59.2% / 239 systems / 125 serious violators) across ~240 mountain Non-PRASA communities.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1960.0M</div><div class="kpi-sub">vs. $2930.0M standalone/patchwork baseline ($970.0M net avoided)</div></div>

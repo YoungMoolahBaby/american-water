@@ -1447,7 +1447,7 @@ pub(super) fn render_blueprint_section(
 
     let _ = writeln!(
         out,
-        "<div class=\"callout-bar\"><div><h2 class=\"callout-title\">{}</h2><p class=\"callout-sub\">{}</p></div><span class=\"pill pill-pass mono\">{}</span></div>",
+        "<div class=\"callout-bar\"><div><h2 class=\"callout-title\">{}</h2><p class=\"callout-sub\">{}</p></div><div class=\"filter-group\" style=\"align-items:center\"><span class=\"pill pill-pass mono\">{}</span><button type=\"button\" class=\"chip no-print\" id=\"bp-print-brief\" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>",
         esc(&bp.meta.title),
         esc(&bp.meta.subtitle),
         esc(&bp.meta.horizon),
@@ -1770,8 +1770,16 @@ pub(super) fn render_counties_section(
 
   <div class="cty-detail-col" id="cty-detail-col">
     <div class="card" id="cty-dossier-head">
-      <h3 class="card-title" id="cty-sel-name">Select a county</h3>
-      <p class="card-desc" id="cty-sel-meta">Loading {} counties and {} active water systems&hellip;</p>
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="cty-sel-name" style="margin:0">Select a county</h3>
+          <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading {} counties and {} active water systems&hellip;</p>
+        </div>
+        <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
+          <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
+        </div>
+      </div>
       <div class="sb-kpi-grid" id="cty-sel-kpis" style="margin-top:0.75rem"></div>
     </div>
 

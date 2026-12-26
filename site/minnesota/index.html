@@ -1286,8 +1286,16 @@
 
   <div class="cty-detail-col" id="cty-detail-col">
     <div class="card" id="cty-dossier-head">
-      <h3 class="card-title" id="cty-sel-name">Select a county</h3>
-      <p class="card-desc" id="cty-sel-meta">Loading 87 counties and 969 active water systems&hellip;</p>
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="cty-sel-name" style="margin:0">Select a county</h3>
+          <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 87 counties and 969 active water systems&hellip;</p>
+        </div>
+        <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
+          <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
+        </div>
+      </div>
       <div class="sb-kpi-grid" id="cty-sel-kpis" style="margin-top:0.75rem"></div>
     </div>
 
@@ -2459,7 +2467,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Twin Cities Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Sequenced 10-year capital, tariff, and statutory roadmap to bring St. Paul and the Twin Cities metro to global best-in-class without wasting hundreds of millions on isolated plants.</p></div><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span></div>
+<div class="callout-bar"><div><h2 class="callout-title">Twin Cities Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Sequenced 10-year capital, tariff, and statutory roadmap to bring St. Paul and the Twin Cities metro to global best-in-class without wasting hundreds of millions on isolated plants.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">Net Capex Avoided</div><div class="kpi-value mono txt-pass">$222M–$323M</div><div class="kpi-sub">$298M–$399M gross savings minus $75.8M shared McCarrons peak expansion</div></div>
 <div class="kpi-card"><div class="kpi-label">McCarrons Triad Fit</div><div class="kpi-value mono txt-pass">37.6 / 42 MGD</div><div class="kpi-sub">Simultaneous peak (31.7/44 avg) across 725,763 residents</div></div>
