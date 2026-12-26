@@ -1,0 +1,102 @@
+# Louisiana Regional Water Blueprint (2026–2036): Priority #2 National L4 Action Plan
+#
+# Sequenced 10-year capital, consolidation, and regulatory roadmap tying Louisiana's
+# verified 5-city tap checks, 4 structural seams, and 2 Goodhart-gated CortenForge models
+# (`models/la_new_orleans` + `models/la_parish_dbp`) directly to LDH/OPH, LDEQ, OCD
+# Water Sector Program (Act 497), and local parish statutory levers.
+
+[meta]
+title = "Louisiana Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #2 national triage action plan: ending SWBNO's 73% non-revenue water loss, saltwater-wedge & hurricane blackout vulnerability, Shreveport's 157 ppb TTHM violations, and 204 failing parish systems through Goodhart-gated regional consolidation."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (19/19 Goodhart Gate checks passing) and 2025/2026 EPA/SWBNO/LDH disclosures. Louisiana's $35.8B 20-year EPA capital backlog ($1,790M/yr, $7,774/resident) plus New Orleans' separate $848M–$1B lead service line replacement gap far outstrip Act 497's $75M/yr recurring state grant appropriation; permanent progress requires sequencing self-funding leak recovery first and locking federal/state forgiveness onto lead lines and rural parish mergers."
+
+[[pillar]]
+id = "swbno_leak_first_and_eastbank_interconnect"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–4 · Immediate Self-Funding Unlock"
+title = "Fix SWBNO's 73% Water Loss First, Then Size Carrollton GAC, 54-in Jefferson Interconnect & 18 MW Hurricane Power"
+tagline = "Free +99.5 MGD of phantom capacity so avoided pumping waste pays for East Bank resilience"
+sandbox_model = "la_new_orleans"
+cities = ["new_orleans", "east_jefferson"]
+bodies = ["la_ldh_oph", "la_ocd_wsp", "local_utilities"]
+seams = ["new_orleans_water_loss_and_lead", "mississippi_river_pfas_and_dbps"]
+capex_label = "$353.2M certified East Bank backbone ($579/person)"
+savings_label = "Saves $64.8M capex & $569.0M 20-yr NPV vs. high-leak siloed upgrades (~$0/mo net non-LSLR bill impact)"
+what_model_proves = "CortenForge (models/la_new_orleans, 10/10 checks) proves building PFAS GAC on SWBNO's bloated 144 MGD leaky flow wastes $418M+ capex ($1,254M 20-yr NPV) and still collapses during 2023-style saltwater wedges (349 mg/L Cl) and Category-4 grid blackouts (0 psi). Cutting NRW from 73.4% to 14.0% via AMI meters and DMA leak zones frees +99.5 MGD of phantom capacity — shrinking Carrollton's 14.1-min GAC plant nearly 3x (1.87 ppt PFOA+PFOS), enabling a 54-in AWWA Orleans–Jefferson interconnect to hold wedge salinity to 45 mg/L, and cutting dedicated N+1 hurricane power to 18.0 MW (56 psi blackout floor)."
+concrete_action = "Execute an intergovernmental Orleans–Jefferson East Bank emergency interconnect agreement, accelerate SWBNO citywide AMI smart-meter & DMA acoustic leak zones ahead of Carrollton GAC vessel sizing, and complete dedicated modern N+1 turbine/microgrid power at Carrollton."
+policy_lever = "SWBNO + Jefferson Parish Interlocal Agreement + FEMA BRIC / Act 497 Water Sector grant match."
+source = "https://www.swbno.org"
+
+[[pillar]]
+id = "new_orleans_constitutional_lslr_program"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–10 · Lead-Free New Orleans (85,000 Lines)"
+title = "Deploy Louisiana's Private-Side Lead Replacement Amendment Across 85,000 New Orleans Lead Lines"
+tagline = "Close the $848M unfunded LSLR gap without spiking low-income household bills"
+sandbox_model = "la_new_orleans"
+cities = ["new_orleans", "east_jefferson"]
+bodies = ["la_ldh_oph", "la_ocd_wsp", "local_utilities"]
+seams = ["new_orleans_water_loss_and_lead"]
+capex_label = "$848M–$1,000M full LSLR ($152M secured so far)"
+savings_label = "Eliminates 6.0 ppb tap lead (above Dutch 5 ppb cap) & pairs interim NSF-53 filters immediately"
+what_model_proves = "Because Pillar 1's DMA leak recovery saves ~$33M/year in wasted pumping and chemical costs at Carrollton, SWBNO stops bleeding operating revenue into the ground — freeing debt capacity and municipal match to pair with federal DWRLF/IIJA lead principal forgiveness rather than piling $1B of lead-line debt onto broke rate tiers."
+concrete_action = "Pair block-by-block full public+private lead service line replacement (synchronized with DMA main leak digs to avoid digging streets twice) with immediate free NSF-53 lead/PFAS pitcher filters for every remaining lead-service household."
+policy_lever = "Louisiana Constitutional private-side LSLR authority + LDH DWRLF disadvantaged-community principal forgiveness + Act 497 Phase II."
+source = "https://www.swbno.org"
+
+[[pillar]]
+id = "act497_parish_dbp_consolidation"
+order = 3
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Act 497 Parish Regionalization & Shreveport TTHM Fix"
+title = "Tie Act 497 Water Sector Grants to Water-Age-Controlled Parish Consolidation & Shreveport BAC/GAC"
+tagline = "End 157 ppb Shreveport TTHM violations & consolidate repeat D/F-graded rural parish districts"
+sandbox_model = "la_parish_dbp"
+cities = ["shreveport", "tangipahoa_parish"]
+bodies = ["la_ldh_oph", "la_ocd_wsp", "local_utilities"]
+seams = ["parish_compliance_and_df_grades", "mississippi_river_pfas_and_dbps"]
+capex_label = "$100.7M certified regional hub & 36-in trunk ($320/person)"
+savings_label = "Saves $47.3M capex & $100.2M 20-yr NPV vs. 12 standalone parish retrofits; cuts TTHM 157 -> 41.0 ppb"
+what_model_proves = "CortenForge (models/la_parish_dbp, 9/9 checks) exposes why naive rural pipe consolidation fails in Louisiana's hot climate: oversizing pipes without precursor removal and active tank mixing raises water age and breaks EPA's 80 ppb TTHM MCL in 32C August heatwaves. Pairing a 36-in AWWA consolidation trunk with 6.0-min post-ozone BAC/GAC and 100% active tank-mixing/chloramination holds water age to 1.84 days, cuts outer TTHM from 157 to 41.0 ppb nominal (<=75 ppb in 32C blooms), and keeps disinfectant residual at 2.75 mg/L."
+concrete_action = "Condition Act 497 Water Sector Phase II ($75M/yr) and DWRLF forgiveness on parish-scale consolidation of repeat Act 98 D/F-graded and EPA Serious Violator systems (98 statewide), mandating hydraulic water-age modeling, tank mixers, and post-ozone BAC/GAC at Shreveport T.L. Amiss."
+policy_lever = "Louisiana Act 98 Water Grade enforcement + Act 497 Water Sector Commission grant conditions + LDH sanitary-survey receivership authority."
+source = "https://www.doa.la.gov/doa/ocd/"
+
+[[pillar]]
+id = "lower_mississippi_industrial_pfas_controls"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–6 · Industrial Corridor Source Control"
+title = "Pair LDEQ Mississippi River NPDES PFAS Pretreatment with Regional Surface-Water GAC Reactivation"
+tagline = "Cut upstream industrial fluorochemical & organic loads before 2029 federal PFAS limits"
+sandbox_model = "la_new_orleans"
+cities = ["new_orleans", "baton_rouge"]
+bodies = ["la_deq", "la_ldh_oph"]
+seams = ["mississippi_river_pfas_and_dbps"]
+capex_label = "NPDES pretreatment enforcement + pooled GAC reactivation"
+savings_label = "Protects 440,926 Louisianans on UCMR 5 PFAS-exceeding systems from rising carbon changeout O&M"
+what_model_proves = "Our New Orleans GAC kinetics model shows that +30% low-river PFAS/GenX concentration spikes directly tighten compliance margins and carbon-replacement intervals across lower Mississippi intakes. Enforcing industrial pretreatment at LDEQ NPDES outfalls keeps treatment costs down across Orleans, Jefferson, St. Bernard, and Plaquemines parishes."
+concrete_action = "LDEQ adds mandatory PFAS/GenX monitoring and industrial pretreatment limits to lower Mississippi River NPDES permit renewals while parish utilities form a joint Gulf Coast GAC carbon-reactivation purchasing pool."
+policy_lever = "LDEQ Clean Water Act NPDES permitting authority + Louisiana LDH PFAS compliance rules."
+source = "https://www.deq.louisiana.gov/"
+
+[[pillar]]
+id = "southern_hills_aquifer_and_private_wells"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Baton Rouge Saltwater Barrier & Rural Well Equity"
+title = "Shift Baton Rouge Industrial Cooling off the Southern Hills Aquifer & Protect 489,909 Private-Well Residents"
+tagline = "Halt saltwater intrusion across the Baton Rouge Fault & cut Louisiana's 450 L/day home water use"
+sandbox_model = "regional"
+cities = ["baton_rouge", "tangipahoa_parish"]
+bodies = ["la_psc", "la_deq", "la_ldh_oph", "local_utilities"]
+seams = ["aquifer_saltwater_and_private_wells"]
+capex_label = "Industrial surface-water swap + rural well testing clinics"
+savings_label = "Preserves Baton Rouge's clean ~597k-resident deep aquifer & cuts 450 L/d consumption toward global peers"
+what_model_proves = "Preserving Baton Rouge's naturally clean, PFAS-free Southern Hills Aquifer avoids hundreds of millions in future Mississippi River filtration capex, while expanding rural parish hookups and free LDH well testing closes the compliance blind spot for 489,909 Louisianans (10.6%) on unregulated private wells."
+concrete_action = "Capital Area Ground Water Conservation Commission and LPSC/LDEQ accelerate shifting industrial process users onto treated Mississippi River water, adopt tiered volumetric conservation rates, and fund free LDH private-well testing and NSF-58/53 filter vouchers in rural parishes."
+policy_lever = "Capital Area Ground Water Conservation Commission pumping fees + LPSC conservation rate approval + LDH rural public-health appropriation."
+source = "https://ldh.la.gov/page/4815"

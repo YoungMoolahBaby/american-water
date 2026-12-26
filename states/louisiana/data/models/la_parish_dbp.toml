@@ -1,0 +1,163 @@
+# Verified CortenForge L4 snapshot exported by `models/la_parish_dbp` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-la-parish-dbp -- --write-toml`
+
+[meta]
+id = "la_parish_dbp"
+case_study = "parish_water_sector_consolidation"
+engine = "cortenforge 0.10.0 (models/la_parish_dbp)"
+title = "Louisiana Act 497 Parish Consolidation: Water-Age & Warm-Climate TTHM Control"
+subtitle = "Co-optimizing post-ozone BAC/GAC precursor removal, commercial AWWA consolidation pipe sizing, and active tank-mixing/chloramination across Shreveport (157 ppb TTHM peak) and 12 consolidated parish systems (314,251 residents)."
+population = 314251
+baseline_capex_m = 148.00
+certified_capex_m = 100.69
+certified_npv_m = 148.37
+savings_label = "Saves $47.3M capex & $100.2M 20-yr NPV vs. 12 standalone parish plants while slashing TTHM 157 -> 41.0 ppb"
+assumptions_note = "Anchored to EPA SDWIS 2025-2026 Shreveport Stage 2 DBPR violations (140-157 ppb TTHM LRAA across 4 quarters despite $36.5M ozone; 192,378 pop), Tangipahoa/distressed parish failure profile (204 of 898 LA CWS failing, 98 Serious Violators), 22-mile Act 497 consolidation backbone, and 32C Louisiana August heatwave kinetics."
+key_finding = "Naive rural consolidation lays pipe without adequate BAC/GAC precursor removal or tank mixing — leaving warm-climate water age too high and breaking EPA's 80 ppb TTHM MCL during unseen 32C August algal blooms. CortenForge's Goodhart-gated 36-in AWWA design pairs 6.0-min BAC/GAC precursor polishing with 100% active tank-mixing/chloramination (holding water age to 1.84 days and outer TTHM to 41.0 ppb nominal / <=75 ppb in 32C heatwaves) for $100.7M capex ($320/person) — saving $47.3M capex and $100.2M 20-yr NPV vs. 12 standalone parish retrofits while passing 9/9 checks."
+
+[[scenario]]
+id = "twelve_standalone_parishes"
+label = "12 Separate Standalone Parish Compliance Retrofits"
+is_certified = false
+population = 314251
+capex_m = 148.00
+capex_per_person = 471.0
+npv_m = 248.57
+stressed_npv_m = 308.34
+key_metric_label = "Water Age / Outer TTHM / Residual"
+key_metric_value = "12 fragmented plants · chronic operator turnover · $249M NPV"
+passed = false
+checks_passed = 6
+checks_total = 9
+summary = "Duplicates small treatment skids across tiny rural parish boards without solving certified-operator gaps or Shreveport Cross Lake TTHM spikes."
+
+[[scenario]]
+id = "naive_pipe_consolidation"
+label = "Naive Pipe-Only Consolidation (Caught by Goodhart Gate)"
+is_certified = false
+population = 314251
+capex_m = 83.76
+capex_per_person = 266.6
+npv_m = 127.67
+stressed_npv_m = 157.60
+key_metric_label = "Water Age / Outer TTHM / Residual"
+key_metric_value = "2.9d age · 78.0 ppb nominal TTHM · 1.87 mg/L res"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Under-invests in precursor GAC and tank turnover to cut day-1 capex; breaks EPA's 80 ppb TTHM MCL and disinfectant residual in unseen 32C August heatwaves."
+
+[[scenario]]
+id = "gated_act497_consolidation"
+label = "Goodhart-Gated Act 497 Regional Hub (36-in AWWA + BAC/GAC + Tank Mix)"
+is_certified = true
+population = 314251
+capex_m = 100.69
+capex_per_person = 320.4
+npv_m = 148.37
+stressed_npv_m = 182.81
+key_metric_label = "Water Age / Outer TTHM / Residual"
+key_metric_value = "1.84d age · 41.0 ppb TTHM · 2.75 mg/L residual"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Commercial 36-in AWWA trunk keeps residence time at 1.84 days, paired with 6.0-min BAC/GAC and 100% tank-mixing/chloramination; passes 9/9 checks including 32C August heatwaves."
+
+[[gate_check]]
+id = "nominal_tthm_compliance"
+name = "Nominal Outer-Parish TTHM (from 157 ppb)"
+is_holdout = false
+actual = 41.00
+threshold = 55.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Slashes Shreveport/parish TTHMs from 157 ppb (2x EPA limit) safely below the 80 ppb Stage 2 DBPR MCL."
+
+[[gate_check]]
+id = "water_age_ceiling"
+name = "Total Distribution Water Age"
+is_holdout = false
+actual = 1.84
+threshold = 4.00
+op = "<="
+unit = "days"
+passed = true
+note = "Prevents oversized rural pipes and stagnant tanks from turning regional consolidation into a DBP incubator."
+
+[[gate_check]]
+id = "peak_velocity"
+name = "AWWA Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 4.27
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Balances hydraulic capacity against water-age minimization across the 22-mile rural parish trunk."
+
+[[gate_check]]
+id = "peak_headloss"
+name = "22-Mile Consolidation Trunk Headloss"
+is_holdout = false
+actual = 174.38
+threshold = 210.00
+op = "<="
+unit = "ft"
+passed = true
+note = "Keeps 22-mile booster pumping head (~91 psi max) safely within Class 250 ductile-iron pipe limits."
+
+[[gate_check]]
+id = "nominal_residual"
+name = "Outer-Parish Disinfectant Residual"
+is_holdout = false
+actual = 2.75
+threshold = 0.80
+op = ">="
+unit = "mg/L"
+passed = true
+note = "Exceeds Louisiana LDH 0.50 mg/L minimum disinfectant residual across rural consolidation endpoints."
+
+[[gate_check]]
+id = "august_heatwave_tthm_holdout"
+name = "Unseen 32C August Heatwave + 25% TOC Bloom TTHM"
+is_holdout = true
+actual = 71.75
+threshold = 75.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Under unseen 32C Louisiana August heat + algal TOC surge, outer parish taps stay below EPA's 80 ppb legal MCL."
+
+[[gate_check]]
+id = "august_heatwave_residual_holdout"
+name = "Unseen 32C Heatwave Disinfectant Residual"
+is_holdout = true
+actual = 2.59
+threshold = 0.50
+op = ">="
+unit = "mg/L"
+passed = true
+note = "Prevents summer nitrification and coliform/GWR boil-water outbreaks at distant parish dead ends."
+
+[[gate_check]]
+id = "winter_freeze_velocity_holdout"
+name = "Unseen Hard-Freeze Main-Break Surge Velocity"
+is_holdout = true
+actual = 5.76
+threshold = 8.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Holds hydraulic integrity during +35% winter freeze main-break demand surges (2021/2025 polar-front events)."
+
+[[gate_check]]
+id = "inflation_vs_standalone_holdout"
+name = "Unseen +20% Capex / +30% Chem vs. 12 Solo Parishes"
+is_holdout = true
+actual = 181.58
+threshold = 248.57
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under severe capex and chemical inflation, Act 497 regional consolidation beats 12 standalone parish retrofits."

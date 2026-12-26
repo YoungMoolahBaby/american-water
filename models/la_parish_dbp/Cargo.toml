@@ -1,0 +1,9 @@
+[package]
+name = "american-water-la-parish-dbp"
+version = "0.1.0"
+edition = "2021"
+description = "Goodhart-gated CortenForge water-age & DBP (TTHM) consolidation model for Louisiana Act 497 parish regionalization (Shreveport 157 ppb TTHM hub + distressed parish districts, Louisiana L4)."
+publish = false
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

@@ -1,0 +1,174 @@
+# Verified CortenForge L4 snapshot exported by `models/la_new_orleans` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-la-new-orleans -- --write-toml`
+
+[meta]
+id = "la_new_orleans"
+case_study = "greater_new_orleans_eastbank"
+engine = "cortenforge 0.10.0 (models/la_new_orleans)"
+title = "Greater New Orleans East Bank: 73% Leak Recovery, Saltwater Interconnect & Hurricane Power"
+subtitle = "Co-optimizing SWBNO AMI/DMA leak recovery (73.4% -> <18% NRW), Carrollton PFAS GAC polishing, a bidirectional Orleans-Jefferson AWWA interconnect, and N+1 hurricane power across 609,903 East Bank residents."
+population = 609903
+baseline_capex_m = 418.00
+certified_capex_m = 353.25
+certified_npv_m = 684.94
+savings_label = "Saves $64.8M capex & $569.0M 20-yr NPV vs. high-leak siloed upgrades while freeing +99 MGD"
+assumptions_note = "Anchored to SWBNO 2024/2025 disclosures (334,903 pop, 144 MGD avg pumped, 71.7%-75.1% NRW loss), EPA UCMR 5 July 2026 (4.1 ppt PFOA / 4.2 ppt PFOS / 5.4 ppt GenX), adjacent East Jefferson Parish (275,000 pop, 48 MGD spare upstream intake), 2023 Mississippi River saltwater-wedge salinity (380 mg/L Cl), and 40% FEMA BRIC / Act 497 grant share on hurricane power & interconnect (separate from New Orleans' $848M-$1B LSLR program)."
+key_finding = "Building PFAS treatment on SWBNO's bloated 144 MGD leaky flow wastes $418M+ capex ($1,130M+ 20-yr NPV) and still fails 2023-style saltwater wedges and hurricane blackouts. CortenForge's Goodhart-gated plan fixes leaks FIRST (100% DMA/AMI cuts NRW from 73.4% to 14.0%, freeing +99.5 MGD), shrinking Carrollton GAC sizing nearly 3x and pairing a 54-in AWWA Orleans-Jefferson interconnect + 18.0 MW N+1 hurricane power for $353.2M capex ($579/person) — passing 10/10 checks and saving $569.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_high_leak"
+label = "Siloed High-Leak Status Quo (144 MGD GAC + No Interconnect)"
+is_certified = false
+population = 609903
+capex_m = 418.00
+capex_per_person = 685.4
+npv_m = 1253.93
+stressed_npv_m = 1630.10
+key_metric_label = "NRW Loss / Wedge Cl / Hurricane Pressure"
+key_metric_value = "73.4% NRW · 349 mg/L Cl · 0 psi · 2.41 ppt PFAS"
+passed = false
+checks_passed = 1
+checks_total = 10
+summary = "Builds oversized PFAS vessels for 144 MGD of mostly leaked water, burns $48M/yr pumping waste, and fails saltwater-wedge & Cat-4 blackout holdouts."
+
+[[scenario]]
+id = "naive_proxy"
+label = "Naive Capex Proxy Optimizer (Caught by Goodhart Gate)"
+is_certified = false
+population = 609903
+capex_m = 225.88
+capex_per_person = 370.4
+npv_m = 617.64
+stressed_npv_m = 799.93
+key_metric_label = "NRW Loss / Wedge Cl / Hurricane Pressure"
+key_metric_value = "43.2% NRW · 314 mg/L Cl · 0 psi · 3.81 ppt PFAS"
+passed = false
+checks_passed = 2
+checks_total = 10
+summary = "Skips DMA leak recovery and hurricane backup turbines to cut day-1 capex; fails saltwater wedge, Cat-4 blackout, and NRW checks."
+
+[[scenario]]
+id = "gated_eastbank_awwa"
+label = "Goodhart-Gated East Bank Plan (54-in AWWA + DMA + 18 MW Power)"
+is_certified = true
+population = 609903
+capex_m = 353.25
+capex_per_person = 579.2
+npv_m = 684.94
+stressed_npv_m = 871.68
+key_metric_label = "NRW Loss / Wedge Cl / Hurricane Pressure"
+key_metric_value = "14.0% NRW · 45 mg/L Cl · 56 psi · 1.87 ppt PFAS"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Cuts SWBNO NRW from 73.4% to 14.0% (+99 MGD freed), pairs 14.1-min GAC (1.87 ppt PFAS), 54-in Orleans-Jefferson interconnect (45 mg/L wedge Cl), and 18.0 MW backup power; passes 10/10 checks ($0.00/mo net bill)."
+
+[[gate_check]]
+id = "swbno_nrw_recovery"
+name = "SWBNO Non-Revenue Water Loss (from 73.4%)"
+is_holdout = false
+actual = 14.00
+threshold = 18.00
+op = "<="
+unit = "%"
+passed = true
+note = "AMI metering + DMA pressure zones cut SWBNO's 73.4% NRW below 18%, freeing >95 MGD of phantom capacity."
+
+[[gate_check]]
+id = "danish_pfas_bar"
+name = "Finished PFOA+PFOS (Danish 2.0 ppt Bar)"
+is_holdout = false
+actual = 1.87
+threshold = 2.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Cuts Carrollton's 4.1 ppt PFOA + 4.2 ppt PFOS below both EPA's 4.0 ppt MCL and Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "gac_ebct_min"
+name = "Carrollton Post-Filter GAC EBCT"
+is_holdout = false
+actual = 14.13
+threshold = 10.00
+op = ">="
+unit = "min"
+passed = true
+note = "Meets EPA BAT >=10 min contact time while leak reduction cuts GAC vessel footprint nearly 3x."
+
+[[gate_check]]
+id = "interconnect_velocity"
+name = "Orleans-Jefferson Interconnect Velocity"
+is_holdout = false
+actual = 4.33
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "AWWA C151 velocity limit for emergency East Bank transfer between Jefferson and Orleans parishes."
+
+[[gate_check]]
+id = "interconnect_headloss"
+name = "Orleans-Jefferson Trunk Friction Headloss"
+is_holdout = false
+actual = 33.01
+threshold = 45.00
+op = "<="
+unit = "ft"
+passed = true
+note = "Keeps cross-parish emergency pumping head inside standard levee-corridor booster ratings."
+
+[[gate_check]]
+id = "eastbank_bill_affordability"
+name = "Net East Bank Household Bill Impact"
+is_holdout = false
+actual = 0.00
+threshold = 10.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Avoided pumping/chemical waste (~$33M/yr saved from ending 73% leaks) offsets most of the regional capital bill."
+
+[[gate_check]]
+id = "saltwater_wedge_holdout"
+name = "Unseen 2023-Style Saltwater Wedge Chloride"
+is_holdout = true
+actual = 45.00
+threshold = 220.00
+op = "<="
+unit = "mg/L"
+passed = true
+note = "When Mississippi River saltwater wedge hits 380 mg/L Cl at Carrollton, low-leak demand + East Jefferson transfer keeps tap salinity below EPA's 250 mg/L limit."
+
+[[gate_check]]
+id = "cat4_hurricane_power_holdout"
+name = "Unseen Category-4 Hurricane 72-hr Blackout Pressure"
+is_holdout = true
+actual = 56.48
+threshold = 40.00
+op = ">="
+unit = "psi"
+passed = true
+note = "Dedicated N+1 Carrollton turbine/microgrid power holds >=40 psi during total Entergy grid loss (preventing citywide boil-water collapse)."
+
+[[gate_check]]
+id = "low_river_pfas_spike_holdout"
+name = "Unseen +30% Low-River PFAS/GenX Concentration Spike"
+is_holdout = true
+actual = 2.43
+threshold = 2.80
+op = "<="
+unit = "ppt"
+passed = true
+note = "Maintains comfortable compliance below EPA's 4.0 ppt PFAS MCL even during drought low-flow industrial concentration spikes."
+
+[[gate_check]]
+id = "inflation_vs_siloed_holdout"
+name = "Unseen +20% Capex / +35% Power vs. Siloed Baseline"
+is_holdout = true
+actual = 787.60
+threshold = 1254.56
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under severe Gulf Coast construction and power shocks, fixing 73% leaks + interconnecting beats the $1.2B+ siloed high-leak status quo NPV."

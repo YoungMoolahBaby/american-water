@@ -1,0 +1,9 @@
+[package]
+name = "american-water-la-new-orleans"
+version = "0.1.0"
+edition = "2021"
+description = "Goodhart-gated CortenForge model for Greater New Orleans East Bank (SWBNO + East Jefferson): 73% NRW leak recovery, Orleans-Jefferson saltwater-wedge interconnect, hurricane backup power, and Mississippi River PFAS GAC (Louisiana L4)."
+publish = false
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }
