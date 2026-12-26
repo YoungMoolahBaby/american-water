@@ -85,6 +85,9 @@ Eastern South Dakota university city (23k residents). EPA SDWIS records a July 2
 |---|---|---|---|---|
 | Lead | 8 ppb, 90th percentile (EPA SDWIS LCR, period ending 2023-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
 | Total Trihalomethanes (TTHM) | 81 ppb, EPA SDWIS Stage 2 DBPR MCL violation (Jul 2020 LRAA = 81.0 ppb vs. 80 ppb federal MCL) | 80 ppb | group (down to 0) | **fails legal limit** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
 - **2020-07-01** (Stage 2 DBP Rule (Rule 220) · Total Trihalomethanes (TTHM)): EPA SDWIS Stage 2 TTHM MCL violation at 81.0 ppb LRAA (code 02/2950 vs. 80 ppb federal MCL) recorded in July 2020. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/SD4600071/IS_HEALTH_BASED_IND/Y/JSON)
@@ -92,6 +95,9 @@ Eastern South Dakota university city (23k residents). EPA SDWIS records a July 2
 ### City notes
 - **Lead**: 0.008 mg/L (8.0 ppb) 90th-percentile tap lead in EPA SDWIS (improved from 14.0 ppb in 2021 and 11.0 ppb in 2022); meets EPA's 15 ppb Action Level but still fails Netherlands' 5 ppb cap.
 - **Total Trihalomethanes (TTHM)**: Exceeded EPA's 80 ppb federal TTHM legal limit in Q3 2020.
+- **PFOA (PFAS)**: Not detected across 4 EPA UCMR 5 entry-point samples through Jun 2024 (120 total Brookings UCMR 5 records; 37.4 ug/L lithium detected).
+- **PFOS (PFAS)**: Not detected across 4 EPA UCMR 5 entry-point samples through Jun 2024.
+- **PFHxS (PFAS)**: Not detected across 4 EPA UCMR 5 entry-point samples through Jun 2024.
 
 ## Rapid City (City of Rapid City Water Division, 2025)
 

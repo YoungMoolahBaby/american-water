@@ -6,7 +6,7 @@ population = 34251
 source_water = "Ohio River alluvial aquifer wellfield (groundwater under industrial C8/PFOA legacy corridor)"
 year = 2026
 source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
-note = "Ohio River Valley city near the historic Washington Works C8/PFOA fluoropolymer facility. EPA UCMR 5 July 2026 primary lab data show PFOA averaging 29.1 ppt (peak 46.5 ppt — 11.6x EPA's 4.0 ppt federal legal limit). EPA SDWIS also logged 2 health-based violations in Oct 2023. Full CCR disinfection-byproduct and lead tables will be added once extracted directly from PUB's latest PDF."
+note = "Ohio River Valley city near the historic Washington Works C8/PFOA fluoropolymer facility. EPA UCMR 5 July 2026 primary lab data show PFOA averaging 29.1 ppt (peak 46.5 ppt — 11.6x EPA's 4.0 ppt federal legal limit), while EPA SDWIS LCR tap lead sits at 0.44 ppb (down from 1.6 ppb in 2025) alongside 2 Ground Water Rule health-based violations in Oct 2023."
 
 [[reading]]
 standard = "pfoa"
@@ -29,6 +29,16 @@ standard = "pfhxs"
 unit = "ppt"
 year = 2026
 note = "Not detected in EPA UCMR 5 sampling (0/2 samples)."
+
+[[reading]]
+standard = "lead"
+value = 0.44
+low = 0.44
+high = 1.6
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (0.44 ppb latest cycle; 1.6 ppb in 2025; 0.82 ppb in 2022)"
+note = "Well below EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
 
 [[violation]]
 date = "2023-10-29"

@@ -35,10 +35,11 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
   population, agencies, and structural seams).
 - `src/site/{mod.rs, triage.rs, directory.rs, views.rs, charts.rs}` +
   `src/site/assets/{style.css, app.js}`: modular pure-Rust static site generator
-  rendering the 52-tile U.S. Map & 269-City Explorer (`site/index.html`),
-  Minnesota's flagship L4 Blueprint (`site/minnesota/index.html`), and every other
-  jurisdiction page (`site/<id>/index.html`) with live national priority rank
-  context and shared root assets.
+  rendering the 52-tile U.S. Map, Tribal Nations spotlight, & 277-Utility Tap
+  Explorer (`site/index.html`), Minnesota's flagship L4 Blueprint
+  (`site/minnesota/index.html`), and every other jurisdiction page
+  (`site/<id>/index.html`) with live national priority rank context and shared
+  root assets.
 - `data/scorecard.toml` holds the global `[[benchmark]]` registry and every
   statewide measure: a value, a low/high range, the year, a confidence and a
   source link.
@@ -128,7 +129,12 @@ edit `docs/*.md` or `site/*` by hand.
 All 50 U.S. states, Washington, D.C., and Puerto Rico (52 core jurisdictions)
 plus the **Tribal Nations (Indian Country) Federal Overlay** (748 active Tribal
 CWS / $4.07B separate EPA 7th DWINSA need, tracked without double-counting) have
-graduated to L3 Metro Taps or L4 Blueprint (Minnesota), totaling 277
-utilities and 103.8M residents. Next up: degassing nationwide L1/L2 federal
-bubbles (EPA ATTAINS impaired waters + EPA DWSRF/CWSRF/BIL funding stacks),
-adding real city project anchors, and expanding Goodhart-gated L4 blueprints.
+graduated to L3 Metro Taps or L4 Blueprint (Minnesota), totaling **277
+utilities / 103.8M residents**, **52/52** EPA ATTAINS impaired-waters readings,
+**53/53** FY 2026 EPA DWSRF/CWSRF/IIJA funding stacks, **94 verified real-world
+capital projects ($65B–$78B)** across all **53/53** jurisdictions, **277/277**
+UCMR 5 PFAS tap checks, and **63/63** structured EPA SDWIS post-2020 health
+violation dossiers. Next up: building L3.5 regional hub/corridor maps
+(`regional.toml`) and Goodhart-gated L4 engineering blueprints for the highest-
+priority triage states (starting with #1 West Virginia, #2 Louisiana, and #3 New
+Jersey).

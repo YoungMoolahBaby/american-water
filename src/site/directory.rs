@@ -382,6 +382,54 @@ fn render_national_cities_section(cities: &[NationalCityRow]) -> String {
     out
 }
 
+fn render_public_data_blind_spots(
+    all_rows: &[StateDirectoryRow],
+    cities: &[NationalCityRow],
+    total_wells: f64,
+) -> String {
+    let total_j = all_rows.len();
+    let missing_lead_cities = cities.iter().filter(|c| c.lead_ppb.is_none()).count();
+    let total_cities = cities.len();
+    let wells_txt = fmt_millions_people(total_wells.round() as u64);
+    format!(
+        r#"    <section class="card" id="public-data-blind-spots" aria-label="Public Data Blind Spots">
+      <div class="card-head">
+        <div>
+          <h2 class="section-h2" style="margin:0">Public Data Blind Spots — What Federal Agencies Still Don&rsquo;t Report</h2>
+          <p class="card-desc">We never fill a gap with a guess. Every blank cell on this site marks a real measurement blind spot in U.S. public water reporting—not an overlooked table.</p>
+        </div>
+      </div>
+      <div class="pillar-strip">
+        <div class="pillar-box">
+          <div class="pillar-title">Utility Water Loss (Leaks)</div>
+          <p class="small" style="margin:0.25rem 0 0"><strong>No national dataset.</strong> Neither EPA nor USGS collects uniform AWWA M36 water-loss audits across the {total_j} jurisdictions (only a handful of states publish statewide utility leak audits).</p>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-title">Wastewater Reuse &amp; Drought Supply</div>
+          <p class="small" style="margin:0.25rem 0 0"><strong>0/{total_j} standardized federally.</strong> No agency publishes uniform state-by-state potable/non-potable reuse shares or weather-proof supply percentages comparable to Israel or Singapore.</p>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-title">Private-Well Water Quality</div>
+          <p class="small" style="margin:0.25rem 0 0"><strong>{wells_txt} residents untested.</strong> Private domestic wells are exempt from EPA&rsquo;s Safe Drinking Water Act—USGS 2015 estimates headcount only, with no national nitrate, arsenic, or PFAS testing requirement.</p>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-title">Tribal &amp; Territorial Reporting Gaps</div>
+          <p class="small" style="margin:0.25rem 0 0"><strong>Split ledgers.</strong> EPA CWNS omits Tribal wastewater (tracked separately by IHS), EPA&rsquo;s Sept 2025 lead-line table omits Tribal totals, and {missing_lead_cities} of {total_cities} checked utilities (3 Puerto Rico systems) have zero LCR lead entries in EPA Envirofacts.</p>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-title">Stale USGS Water-Use Cadence</div>
+          <p class="small" style="margin:0.25rem 0 0"><strong>2015 national baseline.</strong> Statewide public-supply residential use (L/person/day) and private-well population still rely on USGS&rsquo;s 2015 national circular because the 2020 update remains incomplete across states.</p>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-title">Impaired-Waters Denominators</div>
+          <p class="small" style="margin:0.25rem 0 0"><strong>Assessed share only.</strong> EPA ATTAINS measures the % of <em>assessed</em> waters impaired across all 52 core jurisdictions, but states assess very different fractions of their rivers and lakes each cycle.</p>
+        </div>
+      </div>
+    </section>
+"#
+    )
+}
+
 fn render_overlay_spotlights(overlays: &[StateDirectoryRow]) -> String {
     if overlays.is_empty() {
         return String::new();
@@ -491,6 +539,9 @@ pub fn build_national_directory_with_cities(
     let total_lead: f64 = rows.iter().filter_map(|r| r.lead_lines).sum();
     let total_wells: f64 = rows.iter().filter_map(|r| r.private_well_people).sum();
     let total_cities: usize = all_rows.iter().map(|r| r.cities_count).sum();
+    let total_projects: usize = all_rows.iter().map(|r| r.projects_count).sum();
+    let total_proj_low_bn: f64 = all_rows.iter().map(|r| r.projects_capex_low_m).sum::<f64>() / 1000.0;
+    let total_proj_high_bn: f64 = all_rows.iter().map(|r| r.projects_capex_high_m).sum::<f64>() / 1000.0;
     let total_pop: u64 = triage.iter().filter_map(|t| t.population).sum();
     let total_hb_pop: u64 = triage.iter().map(|t| t.health_vio_pop).sum();
     let total_hb_cws: u32 = triage.iter().map(|t| t.health_vio_cws).sum();
@@ -590,10 +641,11 @@ pub fn build_national_directory_with_cities(
         <div class="tagline">Ranking all 50 U.S. states, D.C., and Puerto Rico on uniform federal drinking-water risk — finding where help is needed most, then diamonding upward</div>
       </div>
       <div class="meta-pills mono">
-        <span>{n_total} jurisdictions</span>
+        <span>{n_total} jurisdictions + Tribal overlay</span>
         <span>{n_l4} L4 blueprint</span>
         <span>{n_l3} L3 metro taps</span>
-        <span>{total_cities} cities checked</span>
+        <span>{total_cities} utilities</span>
+        <span>{total_projects} capital projects (${total_proj_low_bn:.0}B&ndash;${total_proj_high_bn:.0}B)</span>
       </div>
     </div>
   </header>
@@ -763,12 +815,14 @@ pub fn build_national_directory_with_cities(
     let l2_disabled = if n_l2 == 0 { " disabled" } else { "" };
     let l1_disabled = if n_l1 == 0 { " disabled" } else { "" };
     let l3_meta = if all_l1_done && n_l2 == 0 {
-        format!("{n_l3} {l3_word} ({n_total}/{n_total} at L3+ ✓) · {total_cities} cities checked")
+        format!(
+            "{n_l3} {l3_word} ({n_total}/{n_total} at L3+ ✓) · {total_cities} utilities · {total_projects} verified capital projects (${total_proj_low_bn:.0}B&ndash;${total_proj_high_bn:.0}B)"
+        )
     } else {
         format!("{n_l3} {l3_word} · utility tap verdicts + auto-matched fix plans")
     };
     let l2_meta = if n_l2 == 0 && all_l1_done {
-        format!("{n_total}/{n_total} graduated ✓ · state agencies, stricter MCLs &amp; seams complete")
+        format!("{n_total}/{n_total} graduated ✓ · state agencies, FY26 EPA SRF stacks &amp; seams complete")
     } else {
         format!("{n_l2} {l2_word} · state regulatory overrides &amp; funding stack")
     };
@@ -952,6 +1006,11 @@ pub fn build_national_directory_with_cities(
 "#,
     );
     html.push_str(&render_national_cities_section(cities));
+    html.push_str(&render_public_data_blind_spots(
+        all_rows,
+        cities,
+        total_wells,
+    ));
     html.push_str(
         r#"  </main>
 

@@ -85,12 +85,20 @@ After switching back to GLWA Great Lakes water and replacing over 10,000 lead an
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
 | Lead | 6 ppb (range 3–6), 90th percentile (Jul–Dec 2025; 3 ppb Jan–Jun 2025) | 12 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| PFNA (PFAS) | not detected | 6 ppt | 6 ppt | not detected |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
 - **2024-10-17** (Lead and Copper Rule Revisions (Rule 351) · Lead Service Line Inventory (LCRR)): EPA SDWIS health-based initial Lead Service Line Inventory (LSLI) compliance violation (code 2E) recorded on 2024-10-17. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MI0002310/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: Meets Michigan's 12 ppb 2025 Action Level under 1st/5th-liter sampling, though still above the 0 ppb EPA MCLG and Dutch 5 ppb standard.
+- **PFOA (PFAS)**: Not detected across 8 EPA UCMR 5 entry-point samples through Aug 2024 (240 total Flint UCMR 5 records).
+- **PFOS (PFAS)**: Not detected across 8 EPA UCMR 5 entry-point samples through Aug 2024.
+- **PFHxS (PFAS)**: Not detected across 8 EPA UCMR 5 entry-point samples through Aug 2024.
+- **PFNA (PFAS)**: Not detected across 8 EPA UCMR 5 entry-point samples through Aug 2024.
 
 ## Grand Rapids (City of Grand Rapids Water System, 2025)
 

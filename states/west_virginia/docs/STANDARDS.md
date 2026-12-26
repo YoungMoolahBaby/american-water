@@ -38,7 +38,7 @@ Passing every federal drinking water test does not mean water meets health-based
 
 | Contaminant | Charleston (Kanawha Valley) | Huntington | Morgantown | Parkersburg | Wheeling |
 |---|---|---|---|---|---|
-| Lead | **peak > health** | **fails health** | **fails health** | — | ok |
+| Lead | **peak > health** | **fails health** | **fails health** | **fails health** | ok |
 | Copper | ok | ok | — | — | — |
 | PFOA (PFAS) | — | **fails health** | — | **FAILS LEGAL** | — |
 | PFOS (PFAS) | — | — | — | — | — |
@@ -155,15 +155,16 @@ North-central West Virginia's largest municipal water utility (67k residents in 
 
 PWSID `WV3305407` · ~34,251 people · Ohio River alluvial aquifer wellfield (groundwater under industrial C8/PFOA legacy corridor). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
-Ohio River Valley city near the historic Washington Works C8/PFOA fluoropolymer facility. EPA UCMR 5 July 2026 primary lab data show PFOA averaging 29.1 ppt (peak 46.5 ppt — 11.6x EPA's 4.0 ppt federal legal limit). EPA SDWIS also logged 2 health-based violations in Oct 2023. Full CCR disinfection-byproduct and lead tables will be added once extracted directly from PUB's latest PDF.
+Ohio River Valley city near the historic Washington Works C8/PFOA fluoropolymer facility. EPA UCMR 5 July 2026 primary lab data show PFOA averaging 29.1 ppt (peak 46.5 ppt — 11.6x EPA's 4.0 ppt federal legal limit), while EPA SDWIS LCR tap lead sits at 0.44 ppb (down from 1.6 ppb in 2025) alongside 2 Ground Water Rule health-based violations in Oct 2023.
 
-**Summary:** 1 legal failure, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
 | PFOA (PFAS) | 29.1 ppt (range 11.7–46.5), EPA UCMR 5 July 2026 entry-point samples (2/2 detections: 11.7 and 46.5 ppt) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Lead | 0.44 ppb (range 0.44–1.6), EPA SDWIS LCR 90th percentile (0.44 ppb latest cycle; 1.6 ppb in 2025; 0.82 ppb in 2022) | 15 ppb | 0 ppb | **passes legal, fails health** |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
 - **2023-10-29** (Ground Water Rule (Rule 140) · Ground Water Rule (Deficiency / 4-Log Treatment)): 2 EPA SDWIS health-based violations (failure to address sanitary-survey significant deficiency (Treatment Technique), code 45) recorded on 2023-10-29. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/WV3305407/IS_HEALTH_BASED_IND/Y/JSON)
@@ -172,6 +173,7 @@ Ohio River Valley city near the historic Washington Works C8/PFOA fluoropolymer 
 - **PFOA (PFAS)**: Fails EPA's 4.0 ppt federal MCL by more than 7x on average and 11.6x on peak; requires full-scale GAC or anion-exchange PFAS remediation ahead of 2029.
 - **PFOS (PFAS)**: Not detected in EPA UCMR 5 sampling (0/2 samples).
 - **PFHxS (PFAS)**: Not detected in EPA UCMR 5 sampling (0/2 samples).
+- **Lead**: Well below EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
 
 ## Wheeling (City of Wheeling Water Department, 2025)
 

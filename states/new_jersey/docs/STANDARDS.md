@@ -188,6 +188,10 @@ New Jersey's capital utility (serving Trenton, Ewing, Hamilton, Lawrence, and Ho
 |---|---|---|---|---|
 | Total Trihalomethanes (TTHM) | 81 ppb (range 81–82), EPA SDWIS Stage 2 DBP MCL violations (Q4 2024 LRAA = 81.0 ppb; Q3 2021 LRAA = 82.0 ppb vs. 80 ppb limit) | 80 ppb | group (down to 0) | **fails legal limit** |
 | Lead | 6 ppb (range 3.3–6), EPA SDWIS LCR 90th percentile (6.0 ppb latest; 3.3–4.4 ppb in prior cycles) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| PFNA (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
 - **2024-10-01** (Stage 2 DBPR (Rule 220) · Total Trihalomethanes (TTHM)): EPA SDWIS health-based Stage 2 DBPR TTHM MCL violation at 81.0 ppb LRAA (vs. 80 ppb EPA MCL), repeating an 82.0 ppb violation in Jul 2021. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1111001/IS_HEALTH_BASED_IND/Y/JSON)
@@ -197,6 +201,10 @@ New Jersey's capital utility (serving Trenton, Ewing, Hamilton, Lawrence, and Ho
 ### City notes
 - **Total Trihalomethanes (TTHM)**: Failed EPA's 80 ppb federal legal MCL in dead-end distribution mains in both 2021 and 2024.
 - **Lead**: Passes EPA's 15 ppb Action Level, but exceeds EPA's 0 ppb health goal and the Dutch 5 ppb legal limit.
+- **PFOA (PFAS)**: Not detected across 4 EPA UCMR 5 entry-point samples through Apr 2023 (120 total Trenton UCMR 5 records).
+- **PFOS (PFAS)**: Not detected across 4 EPA UCMR 5 entry-point samples through Apr 2023.
+- **PFHxS (PFAS)**: Not detected across 4 EPA UCMR 5 entry-point samples through Apr 2023.
+- **PFNA (PFAS)**: Not detected across 4 EPA UCMR 5 entry-point samples through Apr 2023.
 
 ## Standards notes and sources
 

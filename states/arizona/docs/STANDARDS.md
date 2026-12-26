@@ -104,6 +104,9 @@ Phoenix's surface-plus-groundwater mix passes every EPA legal limit, but natural
 | Arsenic | 7 ppb (range 0–8.5), highest running annual average | 10 ppb | 0 ppb | **passes legal, fails health** |
 | Lead | 3 ppb (range 0–41.8), 90th percentile (2 of 56 sites > 15 ppb) | 15 ppb | 0 ppb | **passes legal, fails health** |
 | Total Trihalomethanes (TTHM) | 49 ppb (range 4–68), highest LRAA | 80 ppb | group (down to 0) | passes legal (group limit) |
+| PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
 - **2021-01-01** (IESWTR (Rule 122) · Surface Water Turbidity / Filtration): EPA SDWIS health-based single combined filter effluent turbidity Treatment Technique violation (code 43) recorded on 2021-01-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/AZ0407025/IS_HEALTH_BASED_IND/Y/JSON)
@@ -112,6 +115,9 @@ Phoenix's surface-plus-groundwater mix passes every EPA legal limit, but natural
 - **Arsenic**: Passes EPA's 10 ppb legal limit, but fails EPA's 0 ppb health goal (MCLG).
 - **Lead**: Passes the 15 ppb EPA Action Level (2.7–3.0 ppb 90th pct), though individual older taps reached 41.8 ppb.
 - **Total Trihalomethanes (TTHM)**: Passes the 80 ppb federal group MCL, though individual trihalomethanes carry health goals down to 0 ppb.
+- **PFOA (PFAS)**: Not detected across 52 EPA UCMR 5 entry-point samples through Aug 2023 (1,565 total Phoenix UCMR 5 records; 16 ppt PFBS, 6 ppt PFBA, and 160 ug/L lithium detected).
+- **PFOS (PFAS)**: Not detected across 52 EPA UCMR 5 entry-point samples through Aug 2023.
+- **PFHxS (PFAS)**: Not detected across 52 EPA UCMR 5 entry-point samples through Aug 2023.
 
 ## Tempe (City of Tempe Municipal Utilities, 2025)
 

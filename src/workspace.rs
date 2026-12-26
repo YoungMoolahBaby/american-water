@@ -519,6 +519,21 @@ impl StatePack {
             private_well_people: metric_val("private_well_people"),
             home_use_l: metric_val("home_use"),
             cities_count: self.extra.as_ref().map_or(0, |ex| ex.cities.len()),
+            projects_count: self
+                .extra
+                .as_ref()
+                .and_then(|ex| ex.fixes.as_ref())
+                .map_or(0, |fx| fx.project.len()),
+            projects_capex_low_m: self
+                .extra
+                .as_ref()
+                .and_then(|ex| ex.fixes.as_ref())
+                .map_or(0.0, |fx| fx.project.iter().map(|p| p.cost_million_low).sum()),
+            projects_capex_high_m: self
+                .extra
+                .as_ref()
+                .and_then(|ex| ex.fixes.as_ref())
+                .map_or(0.0, |fx| fx.project.iter().map(|p| p.cost_million_high).sum()),
             measured_count: self
                 .card
                 .metric

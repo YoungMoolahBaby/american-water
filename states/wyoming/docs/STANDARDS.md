@@ -37,7 +37,7 @@ Passing every federal drinking water test does not mean water meets health-based
 
 | Contaminant | Casper | Cheyenne | Gillette | Laramie | Riverton |
 |---|---|---|---|---|---|
-| Lead | **fails health** | **fails health** | **fails health** | **fails health** | — |
+| Lead | **fails health** | **fails health** | **fails health** | **fails health** | **fails health** |
 | Copper | — | — | — | — | — |
 | PFOA (PFAS) | — | — | — | — | — |
 | PFOS (PFAS) | — | — | — | — | **FAILS LEGAL** |
@@ -140,13 +140,14 @@ PWSID `WY5600047` · ~10,330 people · Wind River & Wind River Formation groundw
 
 Wyoming's standout PFAS hotspot in EPA UCMR 5 July 2026 testing: Riverton recorded 37.0 ppt PFHxS (3.7x EPA's 10 ppt federal MCL) and 7.0 ppt PFOS (1.75x EPA's 4.0 ppt MCL) — accounting for all 10,330 Wyoming residents on UCMR 5 PFAS-exceeding systems.
 
-**Summary:** 2 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
 | PFHxS (PFAS) | 37 ppt, EPA UCMR 5 July 2026 entry-point sample (37.0 ppt) | 10 ppt | 10 ppt | **fails legal limit** |
 | PFOS (PFAS) | 7 ppt, EPA UCMR 5 July 2026 entry-point sample (7.0 ppt) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
+| Lead | 3 ppb (range 3–5), EPA SDWIS LCR 90th percentile (3.0 ppb period ending Dec 2026; 4.0 ppb in 2023; 5.0 ppb in 2020) | 15 ppb | 0 ppb | **passes legal, fails health** |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
 - **2023-06-01** (LT1ESWTR (Rule 123) · Surface Water Turbidity / Filtration (LT1ESWTR)): 2 EPA SDWIS health-based violations (failure to address sanitary-survey significant deficiency (Treatment Technique), code 45, 41) recorded from 2021-05-01 through 2023-06-01. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/WY5600047/IS_HEALTH_BASED_IND/Y/JSON)
@@ -155,6 +156,7 @@ Wyoming's standout PFAS hotspot in EPA UCMR 5 July 2026 testing: Riverton record
 - **PFHxS (PFAS)**: Fails EPA's 10.0 ppt 2029 federal MCL and health goal by 3.7x.
 - **PFOS (PFAS)**: Fails EPA's 4.0 ppt 2029 federal MCL and 0 ppt health goal.
 - **PFOA (PFAS)**: Not detected above MRL in EPA UCMR 5 July 2026 sampling.
+- **Lead**: Meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap; steadily declining from 5.0 ppb in 2020.
 
 ## Standards notes and sources
 

@@ -34,6 +34,16 @@ unit = "ppt"
 year = 2026
 note = "Not detected above MRL in EPA UCMR 5 July 2026 sampling."
 
+[[reading]]
+standard = "lead"
+value = 3.0
+low = 3.0
+high = 5.0
+unit = "ppb"
+year = 2026
+basis = "EPA SDWIS LCR 90th percentile (3.0 ppb period ending Dec 2026; 4.0 ppb in 2023; 5.0 ppb in 2020)"
+note = "Meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap; steadily declining from 5.0 ppb in 2020."
+
 [[violation]]
 date = "2023-06-01"
 rule = "LT1ESWTR (Rule 123)"

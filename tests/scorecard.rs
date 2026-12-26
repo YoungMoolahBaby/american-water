@@ -1787,9 +1787,13 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     // 1. All 52 core jurisdictions measure impaired_waters from EPA ATTAINS / state IR.
     // 2. All 53 jurisdictions carry >=4 structured funding streams with zero uncataloged placeholders.
     // 3. All 53 jurisdictions carry verified real-world [[project]] capital cost anchors.
-    // 4. Structured EPA SDWIS health-violation parity across all 277 utilities (>=63 cities).
+    // 4. Structured EPA SDWIS health-violation parity across all 277 utilities (>=63 cities),
+    //    100% UCMR 5 PFAS coverage (277/277 utilities), and <=3 unreported SDWIS LCR lead utilities (PR only).
     let mut jurisdictions_with_projects = 0usize;
     let mut cities_with_violations = 0usize;
+    let mut total_cities = 0usize;
+    let mut cities_with_pfas = 0usize;
+    let mut cities_missing_lead = 0usize;
     for pack in std::iter::once(&ws.primary).chain(ws.children.iter()) {
         if !pack.profile.kind.is_overlay() {
             let imp = pack.card.metric.iter().find(|m| m.id == "impaired_waters").unwrap();
@@ -1800,7 +1804,26 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
             );
         }
         if let Some(ex) = &pack.extra {
+            total_cities += ex.cities.len();
             cities_with_violations += ex.cities.iter().filter(|c| !c.violation.is_empty()).count();
+            cities_with_pfas += ex
+                .cities
+                .iter()
+                .filter(|c| {
+                    c.reading
+                        .iter()
+                        .any(|r| matches!(r.standard.as_str(), "pfoa" | "pfos" | "pfhxs" | "pfna"))
+                })
+                .count();
+            cities_missing_lead += ex
+                .cities
+                .iter()
+                .filter(|c| {
+                    !c.reading
+                        .iter()
+                        .any(|r| r.standard == "lead" && r.value.is_some())
+                })
+                .count();
             if let Some(gov) = &ex.governance {
                 assert!(
                     gov.funding_stream.len() >= 4,
@@ -1834,6 +1857,14 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         cities_with_violations >= 63,
         "expected >=63 utilities with structured SDWIS [[violation]] records, got {cities_with_violations}"
     );
+    assert_eq!(
+        cities_with_pfas, total_cities,
+        "expected 100% UCMR 5 PFAS coverage across all {total_cities} utilities, got {cities_with_pfas}"
+    );
+    assert!(
+        cities_missing_lead <= 3,
+        "expected <=3 utilities missing measured SDWIS LCR lead (Puerto Rico only), got {cities_missing_lead}"
+    );
 
     // Spot-check newly enriched EPA SDWIS non-lead/PFAS measured exceedances & violations
     let la = ws.children.iter().find(|c| c.profile.id == "louisiana").unwrap();
@@ -1863,6 +1894,16 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     let ne = ws.children.iter().find(|c| c.profile.id == "nebraska").unwrap();
     let hastings = ne.extra.as_ref().unwrap().cities.iter().find(|c| c.id == "hastings_ne").unwrap();
     assert_eq!(hastings.reading.iter().find(|r| r.standard == "nitrate").unwrap().value, Some(11.0));
+
+    let index_html = std::fs::read_to_string(repo_root().join("site").join("index.html")).unwrap();
+    assert!(
+        index_html.contains("public-data-blind-spots"),
+        "expected Public Data Blind Spots section in site/index.html"
+    );
+    assert!(
+        index_html.contains("capital projects ($"),
+        "expected verified capital projects summary in site/index.html"
+    );
 
     // Introduce intentional drift between federal_triage and a federal-sourced scorecard metric
     let child = ws.children.iter_mut().find(|c| c.profile.id == "nebraska").unwrap();

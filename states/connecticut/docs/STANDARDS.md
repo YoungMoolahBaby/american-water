@@ -37,7 +37,7 @@ Passing every federal drinking water test does not mean water meets health-based
 
 | Contaminant | Bridgeport / E. Fairfield (Aquarion) | Northern CT (CT Water Co.) | Hartford (MDC) | New Haven (Regional Water Authority) | Stamford (Aquarion) |
 |---|---|---|---|---|---|
-| Lead | **peak > health** | — | ok | ok | ok |
+| Lead | **peak > health** | **peak > health** | ok | ok | ok |
 | Copper | — | — | — | — | — |
 | PFOA (PFAS) | **FAILS LEGAL** | **FAILS LEGAL** | — | **FAILS LEGAL** | **FAILS LEGAL** |
 | PFOS (PFAS) | **FAILS LEGAL** | **FAILS LEGAL** | — | **FAILS LEGAL** | — |
@@ -77,18 +77,20 @@ PWSID `CT0473011` · ~101,313 people · Shenipsit Lake reservoir and northern CT
 
 Major investor-owned regional system serving ~101k residents in north-central Connecticut. EPA UCMR 5 July 2026 lab data show PFOA averaging 5.3 ppt (peak 8.0 ppt), PFOS averaging 4.8 ppt (peak 6.0 ppt), and PFHxS at 3.0 ppt — failing EPA's 2029 4.0 ppt federal MCLs for both PFOA and PFOS.
 
-**Summary:** 2 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 2 legal failures, 0 pass legal but fail the health bar, 1 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
 | PFOA (PFAS) | 5.3 ppt (range 4–8), EPA UCMR 5 July 2026 entry-point samples (8 detections: 4.0–8.0 ppt) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFOS (PFAS) | 4.8 ppt (range 4–6), EPA UCMR 5 July 2026 entry-point samples (4 detections: 4.0–6.0 ppt) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | 3 ppt, EPA UCMR 5 July 2026 entry-point sample (1 detection at 3.0 ppt) | 10 ppt | 10 ppt | passes both |
+| Lead | 0 ppb (range 0–1.9), EPA SDWIS LCR 90th percentile (0.0 ppb period ending Dec 2026; 1.9 ppb Jun 2026; 1.6 ppb Dec 2025) | 15 ppb | 0 ppb | **peak above health bar** |
 
 ### City notes
 - **PFOA (PFAS)**: Exceeds EPA's 4.0 ppt 2029 federal MCL (peak 8.0 ppt).
 - **PFOS (PFAS)**: Exceeds EPA's 4.0 ppt 2029 federal MCL (peak 6.0 ppt).
 - **PFHxS (PFAS)**: Below EPA's 10 ppt MCL/MCLG.
+- **Lead**: Meets EPA's 15 ppb Action Level, Dutch 5 ppb cap, and 0 ppb health goal in the latest compliance round.
 
 ## Hartford (MDC) (Metropolitan District Commission (MDC), 2025)
 

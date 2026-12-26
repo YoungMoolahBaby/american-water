@@ -45,11 +45,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 ### Northern CT (CT Water Co.) (101,313 people)
 
-- **Open health/legal gaps (2):** PFOA (PFAS), PFOS (PFAS)
+- **Open health/legal gaps (3):** PFOA (PFAS), PFOS (PFAS), Lead
 - **Current/planned projects:** Connecticut Water Co. — Statewide PFAS Filtration Compliance Program ($190M–$200M, 2029)
 - **Closed by those projects:** PFOA (PFAS), PFOS (PFAS)
-- **Still open after those projects:** none
-- **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Hartford (MDC) (390,887 people)

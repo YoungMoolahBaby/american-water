@@ -59,11 +59,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 ### Parkersburg (34,251 people)
 
-- **Open health/legal gaps (1):** PFOA (PFAS)
+- **Open health/legal gaps (2):** PFOA (PFAS), Lead
 - **Current/planned projects:** Parkersburg Utility Board — PFAS Granular Activated Carbon (GAC) Plant ($16.8M–$21M, 2028)
 - **Closed by those projects:** PFOA (PFAS)
-- **Still open after those projects:** none
-- **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Wheeling (29,899 people)

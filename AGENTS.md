@@ -53,14 +53,15 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
   `src/governance.rs`, `src/workspace.rs`, and `src/site/{mod.rs, triage.rs,
   directory.rs, views.rs, charts.rs, assets/{style.css, app.js}}`: parse,
   validate, cross-check, evaluate, and render Markdown pages and the unified
-  48-state static website. `src/main.rs`: thin CLI entrypoint (`check`,
+  53-jurisdiction static website. `src/main.rs`: thin CLI entrypoint (`check`,
   `report`, `site`, `verify`, `audit`, `init`).
 - `docs/SCORECARD.md`, `docs/STANDARDS.md`, `docs/FIXES.md`, `docs/REGIONAL.md`,
   `docs/GOVERNANCE.md`, `docs/BLUEPRINT.md`, `states/*/docs/*.md`, and
   `site/{index.html,states.html,style.css,app.js,<state>/index.html}`: written
   by the program. Never edit by hand.
 - `tests/scorecard.rs`: 39 root tests (70 workspace tests total across all
-  models + WASM + 52-jurisdiction directory, U.S. tile map, 269-city explorer,
+  models + WASM + 53-jurisdiction directory, U.S. tile map, 277-utility explorer,
+  52/52 ATTAINS + 53/53 FY26 SRF + 53/53 project-anchor + 100% UCMR 5 PFAS +
   structured SDWIS health-violation validation, and workspace cross-validation).
 - `.cargo/config.toml` is gitignored and sends build output to
   `D:/cargo-target/american-water` (C: is nearly full). Keep it that way.
