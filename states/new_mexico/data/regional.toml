@@ -1,0 +1,53 @@
+# New Mexico (#14 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Albuquerque (ABCWUA) 92 MGD San Juan-Chama conjunctive surface/aquifer hub.
+# [[case_study]]  real New Mexico arid-basin conjunctive reuse, PFAS & mutual-domestic consolidation
+#                 corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "abcwua_san_juan_chama"
+city = "albuquerque"
+name = "Albuquerque Bernalillo County Water Utility Authority — San Juan-Chama WTP & ASR Grid"
+source_water = "San Juan-Chama trans-basin Rio Grande surface water & Santa Fe Group Aquifer (conjunctive ASR)"
+communities_served = 4
+avg_demand_mgd = 55.0
+peak_demand_mgd = 82.0
+design_capacity_mgd = 92.0
+max_capacity_mgd = 120.0
+anchor_project = "albuquerque_westside_reclamation"
+source = "https://www.abcwua.org/"
+note = "New Mexico's anchor regional water authority: 92 MGD San Juan-Chama surface plant (expandable to 120 MGD) paired with aquifer storage and recovery (ASR) and $300M West Side reclamation/resilience upgrades that stabilized Albuquerque's once-collapsing aquifer."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "middle_rio_grande_conjunctive_reuse"
+title = "Middle Rio Grande Corridor (Albuquerque, Rio Rancho & Santa Fe BDD): Aquifer Mining vs. Conjunctive Surface & Reuse"
+corridor = "Bernalillo, Sandoval & Santa Fe Counties (Middle Rio Grande)"
+cities = ["albuquerque", "rio_rancho"]
+standalone_projects = ["albuquerque_westside_reclamation"]
+study_year = 2025
+standalone_label = "Pump deep arsenic-bearing Rio Grande basin groundwater independently as Rio Rancho & fringe suburbs expand ($300M ABCWUA anchor)"
+standalone_estimate_million_low = 300.0
+standalone_estimate_million_high = 300.0
+regional_label = "Pair ABCWUA's 92 MGD San Juan-Chama/ASR hub & Santa Fe's 15 MGD joint City-County Buckman Direct Diversion with regional potable/non-potable reuse"
+outcome = "ABCWUA & Santa Fe BDD proving conjunctive surface+ASR management works; Rio Rancho pursuing direct potable/aquifer recharge"
+why_outcome = "Before ABCWUA merged Albuquerque and Bernalillo County water systems and built the 92 MGD San Juan-Chama plant, aquifer levels were plunging and deep wells required costly arsenic treatment. Together with Santa Fe's 15 MGD City/County Buckman Direct Diversion, the corridor shows arid Southwest cities must pool surface diversions, reclaimed water, and ASR rather than mining fossil groundwater in isolation."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Rio Grande San Juan-Chama seasonal diversions, ASR aquifer banking, and Rio Rancho/West Side purified-water recharge under -25% Colorado/Rio Grande snowpack drought and natural arsenic holdouts."
+source = "https://www.bddproject.org/"
+
+[[case_study]]
+id = "arid_nm_pfas_and_mutual_domestics"
+title = "Southern & Eastern NM Basins (Las Cruces, Roswell, Alamogordo): Tiny Mutual-Domestic Systems & AFFF PFAS vs. Regional Hubs"
+corridor = "Mesilla Valley, Pecos Basin & Tularosa Basin (Southern/Eastern NM)"
+cities = ["alamogordo", "las_cruces", "roswell"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Hundreds of tiny New Mexico Mutual Domestic Water Consumers Associations (MDWCAs) & isolated military-base PFAS/brackish wells"
+regional_label = "Consolidate rural MDWCAs onto municipal hubs (Las Cruces, Roswell, Alamogordo) + regional brackish desalination & shared AFFF PFAS hubs"
+outcome = "New Mexico Water Trust Board & EPA funding targeted regionalization grants, yet >500 tiny rural systems remain standalone"
+why_outcome = "New Mexico has one of the highest shares of tiny, volunteer-run rural water associations (MDWCAs) alongside severe arid-basin salinity, natural arsenic/uranium, and legacy military AFFF PFAS plumes (Cannon/Holloman AFB). Small systems lack certified operators or capital to run brackish RO or PFAS GAC trains; regionalizing adjacent rural colonias and MDWCAs onto city hubs is the only financially viable path."
+cortenforge_hook = "Candidate L4 CortenForge model: compare regional distribution extensions from Las Cruces/Alamogordo/Roswell + shared brackish RO concentrate evaporation ponds against standalone rural arsenic/PFAS skids under arid evaporation-loss holdouts."
+source = "https://www.abcwua.org/"

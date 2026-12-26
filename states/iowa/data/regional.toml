@@ -1,0 +1,53 @@
+# Iowa (#18 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Central Iowa Water Works (CIWW) 12-member wholesale production authority.
+# [[case_study]]  real Iowa regional nitrate-removal pooling & alluvial river corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "ciww_des_moines_regional"
+city = "des_moines"
+name = "Central Iowa Water Works (CIWW) — Fleur Drive (75 MGD), McMullen (25 MGD), Saylorville (10->20 MGD) & A.C. Ward (10 MGD)"
+source_water = "Raccoon & Des Moines Rivers (infiltration galleries/surface) plus alluvial & Jordan aquifers"
+communities_served = 12
+avg_demand_mgd = 65.0
+peak_demand_mgd = 108.0
+design_capacity_mgd = 120.0
+max_capacity_mgd = 130.0
+anchor_project = "des_moines_nitrate_expansion"
+source = "https://www.ciww.gov/"
+note = "One of the newest landmark regionalization models in the U.S.: 12 central Iowa water utilities pooled their production plants (120 MGD combined capacity, expanding Saylorville UF/RO from 10 to 20 MGD plus a $25M nitrate-removal expansion at Fleur Drive) into a single joint wholesale authority serving ~600,000+ metro residents."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "central_iowa_water_works_nitrate_model"
+title = "Central Iowa Water Works (CIWW): Suburban Well-Drilling & Nitrate Battles vs. 12-Member Regional Wholesale Production"
+corridor = "Des Moines Metro (Polk, Dallas & Warren Counties)"
+cities = ["des_moines"]
+standalone_projects = ["des_moines_nitrate_expansion"]
+study_year = 2025
+standalone_label = "Core city bearing Raccoon/Des Moines River agricultural nitrate removal ($25M expansion) alone while suburbs build redundant plants"
+standalone_estimate_million_low = 25.0
+standalone_estimate_million_high = 25.0
+regional_label = "Pool all 12 metro agencies under CIWW to share Fleur Drive (75 MGD), McMullen (25 MGD) & Saylorville UF/RO (10->20 MGD) capital & blending"
+outcome = "CIWW formally launched in 2024–2025, unifying regional wholesale production and governance across Des Moines and 11 suburban partners"
+why_outcome = "Des Moines Water Works operates one of the world's largest ion-exchange nitrate-removal facilities to scrub agricultural tile-drainage runoff from the Raccoon and Des Moines Rivers—frequently spiking above the 10 mg/L federal MCL in spring. After years of governance friction with fast-growing suburbs, pooling all production assets into CIWW gave suburbs a board seat while spreading the heavy capital cost of RO/nitrate redundancy across the entire metro tax base."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize CIWW's four-plant blending dispatch (Fleur Drive ion-exchange + Saylorville 20 MGD UF/RO + McMullen + ASR wells) under spring 18+ mg/L Raccoon River nitrate spikes and 5.0 mg/L health-bar holdouts."
+source = "https://www.ciww.gov/"
+
+[[case_study]]
+id = "eastern_and_western_iowa_alluvial_corridors"
+title = "Iowa River-Valley Cities (Cedar Rapids, Davenport, Waterloo, Sioux City): Standalone Agricultural Nitrate/PFAS vs. Regional Rural Hubs"
+corridor = "Cedar, Mississippi & Missouri River Corridors"
+cities = ["cedar_rapids", "davenport", "sioux_city", "waterloo"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Small Iowa farming towns running aging shallow alluvial wells vulnerable to spring nitrate spikes, radium & PFAS"
+regional_label = "Pair Cedar Rapids/Davenport/Sioux City collector-well hubs with Iowa's rural water associations (Xenia/Iowa Lakes/SIRWA) & source-water wetlands"
+outcome = "Rural water associations connect thousands of farms, yet dozens of small municipal systems remain exposed to seasonal nitrate & deep-aquifer radium"
+why_outcome = "Iowa sits at the epicenter of Midwest agricultural nitrate loading, and hundreds of small towns under 1,000 residents cannot afford standalone ion-exchange or RO plants plus brine disposal. Pairing major metro alluvial collector hubs and regional rural water associations with upstream saturated buffers/wetlands delivers safer water at a fraction of standalone small-town treatment costs."
+cortenforge_hook = "Candidate L4 CortenForge model: compare regional rural-water trunk connections and centralized nitrate/radium RO hubs against standalone town treatment plants plus watershed wetland-nitrate reduction credits."
+source = "https://www.dmww.com/"

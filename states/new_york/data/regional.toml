@@ -1,0 +1,53 @@
+# New York (#16 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Suffolk County Water Authority (SCWA) countywide PFAS/1,4-dioxane groundwater hub.
+# [[case_study]]  real New York Long Island sole-source aquifer consolidation & NYC/Upstate
+#                 surface-water corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "scwa_suffolk_groundwater_hub"
+city = "suffolk_county"
+name = "Suffolk County Water Authority (SCWA) — Integrated Long Island Sole-Source Aquifer Grid"
+source_water = "Long Island Sole-Source Aquifer (Upper Glacial, Magothy & Lloyd aquifers)"
+communities_served = 10
+avg_demand_mgd = 185.0
+peak_demand_mgd = 385.0
+design_capacity_mgd = 480.0
+max_capacity_mgd = 520.0
+anchor_project = "scwa_pfas_aop_program"
+source = "https://www.scwa.com/"
+note = "One of America's largest public groundwater authorities (~1.1M–1.2M residents across Suffolk County), whose countywide scale allowed rapid deployment of $177M–$290M in GAC (PFAS) and Advanced Oxidation Process (1,4-dioxane) wellhead systems years ahead of federal deadlines."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "long_island_pfas_aop_consolidation"
+title = "Long Island Sole-Source Aquifer (Suffolk SCWA vs. Fragmented Nassau & Lower Hudson Districts): Micro-Districts vs. Countywide Scale"
+corridor = "Long Island (Suffolk & Nassau Counties) & Lower Hudson (Rockland/Westchester)"
+cities = ["suffolk_county", "veolia_ny"]
+standalone_projects = ["scwa_pfas_aop_program"]
+study_year = 2025
+standalone_label = "40+ tiny Nassau village/special water districts building separate AOP (1,4-dioxane) & GAC (PFAS) plants ($177M–$290M SCWA scale anchor)"
+standalone_estimate_million_low = 177.0
+standalone_estimate_million_high = 290.0
+regional_label = "Replicate SCWA's countywide public-authority model with pooled GAC media contracts, shared AOP engineering & bidirectional wellfield blending"
+outcome = "SCWA met NY's strict 10 ppt PFOA/PFOS and 1 ppb 1,4-dioxane MCLs ahead of schedule while fragmented Nassau districts sought multi-year deferrals"
+why_outcome = "Suffolk and Nassau sit atop the exact same contaminated sole-source aquifer plumes (industrial solvents, 1,4-dioxane, PFAS, and septic nitrate), yet Suffolk operates one unified public authority (SCWA) while Nassau is fractured into 40+ tiny districts. SCWA's unified grid can shut down a hot well instantly and reroute pressure from neighboring stations; single-well village districts cannot."
+cortenforge_hook = "Candidate L4 CortenForge model: quantify capital and O&M savings from pooling Nassau/Lower Hudson wellhead GAC + UV-peroxide AOP treatment and inter-district transmission loops under EPA 4.0 ppt PFAS and NY 1.0 ppb 1,4-dioxane holdouts."
+source = "https://www.scwa.com/"
+
+[[case_study]]
+id = "nyc_catskill_delaware_and_upstate_great_lakes"
+title = "NYC Catskill/Delaware Watershed Hub (2,020 MGD UV + 290 MGD Croton) & Upstate Great Lakes Regionalization (Buffalo, Monroe County)"
+corridor = "Hudson–NYC Aqueduct Corridor & Western NY Great Lakes Corridor (Buffalo, Rochester)"
+cities = ["new_york_city", "buffalo", "monroe_county"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Aging urban lead-pipe networks (Buffalo/Rochester) & isolated upstate villages running obsolete plants beside abundant Great Lakes water"
+regional_label = "Pair NYC's 1.1-BGD watershed-protection/filtration redundancy with Monroe County Water Authority (MCWA)-style Great Lakes regional wholesale"
+outcome = "NYC operating 290 MGD Croton filtration + Delaware Aqueduct bypass repair; MCWA serving 525k+ across Greater Rochester via Lake Ontario"
+why_outcome = "New York showcases two gold-standard regional models: NYC DEP protects upstate watersheds to deliver 1.1 BGD with the world's largest UV plant (2,020 MGD) plus 290 MGD Croton backup, while Monroe County Water Authority consolidated Greater Rochester onto Lake Ontario. Extending MCWA-style wholesale connections to struggling western/central NY towns—while focusing state WIIA/IIJA grants on Buffalo and Syracuse lead lines—targets capital where risk actually lives."
+cortenforge_hook = "Candidate L4 CortenForge model: stress-test NYC Delaware Aqueduct tunnel-shutdown redundancy (Croton 290 MGD + Catskill transfer) under multi-month drought and model Upstate Great Lakes wholesale consolidation vs. rural PFAS/DBP plants."
+source = "https://www.nyc.gov/site/dep/index.page"

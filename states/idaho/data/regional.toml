@@ -1,0 +1,53 @@
+# Idaho (#17 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Boise / Treasure Valley conjunctive Boise River & aquifer hub.
+# [[case_study]]  real Idaho Treasure Valley growth & Snake River Plain arsenic/nitrate corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "boise_veolia_treasure_valley"
+city = "boise"
+name = "Boise / Treasure Valley System — Marden (20 MGD), Columbia (10 MGD) & Regional Wellfields"
+source_water = "Boise River (surface water via Marden & Columbia WTPs) plus Treasure Valley groundwater wells"
+communities_served = 4
+avg_demand_mgd = 38.0
+peak_demand_mgd = 82.0
+design_capacity_mgd = 105.0
+max_capacity_mgd = 120.0
+anchor_project = "boise_wifia_treatment_modernization"
+source = "https://www.epa.gov/wifia"
+note = "Idaho's largest metro water hub serving Boise and adjacent Ada County growth corridors, combining 30 MGD of Boise River surface filtration (Marden 20 MGD + expanded Columbia 10 MGD membrane plant) with 80+ municipal wells and $272M in EPA WIFIA-backed treatment and renewal investments."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "treasure_valley_conjunctive_growth"
+title = "Treasure Valley High-Growth Corridor (Boise, Meridian, Nampa, Caldwell): Municipal Aquifer Competition vs. Conjunctive Surface & Reuse"
+corridor = "Ada & Canyon Counties (Treasure Valley)"
+cities = ["boise", "meridian", "nampa", "caldwell"]
+standalone_projects = ["boise_wifia_treatment_modernization"]
+study_year = 2025
+standalone_label = "Separate municipal wellfields drilling deeper into arsenic/uranium-bearing Treasure Valley zones as population booms ($272M Boise WIFIA anchor)"
+standalone_estimate_million_low = 272.0
+standalone_estimate_million_high = 272.0
+regional_label = "Coordinate Boise River surface-water expansion (Marden/Columbia), purified industrial/potable reuse & Treasure Valley aquifer recharge"
+outcome = "Boise expanding Columbia membrane plant & WIFIA modernization; Meridian, Nampa & Caldwell still operating separate municipal groundwater systems"
+why_outcome = "The Boise–Meridian–Nampa–Caldwell corridor is one of the fastest-growing metro regions in the Mountain West, yet separate municipal systems pull from interconnected Treasure Valley aquifers where natural arsenic, uranium, and agricultural nitrate rise with depth and pumping stress. Expanding conjunctive Boise River filtration and industrial water reuse reduces peak summer groundwater drawdown."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Boise River surface-plant capacity + Meridian/Nampa/Caldwell seasonal aquifer banking and dual-pipe irrigation offsets under low-snowpack Boise River drought and natural arsenic/uranium holdouts."
+source = "https://mywater.veolia.us/"
+
+[[case_study]]
+id = "snake_river_plain_arsenic_and_nitrate_corridor"
+title = "Snake River Plain Groundwater Corridor (Idaho Falls, Nampa & Rural Basin): Private Wells & Micro-Systems vs. Regional Hubs"
+corridor = "Eastern Snake Plain Aquifer (ESPA) & Western Snake River Plain"
+cities = ["idaho_falls", "nampa", "caldwell"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Hundreds of rural subdivisions & small farm towns on high-nitrate, high-arsenic shallow Snake River Plain wells"
+regional_label = "Extend regional municipal water/ion-exchange hubs from Idaho Falls, Nampa & Caldwell while coupling managed ESPA aquifer recharge"
+outcome = "Idaho Water Resource Board funding large-scale ESPA managed recharge, while rural drinking-water nitrate/arsenic remains fragmented"
+why_outcome = "Intensive irrigated agriculture and dairy corridors across the Snake River Plain push nitrate above 10 mg/L in vulnerable shallow aquifers alongside widespread volcanic arsenic. Individual rural subdivisions cannot afford anion-exchange or adsorptive-media arsenic plants; anchoring peri-urban growth onto municipal hubs with centralized blending and recharge protects both drinking water and senior irrigation water rights."
+cortenforge_hook = "Candidate L4 CortenForge model: compare regional distribution tie-ins and centralized arsenic/nitrate ion-exchange plants against rural community wellhead skids across Ada/Canyon/Bonneville counties under 5.0 mg/L health-bar nitrate holdouts."
+source = "https://www.epa.gov/wifia"

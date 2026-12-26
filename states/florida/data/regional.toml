@@ -1,0 +1,69 @@
+# Florida (#12 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Tampa Bay Water tri-county wholesale authority & Miami-Dade WASD regional grid.
+# [[case_study]]  real Florida regional alternative-water-supply & saltwater-intrusion corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "tampa_bay_water_regional"
+city = "tampa"
+name = "Tampa Bay Water — Regional Surface Water Treatment Plant & Blended Supply Grid"
+source_water = "Hillsborough/Alafia Rivers, Tampa Bypass Canal, 15.5-Bgal C.W. Bill Young Reservoir, seawater desal & wellfields"
+communities_served = 6
+avg_demand_mgd = 95.0
+peak_demand_mgd = 115.0
+design_capacity_mgd = 120.0
+max_capacity_mgd = 132.5
+anchor_project = "tampa_bay_regional_expansion"
+source = "https://www.tampabaywater.org/"
+note = "America's premier interlocal regional water authority: created in 1998 to end Tampa Bay's groundwater 'water wars,' blending surface skimming (120 MGD plant expanding by +12.5 MGD via a $181M–$239M project), seawater desalination, and managed wellfields for 2.5M+ residents across Hillsborough, Pinellas, and Pasco counties."
+
+[[hub]]
+id = "miami_dade_wasd_hub"
+city = "miami"
+name = "Miami-Dade WASD — Alexander Orr, Hialeah/Preston & Brackish Floridan RO Regional Grid"
+source_water = "Biscayne Aquifer (fresh) & Upper Floridan Aquifer (brackish RO blending)"
+communities_served = 15
+avg_demand_mgd = 335.0
+peak_demand_mgd = 395.0
+design_capacity_mgd = 464.0
+max_capacity_mgd = 464.0
+anchor_project = "miami_hialeah_preston_upgrades"
+source = "https://www.miamidade.gov/global/water/home.page"
+note = "Southeast Florida's 464 MGD permitted regional backbone supplying ~2.4 million retail and wholesale residents, pairing $256M in Hialeah/Preston plant modernization with brackish Upper Floridan RO to relieve saltwater-threatened Biscayne Aquifer wellfields."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "tampa_bay_interlocal_vs_central_fl_wells"
+title = "Tampa Bay Regional Surface/Desal Grid vs. Central Florida Floridan Aquifer Over-Pumping"
+corridor = "Tampa Bay Tri-County & I-4 Central Florida Corridor (Tampa, Orlando)"
+cities = ["tampa", "orlando_ouc"]
+standalone_projects = ["tampa_bay_regional_expansion"]
+study_year = 2025
+standalone_label = "Individual county wellfields competing over depleted Floridan Aquifer springs & wetlands ($181M–$239M Tampa expansion anchor)"
+standalone_estimate_million_low = 181.0
+standalone_estimate_million_high = 239.0
+regional_label = "Pool regional alternative water supplies (surface reservoir + brackish/seawater desal + reclaimed water) under unified wholesale governance"
+outcome = "Tampa Bay Water broke ground on its +12.5 MGD surface plant expansion; Central Florida Water Initiative (CFWI) coordinating regional caps"
+why_outcome = "Before Tampa Bay Water pooled Hillsborough, Pinellas, and Pasco counties plus Tampa, St. Petersburg, and New Port Richey into one wholesale authority, standalone groundwater pumping dried lakes and sparked costly litigation. Pooling surface skimming, a 15.5-billion-gallon off-stream reservoir, and desal cut regional groundwater withdrawals in half—providing the blueprint Central Florida utilities now need as Floridan Aquifer limits bind."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Tampa Bay surface-reservoir storage, desal energy dispatch, and Central Florida brackish RO + reclaimed-water offsets under multi-year El Nino/La Nina drought and TOC/DBP holdouts."
+source = "https://www.tampabaywater.org/"
+
+[[case_study]]
+id = "coastal_florida_saltwater_and_pfas_hubs"
+title = "South & Northeast Florida Coastal Aquifers (Miami-Dade, Palm Beach, Jacksonville): Shallow Wells vs. Regional RO & Reuse"
+corridor = "Atlantic Coastal Corridor (Miami-Dade, Palm Beach & Duval Counties)"
+cities = ["miami", "palm_beach_county", "jacksonville_jea"]
+standalone_projects = ["miami_hialeah_preston_upgrades"]
+study_year = 2025
+standalone_label = "Standalone municipal lime-softening plants drawing vulnerable shallow Biscayne/surficial wells ($256M Hialeah/Preston anchor)"
+standalone_estimate_million_low = 256.0
+standalone_estimate_million_high = 256.0
+regional_label = "Regionalize brackish Upper Floridan RO, membrane softening & indirect potable reuse while hardening coastal grids against sea-level rise"
+outcome = "Miami-Dade WASD upgrading Hialeah/Preston + brackish RO; Florida already leads the nation at ~58% wastewater reuse"
+why_outcome = "Rising sea levels and heavy coastal pumping push saltwater inland into South Florida's shallow Biscayne Aquifer while urban runoff and legacy AFFF plumes introduce PFAS and DBP precursors. Regional membrane/RO plants and deep-well salinity barriers require county-scale capital and concentrate-disposal permits that smaller coastal municipalities cannot finance alone."
+cortenforge_hook = "Candidate L4 CortenForge model: optimize Biscayne freshwater vs. Upper Floridan brackish RO blending ratios and deep-injection brine disposal across Southeast Florida under +2 ft sea-level saltwater-intrusion and hurricane power-loss holdouts."
+source = "https://www.miamidade.gov/global/water/home.page"

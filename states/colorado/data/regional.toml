@@ -1,0 +1,53 @@
+# Colorado (#15 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Denver Water's 555 MGD Front Range trans-basin surface-water hub.
+# [[case_study]]  real Colorado WISE regional reuse/conjunctive partnership & Front Range
+#                 growth/lead corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "denver_water_front_range"
+city = "denver"
+name = "Denver Water — Foothills (280 MGD), Marston (200 MGD) & Northwater (75–150 MGD) System"
+source_water = "South Platte & trans-mountain Colorado River reservoirs (Dillon, Gross, Strontia Springs)"
+communities_served = 60
+avg_demand_mgd = 185.0
+peak_demand_mgd = 395.0
+design_capacity_mgd = 555.0
+max_capacity_mgd = 630.0
+anchor_project = "denver_lead_reduction"
+source = "https://www.denverwater.org/"
+note = "Colorado's dominant regional hub serving ~1.5 million people across Denver and 60+ suburban distributor districts, pairing the new 75 MGD (expandable to 150 MGD) Northwater Treatment Plant with a landmark $685M–$700M Lead Reduction Program replacing ~64,000 lead service lines at no direct customer charge."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "wise_south_metro_regional_partnership"
+title = "Denver–Aurora–South Metro WISE Partnership: Mining Nonrenewable Denver Basin Aquifers vs. Shared Renewable Reuse"
+corridor = "Denver Metro, Aurora & Douglas County (South Metro)"
+cities = ["denver", "aurora"]
+standalone_projects = ["denver_lead_reduction"]
+study_year = 2025
+standalone_label = "Suburban South Metro districts pumping nonrenewable Denver Basin fossil groundwater while core cities shoulder standalone LSLR ($685M–$700M)"
+standalone_estimate_million_low = 685.0
+standalone_estimate_million_high = 700.0
+regional_label = "Expand WISE (Denver Water + Aurora Prairie Waters purified reuse + 11 South Metro authorities) to replace fossil aquifer pumping with renewable surface/reuse water"
+outcome = "WISE operating as Colorado's flagship multi-agency regional supply partnership; Denver accelerating 100% lead line removal + pitcher distribution"
+why_outcome = "South Metro Douglas County suburbs grew rapidly atop nonrenewable Denver Basin aquifers while Aurora built excess advanced-purification capacity in its Prairie Waters Project and Denver Water held seasonal surplus surface rights. WISE turned competing utilities into a regional sharing grid—extending aquifer life, offsetting Prairie Waters capital costs, and proving cooperative Front Range water sharing works without new trans-mountain dams."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize WISE seasonal delivery dispatch (Denver surplus + Aurora Prairie Waters reuse) against Douglas County aquifer depletion and Colorado River Compact drought-cutback holdouts."
+source = "https://www.southmetrowater.org/"
+
+[[case_study]]
+id = "north_front_range_and_arkansas_basin_transfers"
+title = "North Front Range & Pikes Peak Corridor (Thornton, Westminster, Colorado Springs): Separate Trans-Basin Pipelines vs. Regional Storage"
+corridor = "Northern Front Range (Adams/Weld) & El Paso County (Colorado Springs)"
+cities = ["thornton", "westminster", "colorado_springs"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Each booming Front Range city buying separate 'buy-and-dry' farm water rights & permitting solo long-distance pipelines"
+regional_label = "Co-fund shared Front Range reservoirs (Chimney Hollow/Gross), regional reuse purification & Security/Widefield PFAS remediation interconnects"
+outcome = "Thornton pipeline stalled for years in county permitting; Southern Delivery System operating in Colorado Springs alongside PFAS upgrades"
+why_outcome = "Colorado's prior-appropriation water law pushes fast-growing Front Range suburbs to buy distant agricultural rights and fight multi-decade permitting wars over standalone pipelines, while AFFF PFAS plumes near Fountain/Security/Widefield hit smaller suburban districts hard. Regional shared storage, direct potable reuse (permitted under Colorado's 2023 DPR rule), and hub interconnects avoid duplicating parallel pipes across the plains."
+cortenforge_hook = "Candidate L4 CortenForge model: compare standalone agricultural-transfer pipelines against regional Colorado DPR (direct potable reuse) and shared Front Range storage under +30% wildfire-watershed turbidity and PFAS compliance holdouts."
+source = "https://www.denverwater.org/"

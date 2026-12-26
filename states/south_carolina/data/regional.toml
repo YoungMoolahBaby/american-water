@@ -1,0 +1,69 @@
+# South Carolina (#20 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Charleston Hanahan (115.4 MGD) & Greenville Adkins/Stovall (165 MGD) hubs.
+# [[case_study]]  real South Carolina Lowcountry PFAS/coastal wholesale & Upstate/Midlands
+#                 interconnect corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "charleston_hanahan_wtp"
+city = "charleston"
+name = "Charleston Water System — Hanahan Water Treatment Plant"
+source_water = "Bushy Park Reservoir (Cooper River) & Edisto River (blended surface water)"
+communities_served = 10
+avg_demand_mgd = 64.0
+peak_demand_mgd = 92.0
+design_capacity_mgd = 115.4
+max_capacity_mgd = 115.4
+anchor_project = "charleston_hanahan_wtp_pfas"
+source = "https://www.charlestonwater.com/"
+note = "South Carolina's largest drinking-water plant (115.4 MGD permitted), supplying retail and wholesale water across the booming Charleston tri-county region while advancing a $130M–$172M modernization and PFAS compliance capital program."
+
+[[hub]]
+id = "greenville_adkins_stovall_hub"
+city = "greenville"
+name = "Greenville Water — Adkins (90 MGD Lake Keowee) & Stovall (75 MGD Table Rock/Saluda) Plants"
+source_water = "Protected Blue Ridge upland reservoirs (Table Rock, North Saluda & Lake Keowee)"
+communities_served = 8
+avg_demand_mgd = 72.0
+peak_demand_mgd = 115.0
+design_capacity_mgd = 165.0
+max_capacity_mgd = 165.0
+anchor_project = "greenville_galvanized_pipe_program"
+source = "https://www.greenvillewater.com/"
+note = "Upstate South Carolina's 165 MGD clean-watershed backbone (protected Table Rock/Saluda + 150 MGD permitted Lake Keowee withdrawal), pairing $275M–$365M in legacy galvanized-pipe replacement and transmission expansion with ample regional wholesale headroom."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "lowcountry_pfas_and_coastal_wholesale"
+title = "SC Lowcountry & Coastal Corridor (Charleston, Beaufort-Jasper & Grand Strand): Coastal Salinity/PFAS vs. Regional River Hubs"
+corridor = "Lowcountry & Pee Dee Coast (Charleston, Beaufort, Jasper & Horry Counties)"
+cities = ["charleston", "beaufort_jasper", "grand_strand"]
+standalone_projects = ["charleston_hanahan_wtp_pfas"]
+study_year = 2025
+standalone_label = "Small coastal island systems pumping saltwater-intruded Floridan wells & facing high TOC/DBP and industrial PFAS ($130M–$172M Charleston anchor)"
+standalone_estimate_million_low = 130.0
+standalone_estimate_million_high = 172.0
+regional_label = "Consolidate coastal towns onto Charleston Hanahan (115.4 MGD), Beaufort-Jasper Savannah River & Grand Strand regional surface hubs with shared PFAS GAC"
+outcome = "Charleston, Beaufort-Jasper & Grand Strand Water & Sewer Authority already anchor regional coastal wholesale while adding PFAS upgrades"
+why_outcome = "South Carolina's booming coast suffers from rapid Floridan Aquifer drawdown, saltwater intrusion, dark swamp-river organic carbon (high TTHM/HAA5 precursor risk), and upstream industrial PFAS detections. Regional authorities like Charleston Water, BJWSA, and GSWSA prove wholesale surface-water pipelines beat isolated barrier-island wells—and now need pooled GAC/IX retrofits ahead of 2029 EPA PFAS limits."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Lowcountry river-blending ratios (Edisto vs. Bushy Park), GAC/IX PFAS polishing, and hurricane backup transmission loops under coastal surge and high-TOC DBP holdouts."
+source = "https://www.charlestonwater.com/"
+
+[[case_study]]
+id = "upstate_and_midlands_regional_interconnects"
+title = "Upstate & Midlands Corridor (Greenville 165 MGD & Columbia 150 MGD): Distressed Small Rural Towns vs. Regional Wholesale Spines"
+corridor = "Upstate Blue Ridge (Greenville) & Midlands (Columbia / Richland-Lexington)"
+cities = ["greenville", "columbia"]
+standalone_projects = ["greenville_galvanized_pipe_program"]
+study_year = 2025
+standalone_label = "Small Piedmont/Midlands textile-mill towns operating failing legacy pipes & high-TTHM/PFAS plants ($275M–$365M Greenville anchor)"
+standalone_estimate_million_low = 275.0
+standalone_estimate_million_high = 365.0
+regional_label = "Use SC Infrastructure Investment Program (SCIIP) & SRF grants to interconnect distressed small towns onto Greenville (165 MGD) & Columbia (150 MGD) hubs"
+outcome = "Greenville Water replacing legacy galvanized lines & expanding Adkins main; SC RIA directing ARPA/SCIIP funds to regional consolidations"
+why_outcome = "South Carolina's Rural Infrastructure Authority (RIA) has identified dozens of small legacy mill and rural systems with 40%+ water loss, chronic DBP violations, and unaffordable PFAS compliance costs—sitting within 10–25 miles of Greenville's pristine 165 MGD mountain reservoirs or Columbia's 150 MGD Lake Murray/Canal system. Grant-funded regionalization pipelines eliminate recurring small-system boil-water advisories permanently."
+cortenforge_hook = "Candidate L4 CortenForge model: optimize Upstate/Midlands wholesale transmission extensions from Greenville Adkins and Columbia Lake Murray to small high-loss Piedmont towns against standalone micro-plant rehabilitation."
+source = "https://www.greenvillewater.com/"

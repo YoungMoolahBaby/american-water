@@ -1,0 +1,69 @@
+# Pennsylvania (#13 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Philadelphia (546 MGD) and Pittsburgh PWSA (100+ MGD) river treatment hubs.
+# [[case_study]]  real Pennsylvania municipal fragmentation, PFAS & legacy lead corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "pwd_philadelphia_rivers"
+city = "philadelphia"
+name = "Philadelphia Water Department — Baxter, Queen Lane & Belmont Plants"
+source_water = "Delaware River (Baxter) & Schuylkill River (Queen Lane, Belmont)"
+communities_served = 2
+avg_demand_mgd = 235.0
+peak_demand_mgd = 320.0
+design_capacity_mgd = 546.0
+max_capacity_mgd = 546.0
+anchor_project = "philadelphia_lslr_wifia"
+source = "https://water.phila.gov/lead/"
+note = "Pennsylvania's largest drinking-water hub (546 MGD rated across three river plants serving ~1.6M residents with >300 MGD average headroom), executing a $500M WIFIA/IIJA-backed lead service line and water-main modernization package."
+
+[[hub]]
+id = "pwsa_pittsburgh_aspinwall"
+city = "pittsburgh_pwsa"
+name = "Pittsburgh Water (PWSA) — Aspinwall Allegheny River Treatment Plant"
+source_water = "Allegheny River (surface water)"
+communities_served = 6
+avg_demand_mgd = 73.0
+peak_demand_mgd = 95.0
+design_capacity_mgd = 100.0
+max_capacity_mgd = 117.0
+anchor_project = "pittsburgh_pwsa_lslr"
+source = "https://www.pgh2o.com/"
+note = "Western Pennsylvania's core public river plant (~70–76 MGD average, >100 MGD peak capacity) undergoing a century-old 44-Mgal clearwell bypass/modernization alongside Pittsburgh's landmark $100M–$150M Community Lead Response Program (11,000+ lead lines replaced)."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "se_pa_pfas_and_lslr_corridor"
+title = "Southeastern PA Corridor (Philadelphia & Suburban Montgomery/Bucks/Chester): Suburban PFAS Micro-Wells vs. River Backbones"
+corridor = "Delaware & Schuylkill River Basins (Philadelphia & Collar Counties)"
+cities = ["philadelphia", "aqua_pa_main"]
+standalone_projects = ["philadelphia_lslr_wifia"]
+study_year = 2025
+standalone_label = "Treat dozens of contaminated suburban AFFF/industrial PFAS wellfields individually while Philadelphia tackles $500M urban LSLR/main backlog"
+standalone_estimate_million_low = 500.0
+standalone_estimate_million_high = 500.0
+regional_label = "Leverage Philadelphia's 300+ MGD surplus river capacity & Aqua PA's multi-county surface/GAC network for regional PFAS displacement"
+outcome = "Aqua PA rolling out multi-site PFAS GAC/IX across suburban wells; PWD using EPA WIFIA/PENNVEST funds for LSLR and clearwell/main renewal"
+why_outcome = "Southeastern Pennsylvania hosts some of the nation's highest legacy military/industrial PFAS detections (Willow Grove/Warminster/Horsham) right next to Philadelphia's massive 546 MGD Delaware/Schuylkill river hub. Municipal Act 12 privatization battles and separate borough authorities split the region's rate base instead of co-optimizing surplus river filtration and shared GAC regeneration."
+cortenforge_hook = "Candidate L4 CortenForge model: compare wholesale surface-water transfers from Philadelphia's 300+ MGD spare capacity against standalone suburban PFAS GAC/IX plants under Delaware River salt-front drought and PA/EPA 4.0 ppt PFAS holdouts."
+source = "https://water.phila.gov/lead/"
+
+[[case_study]]
+id = "western_pa_fragmented_boroughs_vs_pwsa"
+title = "Western PA Three Rivers Corridor (Pittsburgh PWSA, PA American & Erie): Fragmented Borough Systems vs. Regional Public Hub"
+corridor = "Allegheny County & Northwest PA (Pittsburgh & Erie)"
+cities = ["pittsburgh_pwsa", "pa_american_pittsburgh", "erie"]
+standalone_projects = ["pittsburgh_pwsa_lslr"]
+study_year = 2025
+standalone_label = "Dozens of shrinking industrial river-valley municipal water authorities with 30%–50% leaks & aging lead lines ($100M–$150M PWSA anchor)"
+standalone_estimate_million_low = 100.0
+standalone_estimate_million_high = 150.0
+regional_label = "Consolidate distressed Allegheny-valley systems onto modernized PWSA Aspinwall clearwell/plant & Erie Lake Erie surplus capacity"
+outcome = "PWSA rebuilding clearwell/pumping and leading national LSLR execution while private acquisitions absorb smaller distressed boroughs"
+why_outcome = "Pennsylvania has over 1,900 community water systems—many legacy steel/coal boroughs with shrinking populations, steep hillside pressure zones, and unaffordable per-customer debt. PWSA's turnaround (orthophosphate optimization + 11,000+ free lead line replacements) shows public regional capacity can work when backed by PENNVEST/IIJA forgiveness, whereas fragmented boroughs remain vulnerable to high-priced investor-owned rollups."
+cortenforge_hook = "Candidate L4 CortenForge model: model regionalized Allegheny-valley pressure-zone interconnects and pooled LSLR/clearwell redundancy across PWSA and bordering river boroughs under winter freeze-thaw main-break holdouts."
+source = "https://www.pgh2o.com/"
