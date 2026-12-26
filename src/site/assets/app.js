@@ -1410,7 +1410,23 @@
     const sConsol = document.getElementById("cty-s-consol");
     const sEbct = document.getElementById("cty-s-ebct");
     const sLslr = document.getElementById("cty-s-lslr");
+    const sWell = document.getElementById("cty-s-well");
     const sGrant = document.getElementById("cty-s-grant");
+
+    function encodeVioMask(causes) {
+      if (!Array.isArray(causes)) return 0;
+      let m = 0;
+      causes.forEach((raw) => {
+        const s = String(raw).toLowerCase();
+        if (s.includes("arsenic")) m |= 1;
+        if (s.includes("nitrate")) m |= 2;
+        if (s.includes("tthm") || s.includes("haa5") || s.includes("dbp")) m |= 4;
+        if (s.includes("radium") || s.includes("uranium") || s.includes("alpha") || s.includes("rad")) m |= 8;
+        if (s.includes("swtr") || s.includes("coliform") || s.includes("gw rule") || s.includes("disinfectant")) m |= 16;
+        if (s.includes("lcr")) m |= 32;
+      });
+      return m;
+    }
 
     function ctyRiskScore(c) {
       return (c.pfas_ex * 50) + (c.vio_cws * 18) + (c.lead_gt5 * 14) + (Math.min(c.pfas || 0, 100) * 0.8) + (Math.min(c.lead || 0, 50) * 1.0) + (c.small_cws * 0.4);
@@ -1423,26 +1439,51 @@
       const consol = parseFloat(sConsol.value || "85");
       const ebct = parseFloat(sEbct.value || "15");
       const lslr = parseFloat(sLslr.value || "10");
+      const wellPct = sWell ? parseFloat(sWell.value || "80") : 80;
       const grant = parseFloat(sGrant.value || "55");
       const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
       setT("cty-v-consol", consol.toFixed(0) + "%");
       setT("cty-v-ebct", ebct.toFixed(1) + " min");
       setT("cty-v-lslr", lslr.toFixed(0) + " yr");
+      setT("cty-v-well", wellPct.toFixed(0) + "%");
       setT("cty-v-grant", grant.toFixed(0) + "%");
 
-      if (!wasmExports || typeof wasmExports.eval_county_screening !== "function") return;
-      const len = wasmExports.eval_county_screening(
-        c.cws_pop || c.pop,
-        c.cws || 1,
-        c.small_cws || 0,
-        c.vio_cws || 0,
-        c.lead || 0,
-        c.pfas || 0,
-        consol,
-        ebct,
-        lslr,
-        grant
-      );
+      if (!wasmExports) return;
+      let len = 0;
+      if (typeof wasmExports.eval_county_screening_v2 === "function") {
+        const vioMask = encodeVioMask(c.vio_causes);
+        len = wasmExports.eval_county_screening_v2(
+          c.cws_pop || c.pop,
+          c.cws || 1,
+          c.small_cws || 0,
+          c.vio_cws || 0,
+          c.lead || 0,
+          c.pfas || 0,
+          c.wells || 0,
+          c.home_l || 0,
+          vioMask,
+          consol,
+          ebct,
+          lslr,
+          wellPct,
+          grant
+        );
+      } else if (typeof wasmExports.eval_county_screening === "function") {
+        len = wasmExports.eval_county_screening(
+          c.cws_pop || c.pop,
+          c.cws || 1,
+          c.small_cws || 0,
+          c.vio_cws || 0,
+          c.lead || 0,
+          c.pfas || 0,
+          consol,
+          ebct,
+          lslr,
+          grant
+        );
+      } else {
+        return;
+      }
       const data = readWasmJson(len);
       const verdict = document.getElementById("cty-wasm-verdict");
       if (verdict) {
@@ -1632,7 +1673,7 @@
       });
     });
     if (ctySearchEl) ctySearchEl.addEventListener("input", renderCountyList);
-    [sConsol, sEbct, sLslr, sGrant].forEach((el) => {
+    [sConsol, sEbct, sLslr, sWell, sGrant].forEach((el) => {
       if (el) el.addEventListener("input", runCountyWasm);
     });
     document.querySelectorAll('[data-nav="counties"]').forEach((btn) => {
