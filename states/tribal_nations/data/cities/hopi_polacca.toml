@@ -1,0 +1,70 @@
+# Hopi Tribe (Polacca) tap check from EPA SDWIS & UCMR 5 (2020-2026).
+
+id = "hopi_polacca"
+name = "Hopi Tribe — Polacca (AZ)"
+utility = "Hopi Utilities Corporation — Polacca Water System"
+pwsid = "090400106"
+population = 3890
+source_water = "Purchased groundwater (N-Aquifer wells, EPA Region 9 direct SDWA primacy)"
+year = 2026
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/090400106/IS_HEALTH_BASED_IND/Y/JSON"
+note = "Serves 3,890 residents at First Mesa on the Hopi Reservation in northern Arizona. Tap lead is 1.0 ppb (2025) and UCMR 5 PFAS was non-detect through Apr 2025, yet EPA SDWIS records 22 health-based violations since 2020 (EPA Serious Violator) — including 16 consecutive quarters exceeding EPA's 10 ppb Arsenic MCL (17.0–18.3 ppb, spiking to 60.8 ppb in Q1 2022), plus RTCR, LCRR, and 4 Groundwater Rule violations in Jun 2026."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 0.9
+high = 1.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31; low = 2022)"
+note = "0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS."
+
+[[reading]]
+standard = "arsenic"
+value = 18.0
+low = 17.0
+high = 60.8
+unit = "ppb"
+year = 2023
+basis = "Running Annual Average (EPA SDWIS Arsenic MCL violations, 16 consecutive quarters 2020–2023; peak = Q1 2022)"
+note = "0.018 mg/L (18.0 ppb) in Q4 2023 after 16 consecutive quarters over EPA's 10 ppb Arsenic MCL (peaking at 60.8 ppb in Q1 2022 — 6.1x the federal cancer-risk limit)."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Apr 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Apr 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Apr 2025."
+
+[[violation]]
+date = "2026-06-05"
+rule = "Groundwater Rule (Rule 140)"
+contaminant = "Groundwater Treatment / Deficiency"
+summary = "Four EPA SDWIS health-based Groundwater Rule Treatment Technique violations (code 45) recorded in Jun 2026 (part of 22 health violations since 2020; EPA Serious Violator)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/090400106/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2024-10-17"
+rule = "LCRR (Rule 351)"
+contaminant = "Lead and Copper Rule Revisions"
+summary = "EPA SDWIS health-based Lead and Copper Rule Revisions Treatment Technique violation (code 2E) recorded in Oct 2024."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/090400106/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2023-10-01"
+rule = "Arsenic Rule (Rule 332)"
+contaminant = "Arsenic"
+summary = "EPA SDWIS health-based Arsenic MCL exceedance at 18.0 ppb RAA (16th consecutive quarterly arsenic violation since Jan 2020, peaking at 60.8 ppb in Jan 2022)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/090400106/IS_HEALTH_BASED_IND/Y/JSON"

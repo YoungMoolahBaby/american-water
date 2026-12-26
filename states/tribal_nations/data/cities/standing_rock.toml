@@ -1,0 +1,46 @@
+# Standing Rock Sioux Tribe (ND/SD) tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "standing_rock"
+name = "Standing Rock Sioux Tribe — Standing Rock RWS (ND/SD)"
+utility = "Standing Rock Rural Water System"
+pwsid = "084690510"
+population = 6839
+source_water = "Surface water (Missouri River / Lake Oahe intake, EPA Region 8 direct SDWA primacy)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/084690510/JSON"
+note = "Regional Tribal rural water system serving 6,839 residents across the Standing Rock Reservation in North and South Dakota. EPA UCMR 5 through Oct 2024 recorded non-detect regulated PFAS, yet 90th-percentile tap lead jumped to 6.27 ppb in 2025 (up from 1.0 ppb in 2022 — exceeding the Netherlands' 5 ppb cap) alongside an Oct 2024 SDWIS LT2ESWTR health violation."
+
+[[reading]]
+standard = "lead"
+value = 6.27
+low = 1.0
+high = 6.27
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31; low = 2022)"
+note = "0.00627 mg/L (6.27 ppb) 90th-percentile tap lead in EPA SDWIS (jumping from 1.0 ppb in 2022 and 1.67 ppb in 2019); passes EPA's 15 ppb Action Level but fails the Netherlands' 5 ppb statutory cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Oct 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Oct 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Oct 2024."
+
+[[violation]]
+date = "2024-10-19"
+rule = "LT2ESWTR (Rule 123)"
+contaminant = "Surface Water Cryptosporidium / Filtration"
+summary = "EPA SDWIS health-based Long Term 2 Enhanced Surface Water Treatment Rule Treatment Technique violation (code 45) recorded in Oct 2024."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/084690510/IS_HEALTH_BASED_IND/Y/JSON"

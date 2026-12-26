@@ -21,17 +21,18 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
 ## Layout
 
 - `data/profile.toml` + `src/profile.rs` + `src/workspace.rs` + `src/template.rs`:
-  state profile schema, dynamic 4-layer `PyramidTier` (`L1Baseline`..`L4Blueprint`),
+  state profile schema (`JurisdictionKind`: `State`, `Territory`, `TribalOverlay`),
+  dynamic 4-layer `PyramidTier` (`L1Baseline`..`L4Blueprint`),
   shared multi-state workspace loader/cross-validator, and starter generator
   (`american-water init`). Minnesota stays the flagship **L4** apex while all 51
-  other full-data U.S. jurisdictions (49 states + D.C. & Puerto Rico) live under
-  `states/<id>/` at **L3 Metro Taps** (269 total cities/utilities / 103.7M
-  residents across all 50 states, D.C., and Puerto Rico) and build into one
-  unified pyramid site (`site/index.html` with interactive 52-tile U.S. SVG
-  map & 269-city tap explorer, and all 52 jurisdictions symmetrically at
-  `site/<id>/index.html` — including Minnesota L4 at `site/minnesota/index.html` —
-  sharing root `style.css`/`app.js`/`explorer.wasm`, plus `site/states.html`
-  redirecting to `index.html`).
+  other core U.S. jurisdictions (49 states + D.C. & Puerto Rico) plus the
+  non-double-counted **Tribal Nations (Indian Country) Federal Overlay**
+  (`states/tribal_nations/`, 748 active Tribal CWS, $4.07B separate EPA 7th
+  DWINSA need) live under `states/<id>/` at **L3 Metro Taps** (277 total
+  utilities / 103.8M residents) and build into one unified pyramid site
+  (`site/index.html` with interactive 52-tile U.S. SVG map, Tribal Nations
+  spotlight, & 277-utility tap explorer, plus `site/<id>/index.html` for every
+  jurisdiction and Tribal Nations sharing root `style.css`/`app.js`/`explorer.wasm`).
 - `data/scorecard.toml`: `[[benchmark]]` global peer registry plus one
   `[[metric]]` per measure, with `[metric.benchmarks.<id>]` tables. Each
   reading has value, low, high, year, conf, source. A reading with no value
@@ -158,7 +159,7 @@ Global benchmarks tracked: Israel, Singapore, Netherlands, Denmark.
 
 ## Status
 
-All 50 U.S. states, D.C., and Puerto Rico (1 L4 Blueprint apex + 51 L3 Metro Taps, 269 cities/utilities / 103.7M residents) plus the modular site engine, structured SDWIS health-violation schema, and workspace cross-validator are complete and verified (70 workspace tests passing: 39 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm):
+All 50 U.S. states, D.C., and Puerto Rico (1 L4 Blueprint apex + 51 L3 Metro Taps) plus the Indian Country / Tribal Nations Federal Overlay (277 utilities / 103.8M residents) plus the modular site engine, structured SDWIS health-violation schema, and workspace cross-validator are complete and verified (70 workspace tests passing: 39 root + 8 interconnect + 5 east_metro + 5 northeast_metro + 5 joint_powers + 5 st_paul_upgrade + 3 explorer_wasm):
 1. Statewide scorecard vs. Israel, Singapore, Netherlands, Denmark (`docs/SCORECARD.md`)
 2. Legal-bar vs. health-bar standards, St. Paul vs. global best-in-class, St. Paul (SPRWS) Goodhart-gated global-best-in-class upgrade model (`models/st_paul_upgrade` -> `data/st_paul_upgrade_model.toml`, View 2 of `site/index.html`), & 16-city Twin Cities tap checks (~1.46M people) (`docs/STANDARDS.md`)
 3. Fixes, tradeoffs, and 20 real Minnesota project cost anchors (`docs/FIXES.md`)

@@ -1,0 +1,46 @@
+# Confederated Tribes of Warm Springs (OR) tap check from EPA SDWIS & UCMR 5 (2021-2025).
+
+id = "warm_springs"
+name = "Warm Springs Reservation — Warm Springs WTP (OR)"
+utility = "Confederated Tribes of Warm Springs Water Treatment Plant"
+pwsid = "104101247"
+population = 3800
+source_water = "Surface water (Deschutes River / Shitike Creek, EPA Region 10 direct SDWA primacy)"
+year = 2025
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/104101247/IS_HEALTH_BASED_IND/Y/JSON"
+note = "Serves 3,800 residents on the Warm Springs Reservation in central Oregon, which suffered repeated boil-water emergencies from aging treatment and distribution pipes. EPA SDWIS records 14.0 ppb 90th-percentile tap lead (2021 — over EPA's 2027 10 ppb Action Level and 2.8x Netherlands' 5 ppb cap) and 9 health-based LT2ESWTR Treatment Technique violations through Jul 2025 (EPA Serious Violator); UCMR 5 PFAS was non-detect through Oct 2025."
+
+[[reading]]
+standard = "lead"
+value = 14.0
+low = 0.0
+high = 14.0
+unit = "ppb"
+year = 2021
+basis = "90th percentile (latest EPA SDWIS LCR, period ending 2021-12-31; low = 2019)"
+note = "0.014 mg/L (14.0 ppb) 90th-percentile tap lead in EPA SDWIS (2021) — sits just below EPA's current 15 ppb bar, fails EPA's 2027 10 ppb Action Level, and is 2.8x the Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Oct 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Oct 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Oct 2025."
+
+[[violation]]
+date = "2025-07-08"
+rule = "LT2ESWTR (Rule 123)"
+contaminant = "Surface Water Cryptosporidium / Filtration"
+summary = "Nine EPA SDWIS health-based Long Term 2 Enhanced Surface Water Treatment Rule Treatment Technique violations (code 45) logged in Jul 2025 (EPA Serious Violator)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/104101247/IS_HEALTH_BASED_IND/Y/JSON"

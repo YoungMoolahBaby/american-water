@@ -511,6 +511,7 @@ impl StatePack {
             short_name: self.profile.short_name.clone(),
             href,
             tier: self.pyramid_tier(),
+            kind: self.profile.kind,
             climate: self.profile.climate,
             funding_need_bn: metric_val("funding_need"),
             lead_lines: metric_val("lead_lines"),

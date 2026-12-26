@@ -266,8 +266,8 @@ fn render_national_cities_section(cities: &[NationalCityRow]) -> String {
         r#"    <section class="card nc-card" id="national-cities">
       <div class="card-head">
         <div>
-          <h2 class="section-h2" style="margin:0">National {total}-City Tap Explorer ({} Residents)</h2>
-          <p class="card-desc">Search, filter, and rank every city tap check across all 50 states, D.C., and Puerto Rico on primary EPA SDWIS lead (90th pct), health violations, and EPA UCMR 5 PFAS data. Click any city to jump directly into its tap dossier.</p>
+          <h2 class="section-h2" style="margin:0">National {total}-Utility Tap Explorer ({} Residents)</h2>
+          <p class="card-desc">Search, filter, and rank every city and Tribal utility tap check across all 50 states, D.C., Puerto Rico, and Indian Country on primary EPA SDWIS lead (90th pct), health violations, and EPA UCMR 5 PFAS data. Click any utility to jump directly into its tap dossier.</p>
         </div>
       </div>
       <div class="toolbar" id="nc-toolbar">
@@ -382,20 +382,98 @@ fn render_national_cities_section(cities: &[NationalCityRow]) -> String {
     out
 }
 
-/// Build the unified National Pyramid Directory (`site/states.html`) without city explorer rows.
+fn render_overlay_spotlights(overlays: &[StateDirectoryRow]) -> String {
+    if overlays.is_empty() {
+        return String::new();
+    }
+    let mut out = String::new();
+    for o in overlays {
+        let mut stats = String::new();
+        if let Some(ft) = &o.federal_triage {
+            let _ = write!(
+                stats,
+                "<span class=\"tribal-stat-pill mono\"><strong>{}</strong> active Tribal CWS ({} served)</span>",
+                esc(&number(ft.cws_count as f64)),
+                esc(&fmt_millions_people(ft.population)),
+            );
+            let _ = write!(
+                stats,
+                "<span class=\"tribal-stat-pill mono\"><strong class=\"txt-fail\">{:.1}%</strong> 3-yr health vio ({} CWS · {} SV)</span>",
+                ft.health_vio_sys_pct(),
+                ft.cws_health_vio_count,
+                ft.cws_serious_vio_count,
+            );
+            let _ = write!(
+                stats,
+                "<span class=\"tribal-stat-pill mono\"><strong>{:.1}%</strong> UCMR 5 PFAS &gt; MCL ({} ppl)</span>",
+                ft.pfas_exceed_pop_pct(),
+                esc(&fmt_millions_people(ft.ucmr5_pfas_exceed_pop)),
+            );
+        }
+        if let Some(bn) = o.funding_need_bn {
+            let _ = write!(
+                stats,
+                "<span class=\"tribal-stat-pill mono\"><strong>${bn:.1}B</strong> separate EPA 7th DWINSA need</span>",
+            );
+        }
+        let _ = write!(
+            stats,
+            "<span class=\"tribal-stat-pill mono\"><strong>{}</strong> flagship Tribal utilities checked</span>",
+            o.cities_count,
+        );
+        let _ = write!(
+            out,
+            r#"    <section class="tribal-spotlight" data-tribal-overlay aria-label="{}">
+      <div class="tribal-spotlight-top">
+        <div class="tribal-spotlight-title">
+          <span class="tier-badge tier-{} mono">{} · Federal Overlay</span>
+          <strong>{}</strong>
+        </div>
+        <a class="tribal-cta" href="{}">Open {} Scorecard &amp; {} Utility Checks &rarr;</a>
+      </div>
+      <p class="small" style="margin:0;color:var(--ink-2)">Tracked alongside (never double-counted inside) the 52 state/territory rankings because EPA strips Tribal &amp; Alaska Native Village drinking-water needs ($4.07B in 7th DWINSA) out of every state row, CWNS excludes Tribal wastewater (tracked separately by IHS), and EPA Regions 1&ndash;10 directly regulate 599 of 748 Tribal CWS (with Navajo Nation holding the sole Tribal SDWA primacy).</p>
+      <div class="tribal-spotlight-stats">{stats}</div>
+    </section>
+"#,
+            esc(&o.name),
+            o.tier.level(),
+            o.tier.code(),
+            esc(&o.name),
+            esc(&o.href),
+            esc(&o.name),
+            o.cities_count,
+        );
+    }
+    out
+}
+
+/// Build the unified National Pyramid Directory (`site/index.html`) without city explorer rows.
 pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateLink]) -> String {
     build_national_directory_with_cities(rows, &[], states)
 }
 
 /// Build the unified National Pyramid Directory (`site/index.html`) ranking
 /// and comparing every tracked U.S. jurisdiction from L4 Blueprint apex down to L1 federal baseline,
-/// paired with an interactive 52-tile U.S. SVG map (50 states + D.C. & PR), 6-pillar federal Priority Triage,
-/// and the searchable National City Tap Explorer.
+/// paired with an interactive 52-tile U.S. SVG map (50 states + D.C. & PR), federal Tribal overlay
+/// spotlight (zero double-counting), 6-pillar federal Priority Triage,
+/// and the searchable National Utility Tap Explorer.
 pub fn build_national_directory_with_cities(
-    rows: &[StateDirectoryRow],
+    all_rows: &[StateDirectoryRow],
     cities: &[NationalCityRow],
     states: &[SiteStateLink],
 ) -> String {
+    let rows_vec: Vec<StateDirectoryRow> = all_rows
+        .iter()
+        .filter(|r| !r.kind.is_overlay())
+        .cloned()
+        .collect();
+    let overlays: Vec<StateDirectoryRow> = all_rows
+        .iter()
+        .filter(|r| r.kind.is_overlay())
+        .cloned()
+        .collect();
+    let rows: &[StateDirectoryRow] = &rows_vec;
+
     let n_total = rows.len();
     let count_tier = |t: PyramidTier| rows.iter().filter(|r| r.tier == t).count();
     let n_l4 = count_tier(PyramidTier::L4Blueprint);
@@ -412,7 +490,7 @@ pub fn build_national_directory_with_cities(
     let total_need_bn: f64 = rows.iter().filter_map(|r| r.funding_need_bn).sum();
     let total_lead: f64 = rows.iter().filter_map(|r| r.lead_lines).sum();
     let total_wells: f64 = rows.iter().filter_map(|r| r.private_well_people).sum();
-    let total_cities: usize = rows.iter().map(|r| r.cities_count).sum();
+    let total_cities: usize = all_rows.iter().map(|r| r.cities_count).sum();
     let total_pop: u64 = triage.iter().filter_map(|t| t.population).sum();
     let total_hb_pop: u64 = triage.iter().map(|t| t.health_vio_pop).sum();
     let total_hb_cws: u32 = triage.iter().map(|t| t.health_vio_cws).sum();
@@ -575,6 +653,7 @@ pub fn build_national_directory_with_cities(
         esc(&fmt_millions_people(total_wells.round() as u64)),
     );
     html.push_str(&render_us_tile_map(rows, &triage));
+    html.push_str(&render_overlay_spotlights(&overlays));
     let _ = write!(
         html,
         r#"    <div class="card triage-card-wrap">

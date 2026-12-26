@@ -52,6 +52,21 @@ impl PyramidTier {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
 #[serde(rename_all = "snake_case")]
+pub enum JurisdictionKind {
+    #[default]
+    State,
+    Territory,
+    TribalOverlay,
+}
+
+impl JurisdictionKind {
+    pub fn is_overlay(self) -> bool {
+        self == Self::TribalOverlay
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ClimateProfile {
     #[default]
     WaterRich,
@@ -157,6 +172,8 @@ pub struct Profile {
     #[serde(default)]
     pub secondary_city_ids: Vec<String>,
     #[serde(default)]
+    pub kind: JurisdictionKind,
+    #[serde(default)]
     pub climate: ClimateProfile,
     pub health_agency: Option<String>,
     pub utilities_label: Option<String>,
@@ -198,6 +215,7 @@ impl Profile {
             flagship_city: "St. Paul".into(),
             flagship_city_id: "st_paul".into(),
             secondary_city_ids: vec!["minneapolis".into()],
+            kind: JurisdictionKind::State,
             climate: ClimateProfile::WaterRich,
             health_agency: Some("Minnesota Department of Health".into()),
             utilities_label: Some("965 community utilities".into()),

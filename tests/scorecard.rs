@@ -1274,12 +1274,14 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     let hi_html = std::fs::read_to_string(repo_root().join("site").join("hawaii").join("index.html")).unwrap();
     let dc_html = std::fs::read_to_string(repo_root().join("site").join("district_of_columbia").join("index.html")).unwrap();
     let pr_html = std::fs::read_to_string(repo_root().join("site").join("puerto_rico").join("index.html")).unwrap();
+    let trb_html = std::fs::read_to_string(repo_root().join("site").join("tribal_nations").join("index.html")).unwrap();
 
-    // All 50 U.S. states, D.C., and Puerto Rico (52 jurisdictions) present in the National Pyramid Directory & Priority Triage
+    // All 50 U.S. states, D.C., and Puerto Rico (52 jurisdictions) stay apples-to-apples in the ranking table & SVG map,
+    // while Indian Country / Tribal Nations renders as a dedicated Federal Overlay spotlight (zero double-counting).
     let dir_row_count = dir_html.matches("data-dir-row").count();
-    assert_eq!(dir_row_count, 52, "expected all 52 U.S. jurisdictions in site/index.html");
+    assert_eq!(dir_row_count, 52, "expected all 52 core U.S. jurisdictions in site/index.html");
     assert!(dir_html.contains("American Water"));
-    assert!(dir_html.contains("50 States + DC &amp; PR"));
+    assert!(dir_html.contains("50 States, DC, PR &amp; Tribal"));
     assert!(dir_html.contains("1 L4 blueprint"));
     assert!(dir_html.contains("51 L3 metro taps"));
     assert!(dir_html.contains("Priority Triage: Worst L3 Jurisdictions Next for L4 Engineering Blueprint"));
@@ -1290,13 +1292,18 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
         "expected all 52 U.S. jurisdictions (50 states + D.C. & PR) on the interactive U.S. SVG tile map"
     );
     assert_eq!(
+        dir_html.matches("data-tribal-overlay").count(),
+        1,
+        "expected Indian Country / Tribal Nations federal overlay spotlight on site/index.html"
+    );
+    assert_eq!(
         dir_html.matches("data-nc-row").count(),
-        269,
-        "expected all 269 checked cities in the National City Tap Explorer"
+        277,
+        "expected all 277 checked utilities (269 state/territory + 8 Tribal) in the National Utility Tap Explorer"
     );
     assert!(
-        dir_html.matches("data-nc-vio=\"1\"").count() >= 16,
-        "expected structured EPA SDWIS health-violation rows in the National City Tap Explorer"
+        dir_html.matches("data-nc-vio=\"1\"").count() >= 21,
+        "expected structured EPA SDWIS health-violation rows in the National Utility Tap Explorer"
     );
     assert!(states_redirect.contains("url=index.html"), "legacy states.html should redirect cleanly to root index.html");
     assert!(dir_html.contains("minnesota/index.html#tap/st_paul"));
@@ -1307,13 +1314,16 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(dir_html.contains("hawaii/index.html#tap/honolulu"));
     assert!(dir_html.contains("district_of_columbia/index.html#tap/washington_dc"));
     assert!(dir_html.contains("puerto_rico/index.html#tap/san_juan_metro"));
+    assert!(dir_html.contains("tribal_nations/index.html#tap/hopi_polacca"));
     assert!(dir_html.contains("vision-banner"), "American Water root should spotlight Minnesota's L4 Flagship Blueprint");
     assert!(mn_html.contains("vision-banner"), "Minnesota L4 page should display the national vision banner");
     assert!(mn_html.contains("data-wasm-src=\"../explorer.wasm\""), "Minnesota L4 sandbox must point to root ../explorer.wasm");
     assert!(mn_html.contains("rank-pill-link"), "Minnesota header should display national priority rank pill");
     assert!(mn_html.contains("L4 · Blueprint Apex (1)"));
     assert!(mn_html.contains("L3 · Metro Tap States (51, A–Z)"));
+    assert!(mn_html.contains("Tribal Nations · Federal Overlay (1)"));
     assert!(ne_html.contains("rank-pill-link"), "Child state pages should display national priority rank pill");
+    assert!(!trb_html.contains("rank-pill-link"), "Tribal overlay should not receive a distorted 52-state rank pill");
     assert!(dir_html.contains("data-dir-lens=\"scale\""));
     assert!(dir_html.contains("$149.0B total"), "EPA need total should align to one decimal place");
     assert!(dir_html.contains("sort-btn sort-active"), "default priority sort should be highlighted");
@@ -1321,14 +1331,14 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(dir_html.contains("Puerto Rico"), "Puerto Rico should appear in Priority Triage");
     assert!(dir_html.contains("78.5%"), "New Jersey UCMR 5 PFAS exceedance should render");
 
-    // State switcher dropdown lists each of the 52 jurisdictions exactly once (zero duplicates)
+    // State switcher dropdown lists all 52 core jurisdictions + 1 Tribal Federal Overlay (53 total, zero duplicates)
     let select_start = mn_html.find("id=\"state-jump\"").unwrap();
     let select_end = mn_html[select_start..].find("</select>").unwrap() + select_start;
     let select_block = &mn_html[select_start..select_end];
     assert_eq!(
         select_block.matches("<option ").count(),
-        52,
-        "state switcher dropdown should list each of the 52 U.S. jurisdictions exactly once"
+        53,
+        "state switcher dropdown should list all 52 jurisdictions + 1 Tribal overlay exactly once"
     );
 
     // State switcher dropdown & directory links resolve cleanly from root hub and all 48 state subdirs
@@ -1735,8 +1745,20 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(pr_html.contains("7 ppb"));
     assert!(pr_html.contains("vio-alert"));
     assert!(!pr_html.contains("$0M/yr"), "Puerto Rico must never fabricate $0M/yr");
+    assert!(trb_html.contains("Tribal Nations (Indian Country) Water"));
+    assert!(trb_html.contains("Navajo Nation — Window Rock / Fort Defiance (NTUA)"));
+    assert!(trb_html.contains("Hopi Tribe — Polacca (AZ)"));
+    assert!(trb_html.contains("Pala Band of Mission Indians — Pala North (CA)"));
+    assert!(trb_html.contains("Warm Springs Reservation — Warm Springs WTP (OR)"));
+    assert!(trb_html.contains("Standing Rock Sioux Tribe — Standing Rock RWS (ND/SD)"));
+    assert!(trb_html.contains("18 ppb"));
+    assert!(trb_html.contains("12.5 ppm"));
+    assert!(trb_html.contains("14 ppb"));
+    assert!(trb_html.contains("9.3 ppt"));
+    assert!(trb_html.contains("vio-alert"));
+    assert!(!trb_html.contains("$0M/yr"), "Tribal Nations must never fabricate $0M/yr");
 
-    // CLI `verify` passes across root + all 51 child jurisdictions
+    // CLI `verify` passes across root + 51 child jurisdictions + 1 Tribal Federal Overlay (52 children)
     let bin = env!("CARGO_BIN_EXE_american-water");
     let out = Command::new(bin).arg("verify").output().unwrap();
     assert!(
@@ -1750,7 +1772,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
 #[test]
 fn workspace_cross_check_catches_triage_scorecard_drift() {
     let mut ws = NationalWorkspace::load(repo_root()).unwrap();
-    assert_eq!(ws.children.len(), 51, "expected all 51 child jurisdictions (49 states + D.C. & PR)");
+    assert_eq!(ws.children.len(), 52, "expected 51 core child jurisdictions + 1 Tribal overlay");
     assert_eq!(ws.validate(), Vec::<String>::new());
 
     // Introduce intentional drift between federal_triage and a federal-sourced scorecard metric

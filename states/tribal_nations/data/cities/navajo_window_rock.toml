@@ -1,0 +1,63 @@
+# Navajo Nation (Window Rock / Fort Defiance NTUA) tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "navajo_window_rock"
+name = "Navajo Nation — Window Rock / Fort Defiance (NTUA)"
+utility = "Navajo Tribal Utility Authority (NTUA)"
+pwsid = "NN0403000"
+population = 12869
+source_water = "Groundwater (Navajo Nation aquifers under Navajo Nation EPA SDWA primacy)"
+year = 2025
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NN0403000/IS_HEALTH_BASED_IND/Y/JSON"
+note = "Navajo Nation capital corridor (12.9k piped residents under Navajo Nation EPA — the sole Tribe in the U.S. with SDWA primacy). Tap lead is 1.6 ppb (2025) and UCMR 5 PFAS was non-detect through Aug 2025, yet EPA SDWIS logged an Oct 2024 Stage 2 DBPR TTHM MCL exceedance (84.4 ppb vs. 80 ppb legal limit) and a Feb 2025 RTCR health violation."
+
+[[reading]]
+standard = "lead"
+value = 1.6
+low = 1.6
+high = 2.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31; high = 2022)"
+note = "0.0016 mg/L (1.6 ppb) 90th-percentile tap lead in EPA SDWIS (down from 2.0 ppb in 2022)."
+
+[[reading]]
+standard = "tthm"
+value = 84.4
+low = 84.4
+high = 84.4
+unit = "ppb"
+year = 2024
+basis = "Locational Running Annual Average (EPA SDWIS Stage 2 DBPR MCL violation, Oct 2024)"
+note = "0.0844 mg/L (84.4 ppb) TTHM LRAA in Oct 2024 — fails EPA's 80 ppb legal limit."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Aug 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Aug 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Aug 2025."
+
+[[violation]]
+date = "2025-02-01"
+rule = "RTCR (Rule 111)"
+contaminant = "Total Coliform / Assessment"
+summary = "EPA SDWIS health-based Revised Total Coliform Rule Treatment Technique violation (code 2A) recorded in Feb 2025."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NN0403000/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2024-10-01"
+rule = "Stage 2 DBPR (Rule 220)"
+contaminant = "Total Trihalomethanes (TTHM)"
+summary = "EPA SDWIS health-based Stage 2 DBPR MCL exceedance at 84.4 ppb LRAA (above EPA's 80 ppb legal limit) recorded in Oct 2024."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NN0403000/IS_HEALTH_BASED_IND/Y/JSON"

@@ -1,0 +1,67 @@
+# Pala Band of Mission Indians (Pala North, CA) tap check from EPA SDWIS & UCMR 5 (2024-2026).
+
+id = "pala_north"
+name = "Pala Band of Mission Indians — Pala North (CA)"
+utility = "Pala Band of Mission Indians Utility Department"
+pwsid = "090605153"
+population = 14280
+source_water = "Groundwater (San Luis Rey River Valley wells, EPA Region 9 direct SDWA primacy)"
+year = 2026
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/090605153/IS_HEALTH_BASED_IND/Y/JSON"
+note = "Serves 14.3k residents and community users in northern San Diego County, California. Tap lead fell to 1.0 ppb (2025, down from 5.0 ppb in 2022), yet the system fails multiple federal bars simultaneously: 12.5 ppm Nitrate MCL exceedance in Jul 2025 (acute infant risk above EPA's 10 ppm MCL), 6.1 ppt PFOA in UCMR 5 (>EPA's 4 ppt MCL), and 4 Groundwater Rule TT violations in Mar 2026 (EPA Serious Violator)."
+
+[[reading]]
+standard = "lead"
+value = 1.0
+low = 1.0
+high = 5.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31; high = 2022)"
+note = "0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 5.0 ppb in 2022)."
+
+[[reading]]
+standard = "nitrate"
+value = 12.5
+low = 12.5
+high = 12.5
+unit = "ppm"
+year = 2025
+basis = "Single-sample acute MCL violation (EPA SDWIS, Jul 2025)"
+note = "12.5 mg/L (12.5 ppm) nitrate recorded in Jul 2025 — fails EPA's 10 ppm acute infant health MCL and MCLG."
+
+[[reading]]
+standard = "pfoa"
+value = 6.1
+low = 6.1
+high = 6.1
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 peak entry-point sample (through Aug 2024)"
+note = "6.1 ppt PFOA peak in EPA UCMR 5 — 1.5x EPA's 4 ppt MCL (effective 2029) and 3.1x Denmark's 2 ppt cap."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Aug 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Aug 2024."
+
+[[violation]]
+date = "2026-03-17"
+rule = "Groundwater Rule (Rule 140)"
+contaminant = "Groundwater Treatment / Deficiency"
+summary = "Four EPA SDWIS health-based Groundwater Rule Treatment Technique violations (code 45) recorded in Mar 2026 (EPA Serious Violator)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/090605153/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2025-07-01"
+rule = "Nitrate Rule (Rule 331)"
+contaminant = "Nitrate (as N)"
+summary = "EPA SDWIS health-based acute Nitrate MCL exceedance at 12.5 ppm (above EPA's 10 ppm infant health limit) recorded in Jul 2025."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/090605153/IS_HEALTH_BASED_IND/Y/JSON"

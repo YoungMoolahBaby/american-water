@@ -29,7 +29,7 @@ pub fn site_js() -> &'static str {
 use crate::blueprint::{compute_rollup, Blueprint};
 use crate::fixes::Fixes;
 use crate::governance::{FundingMechanism, Governance};
-use crate::profile::{Profile, PyramidTier};
+use crate::profile::{JurisdictionKind, Profile, PyramidTier};
 use crate::regional::{
     EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel, Regional,
 };
@@ -61,6 +61,7 @@ pub struct SiteStateLink {
     pub href: String,
     pub active: bool,
     pub tier: PyramidTier,
+    pub kind: JurisdictionKind,
 }
 
 /// Compute a state's live Pyramid Tier directly from its validated data layers.
@@ -120,6 +121,7 @@ pub fn state_links_for(
             href,
             active: is_active,
             tier,
+            kind: prof.kind,
         }
     };
     links.push(make_link(root_profile, root_tier));
@@ -140,22 +142,29 @@ pub(super) fn render_pyramid_topbar(
     }
     let mut apex: Vec<&SiteStateLink> = states
         .iter()
-        .filter(|s| s.tier == PyramidTier::L4Blueprint)
+        .filter(|s| !s.kind.is_overlay() && s.tier == PyramidTier::L4Blueprint)
         .collect();
     apex.sort_by(|a, b| a.name.cmp(&b.name));
 
     let mut metro: Vec<&SiteStateLink> = states
         .iter()
-        .filter(|s| s.tier == PyramidTier::L3MetroTaps)
+        .filter(|s| !s.kind.is_overlay() && s.tier == PyramidTier::L3MetroTaps)
         .collect();
     metro.sort_by(|a, b| a.name.cmp(&b.name));
 
     let mut baseline: Vec<&SiteStateLink> = states
         .iter()
-        .filter(|s| s.tier.level() < PyramidTier::L3MetroTaps.level())
+        .filter(|s| !s.kind.is_overlay() && s.tier.level() < PyramidTier::L3MetroTaps.level())
         .collect();
     baseline.sort_by(|a, b| a.name.cmp(&b.name));
 
+    let mut overlays: Vec<&SiteStateLink> = states
+        .iter()
+        .filter(|s| s.kind.is_overlay())
+        .collect();
+    overlays.sort_by(|a, b| a.name.cmp(&b.name));
+
+    let core_count = states.len() - overlays.len();
     let dir_active_cls = if directory_active { " active" } else { "" };
     let dir_aria = if directory_active {
         " aria-current=\"page\""
@@ -163,16 +172,19 @@ pub(super) fn render_pyramid_topbar(
         ""
     };
 
+    let nav_label = if core_count == 52 && !overlays.is_empty() {
+        "50 States, DC, PR &amp; Tribal".to_string()
+    } else if core_count == 52 {
+        "50 States + DC &amp; PR".to_string()
+    } else {
+        format!("All {core_count} States")
+    };
+
     let mut out = String::new();
     let _ = write!(
         out,
-        "    <div class=\"state-bar\">\n      <div class=\"container state-bar-inner\">\n        <div class=\"state-bar-left\">\n          <a class=\"dir-link{dir_active_cls}\" href=\"{}\"{dir_aria}><span class=\"pyr-tri\" aria-hidden=\"true\">&#9650;</span> American Water · {}</a>\n          <label class=\"sr-only\" for=\"state-jump\">Jump to state or territory</label>\n          <select id=\"state-jump\" class=\"state-select\" aria-label=\"Switch state or territory\">\n",
+        "    <div class=\"state-bar\">\n      <div class=\"container state-bar-inner\">\n        <div class=\"state-bar-left\">\n          <a class=\"dir-link{dir_active_cls}\" href=\"{}\"{dir_aria}><span class=\"pyr-tri\" aria-hidden=\"true\">&#9650;</span> American Water · {nav_label}</a>\n          <label class=\"sr-only\" for=\"state-jump\">Jump to state, territory, or Tribal Nations</label>\n          <select id=\"state-jump\" class=\"state-select\" aria-label=\"Switch state, territory, or Tribal Nations\">\n",
         esc(directory_href),
-        if states.len() == 52 {
-            "50 States + DC &amp; PR".to_string()
-        } else {
-            format!("All {} States", states.len())
-        },
     );
     if directory_active {
         out.push_str("            <option value=\"\" selected>Jump to a state&hellip;</option>\n");
@@ -219,6 +231,22 @@ pub(super) fn render_pyramid_topbar(
         let label = format!("L1–L2 · Baseline States ({}, A–Z)", baseline.len());
         let _ = writeln!(out, "            <optgroup label=\"{}\">", esc(&label));
         for st in &baseline {
+            let sel = if st.active { " selected" } else { "" };
+            let _ = writeln!(
+                out,
+                "              <option value=\"{}\"{sel}>{} · {} [{}]</option>",
+                esc(&st.href),
+                esc(&st.short_name),
+                esc(&st.name),
+                st.tier.code(),
+            );
+        }
+        out.push_str("            </optgroup>\n");
+    }
+    if !overlays.is_empty() {
+        let label = format!("Tribal Nations · Federal Overlay ({})", overlays.len());
+        let _ = writeln!(out, "            <optgroup label=\"{}\">", esc(&label));
+        for st in &overlays {
             let sel = if st.active { " selected" } else { "" };
             let _ = writeln!(
                 out,
@@ -660,18 +688,28 @@ pub fn build_site_with_context(
         let cities_total = national_rank
             .map(|nr| nr.total_cities_nationwide)
             .unwrap_or(cities.len());
+        let has_tribal = states.iter().any(|s| s.kind.is_overlay());
+        let scope_phrase = if has_tribal {
+            "all 50 U.S. states, D.C., Puerto Rico &amp; Tribal Nations"
+        } else {
+            "all 50 U.S. states, D.C. &amp; Puerto Rico"
+        };
+        let cta_phrase = if has_tribal {
+            "Explore U.S. Map (50 States, DC, PR &amp; Tribal)"
+        } else {
+            "Explore U.S. Map (50 States + DC &amp; PR)"
+        };
         let _ = write!(
             html,
             r#"    <div class="vision-banner">
       <div class="vision-copy">
         <span class="pill pill-pass mono">L4 Flagship Blueprint</span>
-        <strong>{}</strong> is the flagship L4 blueprint inside <strong>American Water</strong> — an open, zero-drift drinking-water scorecard spanning <strong>all 50 U.S. states, D.C. &amp; Puerto Rico</strong> ({} jurisdictions) and <strong>{} cities</strong>.
+        <strong>{}</strong> is the flagship L4 blueprint inside <strong>American Water</strong> — an open, zero-drift drinking-water scorecard spanning <strong>{scope_phrase}</strong> and <strong>{} utilities</strong>.
       </div>
-      <a class="vision-cta" href="{}">Explore U.S. Map (50 States + DC &amp; PR) &amp; {cities_total}-City Explorer &rarr;</a>
+      <a class="vision-cta" href="{}">{cta_phrase} &amp; {cities_total}-Utility Explorer &rarr;</a>
     </div>
 "#,
             esc(&profile.name),
-            states.len(),
             cities_total,
             esc(directory_href),
         );

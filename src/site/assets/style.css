@@ -1195,6 +1195,59 @@ code {
 }
 .vision-cta:hover { background: var(--accent); color: #ffffff; text-decoration: none; }
 
+/* Tribal Nations Federal Overlay Spotlight */
+.tribal-spotlight {
+  background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #f59e0b;
+  border-left: 4px solid #b45309;
+  border-radius: 8px;
+  padding: 0.9rem 1.05rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.tribal-spotlight-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+.tribal-spotlight-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+.tribal-spotlight-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+.tribal-stat-pill {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #fcd34d;
+  border-radius: 6px;
+  padding: 0.28rem 0.58rem;
+  color: var(--ink-2);
+}
+.tribal-cta {
+  font-weight: 700;
+  color: #92400e;
+  white-space: nowrap;
+  text-decoration: none;
+  padding: 0.34rem 0.72rem;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid #f59e0b;
+  font-size: 0.85rem;
+}
+.tribal-cta:hover { background: #b45309; color: #ffffff; text-decoration: none; }
+
 /* Interactive U.S. Tile Map (50 States + DC & PR) */
 .us-map-card { margin-bottom: 1rem; }
 .us-map-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }

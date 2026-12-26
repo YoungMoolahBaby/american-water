@@ -3,7 +3,7 @@
 #![forbid(unsafe_code)]
 
 use crate::number;
-use crate::profile::{ClimateProfile, FederalTriage, PyramidTier};
+use crate::profile::{ClimateProfile, FederalTriage, JurisdictionKind, PyramidTier};
 use std::collections::HashMap;
 
 /// Compact national rank summary shown in each state page's header.
@@ -38,14 +38,19 @@ pub struct NationalCityRow {
     pub status_cls: &'static str,
 }
 
-/// Compute national priority rank context keyed by `state_id` from directory rows.
+/// Compute national priority rank context keyed by `state_id` from non-overlay directory rows.
 pub fn national_rank_contexts(rows: &[StateDirectoryRow]) -> HashMap<String, NationalRankContext> {
-    let triage = compute_triage(rows);
-    let total_states = rows.len();
     let total_cities_nationwide: usize = rows.iter().map(|r| r.cities_count).sum();
+    let core: Vec<StateDirectoryRow> = rows
+        .iter()
+        .filter(|r| !r.kind.is_overlay())
+        .cloned()
+        .collect();
+    let triage = compute_triage(&core);
+    let total_states = core.len();
     let mut out = HashMap::with_capacity(total_states);
     for t in &triage {
-        let r = &rows[t.idx];
+        let r = &core[t.idx];
         out.insert(
             r.id.clone(),
             NationalRankContext {
@@ -66,6 +71,7 @@ pub struct StateDirectoryRow {
     pub short_name: String,
     pub href: String,
     pub tier: PyramidTier,
+    pub kind: JurisdictionKind,
     pub climate: ClimateProfile,
     pub funding_need_bn: Option<f64>,
     pub lead_lines: Option<f64>,

@@ -1,20 +1,22 @@
 # american-water
 
 **American Water** is a zero-drift Rust drinking-water scorecard and national
-52-jurisdiction pyramid—anchored by Minnesota's flagship **L4 Blueprint & Live
-WASM Sandbox** and extending across **all 50 U.S. states, D.C., and Puerto
-Rico** (**269 cities / 103.7 million residents**) measured against global
+pyramid—anchored by Minnesota's flagship **L4 Blueprint & Live WASM Sandbox**,
+extending across **all 50 U.S. states, D.C., and Puerto Rico** (52 core
+jurisdictions) plus a dedicated **Tribal Nations (Indian Country) Federal
+Overlay** (**277 utilities / 103.8 million residents**) measured against global
 best-in-class peers (Israel, Singapore, the Netherlands, and Denmark). The goal
 is to find where U.S. water systems are actually behind on primary federal and
 state data, then engineer honest plans to close each gap.
 
 The interactive static website is generated directly from validated TOML packs
 into [site/index.html](site/index.html) (American Water — Interactive U.S. Tile
-Map for all 50 states, D.C., and Puerto Rico, 6-Pillar Priority Triage, and
-National 269-City Tap Explorer) and
-[site/minnesota/index.html](site/minnesota/index.html) (Minnesota L4 Blueprint &
-Live WASM Sandbox, alongside all 51 other tracked U.S. jurisdictions at
-`site/<id>/index.html`) via `cargo run -- site` and deployed live at
+Map for all 50 states, D.C., and Puerto Rico, Indian Country / Tribal Nations
+Federal Overlay spotlight, 6-Pillar Priority Triage, and National 277-Utility
+Tap Explorer) and [site/minnesota/index.html](site/minnesota/index.html)
+(Minnesota L4 Blueprint & Live WASM Sandbox, alongside all 51 other core
+jurisdictions at `site/<id>/index.html` and Tribal Nations at
+`site/tribal_nations/index.html`) via `cargo run -- site` and deployed live at
 https://youngmoolahbaby.github.io/american-water/. The generated Markdown
 reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 [docs/STANDARDS.md](docs/STANDARDS.md), [docs/FIXES.md](docs/FIXES.md),
@@ -123,10 +125,10 @@ edit `docs/*.md` or `site/*` by hand.
 
 ## Next
 
-All 50 U.S. states, Washington, D.C., and Puerto Rico (52 full-data
-jurisdictions) have graduated from L1 Federal Baseline to L3 Metro Taps (51) or
-L4 Blueprint (Minnesota), totaling 269 cities/utilities and 103.7M residents.
-Next up: expanding Goodhart-gated L4 engineering blueprints to the
-highest-severity jurisdictions in the Priority Triage Queue (starting with West
-Virginia, Louisiana, and Alaska) and enriching state-level SRF grant streams and
-local project cost anchors.
+All 50 U.S. states, Washington, D.C., and Puerto Rico (52 core jurisdictions)
+plus the **Tribal Nations (Indian Country) Federal Overlay** (748 active Tribal
+CWS / $4.07B separate EPA 7th DWINSA need, tracked without double-counting) have
+graduated to L3 Metro Taps or L4 Blueprint (Minnesota), totaling 277
+utilities and 103.8M residents. Next up: degassing nationwide L1/L2 federal
+bubbles (EPA ATTAINS impaired waters + EPA DWSRF/CWSRF/BIL funding stacks),
+adding real city project anchors, and expanding Goodhart-gated L4 blueprints.

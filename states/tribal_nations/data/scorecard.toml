@@ -1,0 +1,390 @@
+# Indian Country & Tribal Nations water scorecard: the numbers.
+#
+# Federal overlay covering all 748 active Tribal Community Water Systems
+# tracked under EPA ECHO (`p_ico=Y`), Navajo Nation SDWA primacy (`NN`), and
+# EPA Regions 1-10 direct primacy (`01`-`10`). Kept separate from the 52
+# state/territory rankings to prevent double-counting and preserve honest gaps
+# where federal USGS/LSL tables do not publish Tribal rows.
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[benchmark]]
+id = "israel"
+name = "Israel"
+context = "Arid national grid; benchmark for unified water authority, bulk carrier, low leaks, and wastewater reuse."
+
+[[benchmark]]
+id = "singapore"
+name = "Singapore"
+context = "Island city-state; benchmark for one full-loop agency (PUB), 100% WHO tap compliance, and low home water use."
+
+[[benchmark]]
+id = "netherlands"
+name = "Netherlands"
+context = "Cold-climate river and groundwater leader; 10 consolidated public regional utilities, chlorine-free distribution, 6.5% unbilled water, and 99.8% tap compliance."
+
+[[benchmark]]
+id = "denmark"
+name = "Denmark"
+context = "Cold-climate ~99% groundwater leader; 97 L/day home use and 6.9% leaks enforced by a >10% water-loss penalty tax."
+
+# ---------------------------------------------------------------- Safe to drink
+
+[[metric]]
+id = "meets_standards"
+theme = "Safe to drink"
+name = "Public water systems meeting every federal health standard"
+unit = "%"
+better = "higher"
+note = "Covers active Tribal public water systems only, not unpiped homes or hauled water."
+[metric.target]
+value = 100
+from = "standard"
+why = "Every public system meets every federal health standard."
+[metric.state]
+value = 83.6
+low = 83.6
+high = 83.6
+year = 2026
+conf = "high"
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_ico=Y&p_systyp=CWS&p_act=Y"
+note = "EPA ECHO/SDWIS active Indian Country Community Water Systems (3-year health-based SDWA compliance window): 123 of 748 active Tribal CWS (16.4%, serving 184,060 residents out of 1,122,991 total CWS population) recorded at least one health-based MCL, MRDL, or Treatment Technique violation, with 86 EPA Serious Violators (11.5%)."
+[metric.benchmarks.israel]
+value = 99.5
+low = 99.5
+high = 99.5
+year = 2024
+conf = "high"
+source = "https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_03.pdf"
+note = "A different measure: share of 109,166 routine microbiological tests in the supply network that met the standard."
+[metric.benchmarks.singapore]
+value = 100
+low = 100
+high = 100
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "A different measure: share of water tests meeting World Health Organization guidelines (100% for ten straight years)."
+[metric.benchmarks.netherlands]
+value = 99.8
+low = 99.8
+high = 99.9
+year = 2025
+conf = "high"
+source = "https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025"
+note = "A different measure: share of statutory drinking-water measurements meeting Dutch Drinking Water Decree limits (99.83% in 2025)."
+[metric.benchmarks.denmark]
+value = 99.5
+low = 99.5
+high = 99.5
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "A different measure: share of accredited microbiological samples meeting Danish quality requirements."
+
+[[metric]]
+id = "lead_lines"
+theme = "Safe to drink"
+name = "Lead service lines still in the ground"
+unit = "lines"
+better = "lower"
+note = "EPA's Lead and Copper Rule Improvements set a national 2037 deadline for replacing lead service lines."
+[metric.target]
+value = 0
+from = "standard"
+why = "Federal goal: zero lead service lines remaining."
+[metric.state]
+note = "Not published separately for Tribal Nations: EPA's September 2025 Updated 7th DWINSA Service Line Projections workbook lists 50 states, D.C., and 5 territories without a Tribal / Indian Country row."
+
+[[metric]]
+id = "pfas"
+theme = "Safe to drink"
+name = "People served by water systems that tested above the federal PFAS limits"
+unit = "people"
+better = "lower"
+note = "Tracks residents served by Tribal public water systems exceeding EPA's 2024 PFAS MCLs."
+[metric.target]
+value = 0
+from = "standard"
+why = "Nobody drinks water above enforceable PFAS limits."
+[metric.state]
+value = 51854
+low = 51854
+high = 51854
+year = 2026
+conf = "high"
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "EPA UCMR 5 July 2026 occurrence archive (EPA Regions 01-10 + NN primacy) joined to EPA ECHO Indian Country active CWS populations: 6 of 115 tested Tribal systems (51,854 residents, 7.8% of 668,359 tested population) recorded an entry-point sample above 2024 federal PFAS MCLs — led by Mashantucket Pequot, CT (22.2k, 7.4 ppt PFOA), Pala North, CA (14.3k, 6.1 ppt PFOA), Rincon Northern, CA (7.0k, 8.9 ppt PFOS / 5.6 ppt PFOA), Pottawatomie Co. RWD #3, OK (5.8k, 4.1 ppt PFOS), and Fort Washakie / Wind River, WY (2.6k, 9.3 ppt PFOA)."
+
+[[metric]]
+id = "private_well_people"
+theme = "Safe to drink"
+name = "People drinking from private wells or unpiped hauled water"
+unit = "people"
+better = "lower"
+note = "Private wells and unpiped hauled-water homes are exempt from the federal Safe Drinking Water Act."
+[metric.state]
+note = "Not broken out in USGS 2015 county water-use tables. Separately, the Indian Health Service (IHS) Sanitation Deficiency System Annual Report to Congress tracks over 100,000 American Indian and Alaska Native homes requiring safe water or sanitation facilities — including thousands of homes lacking indoor piped water altogether (notably across the Navajo Nation and rural Alaska Native Villages)."
+
+# ------------------------------------------------- Rivers, lakes and groundwater
+
+[[metric]]
+id = "impaired_waters"
+theme = "Rivers, lakes and groundwater"
+name = "Assessed water bodies that fail at least one standard"
+unit = "%"
+better = "lower"
+note = "Clean Water Act Section 305(b) / 303(d) integrated water quality assessment."
+[metric.target]
+value = 0
+from = "standard"
+why = "Clean Water Act goal: every assessed water body meets its standards."
+[metric.state]
+note = "No uniform nationwide Indian Country % exists: only a subset of Tribes hold Clean Water Act Treatment-in-the-Same-Manner-as-a-State (TAS) water-quality standards and report to EPA ATTAINS."
+
+[[metric]]
+id = "weather_proof_supply"
+theme = "Rivers, lakes and groundwater"
+name = "Supply that does not depend on the weather"
+unit = "%"
+better = "higher"
+note = "Desalination and reclaimed water as a share of supply — directly relevant for arid Southwest Tribes facing Colorado River and aquifer depletion."
+[metric.state]
+note = "Not measured uniformly across all 574 federally recognized Tribes."
+[metric.benchmarks.israel]
+value = 43.6
+low = 43.6
+high = 46.0
+year = 2024
+conf = "high"
+source = "https://www.cbs.gov.il/he/publications/doclib/2025/23.shnatonwaterandsewage/st23_06.pdf"
+note = "Desalinated seawater (21.1%) plus reclaimed effluents (22.5%) out of total national production in 2024."
+[metric.benchmarks.singapore]
+value = 65
+low = 65
+high = 65
+year = 2017
+conf = "medium"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf"
+note = "Capacity share: NEWater (up to 40%) plus desalination (up to 25%), targeting 85% by 2060."
+
+# --------------------------------------------------------------- Using it well
+
+[[metric]]
+id = "water_loss"
+theme = "Using it well"
+name = "Treated water lost between the plant and the customer"
+unit = "%"
+better = "lower"
+note = "Real physical leaks plus meter error and unbilled consumption."
+[metric.target]
+value = 6.5
+from = "netherlands"
+why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of pipes."
+[metric.state]
+note = "No uniform national AWWA water-loss audit dataset exists across the 748 Tribal CWS."
+[metric.benchmarks.israel]
+value = 6
+low = 6
+high = 18
+year = 2021
+conf = "medium"
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+note = "State Comptroller: 6% average in ordinary corporations, 18% in weaker ones."
+[metric.benchmarks.singapore]
+value = 7.2
+low = 7.1
+high = 7.2
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "Distribution loss in the drinking water network (7.2% in 2025)."
+[metric.benchmarks.netherlands]
+value = 6.5
+low = 6.5
+high = 6.7
+year = 2024
+conf = "high"
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+note = "Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025)."
+[metric.benchmarks.denmark]
+value = 6.9
+low = 6.8
+high = 7.5
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "6.85% average distribution water loss enforced by Denmark's >10% water-loss penalty tax."
+
+[[metric]]
+id = "wastewater_reuse"
+theme = "Using it well"
+name = "Treated wastewater that is used again"
+unit = "%"
+better = "higher"
+note = "Honest caveat: varies dramatically between arid Southwest reservations (where reuse is vital) and water-rich Great Lakes / Pacific Northwest / Alaska Tribes."
+[metric.state]
+note = "Not measured uniformly across Indian Country."
+[metric.benchmarks.israel]
+value = 87
+low = 82
+high = 90
+year = 2021
+conf = "medium"
+source = "https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html"
+note = "Mostly reused for agriculture and recharge."
+[metric.benchmarks.singapore]
+value = 40
+low = 23
+high = 40
+year = 2017
+conf = "medium"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf"
+note = "A different measure: NEWater capacity as a share of total demand (up to 40%)."
+
+[[metric]]
+id = "home_use"
+theme = "Using it well"
+name = "Water used at home, per person per day"
+unit = "L"
+better = "lower"
+note = "Convert U.S. gallons per capita per day (GPCD) by multiplying by 3.785."
+[metric.target]
+value = 97
+from = "denmark"
+why = "Denmark's 97 L/person/day household benchmark (note: unpiped water-hauling homes on reservations often survive on a fraction of basic WHO health minimums)."
+[metric.state]
+note = "Not published as an Indian Country total in USGS 2015 county water-use tables."
+[metric.benchmarks.singapore]
+value = 141
+low = 141
+high = 142
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+[metric.benchmarks.israel]
+value = 152
+low = 152
+high = 152
+year = 2020
+conf = "medium"
+source = "https://jerusaleminstitute.org.il/en/blog/water_consumption/"
+note = "55.7 m³ per person in 2020 (152 L/day) from Israel CBS household data."
+[metric.benchmarks.netherlands]
+value = 123
+low = 117
+high = 123
+year = 2025
+conf = "high"
+source = "https://www.vewin.nl/nieuws/watergebruik-thuis-2025-totaal-drinkwatergebruik-daalt-buitengebruik-stijgt/"
+note = "Vewin/CBS household survey (target: 100 L/day by 2035)."
+[metric.benchmarks.denmark]
+value = 97
+low = 97
+high = 108
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "DANVA 2025 data: 97 L/person/day driven by universal metering and volumetric tariffs."
+
+# ----------------------------------------------------------- Running the system
+
+[[metric]]
+id = "state_agencies"
+theme = "Running the system"
+name = "Federal and Tribal bodies that share responsibility for water"
+unit = "agencies"
+better = "lower"
+note = "Count distinct federal and Tribal institutional layers splitting SDWA primacy, construction, water rights, and O&M."
+[metric.target]
+value = 1
+from = "singapore"
+why = "Singapore's PUB runs the full water loop under one statutory agency."
+[metric.state]
+value = 5
+low = 5
+high = 5
+year = 2026
+conf = "high"
+source = "https://www.epa.gov/tribal/drinking-water-grants-tribes"
+note = "Five separate federal/Tribal agency layers split Indian Country water: U.S. EPA Regions 1-10 (direct SDWA primacy over 599 Tribal CWS + Tribal DWSRF set-asides), Navajo Nation EPA (sole Tribe with SDWA primacy, 149 CWS), Indian Health Service (IHS Sanitation Facilities Construction & SDS), Bureau of Indian Affairs / Education (water rights, trust land & BIE school systems), and USDA Rural Development / Bureau of Reclamation — alongside 574 Tribal governments."
+[metric.benchmarks.israel]
+value = 1
+low = 1
+high = 1
+year = 2007
+conf = "medium"
+source = "https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf"
+note = "Single Israel Water Authority since 2007."
+[metric.benchmarks.singapore]
+value = 1
+low = 1
+high = 1
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "PUB runs catchments, treatment, taps, sewers, recycling, and desalination."
+
+[[metric]]
+id = "water_systems"
+theme = "Running the system"
+name = "Separate public water systems"
+unit = "systems"
+better = "lower"
+note = "Check EPA SDWIS/ECHO for total active Indian Country public water systems and community water systems."
+[metric.state]
+value = 1078
+low = 748
+high = 1078
+year = 2026
+conf = "high"
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_ico=Y&p_act=Y"
+note = "Exact 100% match between EPA ECHO (`p_ico=Y`) and EPA Envirofacts (`PRIMACY_AGENCY_CODE` = NN + EPA Regions 01-10): 1,078 active Tribal public water systems, including 748 active community water systems (149 under Navajo Nation primacy + 599 under EPA Regions 1-10 direct primacy) serving 1,122,991 residents."
+[metric.benchmarks.israel]
+value = 56
+low = 56
+high = 56
+year = 2021
+conf = "medium"
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+note = "Municipal water corporations under one national regulator."
+[metric.benchmarks.singapore]
+value = 1
+low = 1
+high = 1
+year = 2025
+conf = "high"
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+note = "Single national piped network serving 100% of residents."
+[metric.benchmarks.netherlands]
+value = 10
+low = 10
+high = 10
+year = 2024
+conf = "high"
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+note = "Consolidated from >200 utilities down to 10 publicly owned regional companies."
+[metric.benchmarks.denmark]
+value = 2300
+low = 2300
+high = 2600
+year = 2025
+conf = "medium"
+source = "https://www.danva.dk/vandital"
+note = "Decentralized waterworks paired with a >10% water-loss penalty tax and national aquifer mapping."
+
+[[metric]]
+id = "funding_need"
+theme = "Running the system"
+name = "Drinking water work needed over 20 years (EPA 7th DWINSA Tribal + ANV only)"
+unit = "$ bn"
+better = "lower"
+note = "EPA 7th Drinking Water Infrastructure Needs Survey (DWINSA) Indian Country + Alaska Native Village total (excludes Tribal wastewater, which EPA CWNS omits and IHS tracks separately)."
+[metric.state]
+value = 4.1
+low = 4.1
+high = 4.1
+year = 2021
+conf = "high"
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"
+note = "EPA 7th DWINSA drinking-water need alone ($4,072 M, Jan 2021 dollars, strictly excluded from all 52 state/territory totals): $668 M Navajo Nation + $868 M Alaska Native Villages + $2,536 M EPA Regions 1-10 Indian Country ($911M R9, $696M R8, $279M R10, $251M R6, $230M R5, $89M R4, $37M R7, $34M R2, $10M R1, $1M R3). Does not include Tribal wastewater or unpiped-home sanitation needs, which EPA 2022 CWNS excludes and IHS tracks separately at billions more (https://www.ihs.gov/newsroom/reports-to-congress/)."

@@ -1,0 +1,37 @@
+# Jurisdiction profile for Indian Country & Tribal Nations (Federal Overlay).
+
+id = "tribal_nations"
+name = "Tribal Nations (Indian Country)"
+short_name = "TRB"
+metro_name = "Navajo Nation, Hopi, Pala, Warm Springs, Standing Rock, Mashantucket & Wind River"
+flagship_city = "Navajo Nation (Window Rock)"
+flagship_city_id = "navajo_window_rock"
+secondary_city_ids = [
+  "navajo_shiprock",
+  "hopi_polacca",
+  "pala_north",
+  "warm_springs",
+  "standing_rock",
+  "mashantucket_pequot",
+  "fort_washakie",
+]
+kind = "tribal_overlay"
+climate = "mixed"
+health_agency = "U.S. EPA Regions 1–10, Navajo Nation EPA & Indian Health Service (IHS)"
+has_wasm_sandbox = false
+utilities_label = "748 Tribal community utilities (574 federally recognized Tribes)"
+
+[federal_triage]
+population = 1122991
+population_year = 2026
+population_source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_ico=Y&p_systyp=CWS&p_act=Y"
+cws_count = 748
+cws_health_vio_count = 123
+cws_health_vio_pop = 184060
+cws_serious_vio_count = 86
+echo_source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_ico=Y&p_systyp=CWS&p_act=Y"
+ucmr5_pfas_tested_pws = 115
+ucmr5_pfas_exceed_pws = 6
+ucmr5_pfas_tested_pop = 668359
+ucmr5_pfas_exceed_pop = 51854
+ucmr5_source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

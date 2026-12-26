@@ -1,0 +1,186 @@
+# Indian Country & Tribal Nations drinking water: federal legal bar vs. health bar.
+
+[[standard]]
+id = "lead"
+name = "Lead"
+unit = "ppb"
+why_gap = "Federal rules only trigger action when more than 10% of sampled homes exceed 15 ppb (dropping to 10 ppb in November 2027), even though EPA states there is no safe level of lead."
+[standard.legal]
+value = 15.0
+label = "EPA Action Level, 90th pct"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "EPA's Lead and Copper Rule Improvements lower the action level to 10 ppb in November 2027."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "No known safe blood lead level."
+
+[[standard]]
+id = "copper"
+name = "Copper"
+unit = "ppb"
+why_gap = "EPA sets both the action level and health goal at 1,300 ppb (1.3 ppm) based on short-term gastrointestinal risk."
+[standard.legal]
+value = 1300.0
+label = "EPA Action Level, 90th pct"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 1300.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfoa"
+name = "PFOA (PFAS)"
+unit = "ppt"
+why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (effective 2029). Enforced directly by EPA Regions 1–10 and Navajo Nation EPA."
+[standard.legal]
+value = 4.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfos"
+name = "PFOS (PFAS)"
+unit = "ppt"
+why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+[standard.legal]
+value = 4.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfhxs"
+name = "PFHxS (PFAS)"
+unit = "ppt"
+why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025)."
+[standard.legal]
+value = 10.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "arsenic"
+name = "Arsenic"
+unit = "ppb"
+why_gap = "EPA's health goal is 0 ppb (cancer risk), but the federal legal limit is 10 ppb — a bar repeatedly exceeded for years on Hopi and Southwest reservation aquifers."
+[standard.legal]
+value = 10.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "nitrate"
+name = "Nitrate (as N)"
+unit = "ppm"
+why_gap = "Federal legal limit and health goal are both 10 ppm to prevent infant methemoglobinemia (blue baby syndrome)."
+[standard.legal]
+value = 10.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "manganese"
+name = "Manganese"
+unit = "ppb"
+why_gap = "There is no enforceable federal health limit for manganese; EPA sets only an unenforceable 50 ppb Secondary MCL for taste and staining and a 300 ppb lifetime health advisory."
+[standard.health]
+value = 300.0
+label = "EPA lifetime health advisory"
+source = "https://www.epa.gov/sdwa/drinking-water-health-advisories-has"
+note = "Many state health agencies advise 100 ppb for bottle-fed infants."
+
+[[standard]]
+id = "radium"
+name = "Combined Radium (226 + 228)"
+unit = "pCi/L"
+why_gap = "EPA's health goal for radioactive radium is 0 pCi/L, while the legal limit allows up to 5 pCi/L."
+[standard.legal]
+value = 5.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "gross_alpha"
+name = "Gross Alpha Particle Activity"
+unit = "pCi/L"
+why_gap = "EPA's health goal is 0 pCi/L (cancer risk), while the legal limit is 15 pCi/L."
+[standard.legal]
+value = 15.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "tthm"
+name = "Total Trihalomethanes (TTHM)"
+unit = "ppb"
+why_gap = "Regulated as a four-compound disinfection byproduct group at 80 ppb even though individual compounds carry an EPA health goal of 0 ppb."
+health_note = "No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb."
+[standard.legal]
+value = 80.0
+label = "EPA MCL (LRAA)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "haa5"
+name = "Haloacetic Acids (HAA5)"
+unit = "ppb"
+why_gap = "Regulated as a five-compound disinfection byproduct group at 60 ppb even though dichloroacetic acid has an EPA health goal of 0 ppb."
+health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb."
+[standard.legal]
+value = 60.0
+label = "EPA MCL (LRAA)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "tribal_16pct_health_vio_arsenic_nitrate_lead_vs_netherlands"
+topic = "16.4% of Tribal CWS (123/748) with 3-yr health violations & 86 Serious Violators — Hopi 60.8 ppb arsenic, Pala 12.5 ppm nitrate, Warm Springs 14 ppb lead"
+standard_ids = ["arsenic", "nitrate", "lead", "tthm"]
+flagship_now = "Navajo Window Rock (84.4 ppb TTHM MCL), Hopi Polacca (16 straight quarters >10 ppb arsenic, peaking 60.8 ppb; 22 vio), Pala North (12.5 ppm nitrate MCL), Warm Springs (14.0 ppb lead, 9 vio) & Standing Rock (6.27 ppb lead)"
+metro_worst = "123 of 748 active Tribal CWS (184,060 residents) with 3-year health violations & 86 EPA Serious Violators (11.5%) — plus $4.07B in separate EPA 7th DWINSA drinking-water needs and unpiped IHS home backlogs"
+global_best = "99.83% tap compliance, 5 ppb legal lead cap & 100% piped coverage"
+global_place = "Netherlands"
+why_gap = "Decades of underfunded federal trust obligations, split EPA/IHS/BIA/USDA grants that fund capital without O&M, and natural Southwest arsenic/uranium leave Tribal systems far behind state peers."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_ico=Y&p_systyp=CWS&p_act=Y"
+
+[[global_benchmark]]
+id = "tribal_52k_pfas_exceedances_across_6_systems_vs_denmark"
+topic = "51,854 Tribal residents (7.8% of tested) over 2024 EPA PFAS MCLs — Fort Washakie (9.3 ppt PFOA), Mashantucket (7.4 ppt) & Pala (6.1 ppt)"
+standard_ids = ["pfoa", "pfos", "pfhxs"]
+flagship_now = "Mashantucket Pequot (22.2k): 7.4 ppt PFOA; Pala North (14.3k): 6.1 ppt PFOA; Fort Washakie / Wind River (2.6k): 9.3 ppt PFOA; Navajo Shiprock & Window Rock: ND regulated PFAS"
+metro_worst = "6 of 115 UCMR 5 tested Tribal systems (51,854 residents) exceed 2024 federal PFAS MCLs — including Rincon Northern, CA (8.9 ppt PFOS / 5.6 ppt PFOA) and Fort Washakie, WY (9.3 ppt PFOA)"
+global_best = "2 ppt sum-of-4-PFAS legal cap across public groundwater systems"
+global_place = "Denmark"
+why_gap = "Small Tribal utilities facing EPA's 2029 PFAS limits often lack the local ratepayer base to finance GAC/ion-exchange plants and ongoing media replacement without permanent federal O&M support."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

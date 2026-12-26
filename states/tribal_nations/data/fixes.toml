@@ -1,0 +1,131 @@
+# Indian Country & Tribal Nations drinking water: treatment fixes, tradeoffs, and costs.
+
+[[fix]]
+id = "lead_line_replacement"
+name = "Full lead service line & premise-plumbing remediation"
+scale = "pipe"
+addresses = ["lead"]
+cost_low = 10000
+cost_high = 15000
+cost_unit = "per service line"
+years_low = 5
+years_high = 10
+tradeoffs = "Permanently removes buried lead/GRR pipes in older BIA/housing-authority networks (such as Warm Springs 14.0 ppb and Standing Rock 6.27 ppb), but requires 100%-grant Tribal LSLR set-asides."
+source = "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements"
+
+[[fix]]
+id = "corrosion_control"
+name = "Corrosion control treatment (orthophosphate / pH)"
+scale = "plant"
+addresses = ["lead", "copper"]
+cost_low = 1
+cost_high = 5
+cost_unit = "per person/yr (est.)"
+years_low = 1
+years_high = 2
+tradeoffs = "Rapidly stabilizes corrosive water to lower tap lead at Warm Springs and Standing Rock, but requires certified operators and uninterrupted chemical delivery."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "gac_filtration"
+name = "Granular Activated Carbon (GAC) plant"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "tthm", "haa5"]
+cost_low = 1000
+cost_high = 4500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "EPA Best Available Technology for PFAS (Mashantucket, Pala, Fort Washakie) and DBP precursors (Navajo Window Rock 84.4 ppb TTHM), but small rural utilities struggle with ongoing media replacement O&M."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "anion_ion_exchange"
+name = "Anion exchange & adsorptive media (arsenic, nitrate & PFAS)"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic"]
+cost_low = 1500
+cost_high = 3500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "Compact wellhead treatment for Hopi arsenic (18–60.8 ppb), Pala nitrate (12.5 ppm) + PFOA, and Fort Washakie PFOA, though brine/media disposal and O&M funding remain persistent hurdles."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "radium_softening_hmo"
+name = "Radium & uranium removal (HMO media or ion exchange)"
+scale = "plant"
+addresses = ["radium", "gross_alpha", "manganese"]
+cost_low = 1000
+cost_high = 3000
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Removes natural radionuclides and legacy uranium-belt alpha emitters from Southwest groundwater wells, generating regulated radiological residuals."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "iron_manganese_biofiltration"
+name = "Oxidation and adsorptive / gravity filtration"
+scale = "plant"
+addresses = ["manganese", "arsenic"]
+cost_low = 1500
+cost_high = 2500
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Co-precipitates arsenic and manganese in remote groundwater systems with simpler chemical handling than membranes, but does not remove nitrate or PFAS."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "centralized_ro"
+name = "Centralized Reverse Osmosis (RO) & regional waterlines"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic", "radium", "gross_alpha", "manganese", "tthm", "haa5"]
+cost_low = 2500
+cost_high = 5000
+cost_unit = "per person capex (est.)"
+years_low = 4
+years_high = 7
+tradeoffs = "Broad-spectrum removal of co-occurring arsenic, nitrate, uranium, and salinity on desert reservations, though rejecting 15–25% of scarce arid inflow as brine."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "source_protection"
+name = "Tribal water-rights settlement pipelines & source protection"
+scale = "source"
+addresses = ["nitrate"]
+cost_low = 50
+cost_high = 300
+cost_unit = "per person over 10 yrs (est.)"
+years_low = 5
+years_high = 15
+tradeoffs = "Regional surface-water pipelines (such as the Navajo-Gallup Water Supply Project) replace contaminated local wells and connect unpiped homes, but take decades of Congressional appropriations."
+source = "https://www.epa.gov/sourcewaterprotection"
+
+[[fix]]
+id = "pou_reverse_osmosis"
+name = "Under-sink Reverse Osmosis (NSF/ANSI 58)"
+scale = "home"
+addresses = ["lead", "copper", "pfoa", "pfos", "pfhxs", "manganese", "arsenic", "radium", "gross_alpha", "nitrate", "tthm", "haa5"]
+cost_low = 300
+cost_high = 800
+cost_unit = "per home upfront (+$100–$200/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Critical interim drinking/cooking protection for arsenic (Hopi), nitrate (Pala), and lead (Warm Springs), but requires Tribal/IHS-funded cartridge swaps and does not help unpiped homes."
+source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+
+[[fix]]
+id = "pou_nsf53_carbon"
+name = "Certified carbon filter (NSF/ANSI 53)"
+scale = "home"
+addresses = ["lead", "pfoa", "pfos", "pfhxs", "tthm", "haa5"]
+cost_low = 50
+cost_high = 250
+cost_unit = "per home upfront (+$60–$150/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Affordable interim tap protection for lead, PFOA, and TTHMs, but does NOT remove arsenic or nitrate (requiring RO or anion exchange)."
+source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"

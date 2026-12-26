@@ -1,0 +1,43 @@
+# Wind River Reservation (Fort Washakie, WY) tap check from EPA SDWIS & UCMR 5 (2024-2025).
+
+id = "fort_washakie"
+name = "Wind River Reservation — Fort Washakie (WY)"
+utility = "Eastern Shoshone & Northern Arapaho — Fort Washakie Water System"
+pwsid = "085690003"
+population = 2620
+source_water = "Surface water (South Fork Little Wind River, EPA Region 8 direct SDWA primacy)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Serves 2,620 residents on the Wind River Reservation in Wyoming. EPA SDWIS records 0 health violations since 2020 and 4.0 ppb 90th-percentile tap lead (2025, rising from 2.0 ppb in 2022), while EPA UCMR 5 through Dec 2024 hit 9.3 ppt PFOA (2.3x EPA's 4 ppt MCL — the highest PFOA peak among all UCMR 5 tested Tribal systems nationwide)."
+
+[[reading]]
+standard = "lead"
+value = 4.0
+low = 2.0
+high = 4.0
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31; low = 2022)"
+note = "0.004 mg/L (4.0 ppb) 90th-percentile tap lead in EPA SDWIS (rising from 2.0 ppb in 2019 and 2022); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap, though above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+value = 9.3
+low = 9.3
+high = 9.3
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 peak entry-point sample (through Dec 2024)"
+note = "9.3 ppt PFOA peak in EPA UCMR 5 — 2.3x EPA's 4 ppt MCL (effective 2029) and 4.7x Denmark's 2 ppt cap."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Dec 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Dec 2024."
