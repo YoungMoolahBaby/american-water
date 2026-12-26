@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state maine`
+
+[meta]
+id = "me_central_north_districts"
+case_study = "central_and_northern_maine_small_districts"
+engine = "cortenforge 0.10.0 (models/corridor_engine/me_central_north_districts)"
+title = "Central & Eastern Maine Hubs (Bangor & Waterville/KWD): 7.45 ppb Lead & Small Districts"
+subtitle = "Co-optimizing corrosive soft-water LSLR/OCCT cutting Bangor 7.45 ppb tap lead, Waterville 6.4 ppt PFOA polishing, and small-district consolidation across 49,358 core residents."
+population = 49358
+baseline_capex_m = 235.00
+certified_capex_m = 179.94
+certified_npv_m = 268.08
+savings_label = "Saves $55.1M capex & $150.4M 20-yr NPV vs. piecemeal urban patches while cutting lead 7.5 -> 1.43 ppb & holding 100%+ drought-outage backup ($13.95/mo)"
+assumptions_note = "Anchored to Bangor (27k; 7.45 ppb lead > Dutch 5 ppb), Waterville KWD (22k; 6.4 ppt PFOA), regional Penobscot/Kennebec rate base (~34k households), 386 ME CWS, $6.0B ($4,241/p) backlog, and 58% MMBB/BIL share."
+key_finding = "386 Tiny Maine Water Districts Facing $4,241/p Backlog, 7.45 ppb Lead & 6.4 ppt PFOA locks in $235.0M capex ($418M 20-yr NPV) — while low-capex proxies drop to 104% drought-outage coverage and spike to 4.2 ppb tap lead during excavation. CortenForge certifies 7 MGD regional backup transfer via a 24-in AWWA trunk, 9.4-yr pooled block LSLR (7.5 -> 1.43 ppb), and 100% OCCT/leak remediation for $179.9M capex ($3646/person) — passing 9/9 checks at $13.95/mo and saving $55.1M capex & $150.4M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "386 Tiny Maine Water Districts Facing $4,241/p Backlog, 7.45 ppb Lead & 6.4 ppt PFOA"
+is_certified = false
+population = 49358
+capex_m = 235.00
+capex_per_person = 4761.1
+npv_m = 418.47
+stressed_npv_m = 511.34
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "Bangor 7.45 ppb Lead · Waterville 6.4 ppt PFOA · 46.7% Wells · $418M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves tiny rural Penobscot/Kennebec districts duplicating soft-water corrosion & PFAS fixes alone."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-LSLR Proxy (Caught by Winter Freeze Outage & Excavation Lead Holdouts)"
+is_certified = false
+population = 49358
+capex_m = 145.21
+capex_per_person = 2942.1
+npv_m = 261.86
+stressed_npv_m = 320.07
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "104% outage cov · 4.2 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Leaves Bangor above the Dutch 5.0 ppb lead cap and skips rural district interconnections."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated Central & Eastern Maine Regional Grid (7 MGD Backup + 24-in Trunk + 9.4-yr LSLR)"
+is_certified = true
+population = 49358
+capex_m = 179.94
+capex_per_person = 3645.6
+npv_m = 268.08
+stressed_npv_m = 326.10
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "1.43 ppb lead · 9.4-yr LSLR · 100% OCCT · $13.95/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 7 MGD regional backup, 24-in AWWA trunk, 9.4-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($13.95/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 7.5 ppb Peak)"
+is_holdout = false
+actual = 1.43
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Corrosive soft-water OCCT + full lead/fixture removal pulls Bangor (7.45 ppb) cleanly below 2.0 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 9.40
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Waterville 6.4 ppt PFOA Polishing & Tiny-District Merger Readiness"
+is_holdout = false
+actual = 100.00
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pools certified operators across Penobscot/Kennebec towns and treats Waterville PFOA below 4 ppt."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 5.66
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 10 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (72% ME MMBB Disadvantaged SRF + USDA Rural + BIL)"
+is_holdout = false
+actual = 13.95
+threshold = 15.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "72% ME MMBB Disadvantaged SRF + USDA Rural + BIL hold household bills strictly under $15.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen Sub-Zero Maine Winter Main-Break / Drought Backup Coverage"
+is_holdout = true
+actual = 115.87
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Interconnected regional water districts sustain >=100% winter emergency delivery."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 2.07
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 7.36
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 326.10
+threshold = 418.47
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $418M NPV."
+

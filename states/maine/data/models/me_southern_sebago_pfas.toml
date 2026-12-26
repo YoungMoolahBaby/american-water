@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state maine`
+
+[meta]
+id = "me_southern_sebago_pfas"
+case_study = "southern_maine_sebago_wholesale_and_pfas"
+engine = "cortenforge 0.10.0 (models/corridor_engine/me_southern_sebago_pfas)"
+title = "Southern Maine Sebago Hub (Portland, Biddeford-Saco & Sanford): Biosolids PFAS & Vios"
+subtitle = "Co-optimizing Sebago Lake wholesale interties, pooled GAC+IX for Sanford 7.1 ppt PFOS / 6.8 ppt PFOA, and Biddeford-Saco compliance cure across 191,904 residents."
+population = 191904
+baseline_capex_m = 295.00
+certified_capex_m = 214.74
+certified_npv_m = 468.82
+savings_label = "Saves $80.3M capex & $132.0M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 7.1 -> 1.15 ppt & Biosolids Co-PFAS 6.8 -> 1.36 ppt ($11.20/mo)"
+assumptions_note = "Anchored to Portland Water District (135k; Sebago Lake), Biddeford-Saco (43k; 1 SDWIS vio), Sanford (14k; 7.1 ppt PFOS / 6.8 ppt PFOA / 3.3 ppt PFHxS), Maine 20->4 ppt PFAS cliff, and 52% MMBB/PFAS Fund share."
+key_finding = "Isolated Coastal Maine Districts Facing Biosolids/AFFF PFAS & 20->4 ppt Cliff locks in $295.0M capex ($601M 20-yr NPV) — while low-capex proxies spike to 4.0 ppt PFOS/PFOA and 6.43 ppt Biosolids Co-PFAS under unseen plume surges. CortenForge certifies 11.0-min pooled GAC+IX (7.1 -> 1.15 ppt PFOS/PFOA), 574 mJ/cm2 UV-AOP (6.8 -> 1.36 ppt), a 36-in AWWA blending loop, and 94% compliance remediation for $214.7M capex ($1119/person) — passing 9/9 checks at $11.20/mo and saving $80.3M capex & $132.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Isolated Coastal Maine Districts Facing Biosolids/AFFF PFAS & 20->4 ppt Cliff"
+is_certified = false
+population = 191904
+capex_m = 295.00
+capex_per_person = 1537.2
+npv_m = 600.78
+stressed_npv_m = 736.23
+key_metric_label = "PFOS/PFOA / Biosolids Co-PFAS / Compliance Cure / Bill"
+key_metric_value = "Sanford 7.1 ppt PFOS · Biddeford-Saco SDWIS Vio · $601M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces small York/Cumberland districts to build solo PFAS skids beside Portland's Sebago Lake hub."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% PFOS & Biosolids Co-PFAS Surge Holdouts)"
+is_certified = false
+population = 191904
+capex_m = 143.24
+capex_per_person = 746.4
+npv_m = 350.67
+stressed_npv_m = 431.18
+key_metric_label = "PFOS/PFOA / Biosolids Co-PFAS / Compliance Cure / Bill"
+key_metric_value = "4.0 ppt surge · 6.43 ppt surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Sanford/coastal GAC and skips Biddeford-Saco compliance & Sebago interties."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Southern Maine Sebago & Coastal Hub (11.0-min GAC + 574 mJ AOP + 36-in Loop)"
+is_certified = true
+population = 191904
+capex_m = 214.74
+capex_per_person = 1119.0
+npv_m = 468.82
+stressed_npv_m = 575.28
+key_metric_label = "PFOS/PFOA / Biosolids Co-PFAS / Compliance Cure / Bill"
+key_metric_value = "1.15 ppt PFOS/PFOA · 1.36 ppt · 94% cure · $11.20/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 11.0-min GAC+IX, 574 mJ UV-AOP, 36-in AWWA blending loop & compliance cure; passes 9/9 checks ($11.20/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished PFOS/PFOA (from 7.1 ppt Peak)"
+is_holdout = false
+actual = 1.15
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX + Sebago blending cuts Sanford PFOS/PFOA >3x under EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished Biosolids Co-PFAS (from 6.8 ppt Peak)"
+is_holdout = false
+actual = 1.36
+threshold = 1.60
+op = "<="
+unit = "ppt"
+passed = true
+note = "Secondary polishing controls multi-compound sludge/AFFF PFAS well below federal & Danish bars."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.92
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 12 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "Biddeford-Saco SDWIS Compliance & Sebago Intertie Readiness"
+is_holdout = false
+actual = 94.41
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Eliminates coastal treatment excursions while linking adjacent towns to pristine Sebago supply."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (58% ME MMBB/CDC BIL EC + Maine PFAS Fund)"
+is_holdout = false
+actual = 11.20
+threshold = 13.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "58% ME MMBB/CDC BIL EC + Maine PFAS Fund hold household bills strictly under $13.00/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Biosolids/AFFF Aquifer PFOS Surge (10.7 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Multi-PFAS Precursor Spike (9.5 ppt Raw)"
+is_holdout = true
+actual = 1.91
+threshold = 2.60
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% Biosolids Co-PFAS plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 6.40
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 575.28
+threshold = 600.78
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $601M NPV."
+

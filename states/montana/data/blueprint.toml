@@ -1,0 +1,97 @@
+# Montana Regional Water Blueprint (2026–2036): Priority #32 National L4 Action Plan
+
+[meta]
+title = "Montana Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #32 national triage action plan: retiring Great Falls' 12.0 ppb lead exceedance (above EPA's 2027 10 ppb LCRI bar) alongside 4,037 statewide lead/GRR lines and Kalispell's 6.6 ppt PFOS / 5.0 ppt PFHxS, fortifying Billings & Bozeman against snowpack drought and Yellowstone spill/wildfire risk while cutting arid 448 L/day home use, consolidating 851 fragmented CWS (24 violators / 8 serious violators), and protecting 304,630 private-well Montanans (26.6%)."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 323,200 residents — 28.2% of Montana) and 2025/2026 EPA UCMR 5 / SDWIS / MT DEQ disclosures. Montana's 81.8% surface-water impairment rate, 448 L/day domestic water use, and 24 active health-rule violators across 851 small systems require pairing urban lead/PFAS fixes with regional rural water authorities and metering."
+
+[[pillar]]
+id = "western_hiline_great_falls_lead_and_kalispell_pfas"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Great Falls 12.0 ppb Lead (>2027 LCRI), Kalispell 6.6 ppt PFOS & Missoula Hub"
+title = "Fast-Track 7.5-Yr Pooled LSLR for Great Falls & GAC/IX Hub for Kalispell"
+tagline = "Save $67.1M capex & $175.8M NPV while cutting Great Falls lead 12.0 -> 2.05 ppb & curing Kalispell PFOS ($13.37/mo)"
+sandbox_model = "mt_western_hiline_lead_pfas"
+cities = ["missoula", "great_falls", "kalispell"]
+bodies = ["mt_deq", "mt_dnrc", "mt_psc", "local_utilities"]
+seams = ["mt_great_falls_12ppb_lead_and_4k_lines", "mt_kalispell_pfas_and_afff_plumes"]
+capex_label = "$267.9M certified Western & Hi-Line lead/PFAS hub ($1,748/person)"
+savings_label = "Saves $67.1M capex & $175.8M 20-yr NPV vs. siloed town upgrades; 93% Kalispell PFOS & 24-CWS cure ($13.37/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/mt_western_hiline_lead_pfas, 9/9 checks) proves piecemeal lead fixes in Great Falls, standalone PFAS skids in Kalispell, and isolated Missoula/Hi-Line upgrades lock in $335.0M capex ($552M NPV) — while slow LSLR proxies leave Great Falls above EPA's 2027 10 ppb LCRI action level. Certifying 15 MGD Hi-Line backup via a 30-in trunk, 7.5-yr pooled full-LSLR + OCCT (12.0 -> 2.05 ppb), and 93% Kalispell PFOS/rural compliance cure passes 9/9 checks at $13.37/mo."
+concrete_action = "Great Falls, Kalispell, and Missoula Water deploy MT DEQ BIL LSLR and Emerging Contaminants principal forgiveness to retire Great Falls' lead lines on an accelerated 7.5-year schedule, install pooled GAC/IX on Kalispell wells, and extend North Central Montana Regional Water Authority lines."
+policy_lever = "MT DEQ BIL LSLR & EC Principal Forgiveness + Great Falls Mandatory Full-LSLR Ordinance + Regional Authority Grants."
+source = "https://deq.mt.gov/water/Programs/dw"
+
+[[pillar]]
+id = "yellowstone_gallatin_drought_and_spill_hub"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Billings & Bozeman Snowpack Drought, Yellowstone Spill Risk & 448 L/d Cuts"
+title = "Build 8.5 MGD Dual-Source ASR, 12.0-Min Spill Polishing & Universal AMI Metering"
+tagline = "Save $76.1M capex & $145.5M NPV while cutting home use 448 -> 260 L/d & polishing spill risk ($11.39/mo)"
+sandbox_model = "mt_yellowstone_gallatin_hub"
+cities = ["billings", "bozeman"]
+bodies = ["mt_deq", "mt_dnrc", "local_utilities"]
+seams = ["mt_27pct_private_wells_and_448l_home_use", "mt_816_fragmented_cws_and_24_violators"]
+capex_label = "$188.9M certified Yellowstone & Gallatin resilience hub ($1,111/person)"
+savings_label = "Saves $76.1M capex & $145.5M 20-yr NPV vs. separate reservoirs; 100% metering & spill cure ($11.39/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/mt_yellowstone_gallatin_hub, 9/9 checks) proves Billings and fast-growing Bozeman building isolated storage and solo wildfire/spill intakes lock in $265.0M capex ($469M NPV) — while low-buffer proxies fall short during snowpack droughts and Yellowstone River pipeline/wildfire turbidity events. Certifying 8.5 MGD dual-source/ASR storage via a 24-in trunk, 12.0-min spill/wildfire polishing (12.0 -> 1.97 ppb), and 100% AMI metering/turf conservation (448 -> 260 L/d) passes 9/9 checks at $11.39/mo."
+concrete_action = "Billings Public Works and Bozeman Water pair MT DNRC Renewable Resource Grants and EPA WIFIA loans to build off-stream Yellowstone backup storage, Gallatin Valley conjunctive ASR, and tiered outdoor conservation budgets."
+policy_lever = "MT DNRC Renewable Resource & Treasure State Endowment Grants + Bozeman/Billings Tiered AMI Tariffs."
+source = "https://dnrc.mt.gov/Water-Resources/"
+
+[[pillar]]
+id = "retire_4k_lead_lines_and_close_afff_pfas"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–5 · Retire All 4,037 Lead Lines & Remediate Malmstrom / Airport AFFF PFAS"
+title = "Finish Statewide Lead Removal Before 2032 & Enforce DoD AFFF Cleanup"
+tagline = "Eliminate Montana's small 4,037-line lead inventory & protect Kalispell/Great Falls aquifers from AFFF"
+sandbox_model = "mt_western_hiline_lead_pfas"
+cities = ["great_falls", "kalispell", "billings", "missoula"]
+bodies = ["mt_deq", "mt_dphhs", "local_utilities"]
+seams = ["mt_great_falls_12ppb_lead_and_4k_lines", "mt_kalispell_pfas_and_afff_plumes"]
+capex_label = "4,037 statewide lead/GRR lines + 2 UCMR 5 PFAS CWS (25,125 residents) + DoD/airport AFFF sites"
+savings_label = "Achieves near-total lead elimination across Montana in under 8 years using federal BIL grants"
+what_model_proves = "Montana has only 4,037 lead/GRR service lines statewide — making 100% elimination fully achievable inside one decade — while Great Falls' 12.0 ppb reading and Kalispell's 6.6 ppt PFOS / 5.0 ppt PFHxS prove targeted hot spots cannot wait."
+concrete_action = "MT DEQ prioritizes 100% forgivable BIL LSLR grants for Great Falls and historic mining/rail towns (Butte, Helena, Billings) while enforcing DoD/FAA AFFF remediation at Malmstrom AFB and regional airports."
+policy_lever = "MT DEQ Zero-Fee LSLR Priority List + DoD/FAA AFFF Cost Recovery + State PFAS Monitoring Expansion."
+source = "https://deq.mt.gov/cleanupandrec/Programs/pfas"
+
+[[pillar]]
+id = "consolidate_851_cws_and_24_violators"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Cure 24 Violators / 8 Serious Violators Across 851 Small Montana Systems"
+title = "Expand Regional Rural Water Authorities & Circuit-Rider Hubs Statewide"
+tagline = "End chronic violations in 24 small systems & efficiently deploy Montana's $2.7B 20-year need"
+sandbox_model = "mt_western_hiline_lead_pfas"
+cities = ["great_falls", "billings", "missoula"]
+bodies = ["mt_deq", "mt_dnrc", "mt_psc", "local_utilities"]
+seams = ["mt_816_fragmented_cws_and_24_violators"]
+capex_label = "24 health-rule violators (8 serious violators) across 851 CWS + $2.7B 20-yr DWINSA backlog"
+savings_label = "Replaces fragile trailer-park and tiny town wells with regional authorities (North Central, Dry-Redwater, Dry Prairie)"
+what_model_proves = "Montana operates 851 community water systems for 1.14M residents — leaving 24 active health-rule violators and 8 serious violators lacking certified operators or rate-base scale to fund $2.7B in 20-year upgrades."
+concrete_action = "MT DEQ and DNRC accelerate federal-state regional water pipelines (North Central, Dry Prairie, Dry-Redwater, Musselshell-Judith) and fund Montana Rural Water Systems circuit riders for non-interconnectable mountain towns."
+policy_lever = "Federal-State Regional Water Authority Co-Funding + MT DEQ Consolidation Priority Scoring + Rural Circuit Riders."
+source = "https://dnrc.mt.gov/Water-Resources/grants-and-loans/"
+
+[[pillar]]
+id = "protect_305k_private_wells_and_82pct_impaired_waters"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Protect 304,630 Private Wells (26.6%) & Cut 81.8% Surface Impairments"
+title = "Fund Free Private-Well Arsenic/Nitrate Testing & Headwaters Mining/Ag Remediation"
+tagline = "Protect 304,630 private-well Montanans & curb America's 81.8% surface-water impairment rate"
+sandbox_model = "mt_yellowstone_gallatin_hub"
+cities = ["bozeman", "missoula", "kalispell"]
+bodies = ["mt_dphhs", "mt_deq", "mt_dnrc"]
+seams = ["mt_27pct_private_wells_and_448l_home_use"]
+capex_label = "Free DPHHS/MBMG private-well testing + Gallatin/Flathead septic-to-sewer + abandoned-mine cleanup"
+savings_label = "Closes the SDWA gap for 26.6% of Montana & cuts headwaters arsenic, sediment, and septic nitrate"
+what_model_proves = "304,630 Montanans (26.6%) rely on unregulated private wells near septic subdivisions and legacy mining districts, 81.8% of assessed surface waters are impaired, and 448 L/day domestic water use sits >3.5x Netherlands (123 L/d)."
+concrete_action = "MT DPHHS and Montana Bureau of Mines & Geology (MBMG) provide free rural well testing (arsenic, nitrate, uranium, PFAS), Gallatin/Flathead counties expand septic-to-sewer conversions, and DEQ targets abandoned-mine and riparian TMDL remediation."
+policy_lever = "MT DPHHS/MBMG Private-Well Testing Grants + Subdivision Exempt-Well Reform + Headwaters TMDL Funding."
+source = "https://dphhs.mt.gov/publichealth/"

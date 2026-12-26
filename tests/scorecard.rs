@@ -1282,8 +1282,8 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert_eq!(dir_row_count, 52, "expected all 52 core U.S. jurisdictions in site/index.html");
     assert!(dir_html.contains("American Water"));
     assert!(dir_html.contains("50 States, DC, PR &amp; Tribal"));
-    assert!(dir_html.contains("27 L4 blueprints"));
-    assert!(dir_html.contains("25 L3.5 regional hubs"));
+    assert!(dir_html.contains("33 L4 blueprints"));
+    assert!(dir_html.contains("19 L3.5 regional hubs"));
     assert!(
         dir_html.contains("national-l4-rollup"),
         "expected National L4 Blueprint Rollup section in site/index.html"
@@ -1323,8 +1323,8 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(mn_html.contains("vision-banner"), "Minnesota L4 page should display the national vision banner");
     assert!(mn_html.contains("data-wasm-src=\"../explorer.wasm\""), "Minnesota L4 sandbox must point to root ../explorer.wasm");
     assert!(mn_html.contains("rank-pill-link"), "Minnesota header should display national priority rank pill");
-    assert!(mn_html.contains("L4 · Blueprint Apex (27)"));
-    assert!(mn_html.contains("L3 · Metro Tap States (25, A–Z)"));
+    assert!(mn_html.contains("L4 · Blueprint Apex (33)"));
+    assert!(mn_html.contains("L3 · Metro Tap States (19, A–Z)"));
     assert!(mn_html.contains("Tribal Nations · Federal Overlay (1)"));
     assert!(ne_html.contains("rank-pill-link"), "Child state pages should display national priority rank pill");
     assert!(!trb_html.contains("rank-pill-link"), "Tribal overlay should not receive a distorted 52-state rank pill");
@@ -2267,7 +2267,7 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     assert!(ny_html.contains("data-view=\"blueprint\""), "NY site missing L4 Blueprint view");
     assert!(!ny_html.contains("McCarrons Triad Fit"), "NY site leaked Minnesota McCarrons KPI");
 
-    // Verify Priority #17–#26 (ID, IA, VA, SC, DC, WA, DE, OR, MA, CA) graduated to L4 via `models/corridor_engine`
+    // Verify Priority #17–#32 (ID, IA, VA, SC, DC, WA, DE, OR, MA, CA, AL, MO, ME, NC, GA, MT) graduated to L4 via `models/corridor_engine`
     for (st_id, expected_models) in [
         ("idaho", vec!["id_treasure_valley_conjunctive", "id_snake_plain_nitrate_arsenic"]),
         ("iowa", vec!["ia_ciww_des_moines_nitrate", "ia_alluvial_pfas_and_lslr"]),
@@ -2279,6 +2279,12 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         ("oregon", vec!["or_portland_willamette_dual", "or_willamette_deschutes_resilience"]),
         ("massachusetts", vec!["ma_mwra_metro_pfas_and_lead", "ma_merrimack_gateway_hubs"]),
         ("california", vec!["ca_socal_pure_water_reuse", "ca_central_valley_bay_pfas"]),
+        ("alabama", vec!["al_tennessee_valley_pfas", "al_central_gulf_consolidation"]),
+        ("missouri", vec!["mo_st_louis_regional_lslr", "mo_kc_ozarks_karst_hub"]),
+        ("maine", vec!["me_southern_sebago_pfas", "me_central_north_districts"]),
+        ("north_carolina", vec!["nc_cape_fear_haw_pfas", "nc_piedmont_viable_utility"]),
+        ("georgia", vec!["ga_metro_atlanta_lanier_grid", "ga_coastal_fall_line_pfas"]),
+        ("montana", vec!["mt_yellowstone_gallatin_hub", "mt_western_hiline_lead_pfas"]),
     ] {
         let pack = ws.children.iter().find(|c| c.profile.id == st_id).unwrap();
         assert_eq!(

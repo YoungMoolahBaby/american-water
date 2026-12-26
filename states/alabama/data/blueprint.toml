@@ -1,0 +1,97 @@
+# Alabama Regional Water Blueprint (2026–2036): Priority #27 National L4 Action Plan
+
+[meta]
+title = "Alabama Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #27 national triage action plan: eliminating industrial Tennessee & Coosa River PFAS across 81 exceeding Alabama utilities (1.97M residents, led by Florence 17.0 ppt PFOS & Huntsville 9.0 ppt PFOS), curing Mobile's 81.0 ppb TTHM SDWIS violation alongside Central Alabama Water leak/governance reform, retiring 67,963 lead/GRR service lines, and protecting 539,394 private-well and Black Belt residents."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 1,596,195 residents — 30.7% of Alabama) and 2025/2026 EPA UCMR 5 / SDWIS / ADEM disclosures. Alabama's 81 PFAS-exceeding utilities (32.3% of tested residents) reflect industrial fluoropolymer legacy along the Tennessee and Coosa Rivers, requiring pooled GAC+IX media contracts alongside Birmingham/Mobile/Montgomery regional capital discipline."
+
+[[pillar]]
+id = "tennessee_valley_pfas_gac_ix_backbone"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Florence 17.0 ppt PFOS, Huntsville 9.0 ppt PFOS & Tennessee Valley PFAS"
+title = "Build 16.3-Min Pooled GAC+IX & UV-AOP Hubs Along the Tennessee River Corridor"
+tagline = "Save $100.4M capex & $155.3M NPV while cutting PFOS 17.0 -> 1.15 ppt & PFOA 9.7 -> 1.53 ppt ($10.54/mo)"
+sandbox_model = "al_tennessee_valley_pfas"
+cities = ["huntsville", "florence"]
+bodies = ["al_adem", "al_adph", "local_utilities"]
+seams = ["al_pfas_tennessee_coosa_corridors"]
+capex_label = "$354.6M certified Tennessee Valley PFAS hub ($914/person)"
+savings_label = "Saves $100.4M capex & $155.3M 20-yr NPV vs. solo river skids; 94% industrial plume cure ($10.54/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/al_tennessee_valley_pfas, 9/9 checks) proves isolated municipal skids along the Tennessee River lock in $455.0M capex ($795M NPV) — while thin-bed proxies spike to 5.5 ppt PFOS/PFOA and 9.18 ppt co-PFAS during industrial surge. Certifying 16.3-min pooled GAC+IX (17.0 -> 1.15 ppt), 659 mJ/cm2 UV-AOP polishing (9.7 -> 1.53 ppt), a 42-in interconnect loop, and 94% corridor cure passes 9/9 checks at $10.54/mo."
+concrete_action = "Huntsville Utilities, Florence Water, Decatur, and Shoals-area systems pool GAC+IX procurement and reactivation contracts under ADEM BIL Emerging Contaminants grants while crediting 3M/Daikin/DuPont industrial settlements directly to customer bills."
+policy_lever = "ADEM BIL Emerging Contaminants Grants + Industrial NPDES PFAS Pretreatment + Settlement Rate-Base Credits."
+source = "https://adem.alabama.gov/programs/water/pfas.cnt"
+
+[[pillar]]
+id = "central_gulf_consolidation_and_mobile_tthm"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Mobile 81.0 ppb TTHM Violation, Birmingham Leaks & Hurricane Resilience"
+title = "Upgrade Mobile DBP Treatment, Cut Birmingham Losses & Add 60-Hr Gulf Storage"
+tagline = "Save $253.3M capex & $543.9M NPV while cutting Mobile TTHM 81.0 -> 23.71 ppb ($5.29/mo)"
+sandbox_model = "al_central_gulf_consolidation"
+cities = ["birmingham", "mobile", "montgomery"]
+bodies = ["al_adem", "al_owr", "al_psc", "local_utilities"]
+seams = ["al_birmingham_governance_and_leaks", "al_68k_lead_lines_and_16b_backlog"]
+capex_label = "$726.8M certified Central & Gulf resilience backbone ($601/person)"
+savings_label = "Saves $253.3M capex & $543.9M 20-yr NPV vs. fragmented repairs; cures Mobile TTHM & hurricane outages ($5.29/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/al_central_gulf_consolidation, 9/9 checks) proves piecemeal pipe patching in Birmingham, standalone DBP fixes in Mobile, and siloed Montgomery upgrades lock in $980.0M capex ($1,442M NPV) — while low-margin proxies spike to 54.73 ppb TTHM and drop to 6 hrs hurricane storage. Certifying 8.5-min enhanced coagulation/GAC (81.0 -> 23.71 ppb), 60-hr storm storage, a 54-in trunk, and 93% leak/remediation cure passes 9/9 checks at $5.29/mo."
+concrete_action = "Central Alabama Water (Birmingham), MAWSS (Mobile), and Montgomery Water Works deploy AWWA M36 audited DMA leak programs, enhanced coagulation/GAC DBP retrofits, and hardened Gulf backup generation backed by ADEM DWSRF loans."
+policy_lever = "Mandatory AWWA M36 Annual Water Loss Audits + ADEM DWSRF Regionalization Bonus + Central Alabama Water Governance Metrics."
+source = "https://adem.alabama.gov/programs/water/srf.cnt"
+
+[[pillar]]
+id = "close_81_pfas_utilities_statewide"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–5 · Protect 1.97M Alabamians Across 81 PFAS-Exceeding Utilities by 2029"
+title = "Extend Pooled GAC/IX & Coosa Basin Enforcement to All 81 PFAS-Exceeding Utilities"
+tagline = "Close Alabama's 32.3% tested PFAS exceedance rate ahead of EPA's 2029 deadline"
+sandbox_model = "al_tennessee_valley_pfas"
+cities = ["florence", "huntsville", "birmingham"]
+bodies = ["al_adem", "al_adph", "local_utilities"]
+seams = ["al_pfas_tennessee_coosa_corridors"]
+capex_label = "79 additional UCMR 5 PFAS utilities across Tennessee, Coosa & Warrior basins"
+savings_label = "Cures 1,970,193 residents above EPA 4.0 ppt MCLs while shifting cleanup cost to industrial dischargers"
+what_model_proves = "81 of 307 tested Alabama utilities serve 1,970,193 residents above EPA's 2024 4.0 ppt PFAS MCLs — driven by fluoropolymer manufacturing along the Tennessee River and carpet/textile discharges entering the Coosa River."
+concrete_action = "ADEM enforces binding industrial NPDES PFAS discharge limits, pools Coosa/Tennessee Valley media bids for small towns (Gadsden, Centre, West Morgan-East Lawrence), and requires transparent utility pass-through of settlement proceeds."
+policy_lever = "ADEM Industrial NPDES PFAS Limits + Coosa/Tennessee Regional Media Purchasing Pool + BIL EC Principal Forgiveness."
+source = "https://adem.alabama.gov/programs/water/pfas.cnt"
+
+[[pillar]]
+id = "retire_68k_lead_lines_and_16b_backlog"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Retire 67,963 Lead/GRR Lines & Bridge Alabama's $16.2B Backlog"
+title = "Deploy 100% Free Full-LSLR & Consolidate 6 Serious-Violator Rural Systems"
+tagline = "Eliminate private-side lead barriers in Birmingham, Florence & Mobile and cure all 10 SDWIS violators"
+sandbox_model = "al_central_gulf_consolidation"
+cities = ["birmingham", "florence", "mobile", "montgomery"]
+bodies = ["al_adem", "local_utilities"]
+seams = ["al_68k_lead_lines_and_16b_backlog", "al_birmingham_governance_and_leaks"]
+capex_label = "67,963 lead/GRR service lines + 10 violating / 6 serious-violator CWS across 502 systems"
+savings_label = "Locks in 100% full public-plus-private LSLR using federal BIL grants and eliminates recurring rural boil-waters"
+what_model_proves = "Alabama carries 67,963 lead/GRR service lines and a $16.2B 20-year drinking-water backlog across 502 community systems (including 10 health-rule violators and 6 serious violators), while Florence already tests at 3.4 ppb lead."
+concrete_action = "ADEM directs BIL LSLR principal forgiveness to zero-cost public-plus-private replacements in older Birmingham, Florence, Mobile, and Montgomery neighborhoods while pairing rural serious violators with adjacent regional authorities."
+policy_lever = "ADEM 100% Full-LSLR Ordinance Support + BIL LSLR Principal Forgiveness + Regional Consolidation Receivership."
+source = "https://www.epa.gov/dwsrf/allotments-drinking-water-state-revolving-fund"
+
+[[pillar]]
+id = "protect_539k_private_wells_and_black_belt"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Black Belt Sanitation/Well Access, 539k Private Wells & 281 L/d Home Use"
+title = "Fund Black Belt Water/Wastewater Connections, Free Well Testing & AMI Metering"
+tagline = "Close the SDWA gap for 539,394 private-well Alabamians & cut 281 L/d home use toward global peers"
+sandbox_model = "al_central_gulf_consolidation"
+cities = ["montgomery", "mobile", "birmingham"]
+bodies = ["al_adph", "al_adem", "al_owr"]
+seams = ["al_539k_private_wells_and_black_belt"]
+capex_label = "Free ADPH rural well testing + Black Belt community water/sewer extensions + OWR basin planning"
+savings_label = "Protects 539,394 private-well residents from bacterial/PFAS contamination & cuts 43.5% surface impairments"
+what_model_proves = "539,394 Alabamians rely on untested private wells outside federal SDWA protection, Black Belt clay soils compound failing septic/well sanitation gaps, and 43.5% of assessed Alabama surface waters remain impaired alongside 281 L/day home use."
+concrete_action = "ADPH and ADEM deploy USDA Rural Utilities Service, EPA EJ/Black Belt decentralized wastewater grants, free private-well PFAS/bacteria testing vouchers, and Alabama Office of Water Resources (OWR) drought/AMI metering standards."
+policy_lever = "Alabama Black Belt Water & Wastewater Initiative + ADPH Free Well Testing + OWR Statewide Water Management Plan."
+source = "https://www.alabamapublichealth.gov/"

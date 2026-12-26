@@ -16,7 +16,8 @@
           <a class="dir-link" href="../index.html"><span class="pyr-tri" aria-hidden="true">&#9650;</span> American Water · 50 States, DC, PR &amp; Tribal</a>
           <label class="sr-only" for="state-jump">Jump to state, territory, or Tribal Nations</label>
           <select id="state-jump" class="state-select" aria-label="Switch state, territory, or Tribal Nations">
-            <optgroup label="L4 · Blueprint Apex (27)">
+            <optgroup label="L4 · Blueprint Apex (33)">
+              <option value="../alabama/index.html">AL · Alabama [L4]</option>
               <option value="../alaska/index.html">AK · Alaska [L4]</option>
               <option value="../california/index.html">CA · California [L4]</option>
               <option value="../colorado/index.html">CO · Colorado [L4]</option>
@@ -24,16 +25,21 @@
               <option value="../delaware/index.html">DE · Delaware [L4]</option>
               <option value="../district_of_columbia/index.html">DC · District of Columbia [L4]</option>
               <option value="../florida/index.html">FL · Florida [L4]</option>
+              <option value="../georgia/index.html">GA · Georgia [L4]</option>
               <option value="../idaho/index.html">ID · Idaho [L4]</option>
               <option value="../indiana/index.html">IN · Indiana [L4]</option>
               <option value="../iowa/index.html">IA · Iowa [L4]</option>
               <option value="../louisiana/index.html">LA · Louisiana [L4]</option>
+              <option value="../maine/index.html">ME · Maine [L4]</option>
               <option value="../massachusetts/index.html">MA · Massachusetts [L4]</option>
               <option value="../minnesota/index.html">MN · Minnesota [L4]</option>
+              <option value="../missouri/index.html">MO · Missouri [L4]</option>
+              <option value="index.html" selected>MT · Montana [L4]</option>
               <option value="../new_hampshire/index.html">NH · New Hampshire [L4]</option>
               <option value="../new_jersey/index.html">NJ · New Jersey [L4]</option>
               <option value="../new_mexico/index.html">NM · New Mexico [L4]</option>
               <option value="../new_york/index.html">NY · New York [L4]</option>
+              <option value="../north_carolina/index.html">NC · North Carolina [L4]</option>
               <option value="../ohio/index.html">OH · Ohio [L4]</option>
               <option value="../oregon/index.html">OR · Oregon [L4]</option>
               <option value="../pennsylvania/index.html">PA · Pennsylvania [L4]</option>
@@ -45,24 +51,18 @@
               <option value="../wisconsin/index.html">WI · Wisconsin [L4]</option>
               <option value="../wyoming/index.html">WY · Wyoming [L4]</option>
             </optgroup>
-            <optgroup label="L3 · Metro Tap States (25, A–Z)">
-              <option value="../alabama/index.html">AL · Alabama [L3]</option>
+            <optgroup label="L3 · Metro Tap States (19, A–Z)">
               <option value="../arizona/index.html">AZ · Arizona [L3]</option>
               <option value="../arkansas/index.html">AR · Arkansas [L3]</option>
-              <option value="../georgia/index.html">GA · Georgia [L3]</option>
               <option value="../hawaii/index.html">HI · Hawaii [L3]</option>
               <option value="../illinois/index.html">IL · Illinois [L3]</option>
               <option value="../kansas/index.html">KS · Kansas [L3]</option>
               <option value="../kentucky/index.html">KY · Kentucky [L3]</option>
-              <option value="../maine/index.html">ME · Maine [L3]</option>
               <option value="../maryland/index.html">MD · Maryland [L3]</option>
               <option value="../michigan/index.html">MI · Michigan [L3]</option>
               <option value="../mississippi/index.html">MS · Mississippi [L3]</option>
-              <option value="../missouri/index.html">MO · Missouri [L3]</option>
-              <option value="index.html" selected>MT · Montana [L3]</option>
               <option value="../nebraska/index.html">NE · Nebraska [L3]</option>
               <option value="../nevada/index.html">NV · Nevada [L3]</option>
-              <option value="../north_carolina/index.html">NC · North Carolina [L3]</option>
               <option value="../north_dakota/index.html">ND · North Dakota [L3]</option>
               <option value="../oklahoma/index.html">OK · Oklahoma [L3]</option>
               <option value="../puerto_rico/index.html">PR · Puerto Rico [L3]</option>
@@ -77,14 +77,14 @@
             </optgroup>
           </select>
         </div>
-        <div class="pyramid-steps" title="Pyramid depth: L3 · Metro Tap Checks" aria-label="State pyramid depth: L3 · Metro Tap Checks">
-          <span class="pstep done"><span class="mono">L1</span> Baseline</span>          <span class="pstep done"><span class="mono">L2</span> State Rules</span>          <span class="pstep current"><span class="mono">L3</span> City Taps</span>          <span class="pstep upcoming"><span class="mono">L4</span> Blueprint</span>
+        <div class="pyramid-steps" title="Pyramid depth: L4 · Blueprint &amp; Live WASM" aria-label="State pyramid depth: L4 · Blueprint &amp; Live WASM">
+          <span class="pstep done"><span class="mono">L1</span> Baseline</span>          <span class="pstep done"><span class="mono">L2</span> State Rules</span>          <span class="pstep done"><span class="mono">L3</span> City Taps</span>          <span class="pstep current"><span class="mono">L4</span> Blueprint</span>
         </div>
       </div>
     </div>
     <div class="container header-inner">
       <div>
-        <div class="brand">Montana Water <span class="tier-badge tier-3 mono">L3</span></div>
+        <div class="brand">Montana Water <span class="tier-badge tier-4 mono">L4</span></div>
         <div class="tagline">Billings, Missoula, Great Falls, Bozeman &amp; Kalispell &amp; Statewide Scorecard — Measuring the Gap to Global Best-in-Class</div>
       </div>
       <div class="meta-pills mono">
@@ -102,11 +102,19 @@
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">5 cities</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">10</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">4 seams</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="blueprint">Blueprint <span class="tab-count mono">10-yr</span></button>
       </div>
     </nav>
   </header>
 
   <main class="container main-content">
+    <div class="vision-banner">
+      <div class="vision-copy">
+        <span class="pill pill-pass mono">L4 Engineering Blueprint</span>
+        <strong>Montana</strong> is a Goodhart-gated L4 blueprint inside <strong>American Water</strong> — an open, zero-drift drinking-water scorecard spanning <strong>all 50 U.S. states, D.C., Puerto Rico &amp; Tribal Nations</strong> and <strong>277 utilities</strong>.
+      </div>
+      <a class="vision-cta" href="../index.html">Explore U.S. Map (50 States, DC, PR &amp; Tribal) &amp; 277-Utility Explorer &rarr;</a>
+    </div>
 <section id="view-scorecard" class="view-panel" data-view="scorecard">
 <div class="kpi-grid">
   <article class="kpi-card">
@@ -454,6 +462,90 @@
 <div class="seam-row seam-lever"><strong>CortenForge engineering question:</strong> Candidate L4 CortenForge model: benchmark Missoula/Great Falls DMA leak-reduction capex vs. rural Montana regional pipeline per-mile cold-climate burial economics under -35F freeze-depth holdouts.</div>
 <div class="seam-foot"><div class="tag-list"><span class="muted small">Cities:</span><a class="jump-chip" href="#tap/missoula" data-jump-city="missoula">Missoula</a><a class="jump-chip" href="#tap/great_falls" data-jump-city="great_falls">Great Falls</a><a class="jump-chip" href="#tap/kalispell" data-jump-city="kalispell">Kalispell</a></div><a class="src-link" href="https://www.bozeman.net/" target="_blank" rel="noopener noreferrer">bozeman.net &#8599;</a></div></article>
 </div>
+<div class="card" id="model-mt_western_hiline_lead_pfas" data-state-model="mt_western_hiline_lead_pfas">
+<div class="card-head"><div><h3 class="card-title">CortenForge L4 Model: Western Valleys &amp; Hi-Line Hubs (Missoula, Great Falls &amp; Kalispell): 12 ppb Lead &amp; PFAS</h3><p class="card-desc">Co-optimizing full LSLR cutting Great Falls 12.0 ppb tap lead (&gt;2027 EPA 10 ppb bar), Kalispell 6.6 ppt PFOS polishing, and Hi-Line rural pipelines across 153,200 residents.</p></div><span class="pill pill-pass mono">Goodhart Gate 9/9 (4 holdouts)</span></div>
+<div class="callout-bar" style="margin-bottom:0.85rem"><div><strong>Key Finding:</strong> Great Falls 12 ppb Lead Exposure, Kalispell AFFF &amp; Isolated Hi-Line Rural Wells locks in $335.0M capex ($552M 20-yr NPV) — while low-capex proxies drop to 77% drought-outage coverage and spike to 6.7 ppb tap lead during excavation. CortenForge certifies 15 MGD regional backup transfer via a 30-in AWWA trunk, 7.5-yr pooled block LSLR (12.0 -&gt; 2.05 ppb), and 93% OCCT/leak remediation for $267.9M capex ($1748/person) — passing 9/9 checks at $13.37/mo and saving $67.1M capex &amp; $175.8M 20-yr NPV.</div><span class="pill pill-pass mono">Saves $67.1M capex &amp; $175.8M 20-yr NPV vs. piecemeal urban patches while cutting lead 12.0 -&gt; 2.05 ppb &amp; holding 100%+ drought-outage backup ($13.37/mo)</span></div>
+<p class="small muted" style="margin:0 0 0.75rem"><strong>Engine:</strong> <code>cortenforge 0.10.0 (models/corridor_engine/mt_western_hiline_lead_pfas)</code> · <strong>Anchors vs. assumptions:</strong> Anchored to Missoula (68k), Great Falls (60k; 12.0 ppb tap lead &gt; EPA 2027 10 ppb LCRI bar), Kalispell (25k; 6.6 ppt PFOS / 5.0 ppt PFHxS), 24 failing MT CWS / 8 SVs, 4,037 lead lines, and 56% DEQ/USBR share.</p>
+<figure class="svg-chart-wrap"><figcaption class="small muted" style="margin-bottom:0.35rem"><strong>Chart:</strong> Capex (solid bar) and 20-year NPV (lighter bar) across scenarios for Western Valleys &amp; Hi-Line Hubs (Missoula, Great Falls &amp; Kalispell): 12 ppb Lead &amp; PFAS. Green = Goodhart Gate PASS; red = FAIL (naive proxy or uncertified path).</figcaption><svg viewBox="0 0 740 196" class="data-svg" role="img" aria-label="Western Valleys &amp; Hi-Line Hubs (Missoula, Great Falls &amp; Kalispell): 12 ppb Lead &amp; PFAS">
+<rect x="0" y="0" width="740" height="196" fill="#faf9f7" rx="6"/><text x="16" y="22" font-size="11" font-weight="700" fill="#14191f">Scenario Comparison: Capex vs. 20-yr NPV ($M)</text><rect x="480" y="12" width="10" height="10" fill="#0d6832" rx="2"/><text x="494" y="21" font-size="9.5" fill="#14191f">PASS Capex</text><rect x="562" y="12" width="10" height="10" fill="#dc2626" rx="2"/><text x="576" y="21" font-size="9.5" fill="#14191f">FAIL Capex</text><rect x="642" y="12" width="10" height="10" fill="#94a3b8" opacity="0.55" rx="2"/><text x="656" y="21" font-size="9.5" fill="#14191f">20-yr NPV</text><text x="206" y="51.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">Great Falls 12 ppb Lead Exposur</text>
+<text x="206" y="64.0" text-anchor="end" font-size="8.8" fill="#dc2626" font-family="ui-monospace,monospace">FAIL 3/9</text>
+<rect x="215.0" y="40.0" width="175.1" height="13" fill="#dc2626" rx="2"/>
+<rect x="215.0" y="56.0" width="288.7" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="50.0" font-size="9.5" font-weight="700" fill="#dc2626" font-family="ui-monospace,monospace">$335.0M cap</text>
+<text x="630" y="64.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$552.5M NPV</text>
+<text x="206" y="97.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">Naive Slow-LSLR Proxy (Caught b</text>
+<text x="206" y="110.0" text-anchor="end" font-size="8.8" fill="#dc2626" font-family="ui-monospace,monospace">FAIL 4/9</text>
+<rect x="215.0" y="86.0" width="105.9" height="13" fill="#dc2626" rx="2"/>
+<rect x="215.0" y="102.0" width="172.1" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="96.0" font-size="9.5" font-weight="700" fill="#dc2626" font-family="ui-monospace,monospace">$202.6M cap</text>
+<text x="630" y="110.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$329.3M NPV</text>
+<text x="206" y="143.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">Goodhart-Gated Western Valleys </text>
+<text x="206" y="156.0" text-anchor="end" font-size="8.8" fill="#0d6832" font-family="ui-monospace,monospace">PASS 9/9</text>
+<rect x="215.0" y="132.0" width="140.0" height="13" fill="#0d6832" rx="2"/>
+<rect x="215.0" y="148.0" width="196.9" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="142.0" font-size="9.5" font-weight="700" fill="#0d6832" font-family="ui-monospace,monospace">$267.9M cap</text>
+<text x="630" y="156.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$376.7M NPV</text>
+</svg></figure>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Scenario</th><th class="num">Capex (2026$)</th><th class="num">$/Person</th><th class="num">20-yr NPV</th><th class="num">Stressed NPV</th><th>Key Physics</th><th>Goodhart Gate</th></tr></thead><tbody>
+<tr><td><strong>Great Falls 12 ppb Lead Exposure, Kalispell AFFF &amp; Isolated Hi-Line Rural Wells</strong><div class="small muted">Leaves Great Falls above EPA&#39;s 2027 10 ppb LCRI bar while 851 tiny MT systems face rural compliance failures.</div></td><td class="num mono"><strong>$335.0M</strong></td><td class="num mono">$2,187</td><td class="num mono">$552.5M</td><td class="num mono">$673.8M</td><td class="small mono">Great Falls 12.0 ppb Lead · Kalispell 6.6 ppt PFOS · 24 MT Vios · $552M NPV</td><td><span class="pill pill-fail mono">FAIL 3/9</span></td></tr>
+<tr><td><strong>Naive Slow-LSLR Proxy (Caught by Sub-Zero Drought &amp; Excavation Lead Holdouts)</strong><div class="small muted">Leaves Great Falls above 5 ppb Dutch / 10 ppb EPA bars and skips Hi-Line regional connections.</div></td><td class="num mono"><strong>$202.6M</strong></td><td class="num mono">$1,323</td><td class="num mono">$329.3M</td><td class="num mono">$401.4M</td><td class="small mono">77% outage cov · 6.7 ppb lead shock · 17.5-yr LSLR (fails)</td><td><span class="pill pill-fail mono">FAIL 4/9</span></td></tr>
+<tr><td><strong>Goodhart-Gated Western Valleys &amp; Hi-Line Regional Grid (15 MGD Backup + 30-in Trunk + 7.5-yr LSLR)</strong><div class="small muted">Pairs 15 MGD regional backup, 30-in AWWA trunk, 7.5-yr block LSLR &amp; OCCT/leak cure; passes 9/9 checks ($13.37/mo).</div></td><td class="num mono"><strong>$267.9M</strong></td><td class="num mono">$1,748</td><td class="num mono">$376.7M</td><td class="num mono">$457.5M</td><td class="small mono">2.05 ppb lead · 7.5-yr LSLR · 93% OCCT · $13.37/mo</td><td><span class="pill pill-pass mono">PASS 9/9</span></td></tr>
+</tbody></table></div>
+<details class="ref-details" style="margin-top:0.85rem;border-top:1px solid var(--border);padding-top:0.65rem"><summary class="ref-summary">Inspect all 9 Goodhart Gate checks (5 code + 4 unseen holdout shocks)</summary>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Type</th><th>Check</th><th class="num">Actual</th><th class="num">Requirement</th><th>Result</th><th>Margin &amp; Rationale</th></tr></thead><tbody>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Post-LSLR Metro Tap Lead (from 12.0 ppb Peak)</strong></td><td class="num mono">2.05 ppb</td><td class="num mono">&lt;= 2.30 ppb</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Accelerated full curb-to-tap LSLR drops Great Falls (12.0 ppb) &gt;5x to cleanly below Dutch 5.0 ppb.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)</strong></td><td class="num mono">7.50 yr</td><td class="num mono">&lt;= 10.00 yr</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Retires buried customer &amp; public lead service lines ahead of EPA&#39;s binding 2037 deadline.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Kalispell 6.6 ppt PFOS Polishing &amp; 24 Failing Rural MT CWS Cure</strong></td><td class="num mono">92.75 %</td><td class="num mono">&gt;= 92.00 %</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Pairs Kalispell GAC/AFFF polishing with circuit-rider &amp; Hi-Line rural pipeline compliance cures.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>AWWA Regional Redundancy Trunk Peak Velocity</strong></td><td class="num mono">5.34 ft/s</td><td class="num mono">&lt;= 6.00 ft/s</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Commercial AWWA C151 velocity ceiling across 14 miles of regional transmission.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Net Monthly Household Bill Delta (70% USBR Hi-Line Federal + MT DEQ BIL LSLR/EC)</strong></td><td class="num mono">13.37 $/mo</td><td class="num mono">&lt;= 13.50 $/mo</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">70% USBR Hi-Line Federal + MT DEQ BIL LSLR/EC hold household bills strictly under $13.50/mo.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen -28% Missouri/Flathead Low-Flow &amp; Sub-Zero Freeze Outage Coverage</strong></td><td class="num mono">105.23 %</td><td class="num mono">&gt;= 100.00 %</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Regional rural water authorities (North Central/Dry Prairie) sustain &gt;=100% Hi-Line delivery.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +45% Street-Excavation Lead Disturbance Ceiling</strong></td><td class="num mono">2.97 ppb</td><td class="num mono">&lt;= 4.50 ppb</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity</strong></td><td class="num mono">6.94 ft/s</td><td class="num mono">&lt;= 7.50 ft/s</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +20% Capex / +25% O&amp;M vs. Siloed Urban Patches</strong></td><td class="num mono">457.46 $M</td><td class="num mono">&lt;= 552.45 $M</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Even under +20% inflation, pooled LSLR &amp; Great Lakes/Croton backup beat siloed $552M NPV.</td></tr>
+</tbody></table></div></details>
+</div>
+<div class="card" id="model-mt_yellowstone_gallatin_hub" data-state-model="mt_yellowstone_gallatin_hub">
+<div class="card-head"><div><h3 class="card-title">CortenForge L4 Model: Yellowstone &amp; Gallatin Growth Hubs (Billings &amp; Bozeman): Spill Backup &amp; 448 L/d Cuts</h3><p class="card-desc">Co-optimizing dual-intake Yellowstone spill/wildfire backup, Bozeman drought storage, and tiered metering cutting Montana&#39;s 448 L/d (4.6x Denmark) use across 170,000 residents.</p></div><span class="pill pill-pass mono">Goodhart Gate 9/9 (4 holdouts)</span></div>
+<div class="callout-bar" style="margin-bottom:0.85rem"><div><strong>Key Finding:</strong> Single-Intake Billings/Bozeman Plants Vulnerable to Oil Spills, Wildfire &amp; Drought locks in $265.0M capex ($469M 20-yr NPV) — while low-reuse proxies fall to 68% drought coverage and spike to 7.63 ppb River Spill/Turbidity Eq under surge. CortenForge certifies 8.5 MGD conjunctive reuse/ASR via a 24-in AWWA trunk, 12.0-min polishing (12.0 -&gt; 1.97 ppb), and 100% metering/xeriscape (448 -&gt; 260 L/d) for $188.9M capex ($1111/person) — passing 9/9 checks at $11.39/mo and saving $76.1M capex &amp; $145.5M 20-yr NPV.</div><span class="pill pill-pass mono">Saves $76.1M capex &amp; $145.5M 20-yr NPV vs. siloed wellfields while cutting River Spill/Turbidity Eq 12.0 -&gt; 1.97 ppb &amp; home use 448 -&gt; 260 L/d ($11.39/mo)</span></div>
+<p class="small muted" style="margin:0 0 0.75rem"><strong>Engine:</strong> <code>cortenforge 0.10.0 (models/corridor_engine/mt_yellowstone_gallatin_hub)</code> · <strong>Anchors vs. assumptions:</strong> Anchored to Billings (114k; Yellowstone River dual-plant resilience), Bozeman (56k; Gallatin snowpack growth), USGS 448 L/d home use, and 48% MT DNRC/DEQ/USBR share.</p>
+<figure class="svg-chart-wrap"><figcaption class="small muted" style="margin-bottom:0.35rem"><strong>Chart:</strong> Capex (solid bar) and 20-year NPV (lighter bar) across scenarios for Yellowstone &amp; Gallatin Growth Hubs (Billings &amp; Bozeman): Spill Backup &amp; 448 L/d Cuts. Green = Goodhart Gate PASS; red = FAIL (naive proxy or uncertified path).</figcaption><svg viewBox="0 0 740 196" class="data-svg" role="img" aria-label="Yellowstone &amp; Gallatin Growth Hubs (Billings &amp; Bozeman): Spill Backup &amp; 448 L/d Cuts">
+<rect x="0" y="0" width="740" height="196" fill="#faf9f7" rx="6"/><text x="16" y="22" font-size="11" font-weight="700" fill="#14191f">Scenario Comparison: Capex vs. 20-yr NPV ($M)</text><rect x="480" y="12" width="10" height="10" fill="#0d6832" rx="2"/><text x="494" y="21" font-size="9.5" fill="#14191f">PASS Capex</text><rect x="562" y="12" width="10" height="10" fill="#dc2626" rx="2"/><text x="576" y="21" font-size="9.5" fill="#14191f">FAIL Capex</text><rect x="642" y="12" width="10" height="10" fill="#94a3b8" opacity="0.55" rx="2"/><text x="656" y="21" font-size="9.5" fill="#14191f">20-yr NPV</text><text x="206" y="51.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">Single-Intake Billings/Bozeman </text>
+<text x="206" y="64.0" text-anchor="end" font-size="8.8" fill="#dc2626" font-family="ui-monospace,monospace">FAIL 3/9</text>
+<rect x="215.0" y="40.0" width="162.9" height="13" fill="#dc2626" rx="2"/>
+<rect x="215.0" y="56.0" width="288.3" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="50.0" font-size="9.5" font-weight="700" fill="#dc2626" font-family="ui-monospace,monospace">$265.0M cap</text>
+<text x="630" y="64.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$468.9M NPV</text>
+<text x="206" y="97.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">Naive Low-Storage Proxy (Caught</text>
+<text x="206" y="110.0" text-anchor="end" font-size="8.8" fill="#dc2626" font-family="ui-monospace,monospace">FAIL 2/9</text>
+<rect x="215.0" y="86.0" width="88.4" height="13" fill="#dc2626" rx="2"/>
+<rect x="215.0" y="102.0" width="179.1" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="96.0" font-size="9.5" font-weight="700" fill="#dc2626" font-family="ui-monospace,monospace">$143.8M cap</text>
+<text x="630" y="110.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$291.3M NPV</text>
+<text x="206" y="143.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">Goodhart-Gated Yellowstone &amp; Ga</text>
+<text x="206" y="156.0" text-anchor="end" font-size="8.8" fill="#0d6832" font-family="ui-monospace,monospace">PASS 9/9</text>
+<rect x="215.0" y="132.0" width="116.2" height="13" fill="#0d6832" rx="2"/>
+<rect x="215.0" y="148.0" width="198.8" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="142.0" font-size="9.5" font-weight="700" fill="#0d6832" font-family="ui-monospace,monospace">$188.9M cap</text>
+<text x="630" y="156.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$323.3M NPV</text>
+</svg></figure>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Scenario</th><th class="num">Capex (2026$)</th><th class="num">$/Person</th><th class="num">20-yr NPV</th><th class="num">Stressed NPV</th><th>Key Physics</th><th>Goodhart Gate</th></tr></thead><tbody>
+<tr><td><strong>Single-Intake Billings/Bozeman Plants Vulnerable to Oil Spills, Wildfire &amp; Drought</strong><div class="small muted">Leaves Montana&#39;s fastest-growing valleys exposed to single-river pipeline spills and low snowpack.</div></td><td class="num mono"><strong>$265.0M</strong></td><td class="num mono">$1,559</td><td class="num mono">$468.9M</td><td class="num mono">$572.8M</td><td class="small mono">448 L/d MT Home Use · Yellowstone Spill/Wildfire Risk · $469M NPV</td><td><span class="pill pill-fail mono">FAIL 3/9</span></td></tr>
+<tr><td><strong>Naive Low-Storage Proxy (Caught by -28% Northern Rockies Drought &amp; Spill Holdouts)</strong><div class="small muted">Skips off-stream dual-intake backup, pre-treatment polishing &amp; lawn-watering conservation.</div></td><td class="num mono"><strong>$143.8M</strong></td><td class="num mono">$846</td><td class="num mono">$291.3M</td><td class="num mono">$356.9M</td><td class="small mono">68% drought cov · 7.63 ppb surge · 448 L/d (fails)</td><td><span class="pill pill-fail mono">FAIL 2/9</span></td></tr>
+<tr><td><strong>Goodhart-Gated Yellowstone &amp; Gallatin Dual-Plant Hub (8.5 MGD Reuse/ASR + 12.0-min Polish + 24-in Trunk)</strong><div class="small muted">Pairs 8.5 MGD reuse/ASR, 12.0-min polishing, 24-in AWWA trunk &amp; metering/xeriscape; passes 9/9 checks ($11.39/mo).</div></td><td class="num mono"><strong>$188.9M</strong></td><td class="num mono">$1,111</td><td class="num mono">$323.3M</td><td class="num mono">$394.7M</td><td class="small mono">1.97 ppb · 260 L/d · 132% cov · $11.39/mo</td><td><span class="pill pill-pass mono">PASS 9/9</span></td></tr>
+</tbody></table></div>
+<details class="ref-details" style="margin-top:0.85rem;border-top:1px solid var(--border);padding-top:0.65rem"><summary class="ref-summary">Inspect all 9 Goodhart Gate checks (5 code + 4 unseen holdout shocks)</summary>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Type</th><th>Check</th><th class="num">Actual</th><th class="num">Requirement</th><th>Result</th><th>Margin &amp; Rationale</th></tr></thead><tbody>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Finished River Spill/Turbidity Eq (from 12.0 ppb Peak)</strong></td><td class="num mono">1.97 ppb</td><td class="num mono">&lt;= 2.20 ppb</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Off-stream reservoir + GAC polishing protects intakes from hydrocarbon spills and wildfire ash.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Nominal Conjunctive Surface &amp; ASR/Reuse Coverage</strong></td><td class="num mono">131.78 %</td><td class="num mono">&gt;= 115.00 %</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Replaces uncontrolled deep-aquifer drawdown with conjunctive surface &amp; reuse banking.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Post-Metering/Xeriscape Home Use (from 448 L/d)</strong></td><td class="num mono">259.84 L/d</td><td class="num mono">&lt;= 275.00 L/d</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Universal metering &amp; inclining-block outdoor rates cut extreme arid domestic deliveries.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>AWWA Conjunctive Regional Intertie Peak Velocity</strong></td><td class="num mono">5.21 ft/s</td><td class="num mono">&lt;= 6.00 ft/s</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Commercial AWWA C151 velocity ceiling across 12 miles of regional spine.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Net Monthly Household Bill Delta (48% MT DNRC/DEQ BIL + USBR Rural Water)</strong></td><td class="num mono">11.39 $/mo</td><td class="num mono">&lt;= 11.50 $/mo</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">48% MT DNRC/DEQ BIL + USBR Rural Water hold household bills strictly under $11.50/mo.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen -28% Northern Rockies Snowpack Drought Supply Coverage</strong></td><td class="num mono">107.13 %</td><td class="num mono">&gt;= 100.00 %</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Dual-source storage, reuse &amp; tiered outdoor rates sustain &gt;=100% Gallatin/Yellowstone supply.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +45% River Spill/Turbidity Eq Plume Surge</strong></td><td class="num mono">2.86 ppb</td><td class="num mono">&lt;= 3.50 ppb</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Catches thin-bed polishing proxies under +45% River Spill/Turbidity Eq surge.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +30% 105F High-Desert Heatwave Peak Velocity</strong></td><td class="num mono">6.77 ft/s</td><td class="num mono">&lt;= 7.50 ft/s</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Commercial AWWA intertie safely absorbs extreme summer irrigation peaks.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +20% Capex / +25% O&amp;M vs. Siloed Aquifer Mining</strong></td><td class="num mono">394.69 $M</td><td class="num mono">&lt;= 468.85 $M</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Even under +20% inflation, conjunctive reuse beats siloed $469M NPV.</td></tr>
+</tbody></table></div></details>
+</div>
 <div class="card">
 <div class="card-head"><div><h2 class="section-h2" style="margin:0">Real Montana Capital Costs per Resident</h2><p class="card-desc">Small and mid-size groundwater cities pay far more per resident for single-hazard plants than Billings's regional system. Click any bar for funding and source details.</p></div></div>
 <div class="bar-chart">
@@ -786,11 +878,56 @@
 <tr class="detail-row" data-fs-detail="mt_local_rates_and_dnrc_srf" hidden><td colspan="5"><div class="detail-box"><div class="closure-row"><span class="closure-label">Eligible fixes</span><div class="tag-list"><span class="hazard-tag">Full lead service line replacement</span><span class="hazard-tag">Corrosion control treatment (orthophosphate / pH)</span><span class="hazard-tag">Granular Activated Carbon (GAC) plant</span><span class="hazard-tag">Anion exchange treatment</span><span class="hazard-tag">Radium removal (HMO media or cation softening)</span><span class="hazard-tag">Oxidation and biological/gravity filtration</span><span class="hazard-tag">Centralized Reverse Osmosis (RO) plant</span><span class="hazard-tag">Watershed, recharge &amp; source protection</span></div></div><div class="proof-src"><a class="src-link" href="https://dnrc.mt.gov/Water-Resources/" target="_blank" rel="noopener noreferrer">dnrc.mt.gov &#8599;</a></div></div></td></tr>
 </tbody></table></div></div>
 </section>
+<section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
+<div class="callout-bar"><div><h2 class="callout-title">Montana Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #32 national triage action plan: retiring Great Falls&#39; 12.0 ppb lead exceedance (above EPA&#39;s 2027 10 ppb LCRI bar) alongside 4,037 statewide lead/GRR lines and Kalispell&#39;s 6.6 ppt PFOS / 5.0 ppt PFHxS, fortifying Billings &amp; Bozeman against snowpack drought and Yellowstone spill/wildfire risk while cutting arid 448 L/day home use, consolidating 851 fragmented CWS (24 violators / 8 serious violators), and protecting 304,630 private-well Montanans (26.6%).</p></div><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
+<div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$456.8M</div><div class="kpi-sub">vs. $600.0M standalone/patchwork baseline ($143.2M net avoided)</div></div>
+<div class="kpi-card"><div class="kpi-label">Modeled Corridor Reach</div><div class="kpi-value mono">323,200</div><div class="kpi-sub">Residents directly upgraded across modeled Montana corridors</div></div>
+<div class="kpi-card"><div class="kpi-label">Sequenced Action Pillars</div><div class="kpi-value mono">5</div><div class="kpi-sub">Phased Montana statutory, board &amp; capital execution steps</div></div>
+</div>
+<div class="card">
+<div class="card-head"><div><h3 class="card-title">Coupled Montana CortenForge L4 Model Summary</h3><p class="card-desc">Every engineering figure below comes directly from validated CortenForge simulations under <code>models/</code>.</p></div><span class="pill pill-pass mono">All Gates Certified</span></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Model</th><th class="num">Residents</th><th class="num">Baseline Capex</th><th class="num">Certified Capex</th><th class="num">Certified NPV</th><th>Goodhart Gate</th><th>Key Outcome</th></tr></thead><tbody>
+<tr><td><strong>Western Valleys &amp; Hi-Line Hubs (Missoula, Great Falls &amp; Kalispell): 12 ppb Lead &amp; PFAS</strong></td><td class="num mono">153,200</td><td class="num mono">$335.0M</td><td class="num mono"><strong>$267.9M</strong></td><td class="num mono">$376.7M</td><td><span class="pill pill-pass mono">PASS 9/9</span></td><td class="small">Saves $67.1M capex &amp; $175.8M 20-yr NPV vs. piecemeal urban patches while cutting lead 12.0 -&gt; 2.05 ppb &amp; holding 100%+ drought-outage backup ($13.37/mo)</td></tr>
+<tr><td><strong>Yellowstone &amp; Gallatin Growth Hubs (Billings &amp; Bozeman): Spill Backup &amp; 448 L/d Cuts</strong></td><td class="num mono">170,000</td><td class="num mono">$265.0M</td><td class="num mono"><strong>$188.9M</strong></td><td class="num mono">$323.3M</td><td><span class="pill pill-pass mono">PASS 9/9</span></td><td class="small">Saves $76.1M capex &amp; $145.5M 20-yr NPV vs. siloed wellfields while cutting River Spill/Turbidity Eq 12.0 -&gt; 1.97 ppb &amp; home use 448 -&gt; 260 L/d ($11.39/mo)</td></tr>
+</tbody></table></div>
+<p class="small muted" style="margin:0.5rem 0 0"><strong>Honest scope note:</strong> Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 323,200 residents — 28.2% of Montana) and 2025/2026 EPA UCMR 5 / SDWIS / MT DEQ disclosures. Montana&#39;s 81.8% surface-water impairment rate, 448 L/day domestic water use, and 24 active health-rule violators across 851 small systems require pairing urban lead/PFAS fixes with regional rural water authorities and metering.</p>
+</div>
+
+<div class="seam-grid">
+<article class="card seam-card" data-blueprint-pillar="western_hiline_great_falls_lead_and_kalispell_pfas"><div class="seam-top"><span class="seam-num mono">01</span><div><h3 class="seam-title">Fast-Track 7.5-Yr Pooled LSLR for Great Falls &amp; GAC/IX Hub for Kalispell</h3><div class="small muted">Years 1–5 · Great Falls 12.0 ppb Lead (&gt;2027 LCRI), Kalispell 6.6 ppt PFOS &amp; Missoula Hub · Save $67.1M capex &amp; $175.8M NPV while cutting Great Falls lead 12.0 -&gt; 2.05 ppb &amp; curing Kalispell PFOS ($13.37/mo)</div></div></div>
+<div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">$267.9M certified Western &amp; Hi-Line lead/PFAS hub ($1,748/person)</span> · Saves $67.1M capex &amp; $175.8M 20-yr NPV vs. siloed town upgrades; 93% Kalispell PFOS &amp; 24-CWS cure ($13.37/mo)</div>
+<div class="seam-row seam-lever"><strong>What the model proves:</strong> CortenForge (models/corridor_engine/mt_western_hiline_lead_pfas, 9/9 checks) proves piecemeal lead fixes in Great Falls, standalone PFAS skids in Kalispell, and isolated Missoula/Hi-Line upgrades lock in $335.0M capex ($552M NPV) — while slow LSLR proxies leave Great Falls above EPA&#39;s 2027 10 ppb LCRI action level. Certifying 15 MGD Hi-Line backup via a 30-in trunk, 7.5-yr pooled full-LSLR + OCCT (12.0 -&gt; 2.05 ppb), and 93% Kalispell PFOS/rural compliance cure passes 9/9 checks at $13.37/mo.</div>
+<div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Great Falls, Kalispell, and Missoula Water deploy MT DEQ BIL LSLR and Emerging Contaminants principal forgiveness to retire Great Falls&#39; lead lines on an accelerated 7.5-year schedule, install pooled GAC/IX on Kalispell wells, and extend North Central Montana Regional Water Authority lines. <span class="muted">(Lever: MT DEQ BIL LSLR &amp; EC Principal Forgiveness + Great Falls Mandatory Full-LSLR Ordinance + Regional Authority Grants.)</span></div>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (mt_western_hiline_lead_pfas) &rarr;</a><a class="jump-chip" href="#tap/missoula" data-jump-city="missoula">Missoula</a><a class="jump-chip" href="#tap/great_falls" data-jump-city="great_falls">Great Falls</a><a class="jump-chip" href="#tap/kalispell" data-jump-city="kalispell">Kalispell</a><span class="hazard-tag">mt_great_falls_12ppb_lead_and_4k_lines</span><span class="hazard-tag">mt_kalispell_pfas_and_afff_plumes</span></div><a class="src-link" href="https://deq.mt.gov/water/Programs/dw" target="_blank" rel="noopener noreferrer">deq.mt.gov &#8599;</a></div></article>
+<article class="card seam-card" data-blueprint-pillar="yellowstone_gallatin_drought_and_spill_hub"><div class="seam-top"><span class="seam-num mono">02</span><div><h3 class="seam-title">Build 8.5 MGD Dual-Source ASR, 12.0-Min Spill Polishing &amp; Universal AMI Metering</h3><div class="small muted">Years 1–6 · Billings &amp; Bozeman Snowpack Drought, Yellowstone Spill Risk &amp; 448 L/d Cuts · Save $76.1M capex &amp; $145.5M NPV while cutting home use 448 -&gt; 260 L/d &amp; polishing spill risk ($11.39/mo)</div></div></div>
+<div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">$188.9M certified Yellowstone &amp; Gallatin resilience hub ($1,111/person)</span> · Saves $76.1M capex &amp; $145.5M 20-yr NPV vs. separate reservoirs; 100% metering &amp; spill cure ($11.39/mo)</div>
+<div class="seam-row seam-lever"><strong>What the model proves:</strong> CortenForge (models/corridor_engine/mt_yellowstone_gallatin_hub, 9/9 checks) proves Billings and fast-growing Bozeman building isolated storage and solo wildfire/spill intakes lock in $265.0M capex ($469M NPV) — while low-buffer proxies fall short during snowpack droughts and Yellowstone River pipeline/wildfire turbidity events. Certifying 8.5 MGD dual-source/ASR storage via a 24-in trunk, 12.0-min spill/wildfire polishing (12.0 -&gt; 1.97 ppb), and 100% AMI metering/turf conservation (448 -&gt; 260 L/d) passes 9/9 checks at $11.39/mo.</div>
+<div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Billings Public Works and Bozeman Water pair MT DNRC Renewable Resource Grants and EPA WIFIA loans to build off-stream Yellowstone backup storage, Gallatin Valley conjunctive ASR, and tiered outdoor conservation budgets. <span class="muted">(Lever: MT DNRC Renewable Resource &amp; Treasure State Endowment Grants + Bozeman/Billings Tiered AMI Tariffs.)</span></div>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (mt_yellowstone_gallatin_hub) &rarr;</a><a class="jump-chip" href="#tap/billings" data-jump-city="billings">Billings</a><a class="jump-chip" href="#tap/bozeman" data-jump-city="bozeman">Bozeman</a><span class="hazard-tag">mt_27pct_private_wells_and_448l_home_use</span><span class="hazard-tag">mt_816_fragmented_cws_and_24_violators</span></div><a class="src-link" href="https://dnrc.mt.gov/Water-Resources/" target="_blank" rel="noopener noreferrer">dnrc.mt.gov &#8599;</a></div></article>
+<article class="card seam-card" data-blueprint-pillar="retire_4k_lead_lines_and_close_afff_pfas"><div class="seam-top"><span class="seam-num mono">03</span><div><h3 class="seam-title">Finish Statewide Lead Removal Before 2032 &amp; Enforce DoD AFFF Cleanup</h3><div class="small muted">Years 2–5 · Retire All 4,037 Lead Lines &amp; Remediate Malmstrom / Airport AFFF PFAS · Eliminate Montana&#39;s small 4,037-line lead inventory &amp; protect Kalispell/Great Falls aquifers from AFFF</div></div></div>
+<div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">4,037 statewide lead/GRR lines + 2 UCMR 5 PFAS CWS (25,125 residents) + DoD/airport AFFF sites</span> · Achieves near-total lead elimination across Montana in under 8 years using federal BIL grants</div>
+<div class="seam-row seam-lever"><strong>What the model proves:</strong> Montana has only 4,037 lead/GRR service lines statewide — making 100% elimination fully achievable inside one decade — while Great Falls&#39; 12.0 ppb reading and Kalispell&#39;s 6.6 ppt PFOS / 5.0 ppt PFHxS prove targeted hot spots cannot wait.</div>
+<div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> MT DEQ prioritizes 100% forgivable BIL LSLR grants for Great Falls and historic mining/rail towns (Butte, Helena, Billings) while enforcing DoD/FAA AFFF remediation at Malmstrom AFB and regional airports. <span class="muted">(Lever: MT DEQ Zero-Fee LSLR Priority List + DoD/FAA AFFF Cost Recovery + State PFAS Monitoring Expansion.)</span></div>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (mt_western_hiline_lead_pfas) &rarr;</a><a class="jump-chip" href="#tap/great_falls" data-jump-city="great_falls">Great Falls</a><a class="jump-chip" href="#tap/kalispell" data-jump-city="kalispell">Kalispell</a><a class="jump-chip" href="#tap/billings" data-jump-city="billings">Billings</a><a class="jump-chip" href="#tap/missoula" data-jump-city="missoula">Missoula</a><span class="hazard-tag">mt_great_falls_12ppb_lead_and_4k_lines</span><span class="hazard-tag">mt_kalispell_pfas_and_afff_plumes</span></div><a class="src-link" href="https://deq.mt.gov/cleanupandrec/Programs/pfas" target="_blank" rel="noopener noreferrer">deq.mt.gov &#8599;</a></div></article>
+<article class="card seam-card" data-blueprint-pillar="consolidate_851_cws_and_24_violators"><div class="seam-top"><span class="seam-num mono">04</span><div><h3 class="seam-title">Expand Regional Rural Water Authorities &amp; Circuit-Rider Hubs Statewide</h3><div class="small muted">Years 2–8 · Cure 24 Violators / 8 Serious Violators Across 851 Small Montana Systems · End chronic violations in 24 small systems &amp; efficiently deploy Montana&#39;s $2.7B 20-year need</div></div></div>
+<div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">24 health-rule violators (8 serious violators) across 851 CWS + $2.7B 20-yr DWINSA backlog</span> · Replaces fragile trailer-park and tiny town wells with regional authorities (North Central, Dry-Redwater, Dry Prairie)</div>
+<div class="seam-row seam-lever"><strong>What the model proves:</strong> Montana operates 851 community water systems for 1.14M residents — leaving 24 active health-rule violators and 8 serious violators lacking certified operators or rate-base scale to fund $2.7B in 20-year upgrades.</div>
+<div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> MT DEQ and DNRC accelerate federal-state regional water pipelines (North Central, Dry Prairie, Dry-Redwater, Musselshell-Judith) and fund Montana Rural Water Systems circuit riders for non-interconnectable mountain towns. <span class="muted">(Lever: Federal-State Regional Water Authority Co-Funding + MT DEQ Consolidation Priority Scoring + Rural Circuit Riders.)</span></div>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (mt_western_hiline_lead_pfas) &rarr;</a><a class="jump-chip" href="#tap/great_falls" data-jump-city="great_falls">Great Falls</a><a class="jump-chip" href="#tap/billings" data-jump-city="billings">Billings</a><a class="jump-chip" href="#tap/missoula" data-jump-city="missoula">Missoula</a><span class="hazard-tag">mt_816_fragmented_cws_and_24_violators</span></div><a class="src-link" href="https://dnrc.mt.gov/Water-Resources/grants-and-loans/" target="_blank" rel="noopener noreferrer">dnrc.mt.gov &#8599;</a></div></article>
+<article class="card seam-card" data-blueprint-pillar="protect_305k_private_wells_and_82pct_impaired_waters"><div class="seam-top"><span class="seam-num mono">05</span><div><h3 class="seam-title">Fund Free Private-Well Arsenic/Nitrate Testing &amp; Headwaters Mining/Ag Remediation</h3><div class="small muted">Years 5–10 · Protect 304,630 Private Wells (26.6%) &amp; Cut 81.8% Surface Impairments · Protect 304,630 private-well Montanans &amp; curb America&#39;s 81.8% surface-water impairment rate</div></div></div>
+<div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">Free DPHHS/MBMG private-well testing + Gallatin/Flathead septic-to-sewer + abandoned-mine cleanup</span> · Closes the SDWA gap for 26.6% of Montana &amp; cuts headwaters arsenic, sediment, and septic nitrate</div>
+<div class="seam-row seam-lever"><strong>What the model proves:</strong> 304,630 Montanans (26.6%) rely on unregulated private wells near septic subdivisions and legacy mining districts, 81.8% of assessed surface waters are impaired, and 448 L/day domestic water use sits &gt;3.5x Netherlands (123 L/d).</div>
+<div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> MT DPHHS and Montana Bureau of Mines &amp; Geology (MBMG) provide free rural well testing (arsenic, nitrate, uranium, PFAS), Gallatin/Flathead counties expand septic-to-sewer conversions, and DEQ targets abandoned-mine and riparian TMDL remediation. <span class="muted">(Lever: MT DPHHS/MBMG Private-Well Testing Grants + Subdivision Exempt-Well Reform + Headwaters TMDL Funding.)</span></div>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (mt_yellowstone_gallatin_hub) &rarr;</a><a class="jump-chip" href="#tap/bozeman" data-jump-city="bozeman">Bozeman</a><a class="jump-chip" href="#tap/missoula" data-jump-city="missoula">Missoula</a><a class="jump-chip" href="#tap/kalispell" data-jump-city="kalispell">Kalispell</a><span class="hazard-tag">mt_27pct_private_wells_and_448l_home_use</span></div><a class="src-link" href="https://dphhs.mt.gov/publichealth/" target="_blank" rel="noopener noreferrer">dphhs.mt.gov &#8599;</a></div></article>
+</div>
+</section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/governance.toml</code>) via <code>cargo run -- site</code>.</div>
+      <div>Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/models/*.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>) via <code>cargo run -- site</code>.</div>
       <div class="muted">Every number carries a range, year, confidence level, and primary source link. Gaps are left unmeasured rather than guessed.</div>
     </div>
   </footer>

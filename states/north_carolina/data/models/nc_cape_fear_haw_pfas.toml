@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state north_carolina`
+
+[meta]
+id = "nc_cape_fear_haw_pfas"
+case_study = "cape_fear_haw_river_pfas_corridor"
+engine = "cortenforge 0.10.0 (models/corridor_engine/nc_cape_fear_haw_pfas)"
+title = "Cape Fear & Haw River PFAS Corridor (Greensboro & Fayetteville): Basin GAC+IX & AOP"
+subtitle = "Co-optimizing pooled GAC+IX & 1,4-dioxane UV-AOP for Greensboro 35.6 ppt PFOS & Fayetteville 21.8 ppt PFOS / 11 ppt PFOA alongside upstream source control across 546,029 residents."
+population = 546029
+baseline_capex_m = 725.00
+certified_capex_m = 599.17
+certified_npv_m = 912.10
+savings_label = "Saves $125.8M capex & $213.8M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA/GenX 35.6 -> 1.15 ppt & PFHxS & 1,4-Dioxane 19.1 -> 1.87 ppt ($10.85/mo)"
+assumptions_note = "Anchored to Greensboro (320k; 35.6 ppt PFOS / 16.8 ppt PFHxS / 5.6 ppt PFOA), Fayetteville PWC (226k; 21.8 ppt PFOS / 19.1 ppt PFHxS / 11.0 ppt PFOA), 117/289 NC PFAS utilities (4.15M = 46.4% tested), and 48% SWIA/settlement share."
+key_finding = "Plant-by-Plant Cape Fear & Haw River GAC/AOP Without Basin Source Control locks in $725.0M capex ($1126M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt PFOS/PFOA/GenX and 18.07 ppt PFHxS & 1,4-Dioxane under unseen plume surges. CortenForge certifies 20.8-min pooled GAC+IX (35.6 -> 1.15 ppt PFOS/PFOA/GenX), 830 mJ/cm2 UV-AOP (19.1 -> 1.87 ppt), a 54-in AWWA blending loop, and 94% compliance remediation for $599.2M capex ($1097/person) — passing 9/9 checks at $10.85/mo and saving $125.8M capex & $213.8M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Plant-by-Plant Cape Fear & Haw River GAC/AOP Without Basin Source Control"
+is_certified = false
+population = 546029
+capex_m = 725.00
+capex_per_person = 1327.8
+npv_m = 1125.91
+stressed_npv_m = 1371.14
+key_metric_label = "PFOS/PFOA/GenX / PFHxS & 1,4-Dioxane / Compliance Cure / Bill"
+key_metric_value = "Greensboro 35.6 ppt PFOS · Fayetteville 21.8 ppt PFOS · 46.4% NC · $1126M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces downstream Cape Fear utilities to absorb unchecked industrial PFAS & 1,4-dioxane discharges."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% Cape Fear PFOS & +40% 1,4-Dioxane Holdouts)"
+is_certified = false
+population = 546029
+capex_m = 422.18
+capex_per_person = 773.2
+npv_m = 666.63
+stressed_npv_m = 812.18
+key_metric_label = "PFOS/PFOA/GenX / PFHxS & 1,4-Dioxane / Compliance Cure / Bill"
+key_metric_value = "5.5 ppt surge · 18.07 ppt surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Greensboro/Fayetteville GAC beds and skips UV-AOP & basin NPDES pretreatment."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Cape Fear & Haw River Basin Hub (20.8-min GAC + 830 mJ AOP + 54-in Loop)"
+is_certified = true
+population = 546029
+capex_m = 599.17
+capex_per_person = 1097.3
+npv_m = 912.10
+stressed_npv_m = 1110.17
+key_metric_label = "PFOS/PFOA/GenX / PFHxS & 1,4-Dioxane / Compliance Cure / Bill"
+key_metric_value = "1.15 ppt PFOS/PFOA/GenX · 1.87 ppt · 94% cure · $10.85/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 20.8-min GAC+IX, 830 mJ UV-AOP, 54-in AWWA blending loop & compliance cure; passes 9/9 checks ($10.85/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished PFOS/PFOA/GenX (from 35.6 ppt Peak)"
+is_holdout = false
+actual = 1.15
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX cuts Greensboro (35.6 ppt) & Fayetteville (21.8 ppt) PFOS >3x below EPA's 4 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished PFHxS & 1,4-Dioxane (from 19.1 ppt Peak)"
+is_holdout = false
+actual = 1.87
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "UV-AOP + IX strips 1,4-dioxane & PFHxS cleanly below EPA 2029 & health advisory bars."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 5.11
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 18 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "NCDEQ Binding Industrial PFAS/1,4-Dioxane NPDES Source Control"
+is_holdout = false
+actual = 94.03
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Stops upstream textile/fluorochemical discharges from exhausting municipal carbon beds."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (54% NC SWIA BIL EC + Chemours/3M Settlement)"
+is_holdout = false
+actual = 10.85
+threshold = 12.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "54% NC SWIA BIL EC + Chemours/3M Settlement hold household bills strictly under $12.50/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Low-Flow Cape Fear / Haw River PFOS Surge (53.4 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Industrial 1,4-Dioxane / PFHxS Plume Spike (26.7 ppt Raw)"
+is_holdout = true
+actual = 2.62
+threshold = 3.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% PFHxS & 1,4-Dioxane plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 6.64
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 1110.17
+threshold = 1125.91
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $1126M NPV."
+

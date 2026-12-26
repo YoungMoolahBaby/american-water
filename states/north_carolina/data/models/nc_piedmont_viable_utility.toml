@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state north_carolina`
+
+[meta]
+id = "nc_piedmont_viable_utility"
+case_study = "piedmont_crescent_growth_corridor"
+engine = "cortenforge 0.10.0 (models/corridor_engine/nc_piedmont_viable_utility)"
+title = "Piedmont Crescent Growth Hubs (Charlotte 230 MGD, Raleigh & Durham): Mergers & PFAS"
+subtitle = "Co-optimizing Charlotte/Raleigh/Durham GAC+IX (5.8 ppt PFOS) and Viable Utility Reserve mergers curing 49 distressed rural NC systems across 2,189,775 residents."
+population = 2189775
+baseline_capex_m = 1380.00
+certified_capex_m = 941.88
+certified_npv_m = 1198.81
+savings_label = "Saves $438.1M capex & $779.2M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 5.8 -> 1.16 ppt & Piedmont Reservoir DBP 58.0 -> 22.10 ppb ($4.14/mo)"
+assumptions_note = "Anchored to Charlotte (1.21M; 230 MGD hub), Raleigh (650k; 5.6 ppt PFOS), Durham (333k; 5.8 ppt PFOS / 4.1 ppt PFOA), 49 failing NC CWS across 1,982 utilities, and 40% Viable Utility Reserve/BIL share."
+key_finding = "Distressed Small Piedmont Towns Struggling Outside Charlotte/Raleigh/Durham Hubs locks in $1380.0M capex ($1978M 20-yr NPV) — while low-capex proxies spike to 3.2 ppt PFOS/PFOA and 54.87 ppb Piedmont Reservoir DBP under unseen plume surges. CortenForge certifies 9.8-min pooled GAC+IX (5.8 -> 1.16 ppt PFOS/PFOA), 345 mJ/cm2 UV-AOP (58.0 -> 22.10 ppb), a 72-in AWWA blending loop, and 93% compliance remediation for $941.9M capex ($430/person) — passing 9/9 checks at $4.14/mo and saving $438.1M capex & $779.2M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Distressed Small Piedmont Towns Struggling Outside Charlotte/Raleigh/Durham Hubs"
+is_certified = false
+population = 2189775
+capex_m = 1380.00
+capex_per_person = 630.2
+npv_m = 1977.97
+stressed_npv_m = 2403.47
+key_metric_label = "PFOS/PFOA / Piedmont Reservoir DBP / Compliance Cure / Bill"
+key_metric_value = "49 Failing NC CWS · Durham 5.8 / Raleigh 5.6 ppt PFOS · $41.1B · $1978M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves 1,982 fragmented NC utilities facing $41.1B capital need without Viable Utility mergers."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% Reservoir PFAS & +40% DBP Surge Holdouts)"
+is_certified = false
+population = 2189775
+capex_m = 640.64
+capex_per_person = 292.6
+npv_m = 921.25
+stressed_npv_m = 1119.53
+key_metric_label = "PFOS/PFOA / Piedmont Reservoir DBP / Compliance Cure / Bill"
+key_metric_value = "3.2 ppt surge · 54.87 ppb surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Raleigh/Durham PFAS beds and skips Viable Utility rural town consolidations."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Piedmont Crescent Viable Utility Hub (9.8-min GAC + 345 mJ AOP + 72-in Loop)"
+is_certified = true
+population = 2189775
+capex_m = 941.88
+capex_per_person = 430.1
+npv_m = 1198.81
+stressed_npv_m = 1451.41
+key_metric_label = "PFOS/PFOA / Piedmont Reservoir DBP / Compliance Cure / Bill"
+key_metric_value = "1.16 ppt PFOS/PFOA · 22.10 ppb · 93% cure · $4.14/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 9.8-min GAC+IX, 345 mJ UV-AOP, 72-in AWWA blending loop & compliance cure; passes 9/9 checks ($4.14/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished PFOS/PFOA (from 5.8 ppt Peak)"
+is_holdout = false
+actual = 1.16
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Regional GAC+IX cuts Durham (5.8 ppt) & Raleigh (5.6 ppt) PFOS cleanly >3x below EPA's 4 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished Piedmont Reservoir DBP (from 58.0 ppb Peak)"
+is_holdout = false
+actual = 22.10
+threshold = 26.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Pre-oxidation + GAC controls warm-season Piedmont reservoir TTHM/HAA5 well below federal limits."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.92
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 22 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "NC Viable Utility Reserve Consolidation for 49 Failing Rural CWS"
+is_holdout = false
+actual = 92.92
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Extends Charlotte/Raleigh/Durham wholesale scale into distressed rural Piedmont towns."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (40% NC Viable Utility Reserve + BIL EC + WIFIA)"
+is_holdout = false
+actual = 4.14
+threshold = 7.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "40% NC Viable Utility Reserve + BIL EC + WIFIA hold household bills strictly under $7.00/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Neuse/Falls Lake Low-Flow PFOS Surge (8.7 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Warm-Season Piedmont Reservoir DBP Spike (81.2 ppb Raw)"
+is_holdout = true
+actual = 30.94
+threshold = 42.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% Piedmont Reservoir DBP plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 6.40
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 1451.41
+threshold = 1977.97
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $1978M NPV."
+

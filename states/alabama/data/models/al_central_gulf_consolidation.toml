@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state alabama`
+
+[meta]
+id = "al_central_gulf_consolidation"
+case_study = "central_and_gulf_alabama_consolidation"
+engine = "cortenforge 0.10.0 (models/corridor_engine/al_central_gulf_consolidation)"
+title = "Central & Gulf Alabama Hubs (Birmingham, Mobile & Montgomery): TTHM, Leaks & Black Belt"
+subtitle = "Co-optimizing Mobile 81 ppb TTHM cure, Birmingham leak turnaround, 48-hr hurricane backup, and rural Black Belt consolidation across 1,208,322 residents."
+population = 1208322
+baseline_capex_m = 980.00
+certified_capex_m = 726.75
+certified_npv_m = 898.12
+savings_label = "Saves $253.3M capex & $543.9M 20-yr NPV vs. standalone plants while cutting Mobile TTHM (DBP) 81.0 -> 23.71 ppb & holding 60-hr backup ($5.29/mo)"
+assumptions_note = "Anchored to Birmingham (653k; governance & leak turnaround), Mobile (279k; 81 ppb TTHM SDWIS vio), Montgomery (276k), 67,963 AL lead/GRR lines, Black Belt rural systems, and 44% ADEM/FEMA share."
+key_finding = "Aging Urban Mains, 81 ppb Mobile TTHM & Distressed Rural Black Belt Systems locks in $980.0M capex ($1442M 20-yr NPV) — while low-capex proxies spike to 54.73 ppb Mobile TTHM (DBP) and leave only 6 hrs outage storage. CortenForge certifies 8.5-min regional treatment (81.0 -> 23.71 ppb), 60-hr hardened backup storage, a 54-in AWWA consolidation trunk, and 93% compliance/switchgear remediation for $726.7M capex ($601/person) — passing 9/9 checks at $5.29/mo and saving $253.3M capex & $543.9M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "Aging Urban Mains, 81 ppb Mobile TTHM & Distressed Rural Black Belt Systems"
+is_certified = false
+population = 1208322
+capex_m = 980.00
+capex_per_person = 811.0
+npv_m = 1442.07
+stressed_npv_m = 1753.59
+key_metric_label = "Mobile TTHM (DBP) / Backup Storage / Readiness / Bill"
+key_metric_value = "Mobile 81 ppb TTHM Vio · 67,963 AL Lead Lines · $1442M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves rural Black Belt utilities isolated while Birmingham leaks & Mobile DBPs drain capital."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Storage Proxy (Caught by +50% Summer TTHM & Gulf Hurricane Holdouts)"
+is_certified = false
+population = 1208322
+capex_m = 405.00
+capex_per_person = 335.2
+npv_m = 597.70
+stressed_npv_m = 726.88
+key_metric_label = "Mobile TTHM (DBP) / Backup Storage / Readiness / Bill"
+key_metric_value = "54.73 ppb shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Skips Gulf TOC removal, 48-hr hurricane clearwells & Black Belt rural consolidation."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated Central & Gulf Alabama Regional Grid (8.5-min Treat + 60-hr Backup + 54-in Trunk)"
+is_certified = true
+population = 1208322
+capex_m = 726.75
+capex_per_person = 601.5
+npv_m = 898.12
+stressed_npv_m = 1086.31
+key_metric_label = "Mobile TTHM (DBP) / Backup Storage / Readiness / Bill"
+key_metric_value = "23.71 ppb · 60-hr backup · 93% cure · $5.29/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 8.5-min treatment, 60-hr backup storage, 54-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($5.29/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Mobile TTHM (DBP) (from 81.0 ppb Peak)"
+is_holdout = false
+actual = 23.71
+threshold = 28.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Enhanced TOC/GAC holds warm-weather Gulf TTHM >2.5x under EPA's 80 ppb legal ceiling."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Hurricane-Hardened Clearwell & N+1 Generator Outage Autonomy"
+is_holdout = false
+actual = 60.02
+threshold = 48.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Maintains safe pressure through Gulf hurricane power losses and main breaks."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 5.84
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 20 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "Birmingham Leak Turnaround, Black Belt Tie-Ins & 68k-Line LSLR Readiness"
+is_holdout = false
+actual = 93.30
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pairs urban DMA leak reduction with grant-backed rural Black Belt consolidations."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (44% ADEM BIL LSLR/Disadvantaged + FEMA Hurricane)"
+is_holdout = false
+actual = 5.29
+threshold = 8.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "44% ADEM BIL LSLR/Disadvantaged + FEMA Hurricane hold household bills strictly under $8.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Warm-Season Gulf TOC / TTHM Surge (121.5 ppb Raw)"
+is_holdout = true
+actual = 35.56
+threshold = 45.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Mobile TTHM (DBP) shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Gulf Hurricane Grid-Outage Storage Autonomy (+25% Draw)"
+is_holdout = true
+actual = 48.02
+threshold = 43.20
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 93.30
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 1086.31
+threshold = 1442.07
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $1442M NPV."
+

@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state alabama`
+
+[meta]
+id = "al_tennessee_valley_pfas"
+case_study = "tennessee_valley_pfas_corridor"
+engine = "cortenforge 0.10.0 (models/corridor_engine/al_tennessee_valley_pfas)"
+title = "North Alabama Tennessee River PFAS Corridor (Huntsville & Florence): Regional GAC+IX"
+subtitle = "Co-optimizing pooled GAC+IX & short-chain polishing for Florence 17.0 ppt PFOS / 9.7 ppt PFOA & Huntsville 9.0 ppt PFOS across 387,873 residents."
+population = 387873
+baseline_capex_m = 455.00
+certified_capex_m = 354.63
+certified_npv_m = 639.41
+savings_label = "Saves $100.4M capex & $155.3M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 17.0 -> 1.15 ppt & Co-PFAS / Precursors 9.7 -> 1.53 ppt ($10.54/mo)"
+assumptions_note = "Anchored to Huntsville (310k; 9.0 ppt PFOS / 4.7 ppt PFOA), Florence (78k; 17.0 ppt PFOS / 9.7 ppt PFOA), 81/307 AL PFAS utilities (1.97M residents), and 48% ADEM BIL/3M settlement share."
+key_finding = "Solo Tennessee River Intakes Battling Legacy Decatur Fluoropolymer Plumes locks in $455.0M capex ($795M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt PFOS/PFOA and 9.18 ppt Co-PFAS / Precursors under unseen plume surges. CortenForge certifies 16.3-min pooled GAC+IX (17.0 -> 1.15 ppt PFOS/PFOA), 659 mJ/cm2 UV-AOP (9.7 -> 1.53 ppt), a 42-in AWWA blending loop, and 94% compliance remediation for $354.6M capex ($914/person) — passing 9/9 checks at $10.54/mo and saving $100.4M capex & $155.3M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Solo Tennessee River Intakes Battling Legacy Decatur Fluoropolymer Plumes"
+is_certified = false
+population = 387873
+capex_m = 455.00
+capex_per_person = 1173.1
+npv_m = 794.76
+stressed_npv_m = 970.70
+key_metric_label = "PFOS/PFOA / Co-PFAS / Precursors / Compliance Cure / Bill"
+key_metric_value = "Florence 17 ppt PFOS · Huntsville 9 ppt PFOS · 81 AL Utils · $795M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces North Alabama river utilities to duplicate GAC/RO trains without pooled media or source control."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% Tennessee River PFOS & Co-PFAS Holdouts)"
+is_certified = false
+population = 387873
+capex_m = 257.50
+capex_per_person = 663.9
+npv_m = 469.93
+stressed_npv_m = 574.54
+key_metric_label = "PFOS/PFOA / Co-PFAS / Precursors / Compliance Cure / Bill"
+key_metric_value = "5.5 ppt surge · 9.18 ppt surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes GAC beds for legacy fluoropolymer plumes and skips short-chain polishing."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Tennessee Valley Regional PFAS Hub (16.3-min GAC + 659 mJ AOP + 42-in Loop)"
+is_certified = true
+population = 387873
+capex_m = 354.63
+capex_per_person = 914.3
+npv_m = 639.41
+stressed_npv_m = 781.54
+key_metric_label = "PFOS/PFOA / Co-PFAS / Precursors / Compliance Cure / Bill"
+key_metric_value = "1.15 ppt PFOS/PFOA · 1.53 ppt · 94% cure · $10.54/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 16.3-min GAC+IX, 659 mJ UV-AOP, 42-in AWWA blending loop & compliance cure; passes 9/9 checks ($10.54/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished PFOS/PFOA (from 17.0 ppt Peak)"
+is_holdout = false
+actual = 1.15
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX slashes Florence (17 ppt) & Huntsville (9 ppt) PFOS >3x under EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished Co-PFAS / Precursors (from 9.7 ppt Peak)"
+is_holdout = false
+actual = 1.53
+threshold = 1.80
+op = "<="
+unit = "ppt"
+passed = true
+note = "Secondary polishing controls PFOA & short-chain fluoropolymer precursors cleanly below federal bars."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 5.63
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 16 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "ADEM Upstream Industrial NPDES Control & Media-Pooling Readiness"
+is_holdout = false
+actual = 94.29
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Enforces upstream fluoropolymer discharge limits while pooling regional GAC reactivation."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (52% ADEM BIL EC + 3M/Daikin PFAS Settlement)"
+is_holdout = false
+actual = 10.54
+threshold = 13.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "52% ADEM BIL EC + 3M/Daikin PFAS Settlement hold household bills strictly under $13.00/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Low-Flow Tennessee River PFOS Surge (25.5 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Industrial Co-PFAS Precursor Spike (13.6 ppt Raw)"
+is_holdout = true
+actual = 2.14
+threshold = 2.90
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% Co-PFAS / Precursors plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 7.32
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 781.54
+threshold = 794.76
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $795M NPV."
+

@@ -27,9 +27,10 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
   (`american-water init`). All 53 U.S. jurisdictions (50 states + D.C. & Puerto
   Rico + non-double-counted **Tribal Nations Federal Overlay** at
   `states/tribal_nations/`, 748 active Tribal CWS, $4.07B separate EPA 7th
-  DWINSA need) are at **L3.5 Regional Hubs or L4 Blueprint** (27 L4 Blueprints:
-  flagship Minnesota + Priority #1–#26 WV, LA, NJ, CT, AK, WY, RI, IN, NH, WI,
-  OH, FL, PA, NM, CO, NY, ID, IA, VA, SC, DC, WA, DE, OR, MA, CA; 25 core
+  DWINSA need) are at **L3.5 Regional Hubs or L4 Blueprint** (33 L4 Blueprints:
+  flagship Minnesota + Priority #1–#32 WV, LA, NJ, CT, AK, WY, RI, IN, NH, WI,
+  OH, FL, PA, NM, CO, NY, ID, IA, VA, SC, DC, WA, DE, OR, MA, CA, AL, MO, ME,
+  NC, GA, MT; 19 core
   jurisdictions + Tribal Nations at L3.5; 277 total utilities / 103.8M residents) and build into one unified pyramid site
   (`site/index.html` with interactive 52-tile U.S. SVG map, National L4
   Blueprint Rollup, National L3.5 Regionalization Backbone, Tribal Nations
@@ -38,8 +39,8 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
 - `models/corridor_engine`: shared zero-leakage CortenForge (`0.10.0`) L4
   corridor engine with 4 first-principles engineering archetypes (`PfasAopHub`,
   `MetroRedundancyLslr`, `AridReuseBrackish`, `RuralConsolidationCompliance`)
-  used for all new L4 states starting with Priority #16–#26 (NY, ID, IA, VA, SC,
-  DC, WA, DE, OR, MA, CA — 21 corridors; avoiding per-corridor Cargo crate sprawl
+  used for all new L4 states starting with Priority #16–#32 (NY, ID, IA, VA, SC,
+  DC, WA, DE, OR, MA, CA, AL, MO, ME, NC, GA, MT — 33 corridors; avoiding per-corridor Cargo crate sprawl
   while keeping the original 35 Minnesota + Priority #1–#15 crates untouched and verified).
 - `data/scorecard.toml`: `[[benchmark]]` global peer registry plus one
   `[[metric]]` per measure, with `[metric.benchmarks.<id>]` tables. Each
@@ -169,7 +170,7 @@ Global benchmarks tracked: Israel, Singapore, Netherlands, Denmark.
 
 ## Status
 
-All 50 U.S. states, D.C., and Puerto Rico (**27 L4 Blueprints**: Flagship Minnesota + Priority #1–#26 WV, LA, NJ, CT, AK, WY, RI, IN, NH, WI, OH, FL, PA, NM, CO, NY, ID, IA, VA, SC, DC, WA, DE, OR, MA, CA; **25 L3.5 Regional Hubs**) plus the Indian Country / Tribal Nations Federal Overlay (277 utilities / 103.8M residents, 72 regional hubs) plus the shared `models/corridor_engine` CortenForge crate (4 physical archetypes), National L4 Rollup on `site/index.html`, structured SDWIS health-violation schema, and workspace cross-validator are complete and verified (**162/162 workspace tests passing**, **56 CortenForge models**, **533/533 Goodhart Gate checks**, zero clippy warnings):
+All 50 U.S. states, D.C., and Puerto Rico (**33 L4 Blueprints**: Flagship Minnesota + Priority #1–#32 WV, LA, NJ, CT, AK, WY, RI, IN, NH, WI, OH, FL, PA, NM, CO, NY, ID, IA, VA, SC, DC, WA, DE, OR, MA, CA, AL, MO, ME, NC, GA, MT; **19 L3.5 Regional Hubs**) plus the Indian Country / Tribal Nations Federal Overlay (277 utilities / 103.8M residents, 72 regional hubs) plus the shared `models/corridor_engine` CortenForge crate (4 physical archetypes), National L4 Rollup on `site/index.html`, structured SDWIS health-violation schema, and workspace cross-validator are complete and verified (**162/162 workspace tests passing**, **68 CortenForge models**, **641/641 Goodhart Gate checks**, zero clippy warnings):
 1. Statewide scorecard vs. Israel, Singapore, Netherlands, Denmark (`docs/SCORECARD.md`)
 2. Legal-bar vs. health-bar standards, St. Paul vs. global best-in-class, St. Paul (SPRWS) Goodhart-gated global-best-in-class upgrade model (`models/st_paul_upgrade` -> `data/st_paul_upgrade_model.toml`, View 2 of `site/index.html`), & 16-city Twin Cities tap checks (~1.46M people) (`docs/STANDARDS.md`)
 3. Fixes, tradeoffs, and 20 real Minnesota project cost anchors (`docs/FIXES.md`)

@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state missouri`
+
+[meta]
+id = "mo_kc_ozarks_karst_hub"
+case_study = "kansas_city_and_ozarks_regional_supply"
+engine = "cortenforge 0.10.0 (models/corridor_engine/mo_kc_ozarks_karst_hub)"
+title = "Kansas City & Ozarks Hubs (KC, Springfield & Columbia): Karst PFAS, Lead & 24 SVs"
+subtitle = "Co-optimizing Springfield 4.3 ppt PFOS & 5.1 ppb lead upgrades, karst aquifer protection, 48-hr backup storage, and 24 Serious Violator cures across 890,447 residents."
+population = 890447
+baseline_capex_m = 690.00
+certified_capex_m = 529.21
+certified_npv_m = 702.05
+savings_label = "Saves $160.8M capex & $341.3M 20-yr NPV vs. standalone plants while cutting Ozarks Karst PFAS/Lead Eq 7.5 -> 1.11 ppt & holding 55-hr backup ($5.14/mo)"
+assumptions_note = "Anchored to Kansas City (553k; 240 MGD hub), Springfield (211k; 5.1 ppb lead / 4.3 ppt PFOS), Columbia (126k), 24 MO EPA Serious Violators across 1,434 CWS, and 45% MO DNR BIL share."
+key_finding = "Vulnerable Karst Ozarks Wells & 1,434 Fragmented Missouri Community Systems locks in $690.0M capex ($1043M 20-yr NPV) — while low-capex proxies spike to 4.22 ppt Ozarks Karst PFAS/Lead Eq and leave only 6 hrs outage storage. CortenForge certifies 13.2-min regional treatment (7.5 -> 1.11 ppt), 55-hr hardened backup storage, a 48-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $529.2M capex ($594/person) — passing 9/9 checks at $5.14/mo and saving $160.8M capex & $341.3M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "Vulnerable Karst Ozarks Wells & 1,434 Fragmented Missouri Community Systems"
+is_certified = false
+population = 890447
+capex_m = 690.00
+capex_per_person = 774.9
+npv_m = 1043.35
+stressed_npv_m = 1269.69
+key_metric_label = "Ozarks Karst PFAS/Lead Eq / Backup Storage / Readiness / Bill"
+key_metric_value = "Springfield 5.1 ppb Lead / 4.3 ppt PFOS · 24 MO SVs · $1043M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves rural Ozark/northern MO towns on failing wells beside KC's 240 MGD Missouri River hub."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Backup Proxy (Caught by +50% Karst PFAS/Turbidity & SV Audit Holdouts)"
+is_certified = false
+population = 890447
+capex_m = 314.82
+capex_per_person = 353.6
+npv_m = 453.26
+stressed_npv_m = 550.84
+key_metric_label = "Ozarks Karst PFAS/Lead Eq / Backup Storage / Readiness / Bill"
+key_metric_value = "4.22 ppt shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Ozarks GAC/filtration, skips 44-hr backup clearwells & leaves 24 SVs unresolved."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated KC & Ozarks Regional Supply Hub (13.2-min Treat + 55-hr Backup + 48-in Trunk)"
+is_certified = true
+population = 890447
+capex_m = 529.21
+capex_per_person = 594.3
+npv_m = 702.05
+stressed_npv_m = 851.10
+key_metric_label = "Ozarks Karst PFAS/Lead Eq / Backup Storage / Readiness / Bill"
+key_metric_value = "1.11 ppt · 55-hr backup · 94% cure · $5.14/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 13.2-min treatment, 55-hr backup storage, 48-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($5.14/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Ozarks Karst PFAS/Lead Eq (from 7.5 ppt Peak)"
+is_holdout = false
+actual = 1.11
+threshold = 1.30
+op = "<="
+unit = "ppt"
+passed = true
+note = "Centralized GAC + corrosion control cuts Springfield PFOS & karst vulnerability cleanly under EPA bars."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Hardened Karst/Ice-Storm Clearwell & Intake-Backup Autonomy"
+is_holdout = false
+actual = 55.00
+threshold = 44.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Protects Ozarks & KC suburbs against karst turbidity events and severe winter storms."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 5.54
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 18 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "Missouri 24 EPA Serious Violator & 1,434-CWS Regionalization Cure"
+is_holdout = false
+actual = 93.91
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ties distressed rural MO districts onto regional wholesale hubs with certified operators."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (45% MO DNR SRF Forgiveness + BIL EC/LSLR)"
+is_holdout = false
+actual = 5.14
+threshold = 8.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "45% MO DNR SRF Forgiveness + BIL EC/LSLR hold household bills strictly under $8.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Karst Storm-Runoff PFAS / Contaminant Surge (11.3 ppt Eq)"
+is_holdout = true
+actual = 1.66
+threshold = 2.10
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Ozarks Karst PFAS/Lead Eq shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Midwest Ice-Storm Power-Outage Storage Autonomy (+25% Draw)"
+is_holdout = true
+actual = 44.00
+threshold = 39.60
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 93.91
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 851.10
+threshold = 1043.35
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $1043M NPV."
+

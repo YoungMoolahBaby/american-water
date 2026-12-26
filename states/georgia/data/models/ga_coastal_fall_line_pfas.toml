@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state georgia`
+
+[meta]
+id = "ga_coastal_fall_line_pfas"
+case_study = "coastal_and_nw_georgia_pfas_saltwater"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ga_coastal_fall_line_pfas)"
+title = "Fall-Line & Coastal Georgia Hubs (Augusta, Columbus & Savannah): 51 ppt PFAS & Salinity"
+subtitle = "Co-optimizing pooled GAC+IX for Augusta 51.2 ppt PFHxS / 51 ppt PFOS & Columbus 33.9 ppt PFOA alongside Savannah coastal surface conversion across 601,958 residents."
+population = 601958
+baseline_capex_m = 825.00
+certified_capex_m = 676.69
+certified_npv_m = 1005.65
+savings_label = "Saves $148.3M capex & $261.0M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 51.0 -> 1.35 ppt & PFHxS & Carpet PFAS 51.2 -> 2.98 ppt ($10.92/mo)"
+assumptions_note = "Anchored to Columbus (229k; 33.9 ppt PFOA / 8.4 ppt PFOS), Augusta (204k; 51.2 ppt PFHxS / 51.0 ppt PFOS / 29.9 ppt PFOA), Savannah (169k; 3.9 ppb lead; coastal Floridan salinity), 43 GA PFAS utilities (1.74M), and 48% GEFA/settlement share."
+key_finding = "Standalone Fall-Line/NW Carpet-Corridor PFAS Plants & Saltwater-Stressed Coastal Wells locks in $825.0M capex ($1267M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt PFOS/PFOA and 48.43 ppt PFHxS & Carpet PFAS under unseen plume surges. CortenForge certifies 22.0-min pooled GAC+IX (51.0 -> 1.35 ppt PFOS/PFOA), 1016 mJ/cm2 UV-AOP (51.2 -> 2.98 ppt), a 54-in AWWA blending loop, and 94% compliance remediation for $676.7M capex ($1124/person) — passing 9/9 checks at $10.92/mo and saving $148.3M capex & $261.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Standalone Fall-Line/NW Carpet-Corridor PFAS Plants & Saltwater-Stressed Coastal Wells"
+is_certified = false
+population = 601958
+capex_m = 825.00
+capex_per_person = 1370.5
+npv_m = 1266.69
+stressed_npv_m = 1542.11
+key_metric_label = "PFOS/PFOA / PFHxS & Carpet PFAS / Compliance Cure / Bill"
+key_metric_value = "Augusta 51 ppt PFOS/PFHxS · Columbus 33.9 ppt PFOA · 25 GA SVs · $1267M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves Augusta, Columbus, NW Georgia & coastal towns facing extreme PFAS & Floridan salinity alone."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% Savannah/Chattahoochee PFOS & PFHxS Holdouts)"
+is_certified = false
+population = 601958
+capex_m = 480.11
+capex_per_person = 797.6
+npv_m = 740.02
+stressed_npv_m = 901.02
+key_metric_label = "PFOS/PFOA / PFHxS & Carpet PFAS / Compliance Cure / Bill"
+key_metric_value = "5.5 ppt surge · 48.43 ppt surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Augusta/Columbus GAC beds for 51 ppt plumes and skips Savannah coastal conversion."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Fall-Line & Coastal Georgia PFAS Hub (22.0-min GAC + 1016 mJ AOP + 54-in Loop)"
+is_certified = true
+population = 601958
+capex_m = 676.69
+capex_per_person = 1124.1
+npv_m = 1005.65
+stressed_npv_m = 1223.23
+key_metric_label = "PFOS/PFOA / PFHxS & Carpet PFAS / Compliance Cure / Bill"
+key_metric_value = "1.35 ppt PFOS/PFOA · 2.98 ppt · 94% cure · $10.92/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 22.0-min GAC+IX, 1016 mJ UV-AOP, 54-in AWWA blending loop & compliance cure; passes 9/9 checks ($10.92/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished PFOS/PFOA (from 51.0 ppt Peak)"
+is_holdout = false
+actual = 1.35
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Deep-bed pooled GAC+IX slashes Augusta (51 ppt) & Columbus (33.9 ppt) cleanly >3x under EPA's 4 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished PFHxS & Carpet PFAS (from 51.2 ppt Peak)"
+is_holdout = false
+actual = 2.98
+threshold = 3.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Anion-exchange polishing holds 51.2 ppt PFHxS & carpet-corridor PFAS cleanly below EPA's 10 ppt MCL."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 5.47
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 18 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "Savannah Coastal Surface Shift & 25 Rural Georgia Serious Violator Cure"
+is_holdout = false
+actual = 93.99
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Offloads saltwater-stressed Floridan wells and cures Georgia's 25 rural EPA Serious Violators."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (54% GA GEFA BIL EC + Carpet/3M PFAS Settlement)"
+is_holdout = false
+actual = 10.92
+threshold = 13.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "54% GA GEFA BIL EC + Carpet/3M PFAS Settlement hold household bills strictly under $13.00/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Low-Flow Augusta / Coosa PFAS Surge (76.5 ppt Raw)"
+is_holdout = true
+actual = 2.03
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Multi-Compound PFHxS Plume Spike (71.7 ppt Raw)"
+is_holdout = true
+actual = 4.17
+threshold = 5.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% PFHxS & Carpet PFAS plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 7.11
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 1223.23
+threshold = 1266.69
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $1267M NPV."
+

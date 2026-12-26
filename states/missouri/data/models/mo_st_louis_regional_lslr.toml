@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state missouri`
+
+[meta]
+id = "mo_st_louis_regional_lslr"
+case_study = "st_louis_city_county_split_and_lslr"
+engine = "cortenforge 0.10.0 (models/corridor_engine/mo_st_louis_regional_lslr)"
+title = "St. Louis City–County Regional Grid: 240 MGD Idle Capacity & Pooled LSLR"
+subtitle = "Co-optimizing St. Louis City's 240+ MGD spare river filtration with County interconnects and pooled no-cost block LSLR (117,273 MO lead/GRR lines) across 1,415,709 residents."
+population = 1415709
+baseline_capex_m = 1580.00
+certified_capex_m = 1401.54
+certified_npv_m = 1716.31
+savings_label = "Saves $178.5M capex & $461.7M 20-yr NPV vs. piecemeal urban patches while cutting lead 6.2 -> 1.21 ppb & holding 100%+ drought-outage backup ($8.95/mo)"
+assumptions_note = "Anchored to St. Louis City (305k; 240+ MGD spare capacity; $500M LSLR anchor), St. Louis County MoAm (1.11M), 117,273 MO lead/GRR lines, and 42% MO DNR BIL/WIFIA share."
+key_finding = "Divided St. Louis City–County Grids & Piecemeal Private-Side LSLR ($500M+ Anchor) locks in $1580.0M capex ($2178M 20-yr NPV) — while low-capex proxies drop to 65% drought-outage coverage and spike to 3.5 ppb tap lead during excavation. CortenForge certifies 84 MGD regional backup transfer via a 72-in AWWA trunk, 9.3-yr pooled block LSLR (6.2 -> 1.21 ppb), and 95% OCCT/leak remediation for $1401.5M capex ($990/person) — passing 9/9 checks at $8.95/mo and saving $178.5M capex & $461.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Divided St. Louis City–County Grids & Piecemeal Private-Side LSLR ($500M+ Anchor)"
+is_certified = false
+population = 1415709
+capex_m = 1580.00
+capex_per_person = 1116.0
+npv_m = 2177.97
+stressed_npv_m = 2643.47
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "117,273 MO Lead/GRR Lines (18.7/1k) · 240 MGD Idle · $2178M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Strands 240+ MGD of idle City river capacity while private-side barriers stall 117k Missouri lead lines."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-LSLR Proxy (Caught by River-Flood Outage & Excavation Lead Holdouts)"
+is_certified = false
+population = 1415709
+capex_m = 1081.03
+capex_per_person = 763.6
+npv_m = 1381.35
+stressed_npv_m = 1672.63
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "65% outage cov · 3.5 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 5
+checks_total = 9
+summary = "Stretches St. Louis LSLR past 2037 and skips City–County bidirectional drought/flood interties."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated St. Louis Unified Regional Grid (84 MGD Backup + 72-in Trunk + 9.3-yr LSLR)"
+is_certified = true
+population = 1415709
+capex_m = 1401.54
+capex_per_person = 990.0
+npv_m = 1716.31
+stressed_npv_m = 2075.32
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "1.21 ppb lead · 9.3-yr LSLR · 95% OCCT · $8.95/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 84 MGD regional backup, 72-in AWWA trunk, 9.3-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($8.95/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 6.2 ppb Peak)"
+is_holdout = false
+actual = 1.21
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "No-cost full curb-to-tap block LSLR eliminates buried lead risk >2x below Dutch 5.0 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 9.35
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Unified City–County Wholesale Agreement & Aging-Main Leak Cure"
+is_holdout = false
+actual = 94.69
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Turns idle Chain of Rocks/Howard Bend headroom into regional revenue funding full LSLR."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 5.27
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 18 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (42% MO DNR BIL LSLR + EPA WIFIA + PSC Credits)"
+is_holdout = false
+actual = 8.95
+threshold = 9.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "42% MO DNR BIL LSLR + EPA WIFIA + PSC Credits hold household bills strictly under $9.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen Mississippi/Missouri River Flood-Outage + -28% Low-Flow Coverage"
+is_holdout = true
+actual = 105.47
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Bidirectional City–County wholesale interconnects sustain >=100% regional delivery."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 1.75
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 6.85
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 2075.32
+threshold = 2177.97
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $2178M NPV."
+

@@ -2,13 +2,19 @@
 
 #![forbid(unsafe_code)]
 
+pub mod alabama;
 pub mod california;
 pub mod delaware;
 pub mod district_of_columbia;
+pub mod georgia;
 pub mod idaho;
 pub mod iowa;
+pub mod maine;
 pub mod massachusetts;
+pub mod missouri;
+pub mod montana;
 pub mod new_york;
+pub mod north_carolina;
 pub mod oregon;
 pub mod south_carolina;
 pub mod virginia;
@@ -31,6 +37,12 @@ pub fn run_all_corridors() -> Result<Vec<CorridorOutput>, OptError> {
     out.extend(oregon::run()?);
     out.extend(massachusetts::run()?);
     out.extend(california::run()?);
+    out.extend(alabama::run()?);
+    out.extend(missouri::run()?);
+    out.extend(maine::run()?);
+    out.extend(north_carolina::run()?);
+    out.extend(georgia::run()?);
+    out.extend(montana::run()?);
     Ok(out)
 }
 
@@ -47,6 +59,12 @@ pub fn run_state_corridors(state_id: &str) -> Result<Vec<CorridorOutput>, OptErr
         "oregon" => oregon::run(),
         "massachusetts" => massachusetts::run(),
         "california" => california::run(),
+        "alabama" => alabama::run(),
+        "missouri" => missouri::run(),
+        "maine" => maine::run(),
+        "north_carolina" => north_carolina::run(),
+        "georgia" => georgia::run(),
+        "montana" => montana::run(),
         other => panic!("unknown state_id '{other}' in models/corridor_engine"),
     }
 }

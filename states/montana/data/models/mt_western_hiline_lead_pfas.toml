@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state montana`
+
+[meta]
+id = "mt_western_hiline_lead_pfas"
+case_study = "northern_plains_and_western_mt_regional_systems"
+engine = "cortenforge 0.10.0 (models/corridor_engine/mt_western_hiline_lead_pfas)"
+title = "Western Valleys & Hi-Line Hubs (Missoula, Great Falls & Kalispell): 12 ppb Lead & PFAS"
+subtitle = "Co-optimizing full LSLR cutting Great Falls 12.0 ppb tap lead (>2027 EPA 10 ppb bar), Kalispell 6.6 ppt PFOS polishing, and Hi-Line rural pipelines across 153,200 residents."
+population = 153200
+baseline_capex_m = 335.00
+certified_capex_m = 267.85
+certified_npv_m = 376.68
+savings_label = "Saves $67.1M capex & $175.8M 20-yr NPV vs. piecemeal urban patches while cutting lead 12.0 -> 2.05 ppb & holding 100%+ drought-outage backup ($13.37/mo)"
+assumptions_note = "Anchored to Missoula (68k), Great Falls (60k; 12.0 ppb tap lead > EPA 2027 10 ppb LCRI bar), Kalispell (25k; 6.6 ppt PFOS / 5.0 ppt PFHxS), 24 failing MT CWS / 8 SVs, 4,037 lead lines, and 56% DEQ/USBR share."
+key_finding = "Great Falls 12 ppb Lead Exposure, Kalispell AFFF & Isolated Hi-Line Rural Wells locks in $335.0M capex ($552M 20-yr NPV) — while low-capex proxies drop to 77% drought-outage coverage and spike to 6.7 ppb tap lead during excavation. CortenForge certifies 15 MGD regional backup transfer via a 30-in AWWA trunk, 7.5-yr pooled block LSLR (12.0 -> 2.05 ppb), and 93% OCCT/leak remediation for $267.9M capex ($1748/person) — passing 9/9 checks at $13.37/mo and saving $67.1M capex & $175.8M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Great Falls 12 ppb Lead Exposure, Kalispell AFFF & Isolated Hi-Line Rural Wells"
+is_certified = false
+population = 153200
+capex_m = 335.00
+capex_per_person = 2186.7
+npv_m = 552.45
+stressed_npv_m = 673.81
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "Great Falls 12.0 ppb Lead · Kalispell 6.6 ppt PFOS · 24 MT Vios · $552M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves Great Falls above EPA's 2027 10 ppb LCRI bar while 851 tiny MT systems face rural compliance failures."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-LSLR Proxy (Caught by Sub-Zero Drought & Excavation Lead Holdouts)"
+is_certified = false
+population = 153200
+capex_m = 202.62
+capex_per_person = 1322.6
+npv_m = 329.26
+stressed_npv_m = 401.45
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "77% outage cov · 6.7 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Leaves Great Falls above 5 ppb Dutch / 10 ppb EPA bars and skips Hi-Line regional connections."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated Western Valleys & Hi-Line Regional Grid (15 MGD Backup + 30-in Trunk + 7.5-yr LSLR)"
+is_certified = true
+population = 153200
+capex_m = 267.85
+capex_per_person = 1748.4
+npv_m = 376.68
+stressed_npv_m = 457.46
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "2.05 ppb lead · 7.5-yr LSLR · 93% OCCT · $13.37/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 15 MGD regional backup, 30-in AWWA trunk, 7.5-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($13.37/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 12.0 ppb Peak)"
+is_holdout = false
+actual = 2.05
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Accelerated full curb-to-tap LSLR drops Great Falls (12.0 ppb) >5x to cleanly below Dutch 5.0 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 7.50
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Kalispell 6.6 ppt PFOS Polishing & 24 Failing Rural MT CWS Cure"
+is_holdout = false
+actual = 92.75
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pairs Kalispell GAC/AFFF polishing with circuit-rider & Hi-Line rural pipeline compliance cures."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 5.34
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 14 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (70% USBR Hi-Line Federal + MT DEQ BIL LSLR/EC)"
+is_holdout = false
+actual = 13.37
+threshold = 13.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "70% USBR Hi-Line Federal + MT DEQ BIL LSLR/EC hold household bills strictly under $13.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen -28% Missouri/Flathead Low-Flow & Sub-Zero Freeze Outage Coverage"
+is_holdout = true
+actual = 105.23
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Regional rural water authorities (North Central/Dry Prairie) sustain >=100% Hi-Line delivery."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 2.97
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 6.94
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 457.46
+threshold = 552.45
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $552M NPV."
+

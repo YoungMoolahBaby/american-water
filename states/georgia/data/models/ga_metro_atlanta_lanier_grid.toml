@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state georgia`
+
+[meta]
+id = "ga_metro_atlanta_lanier_grid"
+case_study = "metro_atlanta_lanier_and_main_renewal"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ga_metro_atlanta_lanier_grid)"
+title = "Metro Atlanta Chattahoochee/Lanier Grid (Atlanta & Gwinnett): Trunk Renewal & Redundancy"
+subtitle = "Co-optimizing Lake Lanier/Chattahoochee dual-trunk redundancy (preventing 2024-style Atlanta main collapses), leak reduction, and 54k-line LSLR across 2,064,893 residents."
+population = 2064893
+baseline_capex_m = 1950.00
+certified_capex_m = 1608.95
+certified_npv_m = 1973.51
+savings_label = "Saves $341.0M capex & $710.4M 20-yr NPV vs. piecemeal urban patches while cutting lead 4.5 -> 0.88 ppb & holding 100%+ drought-outage backup ($8.28/mo)"
+assumptions_note = "Anchored to Atlanta (1.09M; 1.4 ppb lead; aging 100-yr feeder mains), Gwinnett County (975k; Lake Lanier hub), 53,857 GA lead/GRR lines, $45.2B GA backlog, and 35% WIFIA/GEFA share."
+key_finding = "Aging Single-Trunk Atlanta Mains & Fragmented Metro Lanier Drought Planning locks in $1950.0M capex ($2684M 20-yr NPV) — while low-capex proxies drop to 65% drought-outage coverage and spike to 2.5 ppb tap lead during excavation. CortenForge certifies 103 MGD regional backup transfer via a 84-in AWWA trunk, 9.4-yr pooled block LSLR (4.5 -> 0.88 ppb), and 94% OCCT/leak remediation for $1609.0M capex ($779/person) — passing 9/9 checks at $8.28/mo and saving $341.0M capex & $710.4M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Aging Single-Trunk Atlanta Mains & Fragmented Metro Lanier Drought Planning"
+is_certified = false
+population = 2064893
+capex_m = 1950.00
+capex_per_person = 944.4
+npv_m = 2683.88
+stressed_npv_m = 3257.35
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "2024 Atlanta Trunk Failure · 53,857 GA Lead/GRR · $45.2B · $2684M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves core Atlanta trunks vulnerable to catastrophic multi-day breaks amid tri-state Lanier drought."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Unrepaired Proxy (Caught by Lanier Drought-Outage & Main-Break Holdouts)"
+is_certified = false
+population = 2064893
+capex_m = 1140.82
+capex_per_person = 552.5
+npv_m = 1489.52
+stressed_npv_m = 1804.86
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "65% outage cov · 2.5 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 6
+checks_total = 9
+summary = "Defers Atlanta trunk redundancy, DMA leak repair & Georgia's 53,857-line LSLR."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated Metro Atlanta & Gwinnett Resilient Grid (103 MGD Backup + 84-in Trunk + 9.4-yr LSLR)"
+is_certified = true
+population = 2064893
+capex_m = 1608.95
+capex_per_person = 779.2
+npv_m = 1973.51
+stressed_npv_m = 2386.44
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "0.88 ppb lead · 9.4-yr LSLR · 94% OCCT · $8.28/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 103 MGD regional backup, 84-in AWWA trunk, 9.4-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($8.28/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 4.5 ppb Peak)"
+is_holdout = false
+actual = 0.88
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Coordinated block LSLR & corrosion stability hold metro tap lead cleanly <1.5 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 9.36
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Century-Old Atlanta Feeder-Main Replacement & DMA Leak Cure"
+is_holdout = false
+actual = 93.78
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replaces brittle downtown transmission mains and cuts water loss across Metro Atlanta."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 4.75
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 20 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (35% EPA WIFIA + GA GEFA BIL LSLR + MNGWPD)"
+is_holdout = false
+actual = 8.28
+threshold = 9.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "35% EPA WIFIA + GA GEFA BIL LSLR + MNGWPD hold household bills strictly under $9.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen Tri-State Lanier -28% Drought + Major Feeder-Main Break Coverage"
+is_holdout = true
+actual = 105.64
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Atlanta–Gwinnett bidirectional feeder loops & Bellwood Quarry storage hold >=100% supply."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 1.28
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 6.18
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 2386.44
+threshold = 2683.88
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $2684M NPV."
+

@@ -16,7 +16,8 @@
           <a class="dir-link" href="../index.html"><span class="pyr-tri" aria-hidden="true">&#9650;</span> American Water · 50 States, DC, PR &amp; Tribal</a>
           <label class="sr-only" for="state-jump">Jump to state, territory, or Tribal Nations</label>
           <select id="state-jump" class="state-select" aria-label="Switch state, territory, or Tribal Nations">
-            <optgroup label="L4 · Blueprint Apex (27)">
+            <optgroup label="L4 · Blueprint Apex (33)">
+              <option value="../alabama/index.html">AL · Alabama [L4]</option>
               <option value="../alaska/index.html">AK · Alaska [L4]</option>
               <option value="../california/index.html">CA · California [L4]</option>
               <option value="../colorado/index.html">CO · Colorado [L4]</option>
@@ -24,16 +25,21 @@
               <option value="../delaware/index.html">DE · Delaware [L4]</option>
               <option value="../district_of_columbia/index.html">DC · District of Columbia [L4]</option>
               <option value="../florida/index.html">FL · Florida [L4]</option>
+              <option value="../georgia/index.html">GA · Georgia [L4]</option>
               <option value="../idaho/index.html">ID · Idaho [L4]</option>
               <option value="../indiana/index.html">IN · Indiana [L4]</option>
               <option value="../iowa/index.html">IA · Iowa [L4]</option>
               <option value="../louisiana/index.html">LA · Louisiana [L4]</option>
+              <option value="index.html" selected>ME · Maine [L4]</option>
               <option value="../massachusetts/index.html">MA · Massachusetts [L4]</option>
               <option value="../minnesota/index.html">MN · Minnesota [L4]</option>
+              <option value="../missouri/index.html">MO · Missouri [L4]</option>
+              <option value="../montana/index.html">MT · Montana [L4]</option>
               <option value="../new_hampshire/index.html">NH · New Hampshire [L4]</option>
               <option value="../new_jersey/index.html">NJ · New Jersey [L4]</option>
               <option value="../new_mexico/index.html">NM · New Mexico [L4]</option>
               <option value="../new_york/index.html">NY · New York [L4]</option>
+              <option value="../north_carolina/index.html">NC · North Carolina [L4]</option>
               <option value="../ohio/index.html">OH · Ohio [L4]</option>
               <option value="../oregon/index.html">OR · Oregon [L4]</option>
               <option value="../pennsylvania/index.html">PA · Pennsylvania [L4]</option>
@@ -45,24 +51,18 @@
               <option value="../wisconsin/index.html">WI · Wisconsin [L4]</option>
               <option value="../wyoming/index.html">WY · Wyoming [L4]</option>
             </optgroup>
-            <optgroup label="L3 · Metro Tap States (25, A–Z)">
-              <option value="../alabama/index.html">AL · Alabama [L3]</option>
+            <optgroup label="L3 · Metro Tap States (19, A–Z)">
               <option value="../arizona/index.html">AZ · Arizona [L3]</option>
               <option value="../arkansas/index.html">AR · Arkansas [L3]</option>
-              <option value="../georgia/index.html">GA · Georgia [L3]</option>
               <option value="../hawaii/index.html">HI · Hawaii [L3]</option>
               <option value="../illinois/index.html">IL · Illinois [L3]</option>
               <option value="../kansas/index.html">KS · Kansas [L3]</option>
               <option value="../kentucky/index.html">KY · Kentucky [L3]</option>
-              <option value="index.html" selected>ME · Maine [L3]</option>
               <option value="../maryland/index.html">MD · Maryland [L3]</option>
               <option value="../michigan/index.html">MI · Michigan [L3]</option>
               <option value="../mississippi/index.html">MS · Mississippi [L3]</option>
-              <option value="../missouri/index.html">MO · Missouri [L3]</option>
-              <option value="../montana/index.html">MT · Montana [L3]</option>
               <option value="../nebraska/index.html">NE · Nebraska [L3]</option>
               <option value="../nevada/index.html">NV · Nevada [L3]</option>
-              <option value="../north_carolina/index.html">NC · North Carolina [L3]</option>
               <option value="../north_dakota/index.html">ND · North Dakota [L3]</option>
               <option value="../oklahoma/index.html">OK · Oklahoma [L3]</option>
               <option value="../puerto_rico/index.html">PR · Puerto Rico [L3]</option>
@@ -77,14 +77,14 @@
             </optgroup>
           </select>
         </div>
-        <div class="pyramid-steps" title="Pyramid depth: L3 · Metro Tap Checks" aria-label="State pyramid depth: L3 · Metro Tap Checks">
-          <span class="pstep done"><span class="mono">L1</span> Baseline</span>          <span class="pstep done"><span class="mono">L2</span> State Rules</span>          <span class="pstep current"><span class="mono">L3</span> City Taps</span>          <span class="pstep upcoming"><span class="mono">L4</span> Blueprint</span>
+        <div class="pyramid-steps" title="Pyramid depth: L4 · Blueprint &amp; Live WASM" aria-label="State pyramid depth: L4 · Blueprint &amp; Live WASM">
+          <span class="pstep done"><span class="mono">L1</span> Baseline</span>          <span class="pstep done"><span class="mono">L2</span> State Rules</span>          <span class="pstep done"><span class="mono">L3</span> City Taps</span>          <span class="pstep current"><span class="mono">L4</span> Blueprint</span>
         </div>
       </div>
     </div>
     <div class="container header-inner">
       <div>
-        <div class="brand">Maine Water <span class="tier-badge tier-3 mono">L3</span></div>
+        <div class="brand">Maine Water <span class="tier-badge tier-4 mono">L4</span></div>
         <div class="tagline">Portland, Bangor, Kennebec &amp; Southern Maine &amp; Statewide Scorecard — Measuring the Gap to Global Best-in-Class</div>
       </div>
       <div class="meta-pills mono">
@@ -102,11 +102,19 @@
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">5 cities</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">10</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">4 seams</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="blueprint">Blueprint <span class="tab-count mono">10-yr</span></button>
       </div>
     </nav>
   </header>
 
   <main class="container main-content">
+    <div class="vision-banner">
+      <div class="vision-copy">
+        <span class="pill pill-pass mono">L4 Engineering Blueprint</span>
+        <strong>Maine</strong> is a Goodhart-gated L4 blueprint inside <strong>American Water</strong> — an open, zero-drift drinking-water scorecard spanning <strong>all 50 U.S. states, D.C., Puerto Rico &amp; Tribal Nations</strong> and <strong>277 utilities</strong>.
+      </div>
+      <a class="vision-cta" href="../index.html">Explore U.S. Map (50 States, DC, PR &amp; Tribal) &amp; 277-Utility Explorer &rarr;</a>
+    </div>
 <section id="view-scorecard" class="view-panel" data-view="scorecard">
 <div class="kpi-grid">
   <article class="kpi-card">
@@ -453,6 +461,90 @@
 <div class="seam-row seam-lever"><strong>CortenForge engineering question:</strong> Candidate L4 CortenForge model: evaluate shared-operator regional water districts and targeted main consolidation vs. subsidized NSF-58 POU RO programs for dispersed rural Maine households under deep-frost burial cost holdouts.</div>
 <div class="seam-foot"><div class="tag-list"><span class="muted small">Cities:</span><a class="jump-chip" href="#tap/bangor" data-jump-city="bangor">Bangor</a><a class="jump-chip" href="#tap/waterville_kwd" data-jump-city="waterville_kwd">Waterville (Kennebec Water District)</a></div><a class="src-link" href="https://www.pwd.org/" target="_blank" rel="noopener noreferrer">pwd.org &#8599;</a></div></article>
 </div>
+<div class="card" id="model-me_central_north_districts" data-state-model="me_central_north_districts">
+<div class="card-head"><div><h3 class="card-title">CortenForge L4 Model: Central &amp; Eastern Maine Hubs (Bangor &amp; Waterville/KWD): 7.45 ppb Lead &amp; Small Districts</h3><p class="card-desc">Co-optimizing corrosive soft-water LSLR/OCCT cutting Bangor 7.45 ppb tap lead, Waterville 6.4 ppt PFOA polishing, and small-district consolidation across 49,358 core residents.</p></div><span class="pill pill-pass mono">Goodhart Gate 9/9 (4 holdouts)</span></div>
+<div class="callout-bar" style="margin-bottom:0.85rem"><div><strong>Key Finding:</strong> 386 Tiny Maine Water Districts Facing $4,241/p Backlog, 7.45 ppb Lead &amp; 6.4 ppt PFOA locks in $235.0M capex ($418M 20-yr NPV) — while low-capex proxies drop to 104% drought-outage coverage and spike to 4.2 ppb tap lead during excavation. CortenForge certifies 7 MGD regional backup transfer via a 24-in AWWA trunk, 9.4-yr pooled block LSLR (7.5 -&gt; 1.43 ppb), and 100% OCCT/leak remediation for $179.9M capex ($3646/person) — passing 9/9 checks at $13.95/mo and saving $55.1M capex &amp; $150.4M 20-yr NPV.</div><span class="pill pill-pass mono">Saves $55.1M capex &amp; $150.4M 20-yr NPV vs. piecemeal urban patches while cutting lead 7.5 -&gt; 1.43 ppb &amp; holding 100%+ drought-outage backup ($13.95/mo)</span></div>
+<p class="small muted" style="margin:0 0 0.75rem"><strong>Engine:</strong> <code>cortenforge 0.10.0 (models/corridor_engine/me_central_north_districts)</code> · <strong>Anchors vs. assumptions:</strong> Anchored to Bangor (27k; 7.45 ppb lead &gt; Dutch 5 ppb), Waterville KWD (22k; 6.4 ppt PFOA), regional Penobscot/Kennebec rate base (~34k households), 386 ME CWS, $6.0B ($4,241/p) backlog, and 58% MMBB/BIL share.</p>
+<figure class="svg-chart-wrap"><figcaption class="small muted" style="margin-bottom:0.35rem"><strong>Chart:</strong> Capex (solid bar) and 20-year NPV (lighter bar) across scenarios for Central &amp; Eastern Maine Hubs (Bangor &amp; Waterville/KWD): 7.45 ppb Lead &amp; Small Districts. Green = Goodhart Gate PASS; red = FAIL (naive proxy or uncertified path).</figcaption><svg viewBox="0 0 740 196" class="data-svg" role="img" aria-label="Central &amp; Eastern Maine Hubs (Bangor &amp; Waterville/KWD): 7.45 ppb Lead &amp; Small Districts">
+<rect x="0" y="0" width="740" height="196" fill="#faf9f7" rx="6"/><text x="16" y="22" font-size="11" font-weight="700" fill="#14191f">Scenario Comparison: Capex vs. 20-yr NPV ($M)</text><rect x="480" y="12" width="10" height="10" fill="#0d6832" rx="2"/><text x="494" y="21" font-size="9.5" fill="#14191f">PASS Capex</text><rect x="562" y="12" width="10" height="10" fill="#dc2626" rx="2"/><text x="576" y="21" font-size="9.5" fill="#14191f">FAIL Capex</text><rect x="642" y="12" width="10" height="10" fill="#94a3b8" opacity="0.55" rx="2"/><text x="656" y="21" font-size="9.5" fill="#14191f">20-yr NPV</text><text x="206" y="51.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">386 Tiny Maine Water Districts </text>
+<text x="206" y="64.0" text-anchor="end" font-size="8.8" fill="#dc2626" font-family="ui-monospace,monospace">FAIL 3/9</text>
+<rect x="215.0" y="40.0" width="161.9" height="13" fill="#dc2626" rx="2"/>
+<rect x="215.0" y="56.0" width="288.2" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="50.0" font-size="9.5" font-weight="700" fill="#dc2626" font-family="ui-monospace,monospace">$235.0M cap</text>
+<text x="630" y="64.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$418.5M NPV</text>
+<text x="206" y="97.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">Naive Slow-LSLR Proxy (Caught b</text>
+<text x="206" y="110.0" text-anchor="end" font-size="8.8" fill="#dc2626" font-family="ui-monospace,monospace">FAIL 4/9</text>
+<rect x="215.0" y="86.0" width="100.0" height="13" fill="#dc2626" rx="2"/>
+<rect x="215.0" y="102.0" width="180.4" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="96.0" font-size="9.5" font-weight="700" fill="#dc2626" font-family="ui-monospace,monospace">$145.2M cap</text>
+<text x="630" y="110.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$261.9M NPV</text>
+<text x="206" y="143.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">Goodhart-Gated Central &amp; Easter</text>
+<text x="206" y="156.0" text-anchor="end" font-size="8.8" fill="#0d6832" font-family="ui-monospace,monospace">PASS 9/9</text>
+<rect x="215.0" y="132.0" width="123.9" height="13" fill="#0d6832" rx="2"/>
+<rect x="215.0" y="148.0" width="184.6" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="142.0" font-size="9.5" font-weight="700" fill="#0d6832" font-family="ui-monospace,monospace">$179.9M cap</text>
+<text x="630" y="156.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$268.1M NPV</text>
+</svg></figure>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Scenario</th><th class="num">Capex (2026$)</th><th class="num">$/Person</th><th class="num">20-yr NPV</th><th class="num">Stressed NPV</th><th>Key Physics</th><th>Goodhart Gate</th></tr></thead><tbody>
+<tr><td><strong>386 Tiny Maine Water Districts Facing $4,241/p Backlog, 7.45 ppb Lead &amp; 6.4 ppt PFOA</strong><div class="small muted">Leaves tiny rural Penobscot/Kennebec districts duplicating soft-water corrosion &amp; PFAS fixes alone.</div></td><td class="num mono"><strong>$235.0M</strong></td><td class="num mono">$4,761</td><td class="num mono">$418.5M</td><td class="num mono">$511.3M</td><td class="small mono">Bangor 7.45 ppb Lead · Waterville 6.4 ppt PFOA · 46.7% Wells · $418M NPV</td><td><span class="pill pill-fail mono">FAIL 3/9</span></td></tr>
+<tr><td><strong>Naive Slow-LSLR Proxy (Caught by Winter Freeze Outage &amp; Excavation Lead Holdouts)</strong><div class="small muted">Leaves Bangor above the Dutch 5.0 ppb lead cap and skips rural district interconnections.</div></td><td class="num mono"><strong>$145.2M</strong></td><td class="num mono">$2,942</td><td class="num mono">$261.9M</td><td class="num mono">$320.1M</td><td class="small mono">104% outage cov · 4.2 ppb lead shock · 17.5-yr LSLR (fails)</td><td><span class="pill pill-fail mono">FAIL 4/9</span></td></tr>
+<tr><td><strong>Goodhart-Gated Central &amp; Eastern Maine Regional Grid (7 MGD Backup + 24-in Trunk + 9.4-yr LSLR)</strong><div class="small muted">Pairs 7 MGD regional backup, 24-in AWWA trunk, 9.4-yr block LSLR &amp; OCCT/leak cure; passes 9/9 checks ($13.95/mo).</div></td><td class="num mono"><strong>$179.9M</strong></td><td class="num mono">$3,646</td><td class="num mono">$268.1M</td><td class="num mono">$326.1M</td><td class="small mono">1.43 ppb lead · 9.4-yr LSLR · 100% OCCT · $13.95/mo</td><td><span class="pill pill-pass mono">PASS 9/9</span></td></tr>
+</tbody></table></div>
+<details class="ref-details" style="margin-top:0.85rem;border-top:1px solid var(--border);padding-top:0.65rem"><summary class="ref-summary">Inspect all 9 Goodhart Gate checks (5 code + 4 unseen holdout shocks)</summary>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Type</th><th>Check</th><th class="num">Actual</th><th class="num">Requirement</th><th>Result</th><th>Margin &amp; Rationale</th></tr></thead><tbody>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Post-LSLR Metro Tap Lead (from 7.5 ppb Peak)</strong></td><td class="num mono">1.43 ppb</td><td class="num mono">&lt;= 2.30 ppb</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Corrosive soft-water OCCT + full lead/fixture removal pulls Bangor (7.45 ppb) cleanly below 2.0 ppb.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)</strong></td><td class="num mono">9.40 yr</td><td class="num mono">&lt;= 10.00 yr</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Retires buried customer &amp; public lead service lines ahead of EPA&#39;s binding 2037 deadline.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Waterville 6.4 ppt PFOA Polishing &amp; Tiny-District Merger Readiness</strong></td><td class="num mono">100.00 %</td><td class="num mono">&gt;= 92.00 %</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Pools certified operators across Penobscot/Kennebec towns and treats Waterville PFOA below 4 ppt.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>AWWA Regional Redundancy Trunk Peak Velocity</strong></td><td class="num mono">5.66 ft/s</td><td class="num mono">&lt;= 6.00 ft/s</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Commercial AWWA C151 velocity ceiling across 10 miles of regional transmission.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Net Monthly Household Bill Delta (72% ME MMBB Disadvantaged SRF + USDA Rural + BIL)</strong></td><td class="num mono">13.95 $/mo</td><td class="num mono">&lt;= 15.50 $/mo</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">72% ME MMBB Disadvantaged SRF + USDA Rural + BIL hold household bills strictly under $15.50/mo.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen Sub-Zero Maine Winter Main-Break / Drought Backup Coverage</strong></td><td class="num mono">115.87 %</td><td class="num mono">&gt;= 100.00 %</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Interconnected regional water districts sustain &gt;=100% winter emergency delivery.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +45% Street-Excavation Lead Disturbance Ceiling</strong></td><td class="num mono">2.07 ppb</td><td class="num mono">&lt;= 4.50 ppb</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity</strong></td><td class="num mono">7.36 ft/s</td><td class="num mono">&lt;= 7.50 ft/s</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +20% Capex / +25% O&amp;M vs. Siloed Urban Patches</strong></td><td class="num mono">326.10 $M</td><td class="num mono">&lt;= 418.47 $M</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Even under +20% inflation, pooled LSLR &amp; Great Lakes/Croton backup beat siloed $418M NPV.</td></tr>
+</tbody></table></div></details>
+</div>
+<div class="card" id="model-me_southern_sebago_pfas" data-state-model="me_southern_sebago_pfas">
+<div class="card-head"><div><h3 class="card-title">CortenForge L4 Model: Southern Maine Sebago Hub (Portland, Biddeford-Saco &amp; Sanford): Biosolids PFAS &amp; Vios</h3><p class="card-desc">Co-optimizing Sebago Lake wholesale interties, pooled GAC+IX for Sanford 7.1 ppt PFOS / 6.8 ppt PFOA, and Biddeford-Saco compliance cure across 191,904 residents.</p></div><span class="pill pill-pass mono">Goodhart Gate 9/9 (4 holdouts)</span></div>
+<div class="callout-bar" style="margin-bottom:0.85rem"><div><strong>Key Finding:</strong> Isolated Coastal Maine Districts Facing Biosolids/AFFF PFAS &amp; 20-&gt;4 ppt Cliff locks in $295.0M capex ($601M 20-yr NPV) — while low-capex proxies spike to 4.0 ppt PFOS/PFOA and 6.43 ppt Biosolids Co-PFAS under unseen plume surges. CortenForge certifies 11.0-min pooled GAC+IX (7.1 -&gt; 1.15 ppt PFOS/PFOA), 574 mJ/cm2 UV-AOP (6.8 -&gt; 1.36 ppt), a 36-in AWWA blending loop, and 94% compliance remediation for $214.7M capex ($1119/person) — passing 9/9 checks at $11.20/mo and saving $80.3M capex &amp; $132.0M 20-yr NPV.</div><span class="pill pill-pass mono">Saves $80.3M capex &amp; $132.0M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 7.1 -&gt; 1.15 ppt &amp; Biosolids Co-PFAS 6.8 -&gt; 1.36 ppt ($11.20/mo)</span></div>
+<p class="small muted" style="margin:0 0 0.75rem"><strong>Engine:</strong> <code>cortenforge 0.10.0 (models/corridor_engine/me_southern_sebago_pfas)</code> · <strong>Anchors vs. assumptions:</strong> Anchored to Portland Water District (135k; Sebago Lake), Biddeford-Saco (43k; 1 SDWIS vio), Sanford (14k; 7.1 ppt PFOS / 6.8 ppt PFOA / 3.3 ppt PFHxS), Maine 20-&gt;4 ppt PFAS cliff, and 52% MMBB/PFAS Fund share.</p>
+<figure class="svg-chart-wrap"><figcaption class="small muted" style="margin-bottom:0.35rem"><strong>Chart:</strong> Capex (solid bar) and 20-year NPV (lighter bar) across scenarios for Southern Maine Sebago Hub (Portland, Biddeford-Saco &amp; Sanford): Biosolids PFAS &amp; Vios. Green = Goodhart Gate PASS; red = FAIL (naive proxy or uncertified path).</figcaption><svg viewBox="0 0 740 196" class="data-svg" role="img" aria-label="Southern Maine Sebago Hub (Portland, Biddeford-Saco &amp; Sanford): Biosolids PFAS &amp; Vios">
+<rect x="0" y="0" width="740" height="196" fill="#faf9f7" rx="6"/><text x="16" y="22" font-size="11" font-weight="700" fill="#14191f">Scenario Comparison: Capex vs. 20-yr NPV ($M)</text><rect x="480" y="12" width="10" height="10" fill="#0d6832" rx="2"/><text x="494" y="21" font-size="9.5" fill="#14191f">PASS Capex</text><rect x="562" y="12" width="10" height="10" fill="#dc2626" rx="2"/><text x="576" y="21" font-size="9.5" fill="#14191f">FAIL Capex</text><rect x="642" y="12" width="10" height="10" fill="#94a3b8" opacity="0.55" rx="2"/><text x="656" y="21" font-size="9.5" fill="#14191f">20-yr NPV</text><text x="206" y="51.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">Isolated Coastal Maine District</text>
+<text x="206" y="64.0" text-anchor="end" font-size="8.8" fill="#dc2626" font-family="ui-monospace,monospace">FAIL 3/9</text>
+<rect x="215.0" y="40.0" width="141.1" height="13" fill="#dc2626" rx="2"/>
+<rect x="215.0" y="56.0" width="287.4" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="50.0" font-size="9.5" font-weight="700" fill="#dc2626" font-family="ui-monospace,monospace">$295.0M cap</text>
+<text x="630" y="64.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$600.8M NPV</text>
+<text x="206" y="97.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">Naive Thin-Bed Proxy (Caught by</text>
+<text x="206" y="110.0" text-anchor="end" font-size="8.8" fill="#dc2626" font-family="ui-monospace,monospace">FAIL 2/9</text>
+<rect x="215.0" y="86.0" width="68.5" height="13" fill="#dc2626" rx="2"/>
+<rect x="215.0" y="102.0" width="167.7" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="96.0" font-size="9.5" font-weight="700" fill="#dc2626" font-family="ui-monospace,monospace">$143.2M cap</text>
+<text x="630" y="110.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$350.7M NPV</text>
+<text x="206" y="143.0" text-anchor="end" font-size="10" font-weight="700" fill="#14191f">Goodhart-Gated Southern Maine S</text>
+<text x="206" y="156.0" text-anchor="end" font-size="8.8" fill="#0d6832" font-family="ui-monospace,monospace">PASS 9/9</text>
+<rect x="215.0" y="132.0" width="102.7" height="13" fill="#0d6832" rx="2"/>
+<rect x="215.0" y="148.0" width="224.3" height="11" fill="#64748b" opacity="0.42" rx="2"/>
+<text x="630" y="142.0" font-size="9.5" font-weight="700" fill="#0d6832" font-family="ui-monospace,monospace">$214.7M cap</text>
+<text x="630" y="156.0" font-size="9" fill="#475569" font-family="ui-monospace,monospace">$468.8M NPV</text>
+</svg></figure>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Scenario</th><th class="num">Capex (2026$)</th><th class="num">$/Person</th><th class="num">20-yr NPV</th><th class="num">Stressed NPV</th><th>Key Physics</th><th>Goodhart Gate</th></tr></thead><tbody>
+<tr><td><strong>Isolated Coastal Maine Districts Facing Biosolids/AFFF PFAS &amp; 20-&gt;4 ppt Cliff</strong><div class="small muted">Forces small York/Cumberland districts to build solo PFAS skids beside Portland&#39;s Sebago Lake hub.</div></td><td class="num mono"><strong>$295.0M</strong></td><td class="num mono">$1,537</td><td class="num mono">$600.8M</td><td class="num mono">$736.2M</td><td class="small mono">Sanford 7.1 ppt PFOS · Biddeford-Saco SDWIS Vio · $601M NPV</td><td><span class="pill pill-fail mono">FAIL 3/9</span></td></tr>
+<tr><td><strong>Naive Thin-Bed Proxy (Caught by +50% PFOS &amp; Biosolids Co-PFAS Surge Holdouts)</strong><div class="small muted">Under-sizes Sanford/coastal GAC and skips Biddeford-Saco compliance &amp; Sebago interties.</div></td><td class="num mono"><strong>$143.2M</strong></td><td class="num mono">$746</td><td class="num mono">$350.7M</td><td class="num mono">$431.2M</td><td class="small mono">4.0 ppt surge · 6.43 ppt surge · 0% cure (fails)</td><td><span class="pill pill-fail mono">FAIL 2/9</span></td></tr>
+<tr><td><strong>Goodhart-Gated Southern Maine Sebago &amp; Coastal Hub (11.0-min GAC + 574 mJ AOP + 36-in Loop)</strong><div class="small muted">Pairs 11.0-min GAC+IX, 574 mJ UV-AOP, 36-in AWWA blending loop &amp; compliance cure; passes 9/9 checks ($11.20/mo).</div></td><td class="num mono"><strong>$214.7M</strong></td><td class="num mono">$1,119</td><td class="num mono">$468.8M</td><td class="num mono">$575.3M</td><td class="small mono">1.15 ppt PFOS/PFOA · 1.36 ppt · 94% cure · $11.20/mo</td><td><span class="pill pill-pass mono">PASS 9/9</span></td></tr>
+</tbody></table></div>
+<details class="ref-details" style="margin-top:0.85rem;border-top:1px solid var(--border);padding-top:0.65rem"><summary class="ref-summary">Inspect all 9 Goodhart Gate checks (5 code + 4 unseen holdout shocks)</summary>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Type</th><th>Check</th><th class="num">Actual</th><th class="num">Requirement</th><th>Result</th><th>Margin &amp; Rationale</th></tr></thead><tbody>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Finished PFOS/PFOA (from 7.1 ppt Peak)</strong></td><td class="num mono">1.15 ppt</td><td class="num mono">&lt;= 1.40 ppt</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Pooled GAC+IX + Sebago blending cuts Sanford PFOS/PFOA &gt;3x under EPA&#39;s 4.0 ppt MCL.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Finished Biosolids Co-PFAS (from 6.8 ppt Peak)</strong></td><td class="num mono">1.36 ppt</td><td class="num mono">&lt;= 1.60 ppt</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Secondary polishing controls multi-compound sludge/AFFF PFAS well below federal &amp; Danish bars.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>AWWA Inter-District Blending Loop Peak Velocity</strong></td><td class="num mono">4.92 ft/s</td><td class="num mono">&lt;= 6.00 ft/s</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Commercial AWWA C151 velocity ceiling across 12 miles of shared pressure loops.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Biddeford-Saco SDWIS Compliance &amp; Sebago Intertie Readiness</strong></td><td class="num mono">94.41 %</td><td class="num mono">&gt;= 92.00 %</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Eliminates coastal treatment excursions while linking adjacent towns to pristine Sebago supply.</td></tr>
+<tr><td><span class="pill pill-group mono">CODE</span></td><td><strong>Net Monthly Household Bill Delta (58% ME MMBB/CDC BIL EC + Maine PFAS Fund)</strong></td><td class="num mono">11.20 $/mo</td><td class="num mono">&lt;= 13.00 $/mo</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">58% ME MMBB/CDC BIL EC + Maine PFAS Fund hold household bills strictly under $13.00/mo.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +50% Biosolids/AFFF Aquifer PFOS Surge (10.7 ppt Raw)</strong></td><td class="num mono">1.73 ppt</td><td class="num mono">&lt;= 2.20 ppt</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Catches thin-bed carbon gaming: stays cleanly below EPA&#39;s 4.0 ppt MCL under +50% surge.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +40% Multi-PFAS Precursor Spike (9.5 ppt Raw)</strong></td><td class="num mono">1.91 ppt</td><td class="num mono">&lt;= 2.60 ppt</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Catches low-UV/AOP proxies under +40% Biosolids Co-PFAS plume spike.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +30% Summer Well-Outage Peak Loop Velocity</strong></td><td class="num mono">6.40 ft/s</td><td class="num mono">&lt;= 7.50 ft/s</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely.</td></tr>
+<tr><td><span class="pill pill-warn mono">HOLDOUT</span></td><td><strong>Unseen +20% Capex / +25% O&amp;M vs. Siloed Micro-Districts</strong></td><td class="num mono">575.28 $M</td><td class="num mono">&lt;= 600.78 $M</td><td><span class="pill pill-pass mono">PASS</span></td><td class="small muted">Even under +20% capex inflation, regional pooling beats siloed $601M NPV.</td></tr>
+</tbody></table></div></details>
+</div>
 <div class="card">
 <div class="card-head"><div><h2 class="section-h2" style="margin:0">Real Maine Capital Costs per Resident</h2><p class="card-desc">Small and mid-size groundwater cities pay far more per resident for single-hazard plants than Portland's regional system. Click any bar for funding and source details.</p></div></div>
 <div class="bar-chart">
@@ -766,11 +858,56 @@
 <tr class="detail-row" data-fs-detail="me_local_rates_and_srf" hidden><td colspan="5"><div class="detail-box"><div class="closure-row"><span class="closure-label">Eligible fixes</span><div class="tag-list"><span class="hazard-tag">Full lead service line replacement</span><span class="hazard-tag">Corrosion control treatment (orthophosphate / pH)</span><span class="hazard-tag">Granular Activated Carbon (GAC) plant</span><span class="hazard-tag">Anion exchange treatment</span><span class="hazard-tag">Radium removal (HMO media or cation softening)</span><span class="hazard-tag">Oxidation and biological/gravity filtration</span><span class="hazard-tag">Centralized Reverse Osmosis (RO) plant</span><span class="hazard-tag">Watershed, recharge &amp; source protection</span></div></div><div class="proof-src"><a class="src-link" href="https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/pws/dwsrf.shtml" target="_blank" rel="noopener noreferrer">maine.gov &#8599;</a></div></div></td></tr>
 </tbody></table></div></div>
 </section>
+<section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
+<div class="callout-bar"><div><h2 class="callout-title">Maine Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #29 national triage action plan: bridging Maine&#39;s 20 ppt interim PFAS standard to EPA&#39;s 4.0 ppt MCL across Sanford (7.1 ppt PFOS / 6.8 ppt PFOA), Waterville (6.4 ppt PFOA) &amp; Sebago-linked southern districts, eliminating Bangor&#39;s 7.45 ppb lead via pooled corrosive-water OCCT/LSLR, pooling 386 small water districts against Maine&#39;s $4,241/person backlog ($6.0B), and protecting America&#39;s #1 private-well share (46.7%, 660,497 residents).</p></div><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
+<div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$394.7M</div><div class="kpi-sub">vs. $530.0M standalone/patchwork baseline ($135.3M net avoided)</div></div>
+<div class="kpi-card"><div class="kpi-label">Modeled Corridor Reach</div><div class="kpi-value mono">241,262</div><div class="kpi-sub">Residents directly upgraded across modeled Maine corridors</div></div>
+<div class="kpi-card"><div class="kpi-label">Sequenced Action Pillars</div><div class="kpi-value mono">5</div><div class="kpi-sub">Phased Maine statutory, board &amp; capital execution steps</div></div>
+</div>
+<div class="card">
+<div class="card-head"><div><h3 class="card-title">Coupled Maine CortenForge L4 Model Summary</h3><p class="card-desc">Every engineering figure below comes directly from validated CortenForge simulations under <code>models/</code>.</p></div><span class="pill pill-pass mono">All Gates Certified</span></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Model</th><th class="num">Residents</th><th class="num">Baseline Capex</th><th class="num">Certified Capex</th><th class="num">Certified NPV</th><th>Goodhart Gate</th><th>Key Outcome</th></tr></thead><tbody>
+<tr><td><strong>Central &amp; Eastern Maine Hubs (Bangor &amp; Waterville/KWD): 7.45 ppb Lead &amp; Small Districts</strong></td><td class="num mono">49,358</td><td class="num mono">$235.0M</td><td class="num mono"><strong>$179.9M</strong></td><td class="num mono">$268.1M</td><td><span class="pill pill-pass mono">PASS 9/9</span></td><td class="small">Saves $55.1M capex &amp; $150.4M 20-yr NPV vs. piecemeal urban patches while cutting lead 7.5 -&gt; 1.43 ppb &amp; holding 100%+ drought-outage backup ($13.95/mo)</td></tr>
+<tr><td><strong>Southern Maine Sebago Hub (Portland, Biddeford-Saco &amp; Sanford): Biosolids PFAS &amp; Vios</strong></td><td class="num mono">191,904</td><td class="num mono">$295.0M</td><td class="num mono"><strong>$214.7M</strong></td><td class="num mono">$468.8M</td><td><span class="pill pill-pass mono">PASS 9/9</span></td><td class="small">Saves $80.3M capex &amp; $132.0M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 7.1 -&gt; 1.15 ppt &amp; Biosolids Co-PFAS 6.8 -&gt; 1.36 ppt ($11.20/mo)</td></tr>
+</tbody></table></div>
+<p class="small muted" style="margin:0.5rem 0 0"><strong>Honest scope note:</strong> Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 241,262 anchor-corridor residents — 17.1% of Maine, or 32% of all public-water Mainers) and 2025/2026 EPA UCMR 5 / SDWIS / Maine CDC DWP disclosures. Because 46.7% of Maine residents rely on private domestic wells (highest in the U.S.) facing bedrock arsenic and biosolids PFAS, municipal upgrades must be paired with statewide private-well remediation.</p>
+</div>
+
+<div class="seam-grid">
+<article class="card seam-card" data-blueprint-pillar="southern_sebago_pfas_and_regional_interconnects"><div class="seam-top"><span class="seam-num mono">01</span><div><h3 class="seam-title">Build 11.0-Min Pooled GAC+IX &amp; UV-AOP Hubs Linking Portland, Biddeford &amp; Sanford</h3><div class="small muted">Years 1–5 · Sanford 7.1 ppt PFOS / 6.8 ppt PFOA, Biddeford-Saco Vio &amp; Sebago Grid · Save $80.3M capex &amp; $132.0M NPV while cutting PFOS 7.1 -&gt; 1.15 ppt &amp; PFOA 6.8 -&gt; 1.36 ppt ($11.20/mo)</div></div></div>
+<div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">$214.7M certified Southern Maine Sebago-PFAS hub ($1,119/person)</span> · Saves $80.3M capex &amp; $132.0M 20-yr NPV vs. isolated York County skids; 94% PFAS/vio cure ($11.20/mo)</div>
+<div class="seam-row seam-lever"><strong>What the model proves:</strong> CortenForge (models/corridor_engine/me_southern_sebago_pfas, 9/9 checks) proves forcing Sanford, Biddeford-Saco, and York/Cumberland districts to build standalone PFAS and compliance plants locks in $295.0M capex ($601M NPV) — while thin-bed proxies spike to 4.0 ppt PFOS and 6.43 ppt PFOA under seasonal surge. Certifying 11.0-min pooled GAC+IX (7.1 -&gt; 1.15 ppt), 574 mJ/cm2 UV-AOP (6.8 -&gt; 1.36 ppt), a 36-in interconnect loop anchored to Portland Water District&#39;s Sebago supply, and 94% compliance cure passes 9/9 checks at $11.20/mo.</div>
+<div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Portland Water District, Maine Water (Biddeford-Saco), and Sanford Water District execute wholesale/shared-media contracts funded by Maine CDC DWP BIL Emerging Contaminants grants and Maine Municipal Bond Bank (MMBB) loans. <span class="muted">(Lever: Maine CDC DWP 4.0 ppt PFAS Rule Alignment + BIL EC Principal Forgiveness + MMBB Pooled Debt.)</span></div>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (me_southern_sebago_pfas) &rarr;</a><a class="jump-chip" href="#tap/portland" data-jump-city="portland">Portland, ME</a><a class="jump-chip" href="#tap/biddeford_saco" data-jump-city="biddeford_saco">Biddeford &amp; Saco (Maine Water Co.)</a><a class="jump-chip" href="#tap/sanford" data-jump-city="sanford">Sanford</a><span class="hazard-tag">me_pfas_20ppt_bridge_to_4ppt_mcl</span></div><a class="src-link" href="https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/pws/pfas.shtml" target="_blank" rel="noopener noreferrer">maine.gov &#8599;</a></div></article>
+<article class="card seam-card" data-blueprint-pillar="central_north_bangor_lead_and_district_pooling"><div class="seam-top"><span class="seam-num mono">02</span><div><h3 class="seam-title">Pool Bangor &amp; Kennebec Districts for 9.4-Yr Full-LSLR, Soft-Water OCCT &amp; 7 MGD Backup</h3><div class="small muted">Years 1–6 · Bangor 7.45 ppb Lead, Waterville 6.4 ppt PFOA &amp; Soft-Water OCCT · Save $55.1M capex &amp; $150.4M NPV while cutting Bangor lead 7.45 -&gt; 1.43 ppb &amp; Waterville PFOA ($13.95/mo)</div></div></div>
+<div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">$179.9M certified Central/North Maine consolidation &amp; LSLR hub ($3,646/anchor person)</span> · Saves $55.1M capex &amp; $150.4M 20-yr NPV vs. solo rural district rebuilds; 100% OCCT/PFOA cure ($13.95/mo)</div>
+<div class="seam-row seam-lever"><strong>What the model proves:</strong> CortenForge (models/corridor_engine/me_central_north_districts, 9/9 checks) proves keeping Bangor, Kennebec Water District (Waterville), and adjacent small districts in isolated capital silos locks in $235.0M capex ($418M NPV) — while undersized proxies fail cold-weather backup and leave soft-water corrosion unresolved. Certifying 7 MGD backup via a 24-in trunk, 9.4-yr full-LSLR + optimized corrosion control (7.45 -&gt; 1.43 ppb), and 100% PFOA/district remediation passes 9/9 checks at $13.95/mo.</div>
+<div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Bangor Water District and Kennebec Water District deploy pH/alkalinity &amp; orthophosphate corrosion optimization, zero-cost full lead/gooseneck removal (2,017 statewide lines), and shared Penobscot/Kennebec GAC procurement. <span class="muted">(Lever: Maine CDC DWP BIL LSLR Grants + MPUC Regional Shared-Services Tariffs + MMBB Forgivable Loans.)</span></div>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (me_central_north_districts) &rarr;</a><a class="jump-chip" href="#tap/bangor" data-jump-city="bangor">Bangor</a><a class="jump-chip" href="#tap/waterville_kwd" data-jump-city="waterville_kwd">Waterville (Kennebec Water District)</a><span class="hazard-tag">me_bangor_lead_and_corrosive_soft_water</span><span class="hazard-tag">me_4241_per_person_backlog_and_360_small_districts</span></div><a class="src-link" href="https://www.maine.gov/dhhs/mecdc/environmental-health/dwp/" target="_blank" rel="noopener noreferrer">maine.gov &#8599;</a></div></article>
+<article class="card seam-card" data-blueprint-pillar="bridge_maine_20ppt_to_4ppt_pfas_mcl"><div class="seam-top"><span class="seam-num mono">03</span><div><h3 class="seam-title">Upgrade All 5 UCMR 5 Exceeding CWS &amp; Enforce Maine&#39;s Biosolids PFAS Ban</h3><div class="small muted">Years 2–5 · Close Maine&#39;s 20 ppt Interim PFAS Gap to EPA&#39;s Binding 4.0 ppt MCL · Protect 55,766 public-water Mainers above 4.0 ppt &amp; eliminate land-applied sludge PFAS re-entry</div></div></div>
+<div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">All 5 UCMR 5 PFAS utilities + Maine DEP Tier 1–4 biosolids soil/groundwater investigation</span> · Moves Maine cleanly from its 2021 20 ppt sum-of-6 bridge to EPA&#39;s 4.0 ppt PFOA/PFOS standard</div>
+<div class="seam-row seam-lever"><strong>What the model proves:</strong> While Maine led the nation in banning PFAS biosolids land application (LD 1911), its 20 ppt sum-of-6 interim standard still left Sanford (7.1 ppt PFOS / 6.8 ppt PFOA), Waterville (6.4 ppt PFOA), and 3 other systems above EPA&#39;s 2024 4.0 ppt MCL.</div>
+<div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Maine CDC DWP adopts 4.0 ppt state MCLs, funds GAC/IX retrofits for all exceeding public utilities, and Maine DEP accelerates its $60M PFAS Fund remediation of legacy sludge-spreading sites near public and private wellheads. <span class="muted">(Lever: Maine DEP PFAS Remediation Fund + LD 1911 Biosolids Ban Enforcement + 4.0 ppt State MCL Rulemaking.)</span></div>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (me_southern_sebago_pfas) &rarr;</a><a class="jump-chip" href="#tap/sanford" data-jump-city="sanford">Sanford</a><a class="jump-chip" href="#tap/waterville_kwd" data-jump-city="waterville_kwd">Waterville (Kennebec Water District)</a><a class="jump-chip" href="#tap/portland" data-jump-city="portland">Portland, ME</a><span class="hazard-tag">me_pfas_20ppt_bridge_to_4ppt_mcl</span><span class="hazard-tag">me_47pct_private_wells_arsenic_and_sludge_pfas</span></div><a class="src-link" href="https://www.maine.gov/dep/spills/topics/pfas/" target="_blank" rel="noopener noreferrer">maine.gov &#8599;</a></div></article>
+<article class="card seam-card" data-blueprint-pillar="protect_47pct_private_wells_arsenic_and_pfas"><div class="seam-top"><span class="seam-num mono">04</span><div><h3 class="seam-title">Mandate Point-of-Sale Arsenic/PFAS Testing &amp; Free POU Treatment for Low-Income Wells</h3><div class="small muted">Years 2–8 · Protect America&#39;s #1 Private-Well Share (46.7% / 660,497 Mainers) · Close the SDWA gap for 660,497 private-well Mainers facing fractured-bedrock arsenic &amp; sludge PFAS</div></div></div>
+<div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">Statewide private-well arsenic/radon/uranium/PFAS vouchers + free POU RO/GAC for impacted homes</span> · Protects nearly half of Maine&#39;s population — where &gt;10% of coastal/central bedrock wells exceed 10 ppb arsenic</div>
+<div class="seam-row seam-lever"><strong>What the model proves:</strong> 46.7% of Maine residents (660,497 people — highest share in the United States) drink from private domestic wells outside federal SDWA oversight, with well-documented granitic bedrock arsenic/uranium and legacy biosolids PFAS hotspots.</div>
+<div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Maine Legislature pairs Maine CDC&#39;s Well Water Program and Maine DEP&#39;s PFAS Fund with point-of-sale arsenic/PFAS testing disclosure and zero-cost point-of-use GAC/RO rebates for low- and moderate-income well owners. <span class="muted">(Lever: Maine Point-of-Sale Private-Well Testing Act + Maine CDC Arsenic Rebate Program + DEP PFAS Well Fund.)</span></div>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (me_southern_sebago_pfas) &rarr;</a><a class="jump-chip" href="#tap/sanford" data-jump-city="sanford">Sanford</a><a class="jump-chip" href="#tap/bangor" data-jump-city="bangor">Bangor</a><a class="jump-chip" href="#tap/waterville_kwd" data-jump-city="waterville_kwd">Waterville (Kennebec Water District)</a><span class="hazard-tag">me_47pct_private_wells_arsenic_and_sludge_pfas</span></div><a class="src-link" href="https://www.maine.gov/dhhs/mecdc/environmental-health/eohp/wells/" target="_blank" rel="noopener noreferrer">maine.gov &#8599;</a></div></article>
+<article class="card seam-card" data-blueprint-pillar="pool_386_small_districts_and_6b_backlog"><div class="seam-top"><span class="seam-num mono">05</span><div><h3 class="seam-title">Create County Shared-Operator Hubs &amp; Cure All 7 Serious-Violator Rural Systems</h3><div class="small muted">Years 5–10 · Pool 386 Small Districts Against $4,241/Person Backlog &amp; 7 Serious Violators · Bridge Maine&#39;s $6.0B ($4,241/person) capital need without crushing tiny rural water-district bills</div></div></div>
+<div class="seam-row seam-bench"><strong>Capital &amp; Impact:</strong> <span class="mono">386 community systems (4 vio, 7 serious violators) + $6.0B 20-yr DWINSA + 39.3% surface impairments</span> · Cuts per-customer engineering/compliance overhead while preserving Maine&#39;s lean 201 L/day home water use</div>
+<div class="seam-row seam-lever"><strong>What the model proves:</strong> Maine already achieves one of the lowest home water uses in America (201 L/day), yet 386 small community systems face a $6.0B 20-year backlog ($4,241/person) and 7 serious violators that tiny rate bases cannot finance alone.</div>
+<div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> MMBB, MPUC, and Maine Rural Water Association establish regional shared-operator/billing cooperatives and automatic DWSRF principal-forgiveness tiers for small districts consolidating or joining regional wholesale hubs. <span class="muted">(Lever: MMBB Regional Shared-Services Financing + MPUC Expedited District Consolidation + DWSRF Disadvantaged Grants.)</span></div>
+<div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#fixes" data-nav-jump="fixes">Inspect CortenForge Model (me_central_north_districts) &rarr;</a><a class="jump-chip" href="#tap/bangor" data-jump-city="bangor">Bangor</a><a class="jump-chip" href="#tap/waterville_kwd" data-jump-city="waterville_kwd">Waterville (Kennebec Water District)</a><a class="jump-chip" href="#tap/biddeford_saco" data-jump-city="biddeford_saco">Biddeford &amp; Saco (Maine Water Co.)</a><span class="hazard-tag">me_4241_per_person_backlog_and_360_small_districts</span></div><a class="src-link" href="https://www.mmbb.com/" target="_blank" rel="noopener noreferrer">mmbb.com &#8599;</a></div></article>
+</div>
+</section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/governance.toml</code>) via <code>cargo run -- site</code>.</div>
+      <div>Generated directly from validated TOML files (<code>data/profile.toml</code>, <code>data/scorecard.toml</code>, <code>data/standards.toml</code>, <code>data/cities/*.toml</code>, <code>data/fixes.toml</code>, <code>data/regional.toml</code>, <code>data/models/*.toml</code>, <code>data/governance.toml</code>, <code>data/blueprint.toml</code>) via <code>cargo run -- site</code>.</div>
       <div class="muted">Every number carries a range, year, confidence level, and primary source link. Gaps are left unmeasured rather than guessed.</div>
     </div>
   </footer>

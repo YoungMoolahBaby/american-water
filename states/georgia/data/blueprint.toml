@@ -1,0 +1,97 @@
+# Georgia Regional Water Blueprint (2026–2036): Priority #31 National L4 Action Plan
+
+[meta]
+title = "Georgia Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #31 national triage action plan: hardening Metro Atlanta & Gwinnett County's 2.06M-resident Lake Lanier / Chattahoochee grid against main-break outages and retiring 53,857 lead/GRR lines, deploying 22.0-min pooled GAC+IX & IX/AOP hubs across Augusta (51.0 ppt PFOS / 51.2 ppt PFHxS), Columbus (33.9 ppt PFOA) & Savannah (3.9 ppb lead), curing 25 serious violators across 1,743 CWS, and bridging Georgia's $45.2B backlog."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 2,666,851 residents — 23.6% of Georgia) and 2025/2026 EPA UCMR 5 / SDWIS / GA EPD disclosures. Georgia's dual challenge combines massive Metro Atlanta transmission/main-break renewal (following 2024 Atlanta outages) with severe industrial/AFFF PFAS hotspots along the Savannah, Chattahoochee, and Coosa basins."
+
+[[pillar]]
+id = "metro_atlanta_lanier_transmission_and_lslr"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Atlanta & Gwinnett 103 MGD Redundancy, DMA Leak Cuts & 9.4-Yr Full-LSLR"
+title = "Build an 84-In Metro Atlanta / Gwinnett Interconnect Grid & Retire All Lead Lines"
+tagline = "Save $341.0M capex & $710.4M NPV while adding 103 MGD backup & cutting peak lead 4.5 -> 0.88 ppb ($8.28/mo)"
+sandbox_model = "ga_metro_atlanta_lanier_grid"
+cities = ["atlanta", "gwinnett_county"]
+bodies = ["ga_epd", "ga_gefa", "ga_mngwpd", "local_utilities"]
+seams = ["ga_45b_backlog_and_1722_fragmented_cws", "ga_54k_grr_lead_lines_and_savannah_lead"]
+capex_label = "$1,609.0M certified Metro Atlanta & Gwinnett transmission/LSLR grid ($779/person)"
+savings_label = "Saves $341.0M capex & $710.4M 20-yr NPV vs. siloed county rebuilds; 94% main/DMA leak cure ($8.28/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ga_metro_atlanta_lanier_grid, 9/9 checks) proves Atlanta Watershed Management and Gwinnett/Fulton/DeKalb counties financing separate transmission and main-break repairs lock in $1,950.0M capex ($2,684M NPV) — while low-redundancy proxies leave core pressure zones vulnerable to multi-day feeder breaks. Certifying 103 MGD mutual-aid backup via an 84-in AWWA trunk, 9.4-yr pooled full-LSLR (4.5 -> 0.88 ppb), and 94% DMA leak/valve renewal passes 9/9 checks at $8.28/mo."
+concrete_action = "Atlanta Department of Watershed Management, Gwinnett County Water Resources, and MNGWPD pair GEFA DWSRF/WIFIA financing with binding mutual-aid interconnects, automated pressure-zone isolation valves, and audited AWWA M36 loss reduction."
+policy_lever = "MNGWPD Metro Mutual-Aid Interconnect Standard + GEFA DWSRF/WIFIA Leverage + GA Water Loss Audit Enforcement."
+source = "https://northgeorgiawater.org/"
+
+[[pillar]]
+id = "coastal_fall_line_pfas_and_savannah_lead"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Augusta 51.0 ppt PFOS / 51.2 ppt PFHxS, Columbus 33.9 ppt PFOA & Savannah 3.9 ppb Lead"
+title = "Build 22.0-Min Pooled GAC+IX & IX/AOP Hubs for Augusta, Columbus & Savannah"
+tagline = "Save $148.3M capex & $261.0M NPV while cutting PFOS 51.0 -> 1.35 ppt & PFHxS 51.2 -> 2.98 ppt ($10.92/mo)"
+sandbox_model = "ga_coastal_fall_line_pfas"
+cities = ["columbus_ga", "augusta", "savannah"]
+bodies = ["ga_epd", "ga_gefa", "ga_dph", "local_utilities"]
+seams = ["ga_pfas_augusta_columbus_coosa", "ga_54k_grr_lead_lines_and_savannah_lead"]
+capex_label = "$676.7M certified Fall Line & Coastal PFAS/lead hub ($1,124/person)"
+savings_label = "Saves $148.3M capex & $261.0M 20-yr NPV vs. standalone skids; 94% Savannah/25-SV cure ($10.92/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ga_coastal_fall_line_pfas, 9/9 checks) proves standalone PFAS plants in Augusta and Columbus plus siloed Savannah lead/coastal-aquifer fixes lock in $825.0M capex ($1,267M NPV) — while thin-bed proxies spike above 4 ppt PFOS and 10 ppt PFHxS under AFFF/industrial surge. Certifying 22.0-min pooled GAC+IX (51.0 -> 1.35 ppt PFOS), 1,016 mJ/cm2 IX/AOP polishing (51.2 -> 2.98 ppt PFHxS), a 54-in regional loop, and 94% Savannah/25-SV remediation passes 9/9 checks at $10.92/mo."
+concrete_action = "Augusta Utilities, Columbus Water Works, and Savannah Water Services pool GAC/IX media procurement under GEFA BIL Emerging Contaminants grants while enforcing DoD/industrial cost recovery for Fort Eisenhower/Fort Moore/Coosa plumes."
+policy_lever = "GEFA BIL Emerging Contaminants Grants + DoD/Industrial AFFF Cost Recovery + GA EPD Industrial Pretreatment."
+source = "https://gefa.georgia.gov/water-resources"
+
+[[pillar]]
+id = "close_43_pfas_utilities_and_coosa_corridor"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–5 · Protect 1.74M Georgians Across 43 PFAS-Exceeding Utilities & Coosa Basin"
+title = "Extend Industrial Pretreatment & Pooled Media to Rome, Dalton & All 43 PFAS CWS"
+tagline = "Retire Georgia's 17.7% tested PFAS exceedance rate by 2029 & stop upstream carpet/AFFF re-entry"
+sandbox_model = "ga_coastal_fall_line_pfas"
+cities = ["augusta", "columbus_ga", "atlanta"]
+bodies = ["ga_epd", "ga_gefa", "local_utilities"]
+seams = ["ga_pfas_augusta_columbus_coosa"]
+capex_label = "41 remaining UCMR 5 PFAS utilities across Coosa, Savannah, Chattahoochee & Altamaha basins"
+savings_label = "Protects 1,738,033 Georgians while keeping Coosa/Northwest GA ratepayers shielded via manufacturer settlements"
+what_model_proves = "43 of 256 tested Georgia utilities serve 1,738,033 residents above EPA's 2024 4.0 ppt PFAS MCLs — including extreme plumes in Augusta (51.2 ppt PFHxS / 51.0 ppt PFOS), Columbus (33.9 ppt PFOA), and the Coosa/Rome carpet-manufacturing basin."
+concrete_action = "GA EPD enforces industrial NPDES PFAS pretreatment across Northwest Georgia and Fall Line watersheds, while GEFA channels BIL EC principal forgiveness and settlement credits into regional GAC/IX installations."
+policy_lever = "GA EPD Industrial NPDES PFAS Permits + Rome/Coosa Settlement Rate Credits + GEFA EC Grants."
+source = "https://epd.georgia.gov/watershed-protection-branch/drinking-water"
+
+[[pillar]]
+id = "consolidate_1743_cws_and_retire_54k_lead_lines"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Cure 25 Serious Violators, Consolidate 1,743 CWS & Retire 53,857 Lead Lines"
+title = "Link GEFA Grants to County Consolidations & Zero-Fee Full-LSLR Statewide"
+tagline = "Bridge Georgia's $45.2B backlog, eliminate 25 serious violators & retire 53,857 lead/GRR lines"
+sandbox_model = "ga_metro_atlanta_lanier_grid"
+cities = ["atlanta", "savannah", "augusta", "columbus_ga"]
+bodies = ["ga_gefa", "ga_epd", "local_utilities"]
+seams = ["ga_45b_backlog_and_1722_fragmented_cws", "ga_54k_grr_lead_lines_and_savannah_lead"]
+capex_label = "25 serious-violator CWS + 53,857 lead/GRR lines + $45.2B 20-yr DWINSA across 1,743 systems"
+savings_label = "Eliminates rural operator shortages and retires Savannah (3.9 ppb) and Atlanta legacy lead lines at zero homeowner cost"
+what_model_proves = "Georgia's $45.2B 20-year drinking-water backlog spans 1,743 community systems (including 25 EPA serious violators) alongside 53,857 lead/GRR service lines concentrated in historic Savannah, Atlanta, Augusta, and Macon neighborhoods."
+concrete_action = "GEFA ties principal forgiveness to county water-authority mergers for the 25 serious violators and deploys BIL LSLR funds to pay 100% of public-plus-private lead/GRR replacements statewide."
+policy_lever = "GEFA Consolidation Principal Forgiveness + GA 100% Full-LSLR Authority + Rural Circuit-Rider Funding."
+source = "https://gefa.georgia.gov/water-resources/drinking-water-state-revolving-fund"
+
+[[pillar]]
+id = "protect_151m_private_wells_and_cut_288l_use"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Protect 1.51M Private Wells, Coastal Saltwater Aquifers & 288 L/d Use"
+title = "Launch Free Rural Well Testing, Floridan Aquifer Reuse & Statewide Conservation"
+tagline = "Protect 1,514,397 private-well Georgians, cut 288 L/d home use & curb 56.8% surface impairments"
+sandbox_model = "ga_metro_atlanta_lanier_grid"
+cities = ["savannah", "atlanta", "gwinnett_county"]
+bodies = ["ga_dph", "ga_epd", "ga_mngwpd"]
+seams = ["ga_151m_private_wells_and_288l_home_use"]
+capex_label = "Free DPH/UGA Extension well testing + Coastal Floridan recharge/reuse + MNGWPD conservation statewide"
+savings_label = "Closes the SDWA gap for 1.51M rural Georgians & relieves Lake Lanier and coastal saltwater intrusion"
+what_model_proves = "1,514,397 Georgians depend on unregulated private wells, 56.8% of assessed Georgia surface waters are impaired, Savannah faces Floridan Aquifer saltwater intrusion caps, and statewide home use (288 L/day) still exceeds cold-climate peers by >2x."
+concrete_action = "GA DPH and UGA Cooperative Extension subsidize rural private-well PFAS/bacteria/arsenic testing, coastal utilities expand industrial/non-potable reuse to relieve the Floridan Aquifer, and MNGWPD's strong toilet/AMI conservation standards expand statewide."
+policy_lever = "GA DPH/UGA Private-Well Testing Vouchers + Coastal Georgia Floridan Aquifer Plan + Statewide MNGWPD Efficiency."
+source = "https://dph.georgia.gov/environmental-health"

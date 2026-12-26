@@ -1,0 +1,97 @@
+# Missouri Regional Water Blueprint (2026–2036): Priority #28 National L4 Action Plan
+
+[meta]
+title = "Missouri Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #28 national triage action plan: pooling St. Louis City & St. Louis County (Missouri American Water) into a 1.42M-resident lead-free regional grid to retire 117,273 Missouri lead/GRR lines, protecting Ozarks karst groundwater & Springfield's 5.1 ppb lead / 4.3 ppt PFOS alongside KC Water and Columbia, consolidating 1,434 fragmented CWS (24 serious violators), and curbing 347 L/day home use."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 2,306,156 residents — 36.8% of Missouri) and 2025/2026 EPA UCMR 5 / SDWIS / MoDNR disclosures. Missouri has America's 7th-largest lead-line inventory (117,273 lines) and 24 serious-violator community systems across 1,434 utilities, making pooled metro LSLR and regional circuit-rider consolidation far cheaper than fragmented local fixes."
+
+[[pillar]]
+id = "st_louis_regional_lslr_and_dual_river_grid"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · St. Louis City & County Dual-River Interconnects & 9.3-Yr Pooled LSLR"
+title = "Link St. Louis City & MoAm Grids with 84 MGD Backup & 9.3-Yr Pooled LSLR"
+tagline = "Save $178.5M capex & $461.7M NPV while cutting peak lead 6.2 -> 1.21 ppb across 1.42M residents ($8.95/mo)"
+sandbox_model = "mo_st_louis_regional_lslr"
+cities = ["st_louis_city", "st_louis_county_moam"]
+bodies = ["mo_dnr", "mo_psc", "local_utilities"]
+seams = ["mo_117k_lead_lines_and_private_side_barriers"]
+capex_label = "$1,401.5M certified St. Louis metro grid & full-LSLR program ($990/person)"
+savings_label = "Saves $178.5M capex & $461.7M 20-yr NPV vs. siloed upgrades; 95% OCCT/leak cure ($8.95/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/mo_st_louis_regional_lslr, 9/9 checks) proves maintaining separate St. Louis City (Chain of Rocks / Howard Bend) and St. Louis County (Missouri American Water) capital plans locks in $1,580.0M capex ($2,178M NPV) — while thin-margin proxies drop to 65% outage coverage and spike to 3.5 ppb lead shock. Certifying 84 MGD dual-river backup via a 72-in AWWA trunk, 9.3-yr pooled full-LSLR (6.2 -> 1.21 ppb), and 95% OCCT/leak cure passes 9/9 checks at $8.95/mo."
+concrete_action = "St. Louis Water Division and Missouri American Water (under MoPSC rate-base recovery and MoDNR BIL LSLR grants) establish bi-directional Missouri/Mississippi river interconnects and block-by-block zero-fee public-plus-private LSLR."
+policy_lever = "Missouri HB/SB Private-Side LSLR Authorization + MoPSC Pooled LSLR Rider + MoDNR BIL LSLR Grants."
+source = "https://dnr.mo.gov/water/business-industry-other-entities/financial-opportunities/financial-assistance-center"
+
+[[pillar]]
+id = "kc_ozarks_karst_pfas_and_springfield_hub"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Springfield 5.1 ppb Lead & 4.3 ppt PFOS, Ozarks Karst & KC/Columbia Hubs"
+title = "Build 13.2-Min Ozarks Karst PFAS/Lead Hubs & 55-Hr Regional Drought Storage"
+tagline = "Save $160.8M capex & $341.3M NPV while cutting karst PFOS 7.5 -> 1.11 ppt across 890k residents ($5.14/mo)"
+sandbox_model = "mo_kc_ozarks_karst_hub"
+cities = ["kansas_city", "springfield_mo", "columbia_mo"]
+bodies = ["mo_dnr", "mo_dhss", "local_utilities"]
+seams = ["mo_springfield_pfas_and_karst_vulnerability", "mo_1693_fragmented_cws_and_24_serious_violators"]
+capex_label = "$529.2M certified KC / Springfield / Columbia karst & storage hub ($594/person)"
+savings_label = "Saves $160.8M capex & $341.3M 20-yr NPV vs. standalone town plants; 94% compliance cure ($5.14/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/mo_kc_ozarks_karst_hub, 9/9 checks) proves solo groundwater fixes across porous Ozarks karst and scattered suburban utilities lock in $690.0M capex ($1,043M NPV) — while thin-bed proxies spike to 4.22 ppt PFAS and drop to 6 hrs emergency storage. Certifying 13.2-min pooled GAC/corrosion treatment (7.5 -> 1.11 ppt), 55-hr storm/drought storage, a 48-in trunk, and 94% rural/karst cure passes 9/9 checks at $5.14/mo."
+concrete_action = "City Utilities of Springfield, KC Water, and Columbia Water & Light anchor regional wholesale/shared-lab contracts, retiring Springfield's 4.3 ppt PFOS and 5.1 ppb lead exceedances while extending interconnects to neighboring karst towns."
+policy_lever = "MoDNR BIL Emerging Contaminants Grants + Ozarks Karst Source-Water Protection + Regional Wholesale Compacts."
+source = "https://dnr.mo.gov/water/hows-water/pollutants-sources/pfas"
+
+[[pillar]]
+id = "retire_117k_lead_lines_statewide"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Eliminate 117,273 Lead/GRR Service Lines Across Kansas City, St. Louis & Towns"
+title = "Remove Private-Side Legal Barriers & Mandate Free Full-LSLR Statewide"
+tagline = "Retire America's 7th-largest lead-line backlog (117,273 lines) without homeowner out-of-pocket fees"
+sandbox_model = "mo_st_louis_regional_lslr"
+cities = ["st_louis_city", "st_louis_county_moam", "kansas_city", "springfield_mo"]
+bodies = ["mo_dnr", "mo_psc", "local_utilities"]
+seams = ["mo_117k_lead_lines_and_private_side_barriers"]
+capex_label = "117,273 lead/GRR service lines + EPA 2027 10 ppb LCRI compliance across 1,434 CWS"
+savings_label = "Prevents partial replacements that spike tap lead and brings Missouri under the 5 ppb Dutch/Canadian bar"
+what_model_proves = "Missouri reports 117,273 lead/GRR service lines, and Springfield already tests at 5.1 ppb (above the Dutch/Canadian 5 ppb bar) while KC Water and St. Louis carry legacy private-side lead pipes blocked by municipal financing rules."
+concrete_action = "Missouri General Assembly enacts clear statutory authority for municipal utilities to replace private-side lead lines at zero direct homeowner cost, paired with MoDNR BIL LSLR principal forgiveness and mandatory rental disclosure."
+policy_lever = "Missouri Full-LSLR Private-Side Enabling Statute + MoDNR BIL LSLR Principal Forgiveness + Rental Lead Disclosure."
+source = "https://dnr.mo.gov/water/business-industry-other-entities/technical-assistance-guidance/lead-service-line-inventory"
+
+[[pillar]]
+id = "consolidate_1434_cws_and_24_serious_violators"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–7 · Cure 24 Serious Violators & Consolidate 1,434 Fragmented Missouri CWS"
+title = "Tie MoDNR SRF Grants to Regional Mergers for 24 Serious-Violator Rural Systems"
+tagline = "End chronic violations across 1,434 tiny systems & bridge Missouri's $20.2B 20-year backlog"
+sandbox_model = "mo_kc_ozarks_karst_hub"
+cities = ["springfield_mo", "columbia_mo", "kansas_city"]
+bodies = ["mo_dnr", "mo_psc", "local_utilities"]
+seams = ["mo_1693_fragmented_cws_and_24_serious_violators"]
+capex_label = "20 health-rule violators + 24 serious-violator CWS + 9 UCMR 5 PFAS utilities (305,345 residents)"
+savings_label = "Cuts duplicated operator/lab overhead and concentrates $20.2B DWINSA capital on viable regional authorities"
+what_model_proves = "Missouri's 1,434 community water systems (20 current health-rule violators and 24 EPA serious violators) spread $20.2B in 20-year capital need across hundreds of tiny public water supply districts lacking certified operators."
+concrete_action = "MoDNR and MoPSC expand Missouri's Water & Wastewater Consolidation Grant program, deploying regional circuit-rider operators and county-scale Public Water Supply District (PWSD) mergers for all 24 serious violators."
+policy_lever = "MoDNR Mandatory Consolidation Assessment for Serious Violators + MoPSC Distressed Utility Acquisition Rules."
+source = "https://dnr.mo.gov/water/business-industry-other-entities/financial-opportunities"
+
+[[pillar]]
+id = "protect_821k_private_wells_and_cut_347l_use"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Protect 821,343 Private Wells, Cut 347 L/d Home Use & 48.6% Impairments"
+title = "Launch Point-of-Sale Karst Well Testing, Tiered AMI Metering & Nutrient Buffers"
+tagline = "Protect 821,343 private-well Missourians & cut 347 L/d home use toward cold-climate benchmarks"
+sandbox_model = "mo_st_louis_regional_lslr"
+cities = ["columbia_mo", "springfield_mo", "kansas_city"]
+bodies = ["mo_dhss", "mo_dnr"]
+seams = ["mo_821k_private_wells_and_347l_home_use"]
+capex_label = "Free DHSS private-well arsenic/lead/nitrate/PFAS testing + urban AMI conservation + riparian buffers"
+savings_label = "Closes the SDWA blind spot for 821,343 rural residents & cuts 48.6% impaired surface waters"
+what_model_proves = "821,343 Missourians drink from untested private wells (often in karst or legacy mining belts with lead/nitrate/bacteria risk), 48.6% of assessed surface waters are impaired, and 347 L/day home use sits nearly 3x Netherlands (123 L/d)."
+concrete_action = "MoDHSS funds free point-of-sale and postpartum private-well testing (bacteria, nitrate, lead, arsenic, PFAS), while urban utilities deploy AMI leak alerts and Missouri Soil & Water Districts target riparian nutrient buffers."
+policy_lever = "MoDHSS Private-Well Testing Grant Program + Municipal AMI Conservation Tiers + MO Nutrient Reduction Strategy."
+source = "https://health.mo.gov/living/environment/water/"
