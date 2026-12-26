@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state delaware`
+
+[meta]
+id = "de_kent_sussex_nitrate_pfas"
+case_study = "kent_sussex_coastal_nitrate_pfas"
+engine = "cortenforge 0.10.0 (models/corridor_engine/de_kent_sussex_nitrate_pfas)"
+title = "Central & Southern Delaware Hubs (Dover & Coastal Plain): Nitrate, Mn & Rural Consolidation"
+subtitle = "Co-optimizing centralized Columbia Aquifer nitrate/AFFF polishing, Dover 100 ppb manganese cure, and 48-hr coastal storm storage across 39,491 anchor residents & surrounding Delmarva towns."
+population = 39491
+baseline_capex_m = 185.00
+certified_capex_m = 140.26
+certified_npv_m = 302.69
+savings_label = "Saves $44.7M capex & $93.0M 20-yr NPV vs. standalone plants while cutting Dover/Coastal Mn & Nitrate 100.0 -> 15.28 ppb & holding 55-hr backup ($11.02/mo)"
+assumptions_note = "Anchored to Dover (39.5k; 100 ppb Mn + SDWIS vio) and surrounding Kent/Sussex Delmarva mobile-home/rural communities (~36k regional rate base), 181.6k DE private wells, and 58% WIAC/DOD share."
+key_finding = "Isolated Delmarva Towns & Mobile-Home Parks on Shallow Columbia Aquifer Wells locks in $185.0M capex ($396M 20-yr NPV) — while low-capex proxies spike to 56.70 ppb Dover/Coastal Mn & Nitrate and leave only 6 hrs outage storage. CortenForge certifies 13.0-min regional treatment (100.0 -> 15.28 ppb), 55-hr hardened backup storage, a 24-in AWWA consolidation trunk, and 95% compliance/switchgear remediation for $140.3M capex ($3552/person) — passing 9/9 checks at $11.02/mo and saving $44.7M capex & $93.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "Isolated Delmarva Towns & Mobile-Home Parks on Shallow Columbia Aquifer Wells"
+is_certified = false
+population = 39491
+capex_m = 185.00
+capex_per_person = 4684.6
+npv_m = 395.65
+stressed_npv_m = 485.31
+key_metric_label = "Dover/Coastal Mn & Nitrate / Backup Storage / Readiness / Bill"
+key_metric_value = "Dover 100 ppb Mn + SDWIS Vio · Delmarva Nitrate · $396M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves rural Kent/Sussex communities unable to treat agricultural nitrate, manganese, and Dover AFB AFFF."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Storage Proxy (Caught by +50% Manganese/Nitrate & Coastal Storm Holdouts)"
+is_certified = false
+population = 39491
+capex_m = 85.95
+capex_per_person = 2176.5
+npv_m = 204.43
+stressed_npv_m = 251.24
+key_metric_label = "Dover/Coastal Mn & Nitrate / Backup Storage / Readiness / Bill"
+key_metric_value = "56.70 ppb shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Skips centralized biofiltration/IX, coastal storm clearwells & Dover SDWIS remediation."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated Kent & Sussex Regional Consolidation Hub (13.0-min Treat + 55-hr Backup + 24-in Trunk)"
+is_certified = true
+population = 39491
+capex_m = 140.26
+capex_per_person = 3551.6
+npv_m = 302.69
+stressed_npv_m = 371.34
+key_metric_label = "Dover/Coastal Mn & Nitrate / Backup Storage / Readiness / Bill"
+key_metric_value = "15.28 ppb · 55-hr backup · 95% cure · $11.02/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 13.0-min treatment, 55-hr backup storage, 24-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($11.02/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Dover/Coastal Mn & Nitrate (from 100.0 ppb Peak)"
+is_holdout = false
+actual = 15.28
+threshold = 18.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Regional biofiltration + IX cuts Dover's 100 ppb manganese & shallow nitrate cleanly below health bars."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Hardened Coastal Clearwell & Nor'easter Outage Autonomy"
+is_holdout = false
+actual = 55.10
+threshold = 44.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Protects Delmarva coastal towns against storm power outages and summer beach peaks."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 5.23
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 12 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "Dover SDWIS Cure & Mobile-Home Park Consolidation Readiness"
+is_holdout = false
+actual = 94.61
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Connects vulnerable Kent/Sussex mobile-home parks onto certified regional hubs."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (62% DE WIAC Disadvantaged SRF + DOD Dover AFB)"
+is_holdout = false
+actual = 11.02
+threshold = 13.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "62% DE WIAC Disadvantaged SRF + DOD Dover AFB hold household bills strictly under $13.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Shallow Aquifer Manganese/Nitrate Surge (150 ppb Raw)"
+is_holdout = true
+actual = 22.92
+threshold = 30.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Dover/Coastal Mn & Nitrate shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Coastal Nor'easter Power-Outage Storage Autonomy (+25% Draw)"
+is_holdout = true
+actual = 44.08
+threshold = 39.60
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 94.61
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 371.34
+threshold = 395.65
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $396M NPV."
+

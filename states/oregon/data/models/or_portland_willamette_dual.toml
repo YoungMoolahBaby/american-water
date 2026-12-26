@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state oregon`
+
+[meta]
+id = "or_portland_willamette_dual"
+case_study = "portland_metro_dual_supply_bull_run_willamette"
+engine = "cortenforge 0.10.0 (models/corridor_engine/or_portland_willamette_dual)"
+title = "Portland Metro Dual-Source Hub (Bull Run & Tualatin Valley Willamette): Seismic & Lead"
+subtitle = "Co-optimizing seismic dual-source Bull Run + Willamette interconnect sharing and soft-water corrosion/plumbing remediation (Tualatin 5.3 ppb, Portland 5.01 ppb) across 890,800 residents."
+population = 890800
+baseline_capex_m = 1680.00
+certified_capex_m = 1254.52
+certified_npv_m = 1536.40
+savings_label = "Saves $425.5M capex & $741.6M 20-yr NPV vs. piecemeal urban patches while cutting lead 5.3 -> 1.04 ppb & holding 100%+ drought-outage backup ($14.44/mo)"
+assumptions_note = "Anchored to Portland (666k; 5.01 ppb lead; $2.5B Bull Run filtration), Tualatin Valley (225k; 5.3 ppb lead; $1.6B Willamette Supply), Cascadia seismic resilience, and 35% WIFIA/SRF share."
+key_finding = "Unlinked Parallel Multi-Billion Seismic Grids (Bull Run $2.5B + Willamette $1.6B) locks in $1680.0M capex ($2278M 20-yr NPV) — while low-capex proxies drop to 66% drought-outage coverage and spike to 3.0 ppb tap lead during excavation. CortenForge certifies 75 MGD regional backup transfer via a 72-in AWWA trunk, 9.4-yr pooled block LSLR (5.3 -> 1.04 ppb), and 95% OCCT/leak remediation for $1254.5M capex ($1408/person) — passing 9/9 checks at $14.44/mo and saving $425.5M capex & $741.6M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Unlinked Parallel Multi-Billion Seismic Grids (Bull Run $2.5B + Willamette $1.6B)"
+is_certified = false
+population = 890800
+capex_m = 1680.00
+capex_per_person = 1885.9
+npv_m = 2277.97
+stressed_npv_m = 2763.47
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "Tualatin 5.3 ppb · Portland 5.01 ppb (> Dutch 5 ppb) · $2278M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Builds parallel metro treatment mega-projects without shared seismic/drought peaking dispatch."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Unlinked Proxy (Caught by Cascadia/Drought Outage & Soft-Water Lead Holdouts)"
+is_certified = false
+population = 890800
+capex_m = 906.47
+capex_per_person = 1017.6
+npv_m = 1180.38
+stressed_npv_m = 1430.15
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "66% outage cov · 3.0 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 6
+checks_total = 9
+summary = "Skips regional Bull Run-Willamette bidirectional tie-ins & soft-water pH/alkalinity stabilization."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated Portland-Willamette Dual-Source Grid (75 MGD Backup + 72-in Trunk + 9.4-yr LSLR)"
+is_certified = true
+population = 890800
+capex_m = 1254.52
+capex_per_person = 1408.3
+npv_m = 1536.40
+stressed_npv_m = 1857.77
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "1.04 ppb lead · 9.4-yr LSLR · 95% OCCT · $14.44/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 75 MGD regional backup, 72-in AWWA trunk, 9.4-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($14.44/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 5.3 ppb Peak)"
+is_holdout = false
+actual = 1.04
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Optimized pH/alkalinity corrosion control + fixture/line swaps pull Portland & Tualatin cleanly under 2.2 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 9.39
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Soft-Water Alkalinity/pH Stabilization & Cascadia Seismic Valve Readiness"
+is_holdout = false
+actual = 94.53
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Neutralizes naturally corrosive mountain snowmelt while hardening metro transmission joints."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 4.72
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 16 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (35% EPA WIFIA + Business Oregon SRF + Seismic)"
+is_holdout = false
+actual = 14.44
+threshold = 15.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "35% EPA WIFIA + Business Oregon SRF + Seismic hold household bills strictly under $15.00/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen Bull Run Wildfire/Turbidity Shutdown + -28% Summer Drought Coverage"
+is_holdout = true
+actual = 106.38
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Dual Bull Run + Willamette seismic transfer loops sustain >=100% regional supply during watershed shocks."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 1.50
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 6.14
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 1857.77
+threshold = 2277.97
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $2278M NPV."
+

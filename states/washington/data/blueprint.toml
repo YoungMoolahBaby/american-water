@@ -1,0 +1,97 @@
+# Washington Regional Water Blueprint (2026–2036): Priority #22 National L4 Action Plan
+
+[meta]
+title = "Washington Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #22 national triage action plan: consolidating Southwest Washington PFAS treatment across Vancouver (18.6 ppt PFOS) & Clark PUD (8.4 ppt PFOS), protecting 2.20 million PFAS-exposed Washingtonians (24.9% tested), cutting 389 L/person/day home use (4x Denmark) amid Cascade snowpack drought, consolidating America's #2 most fragmented CWS inventory (2,373 utilities), and shielding 1.02 million private-well residents."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 2,480,917 residents — 31% of Washington) and 2025/2026 EPA UCMR 5 / SDWIS / WA DOH disclosures. Washington's $34.9B 20-year backlog ($4,362/resident) and 2,373 separate community utilities require pooling regional GAC contracts, expanding Seattle/Tacoma Cascade wholesale sharing, and sustaining post-FY26 Public Works Board grants."
+
+[[pillar]]
+id = "southwest_wa_clark_county_pooled_pfas_hub"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Vancouver 18.6 ppt PFOS / 11.5 ppt PFOA & Clark PUD 8.4 ppt PFOS"
+title = "Replace Per-Station Skids with 16.8-Min Pooled GAC+IX & 48-In Blending Loops"
+tagline = "Save $103.5M capex & $181.5M NPV while cutting PFOS/PFOA 18.6 -> 1.15 ppt & PFHxS 6.6 -> 1.28 ppt ($9.42/mo)"
+sandbox_model = "wa_clark_county_pfas_hub"
+cities = ["vancouver", "clark_pud"]
+bodies = ["wa_doh_odw", "wa_ecology", "wa_pwb", "local_utilities"]
+seams = ["wa_pfas_groundwater_sal_to_mcl"]
+capex_label = "$391.5M certified Southwest WA regional PFAS hub ($744/person)"
+savings_label = "Saves $103.5M capex & $181.5M 20-yr NPV vs. per-station skids; cuts Vancouver PFOS >3x below EPA MCL ($9.42/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/wa_clark_county_pfas_hub, 9/9 checks) proves retrofitting dozens of Vancouver ($210M–$235M anchor) and Clark PUD groundwater stations separately locks in $495.0M capex ($855M NPV) — while thin-bed proxies spike to 5.5 ppt PFOS/PFOA and 6.24 ppt PFHxS under surge. Certifying 16.8-min pooled GAC+IX (18.6 -> 1.15 ppt), 586 mJ/cm2 secondary polishing (6.6 -> 1.28 ppt PFHxS), a 48-in AWWA blending loop, and 94% media-pooling readiness passes 9/9 checks at $9.42/mo."
+concrete_action = "City of Vancouver, Clark Public Utilities, WA DOH, Ecology, and Public Works Board align BIL Emerging Contaminants grants, 3M/DuPont PFAS settlements, and joint GAC reactivation contracts across Clark County wellfields."
+policy_lever = "WA DOH BIL Emerging Contaminants Grants + Ecology PFAS Chemical Action Plan + 3M Settlement Pooling."
+source = "https://doh.wa.gov/community-and-environment/drinking-water"
+
+[[pillar]]
+id = "puget_sound_cascade_wholesale_and_spokane_pfas"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Seattle/Tacoma Cascade Drought Sharing, Spokane 6.1 ppt PFOS & 389 L/d Use"
+title = "Expand Cascade Wholesale Sharing (34.6 MGD), Polish Spokane/Tacoma PFAS & Cut 389 L/d"
+tagline = "Save $290.5M capex & $557.7M NPV while surviving -28% snowpack drought & cutting use 389 -> 226 L/d ($4.00/mo)"
+sandbox_model = "wa_puget_cascade_and_spokane"
+cities = ["seattle", "tacoma", "spokane"]
+bodies = ["wa_doh_odw", "wa_ecology", "wa_pwb", "local_utilities"]
+seams = ["wa_389l_home_use_and_snowpack", "wa_pfas_groundwater_sal_to_mcl"]
+capex_label = "$829.5M certified Puget Sound & Spokane regional backbone ($424/person)"
+savings_label = "Saves $290.5M capex & $557.7M 20-yr NPV vs. shallow suburban wells; cuts Spokane PFOS 6.1 -> 1.07 ppt ($4.00/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/wa_puget_cascade_and_spokane, 9/9 checks) proves letting suburban Puget Sound cities pump shallow PFAS-prone wells alongside siloed Spokane upgrades locks in $1,120.0M capex ($1,609M NPV) — while low-storage proxies drop to 66% coverage in -28% Cascade snowpack droughts. Certifying 34.6 MGD regional wholesale/ASR via a 48-in AWWA trunk, 11.6-min GAC polishing (6.1 -> 1.07 ppt), and 100% tiered conservation (389 -> 226 L/d) passes 9/9 checks at $4.00/mo."
+concrete_action = "Seattle Public Utilities (172 MGD firm Cedar/Tolt), Tacoma Water (Green River), Spokane, and Ecology expand Cascade wholesale interties to offload suburban shallow wells while deploying Spokane/Tacoma PFAS treatment."
+policy_lever = "WA Ecology Drought & Watershed Grants + Public Works Board Regional Loans + Municipal Tiered Conservation."
+source = "https://ecology.wa.gov/Water-Shorelines"
+
+[[pillar]]
+id = "close_220m_pfas_exposure_across_35_utilities"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–5 · Upgrade WA State Action Levels (SALs) to Enforceable 4 ppt MCLs Across 35 Utilities"
+title = "Convert WA DOH PFAS Action Levels into Binding 4 ppt MCLs & Fund All 35 Utilities"
+tagline = "Protect 2,196,278 Washingtonians (24.9% tested) ahead of EPA's 2029 federal deadline"
+sandbox_model = "wa_clark_county_pfas_hub"
+cities = ["vancouver", "clark_pud", "spokane", "tacoma"]
+bodies = ["wa_doh_odw", "wa_ecology", "wa_pwb"]
+seams = ["wa_pfas_groundwater_sal_to_mcl"]
+capex_label = "31 remaining UCMR 5 PFAS utilities + DOD Fairchild/JBLM/Whidbey AFFF remediation"
+savings_label = "Eliminates 24.9% tested WA PFAS exposure before 2029 while enforcing military/industrial polluter-pays"
+what_model_proves = "Washington's 2021 State Action Levels (10 ppt PFOA / 15 ppt PFOS) require public notice without mandatory treatment — leaving 35 UCMR 5 utilities serving 2.20 million residents needing upgrades for EPA's binding 4.0 ppt 2029 MCLs."
+concrete_action = "WA DOH adopts binding 4.0 ppt PFAS MCLs, targets BIL Emerging Contaminants grants to the 31 affected utilities outside Clark/Spokane/Tacoma, and enforces Ecology/DOD AFFF cleanup around Fairchild, JBLM, and Whidbey."
+policy_lever = "WA State Board of Health 4 ppt PFAS MCL Rulemaking + DOD CERCLA AFFF Orders + DOH BIL EC Grants."
+source = "https://doh.wa.gov/community-and-environment/drinking-water"
+
+[[pillar]]
+id = "consolidate_2373_cws_and_bridge_35b_backlog"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Consolidate #2 Most Fragmented U.S. CWS Inventory (2,373 Systems) & $34.9B Backlog"
+title = "Condition Public Works Board & Satellite Management Grants on Regional Consolidation"
+tagline = "Cure 19 failing CWS & 23 EPA Serious Violators while bridging post-FY26 federal cliff ($4,362/p)"
+sandbox_model = "wa_puget_cascade_and_spokane"
+cities = ["seattle", "tacoma", "spokane"]
+bodies = ["wa_pwb", "wa_doh_odw", "wa_utc", "local_utilities"]
+seams = ["wa_2373_fragmented_cws_and_35b_backlog"]
+capex_label = "Expanded WA Satellite Management Agency (SMA) consolidations + permanent PWB capital"
+savings_label = "Shrinks 2,373 tiny fragmented CWS under regional PUDs/municipal hubs & retires 7,982 lead lines"
+what_model_proves = "Washington has 2,373 separate community utilities (#2 most fragmented in the U.S.) splitting a $34.9B ($4,362/resident) backlog, driving 23 EPA Serious Violators and 19 health-violating small rural systems."
+concrete_action = "Legislature restores full dedicated Public Works Assistance Account funding, expands WA DOH Satellite Management Agency (SMA) receivership/mergers onto county PUDs, and aligns UTC rate oversight for private systems."
+policy_lever = "WA Public Works Assistance Account + WA DOH Satellite Management Agency Consolidation + UTC Rate Oversight."
+source = "https://www.commerce.wa.gov/building-infrastructure/public-works-board/"
+
+[[pillar]]
+id = "protect_102m_private_wells_and_yakima_nitrate"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Shield 1.02M Private-Well Residents & Cut 389 L/d Home Use"
+title = "Mandate Home-Sale Private-Well Nitrate/PFAS Testing, Yakima RO Grants & AWWA Audits"
+tagline = "Protect 1,023,853 rural Washingtonians (12.8%) & enforce WA's 10% water-loss rule transparently"
+sandbox_model = "wa_puget_cascade_and_spokane"
+cities = ["spokane", "vancouver"]
+bodies = ["wa_doh_odw", "wa_ecology"]
+seams = ["wa_private_wells_102m_yakima_nitrate", "wa_389l_home_use_and_snowpack"]
+capex_label = "Home-sale private-well testing + Lower Yakima Valley RO vouchers + public AWWA M36 dashboards"
+savings_label = "Protects 1.02M unregulated private-well residents from Yakima dairy nitrate & military AFFF"
+what_model_proves = "1.02 million Washingtonians (12.8%) drink from private domestic wells outside SDWA rules — highlighted by chronic Lower Yakima Valley nitrate contamination — while statewide home use averages 389 L/day (4x Denmark)."
+concrete_action = "Enact statewide rural property-transfer nitrate/arsenic/PFAS well testing, scale free Ecology/DOH NSF-58 RO installations in Lower Yakima Valley, and publish statewide aggregated AWWA M36 water-loss compliance."
+policy_lever = "WA Private-Well Transfer Testing Act + Lower Yakima Valley GWMA RO Grants + WA Water Use Efficiency Rule."
+source = "https://ecology.wa.gov/Water-Shorelines"

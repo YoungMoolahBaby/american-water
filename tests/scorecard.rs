@@ -1282,8 +1282,8 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert_eq!(dir_row_count, 52, "expected all 52 core U.S. jurisdictions in site/index.html");
     assert!(dir_html.contains("American Water"));
     assert!(dir_html.contains("50 States, DC, PR &amp; Tribal"));
-    assert!(dir_html.contains("21 L4 blueprints"));
-    assert!(dir_html.contains("31 L3.5 regional hubs"));
+    assert!(dir_html.contains("27 L4 blueprints"));
+    assert!(dir_html.contains("25 L3.5 regional hubs"));
     assert!(
         dir_html.contains("national-l4-rollup"),
         "expected National L4 Blueprint Rollup section in site/index.html"
@@ -1323,8 +1323,8 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(mn_html.contains("vision-banner"), "Minnesota L4 page should display the national vision banner");
     assert!(mn_html.contains("data-wasm-src=\"../explorer.wasm\""), "Minnesota L4 sandbox must point to root ../explorer.wasm");
     assert!(mn_html.contains("rank-pill-link"), "Minnesota header should display national priority rank pill");
-    assert!(mn_html.contains("L4 · Blueprint Apex (21)"));
-    assert!(mn_html.contains("L3 · Metro Tap States (31, A–Z)"));
+    assert!(mn_html.contains("L4 · Blueprint Apex (27)"));
+    assert!(mn_html.contains("L3 · Metro Tap States (25, A–Z)"));
     assert!(mn_html.contains("Tribal Nations · Federal Overlay (1)"));
     assert!(ne_html.contains("rank-pill-link"), "Child state pages should display national priority rank pill");
     assert!(!trb_html.contains("rank-pill-link"), "Tribal overlay should not receive a distorted 52-state rank pill");
@@ -2267,12 +2267,18 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     assert!(ny_html.contains("data-view=\"blueprint\""), "NY site missing L4 Blueprint view");
     assert!(!ny_html.contains("McCarrons Triad Fit"), "NY site leaked Minnesota McCarrons KPI");
 
-    // Verify Priority #17–#20 (Idaho, Iowa, Virginia, South Carolina) graduated to L4 via `models/corridor_engine`
-    for (st_id, m1, m2) in [
-        ("idaho", "id_treasure_valley_conjunctive", "id_snake_plain_nitrate_arsenic"),
-        ("iowa", "ia_ciww_des_moines_nitrate", "ia_alluvial_pfas_and_lslr"),
-        ("virginia", "va_nova_fairfax_potomac_pfas", "va_richmond_hampton_resilience"),
-        ("south_carolina", "sc_lowcountry_coastal_pfas", "sc_upstate_midlands_wholesale"),
+    // Verify Priority #17–#26 (ID, IA, VA, SC, DC, WA, DE, OR, MA, CA) graduated to L4 via `models/corridor_engine`
+    for (st_id, expected_models) in [
+        ("idaho", vec!["id_treasure_valley_conjunctive", "id_snake_plain_nitrate_arsenic"]),
+        ("iowa", vec!["ia_ciww_des_moines_nitrate", "ia_alluvial_pfas_and_lslr"]),
+        ("virginia", vec!["va_nova_fairfax_potomac_pfas", "va_richmond_hampton_resilience"]),
+        ("south_carolina", vec!["sc_lowcountry_coastal_pfas", "sc_upstate_midlands_wholesale"]),
+        ("district_of_columbia", vec!["dc_potomac_lead_free_grid"]),
+        ("washington", vec!["wa_clark_county_pfas_hub", "wa_puget_cascade_and_spokane"]),
+        ("delaware", vec!["de_new_castle_pfas_grid", "de_kent_sussex_nitrate_pfas"]),
+        ("oregon", vec!["or_portland_willamette_dual", "or_willamette_deschutes_resilience"]),
+        ("massachusetts", vec!["ma_mwra_metro_pfas_and_lead", "ma_merrimack_gateway_hubs"]),
+        ("california", vec!["ca_socal_pure_water_reuse", "ca_central_valley_bay_pfas"]),
     ] {
         let pack = ws.children.iter().find(|c| c.profile.id == st_id).unwrap();
         assert_eq!(
@@ -2281,15 +2287,21 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
             "{st_id} should graduate to L4"
         );
         let ex = pack.extra.as_ref().unwrap();
-        assert_eq!(ex.state_models.len(), 2, "expected 2 CortenForge models for {st_id}");
+        assert_eq!(
+            ex.state_models.len(),
+            expected_models.len(),
+            "expected {} CortenForge model(s) for {st_id}",
+            expected_models.len()
+        );
         assert!(ex.blueprint.is_some(), "expected data/blueprint.toml for {st_id}");
         assert!(
             repo_root().join(format!("states/{st_id}/docs/BLUEPRINT.md")).exists(),
             "expected synced states/{st_id}/docs/BLUEPRINT.md"
         );
         let html = std::fs::read_to_string(repo_root().join(format!("site/{st_id}/index.html"))).unwrap();
-        assert!(html.contains(&format!("data-state-model=\"{m1}\"")), "{st_id} site missing {m1}");
-        assert!(html.contains(&format!("data-state-model=\"{m2}\"")), "{st_id} site missing {m2}");
+        for mid in expected_models {
+            assert!(html.contains(&format!("data-state-model=\"{mid}\"")), "{st_id} site missing {mid}");
+        }
         assert!(html.contains("data-view=\"blueprint\""), "{st_id} site missing L4 Blueprint view");
         assert!(!html.contains("McCarrons Triad Fit"), "{st_id} site leaked Minnesota McCarrons KPI");
     }

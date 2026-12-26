@@ -1,0 +1,61 @@
+# District of Columbia Regional Water Blueprint (2026–2036): Priority #21 National L4 Action Plan
+
+[meta]
+title = "District of Columbia Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #21 national triage action plan: retiring 18,978 remaining Lead Free DC lead/GRR service lines (27.4/1k) without crushing local ratepayers under America's #1 per-capita water backlog ($8,073/resident), hardening single-river Potomac intake redundancy with USACE Washington Aqueduct, and curing chronic TTHM (85 ppb) and SDWIS health violations on federal military bases."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our verified CortenForge model (9/9 Goodhart Gate checks passing across 669,534 residents — 97% of D.C.) and 2025/2026 EPA UCMR 5 / SDWIS / DC Water disclosures. Because the federal government owns Washington Aqueduct (USACE) and military installations (Navy Yard, JBAB) while D.C. carries America's #1 per-capita backlog ($8,073/person), durable affordability requires direct federal BIL LSLR, USACE capital, and DOD compliance appropriations."
+
+[[pillar]]
+id = "lead_free_dc_block_lslr_and_potomac_backup"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Lead Free DC ($1.5B–$1.8B), Off-Stream Potomac Backup & Military DBP Cure"
+title = "Deploy 61 MGD Potomac Backup, 9.4-Yr Block Lead Free DC & Military Base DBP Controls"
+tagline = "Save $190.2M capex & $460.7M NPV while cutting tap lead 6.5 -> 1.25 ppb & curing Navy Yard 85 ppb TTHM ($14.96/mo)"
+sandbox_model = "dc_potomac_lead_free_grid"
+cities = ["washington_dc", "joint_base_anacostia_bolling", "washington_navy_yard"]
+bodies = ["dc_epa_r3", "dc_washington_aqueduct", "dc_doee", "local_utilities"]
+seams = ["dc_8073_per_capita_backlog_and_18978_lead_lines", "dc_military_consecutive_system_violations"]
+capex_label = "$1,459.8M certified National Capital Lead-Free & Potomac grid ($2,180/person)"
+savings_label = "Saves $190.2M capex & $460.7M 20-yr NPV vs. ratepayer-only patchwork; sustains 100%+ Potomac spill backup ($14.96/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/dc_potomac_lead_free_grid, 9/9 checks) proves financing Lead Free DC ($1.5B–$1.8B) strictly on local water bills while relying on a single run-of-river Potomac intake locks in $1,650.0M capex ($2,166M NPV) — while slow proxies drop to 66% coverage during Potomac spill/drought shutdowns and stretch LSLR past 2037. Certifying 61 MGD off-stream/regional backup transfer via a 60-in AWWA trunk, 9.4-yr block LSLR (6.5 -> 1.25 ppb), and 100% Navy Yard/JBAB consecutive-system remediation passes 9/9 checks at $14.96/mo."
+concrete_action = "DC Water, USACE Washington Aqueduct, DOEE, and EPA Region 3 pair 52% federal BIL LSLR/USACE/DOD appropriations to accelerate block-by-block no-cost private-side lead removal and build off-stream Potomac intake redundancy."
+policy_lever = "Federal BIL LSLR Capital Grants + USACE Washington Aqueduct Off-Stream Storage + EPA Region 3 Enforcement."
+source = "https://www.dcwater.com/lead"
+
+[[pillar]]
+id = "cure_military_consecutive_system_dbp_violations"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–3 · End Navy Yard (85 ppb TTHM / 3 Vios) & JBAB (2 Vios) Compliance Failures"
+title = "Mandate DOD Booster Re-Aeration, Tank Mixing & Direct EPA Region 3 Base Audits"
+tagline = "Eliminate all 5 SDWIS health violations at Washington Navy Yard & Joint Base Anacostia-Bolling"
+sandbox_model = "dc_potomac_lead_free_grid"
+cities = ["washington_navy_yard", "joint_base_anacostia_bolling"]
+bodies = ["dc_epa_r3", "dc_washington_aqueduct", "local_utilities"]
+seams = ["dc_military_consecutive_system_violations"]
+capex_label = "DOD-funded tank mixing, GAC/aeration DBP strippers & automated disinfectant monitoring"
+savings_label = "Eliminates D.C.'s sole CWS health-violator & EPA Serious Violator status on federal installations"
+what_model_proves = "DC Water itself holds zero recent SDWA health violations and non-detect PFAS, proving D.C.'s 25% CWS violation rate stems from stagnant federal consecutive systems (Washington Navy Yard 85 ppb TTHM, 3 SDWIS violations; JBAB 2 violations)."
+concrete_action = "EPA Region 3 and DOD enforce binding compliance schedules for automated tank turnover, residual boosting, and TTHM removal at Navy Yard and JBAB — or transfer base distribution operations to DC Water."
+policy_lever = "EPA Region 3 SDWA Federal Facility Compliance Agreements + DOD Utility Privatization / DC Water Interconnects."
+source = "https://www.epa.gov/dc"
+
+[[pillar]]
+id = "close_8073_per_capita_federal_capital_gap"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Bridge #1 U.S. Per-Capita Backlog ($8,073/Person) & 100% Impaired Waterways"
+title = "Establish Permanent Federal Capital Water-Infrastructure Match & Clean Rivers CSO Finish"
+tagline = "Replace expiring FY26 IIJA allotments & finish Anacostia/Potomac Clean Rivers tunnel reductions"
+sandbox_model = "dc_potomac_lead_free_grid"
+cities = ["washington_dc"]
+bodies = ["dc_doee", "dc_washington_aqueduct", "dc_epa_r3", "local_utilities"]
+seams = ["dc_8073_per_capita_backlog_and_18978_lead_lines"]
+capex_label = "Permanent federal capital-city SRF/Clean Rivers match + AWWA M36 water-loss transparency"
+savings_label = "Shields D.C. households from $5.6B 20-yr EPA backlog while restoring impaired Anacostia/Potomac segments"
+what_model_proves = "D.C. carries $5.6B in EPA-documented 20-year water and CSO needs ($8,073/person — #1 highest per capita in the U.S.) and 100% impaired assessed urban waterways, while hosting tax-exempt federal facilities and monuments."
+concrete_action = "Pair permanent federal Clean Rivers / Lead Free DC appropriations with regional WSSC/Fairfax Potomac drought sharing and validated annual AWWA M36 water-loss reporting."
+policy_lever = "Federal D.C. Clean Rivers & Lead Free DC Appropriations + ICPRB Interstate Potomac Drought Sharing."
+source = "https://doee.dc.gov/"

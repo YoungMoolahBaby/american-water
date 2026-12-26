@@ -1,0 +1,97 @@
+# California Regional Water Blueprint (2026–2036): Priority #26 National L4 Action Plan
+
+[meta]
+title = "California Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #26 national triage action plan: scaling drought-proof Pure Water SoCal & Pure Water San Diego potable reuse (moving CA from 24% reuse toward Israel's 87%) while cutting arid home use from 324 L/day, treating America's largest PFAS population (11.14 million across 166 utilities including Sacramento 41.4 ppt & Fresno 30 ppt PFOS), consolidating 505 failing Central Valley/rural community systems via SAFER, and bridging America's #1 backlog ($149.0B)."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 7,398,372 residents — 19% of California) and 2025/2026 EPA UCMR 5 / SDWIS / SWRCB disclosures. California leads the U.S. in published transparency (8.5% audited water loss, 24% reuse, SAFER dashboard), yet its $149.0B 20-year backlog, 505 failing community systems, and 11.14M PFAS-exposed residents require pooling regional Pure Water reuse and mandatory Central Valley consolidations."
+
+[[pillar]]
+id = "socal_pure_water_potable_reuse_and_conservation"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · LA & San Diego Pure Water Reuse, 324 L/d Arid Cuts & -28% Megadrought"
+title = "Scale 112.9 MGD Pure Water Potable Reuse, Basin PFAS Polishing & Turf Conservation"
+tagline = "Save $1,935.2M capex & $3,458.8M NPV while surviving -28% Colorado/Delta cuts & cutting use 324 -> 188 L/d ($8.78/mo)"
+sandbox_model = "ca_socal_pure_water_reuse"
+cities = ["los_angeles", "san_diego"]
+bodies = ["ca_swrcb_ddw", "ca_dwr", "ca_mwd", "local_utilities"]
+seams = ["ca_arid_324l_use_and_14m_private_wells", "ca_149b_backlog_and_3063_systems"]
+capex_label = "$4,264.8M certified Southern California Pure Water backbone ($807/person)"
+savings_label = "Saves $1,935.2M capex & $3,458.8M 20-yr NPV vs. solo desal/import risk; cuts basin PFAS 14.5 -> 1.16 ppt ($8.78/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ca_socal_pure_water_reuse, 9/9 checks) proves relying on shrinking Colorado River & Bay-Delta imports plus isolated coastal desal locks in $6,200.0M capex ($8,211M NPV) — while low-reuse proxies fall to 66% coverage in -28% simultaneous Colorado/Delta megadroughts and spike to 9.21 ppt basin PFAS. Certifying 112.9 MGD drought-proof Pure Water reuse/ASR via an 84-in AWWA trunk, 16.8-min RO/AOP/GAC polishing (14.5 -> 1.16 ppt), and 100% turf/AMI conservation (324 -> 188 L/d) passes 9/9 checks at $8.78/mo."
+concrete_action = "MWD, LADWP, San Diego Public Utilities, SWRCB, and DWR pair Prop 4 climate bonds, USBR WaterSMART grants, and EPA WIFIA loans to accelerate Pure Water SoCal and Pure Water San Diego under California's 2023 Direct Potable Reuse rules."
+policy_lever = "CA 2023 Direct Potable Reuse (DPR) Regs + Prop 4 Water Bond + USBR WaterSMART + Making Conservation a CA Way of Life."
+source = "https://www.mwdh2o.com/"
+
+[[pillar]]
+id = "central_valley_bay_pfas_and_505_failing_cws"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Sacramento 41.4 ppt & Fresno 30 ppt PFOS, San Jose Vio & 505 Failing CWS"
+title = "Build 21.7-Min Pooled GAC+IX Hubs & Mandate SAFER Consolidation for 505 Failing CWS"
+tagline = "Save $303.2M capex & $773.3M NPV while cutting PFOS 41.4 -> 1.16 ppt & nitrate/arsenic 16.5 -> 2.72 ppm ($7.31/mo)"
+sandbox_model = "ca_central_valley_bay_pfas"
+cities = ["fresno", "sacramento", "san_jose"]
+bodies = ["ca_swrcb_ddw", "ca_dwr", "ca_cpuc", "local_utilities"]
+seams = ["ca_pfas_111m_urban_groundwater", "ca_505_failing_cws_central_valley"]
+capex_label = "$1,616.9M certified Central Valley & Bay consolidation hub ($765/person)"
+savings_label = "Saves $303.2M capex & $773.3M 20-yr NPV vs. solo rural skids; funds SAFER O&M consolidation ($7.31/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ca_central_valley_bay_pfas, 9/9 checks) proves leaving 505 failing Central Valley/rural community systems on arsenic/nitrate/1,2,3-TCP wells alongside solo urban PFAS skids locks in $1,920.0M capex ($2,708M NPV) — while thin-bed proxies spike to 5.6 ppt PFOS and 15.6 ppm nitrate/arsenic under surge. Certifying 21.7-min pooled GAC+IX (41.4 -> 1.16 ppt PFOS), 643 mJ/cm2 centralized polishing (16.5 -> 2.72 ppm), an 84-in regional loop, and 92% SAFER consolidation cure passes 9/9 checks at $7.31/mo."
+concrete_action = "SWRCB Division of Drinking Water uses statutory SB 88/SB 403 mandatory consolidation authority and permanent SAFER Fund O&M grants to connect failing Central Valley systems onto Fresno/Sacramento/regional hubs while curing San Jose's SDWIS violation."
+policy_lever = "CA SB 88 / SB 403 Mandatory Consolidation + Permanent SAFER Fund O&M Grants + SWRCB BIL EC Allocations."
+source = "https://www.waterboards.ca.gov/safer/"
+
+[[pillar]]
+id = "treat_111m_pfas_californians_across_166_utilities"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–5 · Close America's Largest PFAS Population (11.14M Across 166 CA Utilities)"
+title = "Fast-Track Pooled GAC/IX Across All 166 PFAS-Exceeding Utilities & Enforce CPUC Credits"
+tagline = "Protect 11,135,550 Californians (28.7% tested) by 2029 & credit manufacturer settlements to bills"
+sandbox_model = "ca_central_valley_bay_pfas"
+cities = ["sacramento", "fresno", "san_jose", "los_angeles"]
+bodies = ["ca_swrcb_ddw", "ca_cpuc", "local_utilities"]
+seams = ["ca_pfas_111m_urban_groundwater"]
+capex_label = "163 remaining UCMR 5 PFAS utilities + SWRCB industrial/AFFF cleanup orders"
+savings_label = "Retires 28.7% tested California PFAS exposure ahead of 2029 while protecting low-income bills"
+what_model_proves = "166 of 705 tested California utilities serve 11.14 million residents above EPA's 2024 4.0 ppt PFAS MCLs — including extreme urban groundwater plumes in Sacramento (41.4 ppt PFOS) and Fresno (30.0 ppt PFOS / 30.0 ppt PFHxS)."
+concrete_action = "SWRCB DDW aligns binding California PFAS MCLs with EPA's 4.0 ppt rule, coordinates regional basin GAC procurement across SoCal/Central Valley/Bay Area, and CPUC mandates 100% pass-through crediting of PFAS settlements for investor-owned utilities."
+policy_lever = "SWRCB DDW Binding PFAS MCLs + CPUC Settlement Rate-Base Credits + Regional Watermaster PFAS Pooling."
+source = "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/PFAS.html"
+
+[[pillar]]
+id = "bridge_149b_backlog_and_consolidate_3063_systems"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Bridge #1 U.S. Backlog ($149.0B) & Extend SAFER Beyond 2030 Sunset"
+title = "Make the SAFER Fund Permanent Beyond 2030 & Consolidate Failing Small CWS"
+tagline = "End California's 17.3% CWS health-violation rate (505 failing systems / 1.17M residents)"
+sandbox_model = "ca_central_valley_bay_pfas"
+cities = ["fresno", "sacramento", "los_angeles"]
+bodies = ["ca_swrcb_ddw", "ca_dwr", "ca_cpuc", "local_utilities"]
+seams = ["ca_505_failing_cws_central_valley", "ca_149b_backlog_and_3063_systems"]
+capex_label = "Permanent SAFER reauthorization + Prop 4 / WIFIA capital leverage + 12,243-line LSLR"
+savings_label = "Eliminates recurring Central Valley arsenic/nitrate/1,2,3-TCP violations & retires remaining lead lines"
+what_model_proves = "California's $149.0B 20-year backlog (#1 in the U.S.) spans 3,063 community utilities — and 505 systems (17.3%, 1.17M residents) still violate federal health standards despite SAFER's strong initial progress."
+concrete_action = "Legislature reauthorizes the Safe and Affordable Drinking Water Fund (SAFER) permanently past 2030, streamlines CEQA/permitting for rural consolidations, and accelerates remaining 12,243 lead/GRR line removals."
+policy_lever = "Permanent SAFER Fund Reauthorization + Prop 4 Water Bond + SWRCB Expedited Consolidation Permitting."
+source = "https://www.waterboards.ca.gov/safer/"
+
+[[pillar]]
+id = "scale_24pct_reuse_and_protect_144m_private_wells"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Double CA Reuse (24% -> 50%+), Cut 324 L/d Use & Protect 1.44M Private Wells"
+title = "Enforce SGMA Domestic-Well Mitigation, Free Rural RO & Universal Conservation Budgets"
+tagline = "Protect 1,435,510 private-well Californians from dry wells & agricultural nitrate while locking in 8.5% leaks"
+sandbox_model = "ca_socal_pure_water_reuse"
+cities = ["fresno", "los_angeles", "san_diego"]
+bodies = ["ca_dwr", "ca_swrcb_ddw"]
+seams = ["ca_arid_324l_use_and_14m_private_wells"]
+capex_label = "SGMA dry-well replacement & free nitrate/arsenic RO + Making Conservation a CA Way of Life"
+savings_label = "Closes the SDWA gap for 1.44M private-well residents & moves arid CA from 324 L/d toward Israel (152 L/d)"
+what_model_proves = "California already leads the U.S. with audited 8.5% water loss and 24% wastewater reuse, yet 1.44 million rural residents on private domestic wells still face dry wells and agricultural nitrate under uneven SGMA enforcement."
+concrete_action = "DWR and SWRCB enforce binding SGMA domestic-well mitigation plans (free replacement/POU RO for impacted rural homes) while enforcing SB 606/AB 1668 urban conservation budgets and expanding potable reuse beyond 50%."
+policy_lever = "SGMA Domestic-Well Mitigation Enforcement + SB 606/AB 1668 Urban Water Objectives + SWRCB Reuse Goals."
+source = "https://water.ca.gov/Programs/Groundwater-Management/SGMA-Groundwater-Management"

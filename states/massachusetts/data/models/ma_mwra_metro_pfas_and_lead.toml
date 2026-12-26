@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state massachusetts`
+
+[meta]
+id = "ma_mwra_metro_pfas_and_lead"
+case_study = "mwra_pfas_town_expansion_and_tunnels"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ma_mwra_metro_pfas_and_lead)"
+title = "Greater Boston MWRA Tunnel Expansion & Lead Grid (Boston, Cambridge & PFAS Suburbs)"
+subtitle = "Co-optimizing MWRA ~100 MGD spare wholesale export to PFAS-hit suburbs, tunnel redundancy, and pooled full LSLR (Boston 5.8 / 22.5 ppb spike, Cambridge 8.0 ppb) across 793,861 residents."
+population = 793861
+baseline_capex_m = 1320.00
+certified_capex_m = 1132.35
+certified_npv_m = 1374.68
+savings_label = "Saves $187.7M capex & $461.7M 20-yr NPV vs. piecemeal urban patches while cutting lead 8.0 -> 1.57 ppb & holding 100%+ drought-outage backup ($13.28/mo)"
+assumptions_note = "Anchored to Boston (676k; 5.8 ppb lead / 22.5 ppb Dec 2025 spike + 1 SDWIS vio; MWRA $2.1B tunnel anchor), Cambridge (118k; 8.0 ppb lead / 4.8 ppt PFOA), 51,506 MA lead lines, and 40% CWT/WIFIA share."
+key_finding = "Suburban Standalone Wellhead PFAS Plants & Piecemeal Boston/Cambridge LSLR locks in $1320.0M capex ($1836M 20-yr NPV) — while low-capex proxies drop to 65% drought-outage coverage and spike to 4.5 ppb tap lead during excavation. CortenForge certifies 58 MGD regional backup transfer via a 60-in AWWA trunk, 9.4-yr pooled block LSLR (8.0 -> 1.57 ppb), and 94% OCCT/leak remediation for $1132.3M capex ($1426/person) — passing 9/9 checks at $13.28/mo and saving $187.7M capex & $461.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Suburban Standalone Wellhead PFAS Plants & Piecemeal Boston/Cambridge LSLR"
+is_certified = false
+population = 793861
+capex_m = 1320.00
+capex_per_person = 1662.8
+npv_m = 1836.43
+stressed_npv_m = 2229.54
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "Boston 22.5 ppb Spike · Cambridge 8.0 ppb · 106 PFAS Utils · $1836M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces PFAS-hit South Shore/MetroWest towns to build solo GAC plants beside MWRA's 100 MGD spare supply."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-LSLR Proxy (Caught by Tunnel-Outage Drought & Lead Spike Holdouts)"
+is_certified = false
+population = 793861
+capex_m = 874.34
+capex_per_person = 1101.4
+npv_m = 1105.57
+stressed_npv_m = 1338.25
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "65% outage cov · 4.5 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 5
+checks_total = 9
+summary = "Stretches Boston/Cambridge LSLR past 2037 and skips MWRA suburban interconnection redundancy."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated MWRA Wholesale & Metro LSLR Backbone (58 MGD Backup + 60-in Trunk + 9.4-yr LSLR)"
+is_certified = true
+population = 793861
+capex_m = 1132.35
+capex_per_person = 1426.4
+npv_m = 1374.68
+stressed_npv_m = 1661.74
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "1.57 ppb lead · 9.4-yr LSLR · 94% OCCT · $13.28/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 58 MGD regional backup, 60-in AWWA trunk, 9.4-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($13.28/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 8.0 ppb Peak)"
+is_holdout = false
+actual = 1.57
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "No-cost full block LSLR cuts Cambridge (8.0 ppb) & Boston (5.8 ppb) cleanly >2x under Dutch 5.0 ppb."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 9.40
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Boston SDWIS LCR Cure & Cambridge/Suburban PFAS Intertie Readiness"
+is_holdout = false
+actual = 94.10
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Eliminates Boston lead excursions while letting PFAS-hit suburbs tap clean Quabbin/Wachusett water."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 5.29
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 15 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (40% MA Clean Water Trust BIL LSLR/EC + WIFIA)"
+is_holdout = false
+actual = 13.28
+threshold = 14.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "40% MA Clean Water Trust BIL LSLR/EC + WIFIA hold household bills strictly under $14.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen MWRA Metro Tunnel Outage + -28% Reservoir Drought Supply Coverage"
+is_holdout = true
+actual = 105.87
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Redundant metropolitan tunnel bypass & MWRA spare capacity sustain >=100% regional delivery."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 2.28
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 6.87
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 1661.74
+threshold = 1836.43
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $1836M NPV."
+

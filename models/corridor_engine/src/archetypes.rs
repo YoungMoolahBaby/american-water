@@ -93,7 +93,7 @@ fn eval_pfas_aop(
 ) -> PfasAopEval {
     let ebct = d.gac_ebct_min.clamp(5.0, 24.0);
     let uv = d.aop_uv_dose_mj.clamp(100.0, 1200.0);
-    let diam_in = d.trunk_diam_in.clamp(12.0, 72.0);
+    let diam_in = d.trunk_diam_in.clamp(12.0, 144.0);
     let cure = d.cure_lvl.clamp(0.0, 1.0);
 
     let primary_pfas_ppt = (s.raw_primary_pfas_ppt * pfas_mult) * (-0.165 * ebct).exp();
@@ -616,7 +616,7 @@ fn eval_arid_reuse(
 ) -> AridReuseEval {
     let reuse = d.reuse_asr_mgd.clamp(4.0, s.regional_demand_mgd * 1.4);
     let ebct = d.polish_ebct_min.clamp(5.0, 22.0);
-    let diam_in = d.trunk_diam_in.clamp(12.0, 66.0);
+    let diam_in = d.trunk_diam_in.clamp(12.0, 144.0);
     let xeri = d.xeri_meter_lvl.clamp(0.0, 1.0);
 
     let finished_contam = (s.raw_contaminant_val * contam_mult) * (-0.15 * ebct).exp();

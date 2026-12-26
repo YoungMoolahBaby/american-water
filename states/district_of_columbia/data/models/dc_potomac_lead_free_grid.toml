@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state district_of_columbia`
+
+[meta]
+id = "dc_potomac_lead_free_grid"
+case_study = "national_capital_potomac_and_lead_free_dc"
+engine = "cortenforge 0.10.0 (models/corridor_engine/dc_potomac_lead_free_grid)"
+title = "National Capital Potomac Backup & Lead Free DC Grid (DC Water, JBAB & Navy Yard)"
+subtitle = "Co-optimizing USACE Washington Aqueduct off-stream Potomac backup, Lead Free DC block LSLR (18,978 lead/GRR lines), and Navy Yard 85 ppb TTHM / JBAB consecutive-system cures across 669,534 residents."
+population = 669534
+baseline_capex_m = 1650.00
+certified_capex_m = 1459.82
+certified_npv_m = 1705.71
+savings_label = "Saves $190.2M capex & $460.7M 20-yr NPV vs. piecemeal urban patches while cutting lead 6.5 -> 1.25 ppb & holding 100%+ drought-outage backup ($14.96/mo)"
+assumptions_note = "Anchored to DC Water (632k; Lead Free DC $1.5B-$1.8B; 18,978 lead/GRR lines = 27.4/1k; $8,073/p #1 U.S. backlog), Joint Base Anacostia-Bolling (20k; 2 SDWIS vios), Washington Navy Yard (17k; 85 ppb TTHM; 3 SDWIS vios), and 45% federal BIL/USACE/DOD share."
+key_finding = "Ratepayer-Only Lead Free DC ($1.5B-$1.8B) & Single-River Potomac Vulnerability locks in $1650.0M capex ($2166M 20-yr NPV) — while low-capex proxies drop to 66% drought-outage coverage and spike to 3.6 ppb tap lead during excavation. CortenForge certifies 61 MGD regional backup transfer via a 60-in AWWA trunk, 9.4-yr pooled block LSLR (6.5 -> 1.25 ppb), and 100% OCCT/leak remediation for $1459.8M capex ($2180/person) — passing 9/9 checks at $14.96/mo and saving $190.2M capex & $460.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Ratepayer-Only Lead Free DC ($1.5B-$1.8B) & Single-River Potomac Vulnerability"
+is_certified = false
+population = 669534
+capex_m = 1650.00
+capex_per_person = 2464.4
+npv_m = 2166.43
+stressed_npv_m = 2625.54
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "$8,073/p #1 U.S. Backlog · Navy Yard 85 ppb TTHM · $2166M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Loads 18,978 lead-line replacements onto local D.C. bills while leaving military bases and Potomac intake exposed."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-LSLR Proxy (Caught by Potomac Spill/Drought & Excavation Lead Holdouts)"
+is_certified = false
+population = 669534
+capex_m = 1196.78
+capex_per_person = 1787.5
+npv_m = 1433.41
+stressed_npv_m = 1731.92
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "66% outage cov · 3.6 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 5
+checks_total = 9
+summary = "Stretches Lead Free DC past 2037 and skips off-stream Potomac backup & military DBP cure."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated National Capital Lead-Free & Potomac Grid (61 MGD Backup + 60-in Trunk + 9.4-yr LSLR)"
+is_certified = true
+population = 669534
+capex_m = 1459.82
+capex_per_person = 2180.4
+npv_m = 1705.71
+stressed_npv_m = 2059.14
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "1.25 ppb lead · 9.4-yr LSLR · 100% OCCT · $14.96/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 61 MGD regional backup, 60-in AWWA trunk, 9.4-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($14.96/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 6.5 ppb Peak)"
+is_holdout = false
+actual = 1.25
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Pooled block-by-block LSLR eliminates buried lead hazards cleanly below EPA & Dutch 5.0 ppb bars."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 9.40
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Navy Yard (85 ppb TTHM) & JBAB Consecutive-System SDWIS Violation Cure"
+is_holdout = false
+actual = 100.00
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Installs booster re-aeration/GAC & turnover controls eliminating federal base DBP/coliform violations."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 5.53
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 12 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (52% Federal BIL LSLR + USACE Aqueduct + DOD Base)"
+is_holdout = false
+actual = 14.96
+threshold = 16.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "52% Federal BIL LSLR + USACE Aqueduct + DOD Base hold household bills strictly under $16.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen Multi-Day Potomac Chemical-Spill / -28% Drought Intake Closure Coverage"
+is_holdout = true
+actual = 106.11
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Off-stream Potomac backup & WSSC/Fairfax regional interties sustain >=100% capital supply."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 1.81
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 7.19
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 2059.14
+threshold = 2166.43
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $2166M NPV."
+

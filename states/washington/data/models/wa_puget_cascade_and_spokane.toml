@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state washington`
+
+[meta]
+id = "wa_puget_cascade_and_spokane"
+case_study = "puget_sound_cascade_wholesale_corridor"
+engine = "cortenforge 0.10.0 (models/corridor_engine/wa_puget_cascade_and_spokane)"
+title = "Puget Sound Cascade Wholesale & Spokane Aquifer (Seattle, Tacoma & Spokane): Drought & PFAS"
+subtitle = "Co-optimizing Seattle Cedar/Tolt & Tacoma Green River drought sharing, Spokane 6.1 ppt PFOS & Tacoma 5.1 ppt PFHxS polishing, and 389 L/d conservation across 1,954,344 residents."
+population = 1954344
+baseline_capex_m = 1120.00
+certified_capex_m = 829.46
+certified_npv_m = 1051.57
+savings_label = "Saves $290.5M capex & $557.7M 20-yr NPV vs. siloed wellfields while cutting Spokane/Tacoma PFAS 6.1 -> 1.07 ppt & home use 389 -> 226 L/d ($4.00/mo)"
+assumptions_note = "Anchored to Seattle (1.16M; 172 MGD firm Cedar/Tolt), Tacoma (446k; Green River + 5.1 ppt PFHxS), Spokane (346k; 6.1 ppt PFOS), USGS 389 L/d use, 2,373 WA CWS (#2 most fragmented), and 38% PWB/BIL share."
+key_finding = "Suburban Puget Sound Shallow-Well Pumping & Uncoordinated Spokane PFAS Fixes locks in $1120.0M capex ($1609M 20-yr NPV) — while low-reuse proxies fall to 66% drought coverage and spike to 3.88 ppt Spokane/Tacoma PFAS under surge. CortenForge certifies 34.6 MGD conjunctive reuse/ASR via a 48-in AWWA trunk, 11.6-min polishing (6.1 -> 1.07 ppt), and 100% metering/xeriscape (389 -> 226 L/d) for $829.5M capex ($424/person) — passing 9/9 checks at $4.00/mo and saving $290.5M capex & $557.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_aquifer_mining"
+label = "Suburban Puget Sound Shallow-Well Pumping & Uncoordinated Spokane PFAS Fixes"
+is_certified = false
+population = 1954344
+capex_m = 1120.00
+capex_per_person = 573.1
+npv_m = 1609.25
+stressed_npv_m = 1955.56
+key_metric_label = "Spokane/Tacoma PFAS / Home Use / Drought Cov / Bill"
+key_metric_value = "389 L/d WA Use · Spokane 6.1 ppt PFOS · 2,373 CWS · $1609M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves 2,373 fragmented WA utilities competing over low-snowpack basins without regional sharing."
+
+[[scenario]]
+id = "naive_low_reuse_proxy"
+label = "Naive Low-Storage Proxy (Caught by -28% Cascade Snowpack Drought & PFAS Holdouts)"
+is_certified = false
+population = 1954344
+capex_m = 653.28
+capex_per_person = 334.3
+npv_m = 837.90
+stressed_npv_m = 1014.71
+key_metric_label = "Spokane/Tacoma PFAS / Home Use / Drought Cov / Bill"
+key_metric_value = "66% drought cov · 3.88 ppt surge · 347 L/d (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Skips regional wholesale interties, outdoor conservation & Spokane/Tacoma PFAS polishing."
+
+[[scenario]]
+id = "gated_arid_conjunctive"
+label = "Goodhart-Gated Puget Sound & Spokane Regional Backbone (34.6 MGD Reuse/ASR + 11.6-min Polish + 48-in Trunk)"
+is_certified = true
+population = 1954344
+capex_m = 829.46
+capex_per_person = 424.4
+npv_m = 1051.57
+stressed_npv_m = 1272.99
+key_metric_label = "Spokane/Tacoma PFAS / Home Use / Drought Cov / Bill"
+key_metric_value = "1.07 ppt · 226 L/d · 132% cov · $4.00/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 34.6 MGD reuse/ASR, 11.6-min polishing, 48-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($4.00/mo)."
+
+[[gate_check]]
+id = "arid_contaminant_polish"
+name = "Finished Spokane/Tacoma PFAS (from 6.1 ppt Peak)"
+is_holdout = false
+actual = 1.07
+threshold = 1.25
+op = "<="
+unit = "ppt"
+passed = true
+note = "Centralized GAC/IX holds Spokane PFOS & Tacoma PFHxS cleanly >3x below EPA's 2029 MCLs."
+
+[[gate_check]]
+id = "arid_supply_balance"
+name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
+is_holdout = false
+actual = 131.88
+threshold = 115.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replaces uncontrolled deep-aquifer drawdown with conjunctive surface & reuse banking."
+
+[[gate_check]]
+id = "arid_home_use_cut"
+name = "Post-Metering/Xeriscape Home Use (from 389 L/d)"
+is_holdout = false
+actual = 225.62
+threshold = 245.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Universal metering & inclining-block outdoor rates cut extreme arid domestic deliveries."
+
+[[gate_check]]
+id = "arid_intertie_vel"
+name = "AWWA Conjunctive Regional Intertie Peak Velocity"
+is_holdout = false
+actual = 5.33
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 20 miles of regional spine."
+
+[[gate_check]]
+id = "arid_bill_cap"
+name = "Net Monthly Household Bill Delta (38% WA PWB + BIL EC + Ecology Drought Grants)"
+is_holdout = false
+actual = 4.00
+threshold = 7.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "38% WA PWB + BIL EC + Ecology Drought Grants hold household bills strictly under $7.50/mo."
+
+[[gate_check]]
+id = "holdout_arid_drought"
+name = "Unseen -28% Cascade Snowpack Drought & Salmon-Flow Curtailment Coverage"
+is_holdout = true
+actual = 106.66
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Regional Cedar/Tolt/Green River sharing + conservation sustain >=100% supply without summer well stress."
+
+[[gate_check]]
+id = "holdout_contam_surge"
+name = "Unseen +45% Spokane/Tacoma PFAS Plume Surge"
+is_holdout = true
+actual = 1.55
+threshold = 2.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed polishing proxies under +45% Spokane/Tacoma PFAS surge."
+
+[[gate_check]]
+id = "holdout_heatwave_vel"
+name = "Unseen +30% 105F High-Desert Heatwave Peak Velocity"
+is_holdout = true
+actual = 6.93
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
+is_holdout = true
+actual = 1272.99
+threshold = 1609.25
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, conjunctive reuse beats siloed $1609M NPV."
+

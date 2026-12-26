@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state massachusetts`
+
+[meta]
+id = "ma_merrimack_gateway_hubs"
+case_study = "merrimack_and_central_west_ma_corridors"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ma_merrimack_gateway_hubs)"
+title = "Merrimack & Western MA Gateway Hubs (Worcester, Springfield & Lowell): PFAS & HAA5"
+subtitle = "Co-optimizing pooled GAC+IX & TOC oxidation curing Lowell 4.6 ppt PFOA, Springfield chronic HAA5 SDWIS violations, and Gateway City lead lines across 496,106 residents."
+population = 496106
+baseline_capex_m = 560.00
+certified_capex_m = 433.02
+certified_npv_m = 696.35
+savings_label = "Saves $127.0M capex & $189.8M 20-yr NPV vs. siloed micro-districts while cutting Merrimack PFOA/PFAS6 12.0 -> 1.15 ppt & Springfield HAA5 (DBP) 74.0 -> 23.80 ppb ($10.14/mo)"
+assumptions_note = "Anchored to Worcester (207k), Springfield (169k; chronic HAA5 SDWIS violation), Lowell (120k; 4.6 ppt PFOA), 106 MA utilities on 20->4 ppt PFAS cliff, and 48% MA CWT 0%/forgiveness share."
+key_finding = "Constrained Gateway Cities Fighting Merrimack PFAS & Chronic HAA5 Alone locks in $560.0M capex ($886M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt Merrimack PFOA/PFAS6 and 70.00 ppb Springfield HAA5 (DBP) under unseen plume surges. CortenForge certifies 14.2-min pooled GAC+IX (12.0 -> 1.15 ppt Merrimack PFOA/PFAS6), 405 mJ/cm2 UV-AOP (74.0 -> 23.80 ppb), a 48-in AWWA blending loop, and 94% compliance remediation for $433.0M capex ($873/person) — passing 9/9 checks at $10.14/mo and saving $127.0M capex & $189.8M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Constrained Gateway Cities Fighting Merrimack PFAS & Chronic HAA5 Alone"
+is_certified = false
+population = 496106
+capex_m = 560.00
+capex_per_person = 1128.8
+npv_m = 886.17
+stressed_npv_m = 1079.71
+key_metric_label = "Merrimack PFOA/PFAS6 / Springfield HAA5 (DBP) / Compliance Cure / Bill"
+key_metric_value = "Springfield HAA5 Vio · Lowell 4.6 ppt PFOA · $5,158/p · $886M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Loads PFAS, DBP, and aging-pipe compliance onto stretched Gateway City municipal tax bases."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% Merrimack PFAS & +40% HAA5 Surge Holdouts)"
+is_certified = false
+population = 496106
+capex_m = 301.60
+capex_per_person = 607.9
+npv_m = 515.08
+stressed_npv_m = 628.77
+key_metric_label = "Merrimack PFOA/PFAS6 / Springfield HAA5 (DBP) / Compliance Cure / Bill"
+key_metric_value = "5.5 ppt surge · 70.00 ppb surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Merrimack GAC beds and skips Springfield TOC/HAA5 precursor removal."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Merrimack & Western MA Gateway Hub (14.2-min GAC + 405 mJ AOP + 48-in Loop)"
+is_certified = true
+population = 496106
+capex_m = 433.02
+capex_per_person = 872.8
+npv_m = 696.35
+stressed_npv_m = 848.79
+key_metric_label = "Merrimack PFOA/PFAS6 / Springfield HAA5 (DBP) / Compliance Cure / Bill"
+key_metric_value = "1.15 ppt Merrimack PFOA/PFAS6 · 23.80 ppb · 94% cure · $10.14/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 14.2-min GAC+IX, 405 mJ UV-AOP, 48-in AWWA blending loop & compliance cure; passes 9/9 checks ($10.14/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished Merrimack PFOA/PFAS6 (from 12.0 ppt Peak)"
+is_holdout = false
+actual = 1.15
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX holds Merrimack Valley PFAS cleanly >3x below EPA's 4.0 ppt 2029 MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished Springfield HAA5 (DBP) (from 74.0 ppb Peak)"
+is_holdout = false
+actual = 23.80
+threshold = 28.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Pre-oxidation + GAC permanently ends Springfield's chronic HAA5 (>60 ppb) SDWIS violations."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.92
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 16 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "Springfield HAA5 Compliance & Gateway City LSLR Readiness"
+is_holdout = false
+actual = 94.09
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Brings Springfield into continuous DBP compliance while retiring legacy Gateway City pipes."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (48% MA Clean Water Trust 0% SRF + BIL EC)"
+is_holdout = false
+actual = 10.14
+threshold = 11.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "48% MA Clean Water Trust 0% SRF + BIL EC hold household bills strictly under $11.50/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Low-Flow Merrimack River PFAS Surge (18.0 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Warm-Season Reservoir TOC / HAA5 Spike (104 ppb Raw)"
+is_holdout = true
+actual = 33.32
+threshold = 45.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% Springfield HAA5 (DBP) plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 6.40
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 848.79
+threshold = 886.17
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $886M NPV."
+

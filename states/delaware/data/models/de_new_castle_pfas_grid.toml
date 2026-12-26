@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state delaware`
+
+[meta]
+id = "de_new_castle_pfas_grid"
+case_study = "new_castle_county_interconnect_grid"
+engine = "cortenforge 0.10.0 (models/corridor_engine/de_new_castle_pfas_grid)"
+title = "Northern New Castle County Grid (Artesian, Wilmington, Veolia & Newark): 77% PFAS & Mn"
+subtitle = "Co-optimizing pooled GAC+IX for Newark 25.3 ppt PFOA, Veolia 24.4 ppt PFOA / 11.6 ppt PFNA & Artesian 23.1 ppt PFOA, manganese biofiltration, and drought loops across 479,585 residents."
+population = 479585
+baseline_capex_m = 510.00
+certified_capex_m = 389.40
+certified_npv_m = 671.56
+savings_label = "Saves $120.6M capex & $185.0M 20-yr NPV vs. siloed micro-districts while cutting PFOA/PFNA 25.3 -> 1.15 ppt & Artesian Manganese 78.0 -> 23.79 ppb ($9.80/mo)"
+assumptions_note = "Anchored to Artesian NCC (231k; 23.1 ppt PFOA / 78 ppb Mn / 1 vio), Wilmington (108k; 9.9 ppt PFOA), Veolia DE (100k; 24.4 ppt PFOA / 11.6 ppt PFNA), Newark (40k; 25.3 ppt PFOA), 77.1% DE PFAS, and 48% WIAC/settlement share."
+key_finding = "Separate Creek Intakes & Solo New Castle Airport AFFF Wellhead Plants locks in $510.0M capex ($857M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt PFOA/PFNA and 73.79 ppb Artesian Manganese under unseen plume surges. CortenForge certifies 18.7-min pooled GAC+IX (25.3 -> 1.15 ppt PFOA/PFNA), 424 mJ/cm2 UV-AOP (78.0 -> 23.79 ppb), a 48-in AWWA blending loop, and 94% compliance remediation for $389.4M capex ($812/person) — passing 9/9 checks at $9.80/mo and saving $120.6M capex & $185.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Separate Creek Intakes & Solo New Castle Airport AFFF Wellhead Plants"
+is_certified = false
+population = 479585
+capex_m = 510.00
+capex_per_person = 1063.4
+npv_m = 856.55
+stressed_npv_m = 1045.19
+key_metric_label = "PFOA/PFNA / Artesian Manganese / Compliance Cure / Bill"
+key_metric_value = "77.1% DE PFAS (#2 U.S.) · Newark 25.3 ppt PFOA · $857M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Shifts duplicated IOU/municipal PFAS capital onto DE PSC ratepayers without pooled interconnections."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% AFFF PFOA & +40% Manganese Holdouts)"
+is_certified = false
+population = 479585
+capex_m = 279.40
+capex_per_person = 582.6
+npv_m = 511.57
+stressed_npv_m = 625.49
+key_metric_label = "PFOA/PFNA / Artesian Manganese / Compliance Cure / Bill"
+key_metric_value = "5.5 ppt surge · 73.79 ppb surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes New Castle GAC beds and skips Artesian manganese & SDWIS compliance upgrades."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated New Castle County Interconnect Grid (18.7-min GAC + 424 mJ AOP + 48-in Loop)"
+is_certified = true
+population = 479585
+capex_m = 389.40
+capex_per_person = 812.0
+npv_m = 671.56
+stressed_npv_m = 819.98
+key_metric_label = "PFOA/PFNA / Artesian Manganese / Compliance Cure / Bill"
+key_metric_value = "1.15 ppt PFOA/PFNA · 23.79 ppb · 94% cure · $9.80/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 18.7-min GAC+IX, 424 mJ UV-AOP, 48-in AWWA blending loop & compliance cure; passes 9/9 checks ($9.80/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished PFOA/PFNA (from 25.3 ppt Peak)"
+is_holdout = false
+actual = 1.15
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX cuts Newark (25.3 ppt), Veolia (24.4 ppt) & Artesian (23.1 ppt) >3x under EPA's 4 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished Artesian Manganese (from 78.0 ppb Peak)"
+is_holdout = false
+actual = 23.79
+threshold = 28.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Co-installed oxidation/biofiltration holds manganese cleanly below EPA's 50 ppb infant/SMCL bar."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 5.23
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 14 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "Artesian SDWIS Cure & Countywide Drought Interconnect Readiness"
+is_holdout = false
+actual = 94.23
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Links Brandywine/White Clay/Christiana intakes so hot AFFF wells can be taken offline cleanly."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (50% DE WIAC BIL EC + Polluter/AFFF Settlement)"
+is_holdout = false
+actual = 9.80
+threshold = 11.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "50% DE WIAC BIL EC + Polluter/AFFF Settlement hold household bills strictly under $11.50/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% New Castle Airport AFFF PFOA Surge (38.0 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Wellfield Manganese Spike (109 ppb Raw)"
+is_holdout = true
+actual = 33.31
+threshold = 45.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% Artesian Manganese plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 6.80
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 819.98
+threshold = 856.55
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $857M NPV."
+

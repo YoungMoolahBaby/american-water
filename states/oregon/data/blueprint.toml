@@ -1,0 +1,79 @@
+# Oregon Regional Water Blueprint (2026–2036): Priority #24 National L4 Action Plan
+
+[meta]
+title = "Oregon Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #24 national triage action plan: linking Portland's Bull Run filtration ($2.5B) & Tualatin Valley's Willamette Supply ($1.6B) into a seismic dual-source grid while pulling soft-water lead (5.3 ppb / 5.01 ppb) under the Dutch 5 ppb cap, hardening Salem/Eugene/Bend against cyanotoxins, wildfires & 7.9 ppt PFOA, curing 60 rural EPA Serious Violators, and protecting 631,538 private-well Oregonians."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 1,344,324 residents — 31% of Oregon) and 2025/2026 EPA UCMR 5 / SDWIS / OHA disclosures. Oregon's $15.7B 20-year backlog, 948 fragmented community systems (60 Serious Violators), and Cascadia seismic + wildfire exposure require linking parallel Portland-metro mega-projects rather than stranding ratepayers on unlinked grids."
+
+[[pillar]]
+id = "portland_willamette_seismic_dual_source_and_lead"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Bull Run ($2.5B) + Willamette ($1.6B) Interties & Soft-Water Lead >5 ppb"
+title = "Link Bull Run & Willamette Grids (75 MGD Seismic Transfer) & Stabilize Soft-Water Lead"
+tagline = "Save $425.5M capex & $741.6M NPV while cutting Tualatin/Portland lead 5.3 -> 1.04 ppb ($14.44/mo)"
+sandbox_model = "or_portland_willamette_dual"
+cities = ["portland", "tualatin_valley"]
+bodies = ["oha_dws", "oregon_deq", "business_oregon", "local_utilities"]
+seams = ["or_soft_water_lead_and_filtration"]
+capex_label = "$1,254.5M certified Portland–Willamette dual-source hub ($1,408/person)"
+savings_label = "Saves $425.5M capex & $741.6M 20-yr NPV vs. unlinked parallel mega-plants; beats Cascadia/wildfire ($14.44/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/or_portland_willamette_dual, 9/9 checks) proves building parallel multi-billion-dollar seismic grids (Bull Run $2.5B + Willamette $1.6B) without shared peaking/emergency dispatch locks in $1,680.0M capex ($2,278M NPV) — while unlinked proxies drop to 66% coverage during Bull Run wildfire/turbidity shutdowns. Certifying 75 MGD seismic bidirectional transfer via a 72-in AWWA trunk, 9.4-yr corrosion/plumbing remediation (5.3 -> 1.04 ppb), and 95% soft-water alkalinity stabilization passes 9/9 checks at $14.44/mo."
+concrete_action = "Portland Water Bureau, Tualatin Valley Water District, Business Oregon, and OHA align EPA WIFIA loans and seismic resilience grants to operate Bull Run and Willamette as one mutual-aid metro grid while holding soft-water tap lead cleanly below 2.2 ppb."
+policy_lever = "EPA WIFIA + Regional Water Providers Consortium Seismic Mutual Aid + OHA Corrosion Control Optimization."
+source = "https://www.oregon.gov/oha/ph/healthyenvironments/drinkingwater/"
+
+[[pillar]]
+id = "willamette_deschutes_cyanotoxin_wildfire_and_60_svs"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Salem Cyanotoxins, Eugene Wildfire Risk, Bend 7.9 ppt PFOA & 60 Rural SVs"
+title = "Deploy 13.5-Min Ozone/GAC, 55-Hr Wildfire Clearwells & Circuit-Rider Cure for 60 SVs"
+tagline = "Save $91.0M capex & $220.0M NPV while cutting Bend PFOA 7.9 -> 1.11 ppt & curing 60 SVs ($8.59/mo)"
+sandbox_model = "or_willamette_deschutes_resilience"
+cities = ["salem", "eugene", "bend"]
+bodies = ["oha_dws", "oregon_deq", "oregon_owrd", "business_oregon", "local_utilities"]
+seams = ["or_60_serious_violators_rural_tail", "or_bend_pfas_and_396l_use"]
+capex_label = "$404.0M certified Willamette & Deschutes resilience hubs ($891/person)"
+savings_label = "Saves $91.0M capex & $220.0M 20-yr NPV vs. single-watershed fixes; holds 55-hr wildfire backup ($8.59/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/or_willamette_deschutes_resilience, 9/9 checks) proves leaving Salem (2018 cyanotoxin crisis), Eugene (McKenzie wildfire exposure), Bend (7.9 ppt PFOA), and 60 rural Serious Violators on isolated single-watershed plants locks in $495.0M capex ($794M NPV) — while low-backup proxies spike to 4.20 ppt PFOA/algal toxins and leave only 6 hrs outage storage. Certifying 13.5-min ozone/GAC (7.9 -> 1.11 ppt), 55-hr wildfire clearwells, a 42-in trunk, and 94% SV circuit-rider remediation passes 9/9 checks at $8.59/mo."
+concrete_action = "Salem, Eugene Water & Electric Board, Bend, OHA, and Business Oregon pair 46% disadvantaged SRF forgiveness and FEMA wildfire grants to harden intakes, polish Bend PFOA, and fund rural circuit riders for all 60 Serious Violators."
+policy_lever = "Business Oregon Safe Drinking Water Revolving Loan Fund + FEMA BRIC Wildfire + OHA Cyanotoxin Rule."
+source = "https://www.oregon.gov/biz/programs/SDWRLF/"
+
+[[pillar]]
+id = "cure_60_serious_violators_and_11_pfas_systems"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–6 · Clear 60 EPA Serious Violators (6.3% of CWS) & 288k PFAS-Exposed Oregonians"
+title = "Condition Business Oregon SRF Forgiveness on Small-System Consolidation & PFAS Retrofits"
+tagline = "Lift 96.5% CWS compliance to 100% & protect all 11 UCMR 5 PFAS utilities ahead of 2029"
+sandbox_model = "or_willamette_deschutes_resilience"
+cities = ["bend", "salem", "eugene"]
+bodies = ["oha_dws", "business_oregon", "oregon_deq", "local_utilities"]
+seams = ["or_60_serious_violators_rural_tail", "or_bend_pfas_and_396l_use"]
+capex_label = "Circuit-rider operator pool for 60 SVs + 10 remaining UCMR 5 PFAS utilities"
+savings_label = "Cures 33 health-violating rural systems & eliminates 288,233-resident PFAS exceedance by 2029"
+what_model_proves = "Oregon's 5 largest metro utilities maintain zero recent health violations, proving compliance failure concentrates in 60 rural EPA Serious Violators (6.3% of CWS) lacking operator scale and capital."
+concrete_action = "OHA and Business Oregon tie 100% disadvantaged principal forgiveness to regional special-district mergers or circuit-rider contracts while deploying BIL EC grants across all 11 PFAS-exceeding systems."
+policy_lever = "Business Oregon SDWRLF Consolidation Scoring + OHA Sanitary Survey Enforcement + BIL EC Grants."
+source = "https://www.oregon.gov/oha/ph/healthyenvironments/drinkingwater/"
+
+[[pillar]]
+id = "curb_396l_home_use_and_protect_632k_private_wells"
+order = 4
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Lower Umatilla Nitrate, 631,538 Private Wells (14.8%) & 396 L/d Home Use"
+title = "Enact Statewide Private-Well Nitrate/PFAS Testing, Lower Umatilla RO & Tiered Pricing"
+tagline = "Close the SDWA blind spot for 631,538 rural Oregonians & cut 396 L/day home use (4.1x Denmark)"
+sandbox_model = "or_willamette_deschutes_resilience"
+cities = ["bend", "salem"]
+bodies = ["oregon_deq", "oregon_owrd", "oha_dws"]
+seams = ["or_private_wells_632k_umatilla_nitrate", "or_bend_pfas_and_396l_use"]
+capex_label = "Lower Umatilla Basin emergency RO/piping + home-sale well testing + AWWA M36 leak audits"
+savings_label = "Protects 14.8% rural Oregonians from agricultural nitrate & eases summer Deschutes/Willamette drawdown"
+what_model_proves = "631,538 rural Oregonians (14.8%) rely on unregulated private wells — highlighted by the Lower Umatilla Basin nitrate emergency — while statewide domestic water use averages 396 L/day (4.1x Denmark) with no statewide published water-loss total."
+concrete_action = "Expand Oregon's existing domestic well real-estate testing law to cover PFAS alongside nitrate/arsenic/bacteria, scale free OHA/DEQ RO and public-main extensions in Lower Umatilla, and require inclining-block outdoor rates and AWWA M36 audits."
+policy_lever = "Oregon ORS 448.271 Expanded Well Testing + Lower Umatilla GWMA Safe Drinking Water Fund + OWRD Conservation."
+source = "https://www.oregon.gov/deq/wq/programs/pages/groundwater.aspx"

@@ -1,0 +1,97 @@
+# Massachusetts Regional Water Blueprint (2026–2036): Priority #25 National L4 Action Plan
+
+[meta]
+title = "Massachusetts Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #25 national triage action plan: exporting MWRA's ~100 MGD spare clean reservoir capacity to PFAS-hit suburbs facing the MassDEP 20 ppt PFAS6 -> EPA 4.0 ppt cliff (106 utilities / 2.21M residents), retiring 51,506 lead/GRR lines to eliminate Boston (22.5 ppb Dec 2025 spike) & Cambridge (8.0 ppb) lead risk, curing Springfield's chronic HAA5 violations, and protecting 615,948 private-well residents."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 1,289,967 residents — 18% of Massachusetts) and 2025/2026 EPA UCMR 5 / SDWIS / MassDEP disclosures. Massachusetts' $36.9B 20-year backlog ($5,158/resident) and 106 PFAS-exceeding utilities cannot be solved by isolated town wellhead plants; durable affordability requires opening MWRA's spare Quabbin/Wachusett supply and expanding Massachusetts Clean Water Trust 0% SRF & principal forgiveness."
+
+[[pillar]]
+id = "mwra_tunnel_expansion_and_boston_cambridge_lslr"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · MWRA ~100 MGD Spare Export, Boston 22.5 ppb Spike & Cambridge 8.0 ppb Lead"
+title = "Export MWRA Clean Supply (58 MGD) to PFAS Towns & Finish 9.4-Yr Metro Full LSLR"
+tagline = "Save $187.7M capex & $461.7M NPV while cutting Cambridge/Boston lead 8.0 -> 1.57 ppb ($13.28/mo)"
+sandbox_model = "ma_mwra_metro_pfas_and_lead"
+cities = ["boston", "cambridge"]
+bodies = ["massdep", "mass_cwt", "mwra", "local_utilities"]
+seams = ["ma_boston_cambridge_lead_and_51k_lines", "ma_pfas6_20ppt_to_4ppt_cliff"]
+capex_label = "$1,132.4M certified MWRA wholesale & metro LSLR backbone ($1,426/person)"
+savings_label = "Saves $187.7M capex & $461.7M 20-yr NPV vs. solo suburban GAC plants; cures Boston lead vio ($13.28/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ma_mwra_metro_pfas_and_lead, 9/9 checks) proves forcing PFAS-contaminated MetroWest/South Shore towns to build solo GAC plants beside MWRA's 100 MGD spare capacity alongside piecemeal Boston/Cambridge LSLR locks in $1,320.0M capex ($1,836M NPV) — while slow proxies drop to 65% tunnel-outage coverage and stretch LSLR past 2037. Certifying 58 MGD MWRA regional export/backup via a 60-in AWWA trunk, 9.4-yr pooled no-cost LSLR (8.0 -> 1.57 ppb), and 94% Boston OCCT/intertie readiness passes 9/9 checks at $13.28/mo."
+concrete_action = "MWRA, BWSC, Cambridge, MassDEP, and the Clean Water Trust waive MWRA entrance fees for PFAS-hit South Shore/MetroWest towns while scaling no-cost full curb-to-tap LSLR across Boston and Cambridge."
+policy_lever = "MWRA Metropolitan Tunnel Redundancy & Fee-Waived Expansion + MA Clean Water Trust BIL LSLR/EC."
+source = "https://www.mwra.com/"
+
+[[pillar]]
+id = "merrimack_and_western_ma_gateway_pfas_haa5"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Springfield Chronic HAA5 Violations, Lowell 4.6 ppt PFOA & Worcester"
+title = "Deploy 14.2-Min Gateway GAC+IX, TOC Pre-Oxidation & 48-In Regional Loops"
+tagline = "Save $127.0M capex & $189.8M NPV while cutting PFOA 12.0 -> 1.15 ppt & HAA5 74 -> 23.8 ppb ($10.14/mo)"
+sandbox_model = "ma_merrimack_gateway_hubs"
+cities = ["worcester", "springfield", "lowell"]
+bodies = ["massdep", "mass_cwt", "local_utilities"]
+seams = ["ma_springfield_dbp_and_37b_backlog", "ma_pfas6_20ppt_to_4ppt_cliff"]
+capex_label = "$433.0M certified Merrimack & Western MA Gateway hub ($873/person)"
+savings_label = "Saves $127.0M capex & $189.8M 20-yr NPV vs. solo Gateway builds; ends Springfield HAA5 vios ($10.14/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/ma_merrimack_gateway_hubs, 9/9 checks) proves forcing Gateway Cities with constrained tax bases to tackle Merrimack River PFAS, chronic Springfield HAA5 violations, and aging mains alone locks in $560.0M capex ($886M NPV) — while thin-bed proxies spike to 5.5 ppt PFAS and 70.0 ppb HAA5 (over EPA's 60 ppb MCL). Certifying 14.2-min pooled GAC+IX (12.0 -> 1.15 ppt), 405 mJ/cm2 pre-oxidation (74.0 -> 23.8 ppb HAA5), a 48-in loop, and 94% Gateway compliance/LSLR readiness passes 9/9 checks at $10.14/mo."
+concrete_action = "Springfield Water & Sewer Commission, Lowell, Worcester, and the Clean Water Trust deploy 0% SRF loans and disadvantaged principal forgiveness for simultaneous TOC/HAA5 and PFAS GAC retrofits."
+policy_lever = "MA Clean Water Trust 0% PFAS/Disadvantaged SRF + MassDEP Gateway City Consent-Order Financing."
+source = "https://www.mass.gov/orgs/massachusetts-clean-water-trust"
+
+[[pillar]]
+id = "close_massdep_20ppt_to_4ppt_pfas_cliff"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–5 · Close MassDEP 20 ppt PFAS6 -> EPA 4.0 ppt Cliff Across 106 Utilities (2.21M)"
+title = "Align MassDEP 310 CMR 22.00 PFAS6 to EPA 4.0 ppt & Fund All 106 Affected Utilities"
+tagline = "Protect 2,211,573 Massachusetts residents (31.0% tested) before EPA's binding 2029 deadline"
+sandbox_model = "ma_merrimack_gateway_hubs"
+cities = ["cambridge", "lowell", "springfield"]
+bodies = ["massdep", "mass_cwt", "ma_dpu", "mwra"]
+seams = ["ma_pfas6_20ppt_to_4ppt_cliff"]
+capex_label = "104 remaining UCMR 5 PFAS utilities + MWRA regional hookups & CWT 0% loans"
+savings_label = "Retires 31.0% tested MA PFAS exposure while preventing redundant suburban wellhead plants"
+what_model_proves = "Massachusetts led early with a 20 ppt sum-of-6 PFAS MCL in 2020, yet 106 UCMR 5 utilities serving 2.21 million residents now face the steep drop to EPA's binding 4.0 ppt PFOA/PFOS 2029 federal MCLs."
+concrete_action = "MassDEP aligns state MCLs with EPA's 4.0 ppt standard, prioritizes MWRA hookups where cheaper than local wellhead GAC, and pairs Clean Water Trust 0% loans with DPU ratepayer-protection rules for investor-owned utilities."
+policy_lever = "MassDEP 310 CMR 22.00 PFAS Rulemaking + Clean Water Trust 0% PFAS Program + MA DPU Rate Oversight."
+source = "https://www.mass.gov/info-details/per-and-polyfluoroalkyl-substances-pfas"
+
+[[pillar]]
+id = "clear_51506_lead_lines_and_bridge_37b_backlog"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Clear 51,506 Lead/GRR Lines & Bridge $36.9B ($5,158/Person) Backlog"
+title = "Ban Partial Lead Replacements Statewide & Sustain Clean Water Trust Forgiveness"
+tagline = "Retire 51,506 buried lead/GRR lines by 2037 & cure all 13 failing MA community utilities"
+sandbox_model = "ma_mwra_metro_pfas_and_lead"
+cities = ["boston", "cambridge", "worcester", "springfield"]
+bodies = ["mass_cwt", "massdep", "mwra", "local_utilities"]
+seams = ["ma_boston_cambridge_lead_and_51k_lines", "ma_springfield_dbp_and_37b_backlog"]
+capex_label = "Statewide no-cost full LSLR mandate + recurring Clean Water Trust grant capitalization"
+savings_label = "Prevents post-FY26 federal cliff & closes persistent Gateway City lead and DBP disparities"
+what_model_proves = "Despite MWRA delivering low-corrosivity Quabbin/Wachusett water, legacy lead pipes drove Boston to a 22.5 ppb Dec 2025 excursion and Cambridge to 8.0 ppb — proving only full curb-to-tap replacement eliminates tap lead."
+concrete_action = "Enact a statewide ban on partial lead replacements with MWRA 0%-interest LSLR loans and Clean Water Trust principal forgiveness covering 100% of private-side costs in environmental-justice neighborhoods."
+policy_lever = "MA Statewide Full-LSLR Legislation + MWRA Lead Loan Program + Clean Water Trust EJ Principal Forgiveness."
+source = "https://www.mass.gov/orgs/massachusetts-department-of-environmental-protection"
+
+[[pillar]]
+id = "unify_616k_private_wells_and_awwa_leak_audits"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Replace Patchwork Local Well Boards for 615,948 Private-Well Residents"
+title = "Enact Statewide Private-Well Testing Standards & Publish Validated AWWA M36 Audits"
+tagline = "Protect 615,948 Massachusetts private-well residents (8.6%) from PFAS, arsenic & radon"
+sandbox_model = "ma_merrimack_gateway_hubs"
+cities = ["worcester", "lowell"]
+bodies = ["massdep", "mass_cwt"]
+seams = ["ma_private_wells_616k"]
+capex_label = "Uniform MassDEP private-well transfer code + rural PFAS/arsenic RO grants + AWWA M36 dashboard"
+savings_label = "Eliminates 351-town Board of Health patchwork & enforces MassDEP's 10% unaccounted-water standard"
+what_model_proves = "615,948 Massachusetts residents rely on private wells governed by a patchwork of 351 local Boards of Health with no uniform statewide PFAS/arsenic testing mandate."
+concrete_action = "Pass uniform statewide private-well construction and property-transfer testing (PFAS, arsenic, radon, nitrate) with MassDEP free testing/RO grants for low-income households and transparent statewide AWWA M36 leak scorecards."
+policy_lever = "MA Uniform Private-Well Protection Act + MassDEP Free Private-Well PFAS Program + WMA 10% Water-Loss Audits."
+source = "https://www.mass.gov/private-wells"

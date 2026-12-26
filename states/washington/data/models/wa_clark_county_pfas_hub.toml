@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state washington`
+
+[meta]
+id = "wa_clark_county_pfas_hub"
+case_study = "southwest_wa_clark_county_pfas_hub"
+engine = "cortenforge 0.10.0 (models/corridor_engine/wa_clark_county_pfas_hub)"
+title = "Southwest WA Aquifer Hub (Vancouver & Clark PUD): Regional GAC+IX & Blending Loops"
+subtitle = "Co-optimizing consolidated wellfield GAC+IX for Vancouver 18.6 ppt PFOS / 11.5 ppt PFOA & Clark PUD 8.4 ppt PFOS, short-chain polishing, and shared loops across 526,573 residents."
+population = 526573
+baseline_capex_m = 495.00
+certified_capex_m = 391.52
+certified_npv_m = 673.65
+savings_label = "Saves $103.5M capex & $181.5M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 18.6 -> 1.15 ppt & PFHxS / Co-PFAS 6.6 -> 1.28 ppt ($9.42/mo)"
+assumptions_note = "Anchored to Vancouver (373k; 18.6 ppt PFOS / 11.5 ppt PFOA / 6.6 ppt PFHxS; $210M-$235M program), Clark PUD (154k; 8.4 ppt PFOS / 8.0 ppt PFOA / 5.3 ppt PFHxS), WA DOH SALs, and 45% BIL/settlement share."
+key_finding = "Per-Station Vancouver & Clark PUD Standalone GAC Vessels ($210M-$235M+ Anchor) locks in $495.0M capex ($855M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt PFOS/PFOA and 6.24 ppt PFHxS / Co-PFAS under unseen plume surges. CortenForge certifies 16.8-min pooled GAC+IX (18.6 -> 1.15 ppt PFOS/PFOA), 586 mJ/cm2 UV-AOP (6.6 -> 1.28 ppt), a 48-in AWWA blending loop, and 94% compliance remediation for $391.5M capex ($744/person) — passing 9/9 checks at $9.42/mo and saving $103.5M capex & $181.5M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Per-Station Vancouver & Clark PUD Standalone GAC Vessels ($210M-$235M+ Anchor)"
+is_certified = false
+population = 526573
+capex_m = 495.00
+capex_per_person = 940.0
+npv_m = 855.14
+stressed_npv_m = 1044.18
+key_metric_label = "PFOS/PFOA / PFHxS / Co-PFAS / Compliance Cure / Bill"
+key_metric_value = "Vancouver 18.6 ppt PFOS · Clark PUD 8.4 ppt PFOS · $855M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Duplicates GAC vessels and media changeouts across dozens of isolated SW Washington well stations."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% PFOS & +40% PFHxS Plume Surge Holdouts)"
+is_certified = false
+population = 526573
+capex_m = 273.71
+capex_per_person = 519.8
+npv_m = 497.34
+stressed_npv_m = 607.99
+key_metric_label = "PFOS/PFOA / PFHxS / Co-PFAS / Compliance Cure / Bill"
+key_metric_value = "5.5 ppt surge · 6.24 ppt surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Vancouver/Clark GAC beds and skips shared pressure-zone blending loops."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Southwest WA Regional PFAS Hub (16.8-min GAC + 586 mJ AOP + 48-in Loop)"
+is_certified = true
+population = 526573
+capex_m = 391.52
+capex_per_person = 743.5
+npv_m = 673.65
+stressed_npv_m = 822.48
+key_metric_label = "PFOS/PFOA / PFHxS / Co-PFAS / Compliance Cure / Bill"
+key_metric_value = "1.15 ppt PFOS/PFOA · 1.28 ppt · 94% cure · $9.42/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 16.8-min GAC+IX, 586 mJ UV-AOP, 48-in AWWA blending loop & compliance cure; passes 9/9 checks ($9.42/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished PFOS/PFOA (from 18.6 ppt Peak)"
+is_holdout = false
+actual = 1.15
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Consolidated GAC+IX slashes Vancouver (18.6 ppt PFOS) & Clark PUD >3x under EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished PFHxS / Co-PFAS (from 6.6 ppt Peak)"
+is_holdout = false
+actual = 1.28
+threshold = 1.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Secondary polishing holds PFHxS & short-chain plumes cleanly below federal & Danish bars."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.92
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 16 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "Vancouver-Clark PUD Bidirectional Blending & Media Pooling Readiness"
+is_holdout = false
+actual = 94.25
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replaces per-wellhead skids with shared reactivation contracts and hot-well bypass loops."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (48% WA DOH BIL EC + Ecology + 3M Settlement)"
+is_holdout = false
+actual = 9.42
+threshold = 11.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "48% WA DOH BIL EC + Ecology + 3M Settlement hold household bills strictly under $11.00/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Columbia-Alluvial PFOS Surge (27.9 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Multi-PFAS / PFHxS Plume Spike (9.2 ppt Raw)"
+is_holdout = true
+actual = 1.79
+threshold = 2.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% PFHxS / Co-PFAS plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 6.40
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 822.48
+threshold = 855.14
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $855M NPV."
+

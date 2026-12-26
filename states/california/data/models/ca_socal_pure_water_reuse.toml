@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state california`
+
+[meta]
+id = "ca_socal_pure_water_reuse"
+case_study = "socal_imported_water_vs_pure_water_reuse"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ca_socal_pure_water_reuse)"
+title = "Southern California Mega-Basin (LA, MWD & San Diego): Pure Water Reuse & Drought Hub"
+subtitle = "Co-optimizing Pure Water SoCal & Pure Water San Diego potable reuse (scaling CA from 24% reuse toward Israel's 87%), urban PFAS/organics polishing, and 324 L/d conservation across 5,284,503 residents."
+population = 5284503
+baseline_capex_m = 6200.00
+certified_capex_m = 4264.83
+certified_npv_m = 4752.57
+savings_label = "Saves $1935.2M capex & $3458.8M 20-yr NPV vs. siloed wellfields while cutting SoCal Basin PFAS/Organics 14.5 -> 1.16 ppt & home use 324 -> 188 L/d ($8.78/mo)"
+assumptions_note = "Anchored to LADWP (3.88M; 3.9 ppb lead), San Diego (1.41M), MWD Pure Water SoCal & Pure Water SD ($21.4B-$26.4B long-range anchors), CA 24% reuse & 8.5% water loss, 324 L/d arid use, and 35% WaterSMART/WIFIA/state bond share."
+key_finding = "Volatile Colorado River/Bay-Delta Imports + Solo Coastal Desal & Wellhead Fixes locks in $6200.0M capex ($8211M 20-yr NPV) — while low-reuse proxies fall to 66% drought coverage and spike to 9.21 ppt SoCal Basin PFAS/Organics under surge. CortenForge certifies 112.9 MGD conjunctive reuse/ASR via a 84-in AWWA trunk, 16.8-min polishing (14.5 -> 1.16 ppt), and 100% metering/xeriscape (324 -> 188 L/d) for $4264.8M capex ($807/person) — passing 9/9 checks at $8.78/mo and saving $1935.2M capex & $3458.8M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_aquifer_mining"
+label = "Volatile Colorado River/Bay-Delta Imports + Solo Coastal Desal & Wellhead Fixes"
+is_certified = false
+population = 5284503
+capex_m = 6200.00
+capex_per_person = 1173.2
+npv_m = 8211.37
+stressed_npv_m = 9954.21
+key_metric_label = "SoCal Basin PFAS/Organics / Home Use / Drought Cov / Bill"
+key_metric_value = "324 L/d Arid Use · 24% Reuse · $149B #1 U.S. Backlog · $8211M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves Southern California exposed to Colorado River cutbacks and expensive isolated coastal desal."
+
+[[scenario]]
+id = "naive_low_reuse_proxy"
+label = "Naive Low-Reuse Proxy (Caught by -28% Colorado/Delta Megadrought & Basin PFAS Holdouts)"
+is_certified = false
+population = 5284503
+capex_m = 3239.69
+capex_per_person = 613.1
+npv_m = 3561.57
+stressed_npv_m = 4289.98
+key_metric_label = "SoCal Basin PFAS/Organics / Home Use / Drought Cov / Bill"
+key_metric_value = "66% drought cov · 9.21 ppt surge · 276 L/d (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Delays Pure Water potable reuse, turf removal & basin PFAS polishing."
+
+[[scenario]]
+id = "gated_arid_conjunctive"
+label = "Goodhart-Gated Southern California Pure Water Backbone (112.9 MGD Reuse/ASR + 16.8-min Polish + 84-in Trunk)"
+is_certified = true
+population = 5284503
+capex_m = 4264.83
+capex_per_person = 807.0
+npv_m = 4752.57
+stressed_npv_m = 5727.47
+key_metric_label = "SoCal Basin PFAS/Organics / Home Use / Drought Cov / Bill"
+key_metric_value = "1.16 ppt · 188 L/d · 131% cov · $8.78/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 112.9 MGD reuse/ASR, 16.8-min polishing, 84-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($8.78/mo)."
+
+[[gate_check]]
+id = "arid_contaminant_polish"
+name = "Finished SoCal Basin PFAS/Organics (from 14.5 ppt Peak)"
+is_holdout = false
+actual = 1.16
+threshold = 1.35
+op = "<="
+unit = "ppt"
+passed = true
+note = "RO/AOP + GAC polishing holds basin PFAS & trace organics cleanly >3x below EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "arid_supply_balance"
+name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
+is_holdout = false
+actual = 131.49
+threshold = 115.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replaces uncontrolled deep-aquifer drawdown with conjunctive surface & reuse banking."
+
+[[gate_check]]
+id = "arid_home_use_cut"
+name = "Post-Metering/Xeriscape Home Use (from 324 L/d)"
+is_holdout = false
+actual = 187.92
+threshold = 205.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Universal metering & inclining-block outdoor rates cut extreme arid domestic deliveries."
+
+[[gate_check]]
+id = "arid_intertie_vel"
+name = "AWWA Conjunctive Regional Intertie Peak Velocity"
+is_holdout = false
+actual = 5.67
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 24 miles of regional spine."
+
+[[gate_check]]
+id = "arid_bill_cap"
+name = "Net Monthly Household Bill Delta (35% USBR WaterSMART + CA Prop 4 + EPA WIFIA)"
+is_holdout = false
+actual = 8.78
+threshold = 14.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "35% USBR WaterSMART + CA Prop 4 + EPA WIFIA hold household bills strictly under $14.50/mo."
+
+[[gate_check]]
+id = "holdout_arid_drought"
+name = "Unseen -28% Colorado River & Bay-Delta Simultaneous Megadrought Coverage"
+is_holdout = true
+actual = 107.31
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Drought-proof Pure Water potable reuse + turf conservation hold >=100% SoCal supply."
+
+[[gate_check]]
+id = "holdout_contam_surge"
+name = "Unseen +45% SoCal Basin PFAS/Organics Plume Surge"
+is_holdout = true
+actual = 1.68
+threshold = 2.15
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed polishing proxies under +45% SoCal Basin PFAS/Organics surge."
+
+[[gate_check]]
+id = "holdout_heatwave_vel"
+name = "Unseen +30% 105F High-Desert Heatwave Peak Velocity"
+is_holdout = true
+actual = 7.37
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
+is_holdout = true
+actual = 5727.47
+threshold = 8211.37
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, conjunctive reuse beats siloed $8211M NPV."
+
