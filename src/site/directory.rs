@@ -1464,7 +1464,7 @@ pub fn build_national_directory_with_cities(
       <div class="card-head">
         <div>
           <h2 class="section-h2" style="margin:0">Search Every U.S. County, Parish &amp; Tribal Region ({} Counties + 10 Tribal Regions · {} Active CWS)</h2>
-          <p class="card-desc">100% of U.S. jurisdictions (50 states, D.C., Puerto Rico &amp; Indian Country) — compiled directly from EPA ECHO/SDWIS (<code>2026Q3</code>), EPA UCMR 5 (<code>July 2026</code>), and U.S. Census. Search by county, Tribal region, FIPS, or violation cause (e.g. <code>Arsenic</code>, <code>Nitrate</code>, <code>TTHM</code>, <code>Radium</code>) and click any row to inspect every utility inside it.</p>
+          <p class="card-desc">100% of U.S. jurisdictions (50 states, D.C., Puerto Rico &amp; Indian Country) — compiled directly from EPA ECHO/SDWIS (<code>2026Q3</code>), EPA UCMR 5 (<code>July 2026</code>), USGS 2015 county private-well &amp; domestic water use, and U.S. Census. Search by county, Tribal region, FIPS, or violation cause (e.g. <code>Arsenic</code>, <code>Nitrate</code>, <code>TTHM</code>, <code>Radium</code>) and click any row to inspect every utility inside it.</p>
         </div>
       </div>
       <div class="toolbar">
@@ -1473,6 +1473,7 @@ pub fn build_national_directory_with_cities(
           <button type="button" class="chip" data-ncs-filter="pfas">PFAS &gt; EPA MCL</button>
           <button type="button" class="chip" data-ncs-filter="lead5">Lead &gt; 5 ppb</button>
           <button type="button" class="chip" data-ncs-filter="vio">3-Yr Health Vio</button>
+          <button type="button" class="chip" data-ncs-filter="wells30">Private Wells &ge; 30%</button>
           <button type="button" class="chip" data-ncs-filter="frag">15+ Small CWS</button>
           <button type="button" class="chip" data-ncs-filter="tribal">Tribal Regions</button>
         </div>
@@ -1481,6 +1482,8 @@ pub fn build_national_directory_with_cities(
           <button type="button" class="chip" data-ncs-sort="pfas">Peak PFAS</button>
           <button type="button" class="chip" data-ncs-sort="lead">Peak Lead</button>
           <button type="button" class="chip" data-ncs-sort="vio">Health Vio CWS</button>
+          <button type="button" class="chip" data-ncs-sort="wells">Private Wells</button>
+          <button type="button" class="chip" data-ncs-sort="home">Home Use (L/d)</button>
           <button type="button" class="chip" data-ncs-sort="small">Small Systems</button>
           <button type="button" class="chip" data-ncs-sort="pop">Population</button>
         </div>
@@ -1494,7 +1497,8 @@ pub fn build_national_directory_with_cities(
           <thead>
             <tr>
               <th>County / Parish / Tribal Region</th>
-              <th class="num">Population</th>
+              <th class="num">Pop &amp; Private Wells</th>
+              <th class="num">Home Use</th>
               <th class="num">Active CWS</th>
               <th class="num">3-Yr Health Vio &amp; Causes</th>
               <th class="num">Peak Lead (90th)</th>

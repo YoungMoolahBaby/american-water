@@ -1256,6 +1256,7 @@
         if (ncsFilter === "pfas" && c.pex <= 0) return false;
         if (ncsFilter === "lead5" && c.l5 <= 0) return false;
         if (ncsFilter === "vio" && c.vio <= 0) return false;
+        if (ncsFilter === "wells30" && (!c.w || !c.pop || (c.w / c.pop) < 0.30)) return false;
         if (ncsFilter === "frag" && c.sm < 15) return false;
         if (ncsFilter === "tribal" && !c.ov) return false;
         if (tokens.length > 0) {
@@ -1270,6 +1271,8 @@
         if (ncsSort === "pfas") return (b.pfas || -1) - (a.pfas || -1) || b.pop - a.pop;
         if (ncsSort === "lead") return (b.lead || -1) - (a.lead || -1) || b.pop - a.pop;
         if (ncsSort === "vio") return b.vio - a.vio || b.pop - a.pop;
+        if (ncsSort === "wells") return (b.w || -1) - (a.w || -1) || b.pop - a.pop;
+        if (ncsSort === "home") return (b.hl || -1) - (a.hl || -1) || b.pop - a.pop;
         if (ncsSort === "small") return b.sm - a.sm || b.pop - a.pop;
         if (ncsSort === "pop") return b.pop - a.pop;
         return ncsRisk(b) - ncsRisk(a) || b.pop - a.pop;
@@ -1278,7 +1281,8 @@
       const shown = matches.slice(0, ncsLimit);
       if (ncsStatus) {
         const trbTxt = ncsData.total_tribal_regions ? " + " + ncsData.total_tribal_regions + " Tribal regions" : "";
-        ncsStatus.textContent = "Showing " + shown.length.toLocaleString() + " of " + matches.length.toLocaleString() + " matches (" + ncsData.total_counties.toLocaleString() + " counties" + trbTxt + " · " + ncsData.total_cws.toLocaleString() + " active CWS nationwide)";
+        const wellTxt = ncsData.total_wells ? " · " + (ncsData.total_wells / 1e6).toFixed(1) + "M on private wells" : "";
+        ncsStatus.textContent = "Showing " + shown.length.toLocaleString() + " of " + matches.length.toLocaleString() + " matches (" + ncsData.total_counties.toLocaleString() + " counties" + trbTxt + " · " + ncsData.total_cws.toLocaleString() + " active CWS" + wellTxt + ")";
       }
       ncsTbody.innerHTML = shown.map((c) => {
         const href = c.st + "/index.html#counties/" + c.fips;
@@ -1287,9 +1291,13 @@
         const leadCls = c.lead !== null && c.lead > 10 ? "txt-fail" : c.lead !== null && c.lead > 5 ? "txt-warn" : "";
         const leadCell = c.lead !== null ? '<span class="' + leadCls + '"><strong>' + c.lead.toFixed(1) + ' ppb</strong></span>' : '<span class="muted">—</span>';
         const pfasCell = c.pfas !== null ? '<span class="' + (c.pex > 0 ? "pill pill-fail mono" : "mono") + '">' + c.pfas.toFixed(1) + ' ppt ' + escHtml(c.pn || "") + '</span>' : '<span class="muted">—</span>';
+        const wPct = (c.w !== null && c.pop > 0) ? Math.min(100, Math.round((c.w / c.pop) * 100)) : null;
+        const wellSub = c.w !== null ? '<div class="cell-sub">' + (c.w >= 1000 ? Math.round(c.w / 1000).toLocaleString() + 'k' : c.w) + ' wells (' + wPct + '%)</div>' : '';
+        const homeCell = c.hl !== null ? Math.round(c.hl) + ' L/d' : '<span class="muted">—</span>';
         const subMeta = c.ov ? 'Federal Tribal Overlay · ' + c.sm + ' small CWS' : 'FIPS ' + escHtml(c.fips) + ' · ' + c.sm + ' small CWS (&le;3,300 pop)';
         return '<tr><td><a class="state-row-link" href="' + escHtml(href) + '"><span class="mono state-code-box">' + escHtml(c.sh) + '</span> <strong>' + escHtml(c.name) + '</strong></a><div class="cell-sub mono">' + subMeta + '</div></td>'
-          + '<td class="num mono">' + c.pop.toLocaleString() + '</td>'
+          + '<td class="num mono">' + c.pop.toLocaleString() + wellSub + '</td>'
+          + '<td class="num mono small">' + homeCell + '</td>'
           + '<td class="num mono">' + c.cws + '</td>'
           + '<td class="num">' + vioCell + '</td>'
           + '<td class="num mono">' + leadCell + '</td>'
@@ -1443,12 +1451,20 @@
       if (metaEl) metaEl.textContent = "Census 2024 pop " + c.pop.toLocaleString() + " · " + c.cws + " active CWS (" + c.small_cws + " small <=3,300 pop; " + c.gw + " groundwater, " + c.sw + " surface water) serving " + c.cws_pop.toLocaleString() + " residents";
       if (kpisEl) {
         const causesSub = Array.isArray(c.vio_causes) && c.vio_causes.length > 0 ? " · Top: " + c.vio_causes.join(", ") : "";
-        kpisEl.innerHTML = [
+        const cards = [
           { label: "Active Public Systems", value: c.cws + " CWS", sub: c.small_cws + " small (<=3,300 pop) · " + c.gw + " GW / " + c.sw + " SW" },
           { label: "3-Yr SDWIS Health Vio", value: c.vio_cws + " CWS", sub: c.vio_tot + " violations (" + c.sv_cws + " SV)" + causesSub },
           { label: "Peak LCR Lead 90th", value: c.lead !== null ? c.lead.toFixed(1) + " ppb" : "—", sub: c.lead_gt5 + " system(s) over Dutch 5.0 ppb bar" },
           { label: "Peak UCMR 5 PFAS", value: c.pfas !== null ? c.pfas.toFixed(1) + " ppt" : "Non-detect / Untested", sub: c.pfas_name ? c.pfas_name + " (" + c.pfas_ex + " of " + c.pfas_test + " tested > EPA MCL)" : c.pfas_test + " utilities tested in UCMR 5" },
-        ].map((k) =>
+        ];
+        if (c.wells !== null || c.home_l !== null) {
+          const wpct = (c.wells !== null && c.pop > 0) ? Math.min(100, (c.wells / c.pop) * 100).toFixed(0) + "% untested" : "USGS 2015";
+          const wVal = c.wells !== null ? c.wells.toLocaleString() + " ppl" : "—";
+          const hVal = c.home_l !== null ? Math.round(c.home_l) + " L/person/day" : "—";
+          cards.push({ label: "Private Wells (USGS 2015)", value: wVal, sub: wpct + " · exempt from EPA SDWA testing" });
+          cards.push({ label: "Home Water Use (USGS 2015)", value: hVal, sub: "vs. Denmark 97 L/d · Netherlands 123 L/d" });
+        }
+        kpisEl.innerHTML = cards.map((k) =>
           '<div class="sb-kpi"><div class="sb-kpi-lbl">' + escHtml(k.label) + '</div><div class="sb-kpi-val mono">' + escHtml(k.value) + '</div><div class="sb-kpi-sub">' + escHtml(k.sub) + '</div></div>'
         ).join("");
       }
@@ -1485,6 +1501,7 @@
         if (ctyFilter === "pfas" && c.pfas_ex <= 0) return false;
         if (ctyFilter === "lead" && c.lead_gt5 <= 0) return false;
         if (ctyFilter === "vio" && c.vio_cws <= 0) return false;
+        if (ctyFilter === "wells30" && (!c.wells || !c.pop || (c.wells / c.pop) < 0.30)) return false;
         if (ctyFilter === "frag" && c.small_cws < 10) return false;
         if (q) {
           const vcCo = Array.isArray(c.vio_causes) ? c.vio_causes.join(" ").toLowerCase() : "";
@@ -1495,6 +1512,8 @@
       }).sort((a, b) => {
         if (ctySort === "pfas") return (b.pfas || -1) - (a.pfas || -1) || b.pop - a.pop;
         if (ctySort === "lead") return (b.lead || -1) - (a.lead || -1) || b.pop - a.pop;
+        if (ctySort === "wells") return (b.wells || -1) - (a.wells || -1) || b.pop - a.pop;
+        if (ctySort === "home") return (b.home_l || -1) - (a.home_l || -1) || b.pop - a.pop;
         if (ctySort === "small") return b.small_cws - a.small_cws || b.pop - a.pop;
         if (ctySort === "pop") return b.pop - a.pop;
         return ctyRiskScore(b) - ctyRiskScore(a) || b.pop - a.pop;

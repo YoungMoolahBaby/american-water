@@ -257,6 +257,7 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
     let mut total_vio_cws: u64 = 0;
     let mut total_pfas_ex: u64 = 0;
     let mut total_lead_gt5: u64 = 0;
+    let mut total_wells: u64 = 0;
 
     for &(st_id, st_short, is_overlay, ds) in packs {
         total_cws += ds.utility.len();
@@ -269,6 +270,9 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
             total_vio_cws += u64::from(c.health_vio_cws);
             total_pfas_ex += u64::from(c.pfas_exceed_cws);
             total_lead_gt5 += u64::from(c.lead_over_5ppb_cws);
+            if let Some(w) = c.private_well_pop {
+                total_wells += w;
+            }
             let risk = f64::from(c.pfas_exceed_cws) * 50.0
                 + f64::from(c.health_vio_cws) * 18.0
                 + f64::from(c.lead_over_5ppb_cws) * 14.0
@@ -286,16 +290,17 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
             .then_with(|| a.3.fips.cmp(&b.3.fips))
     });
 
-    let mut out = String::with_capacity(rows.len() * 170 + 200);
+    let mut out = String::with_capacity(rows.len() * 195 + 220);
     let _ = write!(
         out,
-        "{{\"total_counties\":{},\"total_tribal_regions\":{},\"total_cws\":{},\"total_vio_cws\":{},\"total_pfas_ex\":{},\"total_lead_gt5\":{},\"counties\":[",
+        "{{\"total_counties\":{},\"total_tribal_regions\":{},\"total_cws\":{},\"total_vio_cws\":{},\"total_pfas_ex\":{},\"total_lead_gt5\":{},\"total_wells\":{},\"counties\":[",
         total_counties,
         total_tribal_regions,
         total_cws,
         total_vio_cws,
         total_pfas_ex,
         total_lead_gt5,
+        total_wells,
     );
     for (i, &(st_id, st_short, is_overlay, c, _)) in rows.iter().enumerate() {
         if i > 0 {
@@ -303,13 +308,15 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
         }
         let _ = write!(
             out,
-            "{{\"fips\":{},\"name\":{},\"st\":{},\"sh\":{},\"ov\":{},\"pop\":{},\"cws\":{},\"sm\":{},\"vio\":{},\"vc\":{},\"lead\":{},\"l5\":{},\"pfas\":{},\"pn\":{},\"pex\":{}}}",
+            "{{\"fips\":{},\"name\":{},\"st\":{},\"sh\":{},\"ov\":{},\"pop\":{},\"w\":{},\"hl\":{},\"cws\":{},\"sm\":{},\"vio\":{},\"vc\":{},\"lead\":{},\"l5\":{},\"pfas\":{},\"pn\":{},\"pex\":{}}}",
             json_str(&c.fips),
             json_str(&c.name),
             json_str(st_id),
             json_str(st_short),
             if is_overlay { 1 } else { 0 },
             c.population,
+            opt_u64(c.private_well_pop),
+            opt_f64(c.home_use_lpd, 0),
             c.cws_count,
             c.small_cws_count,
             c.health_vio_cws,

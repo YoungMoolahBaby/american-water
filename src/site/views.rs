@@ -1668,12 +1668,28 @@ pub(super) fn render_counties_section(
     let unit_pl_lc = if is_ov { "regions" } else { "counties" };
     let unit_sg_lc = if is_ov { "region" } else { "county" };
 
+    let usgs_note = cty
+        .meta
+        .usgs_year
+        .map(|y| format!(" &middot; USGS {y}"))
+        .unwrap_or_default();
+    let wells_filter_btn = if !is_ov && cty.meta.usgs_year.is_some() {
+        "\n    <button type=\"button\" class=\"chip\" data-cty-filter=\"wells30\">Private Wells &ge; 30%</button>"
+    } else {
+        ""
+    };
+    let wells_sort_btns = if !is_ov && cty.meta.usgs_year.is_some() {
+        "\n    <button type=\"button\" class=\"chip\" data-cty-sort=\"wells\">Private Wells</button>\n    <button type=\"button\" class=\"chip\" data-cty-sort=\"home\">Home Use</button>"
+    } else {
+        ""
+    };
+
     format!(
         r##"<section id="view-counties" class="view-panel" data-view="counties" data-counties-src="counties.json" data-wasm-src="{}" hidden>
 <div class="callout-bar">
   <div>
     <h2 class="callout-title">All {} {} {unit_pl} &amp; {} Active Community Water Systems</h2>
-    <p class="callout-sub">100% primary federal records ({} &middot; {} &middot; U.S. Census {}). Search any {unit_sg_lc}, town, utility, PWSID, or violation contaminant (e.g. Arsenic, Nitrate, TTHM) below—click any row to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
+    <p class="callout-sub">100% primary federal records ({} &middot; {} &middot; U.S. Census {}{usgs_note}). Search any {unit_sg_lc}, town, utility, PWSID, or violation contaminant (e.g. Arsenic, Nitrate, TTHM) below—click any row to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
   </div>
   <span class="pill pill-pass mono" id="cty-status-pill">{} {unit_pl} &middot; {} CWS</span>
 </div>
@@ -1706,13 +1722,13 @@ pub(super) fn render_counties_section(
     <button type="button" class="chip active" data-cty-filter="all">All {n_counties}</button>
     <button type="button" class="chip" data-cty-filter="pfas">PFAS &gt; MCL</button>
     <button type="button" class="chip" data-cty-filter="lead">Lead &gt; 5 ppb</button>
-    <button type="button" class="chip" data-cty-filter="vio">3-Yr Health Vio</button>
+    <button type="button" class="chip" data-cty-filter="vio">3-Yr Health Vio</button>{wells_filter_btn}
     <button type="button" class="chip" data-cty-filter="frag">10+ Small CWS</button>
   </div>
   <div class="filter-group" role="group" aria-label="Sort {unit_pl_lc}">
     <button type="button" class="chip active" data-cty-sort="risk">Sort: Risk</button>
     <button type="button" class="chip" data-cty-sort="pfas">Peak PFAS</button>
-    <button type="button" class="chip" data-cty-sort="lead">Peak Lead</button>
+    <button type="button" class="chip" data-cty-sort="lead">Peak Lead</button>{wells_sort_btns}
     <button type="button" class="chip" data-cty-sort="small">Small CWS</button>
     <button type="button" class="chip" data-cty-sort="pop">Population</button>
   </div>

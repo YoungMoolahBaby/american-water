@@ -7,11 +7,15 @@ census_year = 2024
 source_sdwis = "https://echo.epa.gov/tools/data-downloads"
 source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
 source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+usgs_year = 2015
+source_usgs = "https://doi.org/10.5066/F7TB15V5"
 
 [[county]]
 fips = "11001"
 name = "District of Columbia"
 population = 687324
+private_well_pop = 0
+home_use_lpd = 253.6
 cws_count = 4
 small_cws_count = 1
 cws_pop_served = 669534

@@ -1340,6 +1340,8 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(nat_cty_idx.contains("\"total_counties\":3221"), "counties_index.json must cover all 3,221 U.S. counties/municipios");
     assert!(nat_cty_idx.contains("\"total_tribal_regions\":10"), "counties_index.json must cover all 10 Tribal primacy regions");
     assert!(nat_cty_idx.contains("\"total_cws\":49213"), "counties_index.json must cover all 49,213 mapped active CWS");
+    assert!(nat_cty_idx.contains("\"total_wells\":42449742"), "counties_index.json must carry exact USGS 2015 private-well total (42,449,742 across 3,219 counties)");
+    assert!(mn_cty_json.contains("\"usgs_year\":2015"), "Minnesota counties.json must carry USGS 2015 metadata");
     assert!(nat_cty_idx.contains("\"fips\":\"27123\"") && nat_cty_idx.contains("\"fips\":\"06037\"") && nat_cty_idx.contains("\"fips\":\"48201\"") && nat_cty_idx.contains("\"fips\":\"72127\"") && nat_cty_idx.contains("\"fips\":\"99000\""), "counties_index.json must include MN, CA, TX, PR, and Tribal Navajo Nation");
     assert!(nat_cty_idx.contains("\"vc\":["), "counties_index.json must include health-violation cause arrays");
     assert!(dir_html.contains("id=\"national-county-search\""), "site/index.html must render National All-County Search");
