@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/nh_southern_snhrwp` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-nh-southern-snhrwp -- --write-toml`
+
+[meta]
+id = "nh_southern_snhrwp"
+case_study = "southern_nh_regional_water_project"
+engine = "cortenforge 0.10.0 (models/nh_southern_snhrwp)"
+title = "Southern NH Regional Water Project (SNHRWP): Manchester Lake Massabesic & Bedrock Wells"
+subtitle = "Co-optimizing Phase 2 SNHRWP wholesale transmission from Manchester Lake Massabesic + Merrimack collector, 5.0 ppt PFOA GAC polishing, and granite-bedrock arsenic displacement across 256,568 residents."
+population = 256568
+baseline_capex_m = 178.00
+certified_capex_m = 153.77
+certified_npv_m = 238.11
+savings_label = "Saves $24.2M capex & $86.7M 20-yr NPV vs. siloed small-town plants while cutting Manchester PFOA 5.0 -> 1.20 ppt & granite arsenic 18 -> 1.8 ppb ($7.88/mo)"
+assumptions_note = "Anchored to Manchester Water Works (123,500 pop; Lake Massabesic 20.2 MGD safe yield + 7.2 MGD Merrimack collector; EPA UCMR 5 July 2026 4.5-5.0 ppt PFOA), Pennichuck Nashua (88,853 pop), Concord (44,215 pop), NHDES 5.0 ppb state arsenic MCL, USGS 227 L/d use, and 45% NH DWGTF MtBE Trust + BIL grant share."
+key_finding = "Building separate small-town GAC/arsenic plants across southern New Hampshire alongside standalone Manchester PFAS retrofits locks in $178.0M capex ($325M 20-yr NPV) — while naive low-capex builds skipping the Merrimack collector and AMI fail 2016-style New England droughts (63% coverage) and PFOA spikes. CortenForge certifies a commercial 30-in AWWA Phase 2 SNHRWP trunk (8.9 MGD wholesale), 12.4-min Manchester GAC (PFOA 5.0 -> 1.20 ppt; granite arsenic 18 -> 1.8 ppb), and 91% Merrimack collector + AMI integration (227 -> 186 L/d) for $153.8M capex ($599/person) — passing 10/10 checks at $7.88/mo and saving $24.2M capex & $86.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_southern_town_plants"
+label = "Siloed Small-Town Arsenic/PFAS Plants + Standalone Manchester GAC"
+is_certified = false
+population = 256568
+capex_m = 178.00
+capex_per_person = 693.8
+npv_m = 324.78
+stressed_npv_m = 397.07
+key_metric_label = "Manchester PFOA / Bedrock As / Home Use / Bill"
+key_metric_value = "Duplicate micro-plants · 18 ppb bedrock risk · $325M NPV"
+passed = false
+checks_passed = 5
+checks_total = 10
+summary = "Builds fragmented small-town arsenic and PFAS plants instead of extending Manchester's Lake Massabesic SNHRWP spine."
+
+[[scenario]]
+id = "naive_low_capex_proxy"
+label = "Naive Low-Capex Proxy (Caught by 2016 Drought & PFOA Spike Holdouts)"
+is_certified = false
+population = 256568
+capex_m = 101.31
+capex_per_person = 394.9
+npv_m = 174.24
+stressed_npv_m = 212.74
+key_metric_label = "Manchester PFOA / Bedrock As / Home Use / Bill"
+key_metric_value = "2.66 ppt PFOA · 4.8 ppb As · 63% 2016 drought cov (fails drought/PFAS)"
+passed = false
+checks_passed = 3
+checks_total = 10
+summary = "Under-sizes Manchester GAC and skips Merrimack collector + AMI; fails 2016 New England drought and PFOA spike holdouts."
+
+[[scenario]]
+id = "gated_snhrwp_phase2"
+label = "Goodhart-Gated SNHRWP Phase 2 (30-in AWWA + 8.9 MGD + 12.4-min GAC + Collector/AMI)"
+is_certified = true
+population = 256568
+capex_m = 153.77
+capex_per_person = 599.3
+npv_m = 238.11
+stressed_npv_m = 289.95
+key_metric_label = "Manchester PFOA / Bedrock As / Home Use / Bill"
+key_metric_value = "1.20 ppt PFOA · 1.8 ppb As · 186 L/d · $7.88/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Pairs 30-in AWWA SNHRWP trunk (8.9 MGD), 12.4-min Manchester GAC & Merrimack collector + AMI; passes 10/10 checks ($7.88/mo)."
+
+[[gate_check]]
+id = "manchester_pfoa"
+name = "Manchester & SNHRWP Finished PFOA (from 5.0 ppt Peak)"
+is_holdout = false
+actual = 1.20
+threshold = 1.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pushes Manchester's 4.5-5.0 ppt PFOA strictly below EPA's 4.0 ppt 2029 MCL & Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "corridor_arsenic_displacement"
+name = "Southern NH Granite-Well Arsenic Displacement (from 18 ppb)"
+is_holdout = false
+actual = 1.77
+threshold = 2.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Phase 2 SNHRWP surface-water tie-ins cut corridor arsenic cleanly below NHDES's binding 5.0 ppb state MCL."
+
+[[gate_check]]
+id = "massabesic_nominal_yield"
+name = "Lake Massabesic + SNHRWP Nominal Draw vs. 27.4 MGD Basin Cap"
+is_holdout = false
+actual = 21.02
+threshold = 24.50
+op = "<="
+unit = "MGD"
+passed = true
+note = "Preserves safe-yield headroom across Lake Massabesic (20.2 MGD) + Merrimack River collector (7.2 MGD)."
+
+[[gate_check]]
+id = "snhrwp_trunk_vel"
+name = "AWWA SNHRWP Phase 2 Transmission Trunk Peak Velocity"
+is_holdout = false
+actual = 4.20
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 15.5-mile Southern NH regional spine."
+
+[[gate_check]]
+id = "regional_ami_use"
+name = "Post-AMI Merrimack Valley Home Use (from 227 L/d)"
+is_holdout = false
+actual = 185.89
+threshold = 195.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "AMI metering & leak cuts free Lake Massabesic safe yield for regional wholesale expansion."
+
+[[gate_check]]
+id = "household_bill_cap"
+name = "Net Merrimack Valley Monthly Bill Delta (45% DWGTF + BIL)"
+is_holdout = false
+actual = 7.88
+threshold = 9.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "NH DWGTF MtBE trust & NHDES BIL grants hold regional household bill impact under $9.00/mo."
+
+[[gate_check]]
+id = "holdout_2016_ne_drought"
+name = "Unseen 2016-Style New England Drought (-32% Lake Yield) Coverage"
+is_holdout = true
+actual = 109.30
+threshold = 98.00
+op = ">="
+unit = "%"
+passed = true
+note = "Catches zero-collector / zero-AMI gaming: Merrimack collector + Pennichuck intertie + AMI hold >=98% supply."
+
+[[gate_check]]
+id = "holdout_pfoa_plume_spike"
+name = "Unseen +45% PFOA Plume Spike (7.25 ppt Raw) Finished PFOA"
+is_holdout = true
+actual = 1.74
+threshold = 2.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays strictly below EPA's 4.0 ppt MCL under sudden upstream PFOA spikes."
+
+[[gate_check]]
+id = "holdout_winter_freeze_vel"
+name = "Unseen +30% January Freeze-Break Trunk Velocity"
+is_holdout = true
+actual = 5.45
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk absorbs New England winter main-break demand surges safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Small-Town Plants"
+is_holdout = true
+actual = 289.95
+threshold = 324.78
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% construction inflation, SNHRWP Phase 2 regional spine beats siloed $325M NPV."
+

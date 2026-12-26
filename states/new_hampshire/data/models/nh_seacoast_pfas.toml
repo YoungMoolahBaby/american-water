@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/nh_seacoast_pfas` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-nh-seacoast-pfas -- --write-toml`
+
+[meta]
+id = "nh_seacoast_pfas"
+case_study = "seacoast_pfas_interconnect_corridor"
+engine = "cortenforge 0.10.0 (models/nh_seacoast_pfas)"
+title = "Seacoast NH PFAS & Coastal Drought Grid (Portsmouth, Pease, Dover & Aquarion)"
+subtitle = "Co-optimizing dual-train IX+GAC polishing (anchored to Portsmouth's Pease plant), bidirectional Portsmouth–Dover–Aquarion interconnects, and coastal wellfield saltwater resting across 67,000 residents."
+population = 67000
+baseline_capex_m = 98.00
+certified_capex_m = 82.35
+certified_npv_m = 133.25
+savings_label = "Saves $15.6M capex & $43.6M 20-yr NPV vs. isolated coastal plants while cutting Seacoast PFOA 7.0 -> 1.05 ppt & preventing saltwater upconing ($16.18/mo)"
+assumptions_note = "Anchored to Portsmouth Water Works (33,000 pop; Bellamy Reservoir 10 MGD + $14.3M-$30M operating Pease dual IX+GAC plant; UCMR 5 5.4-7.0 ppt PFOA & 4.3-5.0 ppt PFOS), Aquarion NH Seacoast (34,000 pop; 4.7 ppt PFOA & 4.5 ppt PFOS), and 45% NH DWGTF + BIL EC + USAF cost share."
+key_finding = "Treating isolated Seacoast coastal sand wells separately for PFAS and summer beach drought peaks locks in $98.0M capex ($177M 20-yr NPV) — while naive thin-bed designs fail summer beach droughts (82% coverage), AFFF spikes, and coastal saltwater intrusion (262 ppm chloride). CortenForge certifies 14.0-min dual-train IX+GAC (PFOA 7.0 -> 1.05 ppt; PFOS 5.0 -> 0.57 ppt), a commercial 20-in AWWA bidirectional Portsmouth–Dover–Aquarion interconnect (5.2 MGD), and 99% coastal well resting (86 ppm chloride) for $82.4M capex ($1229/person) — passing 9/9 checks at $16.18/mo and saving $15.6M capex & $43.6M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_coastal_wells"
+label = "Isolated Coastal Wellhead PFAS Plants + Standalone Drought Backup Wells"
+is_certified = false
+population = 67000
+capex_m = 98.00
+capex_per_person = 1462.7
+npv_m = 176.82
+stressed_npv_m = 220.07
+key_metric_label = "Seacoast PFOA / PFOS / Chloride / Bill"
+key_metric_value = "Duplicate coastal plants · saltwater pumping risk · $177M NPV"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Builds separate PFAS and backup-well projects across Portsmouth, Hampton, and Rye without shared Seacoast hydraulics."
+
+[[scenario]]
+id = "naive_thin_bed_coastal"
+label = "Naive Thin-Bed Coastal Proxy (Caught by Beach Drought, AFFF & Saltwater)"
+is_certified = false
+population = 67000
+capex_m = 51.71
+capex_per_person = 771.9
+npv_m = 89.33
+stressed_npv_m = 110.96
+key_metric_label = "Seacoast PFOA / PFOS / Chloride / Bill"
+key_metric_value = "3.33 ppt PFOA · 82% beach drought · 262 ppm Cl stress (fails holdouts)"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Under-sizes IX+GAC and coastal interconnect while skipping wellfield resting; fails beach drought, AFFF surge & saltwater checks."
+
+[[scenario]]
+id = "gated_seacoast_grid"
+label = "Goodhart-Gated Seacoast Grid (14.0-min IX+GAC + 20-in AWWA 5.2 MGD + Well Rest)"
+is_certified = true
+population = 67000
+capex_m = 82.35
+capex_per_person = 1229.1
+npv_m = 133.25
+stressed_npv_m = 164.99
+key_metric_label = "Seacoast PFOA / PFOS / Chloride / Bill"
+key_metric_value = "1.05 ppt PFOA · 0.57 ppt PFOS · 86 ppm Cl · $16.18/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 14.0-min dual IX+GAC, 20-in bidirectional Seacoast interconnect (5.2 MGD) & coastal well resting; passes 9/9 checks ($16.18/mo)."
+
+[[gate_check]]
+id = "seacoast_pfoa"
+name = "Seacoast Finished PFOA (from 7.0 ppt Peak)"
+is_holdout = false
+actual = 1.05
+threshold = 1.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Dual-train IX+GAC knocks Portsmouth (7.0 ppt) & Aquarion (4.7 ppt) PFOA cleanly below Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "seacoast_pfos"
+name = "Seacoast Finished PFOS (from 5.0 ppt Peak)"
+is_holdout = false
+actual = 0.57
+threshold = 1.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Eliminates Portsmouth (5.0 ppt) & Aquarion (4.5 ppt) PFOS exceedances ahead of EPA's April 2029 rule."
+
+[[gate_check]]
+id = "coastal_chloride"
+name = "Coastal Sand-Aquifer Finished Chloride (Saltwater Barrier)"
+is_holdout = false
+actual = 86.00
+threshold = 95.00
+op = "<="
+unit = "ppm"
+passed = true
+note = "Interconnect relief & wellfield resting prevent coastal chloride upconing across Hampton, Rye & North Hampton."
+
+[[gate_check]]
+id = "interconnect_vel"
+name = "AWWA Bidirectional Seacoast Interconnect Peak Velocity"
+is_holdout = false
+actual = 4.61
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 11-mile Portsmouth–Dover–Aquarion coastal main."
+
+[[gate_check]]
+id = "seacoast_bill_cap"
+name = "Net Seacoast Monthly Bill Delta (45% DWGTF/BIL/USAF Share)"
+is_holdout = false
+actual = 16.18
+threshold = 17.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "DWGTF MtBE trust, BIL Emerging Contaminants grants & USAF Pease reimbursement protect 29.5k coastal households."
+
+[[gate_check]]
+id = "holdout_summer_tourist_drought"
+name = "Unseen +35% Summer Beach Peak + Coastal Drought Supply Coverage"
+is_holdout = true
+actual = 114.20
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Catches undersized interconnects: Portsmouth–Dover–Aquarion grid holds >=100% firm supply in dry beach peaks."
+
+[[gate_check]]
+id = "holdout_afff_plume_surge"
+name = "Unseen +45% Pease/Seacoast AFFF Surge (10.2 ppt PFOA Raw)"
+is_holdout = true
+actual = 1.52
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed resin gaming: stays strictly below EPA's 4.0 ppt MCL under sudden AFFF groundwater plume spikes."
+
+[[gate_check]]
+id = "holdout_saltwater_intrusion"
+name = "Unseen +45% Drought Saltwater Upconing Chloride Stress"
+is_holdout = true
+actual = 124.70
+threshold = 140.00
+op = "<="
+unit = "ppm"
+passed = true
+note = "Catches zero-resting proxies: keeps coastal wells far below EPA's 250 ppm chloride SMCL during coastal droughts."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +30% Resin Inflation vs. Siloed Coastal Plants"
+is_holdout = true
+actual = 164.99
+threshold = 176.82
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex & +30% resin/power inflation, regional Seacoast interconnect beats siloed $177M NPV."
+

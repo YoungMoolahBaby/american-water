@@ -1,0 +1,8 @@
+[package]
+name = "american-water-nh-seacoast-pfas"
+version = "0.1.0"
+edition = "2024"
+description = "Goodhart-gated CortenForge model for Priority #9 New Hampshire: Seacoast PFAS (Portsmouth/Pease/Aquarion Hampton) & coastal drought/saltwater interconnect grid."
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

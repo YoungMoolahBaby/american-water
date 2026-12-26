@@ -25,7 +25,7 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| New Hampshire | New Hampshire Department of Environmental Services (NHDES — Water Division) | regulator | Holds Safe Drinking Water Act and Clean Water Act primacy across 706 active community systems; enforces New Hampshire's stricter 5 ppb arsenic MCL (effective 2021) and 4 binding state PFAS MCLs (PFOA 12, PFOS 15, PFHxS 18, PFNA 11 ppt), and administers DWSRF, CWSRF, and PFAS remediation grants. | Cannot enforce public drinking-water MCLs on New Hampshire's 496,874 private bedrock well residents (35.1% of the state). |
+| New Hampshire | New Hampshire Department of Environmental Services (NHDES — Water Division) | regulator | Holds Safe Drinking Water Act and Clean Water Act primacy across 706 active community systems; enforces New Hampshire's stricter 5 ppb arsenic MCL (effective 2021) and 4 binding state PFAS MCLs (PFOA 12, PFOS 15, PFHxS 18, PFNA 11 ppt), and administers DWSRF, CWSRF, and PFAS remediation grants. | Cannot enforce public drinking-water MCLs on New Hampshire's 497,180 private bedrock well residents (35.1% of the state). |
 | New Hampshire | NH Drinking Water & Groundwater Trust Fund (DWGTF) | funder | Administers permanent trust grants and low-interest loans capitalized from New Hampshire's MtBE litigation settlement to interconnect contaminated communities, expand PFAS treatment, and protect drinking-water sources. | Annual trust earnings alone cannot cover New Hampshire's $6.7B 20-year pipe and plant backlog ($335M/yr, $4,734/resident). |
 | New Hampshire | New Hampshire Public Utilities Commission (NHPUC) | regulator | Regulates rates and capital cost recovery for private and special-charter water utilities (including Aquarion Water/NH and Pennichuck Water Works). | Does not regulate rates or budgets of municipal water departments (Manchester, Concord, Portsmouth, Keene, Dover). |
 | New Hampshire | 706 Community Utilities (Manchester, Pennichuck, Municipal & Micro-Systems) | operator | Operate surface-water reservoirs and granite/glacial-drift groundwater wells across New Hampshire — achieving 0–1 ppb 90th-pct tap lead and high 3-year compliance (99.2% of CWS) across major cities. | 16 of 51 UCMR 5 tested utilities (313,322 residents, 42.8% of tested population) still exceed EPA's stricter 2029 4 ppt PFOA/PFOS rules, and hundreds of tiny rural water systems lack capital scale. |
@@ -47,7 +47,7 @@ Three accounting rules keep this table honest:
 
 ## Structural seams (where problems fall through)
 
-### 496,874 residents (35.1% — #2 highest share in U.S.) on unregulated granite-bedrock wells
+### 497,180 residents (35.1% — #2 highest share in U.S.) on unregulated granite-bedrock wells
 
 - **Bodies involved:** New Hampshire Department of Environmental Services (NHDES — Water Division); NH Drinking Water & Groundwater Trust Fund (DWGTF)
 - **Hazards affected:** Arsenic, PFOA (PFAS), Combined Radium (226 + 228), Manganese
@@ -74,7 +74,7 @@ Three accounting rules keep this table honest:
 - **Visible right now in:** Nashua (Pennichuck), Concord
 - **Hazards affected:** Lead, PFOA (PFAS), Arsenic
 - **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Separate public water systems; Lead service lines still in the ground
-- **What drops through the seam:** New Hampshire's 706 community utilities average under 1,300 piped residents each — amplifying per-resident compliance costs ($4,734/person 20-year EPA backlog plus 9,296 remaining lead/GRR lines) even though major cities maintain strong 0–1 ppb tap lead and 99.2% statewide compliance.
+- **What drops through the seam:** New Hampshire's 706 community utilities average under 1,300 piped residents each — amplifying per-resident compliance costs ($4,734/person 20-year EPA backlog plus 9,292 remaining lead/GRR lines) even though major cities maintain strong 0–1 ppb tap lead and 99.2% statewide compliance.
 - **Concrete New Hampshire lever:** Prioritize DWGTF regional pipeline interconnections linking small rural wellfields into regional hubs (Manchester, Pennichuck, Concord, Portsmouth) to capture economies of scale.
 - **Global benchmark contrast:** The Netherlands consolidated >200 utilities into 10 regional public water companies.
 - [source](https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx)
@@ -83,7 +83,7 @@ Three accounting rules keep this table honest:
 
 **New Hampshire Department of Environmental Services (NHDES — Water Division)** (`nh_des`) — New Hampshire
   - Owns: Holds Safe Drinking Water Act and Clean Water Act primacy across 706 active community systems; enforces New Hampshire's stricter 5 ppb arsenic MCL (effective 2021) and 4 binding state PFAS MCLs (PFOA 12, PFOS 15, PFHxS 18, PFNA 11 ppt), and administers DWSRF, CWSRF, and PFAS remediation grants.
-  - Limit: Cannot enforce public drinking-water MCLs on New Hampshire's 496,874 private bedrock well residents (35.1% of the state). [source](https://www.des.nh.gov/water/drinking-water)
+  - Limit: Cannot enforce public drinking-water MCLs on New Hampshire's 497,180 private bedrock well residents (35.1% of the state). [source](https://www.des.nh.gov/water/drinking-water)
 
 **NH Drinking Water & Groundwater Trust Fund (DWGTF)** (`nh_dwgtf`) — New Hampshire
   - Owns: Administers permanent trust grants and low-interest loans capitalized from New Hampshire's MtBE litigation settlement to interconnect contaminated communities, expand PFAS treatment, and protect drinking-water sources.

@@ -1,0 +1,8 @@
+[package]
+name = "american-water-nh-southern-snhrwp"
+version = "0.1.0"
+edition = "2024"
+description = "Goodhart-gated CortenForge model for Priority #9 New Hampshire: Southern NH Regional Water Project (SNHRWP), Manchester Lake Massabesic PFOA & granite-arsenic displacement."
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

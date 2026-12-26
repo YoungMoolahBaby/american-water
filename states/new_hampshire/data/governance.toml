@@ -12,7 +12,7 @@ jurisdiction = "new_hampshire"
 name = "New Hampshire Department of Environmental Services (NHDES — Water Division)"
 role = "regulator"
 owns = "Holds Safe Drinking Water Act and Clean Water Act primacy across 706 active community systems; enforces New Hampshire's stricter 5 ppb arsenic MCL (effective 2021) and 4 binding state PFAS MCLs (PFOA 12, PFOS 15, PFHxS 18, PFNA 11 ppt), and administers DWSRF, CWSRF, and PFAS remediation grants."
-cannot_do = "Cannot enforce public drinking-water MCLs on New Hampshire's 496,874 private bedrock well residents (35.1% of the state)."
+cannot_do = "Cannot enforce public drinking-water MCLs on New Hampshire's 497,180 private bedrock well residents (35.1% of the state)."
 source = "https://www.des.nh.gov/water/drinking-water"
 
 [[body]]
@@ -155,7 +155,7 @@ source = "https://www.des.nh.gov/water/drinking-water"
 
 [[seam]]
 id = "nh_private_wells_35pct"
-title = "496,874 residents (35.1% — #2 highest share in U.S.) on unregulated granite-bedrock wells"
+title = "497,180 residents (35.1% — #2 highest share in U.S.) on unregulated granite-bedrock wells"
 bodies = ["nh_des", "nh_dwgtf"]
 metrics = ["private_well_people"]
 standards = ["arsenic", "pfoa", "radium", "manganese"]
@@ -187,7 +187,7 @@ metrics = ["funding_need", "water_systems", "lead_lines"]
 standards = ["lead", "pfoa", "arsenic"]
 fixes = ["gac_filtration", "lead_line_replacement", "anion_ion_exchange"]
 cities = ["nashua_pennichuck", "concord"]
-what_drops = "New Hampshire's 706 community utilities average under 1,300 piped residents each — amplifying per-resident compliance costs ($4,734/person 20-year EPA backlog plus 9,296 remaining lead/GRR lines) even though major cities maintain strong 0–1 ppb tap lead and 99.2% statewide compliance."
+what_drops = "New Hampshire's 706 community utilities average under 1,300 piped residents each — amplifying per-resident compliance costs ($4,734/person 20-year EPA backlog plus 9,292 remaining lead/GRR lines) even though major cities maintain strong 0–1 ppb tap lead and 99.2% statewide compliance."
 state_lever = "Prioritize DWGTF regional pipeline interconnections linking small rural wellfields into regional hubs (Manchester, Pennichuck, Concord, Portsmouth) to capture economies of scale."
 benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public water companies."
 source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"
