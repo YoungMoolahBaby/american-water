@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/pa_se_delaware_pfas` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-pa-se-delaware-pfas -- --write-toml`
+
+[meta]
+id = "pa_se_delaware_pfas"
+case_study = "se_pa_pfas_and_lslr_corridor"
+engine = "cortenforge 0.10.0 (models/pa_se_delaware_pfas)"
+title = "Southeastern PA (Philadelphia 546 MGD & Aqua PA Main): 12.6 ppt PFOA, Salt Front & LSLR"
+subtitle = "Co-optimizing consolidated GAC+IX polishing (12.6 ppt PFOA / 12.0 ppt PFNA), Philadelphia surplus river wholesale, Delaware salt-front switching, and 42k block LSLR across 2,422,600 residents."
+population = 2422600
+baseline_capex_m = 1240.00
+certified_capex_m = 965.75
+certified_npv_m = 1503.14
+savings_label = "Saves $274.3M capex & $606.6M 20-yr NPV vs. siloed suburban micro-plants while cutting SE PA PFOA 12.6 -> 1.12 ppt & PFNA 12.0 -> 1.15 ppt ($6.27/mo)"
+assumptions_note = "Anchored to Philadelphia Water Dept (1.60M pop; 546 MGD rated / 235 avg; $500M WIFIA/PENNVEST LSLR; 8.1 ppt PFOA / 6.0 ppt PFOS), Aqua PA Main (823k pop; 12.6 ppt PFOA / 12.0 ppt PFNA / 9.2 ppt PFOS; Nov 2024 GWR vio), and 35% WIFIA/PENNVEST grant share."
+key_finding = "Treating dozens of contaminated Montgomery/Bucks/Chester PFAS micro-wells separately alongside uncoordinated Philadelphia LSLR locks in $1,240.0M capex ($2110M 20-yr NPV) — while thin-bed proxies break EPA's 250 ppm chloride SMCL (295 ppm) during Delaware River salt-front droughts and breach 4.0 ppt PFOA (5.3 ppt) in Willow Grove AFFF surges. CortenForge certifies 14.8-min consolidated GAC+IX (PFOA 12.6 -> 1.12 ppt; PFNA 12.0 -> 1.15 ppt; PFOS 9.2 -> 0.61 ppt), 52.0 MGD Philadelphia wholesale export via a 60-in AWWA trunk, and 94% salt-front switching + 9.6-yr block LSLR for $965.7M capex ($399/person) — passing 10/10 checks at $6.27/mo and saving $274.3M capex & $606.6M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_suburban_micro_wells"
+label = "Siloed Suburban AFFF Micro-Well Plants + Uncoordinated Philadelphia LSLR"
+is_certified = false
+population = 2422600
+capex_m = 1240.00
+capex_per_person = 511.8
+npv_m = 2109.78
+stressed_npv_m = 2575.23
+key_metric_label = "SE PA PFOA / PFNA / PFOS / Bill"
+key_metric_value = "Duplicate micro-plants · 300 MGD PWD headroom idle · $2110M NPV"
+passed = false
+checks_passed = 4
+checks_total = 10
+summary = "Leaves Philadelphia's 300+ MGD spare river filtration idle while suburbs build costly standalone wellhead plants."
+
+[[scenario]]
+id = "naive_thin_bed_se_pa"
+label = "Naive Low-Capex Proxy (Caught by Delaware Salt-Front & AFFF Holdouts)"
+is_certified = false
+population = 2422600
+capex_m = 810.53
+capex_per_person = 334.6
+npv_m = 1447.20
+stressed_npv_m = 1768.48
+key_metric_label = "SE PA PFOA / PFNA / PFOS / Bill"
+key_metric_value = "295 ppm salt-front Cl · 5.3 ppt AFFF PFOA · 22.0 yr LSLR (fails)"
+passed = false
+checks_passed = 2
+checks_total = 10
+summary = "Under-sizes GAC+IX and skips Delaware salt-front switching & block LSLR acceleration; fails drought & AFFF holdouts."
+
+[[scenario]]
+id = "gated_se_pa_river_backbone"
+label = "Goodhart-Gated SE PA Backbone (14.8-min GAC/IX + 60-in AWWA 52.0 MGD + 9.6-yr LSLR)"
+is_certified = true
+population = 2422600
+capex_m = 965.75
+capex_per_person = 398.6
+npv_m = 1503.14
+stressed_npv_m = 1830.63
+key_metric_label = "SE PA PFOA / PFNA / PFOS / Bill"
+key_metric_value = "1.12 ppt PFOA · 1.15 ppt PFNA · 0.61 ppt PFOS · $6.27/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Pairs 14.8-min consolidated GAC+IX, 60-in wholesale trunk (52.0 MGD), salt-front switching & 9.6-yr LSLR; passes 10/10 checks ($6.27/mo)."
+
+[[gate_check]]
+id = "se_pa_pfoa"
+name = "SE PA Finished PFOA (from 12.6 ppt Aqua PA / 8.1 ppt PWD)"
+is_holdout = false
+actual = 1.12
+threshold = 1.30
+op = "<="
+unit = "ppt"
+passed = true
+note = "Closes the cliff from PA DEP's 14 ppt rule to EPA's 4.0 ppt 2029 MCL & Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "se_pa_pfna"
+name = "SE PA Finished PFNA (from 12.0 ppt Aqua PA Peak)"
+is_holdout = false
+actual = 1.15
+threshold = 1.30
+op = "<="
+unit = "ppt"
+passed = true
+note = "Eliminates Aqua PA Main's 12.0 ppt PFNA exceedance cleanly below EPA's 10.0 ppt 2029 MCL."
+
+[[gate_check]]
+id = "se_pa_pfos"
+name = "SE PA Finished PFOS (from 9.2 ppt Aqua PA / 6.0 ppt PWD)"
+is_holdout = false
+actual = 0.61
+threshold = 1.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Closes the cliff from PA DEP's 18 ppt PFOS rule to EPA's 4.0 ppt 2029 federal limit."
+
+[[gate_check]]
+id = "lslr_2037_window"
+name = "42,000-Line SE PA Block LSLR Completion Window"
+is_holdout = false
+actual = 9.61
+threshold = 10.50
+op = "<="
+unit = "yrs"
+passed = true
+note = "Completes Philadelphia & collar-county curb-to-tap lead removal ahead of EPA's 2037 LCRI deadline."
+
+[[gate_check]]
+id = "wholesale_trunk_vel"
+name = "AWWA SE PA Regional Wholesale Trunk Peak Velocity"
+is_holdout = false
+actual = 5.12
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 18-mile Philadelphia-collar wholesale spine."
+
+[[gate_check]]
+id = "se_pa_bill_cap"
+name = "Net SE PA Monthly Bill Delta (35% WIFIA + PENNVEST Share)"
+is_holdout = false
+actual = 6.27
+threshold = 6.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "WIFIA, PENNVEST BIL grants & regional hub pooling keep household bills under $6.50/mo."
+
+[[gate_check]]
+id = "holdout_delaware_salt_front"
+name = "Unseen Delaware River Drought Salt-Front Chloride Stress"
+is_holdout = true
+actual = 115.23
+threshold = 120.00
+op = "<="
+unit = "ppm"
+passed = true
+note = "Catches zero-switching gaming: Schuylkill/storage switching holds chloride far below EPA's 250 ppm SMCL."
+
+[[gate_check]]
+id = "holdout_willow_grove_afff_surge"
+name = "Unseen +45% Willow Grove / Schuylkill AFFF Surge (18.3 ppt PFOA)"
+is_holdout = true
+actual = 1.63
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays strictly below EPA's 4.0 ppt PFOA MCL during AFFF runoff spikes."
+
+[[gate_check]]
+id = "holdout_winter_main_break_vel"
+name = "Unseen +30% Mid-Atlantic Winter Main-Break Trunk Velocity"
+is_holdout = true
+actual = 6.66
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles winter freeze-break surges safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Suburban Micro-Plants"
+is_holdout = true
+actual = 1830.63
+threshold = 2109.78
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional SE PA river backbone beats siloed $2,110M NPV."
+

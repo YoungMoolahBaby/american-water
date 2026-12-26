@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/pa_western_three_rivers` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-pa-western-three-rivers -- --write-toml`
+
+[meta]
+id = "pa_western_three_rivers"
+case_study = "western_pa_fragmented_boroughs_vs_pwsa"
+engine = "cortenforge 0.10.0 (models/pa_western_three_rivers)"
+title = "Western PA Three Rivers & Erie (PWSA, PA American & Erie): Clearwell, Leaks & LSLR"
+subtitle = "Co-optimizing PWSA Aspinwall dual-basin clearwell redundancy, Allegheny/Monongahela borough consolidation trunks, hillside DMA leak cuts (38% -> <11%), and pooled LSLR across 1,426,001 residents."
+population = 1426001
+baseline_capex_m = 640.00
+certified_capex_m = 531.47
+certified_npv_m = 699.82
+savings_label = "Saves $108.5M capex & $375.1M 20-yr NPV vs. fragmented borough patches while slashing river-valley leaks 38% -> 10.5% & reversing PA American lead ($3.45/mo)"
+assumptions_note = "Anchored to Pittsburgh PWSA (520k pop; Aspinwall 100->117 MGD; $100M-$150M LSLR; 2.0 ppb lead), PA American Pittsburgh (686k pop; 4.0 ppb lead rising from 1.0 ppb), Erie (220k pop; Lake Erie non-detect PFAS), and 45% PENNVEST disadvantaged grant share."
+key_finding = "Leaving distressed industrial river-valley boroughs to patch 38% leaky hillside mains and legacy lead lines alone locks in $640.0M capex ($1075M 20-yr NPV) — while low-capex single-basin proxies leave only 1.9 hrs clearwell storage in an Aspinwall outage and 38% leaks. CortenForge certifies 36-MG dual-basin covered clearwell redundancy, a commercial 42-in AWWA river-valley consolidation trunk, 98% hillside PRV/DMA leak repair (38% -> 10.5%), and 9.2-yr pooled block LSLR (lead 4.0 -> 1.3 ppb) for $531.5M capex ($373/person) — passing 9/9 checks at $3.45/mo and saving $108.5M capex & $375.1M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_distressed_boroughs"
+label = "Fragmented River-Valley Borough Patchwork + Single-Clearwell Exposure"
+is_certified = false
+population = 1426001
+capex_m = 640.00
+capex_per_person = 448.8
+npv_m = 1074.89
+stressed_npv_m = 1311.61
+key_metric_label = "Borough Loss / Lead / LSLR Window / Bill"
+key_metric_value = "38% borough leaks · rising 4.0 ppb lead · $1075M NPV"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Leaves shrinking Allegheny/Monongahela boroughs vulnerable to 38% leaks, debt distress & single-clearwell outages."
+
+[[scenario]]
+id = "naive_single_basin_proxy"
+label = "Naive Low-Capex Proxy (Caught by Clearwell Outage & Leak Holdouts)"
+is_certified = false
+population = 1426001
+capex_m = 348.45
+capex_per_person = 244.4
+npv_m = 679.82
+stressed_npv_m = 832.35
+key_metric_label = "Borough Loss / Lead / LSLR Window / Bill"
+key_metric_value = "1.9 hrs outage storage · 38% leaks · 1.3 ppb lead (fails)"
+passed = false
+checks_passed = 5
+checks_total = 9
+summary = "Under-sizes Aspinwall clearwell backup and skips hillside PRV/DMA leak repair; fails clearwell outage & loss checks."
+
+[[scenario]]
+id = "gated_western_three_rivers"
+label = "Goodhart-Gated Three Rivers Grid (36-MG Clearwell + 42-in AWWA + 10.5% Loss + LSLR)"
+is_certified = true
+population = 1426001
+capex_m = 531.47
+capex_per_person = 372.7
+npv_m = 699.82
+stressed_npv_m = 848.20
+key_metric_label = "Borough Loss / Lead / LSLR Window / Bill"
+key_metric_value = "10.5% loss · 1.3 ppb lead · 9.2 yr LSLR · $3.45/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 36-MG dual clearwell, 42-in valley trunk, hillside PRV/DMA leak repair & 9.2-yr LSLR; passes 9/9 checks ($3.45/mo)."
+
+[[gate_check]]
+id = "borough_water_loss"
+name = "River-Valley Borough Water Loss (from 38% Distressed Baseline)"
+is_holdout = false
+actual = 10.50
+threshold = 12.00
+op = "<="
+unit = "%"
+passed = true
+note = "Hillside PRV pressure management & DMA leak repair slash 38% legacy borough losses toward <11%."
+
+[[gate_check]]
+id = "pa_american_lead_fix"
+name = "Western PA Post-LSLR/OCCT Lead (Reversing 1.0 -> 4.0 ppb Rise)"
+is_holdout = false
+actual = 1.28
+threshold = 1.60
+op = "<="
+unit = "ppb"
+passed = true
+note = "Replicates PWSA's turnaround across PA American Pittsburgh & river boroughs cleanly below 5 ppb."
+
+[[gate_check]]
+id = "lslr_2037_window"
+name = "28,000-Line Western PA Corridor LSLR Completion Window"
+is_holdout = false
+actual = 9.23
+threshold = 10.50
+op = "<="
+unit = "yrs"
+passed = true
+note = "Completes full curb-to-tap lead line removal ahead of EPA's 2037 LCRI statutory deadline."
+
+[[gate_check]]
+id = "valley_trunk_vel"
+name = "AWWA River-Valley Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 4.81
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 15-mile Allegheny/Monongahela corridor."
+
+[[gate_check]]
+id = "western_pa_bill_cap"
+name = "Net Western PA Monthly Bill Delta (45% PENNVEST Forgiveness)"
+is_holdout = false
+actual = 3.45
+threshold = 5.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "PENNVEST disadvantaged grants + avoided 38% leak losses hold household bills under $5.50/mo."
+
+[[gate_check]]
+id = "holdout_clearwell_outage"
+name = "Unseen Aspinwall Half-Clearwell Outage Peak Storage Continuity"
+is_holdout = true
+actual = 16.86
+threshold = 16.00
+op = ">="
+unit = "hrs"
+passed = true
+note = "Catches single-basin gaming: dual covered clearwells + interconnects sustain >=16 hrs peak outage."
+
+[[gate_check]]
+id = "holdout_freeze_thaw_main_break"
+name = "Unseen +35% Hillside Winter Freeze-Thaw Main-Break Velocity"
+is_holdout = true
+actual = 6.49
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk absorbs steep Western PA winter freeze-thaw surges safely."
+
+[[gate_check]]
+id = "holdout_lead_disturbance_spike"
+name = "Unseen +50% Main-Work Lead Disturbance Spike (ppb)"
+is_holdout = true
+actual = 1.92
+threshold = 2.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Full curb-to-tap removal + orthophosphate hold disturbance spikes >2x below the Dutch 5 ppb bar."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Distressed Boroughs"
+is_holdout = true
+actual = 848.20
+threshold = 1074.89
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional public hub consolidation beats siloed $1,075M NPV."
+

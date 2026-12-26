@@ -1,0 +1,105 @@
+# Pennsylvania Regional Water Blueprint (2026–2036): Priority #13 National L4 Action Plan
+#
+# Sequenced 10-year Southeastern PA PFAS cliff closure (14/18 ppt state -> 4 ppt EPA)
+# & Delaware salt-front resilience, Western PA Three Rivers clearwell redundancy &
+# borough consolidation, statewide 264,961-line LSLR, 1,849-system consolidation, and
+# #1 U.S. 3.47M private-well statutory code roadmap tying Pennsylvania's verified 5-city
+# tap checks (3.85M residents), 4 structural seams, and 2 Goodhart-gated CortenForge
+# models (`models/pa_se_delaware_pfas` + `models/pa_western_three_rivers`) directly to
+# PA DEP, PENNVEST, PAPUC, and utility levers.
+
+[meta]
+title = "Pennsylvania Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #13 national triage action plan: closing Pennsylvania's 14/18 ppt state PFAS vs. 4.0 ppt EPA 2029 cliff across 119 utilities (4.79M residents — 45.2% of tested PA), consolidating distressed Allegheny-valley boroughs onto modernized PWSA/Erie public hubs, eliminating 264,961 lead/GRR lines by 2037, and enacting Pennsylvania's first statewide private-well code for 3.47 million rural residents (#1 in the U.S.)."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (19/19 Goodhart Gate checks passing across 3,848,601 residents — 30% of Pennsylvania) and 2025/2026 EPA UCMR 5 / SDWIS / PA DEP disclosures. Pennsylvania's $37.1B 20-year EPA backlog ($2,841/resident), 1,849 fragmented community utilities, and #1 U.S. private-well population (3.47M with no state well code) cannot be fixed by Act 12 rate-base markups alone; durable affordability requires exporting Philadelphia's 300+ MGD spare river filtration, conditioning PENNVEST forgiveness on joint public-authority consolidation, and passing a modern private-well construction and testing statute."
+
+[[pillar]]
+id = "se_pa_philadelphia_aqua_pfas_and_salt_front"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · SE PA 12.6 ppt PFOA / 12.0 ppt PFNA, Salt Front & 42k Lead Lines"
+title = "Deploy 14.8-Min Consolidated GAC+IX, 52 MGD Philadelphia Wholesale & Salt-Front Switching"
+tagline = "Save $274.3M capex & $606.6M NPV while cutting SE PA PFOA 12.6 -> 1.12 ppt & PFNA 12.0 -> 1.15 ppt ($6.27/mo)"
+sandbox_model = "pa_se_delaware_pfas"
+cities = ["philadelphia", "aqua_pa_main"]
+bodies = ["pa_dep", "pennvest", "papuc", "local_utilities"]
+seams = ["pa_pfas_14ppt_to_4ppt_cliff", "pa_lead_lines_265k"]
+capex_label = "$965.8M certified SE PA river backbone ($399/person)"
+savings_label = "Saves $274.3M capex & $606.6M 20-yr NPV vs. suburban micro-wells; beats Delaware salt-front drought ($6.27/mo)"
+what_model_proves = "CortenForge (models/pa_se_delaware_pfas, 10/10 checks) proves treating dozens of contaminated Montgomery/Bucks/Chester AFFF micro-wells separately alongside uncoordinated Philadelphia LSLR locks in $1,240.0M capex ($2,110M NPV) — while thin-bed proxies break EPA's 250 ppm chloride SMCL (295 ppm) during Delaware River salt-front droughts and breach 4.0 ppt PFOA (5.3 ppt) in Willow Grove AFFF surges. Certifying 14.8-min consolidated GAC+IX (PFOA 12.6 -> 1.12 ppt; PFNA 12.0 -> 1.15 ppt; PFOS 9.2 -> 0.61 ppt), 52.0 MGD wholesale export from Philadelphia's 546 MGD plants via a 60-in AWWA trunk, and 94% salt-front switching + 9.6-yr block LSLR passes 10/10 checks at $6.27/mo."
+concrete_action = "Philadelphia Water Department, Aqua PA, PENNVEST, and DRBC align EPA WIFIA loans and PENNVEST Emerging Contaminants grants to deploy consolidated GAC+IX across Baxter/Queen Lane/Belmont and collar hubs ahead of April 2029 while expanding Philadelphia's $500M WIFIA LSLR package."
+policy_lever = "EPA WIFIA + PENNVEST BIL Emerging Contaminants & LSLR grants + PA DEP 4 ppt PFAS alignment + DRBC salt-front drought management."
+source = "https://water.phila.gov/lead/"
+
+[[pillar]]
+id = "western_pa_three_rivers_clearwell_leaks_and_lslr"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · PWSA Dual Clearwell, 38% Borough Leaks & PA American Lead"
+title = "Build 36-MG Dual Clearwells, Hillside DMA Leak Controls & Pooled Western PA LSLR"
+tagline = "Save $108.5M capex & $375.1M NPV while cutting borough leaks 38% -> 10.5% & PA American lead 4.0 -> 1.3 ppb"
+sandbox_model = "pa_western_three_rivers"
+cities = ["pittsburgh_pwsa", "pa_american_pittsburgh", "erie"]
+bodies = ["pa_dep", "pennvest", "papuc", "local_utilities"]
+seams = ["pa_lead_lines_265k", "pa_fragmented_1849_cws"]
+capex_label = "$531.5M certified Western PA Three Rivers grid ($373/person)"
+savings_label = "Saves $108.5M capex & $375.1M 20-yr NPV vs. fragmented borough patches; holds 17 hrs clearwell outage ($3.45/mo)"
+what_model_proves = "CortenForge (models/pa_western_three_rivers, 9/9 checks) proves leaving distressed Allegheny/Monongahela river-valley boroughs to patch 38% leaky hillside mains and legacy lead lines alone locks in $640.0M capex ($1,075M NPV), while low-capex single-basin proxies leave only 1.9 hrs clearwell backup during an Aspinwall outage. Certifying 36-MG dual-basin covered clearwell redundancy, a 42-in AWWA river-valley consolidation trunk, 98% hillside PRV/DMA leak repair (38% -> 10.5%), and 9.2-yr pooled block LSLR (reversing PA American's 1.0 -> 4.0 ppb lead climb down to 1.3 ppb) passes 9/9 checks at $3.45/mo."
+concrete_action = "PENNVEST and PAPUC direct disadvantaged principal forgiveness into PWSA's clearwell modernization and joint public-authority consolidation for bordering Allegheny-valley boroughs, while replicating PWSA's free full curb-to-tap LSLR model across PA American Pittsburgh and Erie County."
+policy_lever = "PENNVEST Disadvantaged Community Consolidation Grants + PAPUC DSIC & full-LSLR tariffs + Erie Lake Erie surplus capacity."
+source = "https://www.pgh2o.com/"
+
+[[pillar]]
+id = "align_pa_14ppt_pfas_to_4ppt_and_statewide_265k_lslr"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Close 14/18 ppt -> 4 ppt Cliff Across 119 Utilities & 265k Lead Lines"
+title = "Align PA DEP 14/18 ppt PFAS Rules with EPA 4.0 ppt & Clear All 264,961 Lead/GRR Lines"
+tagline = "Protect all 4.79M PFAS-exposed Pennsylvanians by 2029 & ban partial lead replacements statewide"
+sandbox_model = "pa_se_delaware_pfas"
+cities = ["philadelphia", "aqua_pa_main", "pittsburgh_pwsa", "pa_american_pittsburgh", "erie"]
+bodies = ["pa_dep", "pennvest", "papuc", "local_utilities"]
+seams = ["pa_pfas_14ppt_to_4ppt_cliff", "pa_lead_lines_265k"]
+capex_label = "117 remaining PFAS utilities + ~195k non-corridor lead/GRR lines"
+savings_label = "Retires 45.2% tested PA PFAS exposure & clears 264,961 buried lead/GRR lines by 2037"
+what_model_proves = "PA DEP's Jan 2023 state MCLs (14 ppt PFOA / 18 ppt PFOS) leave 119 UCMR 5 utilities serving 4.79 million residents legally compliant under state law while failing EPA's binding 4.0 ppt 2029 federal rule — and 264,961 buried lead/GRR lines remain statewide despite PWSA and Philadelphia proving orthophosphate + full removal holds tap lead to 2.0 ppb."
+concrete_action = "PA DEP aligns Chapter 109 PFAS MCLs with EPA's 4.0 ppt / 10.0 ppt federal limits, targets PENNVEST Emerging Contaminants grants to the 117 affected utilities outside Philadelphia/Aqua PA, and pairs PAPUC full-replacement rules with municipal curb-to-tap LSLR ordinances."
+policy_lever = "PA DEP Chapter 109 Safe Drinking Water PFAS rulemaking + PENNVEST BIL LSLR/EC allocations + PAPUC full-replacement policy."
+source = "https://www.pa.gov/agencies/dep/programs-and-services/water/bureau-of-safe-drinking-water.html"
+
+[[pillar]]
+id = "consolidate_1849_cws_and_cure_69_violators"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–6 · Cure 69 Health Violators (53 Serious Violators) Across 1,849 CWS"
+title = "Condition PENNVEST Grants on Joint Public-Authority Consolidation to Cure 69 Failing CWS"
+tagline = "Lift 96.3% CWS health compliance to 100% without Act 12 privatization rate-shock markups"
+sandbox_model = "pa_western_three_rivers"
+cities = ["pittsburgh_pwsa", "erie"]
+bodies = ["pa_dep", "pennvest", "papuc", "local_utilities"]
+seams = ["pa_fragmented_1849_cws"]
+capex_label = "Joint public-authority consolidation & circuit-rider grants for 53 Serious Violators"
+savings_label = "Eliminates health violations across 72,119 residents while protecting affordable public rate bases"
+what_model_proves = "Pennsylvania's extreme borough fragmentation (1,849 community systems; 7,318 total active PWS) drives 69 health-based violators and 53 EPA Serious Violators; conditioning PENNVEST principal forgiveness on regional public joint-authority mergers delivers modern compliance without Act 12 fair-market-value acquisition markups."
+concrete_action = "PENNVEST and PA DEP establish regional public joint-authority consolidation tracks paired with PAPUC Act 12 rate-impact guardrails for all 53 Serious Violators."
+policy_lever = "PENNVEST Regional Consolidation Scoring + PA Municipality Authorities Act + PAPUC Act 12 ratepayer protections."
+source = "https://www.pennvest.pa.gov/"
+
+[[pillar]]
+id = "enact_pa_private_well_code_for_347m_residents"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Enact PA's First Private-Well Code (3.47M Residents — #1 in U.S.)"
+title = "Enact Statewide Private-Well Construction & Transfer Testing Code Plus AWWA Leak Audits"
+tagline = "Close America's largest private-well regulatory blind spot (3.47M Pennsylvanians) & publish leak scores"
+sandbox_model = "regional"
+cities = ["aqua_pa_main", "pa_american_pittsburgh"]
+bodies = ["pa_dep", "pennvest"]
+seams = ["pa_private_wells_347m"]
+capex_label = "Statewide private-well construction/transfer code + rural RO grants + AWWA M36 audits"
+savings_label = "Protects 3,470,761 rural Pennsylvanians (26.6% of PA) from arsenic, nitrate, coal/shale & AFFF PFAS"
+what_model_proves = "Pennsylvania has more private-well residents than any other U.S. state (3.47 million — 26.6%) yet remains one of the only states lacking statewide private-well construction or testing standards, while also lacking a unified statewide published AWWA M36 water-loss total across its 1,849 community utilities."
+concrete_action = "Enact a Pennsylvania Private Water Well Construction & Property-Transfer Testing Statute covering arsenic, nitrate, coliform, shale/coal metals, and PFAS with low-income NSF-58 RO grants, and require validated annual AWWA M36 water-loss audits across all large PA utilities."
+policy_lever = "PA Private Water Well Construction & Transfer Testing Legislation + PA DEP / PENNVEST Rural Well RO Grants + DRBC/SRBC AWWA M36 Audits."
+source = "https://www.puc.pa.gov/water-wastewater/"

@@ -1,0 +1,8 @@
+[package]
+name = "american-water-pa-se-delaware-pfas"
+version = "0.1.0"
+edition = "2024"
+description = "Goodhart-gated CortenForge model for Priority #13 Pennsylvania: Southeastern PA (Philadelphia 546 MGD Hub & Aqua PA Main 12.6 ppt PFOA / 12.0 ppt PFNA), Delaware salt-front drought & LSLR."
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }
