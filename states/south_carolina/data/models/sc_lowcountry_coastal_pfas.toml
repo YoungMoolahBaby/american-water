@@ -9,11 +9,11 @@ title = "SC Lowcountry & Coastal Hubs (Charleston, Grand Strand & Beaufort-Jaspe
 subtitle = "Co-optimizing pooled GAC+IX & TOC oxidation for Grand Strand 11.5 ppt PFOS, Charleston 6.5 ppt PFOS & Beaufort-Jasper 69 ppb HAA5, curing Charleston's 2025 LCR SV across 696,440 residents."
 population = 696440
 baseline_capex_m = 695.00
-certified_capex_m = 521.70
-certified_npv_m = 787.08
-savings_label = "Saves $173.3M capex & $261.3M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 11.5 -> 1.16 ppt & Coastal HAA5 (DBP) 69.0 -> 23.78 ppb ($9.00/mo)"
+certified_capex_m = 522.07
+certified_npv_m = 787.78
+savings_label = "Saves $172.9M capex & $260.6M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 11.5 -> 1.16 ppt & Coastal HAA5 (DBP) 69.0 -> 23.79 ppb ($9.02/mo)"
 assumptions_note = "Anchored to Charleston Hanahan (279k; 115.4 MGD; $130M-$172M PFAS anchor; 2025 LCR SV), Grand Strand (253k; 11.5 ppt PFOS / 11.4 ppt PFOA), Beaufort-Jasper (165k; 5.6 ppt PFOA / 69 ppb HAA5 vio), and 42% RIA/BIL/settlement share."
-key_finding = "Saltwater-Intruded Barrier Island Wells & Isolated High-TOC Coastal Plants locks in $695.0M capex ($1048M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt PFOS/PFOA and 65.27 ppb Coastal HAA5 (DBP) under unseen plume surges. CortenForge certifies 13.9-min pooled GAC+IX (11.5 -> 1.16 ppt PFOS/PFOA), 380 mJ/cm2 UV-AOP (69.0 -> 23.78 ppb), a 48-in AWWA blending loop, and 93% compliance remediation for $521.7M capex ($749/person) — passing 9/9 checks at $9.00/mo and saving $173.3M capex & $261.3M 20-yr NPV."
+key_finding = "Saltwater-Intruded Barrier Island Wells & Isolated High-TOC Coastal Plants locks in $695.0M capex ($1048M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt PFOS/PFOA and 66.02 ppb Coastal HAA5 (DBP) under unseen plume surges. CortenForge certifies 13.9-min pooled GAC+IX (11.5 -> 1.16 ppt PFOS/PFOA), 37 mg/L Enhanced Coag/GAC (69.0 -> 23.79 ppb), a 48-in AWWA blending loop, and 93% compliance remediation for $522.1M capex ($750/person) — passing 9/9 checks at $9.02/mo and saving $172.9M capex & $260.6M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_micro_districts"
@@ -41,7 +41,7 @@ capex_per_person = 484.8
 npv_m = 824.83
 stressed_npv_m = 1014.16
 key_metric_label = "PFOS/PFOA / Coastal HAA5 (DBP) / Compliance Cure / Bill"
-key_metric_value = "5.5 ppt surge · 65.27 ppb surge · 0% cure (fails)"
+key_metric_value = "5.5 ppt surge · 66.02 ppb surge · 0% cure (fails)"
 passed = false
 checks_passed = 1
 checks_total = 9
@@ -49,19 +49,19 @@ summary = "Under-sizes Hanahan/GSWSA GAC and skips coastal TOC oxidation & Charl
 
 [[scenario]]
 id = "gated_regional_pfas_aop"
-label = "Goodhart-Gated SC Lowcountry Coastal Wholesale Hub (13.9-min GAC + 380 mJ AOP + 48-in Loop)"
+label = "Goodhart-Gated SC Lowcountry Coastal Wholesale Hub (13.9-min GAC + 37 mg/L Coag + 48-in Loop)"
 is_certified = true
 population = 696440
-capex_m = 521.70
-capex_per_person = 749.1
-npv_m = 787.08
-stressed_npv_m = 957.77
+capex_m = 522.07
+capex_per_person = 749.6
+npv_m = 787.78
+stressed_npv_m = 958.63
 key_metric_label = "PFOS/PFOA / Coastal HAA5 (DBP) / Compliance Cure / Bill"
-key_metric_value = "1.16 ppt PFOS/PFOA · 23.78 ppb · 93% cure · $9.00/mo"
+key_metric_value = "1.16 ppt PFOS/PFOA · 23.79 ppb · 93% cure · $9.02/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 13.9-min GAC+IX, 380 mJ UV-AOP, 48-in AWWA blending loop & compliance cure; passes 9/9 checks ($9.00/mo)."
+summary = "Pairs 13.9-min GAC+IX, 37 mg/L Coag, 48-in AWWA blending loop & compliance cure; passes 9/9 checks ($9.02/mo)."
 
 [[gate_check]]
 id = "primary_pfas"
@@ -78,7 +78,7 @@ note = "Pooled GAC+IX slashes Grand Strand (11.5 ppt) & Charleston (6.5 ppt) >3x
 id = "secondary_polishing"
 name = "Finished Coastal HAA5 (DBP) (from 69.0 ppb Peak)"
 is_holdout = false
-actual = 23.78
+actual = 23.79
 threshold = 28.00
 op = "<="
 unit = "ppb"
@@ -100,7 +100,7 @@ note = "Commercial AWWA C151 velocity ceiling across 18 miles of shared pressure
 id = "compliance_cure"
 name = "Charleston 2025 LCR Serious Violator & Hurricane Intertie Readiness"
 is_holdout = false
-actual = 93.41
+actual = 93.04
 threshold = 92.00
 op = ">="
 unit = "%"
@@ -111,7 +111,7 @@ note = "Stabilizes corrosion control across Charleston while hardening coastal h
 id = "bill_cap"
 name = "Net Monthly Household Bill Delta (42% SC RIA SCIIP + BIL EC + PFAS Settlement)"
 is_holdout = false
-actual = 9.00
+actual = 9.02
 threshold = 9.50
 op = "<="
 unit = "$/mo"
@@ -133,12 +133,12 @@ note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL un
 id = "holdout_secondary_surge"
 name = "Unseen +40% Warm-Season Swamp-River TOC / HAA5 Surge (96.6 ppb Raw)"
 is_holdout = true
-actual = 33.29
+actual = 33.31
 threshold = 45.00
 op = "<="
 unit = "ppb"
 passed = true
-note = "Catches low-UV/AOP proxies under +40% Coastal HAA5 (DBP) plume spike."
+note = "Catches low-coagulation proxies under +40% Coastal HAA5 (DBP) organic surge."
 
 [[gate_check]]
 id = "holdout_peak_outage_vel"
@@ -155,7 +155,7 @@ note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting 
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
 is_holdout = true
-actual = 957.77
+actual = 958.63
 threshold = 1048.35
 op = "<="
 unit = "$M"

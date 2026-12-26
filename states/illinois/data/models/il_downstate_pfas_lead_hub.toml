@@ -9,11 +9,11 @@ title = "Downstate & Northern Illinois Hubs (Peoria & Rockford): PFAS, 11 ppb Le
 subtitle = "Co-optimizing pooled GAC+IX & secondary polishing for Peoria (11.0 ppb lead / 6.5 ppt PFOS), Rockford (10.0 ppb lead / 6.6 ppt PFHxS), and 73 failing rural Illinois systems across 284,626 anchor residents."
 population = 284626
 baseline_capex_m = 440.00
-certified_capex_m = 344.25
-certified_npv_m = 602.09
-savings_label = "Saves $95.8M capex & $150.5M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFHxS 6.6 -> 1.15 ppt & Lead/Ag Nitrate Eq 11.0 -> 1.87 ppb ($12.03/mo)"
+certified_capex_m = 348.36
+certified_npv_m = 611.37
+savings_label = "Saves $91.6M capex & $141.2M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFHxS 6.6 -> 1.15 ppt & Peoria/Rockford Lead 11.0 -> 1.87 ppb ($12.38/mo)"
 assumptions_note = "Anchored to Peoria IL American (138k; 11.0 ppb lead / 6.5 ppt PFOS), Rockford (147k; 10.0 ppb lead / 6.6 ppt PFHxS), 29/487 IL PFAS CWS (517k pop), 73 failing CWS / 38 SVs, and 50% IEPA/settlement share."
-key_finding = "Peoria/Rockford Industrial PFAS & 10-11 ppb Lead Plus 73 Violating Rural CWS locks in $440.0M capex ($753M 20-yr NPV) — while low-capex proxies spike to 3.7 ppt PFOS/PFHxS and 10.41 ppb Lead/Ag Nitrate Eq under unseen plume surges. CortenForge certifies 10.6-min pooled GAC+IX (6.6 -> 1.15 ppt PFOS/PFHxS), 633 mJ/cm2 UV-AOP (11.0 -> 1.87 ppb), a 42-in AWWA blending loop, and 94% compliance remediation for $344.2M capex ($1209/person) — passing 9/9 checks at $12.03/mo and saving $95.8M capex & $150.5M 20-yr NPV."
+key_finding = "Peoria/Rockford Industrial PFAS & 10-11 ppb Lead Plus 73 Violating Rural CWS locks in $440.0M capex ($753M 20-yr NPV) — while low-capex proxies spike to 3.7 ppt PFOS/PFHxS and 14.48 ppb Peoria/Rockford Lead under unseen plume surges. CortenForge certifies 10.6-min pooled GAC+IX (6.6 -> 1.15 ppt PFOS/PFHxS), 94% Full-LSLR + OCCT (11.0 -> 1.87 ppb), a 42-in AWWA blending loop, and 94% compliance remediation for $348.4M capex ($1224/person) — passing 9/9 checks at $12.38/mo and saving $91.6M capex & $141.2M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_micro_districts"
@@ -24,7 +24,7 @@ capex_m = 440.00
 capex_per_person = 1545.9
 npv_m = 752.58
 stressed_npv_m = 918.72
-key_metric_label = "PFOS/PFHxS / Lead/Ag Nitrate Eq / Compliance Cure / Bill"
+key_metric_label = "PFOS/PFHxS / Peoria/Rockford Lead / Compliance Cure / Bill"
 key_metric_value = "Peoria 11 ppb Lead / 6.5 ppt PFOS · Rockford 10 ppb Lead · 38 IL SVs · $753M NPV"
 passed = false
 checks_passed = 3
@@ -40,8 +40,8 @@ capex_m = 226.52
 capex_per_person = 795.9
 npv_m = 435.69
 stressed_npv_m = 533.29
-key_metric_label = "PFOS/PFHxS / Lead/Ag Nitrate Eq / Compliance Cure / Bill"
-key_metric_value = "3.7 ppt surge · 10.41 ppb surge · 0% cure (fails)"
+key_metric_label = "PFOS/PFHxS / Peoria/Rockford Lead / Compliance Cure / Bill"
+key_metric_value = "3.7 ppt surge · 14.48 ppb surge · 0% cure (fails)"
 passed = false
 checks_passed = 2
 checks_total = 9
@@ -49,19 +49,19 @@ summary = "Breaks through EPA's 4.0 ppt PFOS MCL and skips downstate LSLR & rura
 
 [[scenario]]
 id = "gated_regional_pfas_aop"
-label = "Goodhart-Gated Downstate Illinois PFAS & Compliance Hub (10.6-min GAC + 633 mJ AOP + 42-in Loop)"
+label = "Goodhart-Gated Downstate Illinois PFAS & Compliance Hub (10.6-min GAC + 94% LSLR+OCCT + 42-in Loop)"
 is_certified = true
 population = 284626
-capex_m = 344.25
-capex_per_person = 1209.5
-npv_m = 602.09
-stressed_npv_m = 735.40
-key_metric_label = "PFOS/PFHxS / Lead/Ag Nitrate Eq / Compliance Cure / Bill"
-key_metric_value = "1.15 ppt PFOS/PFHxS · 1.87 ppb · 94% cure · $12.03/mo"
+capex_m = 348.36
+capex_per_person = 1223.9
+npv_m = 611.37
+stressed_npv_m = 746.79
+key_metric_label = "PFOS/PFHxS / Peoria/Rockford Lead / Compliance Cure / Bill"
+key_metric_value = "1.15 ppt PFOS/PFHxS · 1.87 ppb · 94% cure · $12.38/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 10.6-min GAC+IX, 633 mJ UV-AOP, 42-in AWWA blending loop & compliance cure; passes 9/9 checks ($12.03/mo)."
+summary = "Pairs 10.6-min GAC+IX, 94% LSLR+OCCT, 42-in AWWA blending loop & compliance cure; passes 9/9 checks ($12.38/mo)."
 
 [[gate_check]]
 id = "primary_pfas"
@@ -76,7 +76,7 @@ note = "Pooled GAC+IX holds Peoria (6.5 ppt PFOS) & Rockford (6.6 ppt PFHxS) >3x
 
 [[gate_check]]
 id = "secondary_polishing"
-name = "Finished Lead/Ag Nitrate Eq (from 11.0 ppb Peak)"
+name = "Finished Peoria/Rockford Lead (from 11.0 ppb Peak)"
 is_holdout = false
 actual = 1.87
 threshold = 2.20
@@ -111,7 +111,7 @@ note = "Pairs Peoria/Rockford anchor labs with regional consolidation for 38 ser
 id = "bill_cap"
 name = "Net Monthly Household Bill Delta (56% IEPA BIL EC/LSLR + 3M/DuPont PFAS Settlement)"
 is_holdout = false
-actual = 12.03
+actual = 12.38
 threshold = 14.00
 op = "<="
 unit = "$/mo"
@@ -131,14 +131,14 @@ note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL un
 
 [[gate_check]]
 id = "holdout_secondary_surge"
-name = "Unseen +40% Spring Ag Nitrate / Lead Spike (15.4 ppb Eq Raw)"
+name = "Unseen +40% Excavation Lead Disturbance Spike (15.4 ppb Raw)"
 is_holdout = true
 actual = 2.62
 threshold = 3.50
 op = "<="
 unit = "ppb"
 passed = true
-note = "Catches low-UV/AOP proxies under +40% Lead/Ag Nitrate Eq plume spike."
+note = "Catches slow-LSLR / weak-OCCT proxies under +40% Peoria/Rockford Lead disturbance."
 
 [[gate_check]]
 id = "holdout_peak_outage_vel"
@@ -155,7 +155,7 @@ note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting 
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
 is_holdout = true
-actual = 735.40
+actual = 746.79
 threshold = 752.58
 op = "<="
 unit = "$M"

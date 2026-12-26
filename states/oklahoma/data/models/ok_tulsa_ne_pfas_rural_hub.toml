@@ -11,9 +11,9 @@ population = 582330
 baseline_capex_m = 790.00
 certified_capex_m = 675.41
 certified_npv_m = 990.01
-savings_label = "Saves $114.6M capex & $234.9M 20-yr NPV vs. siloed micro-districts while cutting Broken Arrow PFOS 51.3 -> 1.36 ppt & PFHxS/DBP Eq 15.2 -> 1.87 ppt ($10.77/mo)"
+savings_label = "Saves $114.6M capex & $234.9M 20-yr NPV vs. siloed micro-districts while cutting Broken Arrow PFOS 51.3 -> 1.36 ppt & Broken Arrow PFHxS 15.2 -> 1.87 ppt ($10.77/mo)"
 assumptions_note = "Anchored to Tulsa (413k; 1.53 ppb lead), Broken Arrow (116k; 51.3 ppt PFOS / 15.2 ppt PFHxS on Verdigris River), Stillwater (53k; 8.6 ppt PFOS / 6.4 ppt PFHxS / 1 vio), 101 failing OK CWS / 46 SVs, and 54% ODEQ/OWRB share."
-key_finding = "Broken Arrow 51.3 ppt PFOS, Stillwater Vio & 101 Failing Rural OK Water Districts locks in $790.0M capex ($1225M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt Broken Arrow PFOS and 14.38 ppt PFHxS/DBP Eq under unseen plume surges. CortenForge certifies 22.0-min pooled GAC+IX (51.3 -> 1.36 ppt Broken Arrow PFOS), 748 mJ/cm2 UV-AOP (15.2 -> 1.87 ppt), a 54-in AWWA blending loop, and 94% compliance remediation for $675.4M capex ($1160/person) — passing 9/9 checks at $10.77/mo and saving $114.6M capex & $234.9M 20-yr NPV."
+key_finding = "Broken Arrow 51.3 ppt PFOS, Stillwater Vio & 101 Failing Rural OK Water Districts locks in $790.0M capex ($1225M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt Broken Arrow PFOS and 14.38 ppt Broken Arrow PFHxS under unseen plume surges. CortenForge certifies 22.0-min pooled GAC+IX (51.3 -> 1.36 ppt Broken Arrow PFOS), 748 mJ/cm2 UV-AOP (15.2 -> 1.87 ppt), a 54-in AWWA blending loop, and 94% compliance remediation for $675.4M capex ($1160/person) — passing 9/9 checks at $10.77/mo and saving $114.6M capex & $234.9M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_micro_districts"
@@ -24,7 +24,7 @@ capex_m = 790.00
 capex_per_person = 1356.6
 npv_m = 1224.89
 stressed_npv_m = 1491.61
-key_metric_label = "Broken Arrow PFOS / PFHxS/DBP Eq / Compliance Cure / Bill"
+key_metric_label = "Broken Arrow PFOS / Broken Arrow PFHxS / Compliance Cure / Bill"
 key_metric_value = "Broken Arrow 51.3 ppt PFOS · 101 OK Violators (11.2%) · 46 SVs · $1225M NPV"
 passed = false
 checks_passed = 3
@@ -40,7 +40,7 @@ capex_m = 456.92
 capex_per_person = 784.6
 npv_m = 751.18
 stressed_npv_m = 916.13
-key_metric_label = "Broken Arrow PFOS / PFHxS/DBP Eq / Compliance Cure / Bill"
+key_metric_label = "Broken Arrow PFOS / Broken Arrow PFHxS / Compliance Cure / Bill"
 key_metric_value = "5.5 ppt surge · 14.38 ppt surge · 0% cure (fails)"
 passed = false
 checks_passed = 2
@@ -56,7 +56,7 @@ capex_m = 675.41
 capex_per_person = 1159.8
 npv_m = 990.01
 stressed_npv_m = 1203.74
-key_metric_label = "Broken Arrow PFOS / PFHxS/DBP Eq / Compliance Cure / Bill"
+key_metric_label = "Broken Arrow PFOS / Broken Arrow PFHxS / Compliance Cure / Bill"
 key_metric_value = "1.36 ppt Broken Arrow PFOS · 1.87 ppt · 94% cure · $10.77/mo"
 passed = true
 checks_passed = 9
@@ -76,7 +76,7 @@ note = "Pooled 22-min GAC+IX slashes Broken Arrow's 51.3 ppt PFOS >2.8x below EP
 
 [[gate_check]]
 id = "secondary_polishing"
-name = "Finished PFHxS/DBP Eq (from 15.2 ppt Peak)"
+name = "Finished Broken Arrow PFHxS (from 15.2 ppt Peak)"
 is_holdout = false
 actual = 1.87
 threshold = 2.20
@@ -138,7 +138,7 @@ threshold = 3.50
 op = "<="
 unit = "ppt"
 passed = true
-note = "Catches low-UV/AOP proxies under +40% PFHxS/DBP Eq plume spike."
+note = "Catches low-UV/AOP proxies under +40% Broken Arrow PFHxS plume spike."
 
 [[gate_check]]
 id = "holdout_peak_outage_vel"

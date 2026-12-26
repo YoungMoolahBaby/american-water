@@ -92,7 +92,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         storage_note: "Prevents boil-water emergencies during post-wildfire ash turbidity spikes or algal blooms.",
         cure_label: "Oregon 60 EPA Serious Violator & Lower Umatilla Nitrate Hub Cure",
         cure_note: "Deploys certified circuit-rider teams and rural tie-ins curing Oregon's 60 Serious Violators.",
-        holdout_contam_label: "Unseen +50% Low-Flow PFOA / Cyanotoxin Bloom Surge (11.9 ppt Eq)",
+        holdout_contam_label: "Unseen +50% Low-Flow PFOA Surge (11.9 ppt Raw)",
         holdout_outage_label: "Unseen Cascade Wildfire Ash Intake-Closure Storage Autonomy (+25% Draw)",
     };
 

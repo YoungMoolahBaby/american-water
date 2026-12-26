@@ -8,21 +8,21 @@ Priority #20 national triage action plan: closing America's #5 worst PFAS exposu
 
 ## Coupled South Carolina CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,476,565 residents**): certified regionalized designs total **$1117.3M** capex vs. **$1520.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,476,565 residents**): certified regionalized designs total **$1117.7M** capex vs. **$1520.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| SC Lowcountry & Coastal Hubs (Charleston, Grand Strand & Beaufort-Jasper): PFAS & HAA5 | 696,440 | $695.0M | **$521.7M** | $787.1M | **PASS (9/9)** | Saves $173.3M capex & $261.3M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 11.5 -> 1.16 ppt & Coastal HAA5 (DBP) 69.0 -> 23.78 ppb ($9.00/mo) |
+| SC Lowcountry & Coastal Hubs (Charleston, Grand Strand & Beaufort-Jasper): PFAS & HAA5 | 696,440 | $695.0M | **$522.1M** | $787.8M | **PASS (9/9)** | Saves $172.9M capex & $260.6M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 11.5 -> 1.16 ppt & Coastal HAA5 (DBP) 69.0 -> 23.79 ppb ($9.02/mo) |
 | Upstate & Midlands Spines (Greenville 165 MGD & Columbia 150 MGD): Consolidation & LSLR | 780,125 | $825.0M | **$595.6M** | $791.5M | **PASS (9/9)** | Saves $229.3M capex & $386.8M 20-yr NPV vs. piecemeal urban patches while cutting lead 5.0 -> 0.96 ppb & holding 100%+ drought-outage backup ($7.70/mo) |
 
 ## Sequenced 10-Year Action Plan
 
 ### 01. Deploy 13.9-Min Lowcountry GAC+IX, Coastal TOC Oxidation & 48-In Hurricane Loops (Years 1–5 · Grand Strand 11.5 ppt PFOS, Beaufort-Jasper 69 ppb HAA5 & Charleston SV)
 
-*Save $173.3M capex & $261.3M NPV while cutting PFOS 11.5 -> 1.16 ppt & HAA5 69 -> 23.8 ppb ($9.00/mo)*
+*Save $172.9M capex & $260.6M NPV while cutting PFOS 11.5 -> 1.16 ppt & HAA5 69 -> 23.8 ppb ($9.02/mo)*
 
-- **Capital:** $521.7M certified Lowcountry coastal wholesale hub ($749/person) · **Savings / Impact:** Saves $173.3M capex & $261.3M 20-yr NPV vs. solo coastal plants; cures Charleston SV & BJWSA HAA5 ($9.00/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/sc_lowcountry_coastal_pfas, 9/9 checks) proves leaving barrier-island towns on saltwater-intruded Floridan wells and isolated high-TOC coastal plants locks in $695.0M capex ($1,048M NPV) — while thin-bed proxies spike to 5.5 ppt PFAS and 65.3 ppb HAA5 (breaching EPA's 60 ppb MCL). Certifying 13.9-min pooled GAC+IX (11.5 -> 1.16 ppt PFOS/PFOA), 380 mJ/cm2 pre-oxidation (69.0 -> 23.8 ppb HAA5), a 48-in AWWA coastal loop, and 93% Charleston LCR/hurricane readiness passes 9/9 checks at $9.00/mo.
+- **Capital:** $522.1M certified Lowcountry coastal wholesale hub ($750/person) · **Savings / Impact:** Saves $172.9M capex & $260.6M 20-yr NPV vs. solo coastal plants; cures Charleston SV & BJWSA HAA5 ($9.02/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/sc_lowcountry_coastal_pfas, 9/9 checks) proves leaving barrier-island towns on saltwater-intruded Floridan wells and isolated high-TOC coastal plants locks in $695.0M capex ($1,048M NPV) — while thin-bed proxies spike to 5.5 ppt PFAS and 66.0 ppb HAA5 (breaching EPA's 60 ppb MCL). Certifying 13.9-min pooled GAC+IX (11.5 -> 1.16 ppt PFOS/PFOA), 37 mg/L enhanced coagulation/GAC (69.0 -> 23.79 ppb HAA5), a 48-in AWWA coastal loop, and 93% Charleston LCR/hurricane readiness passes 9/9 checks at $9.02/mo.
 - **Concrete next action:** Charleston Water (Hanahan 115.4 MGD), Grand Strand WSA, Beaufort-Jasper WSA, SCDES, and SC RIA pool SCIIP grants, BIL Emerging Contaminants awards, and 3M/DuPont PFAS settlements to build regional GAC/TOC trains and cure Charleston's 2025 LCR Serious Violator citations.
 - **South Carolina statutory / board lever:** SC RIA SCIIP Regional Grants + BIL Emerging Contaminants + PFAS Settlement Pooling + SCDES Coastal Corrosion Orders.
 - **Cities anchored:** Charleston, Myrtle Beach / Grand Strand (GSWSA), Beaufort / Hilton Head (BJWSA)

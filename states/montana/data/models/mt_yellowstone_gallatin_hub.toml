@@ -9,11 +9,11 @@ title = "Yellowstone & Gallatin Growth Hubs (Billings & Bozeman): Spill Backup &
 subtitle = "Co-optimizing dual-intake Yellowstone spill/wildfire backup, Bozeman drought storage, and tiered metering cutting Montana's 448 L/d (4.6x Denmark) use across 170,000 residents."
 population = 170000
 baseline_capex_m = 265.00
-certified_capex_m = 188.93
-certified_npv_m = 323.31
-savings_label = "Saves $76.1M capex & $145.5M 20-yr NPV vs. siloed wellfields while cutting River Spill/Turbidity Eq 12.0 -> 1.97 ppb & home use 448 -> 260 L/d ($11.39/mo)"
+certified_capex_m = 188.44
+certified_npv_m = 322.35
+savings_label = "Saves $76.6M capex & $146.5M 20-yr NPV vs. siloed wellfields while cutting Yellowstone Spill Turbidity 12.0 -> 1.95 NTU & home use 448 -> 260 L/d ($11.33/mo)"
 assumptions_note = "Anchored to Billings (114k; Yellowstone River dual-plant resilience), Bozeman (56k; Gallatin snowpack growth), USGS 448 L/d home use, and 48% MT DNRC/DEQ/USBR share."
-key_finding = "Single-Intake Billings/Bozeman Plants Vulnerable to Oil Spills, Wildfire & Drought locks in $265.0M capex ($469M 20-yr NPV) — while low-reuse proxies fall to 68% drought coverage and spike to 7.63 ppb River Spill/Turbidity Eq under surge. CortenForge certifies 8.5 MGD conjunctive reuse/ASR via a 24-in AWWA trunk, 12.0-min polishing (12.0 -> 1.97 ppb), and 100% metering/xeriscape (448 -> 260 L/d) for $188.9M capex ($1111/person) — passing 9/9 checks at $11.39/mo and saving $76.1M capex & $145.5M 20-yr NPV."
+key_finding = "Single-Intake Billings/Bozeman Plants Vulnerable to Oil Spills, Wildfire & Drought locks in $265.0M capex ($469M 20-yr NPV) — while low-reuse proxies fall to 68% drought coverage and spike to 7.42 NTU Yellowstone Spill Turbidity under surge. CortenForge certifies 8.5 MGD conjunctive reuse/ASR via a 24-in AWWA trunk, 11.7-min off-stream presed + GAC (12.0 -> 1.95 NTU), and 100% metering/xeriscape (448 -> 260 L/d) for $188.4M capex ($1108/person) — passing 9/9 checks at $11.33/mo and saving $76.6M capex & $146.5M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_aquifer_mining"
@@ -24,7 +24,7 @@ capex_m = 265.00
 capex_per_person = 1558.8
 npv_m = 468.85
 stressed_npv_m = 572.82
-key_metric_label = "River Spill/Turbidity Eq / Home Use / Drought Cov / Bill"
+key_metric_label = "Yellowstone Spill Turbidity / Home Use / Drought Cov / Bill"
 key_metric_value = "448 L/d MT Home Use · Yellowstone Spill/Wildfire Risk · $469M NPV"
 passed = false
 checks_passed = 3
@@ -40,8 +40,8 @@ capex_m = 143.84
 capex_per_person = 846.1
 npv_m = 291.27
 stressed_npv_m = 356.90
-key_metric_label = "River Spill/Turbidity Eq / Home Use / Drought Cov / Bill"
-key_metric_value = "68% drought cov · 7.63 ppb surge · 448 L/d (fails)"
+key_metric_label = "Yellowstone Spill Turbidity / Home Use / Drought Cov / Bill"
+key_metric_value = "68% drought cov · 7.42 NTU surge · 448 L/d (fails)"
 passed = false
 checks_passed = 2
 checks_total = 9
@@ -49,28 +49,28 @@ summary = "Skips off-stream dual-intake backup, pre-treatment polishing & lawn-w
 
 [[scenario]]
 id = "gated_arid_conjunctive"
-label = "Goodhart-Gated Yellowstone & Gallatin Dual-Plant Hub (8.5 MGD Reuse/ASR + 12.0-min Polish + 24-in Trunk)"
+label = "Goodhart-Gated Yellowstone & Gallatin Dual-Plant Hub (8.5 MGD Reuse/ASR + 11.7-min Presed+GAC + 24-in Trunk)"
 is_certified = true
 population = 170000
-capex_m = 188.93
-capex_per_person = 1111.3
-npv_m = 323.31
-stressed_npv_m = 394.69
-key_metric_label = "River Spill/Turbidity Eq / Home Use / Drought Cov / Bill"
-key_metric_value = "1.97 ppb · 260 L/d · 132% cov · $11.39/mo"
+capex_m = 188.44
+capex_per_person = 1108.5
+npv_m = 322.35
+stressed_npv_m = 393.51
+key_metric_label = "Yellowstone Spill Turbidity / Home Use / Drought Cov / Bill"
+key_metric_value = "1.95 NTU · 260 L/d · 132% cov · $11.33/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 8.5 MGD reuse/ASR, 12.0-min polishing, 24-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($11.39/mo)."
+summary = "Pairs 8.5 MGD reuse/ASR, 11.7-min Presed+GAC, 24-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($11.33/mo)."
 
 [[gate_check]]
 id = "arid_contaminant_polish"
-name = "Finished River Spill/Turbidity Eq (from 12.0 ppb Peak)"
+name = "Finished Yellowstone Spill Turbidity (from 12.0 NTU Peak)"
 is_holdout = false
-actual = 1.97
+actual = 1.95
 threshold = 2.20
 op = "<="
-unit = "ppb"
+unit = "NTU"
 passed = true
 note = "Off-stream reservoir + GAC polishing protects intakes from hydrocarbon spills and wildfire ash."
 
@@ -78,7 +78,7 @@ note = "Off-stream reservoir + GAC polishing protects intakes from hydrocarbon s
 id = "arid_supply_balance"
 name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
 is_holdout = false
-actual = 131.78
+actual = 131.81
 threshold = 115.00
 op = ">="
 unit = "%"
@@ -111,7 +111,7 @@ note = "Commercial AWWA C151 velocity ceiling across 12 miles of regional spine.
 id = "arid_bill_cap"
 name = "Net Monthly Household Bill Delta (48% MT DNRC/DEQ BIL + USBR Rural Water)"
 is_holdout = false
-actual = 11.39
+actual = 11.33
 threshold = 11.50
 op = "<="
 unit = "$/mo"
@@ -122,7 +122,7 @@ note = "48% MT DNRC/DEQ BIL + USBR Rural Water hold household bills strictly und
 id = "holdout_arid_drought"
 name = "Unseen -28% Northern Rockies Snowpack Drought Supply Coverage"
 is_holdout = true
-actual = 107.13
+actual = 107.16
 threshold = 100.00
 op = ">="
 unit = "%"
@@ -131,20 +131,20 @@ note = "Dual-source storage, reuse & tiered outdoor rates sustain >=100% Gallati
 
 [[gate_check]]
 id = "holdout_contam_surge"
-name = "Unseen +45% River Spill/Turbidity Eq Plume Surge"
+name = "Unseen +45% Yellowstone Spill Turbidity Plume Surge"
 is_holdout = true
-actual = 2.86
+actual = 2.83
 threshold = 3.50
 op = "<="
-unit = "ppb"
+unit = "NTU"
 passed = true
-note = "Catches thin-bed polishing proxies under +45% River Spill/Turbidity Eq surge."
+note = "Catches thin-bed polishing proxies under +45% Yellowstone Spill Turbidity surge."
 
 [[gate_check]]
 id = "holdout_heatwave_vel"
 name = "Unseen +30% 105F High-Desert Heatwave Peak Velocity"
 is_holdout = true
-actual = 6.77
+actual = 6.78
 threshold = 7.50
 op = "<="
 unit = "ft/s"
@@ -155,7 +155,7 @@ note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks.
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
 is_holdout = true
-actual = 394.69
+actual = 393.51
 threshold = 468.85
 op = "<="
 unit = "$M"

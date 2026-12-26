@@ -12,7 +12,7 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Kansas City & Ozarks Hubs (KC, Springfield & Columbia): Karst PFAS, Lead & 24 SVs | 890,447 | $690.0M | **$529.2M** | $702.0M | **PASS (9/9)** | Saves $160.8M capex & $341.3M 20-yr NPV vs. standalone plants while cutting Ozarks Karst PFAS/Lead Eq 7.5 -> 1.11 ppt & holding 55-hr backup ($5.14/mo) |
+| Kansas City & Ozarks Hubs (KC, Springfield & Columbia): Karst PFAS, Lead & 24 SVs | 890,447 | $690.0M | **$529.2M** | $702.0M | **PASS (9/9)** | Saves $160.8M capex & $341.3M 20-yr NPV vs. standalone plants while cutting Ozarks Karst PFOS 7.5 -> 1.11 ppt & holding 55-hr backup ($5.14/mo) |
 | St. Louis City–County Regional Grid: 240 MGD Idle Capacity & Pooled LSLR | 1,415,709 | $1580.0M | **$1401.5M** | $1716.3M | **PASS (9/9)** | Saves $178.5M capex & $461.7M 20-yr NPV vs. piecemeal urban patches while cutting lead 6.2 -> 1.21 ppb & holding 100%+ drought-outage backup ($8.95/mo) |
 
 ## Sequenced 10-Year Action Plan

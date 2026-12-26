@@ -1,8 +1,0 @@
-[package]
-name = "american-water-wi-milwaukee-great-lakes"
-version = "0.1.0"
-edition = "2024"
-description = "Goodhart-gated CortenForge model for Priority #10 Wisconsin: Milwaukee 380 MGD Lake Michigan regional wholesale, Great Lakes Compact return flow & 65,000-line LSLR."
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

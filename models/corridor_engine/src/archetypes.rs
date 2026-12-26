@@ -81,6 +81,78 @@ struct PfasAopEval {
     monthly_bill_usd: f64,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum SecondaryProcess {
+    UvAop,
+    IonExchangeNitrate,
+    AdsorptiveArsenic,
+    BlockLslrOcct,
+    EnhancedCoagDbp,
+    OxidationGreensandMn,
+}
+
+fn infer_secondary_process(name: &str) -> SecondaryProcess {
+    let lower = name.to_lowercase();
+    if lower.contains("lead") {
+        SecondaryProcess::BlockLslrOcct
+    } else if lower.contains("nitrate") {
+        SecondaryProcess::IonExchangeNitrate
+    } else if lower.contains("arsenic") {
+        SecondaryProcess::AdsorptiveArsenic
+    } else if lower.contains("manganese") {
+        SecondaryProcess::OxidationGreensandMn
+    } else if lower.contains("tthm") || lower.contains("dbp") || lower.contains("haa5") {
+        SecondaryProcess::EnhancedCoagDbp
+    } else {
+        SecondaryProcess::UvAop
+    }
+}
+
+fn format_secondary_spec(proc: SecondaryProcess, raw_param: f64) -> (String, String) {
+    let norm = raw_param / 800.0;
+    match proc {
+        SecondaryProcess::UvAop => (
+            format!("{:.0} mJ/cm2 UV-AOP", raw_param),
+            format!("{:.0} mJ AOP", raw_param),
+        ),
+        SecondaryProcess::IonExchangeNitrate => {
+            let ix_min = (norm * 10.5).clamp(1.8, 15.0);
+            (
+                format!("{ix_min:.1}-min Anion-Exchange IX"),
+                format!("{ix_min:.1}-min IX"),
+            )
+        }
+        SecondaryProcess::AdsorptiveArsenic => {
+            let gfo_min = (norm * 9.0).clamp(1.5, 13.5);
+            (
+                format!("{gfo_min:.1}-min Ferric-Oxide GFO"),
+                format!("{gfo_min:.1}-min GFO"),
+            )
+        }
+        SecondaryProcess::BlockLslrOcct => {
+            let pct = (((norm - 0.175) / 0.80).clamp(0.0, 1.0)) * 100.0;
+            (
+                format!("{pct:.0}% Full-LSLR + OCCT"),
+                format!("{pct:.0}% LSLR+OCCT"),
+            )
+        }
+        SecondaryProcess::EnhancedCoagDbp => {
+            let dose = (norm * 75.0).clamp(10.0, 110.0);
+            (
+                format!("{dose:.0} mg/L Enhanced Coag/GAC"),
+                format!("{dose:.0} mg/L Coag"),
+            )
+        }
+        SecondaryProcess::OxidationGreensandMn => {
+            let ct_min = (norm * 16.0).clamp(2.5, 24.0);
+            (
+                format!("{ct_min:.1}-min Greensand/Oxidation Biofilter"),
+                format!("{ct_min:.1}-min Mn-Biofilter"),
+            )
+        }
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 fn eval_pfas_aop(
     s: &PfasAopHubSpec,
@@ -93,11 +165,35 @@ fn eval_pfas_aop(
 ) -> PfasAopEval {
     let ebct = d.gac_ebct_min.clamp(5.0, 24.0);
     let uv = d.aop_uv_dose_mj.clamp(100.0, 1200.0);
+    let norm_sec = uv / 800.0;
     let diam_in = d.trunk_diam_in.clamp(12.0, 144.0);
     let cure = d.cure_lvl.clamp(0.0, 1.0);
 
     let primary_pfas_ppt = (s.raw_primary_pfas_ppt * pfas_mult) * (-0.165 * ebct).exp();
-    let secondary_val = (s.raw_secondary_val * sec_mult) * (-0.0028 * uv).exp();
+    let sec_proc = infer_secondary_process(s.secondary_name);
+    let secondary_val = match sec_proc {
+        SecondaryProcess::UvAop => (s.raw_secondary_val * sec_mult) * (-0.0028 * uv).exp(),
+        SecondaryProcess::IonExchangeNitrate => {
+            let ix_min = (norm_sec * 10.5).clamp(1.8, 15.0);
+            (s.raw_secondary_val * sec_mult) * (-0.215 * ix_min).exp()
+        }
+        SecondaryProcess::AdsorptiveArsenic => {
+            let gfo_min = (norm_sec * 9.0).clamp(1.5, 13.5);
+            (s.raw_secondary_val * sec_mult) * (-0.245 * gfo_min).exp()
+        }
+        SecondaryProcess::BlockLslrOcct => {
+            let lslr_lvl = ((norm_sec - 0.175) / 0.80).clamp(0.0, 1.0);
+            (s.raw_secondary_val * sec_mult) * (0.94 - 0.82 * lslr_lvl)
+        }
+        SecondaryProcess::EnhancedCoagDbp => {
+            let coag_dose = (norm_sec * 75.0).clamp(10.0, 110.0);
+            (s.raw_secondary_val * sec_mult) * (-0.029 * coag_dose).exp()
+        }
+        SecondaryProcess::OxidationGreensandMn => {
+            let ct_min = (norm_sec * 16.0).clamp(2.5, 24.0);
+            (s.raw_secondary_val * sec_mult) * (-0.140 * ct_min).exp()
+        }
+    };
     let cure_pct = (100.0 * cure).clamp(0.0, 100.0);
 
     let q_peak_mgd = s.blending_flow_mgd * 1.25 * flow_mult;
@@ -291,10 +387,32 @@ fn audit_pfas_aop(s: &PfasAopHubSpec, d: PfasAopDesign) -> (PfasAopEval, Vec<Gat
             op: "<=",
             unit: s.secondary_unit,
             passed: sec_surge.secondary_val <= s.secondary_holdout_bar,
-            note: format!(
-                "Catches low-UV/AOP proxies under +40% {} plume spike.",
-                s.secondary_name
-            ),
+            note: match infer_secondary_process(s.secondary_name) {
+                SecondaryProcess::UvAop => format!(
+                    "Catches low-UV/AOP proxies under +40% {} plume spike.",
+                    s.secondary_name
+                ),
+                SecondaryProcess::IonExchangeNitrate => format!(
+                    "Catches undersized anion-exchange IX proxies under +40% {} surge.",
+                    s.secondary_name
+                ),
+                SecondaryProcess::AdsorptiveArsenic => format!(
+                    "Catches undersized ferric-oxide GFO media proxies under +40% {} spike.",
+                    s.secondary_name
+                ),
+                SecondaryProcess::BlockLslrOcct => format!(
+                    "Catches slow-LSLR / weak-OCCT proxies under +40% {} disturbance.",
+                    s.secondary_name
+                ),
+                SecondaryProcess::EnhancedCoagDbp => format!(
+                    "Catches low-coagulation proxies under +40% {} organic surge.",
+                    s.secondary_name
+                ),
+                SecondaryProcess::OxidationGreensandMn => format!(
+                    "Catches undersized oxidation/greensand biofilter proxies under +40% {} seasonal surge.",
+                    s.secondary_name
+                ),
+            },
         },
         GateCheck {
             id: "holdout_peak_outage_vel".into(),
@@ -410,6 +528,9 @@ pub fn run_pfas_aop_hub(s: &PfasAopHubSpec) -> Result<CorridorOutput, OptError> 
     let g_total = g_checks.len();
     let n_passed_n = n_checks.iter().filter(|c| c.passed).count();
 
+    let sec_proc = infer_secondary_process(s.secondary_name);
+    let (sec_long, sec_short) = format_secondary_spec(sec_proc, g_d.aop_uv_dose_mj);
+
     Ok(CorridorOutput {
         state_id: s.state_id.into(),
         model_id: s.model_id.into(),
@@ -435,7 +556,7 @@ pub fn run_pfas_aop_hub(s: &PfasAopHubSpec) -> Result<CorridorOutput, OptError> 
         ),
         assumptions_note: s.assumptions_note.into(),
         key_finding: format!(
-            "{} locks in ${:.1}M capex (${:.0}M 20-yr NPV) — while low-capex proxies spike to {:.1} ppt {} and {:.2} {} {} under unseen plume surges. CortenForge certifies {:.1}-min pooled GAC+IX ({:.1} -> {:.2} ppt {}), {:.0} mJ/cm2 UV-AOP ({:.1} -> {:.2} {}), a {:.0}-in AWWA blending loop, and {:.0}% compliance remediation for ${:.1}M capex (${:.0}/person) — passing {}/{} checks at ${:.2}/mo and saving ${:.1}M capex & ${:.1}M 20-yr NPV.",
+            "{} locks in ${:.1}M capex (${:.0}M 20-yr NPV) — while low-capex proxies spike to {:.1} ppt {} and {:.2} {} {} under unseen plume surges. CortenForge certifies {:.1}-min pooled GAC+IX ({:.1} -> {:.2} ppt {}), {} ({:.1} -> {:.2} {}), a {:.0}-in AWWA blending loop, and {:.0}% compliance remediation for ${:.1}M capex (${:.0}/person) — passing {}/{} checks at ${:.2}/mo and saving ${:.1}M capex & ${:.1}M 20-yr NPV.",
             s.siloed_label,
             s.baseline_capex_m,
             baseline_npv_m,
@@ -448,7 +569,7 @@ pub fn run_pfas_aop_hub(s: &PfasAopHubSpec) -> Result<CorridorOutput, OptError> 
             s.raw_primary_pfas_ppt,
             g_eval.primary_pfas_ppt,
             s.primary_pfas_name,
-            g_d.aop_uv_dose_mj,
+            sec_long,
             s.raw_secondary_val,
             g_eval.secondary_val,
             s.secondary_unit,
@@ -496,8 +617,8 @@ pub fn run_pfas_aop_hub(s: &PfasAopHubSpec) -> Result<CorridorOutput, OptError> 
             ScenarioRow {
                 id: "gated_regional_pfas_aop".into(),
                 label: format!(
-                    "{} ({:.1}-min GAC + {:.0} mJ AOP + {:.0}-in Loop)",
-                    s.gated_prefix, g_d.gac_ebct_min, g_d.aop_uv_dose_mj, g_d.trunk_diam_in
+                    "{} ({:.1}-min GAC + {} + {:.0}-in Loop)",
+                    s.gated_prefix, g_d.gac_ebct_min, sec_short, g_d.trunk_diam_in
                 ),
                 is_certified: true,
                 capex_m: g_eval.capex_m,
@@ -516,9 +637,13 @@ pub fn run_pfas_aop_hub(s: &PfasAopHubSpec) -> Result<CorridorOutput, OptError> 
                 checks_passed: g_passed_n,
                 checks_total: g_total,
                 summary: format!(
-                    "Pairs {:.1}-min GAC+IX, {:.0} mJ UV-AOP, {:.0}-in AWWA blending loop & compliance cure; passes {}/{} checks (${:.2}/mo).",
+                    "Pairs {:.1}-min GAC+IX, {}, {:.0}-in AWWA blending loop & compliance cure; passes {}/{} checks (${:.2}/mo).",
                     g_d.gac_ebct_min,
-                    g_d.aop_uv_dose_mj,
+                    if sec_proc == SecondaryProcess::UvAop {
+                        format!("{:.0} mJ UV-AOP", g_d.aop_uv_dose_mj)
+                    } else {
+                        sec_short.clone()
+                    },
                     g_d.trunk_diam_in,
                     g_passed_n,
                     g_total,
@@ -604,6 +729,64 @@ struct AridReuseEval {
     monthly_bill_usd: f64,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum PolishProcess {
+    GacRoPfas,
+    BrackishRoSalinity,
+    AdsorptiveArsenic,
+    BlockLslrOcct,
+    PresedGacTurbidity,
+}
+
+fn infer_polish_process(name: &str) -> PolishProcess {
+    let lower = name.to_lowercase();
+    if lower.contains("lead") {
+        PolishProcess::BlockLslrOcct
+    } else if lower.contains("salinity") || lower.contains("brine") || lower.contains("tds") {
+        PolishProcess::BrackishRoSalinity
+    } else if lower.contains("arsenic") && !lower.contains("pfos") && !lower.contains("pfas") {
+        PolishProcess::AdsorptiveArsenic
+    } else if lower.contains("turbidity") || lower.contains("spill") {
+        PolishProcess::PresedGacTurbidity
+    } else {
+        PolishProcess::GacRoPfas
+    }
+}
+
+fn format_polish_spec(proc: PolishProcess, ebct: f64) -> (String, String) {
+    match proc {
+        PolishProcess::GacRoPfas => (
+            format!("{ebct:.1}-min polishing"),
+            format!("{ebct:.1}-min Polish"),
+        ),
+        PolishProcess::BrackishRoSalinity => {
+            let pct = ((ebct / 22.0).clamp(0.20, 0.96)) * 100.0;
+            (
+                format!("{pct:.0}% brackish RO salt-rejection blend"),
+                format!("{pct:.0}% RO Blend"),
+            )
+        }
+        PolishProcess::AdsorptiveArsenic => {
+            let gfo = ebct * 0.62;
+            (
+                format!("{gfo:.1}-min ferric-oxide GFO adsorption"),
+                format!("{gfo:.1}-min GFO"),
+            )
+        }
+        PolishProcess::BlockLslrOcct => {
+            let pct = (((ebct - 5.0) / 16.0).clamp(0.0, 1.0)) * 100.0;
+            (
+                format!("{pct:.0}% full LSLR + OCCT"),
+                format!("{pct:.0}% LSLR+OCCT"),
+            )
+        }
+        PolishProcess::PresedGacTurbidity => (
+            format!("{ebct:.1}-min off-stream presed + GAC"),
+            format!("{ebct:.1}-min Presed+GAC"),
+        ),
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 fn eval_arid_reuse(
     s: &AridReuseBrackishSpec,
@@ -619,7 +802,24 @@ fn eval_arid_reuse(
     let diam_in = d.trunk_diam_in.clamp(12.0, 144.0);
     let xeri = d.xeri_meter_lvl.clamp(0.0, 1.0);
 
-    let finished_contam = (s.raw_contaminant_val * contam_mult) * (-0.15 * ebct).exp();
+    let finished_contam = match infer_polish_process(s.contaminant_name) {
+        PolishProcess::GacRoPfas => (s.raw_contaminant_val * contam_mult) * (-0.15 * ebct).exp(),
+        PolishProcess::BrackishRoSalinity => {
+            let ro_blend = (ebct / 22.0).clamp(0.20, 0.96);
+            (s.raw_contaminant_val * contam_mult) * (1.0 - 0.91 * ro_blend)
+        }
+        PolishProcess::AdsorptiveArsenic => {
+            let gfo_min = ebct * 0.62;
+            (s.raw_contaminant_val * contam_mult) * (-0.24 * gfo_min).exp()
+        }
+        PolishProcess::BlockLslrOcct => {
+            let lslr_lvl = ((ebct - 5.0) / 16.0).clamp(0.0, 1.0);
+            (s.raw_contaminant_val * contam_mult) * (0.94 - 0.80 * lslr_lvl)
+        }
+        PolishProcess::PresedGacTurbidity => {
+            (s.raw_contaminant_val * contam_mult) * (-0.155 * ebct).exp()
+        }
+    };
     let post_home_use_lpd = s.baseline_home_use_lpd * (1.0 - 0.42 * xeri);
 
     let avail_mgd = s.surface_base_mgd * drought_mult + reuse * 0.88;
@@ -934,6 +1134,9 @@ pub fn run_arid_reuse_brackish(s: &AridReuseBrackishSpec) -> Result<CorridorOutp
     let g_total = g_checks.len();
     let n_passed_n = n_checks.iter().filter(|c| c.passed).count();
 
+    let pol_proc = infer_polish_process(s.contaminant_name);
+    let (pol_long, pol_short) = format_polish_spec(pol_proc, g_d.polish_ebct_min);
+
     Ok(CorridorOutput {
         state_id: s.state_id.into(),
         model_id: s.model_id.into(),
@@ -958,7 +1161,7 @@ pub fn run_arid_reuse_brackish(s: &AridReuseBrackishSpec) -> Result<CorridorOutp
         ),
         assumptions_note: s.assumptions_note.into(),
         key_finding: format!(
-            "{} locks in ${:.1}M capex (${:.0}M 20-yr NPV) — while low-reuse proxies fall to {:.0}% drought coverage and spike to {:.2} {} {} under surge. CortenForge certifies {:.1} MGD conjunctive reuse/ASR via a {:.0}-in AWWA trunk, {:.1}-min polishing ({:.1} -> {:.2} {}), and {:.0}% metering/xeriscape ({:.0} -> {:.0} L/d) for ${:.1}M capex (${:.0}/person) — passing {}/{} checks at ${:.2}/mo and saving ${:.1}M capex & ${:.1}M 20-yr NPV.",
+            "{} locks in ${:.1}M capex (${:.0}M 20-yr NPV) — while low-reuse proxies fall to {:.0}% drought coverage and spike to {:.2} {} {} under surge. CortenForge certifies {:.1} MGD conjunctive reuse/ASR via a {:.0}-in AWWA trunk, {} ({:.1} -> {:.2} {}), and {:.0}% metering/xeriscape ({:.0} -> {:.0} L/d) for ${:.1}M capex (${:.0}/person) — passing {}/{} checks at ${:.2}/mo and saving ${:.1}M capex & ${:.1}M 20-yr NPV.",
             s.siloed_label,
             s.baseline_capex_m,
             baseline_npv_m,
@@ -968,7 +1171,7 @@ pub fn run_arid_reuse_brackish(s: &AridReuseBrackishSpec) -> Result<CorridorOutp
             s.contaminant_name,
             g_d.reuse_asr_mgd,
             g_d.trunk_diam_in,
-            g_d.polish_ebct_min,
+            pol_long,
             s.raw_contaminant_val,
             g_eval.finished_contam,
             s.contaminant_unit,
@@ -1017,8 +1220,8 @@ pub fn run_arid_reuse_brackish(s: &AridReuseBrackishSpec) -> Result<CorridorOutp
             ScenarioRow {
                 id: "gated_arid_conjunctive".into(),
                 label: format!(
-                    "{} ({:.1} MGD Reuse/ASR + {:.1}-min Polish + {:.0}-in Trunk)",
-                    s.gated_prefix, g_d.reuse_asr_mgd, g_d.polish_ebct_min, g_d.trunk_diam_in
+                    "{} ({:.1} MGD Reuse/ASR + {} + {:.0}-in Trunk)",
+                    s.gated_prefix, g_d.reuse_asr_mgd, pol_short, g_d.trunk_diam_in
                 ),
                 is_certified: true,
                 capex_m: g_eval.capex_m,
@@ -1036,9 +1239,13 @@ pub fn run_arid_reuse_brackish(s: &AridReuseBrackishSpec) -> Result<CorridorOutp
                 checks_passed: g_passed_n,
                 checks_total: g_total,
                 summary: format!(
-                    "Pairs {:.1} MGD reuse/ASR, {:.1}-min polishing, {:.0}-in AWWA trunk & metering/xeriscape; passes {}/{} checks (${:.2}/mo).",
+                    "Pairs {:.1} MGD reuse/ASR, {}, {:.0}-in AWWA trunk & metering/xeriscape; passes {}/{} checks (${:.2}/mo).",
                     g_d.reuse_asr_mgd,
-                    g_d.polish_ebct_min,
+                    if pol_proc == PolishProcess::GacRoPfas {
+                        format!("{:.1}-min polishing", g_d.polish_ebct_min)
+                    } else {
+                        pol_short.clone()
+                    },
                     g_d.trunk_diam_in,
                     g_passed_n,
                     g_total,

@@ -8,21 +8,21 @@ Non-double-counted Federal Overlay L4 action plan across all 748 active Tribal C
 
 ## Coupled Tribal Nations (Indian Country) CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **240,000 residents**): certified regionalized designs total **$928.0M** capex vs. **$1125.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **240,000 residents**): certified regionalized designs total **$902.3M** capex vs. **$1125.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
 | Northern Plains, NW & Eastern Tribal Hubs (Warm Springs, Standing Rock, Wind River & Mashantucket) | 95,000 | $445.0M | **$337.0M** | $432.0M | **PASS (9/9)** | Saves $108.0M capex & $312.0M 20-yr NPV vs. piecemeal urban patches while cutting lead 14.0 -> 2.00 ppb & holding 100%+ drought-outage backup ($14.69/mo) |
-| Southwest Indian Country (Navajo-Gallup, Hopi HAMP & Pala): Unpiped Homes & 18 ppb Arsenic | 145,000 | $680.0M | **$591.0M** | $753.2M | **PASS (9/9)** | Saves $89.0M capex & $280.2M 20-yr NPV vs. standalone plants while cutting Window Rock TTHM / Hopi Arsenic Eq 84.4 -> 21.98 ppb & holding 60-hr backup ($8.64/mo) |
+| Southwest Indian Country (Navajo-Gallup, Hopi HAMP & Pala): Water-Hauling Economics, 18 ppb Arsenic & 12.5 ppm Nitrate | 145,000 | $680.0M | **$565.3M** | $832.2M | **PASS (9/9)** | Saves $114.7M capex & $500.2M 20-yr societal NPV while cutting unpiped hauling 32% -> 1.9%, Hopi arsenic 18 -> 1.80 ppb & Pala nitrate 12.5 -> 2.20 ppm ($16.46/mo) |
 
 ## Sequenced 10-Year Action Plan
 
-### 01. Complete Federal Regional Pipelines, 9.3-Min Centralized Treatment & 60-Hr Desert Storage (Years 1–6 · Navajo-Gallup & Hopi HAMP Pipelines, Window Rock 84.4 ppb TTHM, Hopi 18 ppb Arsenic & Pala Nitrate)
+### 01. Replace $130/kgal Water-Hauling With Piped Hookups, Hopi GFO Arsenic & Pala IX Nitrate (Years 1–6 · Navajo-Gallup & Hopi HAMP Pipelines, Window Rock 84.4 ppb TTHM, Hopi 18 ppb Arsenic & Pala Nitrate)
 
-*Save $89.0M capex & $280.2M NPV while cutting TTHM/arsenic 84.4 -> 21.98 ppb eq & ending hauling ($8.64/mo)*
+*Save $114.7M capex & $500.2M societal NPV while cutting hauling 32% -> 1.9%, Hopi As 18 -> 1.80 ppb & Pala NO3 12.5 -> 2.20 ppm ($16.46/mo)*
 
-- **Capital:** $591.0M certified Southwest Tribal pipeline & treatment hub ($4,076/person; 92% federal trust) · **Savings / Impact:** Saves $89.0M capex & $280.2M 20-yr NPV vs. fragmented hauling/well patches; 94% compliance/O&M cure ($8.64/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/tribal_sw_navajo_hopi_pipelines, 9/9 checks) proves forcing >30% unpiped Navajo homes to haul water at 10–70x urban cost while Hopi Polacca (18.0 ppb arsenic / 3 vios), Window Rock (84.4 ppb TTHM / 2 vios), and Pala North (12.5 ppm nitrate / 6.1 ppt PFOA / 2 vios) patch isolated wells locks in $680.0M capex ($1,033M NPV) — while low-storage proxies spike to 57.03 ppb eq and leave only 6 hrs outage storage. Certifying 9.3-min centralized treatment (84.4 -> 21.98 ppb eq), 60-hr solar/generator desert storage, a 42-in regional spine, and 94% household-hookup/O&M cure passes 9/9 checks at $8.64/mo.
+- **Capital:** $565.3M certified coupled Southwest Tribal pipeline, GFO arsenic & IX nitrate hub ($3,899/person; 95% federal trust) · **Savings / Impact:** Saves $114.7M capex & $500.2M 20-yr societal NPV vs. perpetual $130/kgal water-hauling ($16.46/mo blended)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/tribal_sw_navajo_hopi_pipelines, 9/9 checks) proves perpetual water-hauling across 32% unpiped Navajo/Hopi homes ($130/kgal / ~$195/mo) plus fragmented wellhead patches for Hopi Polacca (18.0 ppb arsenic / 3 vios), Window Rock (84.4 ppb TTHM / 2 vios), and Pala North (12.5 ppm nitrate / 6.1 ppt PFOA / 2 vios) locks in $680.0M capex ($1,332M 20-yr societal NPV) — while low-hookup proxies leave 32% hauling and 8.5 ppb arsenic. Certifying 100% piped lateral hookups (32% -> 1.9% unpiped), 9.6-min Hopi ferric-oxide GFO adsorption (18.0 -> 1.80 ppb As), Pala anion-exchange IX (12.5 -> 2.20 ppm NO3) & Window Rock TTHM (24.8 ppb), and a 42-in spine passes 9/9 checks at $16.46/mo blended burden.
 - **Concrete next action:** USBR, Indian Health Service (IHS) Sanitation Facilities Construction, Navajo Tribal Utility Authority (NTUA), Navajo Nation EPA (NNEPA), Hopi Tribe, and Pala Band complete Navajo-Gallup Water Supply Project lateral hookups, Hopi Arsenic Mitigation Project (HAMP), and Pala nitrate/PFAS IX treatment.
 - **Tribal Nations (Indian Country) statutory / board lever:** USBR Navajo-Gallup Water Supply Completion + IHS BIL $3.5B Sanitation Facilities + EPA Tribal Set-Aside (100% Grant).
 - **Cities anchored:** Navajo Nation — Shiprock / Farmington Rural (NTUA), Navajo Nation — Window Rock / Fort Defiance (NTUA), Hopi Tribe — Polacca (AZ), Pala Band of Mission Indians — Pala North (CA)

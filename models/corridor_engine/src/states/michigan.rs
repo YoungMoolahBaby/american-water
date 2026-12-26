@@ -61,7 +61,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         raw_primary_pfas_ppt: 6.7,
         primary_pfas_name: "PFOS/PFOA",
         raw_secondary_val: 6.98,
-        secondary_name: "Lead/PFHxS Eq",
+        secondary_name: "Grand Rapids Tap Lead",
         secondary_unit: "ppb",
         secondary_bar: 1.80,
         secondary_holdout_bar: 2.90,
@@ -93,7 +93,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         cure_label: "MPART Groundwater Plume Containment, 34-CWS Cure & Lake Tie-Ins",
         cure_note: "Extends Lake Michigan wholesale & pooled GAC to adjacent PFAS-impacted townships.",
         holdout_pfas_label: "Unseen +50% Glacial-Drift PFOS Plume Surge (10.1 ppt Raw)",
-        holdout_sec_label: "Unseen +40% Lead/PFHxS Surge (9.8 ppb Eq Raw)",
+        holdout_sec_label: "Unseen +40% Street-Work Lead Disturbance Surge (9.8 ppb Raw)",
     };
 
     Ok(vec![

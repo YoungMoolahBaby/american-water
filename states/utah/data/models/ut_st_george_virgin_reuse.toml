@@ -9,11 +9,11 @@ title = "Southwest Utah Boom Corridor (St. George / Washington County): Virgin B
 subtitle = "Co-optimizing Washington County Regional Reuse, brackish polishing, and strict turf bans avoiding a multi-billion Lake Powell pipeline across 105,240 residents."
 population = 105240
 baseline_capex_m = 440.00
-certified_capex_m = 296.00
-certified_npv_m = 430.53
-savings_label = "Saves $144.0M capex & $254.1M 20-yr NPV vs. siloed wellfields while cutting Virgin Basin Salinity/Arsenic Eq 8.5 -> 1.70 ppb & home use 640 -> 371 L/d ($15.08/mo)"
+certified_capex_m = 300.75
+certified_npv_m = 453.42
+savings_label = "Saves $139.3M capex & $231.2M 20-yr NPV vs. siloed wellfields while cutting Virgin Basin Salinity (TDS) 680.0 -> 89.33 mg/L & home use 640 -> 371 L/d ($15.27/mo)"
 assumptions_note = "Anchored to St. George / Washington County WCD (105k; 1.4 ppb lead, Regional Reuse System & 2022 desert turf limits), 640 L/d state baseline, and 56% USBR WaterSMART/DWRe share."
-key_finding = "Single-River Virgin Basin Vulnerability & $2.5B+ Mega-Pipeline Import Dependence locks in $440.0M capex ($685M 20-yr NPV) — while low-reuse proxies fall to 68% drought coverage and spike to 5.40 ppb Virgin Basin Salinity/Arsenic Eq under surge. CortenForge certifies 9.5 MGD conjunctive reuse/ASR via a 30-in AWWA trunk, 10.7-min polishing (8.5 -> 1.70 ppb), and 100% metering/xeriscape (640 -> 371 L/d) for $296.0M capex ($2813/person) — passing 9/9 checks at $15.08/mo and saving $144.0M capex & $254.1M 20-yr NPV."
+key_finding = "Single-River Virgin Basin Vulnerability & $2.5B+ Mega-Pipeline Import Dependence locks in $440.0M capex ($685M 20-yr NPV) — while low-reuse proxies fall to 68% drought coverage and spike to 761.68 mg/L Virgin Basin Salinity (TDS) under surge. CortenForge certifies 9.4 MGD conjunctive reuse/ASR via a 24-in AWWA trunk, 95% brackish RO salt-rejection blend (680.0 -> 89.33 mg/L), and 100% metering/xeriscape (640 -> 371 L/d) for $300.7M capex ($2858/person) — passing 9/9 checks at $15.27/mo and saving $139.3M capex & $231.2M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_aquifer_mining"
@@ -24,7 +24,7 @@ capex_m = 440.00
 capex_per_person = 4180.9
 npv_m = 684.63
 stressed_npv_m = 833.78
-key_metric_label = "Virgin Basin Salinity/Arsenic Eq / Home Use / Drought Cov / Bill"
+key_metric_label = "Virgin Basin Salinity (TDS) / Home Use / Drought Cov / Bill"
 key_metric_value = "640 L/d Desert Use · Single-River Virgin Basin · 12 UT Vios · $685M NPV"
 passed = false
 checks_passed = 3
@@ -40,8 +40,8 @@ capex_m = 230.41
 capex_per_person = 2189.4
 npv_m = 379.46
 stressed_npv_m = 462.80
-key_metric_label = "Virgin Basin Salinity/Arsenic Eq / Home Use / Drought Cov / Bill"
-key_metric_value = "68% drought cov · 5.40 ppb surge · 640 L/d (fails)"
+key_metric_label = "Virgin Basin Salinity (TDS) / Home Use / Drought Cov / Bill"
+key_metric_value = "68% drought cov · 761.68 mg/L surge · 640 L/d (fails)"
 passed = false
 checks_passed = 4
 checks_total = 9
@@ -49,28 +49,28 @@ summary = "Leaves St. George exposed to prolonged Mojave drought and skips regio
 
 [[scenario]]
 id = "gated_arid_conjunctive"
-label = "Goodhart-Gated Washington County Regional Reuse & Conservation Hub (9.5 MGD Reuse/ASR + 10.7-min Polish + 30-in Trunk)"
+label = "Goodhart-Gated Washington County Regional Reuse & Conservation Hub (9.4 MGD Reuse/ASR + 95% RO Blend + 24-in Trunk)"
 is_certified = true
 population = 105240
-capex_m = 296.00
-capex_per_person = 2812.6
-npv_m = 430.53
-stressed_npv_m = 523.37
-key_metric_label = "Virgin Basin Salinity/Arsenic Eq / Home Use / Drought Cov / Bill"
-key_metric_value = "1.70 ppb · 371 L/d · 132% cov · $15.08/mo"
+capex_m = 300.75
+capex_per_person = 2857.7
+npv_m = 453.42
+stressed_npv_m = 551.74
+key_metric_label = "Virgin Basin Salinity (TDS) / Home Use / Drought Cov / Bill"
+key_metric_value = "89.33 mg/L · 371 L/d · 131% cov · $15.27/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 9.5 MGD reuse/ASR, 10.7-min polishing, 30-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($15.08/mo)."
+summary = "Pairs 9.4 MGD reuse/ASR, 95% RO Blend, 24-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($15.27/mo)."
 
 [[gate_check]]
 id = "arid_contaminant_polish"
-name = "Finished Virgin Basin Salinity/Arsenic Eq (from 8.5 ppb Peak)"
+name = "Finished Virgin Basin Salinity (TDS) (from 680.0 mg/L Peak)"
 is_holdout = false
-actual = 1.70
-threshold = 2.00
+actual = 89.33
+threshold = 190.00
 op = "<="
-unit = "ppb"
+unit = "mg/L"
 passed = true
 note = "RO/GAC polishing controls Virgin River salinity & trace arsenic cleanly under health bars."
 
@@ -78,7 +78,7 @@ note = "RO/GAC polishing controls Virgin River salinity & trace arsenic cleanly 
 id = "arid_supply_balance"
 name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
 is_holdout = false
-actual = 132.00
+actual = 131.40
 threshold = 115.00
 op = ">="
 unit = "%"
@@ -100,7 +100,7 @@ note = "Universal metering & inclining-block outdoor rates cut extreme arid dome
 id = "arid_intertie_vel"
 name = "AWWA Conjunctive Regional Intertie Peak Velocity"
 is_holdout = false
-actual = 3.73
+actual = 5.76
 threshold = 6.00
 op = "<="
 unit = "ft/s"
@@ -111,7 +111,7 @@ note = "Commercial AWWA C151 velocity ceiling across 16 miles of regional spine.
 id = "arid_bill_cap"
 name = "Net Monthly Household Bill Delta (72% USBR WaterSMART Reuse + UT DWRe Conservation Grants)"
 is_holdout = false
-actual = 15.08
+actual = 15.27
 threshold = 17.50
 op = "<="
 unit = "$/mo"
@@ -122,7 +122,7 @@ note = "72% USBR WaterSMART Reuse + UT DWRe Conservation Grants hold household b
 id = "holdout_arid_drought"
 name = "Unseen -28% Virgin River / Mojave Megadrought Coverage"
 is_holdout = true
-actual = 107.53
+actual = 106.94
 threshold = 100.00
 op = ">="
 unit = "%"
@@ -131,20 +131,20 @@ note = "Regional Reuse System, Sand Hollow banking & turf bans sustain >=100% St
 
 [[gate_check]]
 id = "holdout_contam_surge"
-name = "Unseen +45% Virgin Basin Salinity/Arsenic Eq Plume Surge"
+name = "Unseen +45% Virgin Basin Salinity (TDS) Plume Surge"
 is_holdout = true
-actual = 2.47
-threshold = 3.20
+actual = 129.52
+threshold = 300.00
 op = "<="
-unit = "ppb"
+unit = "mg/L"
 passed = true
-note = "Catches thin-bed polishing proxies under +45% Virgin Basin Salinity/Arsenic Eq surge."
+note = "Catches thin-bed polishing proxies under +45% Virgin Basin Salinity (TDS) surge."
 
 [[gate_check]]
 id = "holdout_heatwave_vel"
 name = "Unseen +30% 105F High-Desert Heatwave Peak Velocity"
 is_holdout = true
-actual = 4.85
+actual = 7.49
 threshold = 7.50
 op = "<="
 unit = "ft/s"
@@ -155,7 +155,7 @@ note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks.
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
 is_holdout = true
-actual = 523.37
+actual = 551.74
 threshold = 684.63
 op = "<="
 unit = "$M"

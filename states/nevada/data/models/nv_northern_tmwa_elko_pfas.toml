@@ -11,9 +11,9 @@ population = 465000
 baseline_capex_m = 695.00
 certified_capex_m = 562.15
 certified_npv_m = 878.54
-savings_label = "Saves $132.9M capex & $224.2M 20-yr NPV vs. siloed micro-districts while cutting Elko/Reno PFOS 46.0 -> 1.22 ppt & PFHxS/Arsenic Eq 29.0 -> 2.47 ppt ($11.40/mo)"
+savings_label = "Saves $132.9M capex & $224.2M 20-yr NPV vs. siloed micro-districts while cutting Elko/Reno PFOS 46.0 -> 1.22 ppt & Elko/Reno PFHxS 29.0 -> 2.47 ppt ($11.40/mo)"
 assumptions_note = "Anchored to Reno/Sparks TMWA (442k; 20.0 ppt PFOS / 15.0 ppt PFHxS / 5.5 ppt PFOA, OneWater NV reuse), Elko (23k; 46.0 ppt PFOS / 29.0 ppt PFHxS / 5.9 ppt PFOA), 26 failing NV CWS / 19 SVs, and 52% NDEP/USBR share."
-key_finding = "Elko 46 ppt PFOS / Reno 20 ppt PFOS (488k Pop) & 26 Failing Rural NV Arsenic Systems locks in $695.0M capex ($1103M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt Elko/Reno PFOS and 27.43 ppt PFHxS/Arsenic Eq under unseen plume surges. CortenForge certifies 22.0-min pooled GAC+IX (46.0 -> 1.22 ppt Elko/Reno PFOS), 880 mJ/cm2 UV-AOP (29.0 -> 2.47 ppt), a 48-in AWWA blending loop, and 94% compliance remediation for $562.1M capex ($1209/person) — passing 9/9 checks at $11.40/mo and saving $132.9M capex & $224.2M 20-yr NPV."
+key_finding = "Elko 46 ppt PFOS / Reno 20 ppt PFOS (488k Pop) & 26 Failing Rural NV Arsenic Systems locks in $695.0M capex ($1103M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt Elko/Reno PFOS and 27.43 ppt Elko/Reno PFHxS under unseen plume surges. CortenForge certifies 22.0-min pooled GAC+IX (46.0 -> 1.22 ppt Elko/Reno PFOS), 880 mJ/cm2 UV-AOP (29.0 -> 2.47 ppt), a 48-in AWWA blending loop, and 94% compliance remediation for $562.1M capex ($1209/person) — passing 9/9 checks at $11.40/mo and saving $132.9M capex & $224.2M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_micro_districts"
@@ -24,7 +24,7 @@ capex_m = 695.00
 capex_per_person = 1494.6
 npv_m = 1102.71
 stressed_npv_m = 1343.64
-key_metric_label = "Elko/Reno PFOS / PFHxS/Arsenic Eq / Compliance Cure / Bill"
+key_metric_label = "Elko/Reno PFOS / Elko/Reno PFHxS / Compliance Cure / Bill"
 key_metric_value = "Elko 46 ppt PFOS · Reno 20 ppt PFOS · 26 NV Vios (12.3% CWS) · $1103M NPV"
 passed = false
 checks_passed = 3
@@ -40,7 +40,7 @@ capex_m = 379.04
 capex_per_person = 815.1
 npv_m = 626.81
 stressed_npv_m = 764.56
-key_metric_label = "Elko/Reno PFOS / PFHxS/Arsenic Eq / Compliance Cure / Bill"
+key_metric_label = "Elko/Reno PFOS / Elko/Reno PFHxS / Compliance Cure / Bill"
 key_metric_value = "5.5 ppt surge · 27.43 ppt surge · 0% cure (fails)"
 passed = false
 checks_passed = 2
@@ -56,7 +56,7 @@ capex_m = 562.15
 capex_per_person = 1208.9
 npv_m = 878.54
 stressed_npv_m = 1070.07
-key_metric_label = "Elko/Reno PFOS / PFHxS/Arsenic Eq / Compliance Cure / Bill"
+key_metric_label = "Elko/Reno PFOS / Elko/Reno PFHxS / Compliance Cure / Bill"
 key_metric_value = "1.22 ppt Elko/Reno PFOS · 2.47 ppt · 94% cure · $11.40/mo"
 passed = true
 checks_passed = 9
@@ -76,7 +76,7 @@ note = "Pooled 22-min GAC+IX slashes Elko (46 ppt) & Reno (20 ppt) PFOS >3x belo
 
 [[gate_check]]
 id = "secondary_polishing"
-name = "Finished PFHxS/Arsenic Eq (from 29.0 ppt Peak)"
+name = "Finished Elko/Reno PFHxS (from 29.0 ppt Peak)"
 is_holdout = false
 actual = 2.47
 threshold = 2.90
@@ -131,14 +131,14 @@ note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL un
 
 [[gate_check]]
 id = "holdout_secondary_surge"
-name = "Unseen +40% PFHxS / Natural Arsenic Spike (40.6 ppt Eq Raw)"
+name = "Unseen +40% Elko/Reno PFHxS Plume Spike (40.6 ppt Raw)"
 is_holdout = true
 actual = 3.45
 threshold = 4.50
 op = "<="
 unit = "ppt"
 passed = true
-note = "Catches low-UV/AOP proxies under +40% PFHxS/Arsenic Eq plume spike."
+note = "Catches low-UV/AOP proxies under +40% Elko/Reno PFHxS plume spike."
 
 [[gate_check]]
 id = "holdout_peak_outage_vel"

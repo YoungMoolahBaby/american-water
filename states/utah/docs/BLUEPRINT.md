@@ -8,11 +8,11 @@ Priority #47 national triage action plan: cutting Utah's #3-highest U.S. domesti
 
 ## Coupled Utah CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **843,248 residents**): certified regionalized designs total **$1499.5M** capex vs. **$1960.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **843,248 residents**): certified regionalized designs total **$1504.3M** capex vs. **$1960.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Southwest Utah Boom Corridor (St. George / Washington County): Virgin Basin Reuse vs. Mega-Pipeline | 105,240 | $440.0M | **$296.0M** | $430.5M | **PASS (9/9)** | Saves $144.0M capex & $254.1M 20-yr NPV vs. siloed wellfields while cutting Virgin Basin Salinity/Arsenic Eq 8.5 -> 1.70 ppb & home use 640 -> 371 L/d ($15.08/mo) |
+| Southwest Utah Boom Corridor (St. George / Washington County): Virgin Basin Reuse vs. Mega-Pipeline | 105,240 | $440.0M | **$300.8M** | $453.4M | **PASS (9/9)** | Saves $139.3M capex & $231.2M 20-yr NPV vs. siloed wellfields while cutting Virgin Basin Salinity (TDS) 680.0 -> 89.33 mg/L & home use 640 -> 371 L/d ($15.27/mo) |
 | Wasatch Front Conservancy Grid (Salt Lake City, West Jordan, Granger-Hunter & Provo): 640 L/d & GSL | 738,008 | $1520.0M | **$1203.5M** | $1460.1M | **PASS (9/9)** | Saves $316.5M capex & $657.9M 20-yr NPV vs. siloed wellfields while cutting SLC PFHxS/PFOS 18.2 -> 1.71 ppt & home use 640 -> 371 L/d ($14.67/mo) |
 
 ## Sequenced 10-Year Action Plan
@@ -29,12 +29,12 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Structural seams closed:** #2 highest home water use in the U.S. (640 L/day) & property-tax subsidies starve the Great Salt Lake; Salt Lake City (18.2 ppt PFHxS / 7.1 ppt PFOS) drives 94% of Utah's 409k-resident PFAS exceedance
 - **CortenForge model:** `ut_wasatch_front_gsl_conservation` · [primary source](https://water.utah.gov/)
 
-### 02. Scale 9.5 MGD Virgin Basin Reuse/Banking & Desert Turf Limits in St. George (Years 1–6 · Washington County Regional Reuse & Turf Caps vs. Multi-Billion Lake Powell Pipeline)
+### 02. Scale 9.4 MGD Virgin Basin Reuse/RO Salt Rejection & Desert Turf Limits in St. George (Years 1–6 · Washington County Regional Reuse & Turf Caps vs. Multi-Billion Lake Powell Pipeline)
 
-*Save $144.0M capex & $254.1M NPV while cutting desert use 640 -> 371 L/d ($15.08/mo)*
+*Save $139.3M capex & $231.2M NPV while cutting Virgin Basin TDS 680 -> 89.33 mg/L & use 640 -> 371 L/d ($15.27/mo)*
 
-- **Capital:** $296.0M certified Washington County Regional Reuse & conservation hub ($2,813/person) · **Savings / Impact:** Saves $144.0M capex & $254.1M 20-yr NPV vs. solo import/wellfields; avoids $2.5B+ Lake Powell debt ($15.08/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ut_st_george_virgin_reuse, 9/9 checks) proves relying on single-river Virgin Basin flows and speculative Colorado River mega-pipelines locks in $440.0M+ near-term capex ($685M NPV) — while low-reuse proxies fall to 68% drought coverage. Certifying 9.5 MGD Regional Reuse System / Sand Hollow ASR via a 30-in trunk, 10.7-min RO/GAC polishing (8.5 -> 1.70 ppb eq), and 100% desert turf bans/metering (640 -> 371 L/d) passes 9/9 checks at $15.08/mo.
+- **Capital:** $300.7M certified Washington County Regional Reuse & brackish RO hub ($2,858/person) · **Savings / Impact:** Saves $139.3M capex & $231.2M 20-yr NPV vs. solo import/wellfields; 95% RO TDS rejection ($15.27/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ut_st_george_virgin_reuse, 9/9 checks) proves relying on single-river Virgin Basin flows and speculative Colorado River mega-pipelines locks in $440.0M+ near-term capex ($685M NPV) — while low-reuse proxies fall to 68% drought coverage and spike to 762 mg/L Virgin Basin salinity (TDS). Certifying 9.4 MGD Regional Reuse System / Sand Hollow ASR via a 24-in trunk, 95% brackish RO salt-rejection blending (680.0 -> 89.33 mg/L TDS), and 100% desert turf bans/metering (640 -> 371 L/d) passes 9/9 checks at $15.27/mo.
 - **Concrete next action:** Washington County Water Conservancy District (WCWCD) and St. George accelerate the Regional Reuse System (upgrading wastewater to indirect/direct potable reuse), enforce new-construction desert turf bans, and convert remaining non-functional grass using USBR WaterSMART grants.
 - **Utah statutory / board lever:** WCWCD Regional Reuse System + USBR WaterSMART Reuse Grants + Mandatory New-Build Turf Caps.
 - **Cities anchored:** St. George

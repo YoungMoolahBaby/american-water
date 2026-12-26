@@ -11,9 +11,9 @@ population = 890447
 baseline_capex_m = 690.00
 certified_capex_m = 529.21
 certified_npv_m = 702.05
-savings_label = "Saves $160.8M capex & $341.3M 20-yr NPV vs. standalone plants while cutting Ozarks Karst PFAS/Lead Eq 7.5 -> 1.11 ppt & holding 55-hr backup ($5.14/mo)"
+savings_label = "Saves $160.8M capex & $341.3M 20-yr NPV vs. standalone plants while cutting Ozarks Karst PFOS 7.5 -> 1.11 ppt & holding 55-hr backup ($5.14/mo)"
 assumptions_note = "Anchored to Kansas City (553k; 240 MGD hub), Springfield (211k; 5.1 ppb lead / 4.3 ppt PFOS), Columbia (126k), 24 MO EPA Serious Violators across 1,434 CWS, and 45% MO DNR BIL share."
-key_finding = "Vulnerable Karst Ozarks Wells & 1,434 Fragmented Missouri Community Systems locks in $690.0M capex ($1043M 20-yr NPV) — while low-capex proxies spike to 4.22 ppt Ozarks Karst PFAS/Lead Eq and leave only 6 hrs outage storage. CortenForge certifies 13.2-min regional treatment (7.5 -> 1.11 ppt), 55-hr hardened backup storage, a 48-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $529.2M capex ($594/person) — passing 9/9 checks at $5.14/mo and saving $160.8M capex & $341.3M 20-yr NPV."
+key_finding = "Vulnerable Karst Ozarks Wells & 1,434 Fragmented Missouri Community Systems locks in $690.0M capex ($1043M 20-yr NPV) — while low-capex proxies spike to 4.22 ppt Ozarks Karst PFOS and leave only 6 hrs outage storage. CortenForge certifies 13.2-min regional treatment (7.5 -> 1.11 ppt), 55-hr hardened backup storage, a 48-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $529.2M capex ($594/person) — passing 9/9 checks at $5.14/mo and saving $160.8M capex & $341.3M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_standalone_plants"
@@ -24,7 +24,7 @@ capex_m = 690.00
 capex_per_person = 774.9
 npv_m = 1043.35
 stressed_npv_m = 1269.69
-key_metric_label = "Ozarks Karst PFAS/Lead Eq / Backup Storage / Readiness / Bill"
+key_metric_label = "Ozarks Karst PFOS / Backup Storage / Readiness / Bill"
 key_metric_value = "Springfield 5.1 ppb Lead / 4.3 ppt PFOS · 24 MO SVs · $1043M NPV"
 passed = false
 checks_passed = 3
@@ -40,7 +40,7 @@ capex_m = 314.82
 capex_per_person = 353.6
 npv_m = 453.26
 stressed_npv_m = 550.84
-key_metric_label = "Ozarks Karst PFAS/Lead Eq / Backup Storage / Readiness / Bill"
+key_metric_label = "Ozarks Karst PFOS / Backup Storage / Readiness / Bill"
 key_metric_value = "4.22 ppt shock · 6-hr outage · 0% cure (fails)"
 passed = false
 checks_passed = 2
@@ -56,7 +56,7 @@ capex_m = 529.21
 capex_per_person = 594.3
 npv_m = 702.05
 stressed_npv_m = 851.10
-key_metric_label = "Ozarks Karst PFAS/Lead Eq / Backup Storage / Readiness / Bill"
+key_metric_label = "Ozarks Karst PFOS / Backup Storage / Readiness / Bill"
 key_metric_value = "1.11 ppt · 55-hr backup · 94% cure · $5.14/mo"
 passed = true
 checks_passed = 9
@@ -65,7 +65,7 @@ summary = "Pairs 13.2-min treatment, 55-hr backup storage, 48-in AWWA trunk & op
 
 [[gate_check]]
 id = "regional_contaminant"
-name = "Finished Ozarks Karst PFAS/Lead Eq (from 7.5 ppt Peak)"
+name = "Finished Ozarks Karst PFOS (from 7.5 ppt Peak)"
 is_holdout = false
 actual = 1.11
 threshold = 1.30
@@ -120,14 +120,14 @@ note = "45% MO DNR SRF Forgiveness + BIL EC/LSLR hold household bills strictly u
 
 [[gate_check]]
 id = "holdout_contam_shock"
-name = "Unseen +50% Karst Storm-Runoff PFAS / Contaminant Surge (11.3 ppt Eq)"
+name = "Unseen +50% Karst Storm-Runoff PFOS Surge (11.3 ppt Raw)"
 is_holdout = true
 actual = 1.66
 threshold = 2.10
 op = "<="
 unit = "ppt"
 passed = true
-note = "Catches thin-bed treatment gaming under unseen +50% Ozarks Karst PFAS/Lead Eq shock."
+note = "Catches thin-bed treatment gaming under unseen +50% Ozarks Karst PFOS shock."
 
 [[gate_check]]
 id = "holdout_grid_outage_storage"

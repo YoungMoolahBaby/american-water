@@ -65,7 +65,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         raw_primary_pfas_ppt: 41.4,
         primary_pfas_name: "PFOS/PFOA",
         raw_secondary_val: 16.5,
-        secondary_name: "CV Nitrate/Arsenic Eq",
+        secondary_name: "Central Valley Nitrate",
         secondary_unit: "ppm",
         secondary_bar: 3.20,
         secondary_holdout_bar: 5.00,

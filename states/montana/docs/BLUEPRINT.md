@@ -8,12 +8,12 @@ Priority #32 national triage action plan: retiring Great Falls' 12.0 ppb lead ex
 
 ## Coupled Montana CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **323,200 residents**): certified regionalized designs total **$456.8M** capex vs. **$600.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **323,200 residents**): certified regionalized designs total **$456.3M** capex vs. **$600.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
 | Western Valleys & Hi-Line Hubs (Missoula, Great Falls & Kalispell): 12 ppb Lead & PFAS | 153,200 | $335.0M | **$267.9M** | $376.7M | **PASS (9/9)** | Saves $67.1M capex & $175.8M 20-yr NPV vs. piecemeal urban patches while cutting lead 12.0 -> 2.05 ppb & holding 100%+ drought-outage backup ($13.37/mo) |
-| Yellowstone & Gallatin Growth Hubs (Billings & Bozeman): Spill Backup & 448 L/d Cuts | 170,000 | $265.0M | **$188.9M** | $323.3M | **PASS (9/9)** | Saves $76.1M capex & $145.5M 20-yr NPV vs. siloed wellfields while cutting River Spill/Turbidity Eq 12.0 -> 1.97 ppb & home use 448 -> 260 L/d ($11.39/mo) |
+| Yellowstone & Gallatin Growth Hubs (Billings & Bozeman): Spill Backup & 448 L/d Cuts | 170,000 | $265.0M | **$188.4M** | $322.4M | **PASS (9/9)** | Saves $76.6M capex & $146.5M 20-yr NPV vs. siloed wellfields while cutting Yellowstone Spill Turbidity 12.0 -> 1.95 NTU & home use 448 -> 260 L/d ($11.33/mo) |
 
 ## Sequenced 10-Year Action Plan
 
@@ -29,12 +29,12 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Structural seams closed:** Great Falls rose to 12.0 ppb tap lead (Jun 2026 — over 2027 EPA 10 ppb limit) alongside 4,037 lead/GRR pipes; Kalispell hit 6.6 ppt PFOS / 5.0 ppt PFHxS as localized groundwater & AFFF plumes emerge
 - **CortenForge model:** `mt_western_hiline_lead_pfas` · [primary source](https://deq.mt.gov/water/Programs/dw)
 
-### 02. Build 8.5 MGD Dual-Source ASR, 12.0-Min Spill Polishing & Universal AMI Metering (Years 1–6 · Billings & Bozeman Snowpack Drought, Yellowstone Spill Risk & 448 L/d Cuts)
+### 02. Build 8.5 MGD Dual-Source ASR, 11.7-Min Presed+GAC & Universal AMI Metering (Years 1–6 · Billings & Bozeman Snowpack Drought, Yellowstone Spill Risk & 448 L/d Cuts)
 
-*Save $76.1M capex & $145.5M NPV while cutting home use 448 -> 260 L/d & polishing spill risk ($11.39/mo)*
+*Save $76.6M capex & $146.5M NPV while cutting spill turbidity 12.0 -> 1.95 NTU & use 448 -> 260 L/d ($11.33/mo)*
 
-- **Capital:** $188.9M certified Yellowstone & Gallatin resilience hub ($1,111/person) · **Savings / Impact:** Saves $76.1M capex & $145.5M 20-yr NPV vs. separate reservoirs; 100% metering & spill cure ($11.39/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/mt_yellowstone_gallatin_hub, 9/9 checks) proves Billings and fast-growing Bozeman building isolated storage and solo wildfire/spill intakes lock in $265.0M capex ($469M NPV) — while low-buffer proxies fall short during snowpack droughts and Yellowstone River pipeline/wildfire turbidity events. Certifying 8.5 MGD dual-source/ASR storage via a 24-in trunk, 12.0-min spill/wildfire polishing (12.0 -> 1.97 ppb), and 100% AMI metering/turf conservation (448 -> 260 L/d) passes 9/9 checks at $11.39/mo.
+- **Capital:** $188.4M certified Yellowstone & Gallatin resilience hub ($1,108/person) · **Savings / Impact:** Saves $76.6M capex & $146.5M 20-yr NPV vs. separate reservoirs; 100% metering & presed+GAC ($11.33/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/mt_yellowstone_gallatin_hub, 9/9 checks) proves Billings and fast-growing Bozeman building isolated storage and solo wildfire/spill intakes lock in $265.0M capex ($469M NPV) — while low-buffer proxies fall to 68% drought coverage and spike to 7.42 NTU Yellowstone spill turbidity. Certifying 8.5 MGD dual-source/ASR storage via a 24-in trunk, 11.7-min off-stream presed + GAC (12.0 -> 1.95 NTU), and 100% AMI metering/turf conservation (448 -> 260 L/d) passes 9/9 checks at $11.33/mo.
 - **Concrete next action:** Billings Public Works and Bozeman Water pair MT DNRC Renewable Resource Grants and EPA WIFIA loans to build off-stream Yellowstone backup storage, Gallatin Valley conjunctive ASR, and tiered outdoor conservation budgets.
 - **Montana statutory / board lever:** MT DNRC Renewable Resource & Treasure State Endowment Grants + Bozeman/Billings Tiered AMI Tariffs.
 - **Cities anchored:** Billings, Bozeman

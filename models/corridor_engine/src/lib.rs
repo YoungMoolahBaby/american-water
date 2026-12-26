@@ -15,6 +15,8 @@
 #![forbid(unsafe_code)]
 
 pub mod archetypes;
+pub mod bespoke;
+pub mod coupled;
 pub mod states;
 
 use std::fmt::Write as _;
@@ -216,6 +218,25 @@ mod tests {
                 out.baseline_npv_m - out.certified_npv_m,
                 out.min_npv_savings_m
             );
+            // Zero synthetic "Eq" proxy guard & process-kinetics integrity guard
+            let rendered = render_toml(out);
+            let has_eq_proxy = rendered
+                .split(|c: char| !c.is_ascii_alphanumeric())
+                .any(|tok| tok == "Eq");
+            assert!(
+                !has_eq_proxy,
+                "{}: synthetic 'Eq' proxy label detected in exported TOML",
+                out.model_id
+            );
+            for non_aop in ["Lead", "Arsenic", "Nitrate", "Manganese", "DBP", "TTHM", "HAA5"] {
+                if out.key_metric_label.contains(non_aop) {
+                    assert!(
+                        !rendered.contains("mJ/cm2 UV-AOP"),
+                        "{}: UV-AOP kinetics misapplied to {non_aop}",
+                        out.model_id
+                    );
+                }
+            }
         }
     }
 

@@ -8,12 +8,12 @@ Priority #36 national triage action plan: funding Michigan's nation-leading 2041
 
 ## Coupled Michigan CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,385,893 residents**): certified regionalized designs total **$1875.2M** capex vs. **$2120.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,385,893 residents**): certified regionalized designs total **$1883.5M** capex vs. **$2120.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
 | Southeast Michigan GLWA Grid (Detroit & Flint): Full Lead-Line Elimination & 120-In Backup | 720,000 | $1480.0M | **$1356.0M** | $1598.1M | **PASS (9/9)** | Saves $124.1M capex & $452.7M 20-yr NPV vs. piecemeal urban patches while cutting lead 8.0 -> 1.57 ppb & holding 100%+ drought-outage backup ($13.68/mo) |
-| West & Mid-Michigan Hubs (Grand Rapids, Kalamazoo & Lansing): PFAS, 6.98 ppb Lead & Lake Pipelines | 665,893 | $640.0M | **$519.2M** | $777.6M | **PASS (9/9)** | Saves $120.8M capex & $242.9M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 6.7 -> 1.15 ppt & Lead/PFHxS Eq 7.0 -> 1.53 ppb ($7.18/mo) |
+| West & Mid-Michigan Hubs (Grand Rapids, Kalamazoo & Lansing): PFAS, 6.98 ppb Lead & Lake Pipelines | 665,893 | $640.0M | **$527.6M** | $793.7M | **PASS (9/9)** | Saves $112.4M capex & $226.9M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 6.7 -> 1.15 ppt & Grand Rapids Tap Lead 7.0 -> 1.53 ppb ($7.44/mo) |
 
 ## Sequenced 10-Year Action Plan
 
@@ -31,10 +31,10 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 
 ### 02. Build 10.7-Min Pooled GAC+IX Hubs & Expand Lake Michigan Wholesale Tie-Ins (Years 1–5 · Kalamazoo 6.7 ppt PFOS, Grand Rapids 6.98 ppb Lead & Lake Michigan Wholesale)
 
-*Save $120.8M capex & $242.9M NPV while cutting PFOS 6.7 -> 1.15 ppt & Grand Rapids lead 7.0 -> 1.53 ppb ($7.18/mo)*
+*Save $112.4M capex & $226.9M NPV while cutting PFOS 6.7 -> 1.15 ppt & Grand Rapids lead 7.0 -> 1.53 ppb ($7.44/mo)*
 
-- **Capital:** $519.2M certified West & Mid-Michigan PFAS/lead hub ($780/person) · **Savings / Impact:** Saves $120.8M capex & $242.9M 20-yr NPV vs. siloed township skids; 94% MPART cure ($7.18/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/mi_west_mid_pfas_lake_hub, 9/9 checks) proves forcing Kalamazoo (6.7 ppt PFOS / 4.2 ppt PFHxS), Grand Rapids (6.98 ppb lead), Lansing BWL, and adjacent PFAS townships to build isolated skids locks in $640.0M capex ($1,021M NPV) — while thin-bed proxies spike to 3.7 ppt PFOS and 6.60 ppb lead/PFHxS eq under surge. Certifying 10.7-min pooled GAC+IX (6.7 -> 1.15 ppt), 542 mJ/cm2 polishing (7.0 -> 1.53 ppb), a 54-in blending loop, and 94% MPART plume/CWS cure passes 9/9 checks at $7.18/mo.
+- **Capital:** $527.6M certified West & Mid-Michigan PFAS/lead hub ($792/person) · **Savings / Impact:** Saves $112.4M capex & $226.9M 20-yr NPV vs. siloed township skids; 88% full-LSLR/MPART cure ($7.44/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/mi_west_mid_pfas_lake_hub, 9/9 checks) proves forcing Kalamazoo (6.7 ppt PFOS / 4.2 ppt PFHxS), Grand Rapids (6.98 ppb lead), Lansing BWL, and adjacent PFAS townships to build isolated skids locks in $640.0M capex ($1,021M NPV) — while thin-bed proxies spike to 3.7 ppt PFOS and 9.19 ppb Grand Rapids tap lead under excavation surge. Certifying 10.7-min pooled GAC+IX (6.7 -> 1.15 ppt), 88% full-LSLR + OCCT (7.0 -> 1.53 ppb), a 54-in blending loop, and 94% MPART plume/CWS cure passes 9/9 checks at $7.44/mo.
 - **Concrete next action:** Grand Rapids Water, Kalamazoo Public Services, Lansing BWL, and EGLE/MPART extend Lake Michigan municipal wholesale lines into contaminated glacial-drift townships (Kent/Ottawa/Kalamazoo Counties) and pool GAC reactivation bids.
 - **Michigan statutory / board lever:** EGLE MPART Polluter-Pays PFAS Remediation + BIL Emerging Contaminants Grants + Lake Michigan Wholesale Compacts.
 - **Cities anchored:** Grand Rapids, Kalamazoo, Lansing (BWL)

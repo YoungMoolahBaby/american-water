@@ -9,11 +9,11 @@ title = "Red River Valley Drought Backbone (Fargo, West Fargo & Grand Forks): RR
 subtitle = "Co-optimizing the 165-cfs Missouri-to-Red River Valley Water Supply Project, Grand Forks 8.91 ppb lead cure, and metering cuts from 303 L/d across 212,959 residents."
 population = 212959
 baseline_capex_m = 580.00
-certified_capex_m = 482.95
-certified_npv_m = 639.23
-savings_label = "Saves $97.1M capex & $239.8M 20-yr NPV vs. siloed wellfields while cutting Grand Forks Lead/Turbidity Eq 8.9 -> 1.70 ppb & home use 303 -> 176 L/d ($9.11/mo)"
+certified_capex_m = 504.50
+certified_npv_m = 674.22
+savings_label = "Saves $75.5M capex & $204.8M 20-yr NPV vs. siloed wellfields while cutting Grand Forks Tap Lead 8.9 -> 1.69 ppb & home use 303 -> 176 L/d ($10.32/mo)"
 assumptions_note = "Anchored to Fargo (121k; 1.89 ppb lead), Grand Forks (57k; 8.91 ppb lead > 5 ppb Dutch bar), West Fargo (35k), RRVWSP 165-cfs Missouri backup, $5.8B ($7,256/p) ND backlog, and 68% Resources Trust/BIL share."
-key_finding = "1930s-Style Red River Drought Exposure & Grand Forks 8.91 ppb Lead locks in $580.0M capex ($879M 20-yr NPV) — while low-reuse proxies fall to 67% drought coverage and spike to 5.66 ppb Grand Forks Lead/Turbidity Eq under surge. CortenForge certifies 15.3 MGD conjunctive reuse/ASR via a 36-in AWWA trunk, 11.0-min polishing (8.9 -> 1.70 ppb), and 100% metering/xeriscape (303 -> 176 L/d) for $482.9M capex ($2268/person) — passing 9/9 checks at $9.11/mo and saving $97.1M capex & $239.8M 20-yr NPV."
+key_finding = "1930s-Style Red River Drought Exposure & Grand Forks 8.91 ppb Lead locks in $580.0M capex ($879M 20-yr NPV) — while low-reuse proxies fall to 67% drought coverage and spike to 11.82 ppb Grand Forks Tap Lead under surge. CortenForge certifies 15.3 MGD conjunctive reuse/ASR via a 36-in AWWA trunk, 94% full LSLR + OCCT (8.9 -> 1.69 ppb), and 100% metering/xeriscape (303 -> 176 L/d) for $504.5M capex ($2369/person) — passing 9/9 checks at $10.32/mo and saving $75.5M capex & $204.8M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_aquifer_mining"
@@ -24,7 +24,7 @@ capex_m = 580.00
 capex_per_person = 2723.5
 npv_m = 878.99
 stressed_npv_m = 1069.73
-key_metric_label = "Grand Forks Lead/Turbidity Eq / Home Use / Drought Cov / Bill"
+key_metric_label = "Grand Forks Tap Lead / Home Use / Drought Cov / Bill"
 key_metric_value = "$7,256/p Backlog (#4 U.S.) · Grand Forks 8.91 ppb Lead · 303 L/d · $879M NPV"
 passed = false
 checks_passed = 3
@@ -40,8 +40,8 @@ capex_m = 388.67
 capex_per_person = 1825.1
 npv_m = 529.30
 stressed_npv_m = 642.20
-key_metric_label = "Grand Forks Lead/Turbidity Eq / Home Use / Drought Cov / Bill"
-key_metric_value = "67% drought cov · 5.66 ppb surge · 253 L/d (fails)"
+key_metric_label = "Grand Forks Tap Lead / Home Use / Drought Cov / Bill"
+key_metric_value = "67% drought cov · 11.82 ppb surge · 253 L/d (fails)"
 passed = false
 checks_passed = 4
 checks_total = 9
@@ -49,25 +49,25 @@ summary = "Fails multi-year Red River drought continuity and skips Grand Forks f
 
 [[scenario]]
 id = "gated_arid_conjunctive"
-label = "Goodhart-Gated Red River Valley RRVWSP & Conservation Spine (15.3 MGD Reuse/ASR + 11.0-min Polish + 36-in Trunk)"
+label = "Goodhart-Gated Red River Valley RRVWSP & Conservation Spine (15.3 MGD Reuse/ASR + 94% LSLR+OCCT + 36-in Trunk)"
 is_certified = true
 population = 212959
-capex_m = 482.95
-capex_per_person = 2267.8
-npv_m = 639.23
-stressed_npv_m = 774.89
-key_metric_label = "Grand Forks Lead/Turbidity Eq / Home Use / Drought Cov / Bill"
-key_metric_value = "1.70 ppb · 176 L/d · 132% cov · $9.11/mo"
+capex_m = 504.50
+capex_per_person = 2369.0
+npv_m = 674.22
+stressed_npv_m = 817.55
+key_metric_label = "Grand Forks Tap Lead / Home Use / Drought Cov / Bill"
+key_metric_value = "1.69 ppb · 176 L/d · 132% cov · $10.32/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 15.3 MGD reuse/ASR, 11.0-min polishing, 36-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($9.11/mo)."
+summary = "Pairs 15.3 MGD reuse/ASR, 94% LSLR+OCCT, 36-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($10.32/mo)."
 
 [[gate_check]]
 id = "arid_contaminant_polish"
-name = "Finished Grand Forks Lead/Turbidity Eq (from 8.9 ppb Peak)"
+name = "Finished Grand Forks Tap Lead (from 8.9 ppb Peak)"
 is_holdout = false
-actual = 1.70
+actual = 1.69
 threshold = 2.00
 op = "<="
 unit = "ppb"
@@ -78,7 +78,7 @@ note = "Biota-treated Missouri backup + Grand Forks LSLR/OCCT drives corridor le
 id = "arid_supply_balance"
 name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
 is_holdout = false
-actual = 132.03
+actual = 132.07
 threshold = 115.00
 op = ">="
 unit = "%"
@@ -100,7 +100,7 @@ note = "Universal metering & inclining-block outdoor rates cut extreme arid dome
 id = "arid_intertie_vel"
 name = "AWWA Conjunctive Regional Intertie Peak Velocity"
 is_holdout = false
-actual = 4.17
+actual = 4.18
 threshold = 6.00
 op = "<="
 unit = "ft/s"
@@ -111,7 +111,7 @@ note = "Commercial AWWA C151 velocity ceiling across 28 miles of regional spine.
 id = "arid_bill_cap"
 name = "Net Monthly Household Bill Delta (75% ND Resources Trust Fund (Statutory RRVWSP Share) + BIL LSLR)"
 is_holdout = false
-actual = 9.11
+actual = 10.32
 threshold = 13.50
 op = "<="
 unit = "$/mo"
@@ -122,7 +122,7 @@ note = "75% ND Resources Trust Fund (Statutory RRVWSP Share) + BIL LSLR hold hou
 id = "holdout_arid_drought"
 name = "Unseen -28% 1930s-Style Red River Multi-Year Drought Coverage"
 is_holdout = true
-actual = 108.19
+actual = 108.22
 threshold = 100.00
 op = ">="
 unit = "%"
@@ -131,14 +131,14 @@ note = "RRVWSP Missouri River transfer & universal AMI metering sustain >=100% R
 
 [[gate_check]]
 id = "holdout_contam_surge"
-name = "Unseen +45% Grand Forks Lead/Turbidity Eq Plume Surge"
+name = "Unseen +45% Grand Forks Tap Lead Plume Surge"
 is_holdout = true
-actual = 2.47
+actual = 2.45
 threshold = 3.20
 op = "<="
 unit = "ppb"
 passed = true
-note = "Catches thin-bed polishing proxies under +45% Grand Forks Lead/Turbidity Eq surge."
+note = "Catches thin-bed polishing proxies under +45% Grand Forks Tap Lead surge."
 
 [[gate_check]]
 id = "holdout_heatwave_vel"
@@ -155,7 +155,7 @@ note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks.
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
 is_holdout = true
-actual = 774.89
+actual = 817.55
 threshold = 878.99
 op = "<="
 unit = "$M"

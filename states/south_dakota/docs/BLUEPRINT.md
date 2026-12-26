@@ -8,12 +8,12 @@ Priority #51 national triage action plan: expanding the national-model Lewis & C
 
 ## Coupled South Dakota CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **351,245 residents**): certified regionalized designs total **$684.4M** capex vs. **$840.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **351,245 residents**): certified regionalized designs total **$688.1M** capex vs. **$840.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
 | Lewis & Clark Tri-State Wholesale Spine (Sioux Falls & Brookings): 8 ppb Lead & 81 ppb TTHM | 239,839 | $525.0M | **$447.2M** | $577.9M | **PASS (9/9)** | Saves $77.7M capex & $246.1M 20-yr NPV vs. piecemeal urban patches while cutting lead 8.0 -> 1.54 ppb & holding 100%+ drought-outage backup ($10.00/mo) |
-| Black Hills & Northern SD Hubs (Rapid City, Rapid Valley & Aberdeen): Ellsworth PFAS & Turbidity | 111,406 | $315.0M | **$237.2M** | $483.9M | **PASS (9/9)** | Saves $77.9M capex & $143.7M 20-yr NPV vs. siloed micro-districts while cutting Ellsworth PFOS/PFHxS 5.8 -> 1.15 ppt & Rapid City Lead/Turbidity Eq 6.0 -> 1.36 ppb ($11.30/mo) |
+| Black Hills & Northern SD Hubs (Rapid City, Rapid Valley & Aberdeen): Ellsworth PFAS & Turbidity | 111,406 | $315.0M | **$240.8M** | $495.5M | **PASS (9/9)** | Saves $74.2M capex & $132.1M 20-yr NPV vs. siloed micro-districts while cutting Ellsworth PFOS/PFHxS 5.8 -> 1.15 ppt & Rapid City Tap Lead 6.0 -> 1.36 ppb ($12.38/mo) |
 
 ## Sequenced 10-Year Action Plan
 
@@ -31,10 +31,10 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 
 ### 02. Build 9.8-Min Pooled GAC+IX for Ellsworth Corridor & Cure 14 Failing SD CWS (Years 1–5 · Ellsworth AFB PFAS (Rapid Valley 5.7 ppt PFOS), Rapid City 6.0 ppb Lead & Aberdeen Vio)
 
-*Save $77.9M capex & $143.7M NPV while cutting PFOS 5.8 -> 1.15 ppt & Rapid City lead 6.0 -> 1.36 ppb ($11.30/mo)*
+*Save $74.2M capex & $132.1M NPV while cutting PFOS 5.8 -> 1.15 ppt & Rapid City lead 6.0 -> 1.36 ppb ($12.38/mo)*
 
-- **Capital:** $237.1M certified Black Hills PFAS & Northern/Western SD hub ($2,129/person) · **Savings / Impact:** Saves $77.9M capex & $143.7M 20-yr NPV vs. solo rural skids; 94% 14-violator/Aberdeen cure ($11.30/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/sd_west_river_black_hills, 9/9 checks) proves leaving Rapid Valley (5.7 ppt PFOS / 5.8 ppt PFHxS), Rapid City (6.0 ppb lead / 5.6 ppt PFHxS), Aberdeen (turbidity SDWIS vio), and 14 failing rural SD CWS to fight AFFF plumes and Madison Aquifer drawdown alone locks in $315.0M capex ($628M NPV) — while thin-bed proxies spike to 3.2 ppt PFAS and 5.68 ppb lead/turbidity eq. Certifying 9.8-min pooled GAC+IX (5.8 -> 1.15 ppt), 530 mJ/cm2 polishing/LSLR (6.0 -> 1.36 ppb), a 36-in loop, and 94% rural compliance cure passes 9/9 checks at $11.30/mo.
+- **Capital:** $240.8M certified Black Hills PFAS & Northern/Western SD hub ($2,162/person) · **Savings / Impact:** Saves $74.2M capex & $132.1M 20-yr NPV vs. solo rural skids; 87% full-LSLR/14-violator cure ($12.38/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/sd_west_river_black_hills, 9/9 checks) proves leaving Rapid Valley (5.7 ppt PFOS / 5.8 ppt PFHxS), Rapid City (6.0 ppb lead / 5.6 ppt PFHxS), Aberdeen (turbidity SDWIS vio), and 14 failing rural SD CWS to fight AFFF plumes and Madison Aquifer drawdown alone locks in $315.0M capex ($628M NPV) — while thin-bed proxies spike to 3.2 ppt PFAS and 7.90 ppb Rapid City tap lead under excavation surge. Certifying 9.8-min pooled GAC+IX (5.8 -> 1.15 ppt), 87% full-LSLR + OCCT (6.0 -> 1.36 ppb), a 36-in loop, and 94% rural compliance cure passes 9/9 checks at $12.38/mo.
 - **Concrete next action:** Rapid City, Rapid Valley Sanitary District, Box Elder, and SD DANR enforce DoD/Air Force Ellsworth AFB AFFF cost recovery while advancing the Western Dakota Regional Water System Missouri River pipeline and upgrading Aberdeen's Elm River clarification.
 - **South Dakota statutory / board lever:** DoD Ellsworth AFB AFFF Remediation Recovery + Western Dakota Regional Water System + SD BWNR Grants.
 - **Cities anchored:** Rapid City, Rapid Valley (Ellsworth Corridor), Aberdeen, SD

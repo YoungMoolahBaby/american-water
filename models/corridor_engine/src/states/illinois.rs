@@ -61,7 +61,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         raw_primary_pfas_ppt: 6.6,
         primary_pfas_name: "PFOS/PFHxS",
         raw_secondary_val: 11.0,
-        secondary_name: "Lead/Ag Nitrate Eq",
+        secondary_name: "Peoria/Rockford Lead",
         secondary_unit: "ppb",
         secondary_bar: 2.20,
         secondary_holdout_bar: 3.50,
@@ -93,7 +93,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         cure_label: "73 Failing Downstate CWS / 38 Serious Violators & LSLR Readiness",
         cure_note: "Pairs Peoria/Rockford anchor labs with regional consolidation for 38 serious-violator rural systems.",
         holdout_pfas_label: "Unseen +50% Industrial Aquifer PFAS Plume Surge (9.9 ppt Raw)",
-        holdout_sec_label: "Unseen +40% Spring Ag Nitrate / Lead Spike (15.4 ppb Eq Raw)",
+        holdout_sec_label: "Unseen +40% Excavation Lead Disturbance Spike (15.4 ppb Raw)",
     };
 
     Ok(vec![

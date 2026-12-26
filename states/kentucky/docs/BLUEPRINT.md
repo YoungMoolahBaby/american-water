@@ -8,21 +8,21 @@ Priority #46 national triage action plan: eliminating Ohio River & Bluegrass PFA
 
 ## Coupled Kentucky CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **2,041,922 residents**): certified regionalized designs total **$1489.8M** capex vs. **$1870.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **2,041,922 residents**): certified regionalized designs total **$1507.4M** capex vs. **$1870.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
 | Eastern Kentucky Appalachian Water Districts: 40–60% Water Loss, Flood Hardening & Consolidation | 185,000 | $490.0M | **$411.1M** | $573.8M | **PASS (9/9)** | Saves $78.9M capex & $228.8M 20-yr NPV vs. standalone plants while cutting Appalachian TTHM/Flood Turbidity 88.0 -> 23.69 ppb & holding 60-hr backup ($9.21/mo) |
-| Kentucky Golden Triangle (Louisville, Lexington, Northern KY, Hardin & Georgetown): Ohio River PFAS | 1,856,922 | $1380.0M | **$1078.7M** | $1361.4M | **PASS (9/9)** | Saves $301.3M capex & $643.7M 20-yr NPV vs. siloed micro-districts while cutting Ohio/Bluegrass PFOS/PFOA 12.0 -> 1.16 ppt & Hardin/Georgetown Lead Eq 6.0 -> 1.36 ppb ($5.11/mo) |
+| Kentucky Golden Triangle (Louisville, Lexington, Northern KY, Hardin & Georgetown): Ohio River PFAS | 1,856,922 | $1380.0M | **$1096.3M** | $1387.0M | **PASS (9/9)** | Saves $283.7M capex & $618.2M 20-yr NPV vs. siloed micro-districts while cutting Ohio/Bluegrass PFOS/PFOA 12.0 -> 1.16 ppt & Hardin/Georgetown Lead 6.0 -> 1.36 ppb ($5.26/mo) |
 
 ## Sequenced 10-Year Action Plan
 
 ### 01. Build 14.2-Min Pooled GAC+IX & LSLR Hubs Across the Kentucky Golden Triangle (Years 1–5 · Louisville 7.5 ppt PFOA, Georgetown 12.0 ppt PFOS, Hardin 6.0 ppb Lead & 32 PFAS CWS)
 
-*Save $301.3M capex & $643.7M NPV while cutting PFOS/PFOA 12.0 -> 1.16 ppt & lead 6.0 -> 1.36 ppb ($5.11/mo)*
+*Save $283.7M capex & $618.2M NPV while cutting PFOS/PFOA 12.0 -> 1.16 ppt & lead 6.0 -> 1.36 ppb ($5.26/mo)*
 
-- **Capital:** $1,078.7M certified Golden Triangle PFAS & LSLR backbone ($581/person) · **Savings / Impact:** Saves $301.3M capex & $643.7M 20-yr NPV vs. siloed skids; 93% 32-CWS/LSLR cure ($5.11/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ky_golden_triangle_ohio_pfas, 9/9 checks) proves forcing Ohio River and Bluegrass karst utilities (32 PFAS-exceeding CWS / 1.34M residents) into isolated carbon beds and slow LSLR locks in $1,380.0M capex ($2,005M NPV) — while thin-bed proxies spike to 5.5 ppt PFAS and 5.68 ppb lead eq under surge. Certifying 14.2-min pooled GAC+IX (12.0 -> 1.16 ppt), 529 mJ/cm2 polishing/OCCT (6.0 -> 1.36 ppb), an 84-in blending loop, and 93% statewide compliance cure passes 9/9 checks at $5.11/mo.
+- **Capital:** $1,096.3M certified Golden Triangle PFAS & LSLR backbone ($590/person) · **Savings / Impact:** Saves $283.7M capex & $618.2M 20-yr NPV vs. siloed skids; 87% full-LSLR/32-CWS cure ($5.26/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ky_golden_triangle_ohio_pfas, 9/9 checks) proves forcing Ohio River and Bluegrass karst utilities (32 PFAS-exceeding CWS / 1.34M residents) into isolated carbon beds and slow LSLR locks in $1,380.0M capex ($2,005M NPV) — while thin-bed proxies spike to 5.5 ppt PFAS and 7.90 ppb Hardin/Georgetown lead under surge. Certifying 14.2-min pooled GAC+IX (12.0 -> 1.16 ppt), 87% full-LSLR + OCCT (6.0 -> 1.36 ppb), an 84-in blending loop, and 93% statewide compliance cure passes 9/9 checks at $5.26/mo.
 - **Concrete next action:** Louisville Water (300 MGD), NKWD, Kentucky American Water, Hardin County WD #2, and Georgetown pool GAC reactivation bids under KIA Cleaner Water & BIL Emerging Contaminants grants while crediting 3M/Chemours Ohio River settlements.
 - **Kentucky statutory / board lever:** KY KIA Cleaner Water Program + BIL EC/LSLR Grants + ORSANCO Upstream Ohio River PFAS Pretreatment.
 - **Cities anchored:** Louisville (Louisville Water Co.), Lexington (Kentucky American Water), Northern Kentucky (Covington / Newport — NKWD), Elizabethtown (Hardin County WD #2), Georgetown, KY

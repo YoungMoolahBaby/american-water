@@ -13,7 +13,7 @@ certified_capex_m = 389.40
 certified_npv_m = 671.56
 savings_label = "Saves $120.6M capex & $185.0M 20-yr NPV vs. siloed micro-districts while cutting PFOA/PFNA 25.3 -> 1.15 ppt & Artesian Manganese 78.0 -> 23.79 ppb ($9.80/mo)"
 assumptions_note = "Anchored to Artesian NCC (231k; 23.1 ppt PFOA / 78 ppb Mn / 1 vio), Wilmington (108k; 9.9 ppt PFOA), Veolia DE (100k; 24.4 ppt PFOA / 11.6 ppt PFNA), Newark (40k; 25.3 ppt PFOA), 77.1% DE PFAS, and 48% WIAC/settlement share."
-key_finding = "Separate Creek Intakes & Solo New Castle Airport AFFF Wellhead Plants locks in $510.0M capex ($857M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt PFOA/PFNA and 73.79 ppb Artesian Manganese under unseen plume surges. CortenForge certifies 18.7-min pooled GAC+IX (25.3 -> 1.15 ppt PFOA/PFNA), 424 mJ/cm2 UV-AOP (78.0 -> 23.79 ppb), a 48-in AWWA blending loop, and 94% compliance remediation for $389.4M capex ($812/person) — passing 9/9 checks at $9.80/mo and saving $120.6M capex & $185.0M 20-yr NPV."
+key_finding = "Separate Creek Intakes & Solo New Castle Airport AFFF Wellhead Plants locks in $510.0M capex ($857M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt PFOA/PFNA and 73.79 ppb Artesian Manganese under unseen plume surges. CortenForge certifies 18.7-min pooled GAC+IX (25.3 -> 1.15 ppt PFOA/PFNA), 8.5-min Greensand/Oxidation Biofilter (78.0 -> 23.79 ppb), a 48-in AWWA blending loop, and 94% compliance remediation for $389.4M capex ($812/person) — passing 9/9 checks at $9.80/mo and saving $120.6M capex & $185.0M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_micro_districts"
@@ -49,7 +49,7 @@ summary = "Under-sizes New Castle GAC beds and skips Artesian manganese & SDWIS 
 
 [[scenario]]
 id = "gated_regional_pfas_aop"
-label = "Goodhart-Gated New Castle County Interconnect Grid (18.7-min GAC + 424 mJ AOP + 48-in Loop)"
+label = "Goodhart-Gated New Castle County Interconnect Grid (18.7-min GAC + 8.5-min Mn-Biofilter + 48-in Loop)"
 is_certified = true
 population = 479585
 capex_m = 389.40
@@ -61,7 +61,7 @@ key_metric_value = "1.15 ppt PFOA/PFNA · 23.79 ppb · 94% cure · $9.80/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 18.7-min GAC+IX, 424 mJ UV-AOP, 48-in AWWA blending loop & compliance cure; passes 9/9 checks ($9.80/mo)."
+summary = "Pairs 18.7-min GAC+IX, 8.5-min Mn-Biofilter, 48-in AWWA blending loop & compliance cure; passes 9/9 checks ($9.80/mo)."
 
 [[gate_check]]
 id = "primary_pfas"
@@ -138,7 +138,7 @@ threshold = 45.00
 op = "<="
 unit = "ppb"
 passed = true
-note = "Catches low-UV/AOP proxies under +40% Artesian Manganese plume spike."
+note = "Catches undersized oxidation/greensand biofilter proxies under +40% Artesian Manganese seasonal surge."
 
 [[gate_check]]
 id = "holdout_peak_outage_vel"

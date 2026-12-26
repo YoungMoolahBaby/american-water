@@ -8,12 +8,12 @@ Priority #44 national triage action plan: scaling Valley of the Sun Advanced Wat
 
 ## Coupled Arizona CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **3,328,600 residents**): certified regionalized designs total **$3623.1M** capex vs. **$4530.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **3,328,600 residents**): certified regionalized designs total **$3623.9M** capex vs. **$4530.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Phoenix Metro / Valley of the Sun (Phoenix, Mesa, Gilbert & Tempe): CAP Cuts, AWP Reuse & 55.8 ppt PFOS | 2,578,600 | $3650.0M | **$2888.6M** | $3281.1M | **PASS (9/9)** | Saves $761.4M capex & $1537.6M 20-yr NPV vs. siloed wellfields while cutting Tempe PFOS / Valley Arsenic Eq 55.8 -> 2.72 ppt & home use 553 -> 321 L/d ($11.00/mo) |
-| Tucson Basin AFFF Plume & Rural Arizona (Tucson & 70 Failing CWS): PFAS & Outside-AMA Arsenic | 750,000 | $880.0M | **$734.4M** | $1047.0M | **PASS (9/9)** | Saves $145.6M capex & $295.0M 20-yr NPV vs. siloed micro-districts while cutting Tucson AFFF PFOS/PFOA 32.0 -> 1.16 ppt & Rural AZ Arsenic 14.0 -> 1.70 ppb ($8.54/mo) |
+| Phoenix Metro / Valley of the Sun (Phoenix, Mesa, Gilbert & Tempe): CAP Cuts, AWP Reuse & 55.8 ppt PFOS | 2,578,600 | $3650.0M | **$2888.6M** | $3281.1M | **PASS (9/9)** | Saves $761.4M capex & $1537.6M 20-yr NPV vs. siloed wellfields while cutting Tempe PFOS 55.8 -> 2.72 ppt & home use 553 -> 321 L/d ($11.00/mo) |
+| Tucson Basin AFFF Plume & Rural Arizona (Tucson & 70 Failing CWS): PFAS & Outside-AMA Arsenic | 750,000 | $880.0M | **$735.2M** | $1048.4M | **PASS (9/9)** | Saves $144.8M capex & $293.7M 20-yr NPV vs. siloed micro-districts while cutting Tucson AFFF PFOS/PFOA 32.0 -> 1.16 ppt & Rural AZ Arsenic 14.0 -> 1.70 ppb ($8.56/mo) |
 
 ## Sequenced 10-Year Action Plan
 
@@ -31,10 +31,10 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 
 ### 02. Build 20.1-Min Pooled GAC+IX for Tucson AFFF & Regional Rural Arsenic Hubs (Years 1–5 · Tucson TARP/Northwest AFFF Plume & 70 Failing / 48 Serious-Violator Rural CWS)
 
-*Save $145.6M capex & $295.0M NPV while cutting AFFF PFOS 32.0 -> 1.16 ppt & rural arsenic 14.0 -> 1.70 ppb ($8.54/mo)*
+*Save $144.8M capex & $293.7M NPV while cutting AFFF PFOS 32.0 -> 1.16 ppt & rural arsenic 14.0 -> 1.70 ppb ($8.56/mo)*
 
-- **Capital:** $734.4M certified Tucson TARP/PFAS & rural Arizona arsenic hub ($979/person) · **Savings / Impact:** Saves $145.6M capex & $295.0M 20-yr NPV vs. solo rural skids; 93% 70-vio/48-SV cure ($8.54/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/az_tucson_pfas_rural_arsenic, 9/9 checks) proves leaving Tucson's Airport/ANG AFFF PFAS plume and 70 failing rural Arizona CWS (48 EPA serious violators) to piecemeal skids locks in $880.0M capex ($1,342M NPV) — while thin-bed proxies spike to 5.5 ppt PFOS and 13.24 ppb arsenic under surge. Certifying 20.1-min pooled GAC+IX (32.0 -> 1.16 ppt), 753 mJ/cm2 IX/adsorptive polishing (14.0 -> 1.70 ppb arsenic), a 54-in blending loop, and 93% rural arsenic/outside-AMA cure passes 9/9 checks at $8.54/mo.
+- **Capital:** $735.2M certified Tucson TARP/PFAS & rural Arizona arsenic hub ($980/person) · **Savings / Impact:** Saves $144.8M capex & $293.7M 20-yr NPV vs. solo rural skids; 93% 70-vio/48-SV cure ($8.56/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/az_tucson_pfas_rural_arsenic, 9/9 checks) proves leaving Tucson's Airport/ANG AFFF PFAS plume and 70 failing rural Arizona CWS (48 EPA serious violators) to piecemeal skids locks in $880.0M capex ($1,342M NPV) — while thin-bed proxies spike to 5.5 ppt PFOS and 13.33 ppb rural arsenic under surge. Certifying 20.1-min pooled GAC+IX (32.0 -> 1.16 ppt), 8.6-min ferric-oxide GFO adsorption (14.0 -> 1.70 ppb arsenic), a 54-in blending loop, and 93% rural arsenic/outside-AMA cure passes 9/9 checks at $8.56/mo.
 - **Concrete next action:** Tucson Water, ADEQ, and WIFA enforce DoD/Air Force/ANG cost recovery for Tucson TARP & Northwest AFFF remediation while deploying 100% forgivable BIL Disadvantaged funds to install modular adsorptive-media arsenic plants across all 48 rural serious violators.
 - **Arizona statutory / board lever:** DoD/ANG AFFF Superfund & TARP Cost Recovery + WIFA Rural Arsenic Forgivable Grants + ADEQ 48-SV Enforcement.
 - **Cities anchored:** Tucson

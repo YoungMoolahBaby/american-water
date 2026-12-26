@@ -8,12 +8,12 @@ Priority #34 national triage action plan: retiring America's #1 lead-pipe invent
 
 ## Coupled Illinois CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **3,348,934 residents**): certified regionalized designs total **$4649.2M** capex vs. **$5290.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **3,348,934 residents**): certified regionalized designs total **$4653.3M** capex vs. **$5290.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
 | Chicagoland Lake Michigan Backbone (Chicago, Aurora & Joliet): 632k Lead Lines & Grand Prairie | 3,064,308 | $4850.0M | **$4304.9M** | $4735.5M | **PASS (9/9)** | Saves $545.1M capex & $1364.8M 20-yr NPV vs. piecemeal urban patches while cutting lead 13.0 -> 2.03 ppb & holding 100%+ drought-outage backup ($12.89/mo) |
-| Downstate & Northern Illinois Hubs (Peoria & Rockford): PFAS, 11 ppb Lead & 73 Failing CWS | 284,626 | $440.0M | **$344.2M** | $602.1M | **PASS (9/9)** | Saves $95.8M capex & $150.5M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFHxS 6.6 -> 1.15 ppt & Lead/Ag Nitrate Eq 11.0 -> 1.87 ppb ($12.03/mo) |
+| Downstate & Northern Illinois Hubs (Peoria & Rockford): PFAS, 11 ppb Lead & 73 Failing CWS | 284,626 | $440.0M | **$348.4M** | $611.4M | **PASS (9/9)** | Saves $91.6M capex & $141.2M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFHxS 6.6 -> 1.15 ppt & Peoria/Rockford Lead 11.0 -> 1.87 ppb ($12.38/mo) |
 
 ## Sequenced 10-Year Action Plan
 
@@ -31,10 +31,10 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 
 ### 02. Build 10.6-Min Pooled GAC+IX & Compliance Hubs Across Peoria & Rockford (Years 1–5 · Peoria 11.0 ppb Lead / 6.5 ppt PFOS, Rockford 10.0 ppb Lead / 6.6 ppt PFHxS & 73 Failing CWS)
 
-*Save $95.8M capex & $150.5M NPV while cutting PFOS/PFHxS 6.6 -> 1.15 ppt & Lead/Nitrate 11.0 -> 1.87 ppb ($12.03/mo)*
+*Save $91.6M capex & $141.2M NPV while cutting PFOS/PFHxS 6.6 -> 1.15 ppt & Peoria/Rockford Lead 11.0 -> 1.87 ppb ($12.38/mo)*
 
-- **Capital:** $344.2M certified Downstate & Northern IL PFAS/lead hub ($1,209/person) · **Savings / Impact:** Saves $95.8M capex & $150.5M 20-yr NPV vs. siloed skids; 94% compliance/38-SV cure ($12.03/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/il_downstate_pfas_lead_hub, 9/9 checks) proves forcing Peoria (11.0 ppb lead / 6.5 ppt PFOS), Rockford (10.0 ppb lead / 6.6 ppt PFHxS), and 73 violating rural Illinois CWS to build standalone plants locks in $440.0M capex ($753M NPV) — while thin-bed proxies spike to 3.7 ppt PFAS and 10.41 ppb lead/nitrate eq under surge. Certifying 10.6-min pooled GAC+IX (6.6 -> 1.15 ppt), 633 mJ/cm2 UV-AOP/polishing (11.0 -> 1.87 ppb), a 42-in blending loop, and 94% compliance cure passes 9/9 checks at $12.03/mo.
+- **Capital:** $348.4M certified Downstate & Northern IL PFAS/lead hub ($1,224/person) · **Savings / Impact:** Saves $91.6M capex & $141.2M 20-yr NPV vs. siloed skids; 94% full-LSLR/38-SV cure ($12.38/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/il_downstate_pfas_lead_hub, 9/9 checks) proves forcing Peoria (11.0 ppb lead / 6.5 ppt PFOS), Rockford (10.0 ppb lead / 6.6 ppt PFHxS), and 73 violating rural Illinois CWS to build standalone plants locks in $440.0M capex ($753M NPV) — while thin-bed proxies spike to 3.7 ppt PFAS and 14.48 ppb Peoria/Rockford lead under excavation surge. Certifying 10.6-min pooled GAC+IX (6.6 -> 1.15 ppt), 94% full-LSLR + OCCT (11.0 -> 1.87 ppb), a 42-in blending loop, and 94% compliance cure passes 9/9 checks at $12.38/mo.
 - **Concrete next action:** Rockford Water, Illinois American Water (Peoria, under ICC settlement-credit oversight), and IEPA pool GAC+IX media bids and BIL LSLR/EC grants while extending anchor-lab support to 38 serious-violator downstate utilities.
 - **Illinois statutory / board lever:** IEPA/IPCB Binding Illinois PFAS MCLs + ICC Investor-Owned LSLR & Settlement Credits + BIL EC/LSLR PF.
 - **Cities anchored:** Peoria (Illinois American Water), Rockford

@@ -8,21 +8,21 @@ Priority #43 national triage action plan: hardening Southern Nevada's global-ben
 
 ## Coupled Nevada CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **2,717,326 residents**): certified regionalized designs total **$2529.9M** capex vs. **$3345.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **2,717,326 residents**): certified regionalized designs total **$2591.9M** capex vs. **$3345.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Northern Nevada & Great Basin Hubs (Reno TMWA & Elko): 46 ppt PFOS, Reuse & 26 Rural Violators | 465,000 | $695.0M | **$562.1M** | $878.5M | **PASS (9/9)** | Saves $132.9M capex & $224.2M 20-yr NPV vs. siloed micro-districts while cutting Elko/Reno PFOS 46.0 -> 1.22 ppt & PFHxS/Arsenic Eq 29.0 -> 2.47 ppt ($11.40/mo) |
-| Southern Nevada SNWA Grid (Las Vegas, Henderson & North Las Vegas): Horizon Lateral & Reuse | 2,252,326 | $2650.0M | **$1967.8M** | $2274.0M | **PASS (9/9)** | Saves $682.2M capex & $1300.1M 20-yr NPV vs. siloed wellfields while cutting Lake Mead Salinity/DBP Eq 7.5 -> 1.53 ppb & home use 463 -> 269 L/d ($8.92/mo) |
+| Northern Nevada & Great Basin Hubs (Reno TMWA & Elko): 46 ppt PFOS, Reuse & 26 Rural Violators | 465,000 | $695.0M | **$562.1M** | $878.5M | **PASS (9/9)** | Saves $132.9M capex & $224.2M 20-yr NPV vs. siloed micro-districts while cutting Elko/Reno PFOS 46.0 -> 1.22 ppt & Elko/Reno PFHxS 29.0 -> 2.47 ppt ($11.40/mo) |
+| Southern Nevada SNWA Grid (Las Vegas, Henderson & North Las Vegas): Horizon Lateral & Reuse | 2,252,326 | $2650.0M | **$2029.8M** | $2347.9M | **PASS (9/9)** | Saves $620.2M capex & $1226.2M 20-yr NPV vs. siloed wellfields while cutting Lake Mead Salinity (TDS) 620.0 -> 145.15 mg/L & home use 463 -> 269 L/d ($9.19/mo) |
 
 ## Sequenced 10-Year Action Plan
 
 ### 01. Build 61.8 MGD Conjunctive Reuse/Banking, 72-In Horizon Lateral & Turf/Cooling Bans (Years 1–6 · SNWA Horizon Lateral Redundancy, Lake Mead Cuts & 463 -> 269 L/d Conservation)
 
-*Save $682.2M capex & $1,300.1M NPV while cutting home use 463 -> 269 L/d across 2.25M residents ($8.92/mo)*
+*Save $620.2M capex & $1,226.2M NPV while cutting Lake Mead TDS 620 -> 145.15 mg/L & use 463 -> 269 L/d ($9.19/mo)*
 
-- **Capital:** $1,967.8M certified SNWA Horizon Lateral & reuse spine ($874/person) · **Savings / Impact:** Saves $682.2M capex & $1,300.1M 20-yr NPV vs. solo supply expansion; 100% xeriscape/drought backup ($8.92/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/nv_southern_snwa_reuse, 9/9 checks) proves relying on a single South Valley feeder lateral and unreduced desert outdoor watering during shrinking Lake Mead Colorado River allocations locks in $2,650.0M capex ($3,574M NPV) — while low-reuse proxies fall to 66% coverage in -28% megadroughts. Certifying 61.8 MGD conjunctive reuse/ASR via a 72-in AWWA Horizon Lateral spine, 10.6-min ozone/GAC polishing (7.5 -> 1.53 ppb eq), and 100% AB 356 turf/evaporative-cooling conservation (463 -> 269 L/d) passes 9/9 checks at $8.92/mo.
+- **Capital:** $2,029.8M certified SNWA Horizon Lateral, RO salinity & reuse spine ($901/person) · **Savings / Impact:** Saves $620.2M capex & $1,226.2M 20-yr NPV vs. solo supply expansion; 84% RO TDS rejection & xeriscape ($9.19/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/nv_southern_snwa_reuse, 9/9 checks) proves relying on a single South Valley feeder lateral and unreduced desert outdoor watering during shrinking Lake Mead Colorado River allocations locks in $2,650.0M capex ($3,574M NPV) — while low-reuse proxies fall to 66% coverage in -28% megadroughts and spike to 694 mg/L TDS. Certifying 61.8 MGD conjunctive reuse/ASR via a 72-in AWWA Horizon Lateral spine, 84% brackish RO salt-rejection blending (620.0 -> 145.15 mg/L Lake Mead TDS), and 100% AB 356 turf/evaporative-cooling conservation (463 -> 269 L/d) passes 9/9 checks at $9.19/mo.
 - **Concrete next action:** SNWA, LVVWD, Henderson, and North Las Vegas pair USBR Colorado River Conservation funding with regional connection fees to complete the Horizon Lateral, enforce the 2027 AB 356 non-functional turf ban, and restrict evaporative-cooling consumptive waste.
 - **Nevada statutory / board lever:** Nevada AB 356 Non-Functional Turf Ban + SNWA Horizon Lateral + USBR Colorado River Conservation Grants.
 - **Cities anchored:** Las Vegas (LVVWD), North Las Vegas, Henderson

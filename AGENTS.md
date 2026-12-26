@@ -34,12 +34,22 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
   Blueprint Rollup, National L3.5 Regionalization Backbone, Tribal Nations
   spotlight, & 277-utility tap explorer, plus `site/<id>/index.html` for every
   jurisdiction sharing root `style.css`/`app.js`/`explorer.wasm`).
-- `models/corridor_engine`: shared zero-leakage CortenForge (`0.10.0`) L4
-  corridor engine with 4 first-principles engineering archetypes (`PfasAopHub`,
-  `MetroRedundancyLslr`, `AridReuseBrackish`, `RuralConsolidationCompliance`)
-  used for all L4 jurisdictions from Priority #16–#52 plus Indian Country /
-  Tribal Nations (37 jurisdictions — 72 corridors; avoiding per-corridor Cargo crate sprawl
-  while keeping the original 35 Minnesota + Priority #1–#15 crates untouched and verified).
+- `models/corridor_engine`: consolidated zero-leakage CortenForge (`0.10.0`)
+  L4 engine housing **all 52 non-Minnesota jurisdictions (102 corridors)** inside
+  an **8-crate Cargo workspace** (root + 5 flagship Minnesota crates +
+  `models/corridor_engine` + `models/explorer_wasm`):
+  - `src/bespoke/` (30 verbatim bespoke Priority #1–#15 physics engines: WV..CO)
+  - `src/coupled.rs` (4 dedicated coupled first-principles engines: Puerto Rico
+    65% NRW → flow/TTHM/72-hr LUMA hurricane grid, Oahu Ghyben-Herzberg
+    basal-lens saltwater upconing + `$0.30/kWh` desal, Neighbor Islands
+    Lahaina-scale wildfire fire-flow PSI + Act 125 cesspools, and Tribal SW
+    `$130/kgal` water-hauling economics + Hopi GFO arsenic + Pala IX nitrate)
+  - `src/archetypes.rs` (68 corridors across 4 domain-dispatched archetypes with
+    real contaminant-specific kinetics — UV-AOP strictly for 1,4-Dioxane/PFHxS,
+    Anion-Exchange IX for Nitrate, Ferric-Oxide GFO for Arsenic, Block
+    LSLR+OCCT for Lead, Greensand/Oxidation Biofilter for Manganese, Enhanced
+    Coagulation for DBP/TTHM/HAA5, and Brackish RO Salt Rejection for TDS —
+    guarded by automated zero-`"Eq"` and zero-misapplied-UV-AOP regression tests).
 - `data/scorecard.toml`: `[[benchmark]]` global peer registry plus one
   `[[metric]]` per measure, with `[metric.benchmarks.<id>]` tables. Each
   reading has value, low, high, year, conf, source. A reading with no value

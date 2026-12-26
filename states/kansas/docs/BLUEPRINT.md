@@ -8,12 +8,12 @@ Priority #38 national triage action plan: retiring 97,421 Kansas lead/GRR servic
 
 ## Coupled Kansas CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,200,406 residents**): certified regionalized designs total **$1525.3M** capex vs. **$1740.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,200,406 residents**): certified regionalized designs total **$1547.6M** capex vs. **$1740.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
 | Northeast Kansas Corridor (WaterOne, KC KS, Topeka & Fort Riley): 97k Lead Lines & 21.1 ppt PFOA | 804,707 | $1120.0M | **$1052.5M** | $1282.4M | **PASS (9/9)** | Saves $67.5M capex & $326.8M 20-yr NPV vs. piecemeal urban patches while cutting lead 7.5 -> 1.44 ppb & holding 100%+ drought-outage backup ($10.88/mo) |
-| South-Central Kansas Hub (Wichita Northwest Plant & Equus Beds ASR): Drought & Nitrate Cure | 395,699 | $620.0M | **$472.8M** | $645.8M | **PASS (9/9)** | Saves $147.2M capex & $314.0M 20-yr NPV vs. siloed wellfields while cutting Equus Nitrate/Brine Eq 9.5 -> 1.70 ppm & home use 239 -> 139 L/d ($10.36/mo) |
+| South-Central Kansas Hub (Wichita Northwest Plant & Equus Beds ASR): Drought & Nitrate Cure | 395,699 | $620.0M | **$495.2M** | $680.1M | **PASS (9/9)** | Saves $124.8M capex & $279.7M 20-yr NPV vs. siloed wellfields while cutting Equus Beds Brine/Salinity (TDS) 950.0 -> 186.25 mg/L & home use 239 -> 139 L/d ($11.25/mo) |
 
 ## Sequenced 10-Year Action Plan
 
@@ -29,12 +29,12 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 - **Structural seams closed:** 97,421 lead/GRR pipes (32.7 per 1,000) push KC-metro utilities (KCK 7.5 ppb; WaterOne 6.48 ppb) over Dutch 5 ppb cap; Fort Riley (21.1 ppt PFOA / 20.1 ppt PFHxS / 8.8 ppt PFOS) highlights military AFFF groundwater plumes
 - **CortenForge model:** `ks_ne_waterone_lslr_pfas` · [primary source](https://www.kdhe.ks.gov/458/Public-Water-Supply)
 
-### 02. Scale 19.8 MGD Equus Beds ASR, 11.5-Min Brine/Nitrate Polishing & AMI Cuts (Years 1–6 · Wichita 120-MGD Renewal, Equus Beds ASR Drought Bank & Burrton Brine Barrier)
+### 02. Scale 19.8 MGD Equus Beds ASR, 88% Brackish RO Salt Rejection & AMI Cuts (Years 1–6 · Wichita 120-MGD Renewal, Equus Beds ASR Drought Bank & Burrton Brine Barrier)
 
-*Save $147.2M capex & $314.0M NPV while cutting nitrate/brine 9.5 -> 1.70 ppm & use 239 -> 139 L/d ($10.36/mo)*
+*Save $124.8M capex & $279.7M NPV while cutting Equus Beds TDS 950 -> 186.25 mg/L & use 239 -> 139 L/d ($11.25/mo)*
 
-- **Capital:** $472.8M certified Wichita & Equus Beds ASR regional hub ($1,195/person) · **Savings / Impact:** Saves $147.2M capex & $314.0M 20-yr NPV vs. solo wellfields; 100% AMI/xeriscape & drought backup ($10.36/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ks_wichita_equus_asr_hub, 9/9 checks) proves relying on aging 1940s single-plant assets and unbanked Cheney Reservoir drought risk locks in $620.0M capex ($960M NPV) — while low-ASR proxies fall to 66% coverage in -28% Great Plains droughts and spike to 6.04 ppm brine/nitrate. Certifying 19.8 MGD Equus Beds ASR banking via a 36-in trunk, 11.5-min IX/RO polishing (9.5 -> 1.70 ppm), and 100% AMI metering/conservation (239 -> 139 L/d) passes 9/9 checks at $10.36/mo.
+- **Capital:** $495.2M certified Wichita & Equus Beds ASR regional hub ($1,251/person) · **Savings / Impact:** Saves $124.8M capex & $279.7M 20-yr NPV vs. solo wellfields; 88% RO brine rejection & AMI ($11.25/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ks_wichita_equus_asr_hub, 9/9 checks) proves relying on aging 1940s single-plant assets and unbanked Cheney Reservoir drought risk locks in $620.0M capex ($960M NPV) — while low-ASR proxies fall to 66% coverage in -28% Great Plains droughts and spike to 1,064 mg/L Equus Beds brine/salinity (TDS). Certifying 19.8 MGD Equus Beds ASR banking via a 36-in trunk, 88% brackish RO salt-rejection blending (950.0 -> 186.25 mg/L TDS), and 100% AMI metering/conservation (239 -> 139 L/d) passes 9/9 checks at $11.25/mo.
 - **Concrete next action:** Wichita Public Works, Kansas Water Office (KWO), and Equus Beds GMD #2 pair EPA WIFIA loans and Kansas State Water Plan funding to expand ASR hydraulic-barrier recharge (holding back legacy Burrton oilfield brine) and extend regional Sedgwick/Harvey wholesale ties.
 - **Kansas statutory / board lever:** Kansas State Water Plan Fund (HB 2302) + Equus Beds ASR Permit Expansion + EPA WIFIA Financing.
 - **Cities anchored:** Wichita

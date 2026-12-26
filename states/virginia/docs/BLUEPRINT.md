@@ -8,21 +8,21 @@ Priority #19 national triage action plan: eliminating single-plant failure risk 
 
 ## Coupled Virginia CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **2,179,488 residents**): certified regionalized designs total **$1662.3M** capex vs. **$2100.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **2,179,488 residents**): certified regionalized designs total **$1663.3M** capex vs. **$2100.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Northern Virginia Potomac/Occoquan Backbone (Fairfax Water): Ozone/GAC PFAS & Storage | 1,121,613 | $1240.0M | **$945.6M** | $1202.0M | **PASS (9/9)** | Saves $294.4M capex & $568.0M 20-yr NPV vs. siloed micro-districts while cutting PFOA/PFOS 7.4 -> 1.16 ppt & DBP Precursors (TTHM) 72.0 -> 28.87 ppb ($9.51/mo) |
+| Northern Virginia Potomac/Occoquan Backbone (Fairfax Water): Ozone/GAC PFAS & Storage | 1,121,613 | $1240.0M | **$946.7M** | $1203.5M | **PASS (9/9)** | Saves $293.3M capex & $566.5M 20-yr NPV vs. siloed micro-districts while cutting PFOA/PFOS 7.4 -> 1.16 ppt & DBP Precursors (TTHM) 72.0 -> 28.90 ppb ($9.53/mo) |
 | Central VA, Hampton Roads & Roanoke (Richmond, Norfolk, Newport News & WVWA): Outage & PFAS | 1,057,875 | $860.0M | **$716.7M** | $895.2M | **PASS (9/9)** | Saves $143.3M capex & $386.1M 20-yr NPV vs. standalone plants while cutting Roanoke/Hampton PFOA/PFOS 8.9 -> 1.11 ppt & holding 60-hr backup ($6.50/mo) |
 
 ## Sequenced 10-Year Action Plan
 
 ### 01. Deploy 11.2-Min Ozone/GAC Across Corbalis & Griffith Plus 72-In Dual-Basin Loops (Years 1–5 · Fairfax Water 7.4 ppt PFOA / 5.7 ppt PFOS, Data Centers & Dual-Basin Storage)
 
-*Save $294.4M capex & $568.0M NPV while cutting PFOA 7.4 -> 1.16 ppt & TTHM 72 -> 28.9 ppb ($9.51/mo)*
+*Save $293.3M capex & $566.5M NPV while cutting PFOA 7.4 -> 1.16 ppt & TTHM 72 -> 28.9 ppb ($9.53/mo)*
 
-- **Capital:** $945.6M certified NoVA dual-basin ozone/GAC hub ($843/person) · **Savings / Impact:** Saves $294.4M capex & $568.0M 20-yr NPV vs. fragmented NoVA plants; survives Potomac low-flow ($9.51/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/va_nova_fairfax_potomac_pfas, 9/9 checks) proves splitting Northern Virginia growth across single-basin plants facing Loudoun data-center demand and 7.4 ppt PFOA locks in $1,240.0M capex ($1,770M NPV) — while thin-bed proxies spike to 4.1 ppt PFAS and 68.1 ppb TTHM in Potomac low-flow droughts. Certifying 11.2-min pooled ozone+GAC (7.4 -> 1.16 ppt PFOA; 72 -> 28.9 ppb TTHM), a 72-in AWWA dual-basin loop, and 93% upstream PFAS/quarry-storage readiness passes 9/9 checks at $9.51/mo.
+- **Capital:** $946.7M certified NoVA dual-basin ozone/GAC hub ($844/person) · **Savings / Impact:** Saves $293.3M capex & $566.5M 20-yr NPV vs. fragmented NoVA plants; survives Potomac low-flow ($9.53/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/va_nova_fairfax_potomac_pfas, 9/9 checks) proves splitting Northern Virginia growth across single-basin plants facing Loudoun data-center demand and 7.4 ppt PFOA locks in $1,240.0M capex ($1,770M NPV) — while thin-bed proxies spike to 4.1 ppt PFAS and 68.9 ppb TTHM in Potomac low-flow droughts. Certifying 11.2-min pooled GAC+IX (7.4 -> 1.16 ppt PFOA), 31 mg/L enhanced coagulation/GAC (72 -> 28.9 ppb TTHM), a 72-in AWWA dual-basin loop, and 93% upstream PFAS/quarry-storage readiness passes 9/9 checks at $9.53/mo.
 - **Concrete next action:** Fairfax Water, VDH, VDEQ, and VRA align EPA WIFIA loans, BIL Emerging Contaminants grants, and Virginia's statutory VDH-to-VDEQ upstream PFAS source-tracing law across Corbalis (225 MGD) and Griffith (120 MGD).
 - **Virginia statutory / board lever:** EPA WIFIA + VDH BIL EC Grants + Virginia Statutory VDH-to-VDEQ Upstream PFAS Tracing + Fairfax Water 10-Yr CIP.
 - **Cities anchored:** Fairfax County / Northern VA (Fairfax Water)

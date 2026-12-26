@@ -8,11 +8,11 @@ Priority #18 national triage action plan: scaling Central Iowa Water Works' 12-m
 
 ## Coupled Iowa CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **691,434 residents**): certified regionalized designs total **$852.9M** capex vs. **$1065.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **691,434 residents**): certified regionalized designs total **$852.7M** capex vs. **$1065.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Iowa Alluvial Corridors (Cedar Rapids, Davenport, Sioux City & Waterloo): PFAS & LSLR | 445,379 | $650.0M | **$526.2M** | $821.3M | **PASS (9/9)** | Saves $123.8M capex & $188.8M 20-yr NPV vs. siloed micro-districts while cutting PFHxS/PFOA 35.0 -> 1.15 ppt & Alluvial Nitrate 12.0 -> 2.55 ppm ($12.07/mo) |
+| Iowa Alluvial Corridors (Cedar Rapids, Davenport, Sioux City & Waterloo): PFAS & LSLR | 445,379 | $650.0M | **$526.0M** | $820.9M | **PASS (9/9)** | Saves $124.0M capex & $189.3M 20-yr NPV vs. siloed micro-districts while cutting PFHxS/PFOA 35.0 -> 1.15 ppt & Alluvial Nitrate 12.0 -> 2.55 ppm ($12.06/mo) |
 | Central Iowa Water Works (Des Moines Metro): 12-Member Nitrate, UF/RO & LSLR Hub | 246,055 | $415.0M | **$326.7M** | $496.2M | **PASS (9/9)** | Saves $88.3M capex & $183.8M 20-yr NPV vs. standalone plants while cutting Raccoon River Nitrate 18.0 -> 2.64 ppm & holding 55-hr backup ($9.87/mo) |
 
 ## Sequenced 10-Year Action Plan
@@ -31,10 +31,10 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 
 ### 02. Deploy 20.7-Min Pooled GAC+IX, Alluvial Polishing, Rural-Water Ties & 95k-Line LSLR (Years 1–6 · Sioux City 35 ppt PFHxS, Waterloo 13 ppt, Davenport 4.1 ppt & 95k Lead Lines)
 
-*Save $123.8M capex & $188.8M NPV while cutting PFHxS/PFOA 35 -> 1.15 ppt & nitrate 12 -> 2.55 ppm ($12.07/mo)*
+*Save $124.0M capex & $189.3M NPV while cutting PFHxS/PFOA 35 -> 1.15 ppt & nitrate 12 -> 2.55 ppm ($12.06/mo)*
 
-- **Capital:** $526.2M certified Iowa alluvial & rural-water hubs ($1,182/person) · **Savings / Impact:** Saves $123.8M capex & $188.8M 20-yr NPV vs. standalone town skids; links rural associations ($12.07/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ia_alluvial_pfas_and_lslr, 9/9 checks) proves leaving small alluvial river towns and cities to finance solo PFAS/nitrate skids and piecemeal LSLR locks in $650.0M capex ($1,010M NPV) — while thin-bed proxies spike to 5.5 ppt PFAS and 11.35 ppm alluvial nitrate. Certifying 20.7-min pooled GAC+IX (35.0 -> 1.15 ppt), alluvial polishing (12.0 -> 2.55 ppm), a 42-in AWWA blending loop, and 94% rural-water/LSLR execution passes 9/9 checks at $12.07/mo.
+- **Capital:** $526.0M certified Iowa alluvial & rural-water hubs ($1,181/person) · **Savings / Impact:** Saves $124.0M capex & $189.3M 20-yr NPV vs. standalone town skids; links rural associations ($12.06/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ia_alluvial_pfas_and_lslr, 9/9 checks) proves leaving small alluvial river towns and cities to finance solo PFAS/nitrate skids and piecemeal LSLR locks in $650.0M capex ($1,010M NPV) — while thin-bed proxies spike to 5.5 ppt PFAS and 11.32 ppm alluvial nitrate. Certifying 20.7-min pooled GAC+IX (35.0 -> 1.15 ppt), 7.2-min anion-exchange IX (12.0 -> 2.55 ppm nitrate), a 42-in AWWA blending loop, and 94% rural-water/LSLR execution passes 9/9 checks at $12.06/mo.
 - **Concrete next action:** Iowa DNR, IFA, IUC, and municipal/rural water boards pool BIL Emerging Contaminants grants ($14.39M FY26), 3M/DuPont PFAS settlements, and rural-water tie-ins (Xenia/Iowa Lakes/SIRWA) across Sioux City, Waterloo, Davenport, and Cedar Rapids.
 - **Iowa statutory / board lever:** Iowa IFA BIL EC & LSLR Principal Forgiveness + PFAS Settlement Pooling + IUC Iowa-American Full-LSLR Recovery.
 - **Cities anchored:** Sioux City, Waterloo, Davenport / Quad Cities (Iowa-American), Cedar Rapids

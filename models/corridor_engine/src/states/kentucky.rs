@@ -21,7 +21,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         raw_primary_pfas_ppt: 12.0,
         primary_pfas_name: "Ohio/Bluegrass PFOS/PFOA",
         raw_secondary_val: 6.0,
-        secondary_name: "Hardin/Georgetown Lead Eq",
+        secondary_name: "Hardin/Georgetown Lead",
         secondary_unit: "ppb",
         secondary_bar: 1.60,
         secondary_holdout_bar: 2.60,
@@ -53,7 +53,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         cure_label: "32-Utility Statewide PFAS Pooling & 36,093-Line Full-LSLR Readiness",
         cure_note: "Scales Louisville/NKWD/Lexington technical muscle across Bluegrass karst & Ohio River systems.",
         holdout_pfas_label: "Unseen +50% Low-Flow Ohio River / Karst PFAS Surge (18.0 ppt Raw)",
-        holdout_sec_label: "Unseen +40% Lead / Karst Turbidity Spike (8.4 ppb Eq Raw)",
+        holdout_sec_label: "Unseen +40% Street-Work Lead Disturbance Spike (8.4 ppb Raw)",
     };
 
     let eastern_ky = RuralConsolidationSpec {

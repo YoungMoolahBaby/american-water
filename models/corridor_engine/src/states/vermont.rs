@@ -21,7 +21,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         raw_primary_pfas_ppt: 18.0,
         primary_pfas_name: "Bennington PFOA Plume",
         raw_secondary_val: 6.5,
-        secondary_name: "Bedrock Arsenic/Co-PFAS Eq",
+        secondary_name: "Bedrock Arsenic",
         secondary_unit: "ppb",
         secondary_bar: 1.60,
         secondary_holdout_bar: 2.60,
@@ -53,7 +53,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         cure_label: "37.8% Private-Well Testing/Extension & 1,587-Line GRR/LSLR Readiness",
         cure_note: "Replaces perpetual POET filters with permanent municipal connections and zero-fee GRR removal.",
         holdout_pfas_label: "Unseen +50% Industrial PFOA Plume Surge (27.0 ppt Raw)",
-        holdout_sec_label: "Unseen +40% Fractured-Bedrock Arsenic Spike (9.1 ppb Eq Raw)",
+        holdout_sec_label: "Unseen +40% Fractured-Bedrock Arsenic Spike (9.1 ppb Raw)",
     };
 
     let champlain_rural = RuralConsolidationSpec {

@@ -61,7 +61,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         raw_primary_pfas_ppt: 5.8,
         primary_pfas_name: "Ellsworth PFOS/PFHxS",
         raw_secondary_val: 6.0,
-        secondary_name: "Rapid City Lead/Turbidity Eq",
+        secondary_name: "Rapid City Tap Lead",
         secondary_unit: "ppb",
         secondary_bar: 1.60,
         secondary_holdout_bar: 2.60,
@@ -93,7 +93,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         cure_label: "14 Failing SD CWS / 4 Serious Violators & Western Dakota Missouri Pipeline Readiness",
         cure_note: "Pairs DoD-funded Ellsworth remediation with Western Dakota Regional Water System Missouri supply.",
         holdout_pfas_label: "Unseen +50% Ellsworth AFB Aquifer PFAS Plume Surge (8.7 ppt Raw)",
-        holdout_sec_label: "Unseen +40% Lead / Spring Runoff Turbidity Spike (8.4 ppb Eq Raw)",
+        holdout_sec_label: "Unseen +40% Street-Work Lead Disturbance Spike (8.4 ppb Raw)",
     };
 
     Ok(vec![

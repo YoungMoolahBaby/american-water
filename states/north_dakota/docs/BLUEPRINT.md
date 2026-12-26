@@ -8,12 +8,12 @@ Priority #48 national triage action plan: accelerating Minot's 13.5 ppb lead (>2
 
 ## Coupled North Dakota CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **334,119 residents**): certified regionalized designs total **$789.4M** capex vs. **$970.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **334,119 residents**): certified regionalized designs total **$811.0M** capex vs. **$970.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
 | Central & Western North Dakota (Bismarck, Minot & NAWS/SWPP): 13.5 ppb Lead & Missouri Pipelines | 121,160 | $390.0M | **$306.5M** | $408.8M | **PASS (9/9)** | Saves $83.5M capex & $225.9M 20-yr NPV vs. piecemeal urban patches while cutting lead 13.5 -> 2.00 ppb & holding 100%+ drought-outage backup ($14.41/mo) |
-| Red River Valley Drought Backbone (Fargo, West Fargo & Grand Forks): RRVWSP & 8.91 ppb Lead | 212,959 | $580.0M | **$482.9M** | $639.2M | **PASS (9/9)** | Saves $97.1M capex & $239.8M 20-yr NPV vs. siloed wellfields while cutting Grand Forks Lead/Turbidity Eq 8.9 -> 1.70 ppb & home use 303 -> 176 L/d ($9.11/mo) |
+| Red River Valley Drought Backbone (Fargo, West Fargo & Grand Forks): RRVWSP & 8.91 ppb Lead | 212,959 | $580.0M | **$504.5M** | $674.2M | **PASS (9/9)** | Saves $75.5M capex & $204.8M 20-yr NPV vs. siloed wellfields while cutting Grand Forks Tap Lead 8.9 -> 1.69 ppb & home use 303 -> 176 L/d ($10.32/mo) |
 
 ## Sequenced 10-Year Action Plan
 
@@ -31,10 +31,10 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 
 ### 02. Complete RRVWSP Drought Transfer, Grand Forks LSLR & Universal AMI Metering (Years 1–6 · Red River Valley 165-cfs Missouri Drought Spine, Grand Forks 8.91 ppb Lead & 303 L/d Cuts)
 
-*Save $97.1M capex & $239.8M NPV while cutting Grand Forks lead 8.9 -> 1.70 ppb & use 303 -> 176 L/d ($9.11/mo)*
+*Save $75.5M capex & $204.8M NPV while cutting Grand Forks lead 8.9 -> 1.69 ppb & use 303 -> 176 L/d ($10.32/mo)*
 
-- **Capital:** $482.9M certified Red River Valley RRVWSP & conservation spine ($2,268/person) · **Savings / Impact:** Saves $97.1M capex & $239.8M 20-yr NPV vs. isolated city wells; 100% 1930s-drought backup ($9.11/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/nd_red_river_valley_rrvwsp, 9/9 checks) proves leaving Fargo, West Fargo, and Grand Forks (8.91 ppb lead) exposed to a repeat 1930s-scale Red River drought locks in $580.0M capex ($879M NPV) — while low-backup proxies fall to 67% drought coverage and spike to 5.66 ppb eq. Certifying 15.3 MGD conjunctive backup/ASR via a 36-in trunk, 11.0-min treatment/LSLR polishing (8.9 -> 1.70 ppb), and 100% AMI conservation (303 -> 176 L/d) passes 9/9 checks at $9.11/mo.
+- **Capital:** $504.5M certified Red River Valley RRVWSP & full-LSLR spine ($2,369/person) · **Savings / Impact:** Saves $75.5M capex & $204.8M 20-yr NPV vs. isolated city wells; 94% full-LSLR & 1930s drought backup ($10.32/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/nd_red_river_valley_rrvwsp, 9/9 checks) proves leaving Fargo, West Fargo, and Grand Forks (8.91 ppb lead) exposed to a repeat 1930s-scale Red River drought locks in $580.0M capex ($879M NPV) — while low-backup proxies fall to 67% drought coverage and spike to 11.82 ppb Grand Forks tap lead. Certifying 15.3 MGD conjunctive backup/ASR via a 36-in trunk, 94% full LSLR + OCCT (8.9 -> 1.69 ppb), and 100% AMI conservation (303 -> 176 L/d) passes 9/9 checks at $10.32/mo.
 - **Concrete next action:** Garrison Diversion Conservancy District, Fargo, Grand Forks, and West Fargo pair ND Resources Trust Fund's 75% cost-share with Grand Forks BIL LSLR grants and regional AMI conservation tiers.
 - **North Dakota statutory / board lever:** ND Legislative RRVWSP 75% State Cost-Share + Grand Forks Zero-Fee Full-LSLR + Lake Agassiz Water Authority.
 - **Cities anchored:** Fargo, Grand Forks, West Fargo

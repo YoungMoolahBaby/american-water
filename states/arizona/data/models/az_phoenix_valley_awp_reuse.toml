@@ -11,9 +11,9 @@ population = 2578600
 baseline_capex_m = 3650.00
 certified_capex_m = 2888.62
 certified_npv_m = 3281.14
-savings_label = "Saves $761.4M capex & $1537.6M 20-yr NPV vs. siloed wellfields while cutting Tempe PFOS / Valley Arsenic Eq 55.8 -> 2.72 ppt & home use 553 -> 321 L/d ($11.00/mo)"
+savings_label = "Saves $761.4M capex & $1537.6M 20-yr NPV vs. siloed wellfields while cutting Tempe PFOS 55.8 -> 2.72 ppt & home use 553 -> 321 L/d ($11.00/mo)"
 assumptions_note = "Anchored to Phoenix (1.70M; 7.0 ppb arsenic, 1 vio), Mesa (466k; 5.01 ppb lead, 9.3 ppt PFHxS), Gilbert (248k; 9.8 ppt PFOS / 6.5 ppt PFOA), Tempe (165k; 70.5 ppt PFHxS / 55.8 ppt PFOS / 38.7 ppt PFOA), AZ AWP direct potable reuse rules, 553 L/d use, and 38% WIFA/USBR share."
-key_finding = "Shrinking Colorado River CAP Supply, 553 L/d Desert Use & Tempe 55.8 ppt PFOS / 70.5 ppt PFHxS locks in $3650.0M capex ($4819M 20-yr NPV) — while low-reuse proxies fall to 66% drought coverage and spike to 35.46 ppt Tempe PFOS / Valley Arsenic Eq under surge. CortenForge certifies 80.6 MGD conjunctive reuse/ASR via a 72-in AWWA trunk, 20.1-min polishing (55.8 -> 2.72 ppt), and 100% metering/xeriscape (553 -> 321 L/d) for $2888.6M capex ($1120/person) — passing 9/9 checks at $11.00/mo and saving $761.4M capex & $1537.6M 20-yr NPV."
+key_finding = "Shrinking Colorado River CAP Supply, 553 L/d Desert Use & Tempe 55.8 ppt PFOS / 70.5 ppt PFHxS locks in $3650.0M capex ($4819M 20-yr NPV) — while low-reuse proxies fall to 66% drought coverage and spike to 35.46 ppt Tempe PFOS under surge. CortenForge certifies 80.6 MGD conjunctive reuse/ASR via a 72-in AWWA trunk, 20.1-min polishing (55.8 -> 2.72 ppt), and 100% metering/xeriscape (553 -> 321 L/d) for $2888.6M capex ($1120/person) — passing 9/9 checks at $11.00/mo and saving $761.4M capex & $1537.6M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_aquifer_mining"
@@ -24,7 +24,7 @@ capex_m = 3650.00
 capex_per_person = 1415.5
 npv_m = 4818.77
 stressed_npv_m = 5840.96
-key_metric_label = "Tempe PFOS / Valley Arsenic Eq / Home Use / Drought Cov / Bill"
+key_metric_label = "Tempe PFOS / Home Use / Drought Cov / Bill"
 key_metric_value = "553 L/d AZ Use · Tempe 70.5 ppt PFHxS / 55.8 ppt PFOS · Phoenix 7 ppb Arsenic · $4819M NPV"
 passed = false
 checks_passed = 3
@@ -40,7 +40,7 @@ capex_m = 2148.56
 capex_per_person = 833.2
 npv_m = 2411.81
 stressed_npv_m = 2907.34
-key_metric_label = "Tempe PFOS / Valley Arsenic Eq / Home Use / Drought Cov / Bill"
+key_metric_label = "Tempe PFOS / Home Use / Drought Cov / Bill"
 key_metric_value = "66% drought cov · 35.46 ppt surge · 461 L/d (fails)"
 passed = false
 checks_passed = 4
@@ -56,7 +56,7 @@ capex_m = 2888.62
 capex_per_person = 1120.2
 npv_m = 3281.14
 stressed_npv_m = 3957.00
-key_metric_label = "Tempe PFOS / Valley Arsenic Eq / Home Use / Drought Cov / Bill"
+key_metric_label = "Tempe PFOS / Home Use / Drought Cov / Bill"
 key_metric_value = "2.72 ppt · 321 L/d · 132% cov · $11.00/mo"
 passed = true
 checks_passed = 9
@@ -65,7 +65,7 @@ summary = "Pairs 80.6 MGD reuse/ASR, 20.1-min polishing, 72-in AWWA trunk & mete
 
 [[gate_check]]
 id = "arid_contaminant_polish"
-name = "Finished Tempe PFOS / Valley Arsenic Eq (from 55.8 ppt Peak)"
+name = "Finished Tempe PFOS (from 55.8 ppt Peak)"
 is_holdout = false
 actual = 2.72
 threshold = 3.20
@@ -131,14 +131,14 @@ note = "Regional AWP direct potable reuse, Bartlett Dam/ASR & xeriscape sustain 
 
 [[gate_check]]
 id = "holdout_contam_surge"
-name = "Unseen +45% Tempe PFOS / Valley Arsenic Eq Plume Surge"
+name = "Unseen +45% Tempe PFOS Plume Surge"
 is_holdout = true
 actual = 3.95
 threshold = 4.80
 op = "<="
 unit = "ppt"
 passed = true
-note = "Catches thin-bed polishing proxies under +45% Tempe PFOS / Valley Arsenic Eq surge."
+note = "Catches thin-bed polishing proxies under +45% Tempe PFOS surge."
 
 [[gate_check]]
 id = "holdout_heatwave_vel"

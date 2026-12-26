@@ -9,11 +9,11 @@ title = "Piedmont Crescent Growth Hubs (Charlotte 230 MGD, Raleigh & Durham): Me
 subtitle = "Co-optimizing Charlotte/Raleigh/Durham GAC+IX (5.8 ppt PFOS) and Viable Utility Reserve mergers curing 49 distressed rural NC systems across 2,189,775 residents."
 population = 2189775
 baseline_capex_m = 1380.00
-certified_capex_m = 941.88
-certified_npv_m = 1198.81
-savings_label = "Saves $438.1M capex & $779.2M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 5.8 -> 1.16 ppt & Piedmont Reservoir DBP 58.0 -> 22.10 ppb ($4.14/mo)"
+certified_capex_m = 942.87
+certified_npv_m = 1200.29
+savings_label = "Saves $437.1M capex & $777.7M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 5.8 -> 1.16 ppt & Piedmont Reservoir DBP 58.0 -> 22.09 ppb ($4.15/mo)"
 assumptions_note = "Anchored to Charlotte (1.21M; 230 MGD hub), Raleigh (650k; 5.6 ppt PFOS), Durham (333k; 5.8 ppt PFOS / 4.1 ppt PFOA), 49 failing NC CWS across 1,982 utilities, and 40% Viable Utility Reserve/BIL share."
-key_finding = "Distressed Small Piedmont Towns Struggling Outside Charlotte/Raleigh/Durham Hubs locks in $1380.0M capex ($1978M 20-yr NPV) — while low-capex proxies spike to 3.2 ppt PFOS/PFOA and 54.87 ppb Piedmont Reservoir DBP under unseen plume surges. CortenForge certifies 9.8-min pooled GAC+IX (5.8 -> 1.16 ppt PFOS/PFOA), 345 mJ/cm2 UV-AOP (58.0 -> 22.10 ppb), a 72-in AWWA blending loop, and 93% compliance remediation for $941.9M capex ($430/person) — passing 9/9 checks at $4.14/mo and saving $438.1M capex & $779.2M 20-yr NPV."
+key_finding = "Distressed Small Piedmont Towns Struggling Outside Charlotte/Raleigh/Durham Hubs locks in $1380.0M capex ($1978M 20-yr NPV) — while low-capex proxies spike to 3.2 ppt PFOS/PFOA and 55.49 ppb Piedmont Reservoir DBP under unseen plume surges. CortenForge certifies 9.8-min pooled GAC+IX (5.8 -> 1.16 ppt PFOS/PFOA), 33 mg/L Enhanced Coag/GAC (58.0 -> 22.09 ppb), a 72-in AWWA blending loop, and 93% compliance remediation for $942.9M capex ($431/person) — passing 9/9 checks at $4.15/mo and saving $437.1M capex & $777.7M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_micro_districts"
@@ -41,7 +41,7 @@ capex_per_person = 292.6
 npv_m = 921.25
 stressed_npv_m = 1119.53
 key_metric_label = "PFOS/PFOA / Piedmont Reservoir DBP / Compliance Cure / Bill"
-key_metric_value = "3.2 ppt surge · 54.87 ppb surge · 0% cure (fails)"
+key_metric_value = "3.2 ppt surge · 55.49 ppb surge · 0% cure (fails)"
 passed = false
 checks_passed = 2
 checks_total = 9
@@ -49,19 +49,19 @@ summary = "Under-sizes Raleigh/Durham PFAS beds and skips Viable Utility rural t
 
 [[scenario]]
 id = "gated_regional_pfas_aop"
-label = "Goodhart-Gated Piedmont Crescent Viable Utility Hub (9.8-min GAC + 345 mJ AOP + 72-in Loop)"
+label = "Goodhart-Gated Piedmont Crescent Viable Utility Hub (9.8-min GAC + 33 mg/L Coag + 72-in Loop)"
 is_certified = true
 population = 2189775
-capex_m = 941.88
-capex_per_person = 430.1
-npv_m = 1198.81
-stressed_npv_m = 1451.41
+capex_m = 942.87
+capex_per_person = 430.6
+npv_m = 1200.29
+stressed_npv_m = 1453.22
 key_metric_label = "PFOS/PFOA / Piedmont Reservoir DBP / Compliance Cure / Bill"
-key_metric_value = "1.16 ppt PFOS/PFOA · 22.10 ppb · 93% cure · $4.14/mo"
+key_metric_value = "1.16 ppt PFOS/PFOA · 22.09 ppb · 93% cure · $4.15/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 9.8-min GAC+IX, 345 mJ UV-AOP, 72-in AWWA blending loop & compliance cure; passes 9/9 checks ($4.14/mo)."
+summary = "Pairs 9.8-min GAC+IX, 33 mg/L Coag, 72-in AWWA blending loop & compliance cure; passes 9/9 checks ($4.15/mo)."
 
 [[gate_check]]
 id = "primary_pfas"
@@ -78,7 +78,7 @@ note = "Regional GAC+IX cuts Durham (5.8 ppt) & Raleigh (5.6 ppt) PFOS cleanly >
 id = "secondary_polishing"
 name = "Finished Piedmont Reservoir DBP (from 58.0 ppb Peak)"
 is_holdout = false
-actual = 22.10
+actual = 22.09
 threshold = 26.00
 op = "<="
 unit = "ppb"
@@ -111,7 +111,7 @@ note = "Extends Charlotte/Raleigh/Durham wholesale scale into distressed rural P
 id = "bill_cap"
 name = "Net Monthly Household Bill Delta (40% NC Viable Utility Reserve + BIL EC + WIFIA)"
 is_holdout = false
-actual = 4.14
+actual = 4.15
 threshold = 7.00
 op = "<="
 unit = "$/mo"
@@ -133,12 +133,12 @@ note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL un
 id = "holdout_secondary_surge"
 name = "Unseen +40% Warm-Season Piedmont Reservoir DBP Spike (81.2 ppb Raw)"
 is_holdout = true
-actual = 30.94
+actual = 30.93
 threshold = 42.00
 op = "<="
 unit = "ppb"
 passed = true
-note = "Catches low-UV/AOP proxies under +40% Piedmont Reservoir DBP plume spike."
+note = "Catches low-coagulation proxies under +40% Piedmont Reservoir DBP organic surge."
 
 [[gate_check]]
 id = "holdout_peak_outage_vel"
@@ -155,7 +155,7 @@ note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting 
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
 is_holdout = true
-actual = 1451.41
+actual = 1453.22
 threshold = 1977.97
 op = "<="
 unit = "$M"

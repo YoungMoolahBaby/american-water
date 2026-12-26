@@ -1,9 +1,0 @@
-[package]
-name = "american-water-in-northern-great-lakes"
-version = "0.1.0"
-edition = "2021"
-description = "Goodhart-gated CortenForge model for Northern Indiana (Lake Michigan, Fort Wayne Three Rivers & South Bend 25.6 ppt PFHxS / basin LSLR, Indiana L4)."
-publish = false
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

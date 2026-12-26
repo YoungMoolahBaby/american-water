@@ -1,9 +1,0 @@
-[package]
-name = "american-water-ak-anchorage-arctic"
-version = "0.1.0"
-edition = "2021"
-description = "Goodhart-gated CortenForge model for Anchorage seismic/PFAS redundancy (Eklutna + Ship Creek) and off-road Arctic modular operator/spares hubs (Utqiagvik & Juneau, Alaska L4)."
-publish = false
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

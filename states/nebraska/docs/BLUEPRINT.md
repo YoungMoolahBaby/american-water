@@ -8,11 +8,11 @@ Priority #50 national triage action plan: slashing Omaha MUD's 12.3 ppb lead (>2
 
 ## Coupled Nebraska CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,057,405 residents**): certified regionalized designs total **$1774.1M** capex vs. **$1915.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,057,405 residents**): certified regionalized designs total **$1774.0M** capex vs. **$1915.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Central Nebraska Irrigated Valleys (Grand Island, North Platte & Hastings): 11 ppm Nitrate & PFAS | 101,405 | $335.0M | **$258.0M** | $535.6M | **PASS (9/9)** | Saves $77.0M capex & $159.6M 20-yr NPV vs. siloed micro-districts while cutting Platte Valley PFOS/PFHxS 17.0 -> 1.15 ppt & Hastings Ag Nitrate 11.0 -> 1.70 ppm ($14.85/mo) |
+| Central Nebraska Irrigated Valleys (Grand Island, North Platte & Hastings): 11 ppm Nitrate & PFAS | 101,405 | $335.0M | **$257.9M** | $535.2M | **PASS (9/9)** | Saves $77.1M capex & $160.0M 20-yr NPV vs. siloed micro-districts while cutting Platte Valley PFOS/PFHxS 17.0 -> 1.15 ppt & Hastings Ag Nitrate 11.0 -> 1.70 ppm ($14.81/mo) |
 | Eastern Nebraska I-80 Corridor (Omaha MUD & Lincoln Water 2.0): 12.3 ppb Lead & Dual-River Spine | 956,000 | $1580.0M | **$1516.1M** | $1778.2M | **PASS (9/9)** | Saves $63.9M capex & $427.0M 20-yr NPV vs. piecemeal urban patches while cutting lead 12.3 -> 2.01 ppb & holding 100%+ drought-outage backup ($12.96/mo) |
 
 ## Sequenced 10-Year Action Plan
@@ -31,10 +31,10 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 
 ### 02. Build 16.3-Min Pooled GAC+IX & Nitrate ASR Hubs Across the Platte Valley (Years 1–5 · Hastings 11.0 ppm Nitrate Vio, Grand Island 24.6 ppt PFHxS & North Platte 17.0 ppt PFOS)
 
-*Save $77.0M capex & $159.6M NPV while cutting PFOS 17.0 -> 1.15 ppt & nitrate 11.0 -> 1.70 ppm ($14.85/mo)*
+*Save $77.1M capex & $160.0M NPV while cutting PFOS 17.0 -> 1.15 ppt & nitrate 11.0 -> 1.70 ppm ($14.81/mo)*
 
-- **Capital:** $258.0M certified Central Nebraska nitrate, uranium & PFAS hub ($2,544/person) · **Savings / Impact:** Saves $77.0M capex & $159.6M 20-yr NPV vs. solo wellhead skids; 94% NRD/LSLR cure ($14.85/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ne_central_nitrate_pfas_hub, 9/9 checks) proves forcing Hastings (11.0 ppm nitrate SDWIS violation / 7.5 ppb lead), Grand Island (24.6 ppt PFHxS / 1 vio), and North Platte (17.0 ppt PFOS / 7.59 ppb lead) to chase fertilizer nitrate, uranium, and PFAS with isolated wellhead skids locks in $335.0M capex ($695M NPV) — while thin-bed proxies spike to 5.4 ppt PFOS and 10.41 ppm nitrate under surge. Certifying 16.3-min pooled GAC+IX (17.0 -> 1.15 ppt), 667 mJ/cm2 polishing/IX/ASR (11.0 -> 1.70 ppm nitrate), a 36-in loop, and 94% NRD source-control cure passes 9/9 checks at $14.85/mo.
+- **Capital:** $257.9M certified Central Nebraska nitrate, uranium & PFAS hub ($2,543/person) · **Savings / Impact:** Saves $77.1M capex & $160.0M 20-yr NPV vs. solo wellhead skids; 8.7-min IX & NRD cure ($14.81/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ne_central_nitrate_pfas_hub, 9/9 checks) proves forcing Hastings (11.0 ppm nitrate SDWIS violation / 7.5 ppb lead), Grand Island (24.6 ppt PFHxS / 1 vio), and North Platte (17.0 ppt PFOS / 7.59 ppb lead) to chase fertilizer nitrate, uranium, and PFAS with isolated wellhead skids locks in $335.0M capex ($695M NPV) — while thin-bed proxies spike to 5.4 ppt PFOS and 10.37 ppm Hastings ag nitrate under surge. Certifying 16.3-min pooled GAC+IX (17.0 -> 1.15 ppt), 8.7-min anion-exchange IX (11.0 -> 1.70 ppm nitrate), a 36-in loop, and 94% NRD source-control cure passes 9/9 checks at $14.81/mo.
 - **Concrete next action:** Hastings Utilities (expanding its national-model Nitrate ASR plant), Grand Island, North Platte, and Central Platte/Little Blue NRDs pool BIL EC/Disadvantaged grants (82% federal/state share) for combined anion-exchange nitrate/uranium/PFAS treatment.
 - **Nebraska statutory / board lever:** NDEE BIL Emerging Contaminants & Disadvantaged PF + Hastings ASR Scaling + NRD Phase III/IV Fertilizer Caps.
 - **Cities anchored:** Grand Island, North Platte, Hastings, NE

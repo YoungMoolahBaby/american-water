@@ -9,11 +9,11 @@ title = "Tucson Basin AFFF Plume & Rural Arizona (Tucson & 70 Failing CWS): PFAS
 subtitle = "Co-optimizing TARP/Northwest GAC+IX for Tucson's military AFFF PFAS plume and centralized arsenic treatment curing 70 failing / 48 serious-violator rural Arizona systems across 750,000 anchor residents."
 population = 750000
 baseline_capex_m = 880.00
-certified_capex_m = 734.44
-certified_npv_m = 1047.04
-savings_label = "Saves $145.6M capex & $295.0M 20-yr NPV vs. siloed micro-districts while cutting Tucson AFFF PFOS/PFOA 32.0 -> 1.16 ppt & Rural AZ Arsenic 14.0 -> 1.70 ppb ($8.54/mo)"
+certified_capex_m = 735.25
+certified_npv_m = 1048.41
+savings_label = "Saves $144.8M capex & $293.7M 20-yr NPV vs. siloed micro-districts while cutting Tucson AFFF PFOS/PFOA 32.0 -> 1.16 ppt & Rural AZ Arsenic 14.0 -> 1.70 ppb ($8.56/mo)"
 assumptions_note = "Anchored to Tucson Water (750k; TARP/Northwest AFFF PFAS remediation & reclaimed-water leadership), 25/152 AZ PFAS utilities (1.04M pop), 70 failing rural CWS / 48 SVs, outside-AMA groundwater reform, and 56% DoD/WIFA/ADEQ share."
-key_finding = "Tucson Airport/ANG AFFF Plume, 25 AZ PFAS CWS (1.04M Pop) & 70 Rural Arsenic Violators locks in $880.0M capex ($1342M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt Tucson AFFF PFOS/PFOA and 13.24 ppb Rural AZ Arsenic under unseen plume surges. CortenForge certifies 20.1-min pooled GAC+IX (32.0 -> 1.16 ppt Tucson AFFF PFOS/PFOA), 753 mJ/cm2 UV-AOP (14.0 -> 1.70 ppb), a 54-in AWWA blending loop, and 93% compliance remediation for $734.4M capex ($979/person) — passing 9/9 checks at $8.54/mo and saving $145.6M capex & $295.0M 20-yr NPV."
+key_finding = "Tucson Airport/ANG AFFF Plume, 25 AZ PFAS CWS (1.04M Pop) & 70 Rural Arsenic Violators locks in $880.0M capex ($1342M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt Tucson AFFF PFOS/PFOA and 13.33 ppb Rural AZ Arsenic under unseen plume surges. CortenForge certifies 20.1-min pooled GAC+IX (32.0 -> 1.16 ppt Tucson AFFF PFOS/PFOA), 8.6-min Ferric-Oxide GFO (14.0 -> 1.70 ppb), a 54-in AWWA blending loop, and 93% compliance remediation for $735.2M capex ($980/person) — passing 9/9 checks at $8.56/mo and saving $144.8M capex & $293.7M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_micro_districts"
@@ -41,7 +41,7 @@ capex_per_person = 620.7
 npv_m = 780.26
 stressed_npv_m = 952.05
 key_metric_label = "Tucson AFFF PFOS/PFOA / Rural AZ Arsenic / Compliance Cure / Bill"
-key_metric_value = "5.5 ppt surge · 13.24 ppb surge · 0% cure (fails)"
+key_metric_value = "5.5 ppt surge · 13.33 ppb surge · 0% cure (fails)"
 passed = false
 checks_passed = 2
 checks_total = 9
@@ -49,19 +49,19 @@ summary = "Allows Tucson AFFF breakthrough and leaves 48 rural serious violators
 
 [[scenario]]
 id = "gated_regional_pfas_aop"
-label = "Goodhart-Gated Tucson TARP/PFAS & Rural Arizona Arsenic Hub (20.1-min GAC + 753 mJ AOP + 54-in Loop)"
+label = "Goodhart-Gated Tucson TARP/PFAS & Rural Arizona Arsenic Hub (20.1-min GAC + 8.6-min GFO + 54-in Loop)"
 is_certified = true
 population = 750000
-capex_m = 734.44
-capex_per_person = 979.2
-npv_m = 1047.04
-stressed_npv_m = 1272.07
+capex_m = 735.25
+capex_per_person = 980.3
+npv_m = 1048.41
+stressed_npv_m = 1273.76
 key_metric_label = "Tucson AFFF PFOS/PFOA / Rural AZ Arsenic / Compliance Cure / Bill"
-key_metric_value = "1.16 ppt Tucson AFFF PFOS/PFOA · 1.70 ppb · 93% cure · $8.54/mo"
+key_metric_value = "1.16 ppt Tucson AFFF PFOS/PFOA · 1.70 ppb · 93% cure · $8.56/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 20.1-min GAC+IX, 753 mJ UV-AOP, 54-in AWWA blending loop & compliance cure; passes 9/9 checks ($8.54/mo)."
+summary = "Pairs 20.1-min GAC+IX, 8.6-min GFO, 54-in AWWA blending loop & compliance cure; passes 9/9 checks ($8.56/mo)."
 
 [[gate_check]]
 id = "primary_pfas"
@@ -111,7 +111,7 @@ note = "Pairs Tucson TARP plume containment with WIFA rural arsenic consolidatio
 id = "bill_cap"
 name = "Net Monthly Household Bill Delta (56% DoD/ANG AFFF Recovery + AZ WIFA + ADEQ BIL EC/Disadvantaged)"
 is_holdout = false
-actual = 8.54
+actual = 8.56
 threshold = 9.50
 op = "<="
 unit = "$/mo"
@@ -138,7 +138,7 @@ threshold = 3.20
 op = "<="
 unit = "ppb"
 passed = true
-note = "Catches low-UV/AOP proxies under +40% Rural AZ Arsenic plume spike."
+note = "Catches undersized ferric-oxide GFO media proxies under +40% Rural AZ Arsenic spike."
 
 [[gate_check]]
 id = "holdout_peak_outage_vel"
@@ -155,7 +155,7 @@ note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting 
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
 is_holdout = true
-actual = 1272.07
+actual = 1273.76
 threshold = 1342.07
 op = "<="
 unit = "$M"

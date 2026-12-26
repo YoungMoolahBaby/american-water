@@ -1,9 +1,0 @@
-[package]
-name = "american-water-ri-island-northern"
-version = "0.1.0"
-edition = "2021"
-description = "Goodhart-gated CortenForge model for Woonsocket PFAS & Aquidneck Island (Newport) eutrophic pond DBP/interconnect resilience (Rhode Island L4)."
-publish = false
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

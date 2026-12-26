@@ -8,12 +8,12 @@ Priority #30 national triage action plan: eliminating extreme Cape Fear & Haw Ri
 
 ## Coupled North Carolina CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **2,735,804 residents**): certified regionalized designs total **$1541.0M** capex vs. **$2105.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **2,735,804 residents**): certified regionalized designs total **$1542.0M** capex vs. **$2105.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
 | Cape Fear & Haw River PFAS Corridor (Greensboro & Fayetteville): Basin GAC+IX & AOP | 546,029 | $725.0M | **$599.2M** | $912.1M | **PASS (9/9)** | Saves $125.8M capex & $213.8M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA/GenX 35.6 -> 1.15 ppt & PFHxS & 1,4-Dioxane 19.1 -> 1.87 ppt ($10.85/mo) |
-| Piedmont Crescent Growth Hubs (Charlotte 230 MGD, Raleigh & Durham): Mergers & PFAS | 2,189,775 | $1380.0M | **$941.9M** | $1198.8M | **PASS (9/9)** | Saves $438.1M capex & $779.2M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 5.8 -> 1.16 ppt & Piedmont Reservoir DBP 58.0 -> 22.10 ppb ($4.14/mo) |
+| Piedmont Crescent Growth Hubs (Charlotte 230 MGD, Raleigh & Durham): Mergers & PFAS | 2,189,775 | $1380.0M | **$942.9M** | $1200.3M | **PASS (9/9)** | Saves $437.1M capex & $777.7M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 5.8 -> 1.16 ppt & Piedmont Reservoir DBP 58.0 -> 22.09 ppb ($4.15/mo) |
 
 ## Sequenced 10-Year Action Plan
 
@@ -31,10 +31,10 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 
 ### 02. Scale Piedmont Interconnects, 9.8-Min GAC+IX & Viable Utility Mergers (Years 1–6 · Charlotte, Raleigh (5.6 ppt PFOS) & Durham (5.8 ppt PFOS) Regional Grid)
 
-*Save $438.1M capex & $779.2M NPV while cutting PFOS 5.8 -> 1.16 ppt & DBP 58 -> 22.1 ppb ($4.14/mo)*
+*Save $437.1M capex & $777.7M NPV while cutting PFOS 5.8 -> 1.16 ppt & DBP 58 -> 22.1 ppb ($4.15/mo)*
 
-- **Capital:** $941.9M certified Piedmont & Triangle regional hub ($430/person) · **Savings / Impact:** Saves $438.1M capex & $779.2M 20-yr NPV vs. solo suburban skids; 93% Viable Utility cure ($4.14/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/nc_piedmont_viable_utility, 9/9 checks) proves fast-growing Charlotte, Raleigh, and Durham suburbs building isolated PFAS/DBP plants lock in $1,380.0M capex ($1,978M NPV) — while thin-bed proxies fail peak growth and DBP spikes. Certifying 9.8-min pooled GAC+IX (5.8 -> 1.16 ppt PFOS), 345 mJ/cm2 pre-oxidation (58 -> 22.1 ppb DBP), a 72-in regional interconnect loop, and 93% Viable Utility merger cure passes 9/9 checks at $4.14/mo.
+- **Capital:** $942.9M certified Piedmont & Triangle regional hub ($431/person) · **Savings / Impact:** Saves $437.1M capex & $777.7M 20-yr NPV vs. solo suburban skids; 93% Viable Utility cure ($4.15/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/nc_piedmont_viable_utility, 9/9 checks) proves fast-growing Charlotte, Raleigh, and Durham suburbs building isolated PFAS/DBP plants lock in $1,380.0M capex ($1,978M NPV) — while thin-bed proxies fail peak growth and DBP spikes (55.5 ppb). Certifying 9.8-min pooled GAC+IX (5.8 -> 1.16 ppt PFOS), 33 mg/L enhanced coagulation/GAC (58 -> 22.1 ppb DBP), a 72-in regional interconnect loop, and 93% Viable Utility merger cure passes 9/9 checks at $4.15/mo.
 - **Concrete next action:** Charlotte Water, Raleigh Water, Durham Water Management, and OWASA expand Jordan Lake / Catawba regional interconnects and absorb adjacent distressed small systems via NC's statutory Viable Utility Reserve (VUR).
 - **North Carolina statutory / board lever:** NC Viable Utility Reserve (HB 1087 / G.S. 159G) + Jordan Lake Regional Partnership + SWIA Merger Grants.
 - **Cities anchored:** Charlotte (Charlotte Water), Raleigh, Durham

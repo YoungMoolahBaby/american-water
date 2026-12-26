@@ -60,7 +60,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         population: 890_447,
         households: 375_000.0,
         raw_contaminant_val: 7.5,
-        contaminant_name: "Ozarks Karst PFAS/Lead Eq",
+        contaminant_name: "Ozarks Karst PFOS",
         contaminant_unit: "ppt",
         contaminant_bar: 1.30,
         contaminant_holdout_bar: 2.10,
@@ -92,7 +92,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         storage_note: "Protects Ozarks & KC suburbs against karst turbidity events and severe winter storms.",
         cure_label: "Missouri 24 EPA Serious Violator & 1,434-CWS Regionalization Cure",
         cure_note: "Ties distressed rural MO districts onto regional wholesale hubs with certified operators.",
-        holdout_contam_label: "Unseen +50% Karst Storm-Runoff PFAS / Contaminant Surge (11.3 ppt Eq)",
+        holdout_contam_label: "Unseen +50% Karst Storm-Runoff PFOS Surge (11.3 ppt Raw)",
         holdout_outage_label: "Unseen Midwest Ice-Storm Power-Outage Storage Autonomy (+25% Draw)",
     };
 

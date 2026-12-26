@@ -8,33 +8,33 @@ Priority #52 national triage action plan: restoring 20% of urban Oahu well capac
 
 ## Coupled Hawaii CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **997,710 residents**): certified regionalized designs total **$1779.7M** capex vs. **$2430.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **997,710 residents**): certified regionalized designs total **$1506.7M** capex vs. **$2445.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Neighbor Islands (Maui Wailuku/Lahaina, Hawaii Island Hilo & Kauai Lihue): Wildfire & 88k Cesspools | 148,842 | $450.0M | **$370.9M** | $530.3M | **PASS (9/9)** | Saves $79.1M capex & $205.1M 20-yr NPV vs. standalone plants while cutting Wildfire VOC / Cesspool Nitrate Eq 48.0 -> 13.56 ppb & holding 60-hr backup ($11.17/mo) |
-| Oahu Red Hill Aquifer Recovery (Honolulu BWS & Waipahu/Ewa): Kalaeloa Desal, Reuse & 545 L/d Cuts | 848,868 | $1980.0M | **$1408.7M** | $1676.9M | **PASS (9/9)** | Saves $571.3M capex & $1064.1M 20-yr NPV vs. siloed wellfields while cutting Red Hill Hydrocarbon/PFHxS Eq 8.5 -> 1.59 ppb & home use 545 -> 316 L/d ($14.48/mo) |
+| Neighbor Islands (Maui Wailuku/Lahaina, Hawaii Island Hilo & Kauai Lihue): Wildfire Fire-Flow PSI & 88k Cesspools | 148,842 | $465.0M | **$387.5M** | $561.4M | **PASS (9/9)** | Saves $77.5M capex & $202.6M 20-yr NPV while holding 35 psi under +35% wildfire draw & cutting cesspool nitrate 14.5 -> 3.00 ppm ($12.54/mo) |
+| Oahu Red Hill Basal-Lens Recovery (Honolulu BWS & Waipahu/Ewa): Ghyben-Herzberg Upconing & Desal | 848,868 | $1980.0M | **$1119.2M** | $1362.7M | **PASS (9/9)** | Saves $860.8M capex & $1378.4M 20-yr NPV while holding El Nino basal chloride at 48 mg/L, trace PFHxS 3.0 -> 0.49 ppt & use 545 -> 327 L/d ($11.73/mo) |
 
 ## Sequenced 10-Year Action Plan
 
-### 01. Scale 49.4 MGD Kalaeloa Desal, Honouliuli Reuse & Sentinel Aquifer Polishing (Years 1–6 · Restore 20% Lost Oahu Capacity (Red Hill), Kalaeloa Desal & Cut 545 -> 316 L/d Use)
+### 01. Pair Inland Replacement Shafts, Kalaeloa Desal & R-1 Reuse to Protect the Basal Lens (Years 1–6 · Restore 20% Lost Oahu Capacity (Red Hill), Hold Basal-Lens Chloride & Cut 545 -> 327 L/d)
 
-*Save $571.3M capex & $1,064.1M NPV while cutting island use 545 -> 316 L/d across 849k Oahu residents ($14.48/mo)*
+*Save $860.8M capex & $1,378.4M NPV while holding El Nino basal chloride at 48 mg/L & use 545 -> 327 L/d ($11.73/mo)*
 
-- **Capital:** $1,408.7M certified Oahu Red Hill recovery, desal & reuse spine ($1,660/person) · **Savings / Impact:** Saves $571.3M capex & $1,064.1M 20-yr NPV vs. emergency over-pumping; protects Pearl Harbor lens ($14.48/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/hi_oahu_red_hill_recovery, 9/9 checks) proves coping with the indefinite shutdown of Honolulu BWS's Halawa/Aiea/Red Hill shafts (20% of urban Oahu supply) via uncoordinated basal-aquifer pumping locks in $1,980.0M capex ($2,741M NPV) — while low-desal proxies fall to 67% coverage in -28% El Nino droughts and risk saltwater upconing. Certifying 49.4 MGD Kalaeloa brackish desal, Honouliuli R-1 reuse & inland wells via a 60-in spine, 11.2-min sentinel GAC/RO polishing (8.5 -> 1.59 ppb eq), and 100% tiered conservation (545 -> 316 L/d) passes 9/9 checks at $14.48/mo.
+- **Capital:** $1,119.2M certified coupled Oahu Red Hill basal-lens recovery spine ($1,318/person) · **Savings / Impact:** Saves $860.8M capex & $1,378.4M 20-yr NPV vs. emergency over-pumping; 48 mg/L El Nino chloride ($11.73/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/hi_oahu_red_hill_recovery, 9/9 checks) proves over-pumping Oahu's Pearl Harbor basal lens after the indefinite 20% Red Hill shaft shutdown locks in $1,980.0M capex ($2,741M NPV) — while low-desal proxies spike basal chloride to 238 mg/L via Ghyben-Herzberg saltwater upconing during -28% El Nino droughts. Certifying 4.0 MGD Kalaeloa desal/reuse, 39.7 MGD inland replacement shafts, a 54-in spine, and 100% tiered R-1 conservation (545 -> 327 L/d) holds El Nino chloride at 48 mg/L and trace PFHxS at 0.49 ppt, passing 9/9 checks at $11.73/mo.
 - **Concrete next action:** Honolulu Board of Water Supply (BWS), HI DOH, and Commission on Water Resource Management (CWRM) enforce full DoD/Navy Red Hill reimbursement for replacement wells, sentinel monitoring, Kalaeloa Desalination Facility, and Honouliuli reuse expansion.
 - **Hawaii statutory / board lever:** DoD/Navy Red Hill Remediation & Well Replacement Reimbursement + Kalaeloa Desal + CWRM Basal-Lens Caps.
 - **Cities anchored:** Honolulu–Windward–Pearl Harbor (BWS), Waipahu–Ewa–Waianae (Oʻahu)
 - **Structural seams closed:** 545 L/day home water use (3.9x Singapore) collides with OÊ»ahu Red Hill supply loss & island drought; 56k residents on unmonitored rural catchment/wells & Honolulu 3.0 ppt PFHxS above Denmark's 2 ppt cap
 - **CortenForge model:** `hi_oahu_red_hill_recovery` · [primary source](https://www.boardofwatersupply.com/)
 
-### 02. Build Wildfire-Hardened Fire-Flow Tanks, N+1 Power & Act 125 Cesspool Conversions (Years 1–6 · Maui/Lahaina Wildfire Pressure Hardening, 60-Hr Backup & 88,000 Cesspools)
+### 02. Build 21.7 MG Fire-Flow Tanks, 8.8 MW N+1 Power & Act 125 Cesspool Conversions (Years 1–6 · Maui/Lahaina Wildfire Fire-Flow PSI Hardening (35 psi Holdout) & 88,000 Cesspools)
 
-*Save $79.1M capex & $205.1M NPV while cutting VOC/nitrate risk 48.0 -> 13.56 ppb ($11.17/mo)*
+*Save $77.5M capex & $202.6M NPV while holding 35 psi fire draw & cutting cesspool nitrate 14.5 -> 3.00 ppm ($12.54/mo)*
 
-- **Capital:** $370.9M certified Neighbor Islands wildfire & cesspool hub ($2,492/person) · **Savings / Impact:** Saves $79.1M capex & $205.1M 20-yr NPV vs. post-disaster rebuilds; 94% Act 125/grid cure ($11.17/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/hi_neighbor_islands_wildfire_cesspool, 9/9 checks) proves leaving Maui, Hawaii Island, and Kauai grids exposed to Lahaina-style windstorm power-loss depressurization and 88,000 leaking cesspools locks in $450.0M capex ($735M NPV) — while low-storage proxies spike to 32.43 ppb VOC/nitrate eq and leave only 6 hrs backup. Certifying 8.7-min VOC/nitrate polishing (48.0 -> 13.56 ppb), 60-hr wildfire-hardened tanks + diesel/solar backup, a 36-in consolidation trunk, and 94% Act 125 cesspool/catchment cure passes 9/9 checks at $11.17/mo.
+- **Capital:** $387.5M certified coupled Neighbor Islands wildfire fire-flow & Act 125 hub ($2,603/person) · **Savings / Impact:** Saves $77.5M capex & $202.6M 20-yr NPV vs. post-disaster rebuilds; 35 psi wildfire holdout ($12.54/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/hi_neighbor_islands_wildfire_cesspool, 9/9 checks) proves leaving Maui, Hawaii Island, and Kauai grids unhardened against Lahaina-scale windstorm power-shutoffs and 88,000 coastal cesspools locks in $465.0M capex ($764M NPV) — while low-backup proxies depressurize to 0 psi under +35% fire draw (causing toxic VOC back-siphonage). Certifying 21.7 MG elevated fire-flow tanks, 8.8 MW N+1 diesel/solar booster backup (holding 35 psi under +35% wildfire draw), a 42-in metallic trunk, and 97% Act 125 cesspool/catchment conversion (14.5 -> 3.00 ppm nitrate) passes 9/9 checks at $12.54/mo.
 - **Concrete next action:** Maui DWS, Hawaii County DWS, Kauai DOW, and HI DOH deploy FEMA Maui wildfire recovery and CWSRF/BIL grants into backup generators at every booster pump, metallic fire-resilient mains in WUI zones, and Priority-1 coastal cesspool sewer conversions.
 - **Hawaii statutory / board lever:** FEMA Lahaina/Upcountry Wildfire Water Hardening + Hawaii Act 125 Cesspool Conversion Grants + CWSRF.
 - **Cities anchored:** Wailuku / Central Maui, Hilo (Hawaiʻi Island), Lihue–Kapaa (Kauaʻi)

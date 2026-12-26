@@ -1,8 +1,0 @@
-[package]
-name = "american-water-pa-western-three-rivers"
-version = "0.1.0"
-edition = "2024"
-description = "Goodhart-gated CortenForge model for Priority #13 Pennsylvania: Western PA Three Rivers & Erie (PWSA Aspinwall clearwell, PA American lead, hillside borough leaks & consolidation)."
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

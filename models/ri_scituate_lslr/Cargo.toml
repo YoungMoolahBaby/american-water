@@ -1,9 +1,0 @@
-[package]
-name = "american-water-ri-scituate-lslr"
-version = "0.1.0"
-edition = "2021"
-description = "Goodhart-gated CortenForge model for Greater Providence Scituate wholesale network: coordinated 2033 LSLR & Kent County PFAS displacement (Rhode Island L4)."
-publish = false
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

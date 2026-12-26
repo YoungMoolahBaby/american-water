@@ -8,21 +8,21 @@ Priority #40 national triage action plan: slashing PRASA's catastrophic 65% Non-
 
 ## Coupled Puerto Rico CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,654,000 residents**): certified regionalized designs total **$2242.4M** capex vs. **$2630.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,654,000 residents**): certified regionalized designs total **$1960.0M** capex vs. **$2930.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
 | Puerto Rico Rural Mountain Non-PRASA (~240 Systems): Solar Micro-Hubs & 59.2% Vio Cure | 130,915 | $480.0M | **$406.7M** | $570.0M | **PASS (9/9)** | Saves $73.3M capex & $209.0M 20-yr NPV vs. standalone plants while cutting Rural Mountain TTHM/Microbial 109.0 -> 23.79 ppb & holding 60-hr backup ($9.27/mo) |
-| PRASA Island-Wide Grid (San Juan, Ponce, Mayaguez, Aguadilla & Caguas): 65% Leaks, PFAS & TTHM | 1,523,085 | $2150.0M | **$1835.7M** | $2141.5M | **PASS (9/9)** | Saves $314.3M capex & $932.7M 20-yr NPV vs. siloed micro-districts while cutting Ponce/SJ PFOS/PFOA 25.6 -> 1.16 ppt & San Juan TTHM 133.0 -> 23.75 ppb ($5.23/mo) |
+| PRASA Island-Wide Grid (San Juan, Ponce, Mayaguez, Aguadilla & Caguas): Coupled 65% NRW, PFAS & Hurricane Power | 1,523,085 | $2450.0M | **$1553.3M** | $2047.9M | **PASS (9/9)** | Saves $896.7M capex & $1570.9M 20-yr NPV by cutting 65% -> 20.0% NRW (freeing 185 MGD), PFOS 25.6 -> 1.17 ppt & TTHM 133 -> 16.4 ppb ($4.51/mo) |
 
 ## Sequenced 10-Year Action Plan
 
-### 01. Deploy 18.8-Min Pooled GAC+IX, 615 mJ AOP & DMA Leak/Generator Modernization (Years 1–6 · Slash 65% PRASA Leak Loss, 133 ppb San Juan TTHM & Ponce 25.6 ppt PFOS)
+### 01. Cut 65% -> 20% NRW First (Freeing 185 MGD), Then Right-Size GAC+IX & 34.6 MW Power (Years 1–6 · Slash 65% PRASA Leak Loss, 133 ppb San Juan TTHM & Ponce 25.6 ppt PFOS)
 
-*Save $314.3M capex & $932.7M NPV while cutting PFOS 25.6 -> 1.16 ppt & TTHM 133.0 -> 23.75 ppb ($5.23/mo)*
+*Save $896.7M capex & $1,570.9M NPV by slashing 65% -> 20.0% NRW, PFOS 25.6 -> 1.17 ppt & TTHM 133 -> 16.4 ppb ($4.51/mo)*
 
-- **Capital:** $1,835.7M certified PRASA island-wide DMA, PFAS & DBP hub ($1,205/person) · **Savings / Impact:** Saves $314.3M capex & $932.7M 20-yr NPV vs. fragmented fixes; 92% leak/generator cure ($5.23/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/pr_prasa_nrw_pfas_grid, 9/9 checks) proves leaving PRASA's 65% Non-Revenue Water loss, 133.0 ppb San Juan TTHM / 109.0 ppb Aguadilla TTHM, and 28 PFAS plants (1.83M residents) to piecemeal emergency repairs locks in $2,150.0M capex ($3,074M NPV) — while thin-bed proxies spike to 5.6 ppt PFOS and 125.82 ppb TTHM under tropical storm surge. Certifying 18.8-min pooled GAC+IX (25.6 -> 1.16 ppt), 615 mJ/cm2 UV-AOP/precursor removal (133.0 -> 23.75 ppb), an 84-in regional blending loop, and 92% DMA pressure/generator cure passes 9/9 checks at $5.23/mo.
+- **Capital:** $1,553.3M certified coupled PRASA DMA, post-leak PFAS & hurricane-grid hub ($1,020/person) · **Savings / Impact:** Saves $896.7M capex & $1,570.9M 20-yr NPV vs. sizing treatment for 65%-leak flow; 42 psi blackout floor ($4.51/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/pr_prasa_nrw_pfas_grid, 9/9 checks) proves sizing PFAS GAC and backup generators for PRASA's bloated 328.6-MGD (65%-leak) flow locks in $2,450.0M capex ($3,619M NPV) — while low-capex proxies leave NRW at 41% and collapse to 0 psi during 72-hr LUMA hurricane blackouts. Certifying coupled DMA leak reduction (65% -> 20.0% NRW, freeing 185 MGD of phantom demand), 18.7-min post-leak GAC+IX (25.6 -> 1.17 ppt PFOS; residence-time TTHM 133 -> 16.4 ppb), a 72-in trunk, and 34.6 MW N+1 hurricane power (42 psi blackout holdout) passes 9/9 checks at $4.51/mo.
 - **Concrete next action:** PRASA and EPA Region 2 deploy FEMA Accelerated Award Strategy (FAASt) funds and BIL Emerging Contaminants grants into District Metered Areas (DMAs) cutting NRW from 65% toward <25%, N+1 hurricane generators at every plant, and pooled GAC+IX across San Juan, Ponce, Aguadilla, and Caguas.
 - **Puerto Rico statutory / board lever:** FEMA FAASt Hurricane Water Obligation + EPA Region 2 Consent Decree DMA Milestones + BIL EC 100% PF.
 - **Cities anchored:** San Juan Metro (PRASA Metropolitano), Ponce (PRASA Ponce Urbano), Aguadilla (PRASA), Mayaguez (PRASA), Caguas Norte (PRASA)

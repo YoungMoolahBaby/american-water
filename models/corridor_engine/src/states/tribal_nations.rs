@@ -4,58 +4,11 @@
 
 use cortenforge::sim::codesign::OptError;
 
-use crate::archetypes::{
-    run_metro_redundancy_lslr, run_rural_consolidation, MetroRedundancyLslrSpec,
-    RuralConsolidationSpec,
-};
+use crate::archetypes::{run_metro_redundancy_lslr, MetroRedundancyLslrSpec};
+use crate::coupled::run_tribal_sw_haul_pipeline;
 use crate::CorridorOutput;
 
 pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
-    let southwest_tribal = RuralConsolidationSpec {
-        state_id: "tribal_nations",
-        model_id: "tribal_sw_navajo_hopi_pipelines",
-        case_study: "southwest_tribal_regional_pipelines_vs_hauling",
-        title: "Southwest Indian Country (Navajo-Gallup, Hopi HAMP & Pala): Unpiped Homes & 18 ppb Arsenic",
-        subtitle: "Co-optimizing federal regional pipelines replacing water-hauling across Navajo Nation (Window Rock 84.4 ppb TTHM / Shiprock), Hopi Polacca (18.0 ppb arsenic), and Pala (12.5 ppm nitrate / 6.1 ppt PFOA) for 145,000 residents.",
-        population: 145_000,
-        households: 48_000.0,
-        raw_contaminant_val: 84.4,
-        contaminant_name: "Window Rock TTHM / Hopi Arsenic Eq",
-        contaminant_unit: "ppb",
-        contaminant_bar: 26.0,
-        contaminant_holdout_bar: 42.0,
-        transfer_mgd: 22.0,
-        trunk_miles: 24.0,
-        awwa_pipes_in: [30.0, 36.0, 42.0, 48.0, 54.0],
-        storage_target_hr: 48.0,
-        grant_share: 0.92,
-        grant_label: "92% USBR Navajo-Gallup Federal + IHS SFC + EPA Tribal Set-Aside",
-        baseline_capex_m: 680.0,
-        baseline_om_m: 26.0,
-        existing_om_offset_m: 12.0,
-        treat_base_capex_m: 145.0,
-        treat_slope_capex_m: 5.4,
-        storage_slope_capex_m: 1.8,
-        cure_capex_m: 115.0,
-        bill_cap_usd: 11.50,
-        min_capex_savings_m: 75.0,
-        min_npv_savings_m: 220.0,
-        siloed_label: "Water-Hauling (>30% Unpiped Navajo Homes), Hopi 18 ppb Arsenic & Pala 12.5 ppm Nitrate",
-        siloed_metric_note: "16.4% Tribal CWS Vio (123 CWS / 86 SV) · $4.07B Separate DWINSA",
-        siloed_summary: "Leaves thousands of Southwest Tribal families hauling water at 10-70x urban cost while wells fail arsenic/nitrate MCLs.",
-        naive_label: "Naive Low-Storage Proxy (Caught by +50% Arsenic/TTHM & Desert Power-Outage Holdouts)",
-        naive_summary: "Fails EPA's 10 ppb arsenic, 10 ppm nitrate & 80 ppb TTHM ceilings and lacks desert outage storage.",
-        gated_prefix: "Goodhart-Gated Southwest Tribal Regional Pipeline & Treatment Hub",
-        assumptions_note: "Anchored to Navajo Nation NTUA (Window Rock 13k / 84.4 ppb TTHM / 2 vios; Shiprock 15k), Hopi Polacca (4k; 18.0 ppb arsenic / 3 vios, HAMP), Pala North (14k; 12.5 ppm nitrate / 6.1 ppt PFOA / 2 vios), Navajo-Gallup Water Supply Project, and 92% USBR/IHS/EPA federal trust funding.",
-        contaminant_note: "Centralized San Juan surface treatment + IX/adsorptive media cuts TTHM, Hopi arsenic (18 ppb) & Pala nitrate (12.5 ppm) >3x under EPA MCLs.",
-        storage_label: "Remote Desert Clearwell & Solar/Generator Outage Autonomy",
-        storage_note: "Maintains safe pressure across dispersed chapter-house distribution loops during grid outages.",
-        cure_label: "Unpiped-Home Hookups, Dedicated O&M Trust & NNEPA/EPA Compliance Cure",
-        cure_note: "Pairs IHS household hookups with permanent federal O&M funding so pipelines never lapse into noncompliance.",
-        holdout_contam_label: "Unseen +50% Drought Arsenic / TTHM / Nitrate Surge (126.6 ppb Eq Raw)",
-        holdout_outage_label: "Unseen Remote Reservation Power-Outage Storage Autonomy (+25% Draw)",
-    };
-
     let plains_nw_tribal = MetroRedundancyLslrSpec {
         state_id: "tribal_nations",
         model_id: "tribal_plains_nw_om_hubs",
@@ -97,7 +50,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
     };
 
     Ok(vec![
-        run_rural_consolidation(&southwest_tribal)?,
+        run_tribal_sw_haul_pipeline()?,
         run_metro_redundancy_lslr(&plains_nw_tribal)?,
     ])
 }

@@ -8,21 +8,21 @@ Priority #45 national triage action plan: replacing perpetual private-well POET 
 
 ## Coupled Vermont CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **107,250 residents**): certified regionalized designs total **$373.8M** capex vs. **$480.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **107,250 residents**): certified regionalized designs total **$373.9M** capex vs. **$480.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Bennington & Southern Vermont PFOA Corridor (Bennington & Rutland): Polluter-Funded Extensions | 31,750 | $195.0M | **$127.0M** | $398.4M | **PASS (9/9)** | Saves $68.0M capex & $122.8M 20-yr NPV vs. siloed micro-districts while cutting Bennington PFOA Plume 18.0 -> 1.15 ppt & Bedrock Arsenic/Co-PFAS Eq 6.5 -> 1.36 ppb ($16.87/mo) |
+| Bennington & Southern Vermont PFOA Corridor (Bennington & Rutland): Polluter-Funded Extensions | 31,750 | $195.0M | **$127.2M** | $398.9M | **PASS (9/9)** | Saves $67.8M capex & $122.2M 20-yr NPV vs. siloed micro-districts while cutting Bennington PFOA Plume 18.0 -> 1.15 ppt & Bedrock Arsenic 6.5 -> 1.36 ppb ($16.87/mo) |
 | Champlain Water District & Rural Vermont Towns (Burlington, South Burlington & Barre): Flood & Backlog | 75,500 | $285.0M | **$246.8M** | $400.3M | **PASS (9/9)** | Saves $38.2M capex & $115.7M 20-yr NPV vs. standalone plants while cutting Rural Flood Turbidity/TTHM 58.0 -> 20.39 ppb & holding 60-hr backup ($11.69/mo) |
 
 ## Sequenced 10-Year Action Plan
 
 ### 01. Replace Perpetual Private-Well POET Filters with 16.7-Min Pooled Municipal Supply (Years 1–5 · Bennington Polluter-Funded Water Mains & Bedrock Arsenic/PFAS Relief)
 
-*Save $68.0M capex & $122.8M NPV while cutting Bennington PFOA 18.0 -> 1.15 ppt & arsenic 6.5 -> 1.36 ppb ($16.87/mo)*
+*Save $67.8M capex & $122.2M NPV while cutting Bennington PFOA 18.0 -> 1.15 ppt & bedrock arsenic 6.5 -> 1.36 ppb ($16.87/mo)*
 
-- **Capital:** $127.0M certified Southern Vermont extension & polishing hub ($4,001/anchor person) · **Savings / Impact:** Saves $68.0M capex & $122.8M 20-yr NPV vs. perpetual private POET filters; 94% compliance cure ($16.87/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/vt_bennington_pfoa_extension, 9/9 checks) proves trapping impacted rural homeowners in perpetual private-well carbon filter maintenance locks in $195.0M capex ($521M NPV) — while thin-bed proxies spike to 5.4 ppt PFOA and 6.15 ppb arsenic/co-PFAS under surge. Certifying 16.7-min pooled GAC+IX (18.0 -> 1.15 ppt), 558 mJ/cm2 polishing (6.5 -> 1.36 ppb), a 24-in extension loop, and 94% compliance/GRR remediation passes 9/9 checks at $16.87/mo.
+- **Capital:** $127.2M certified Southern Vermont extension & GFO arsenic hub ($4,005/anchor person) · **Savings / Impact:** Saves $67.8M capex & $122.2M 20-yr NPV vs. perpetual private POET filters; 6.4-min GFO arsenic ($16.87/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/vt_bennington_pfoa_extension, 9/9 checks) proves trapping impacted rural homeowners in perpetual private-well carbon filter maintenance locks in $195.0M capex ($521M NPV) — while thin-bed proxies spike to 5.4 ppt PFOA and 6.19 ppb bedrock arsenic under surge. Certifying 16.7-min pooled GAC+IX (18.0 -> 1.15 ppt), 6.4-min ferric-oxide GFO adsorption (6.5 -> 1.36 ppb arsenic), a 24-in extension loop, and 94% compliance/GRR remediation passes 9/9 checks at $16.87/mo.
 - **Concrete next action:** VT DEC and Bennington/Rutland complete polluter-funded (Saint-Gobain) municipal water line extensions, bridge Vermont's pioneering 20 ppt sum-of-5 PFAS standard down to EPA's 4.0 ppt rule, and clear Bennington's legacy lead/GRR service lines.
 - **Vermont statutory / board lever:** Saint-Gobain Consent Decree Municipal Extensions + VT DEC 4.0 ppt PFAS Rule Alignment + BIL EC Grants.
 - **Cities anchored:** Bennington, Rutland

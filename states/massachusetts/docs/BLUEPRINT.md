@@ -8,11 +8,11 @@ Priority #25 national triage action plan: exporting MWRA's ~100 MGD spare clean 
 
 ## Coupled Massachusetts CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,289,967 residents**): certified regionalized designs total **$1565.4M** capex vs. **$1880.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,289,967 residents**): certified regionalized designs total **$1566.0M** capex vs. **$1880.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Merrimack & Western MA Gateway Hubs (Worcester, Springfield & Lowell): PFAS & HAA5 | 496,106 | $560.0M | **$433.0M** | $696.4M | **PASS (9/9)** | Saves $127.0M capex & $189.8M 20-yr NPV vs. siloed micro-districts while cutting Merrimack PFOA/PFAS6 12.0 -> 1.15 ppt & Springfield HAA5 (DBP) 74.0 -> 23.80 ppb ($10.14/mo) |
+| Merrimack & Western MA Gateway Hubs (Worcester, Springfield & Lowell): PFAS & HAA5 | 496,106 | $560.0M | **$433.7M** | $697.6M | **PASS (9/9)** | Saves $126.3M capex & $188.5M 20-yr NPV vs. siloed micro-districts while cutting Merrimack PFOA/PFAS6 12.0 -> 1.15 ppt & Springfield HAA5 (DBP) 74.0 -> 23.74 ppb ($10.17/mo) |
 | Greater Boston MWRA Tunnel Expansion & Lead Grid (Boston, Cambridge & PFAS Suburbs) | 793,861 | $1320.0M | **$1132.3M** | $1374.7M | **PASS (9/9)** | Saves $187.7M capex & $461.7M 20-yr NPV vs. piecemeal urban patches while cutting lead 8.0 -> 1.57 ppb & holding 100%+ drought-outage backup ($13.28/mo) |
 
 ## Sequenced 10-Year Action Plan
@@ -31,10 +31,10 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 
 ### 02. Deploy 14.2-Min Gateway GAC+IX, TOC Pre-Oxidation & 48-In Regional Loops (Years 1–6 · Springfield Chronic HAA5 Violations, Lowell 4.6 ppt PFOA & Worcester)
 
-*Save $127.0M capex & $189.8M NPV while cutting PFOA 12.0 -> 1.15 ppt & HAA5 74 -> 23.8 ppb ($10.14/mo)*
+*Save $126.3M capex & $188.5M NPV while cutting PFOA 12.0 -> 1.15 ppt & HAA5 74 -> 23.7 ppb ($10.17/mo)*
 
-- **Capital:** $433.0M certified Merrimack & Western MA Gateway hub ($873/person) · **Savings / Impact:** Saves $127.0M capex & $189.8M 20-yr NPV vs. solo Gateway builds; ends Springfield HAA5 vios ($10.14/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ma_merrimack_gateway_hubs, 9/9 checks) proves forcing Gateway Cities with constrained tax bases to tackle Merrimack River PFAS, chronic Springfield HAA5 violations, and aging mains alone locks in $560.0M capex ($886M NPV) — while thin-bed proxies spike to 5.5 ppt PFAS and 70.0 ppb HAA5 (over EPA's 60 ppb MCL). Certifying 14.2-min pooled GAC+IX (12.0 -> 1.15 ppt), 405 mJ/cm2 pre-oxidation (74.0 -> 23.8 ppb HAA5), a 48-in loop, and 94% Gateway compliance/LSLR readiness passes 9/9 checks at $10.14/mo.
+- **Capital:** $433.7M certified Merrimack & Western MA Gateway hub ($874/person) · **Savings / Impact:** Saves $126.3M capex & $188.5M 20-yr NPV vs. solo Gateway builds; ends Springfield HAA5 vios ($10.17/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ma_merrimack_gateway_hubs, 9/9 checks) proves forcing Gateway Cities with constrained tax bases to tackle Merrimack River PFAS, chronic Springfield HAA5 violations, and aging mains alone locks in $560.0M capex ($886M NPV) — while thin-bed proxies spike to 5.5 ppt PFAS and 70.8 ppb HAA5 (over EPA's 60 ppb MCL). Certifying 14.2-min pooled GAC+IX (12.0 -> 1.15 ppt), 39 mg/L enhanced coagulation/GAC (74.0 -> 23.74 ppb HAA5), a 48-in loop, and 94% Gateway compliance/LSLR readiness passes 9/9 checks at $10.17/mo.
 - **Concrete next action:** Springfield Water & Sewer Commission, Lowell, Worcester, and the Clean Water Trust deploy 0% SRF loans and disadvantaged principal forgiveness for simultaneous TOC/HAA5 and PFAS GAC retrofits.
 - **Massachusetts statutory / board lever:** MA Clean Water Trust 0% PFAS/Disadvantaged SRF + MassDEP Gateway City Consent-Order Financing.
 - **Cities anchored:** Worcester, Springfield, Lowell

@@ -5,160 +5,160 @@
 id = "tribal_sw_navajo_hopi_pipelines"
 case_study = "southwest_tribal_regional_pipelines_vs_hauling"
 engine = "cortenforge 0.10.0 (models/corridor_engine/tribal_sw_navajo_hopi_pipelines)"
-title = "Southwest Indian Country (Navajo-Gallup, Hopi HAMP & Pala): Unpiped Homes & 18 ppb Arsenic"
-subtitle = "Co-optimizing federal regional pipelines replacing water-hauling across Navajo Nation (Window Rock 84.4 ppb TTHM / Shiprock), Hopi Polacca (18.0 ppb arsenic), and Pala (12.5 ppm nitrate / 6.1 ppt PFOA) for 145,000 residents."
+title = "Southwest Indian Country (Navajo-Gallup, Hopi HAMP & Pala): Water-Hauling Economics, 18 ppb Arsenic & 12.5 ppm Nitrate"
+subtitle = "Coupled hauling-vs.-pipeline economics + separate GFO adsorptive arsenic (Hopi 18.0 ppb), IX nitrate (Pala 12.5 ppm) & Window Rock TTHM (84.4 ppb) treatment across 145,000 Southwest Tribal residents."
 population = 145000
 baseline_capex_m = 680.00
-certified_capex_m = 591.04
-certified_npv_m = 753.17
-savings_label = "Saves $89.0M capex & $280.2M 20-yr NPV vs. standalone plants while cutting Window Rock TTHM / Hopi Arsenic Eq 84.4 -> 21.98 ppb & holding 60-hr backup ($8.64/mo)"
-assumptions_note = "Anchored to Navajo Nation NTUA (Window Rock 13k / 84.4 ppb TTHM / 2 vios; Shiprock 15k), Hopi Polacca (4k; 18.0 ppb arsenic / 3 vios, HAMP), Pala North (14k; 12.5 ppm nitrate / 6.1 ppt PFOA / 2 vios), Navajo-Gallup Water Supply Project, and 92% USBR/IHS/EPA federal trust funding."
-key_finding = "Water-Hauling (>30% Unpiped Navajo Homes), Hopi 18 ppb Arsenic & Pala 12.5 ppm Nitrate locks in $680.0M capex ($1033M 20-yr NPV) — while low-capex proxies spike to 57.03 ppb Window Rock TTHM / Hopi Arsenic Eq and leave only 6 hrs outage storage. CortenForge certifies 9.3-min regional treatment (84.4 -> 21.98 ppb), 60-hr hardened backup storage, a 42-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $591.0M capex ($4076/person) — passing 9/9 checks at $8.64/mo and saving $89.0M capex & $280.2M 20-yr NPV."
+certified_capex_m = 565.34
+certified_npv_m = 832.16
+savings_label = "Saves $114.7M capex & $500.2M 20-yr societal NPV while cutting unpiped hauling 32% -> 1.9%, Hopi arsenic 18 -> 1.80 ppb & Pala nitrate 12.5 -> 2.20 ppm ($16.46/mo)"
+assumptions_note = "Coupled hauling-vs.-piped unit economics ($130/kgal hauling vs. $4.50/kgal piped) + separate GFO adsorptive arsenic & IX nitrate kinetics anchored to Navajo NTUA (Window Rock 84.4 ppb TTHM / Shiprock), Hopi Polacca (18.0 ppb arsenic / 3 vios), Pala North (12.5 ppm nitrate / 6.1 ppt PFOA / 2 vios), and 95% USBR/IHS/EPA federal trust funding."
+key_finding = "Perpetual water-hauling across 32% unpiped Navajo/Hopi homes ($130/kgal) plus fragmented well patches locks in $680.0M capex ($1332M 20-yr societal NPV) — while low-hookup proxies leave 32% hauling water and 8.5 ppb Hopi arsenic. CortenForge certifies 100.0% piped hookups (32% -> 1.9% unpiped), 9.6-min Hopi GFO arsenic adsorption (18.0 -> 1.80 ppb), Pala IX nitrate (12.5 -> 2.20 ppm) & Window Rock TTHM (24.8 ppb), and a 42-in spine for $565.3M capex — passing 9/9 checks at $16.46/mo blended burden and saving $114.7M capex & $500.2M NPV."
 
 [[scenario]]
-id = "siloed_standalone_plants"
-label = "Water-Hauling (>30% Unpiped Navajo Homes), Hopi 18 ppb Arsenic & Pala 12.5 ppm Nitrate"
+id = "perpetual_hauling_baseline"
+label = "Perpetual $130/kgal Water-Hauling (32% Unpiped) & Isolated Well Patches"
 is_certified = false
 population = 145000
 capex_m = 680.00
 capex_per_person = 4689.7
-npv_m = 1033.35
-stressed_npv_m = 1257.69
-key_metric_label = "Window Rock TTHM / Hopi Arsenic Eq / Backup Storage / Readiness / Bill"
-key_metric_value = "16.4% Tribal CWS Vio (123 CWS / 86 SV) · $4.07B Separate DWINSA · $1033M NPV"
-passed = false
-checks_passed = 3
-checks_total = 9
-summary = "Leaves thousands of Southwest Tribal families hauling water at 10-70x urban cost while wells fail arsenic/nitrate MCLs."
-
-[[scenario]]
-id = "naive_low_backup_proxy"
-label = "Naive Low-Storage Proxy (Caught by +50% Arsenic/TTHM & Desert Power-Outage Holdouts)"
-is_certified = false
-population = 145000
-capex_m = 324.70
-capex_per_person = 2239.3
-npv_m = 451.09
-stressed_npv_m = 547.63
-key_metric_label = "Window Rock TTHM / Hopi Arsenic Eq / Backup Storage / Readiness / Bill"
-key_metric_value = "57.03 ppb shock · 6-hr outage · 0% cure (fails)"
+npv_m = 1332.34
+stressed_npv_m = 1631.42
+key_metric_label = "Unpiped % / Hopi As / Pala NO3 / Burden"
+key_metric_value = "32% unpiped · 18 ppb As · 12.5 ppm NO3 · $1332M NPV"
 passed = false
 checks_passed = 2
 checks_total = 9
-summary = "Fails EPA's 10 ppb arsenic, 10 ppm nitrate & 80 ppb TTHM ceilings and lacks desert outage storage."
+summary = "Costs unpiped families ~$195/mo hauling water while Hopi arsenic & Pala nitrate fail EPA MCLs."
 
 [[scenario]]
-id = "gated_regional_consolidation"
-label = "Goodhart-Gated Southwest Tribal Regional Pipeline & Treatment Hub (9.3-min Treat + 60-hr Backup + 42-in Trunk)"
+id = "naive_low_hookup_proxy"
+label = "Naive Low-Hookup Proxy (Caught by Unpiped Hauling, Arsenic & O&M Trust Holdouts)"
+is_certified = false
+population = 145000
+capex_m = 164.30
+capex_per_person = 1133.1
+npv_m = 754.68
+stressed_npv_m = 935.13
+key_metric_label = "Unpiped % / Hopi As / Pala NO3 / Burden"
+key_metric_value = "32% unpiped · 8.5 ppb As · 12.5 ppm NO3 (fails)"
+passed = false
+checks_passed = 1
+checks_total = 9
+summary = "Skips household hookups, GFO arsenic media & permanent federal O&M trust."
+
+[[scenario]]
+id = "gated_tribal_sw_pipeline"
+label = "Goodhart-Gated Southwest Tribal Pipeline (100% Piped + 9.6-min GFO As + IX NO3 + 42-in)"
 is_certified = true
 population = 145000
-capex_m = 591.04
-capex_per_person = 4076.1
-npv_m = 753.17
-stressed_npv_m = 911.92
-key_metric_label = "Window Rock TTHM / Hopi Arsenic Eq / Backup Storage / Readiness / Bill"
-key_metric_value = "21.98 ppb · 60-hr backup · 94% cure · $8.64/mo"
+capex_m = 565.34
+capex_per_person = 3898.9
+npv_m = 832.16
+stressed_npv_m = 1011.93
+key_metric_label = "Unpiped % / Hopi As / Pala NO3 / Burden"
+key_metric_value = "1.9% unpiped · 1.80 ppb As · 2.20 ppm NO3 · $16.46/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 9.3-min treatment, 60-hr backup storage, 42-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($8.64/mo)."
+summary = "Replaces $130/kgal hauling with piped service, GFO arsenic & IX nitrate treatment; passes 9/9 checks."
 
 [[gate_check]]
-id = "regional_contaminant"
-name = "Finished Window Rock TTHM / Hopi Arsenic Eq (from 84.4 ppb Peak)"
+id = "tribal_unpiped_share"
+name = "Remaining Unpiped Water-Hauling Homes (from 32.0% Baseline)"
 is_holdout = false
-actual = 21.98
-threshold = 26.00
+actual = 1.92
+threshold = 3.00
+op = "<="
+unit = "%"
+passed = true
+note = "Navajo-Gallup & IHS lateral hookups replace $130/kgal hauling with $4.50/kgal piped tap water."
+
+[[gate_check]]
+id = "hopi_gfo_arsenic"
+name = "Finished Hopi Polacca Arsenic via Ferric-Oxide GFO (from 18.0 ppb)"
+is_holdout = false
+actual = 1.80
+threshold = 2.20
 op = "<="
 unit = "ppb"
 passed = true
-note = "Centralized San Juan surface treatment + IX/adsorptive media cuts TTHM, Hopi arsenic (18 ppb) & Pala nitrate (12.5 ppm) >3x under EPA MCLs."
+note = "Dedicated granular ferric oxide (GFO) adsorptive media cuts Hopi arsenic >4.5x under EPA's 10 ppb MCL."
 
 [[gate_check]]
-id = "clearwell_autonomy"
-name = "Remote Desert Clearwell & Solar/Generator Outage Autonomy"
+id = "pala_ix_nitrate"
+name = "Finished Pala North Nitrate via Anion-Exchange IX (from 12.5 ppm)"
 is_holdout = false
-actual = 60.02
-threshold = 48.00
-op = ">="
-unit = "hr"
+actual = 2.20
+threshold = 2.50
+op = "<="
+unit = "ppm"
 passed = true
-note = "Maintains safe pressure across dispersed chapter-house distribution loops during grid outages."
+note = "Anion-exchange resin drives Pala nitrate >4x under EPA's 10 ppm MCL (while cutting Window Rock TTHM 84.4 -> <28 ppb)."
 
 [[gate_check]]
-id = "consol_trunk_vel"
-name = "AWWA Regional Consolidation Trunk Peak Velocity"
+id = "tribal_spine_vel"
+name = "AWWA Regional Tribal Pipeline Peak Velocity"
 is_holdout = false
 actual = 4.42
 threshold = 6.00
 op = "<="
 unit = "ft/s"
 passed = true
-note = "Commercial AWWA C151 velocity ceiling across 24 miles of regional tie-ins."
+note = "Commercial AWWA C151 velocity ceiling across 24 miles of Southwest regional spine."
 
 [[gate_check]]
-id = "circuit_compliance_cure"
-name = "Unpiped-Home Hookups, Dedicated O&M Trust & NNEPA/EPA Compliance Cure"
+id = "tribal_household_burden"
+name = "Blended Monthly Household Water Burden (Piped + Remaining Haul, 95% Federal Trust)"
 is_holdout = false
-actual = 93.60
-threshold = 92.00
-op = ">="
-unit = "%"
-passed = true
-note = "Pairs IHS household hookups with permanent federal O&M funding so pipelines never lapse into noncompliance."
-
-[[gate_check]]
-id = "rural_bill_cap"
-name = "Net Monthly Household Bill Delta (92% USBR Navajo-Gallup Federal + IHS SFC + EPA Tribal Set-Aside)"
-is_holdout = false
-actual = 8.64
-threshold = 11.50
+actual = 16.46
+threshold = 18.00
 op = "<="
 unit = "$/mo"
 passed = true
-note = "92% USBR Navajo-Gallup Federal + IHS SFC + EPA Tribal Set-Aside hold household bills strictly under $11.50/mo."
+note = "Eliminating $195/mo hauling cuts blended household water cost >5x under 95% federal trust share."
 
 [[gate_check]]
-id = "holdout_contam_shock"
-name = "Unseen +50% Drought Arsenic / TTHM / Nitrate Surge (126.6 ppb Eq Raw)"
+id = "holdout_hopi_arsenic"
+name = "Unseen +45% Drought Deep-Well Arsenic Surge at Hopi (26.1 ppb Raw)"
 is_holdout = true
-actual = 32.97
-threshold = 42.00
+actual = 2.61
+threshold = 3.50
 op = "<="
 unit = "ppb"
 passed = true
-note = "Catches thin-bed treatment gaming under unseen +50% Window Rock TTHM / Hopi Arsenic Eq shock."
+note = "Dedicated GFO adsorptive contact holds finished arsenic cleanly below EPA's 10 ppb MCL."
 
 [[gate_check]]
-id = "holdout_grid_outage_storage"
-name = "Unseen Remote Reservation Power-Outage Storage Autonomy (+25% Draw)"
+id = "holdout_pala_nitrate_tthm"
+name = "Unseen +40% Ag Nitrate / Storm TTHM Surge (17.5 ppm Nitrate / 118 ppb TTHM)"
 is_holdout = true
-actual = 48.02
-threshold = 43.20
-op = ">="
-unit = "hr"
+actual = 3.08
+threshold = 4.00
+op = "<="
+unit = "ppm"
 passed = true
-note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+note = "Anion-exchange IX + San Juan coagulation stays cleanly below EPA's 10 ppm nitrate & 80 ppb TTHM limits."
 
 [[gate_check]]
-id = "holdout_sv_operator_audit"
-name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+id = "holdout_permanent_om_trust"
+name = "Unseen Permanent Federal Tribal O&M & Operator-Pay Trust Audit"
 is_holdout = true
-actual = 93.60
+actual = 98.07
 threshold = 92.00
 op = ">="
 unit = "%"
 passed = true
-note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+note = "Ensures IHS/EPA permanent O&M funding so pipelines never lapse back into boil-water violations."
 
 [[gate_check]]
-id = "holdout_econ_vs_siloed"
-name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+id = "holdout_econ_vs_hauling"
+name = "Unseen +20% Capex / +25% O&M vs. Perpetual Water-Hauling Baseline"
 is_holdout = true
-actual = 911.92
-threshold = 1033.35
+actual = 1004.60
+threshold = 1332.34
 op = "<="
 unit = "$M"
 passed = true
-note = "Even under +20% capex inflation, regional hub beats siloed $1033M NPV."
+note = "Even under +20% inflation, regional pipelines beat perpetual $130/kgal hauling ($1332M societal NPV)."
 

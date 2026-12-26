@@ -21,7 +21,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         baseline_home_use_lpd: 553.0,
         target_home_use_lpd: 335.0,
         raw_contaminant_val: 55.8,
-        contaminant_name: "Tempe PFOS / Valley Arsenic Eq",
+        contaminant_name: "Tempe PFOS",
         contaminant_unit: "ppt",
         contaminant_bar: 3.20,
         contaminant_holdout_bar: 4.80,

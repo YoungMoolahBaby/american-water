@@ -1,8 +1,0 @@
-[package]
-name = "american-water-oh-lake-erie-corridor"
-version = "0.1.0"
-edition = "2024"
-description = "Goodhart-gated CortenForge model for Priority #11 Ohio: Northern Ohio Lake Erie corridor (Cleveland 476 MGD, Toledo HAB microcystin, Akron 7.3 ppt PFOA / 62 ppb HAA5 & 70k LSLR)."
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

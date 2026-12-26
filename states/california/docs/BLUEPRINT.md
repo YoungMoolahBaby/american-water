@@ -8,11 +8,11 @@ Priority #26 national triage action plan: scaling drought-proof Pure Water SoCal
 
 ## Coupled California CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **7,398,372 residents**): certified regionalized designs total **$5881.7M** capex vs. **$8120.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **7,398,372 residents**): certified regionalized designs total **$5880.9M** capex vs. **$8120.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Central Valley & Bay Area Hubs (Fresno, Sacramento & San Jose): 41 ppt PFAS & 505 Failing CWS | 2,113,869 | $1920.0M | **$1616.8M** | $1934.9M | **PASS (9/9)** | Saves $303.2M capex & $773.3M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 41.4 -> 1.16 ppt & CV Nitrate/Arsenic Eq 16.5 -> 2.72 ppm ($7.31/mo) |
+| Central Valley & Bay Area Hubs (Fresno, Sacramento & San Jose): 41 ppt PFAS & 505 Failing CWS | 2,113,869 | $1920.0M | **$1616.0M** | $1933.8M | **PASS (9/9)** | Saves $304.0M capex & $774.4M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 41.4 -> 1.16 ppt & Central Valley Nitrate 16.5 -> 2.72 ppm ($7.30/mo) |
 | Southern California Mega-Basin (LA, MWD & San Diego): Pure Water Reuse & Drought Hub | 5,284,503 | $6200.0M | **$4264.8M** | $4752.6M | **PASS (9/9)** | Saves $1935.2M capex & $3458.8M 20-yr NPV vs. siloed wellfields while cutting SoCal Basin PFAS/Organics 14.5 -> 1.16 ppt & home use 324 -> 188 L/d ($8.78/mo) |
 
 ## Sequenced 10-Year Action Plan
@@ -31,10 +31,10 @@ Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passin
 
 ### 02. Build 21.7-Min Pooled GAC+IX Hubs & Mandate SAFER Consolidation for 505 Failing CWS (Years 1–6 · Sacramento 41.4 ppt & Fresno 30 ppt PFOS, San Jose Vio & 505 Failing CWS)
 
-*Save $303.2M capex & $773.3M NPV while cutting PFOS 41.4 -> 1.16 ppt & nitrate/arsenic 16.5 -> 2.72 ppm ($7.31/mo)*
+*Save $304.0M capex & $774.4M NPV while cutting PFOS 41.4 -> 1.16 ppt & Central Valley nitrate 16.5 -> 2.72 ppm ($7.30/mo)*
 
-- **Capital:** $1,616.9M certified Central Valley & Bay consolidation hub ($765/person) · **Savings / Impact:** Saves $303.2M capex & $773.3M 20-yr NPV vs. solo rural skids; funds SAFER O&M consolidation ($7.31/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ca_central_valley_bay_pfas, 9/9 checks) proves leaving 505 failing Central Valley/rural community systems on arsenic/nitrate/1,2,3-TCP wells alongside solo urban PFAS skids locks in $1,920.0M capex ($2,708M NPV) — while thin-bed proxies spike to 5.6 ppt PFOS and 15.6 ppm nitrate/arsenic under surge. Certifying 21.7-min pooled GAC+IX (41.4 -> 1.16 ppt PFOS), 643 mJ/cm2 centralized polishing (16.5 -> 2.72 ppm), an 84-in regional loop, and 92% SAFER consolidation cure passes 9/9 checks at $7.31/mo.
+- **Capital:** $1,616.0M certified Central Valley & Bay consolidation hub ($764/person) · **Savings / Impact:** Saves $304.0M capex & $774.4M 20-yr NPV vs. solo rural skids; funds SAFER O&M consolidation ($7.30/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ca_central_valley_bay_pfas, 9/9 checks) proves leaving 505 failing Central Valley/rural community systems on nitrate/arsenic/1,2,3-TCP wells alongside solo urban PFAS skids locks in $1,920.0M capex ($2,708M NPV) — while thin-bed proxies spike to 5.6 ppt PFOS and 15.56 ppm Central Valley nitrate under surge. Certifying 21.7-min pooled GAC+IX (41.4 -> 1.16 ppt PFOS), 8.4-min anion-exchange IX (16.5 -> 2.72 ppm nitrate), an 84-in regional loop, and 92% SAFER consolidation cure passes 9/9 checks at $7.30/mo.
 - **Concrete next action:** SWRCB Division of Drinking Water uses statutory SB 88/SB 403 mandatory consolidation authority and permanent SAFER Fund O&M grants to connect failing Central Valley systems onto Fresno/Sacramento/regional hubs while curing San Jose's SDWIS violation.
 - **California statutory / board lever:** CA SB 88 / SB 403 Mandatory Consolidation + Permanent SAFER Fund O&M Grants + SWRCB BIL EC Allocations.
 - **Cities anchored:** Fresno, Sacramento, San Jose (San Jose Water)

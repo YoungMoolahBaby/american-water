@@ -1,9 +1,0 @@
-[package]
-name = "american-water-wy-cheyenne-i80"
-version = "0.1.0"
-edition = "2021"
-description = "Goodhart-gated CortenForge model for Southeast Wyoming I-80 corridor (Cheyenne & Laramie): Sherard WTP drought resilience, arid 667 L/day conservation, and pre-2027 15 ppb lead elimination (Wyoming L4)."
-publish = false
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

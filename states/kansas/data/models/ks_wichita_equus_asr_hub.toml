@@ -9,11 +9,11 @@ title = "South-Central Kansas Hub (Wichita Northwest Plant & Equus Beds ASR): Dr
 subtitle = "Co-optimizing Equus Beds ASR recharge, brine/nitrate polishing, and regional wholesale backup replacing Wichita's aging single-plant fragility across 395,699 residents."
 population = 395699
 baseline_capex_m = 620.00
-certified_capex_m = 472.83
-certified_npv_m = 645.81
-savings_label = "Saves $147.2M capex & $314.0M 20-yr NPV vs. siloed wellfields while cutting Equus Nitrate/Brine Eq 9.5 -> 1.70 ppm & home use 239 -> 139 L/d ($10.36/mo)"
+certified_capex_m = 495.18
+certified_npv_m = 680.10
+savings_label = "Saves $124.8M capex & $279.7M 20-yr NPV vs. siloed wellfields while cutting Equus Beds Brine/Salinity (TDS) 950.0 -> 186.25 mg/L & home use 239 -> 139 L/d ($11.25/mo)"
 assumptions_note = "Anchored to Wichita (396k; 1.42 ppb lead, 120-MGD Northwest WTP + Equus Beds ASR), 79.0% impaired KS waters, 239 L/d home use, and 46% KDHE/WIFIA/KWO share."
-key_finding = "Aging 1940s Single-Plant Fragility & Unbanked Cheney Reservoir / Ogallala Stress locks in $620.0M capex ($960M 20-yr NPV) — while low-reuse proxies fall to 66% drought coverage and spike to 6.04 ppm Equus Nitrate/Brine Eq under surge. CortenForge certifies 19.8 MGD conjunctive reuse/ASR via a 36-in AWWA trunk, 11.5-min polishing (9.5 -> 1.70 ppm), and 100% metering/xeriscape (239 -> 139 L/d) for $472.8M capex ($1195/person) — passing 9/9 checks at $10.36/mo and saving $147.2M capex & $314.0M 20-yr NPV."
+key_finding = "Aging 1940s Single-Plant Fragility & Unbanked Cheney Reservoir / Ogallala Stress locks in $620.0M capex ($960M 20-yr NPV) — while low-reuse proxies fall to 66% drought coverage and spike to 1064.12 mg/L Equus Beds Brine/Salinity (TDS) under surge. CortenForge certifies 19.8 MGD conjunctive reuse/ASR via a 36-in AWWA trunk, 88% brackish RO salt-rejection blend (950.0 -> 186.25 mg/L), and 100% metering/xeriscape (239 -> 139 L/d) for $495.2M capex ($1251/person) — passing 9/9 checks at $11.25/mo and saving $124.8M capex & $279.7M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_aquifer_mining"
@@ -24,7 +24,7 @@ capex_m = 620.00
 capex_per_person = 1566.8
 npv_m = 959.76
 stressed_npv_m = 1168.70
-key_metric_label = "Equus Nitrate/Brine Eq / Home Use / Drought Cov / Bill"
+key_metric_label = "Equus Beds Brine/Salinity (TDS) / Home Use / Drought Cov / Bill"
 key_metric_value = "Wichita 120-MGD Renewal · Equus Beds Brine Plume · 79% Impaired KS · $960M NPV"
 passed = false
 checks_passed = 3
@@ -40,8 +40,8 @@ capex_m = 367.83
 capex_per_person = 929.6
 npv_m = 520.55
 stressed_npv_m = 632.29
-key_metric_label = "Equus Nitrate/Brine Eq / Home Use / Drought Cov / Bill"
-key_metric_value = "66% drought cov · 6.04 ppm surge · 205 L/d (fails)"
+key_metric_label = "Equus Beds Brine/Salinity (TDS) / Home Use / Drought Cov / Bill"
+key_metric_value = "66% drought cov · 1064.12 mg/L surge · 205 L/d (fails)"
 passed = false
 checks_passed = 4
 checks_total = 9
@@ -49,28 +49,28 @@ summary = "Under-sizes Equus Beds ASR banking and skips brine/nitrate barrier po
 
 [[scenario]]
 id = "gated_arid_conjunctive"
-label = "Goodhart-Gated Wichita & Equus Beds ASR Regional Hub (19.8 MGD Reuse/ASR + 11.5-min Polish + 36-in Trunk)"
+label = "Goodhart-Gated Wichita & Equus Beds ASR Regional Hub (19.8 MGD Reuse/ASR + 88% RO Blend + 36-in Trunk)"
 is_certified = true
 population = 395699
-capex_m = 472.83
-capex_per_person = 1194.9
-npv_m = 645.81
-stressed_npv_m = 783.62
-key_metric_label = "Equus Nitrate/Brine Eq / Home Use / Drought Cov / Bill"
-key_metric_value = "1.70 ppm · 139 L/d · 132% cov · $10.36/mo"
+capex_m = 495.18
+capex_per_person = 1251.4
+npv_m = 680.10
+stressed_npv_m = 825.37
+key_metric_label = "Equus Beds Brine/Salinity (TDS) / Home Use / Drought Cov / Bill"
+key_metric_value = "186.25 mg/L · 139 L/d · 132% cov · $11.25/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 19.8 MGD reuse/ASR, 11.5-min polishing, 36-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($10.36/mo)."
+summary = "Pairs 19.8 MGD reuse/ASR, 88% RO Blend, 36-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($11.25/mo)."
 
 [[gate_check]]
 id = "arid_contaminant_polish"
-name = "Finished Equus Nitrate/Brine Eq (from 9.5 ppm Peak)"
+name = "Finished Equus Beds Brine/Salinity (TDS) (from 950.0 mg/L Peak)"
 is_holdout = false
-actual = 1.70
-threshold = 2.00
+actual = 186.25
+threshold = 220.00
 op = "<="
-unit = "ppm"
+unit = "mg/L"
 passed = true
 note = "Hydraulic ASR barrier + IX/RO polishing holds Equus nitrate & brine cleanly below health bars."
 
@@ -78,7 +78,7 @@ note = "Hydraulic ASR barrier + IX/RO polishing holds Equus nitrate & brine clea
 id = "arid_supply_balance"
 name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
 is_holdout = false
-actual = 131.80
+actual = 131.81
 threshold = 115.00
 op = ">="
 unit = "%"
@@ -111,7 +111,7 @@ note = "Commercial AWWA C151 velocity ceiling across 18 miles of regional spine.
 id = "arid_bill_cap"
 name = "Net Monthly Household Bill Delta (46% KDHE BIL DWSRF + EPA WIFIA + KWO Water Plan)"
 is_holdout = false
-actual = 10.36
+actual = 11.25
 threshold = 12.50
 op = "<="
 unit = "$/mo"
@@ -122,7 +122,7 @@ note = "46% KDHE BIL DWSRF + EPA WIFIA + KWO Water Plan hold household bills str
 id = "holdout_arid_drought"
 name = "Unseen -28% Great Plains Cheney Reservoir Drought Coverage"
 is_holdout = true
-actual = 107.41
+actual = 107.42
 threshold = 100.00
 op = ">="
 unit = "%"
@@ -131,14 +131,14 @@ note = "Equus Beds ASR banking & universal AMI metering sustain >=100% South-Cen
 
 [[gate_check]]
 id = "holdout_contam_surge"
-name = "Unseen +45% Equus Nitrate/Brine Eq Plume Surge"
+name = "Unseen +45% Equus Beds Brine/Salinity (TDS) Plume Surge"
 is_holdout = true
-actual = 2.47
-threshold = 3.20
+actual = 270.06
+threshold = 340.00
 op = "<="
-unit = "ppm"
+unit = "mg/L"
 passed = true
-note = "Catches thin-bed polishing proxies under +45% Equus Nitrate/Brine Eq surge."
+note = "Catches thin-bed polishing proxies under +45% Equus Beds Brine/Salinity (TDS) surge."
 
 [[gate_check]]
 id = "holdout_heatwave_vel"
@@ -155,7 +155,7 @@ note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks.
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
 is_holdout = true
-actual = 783.62
+actual = 825.37
 threshold = 959.76
 op = "<="
 unit = "$M"

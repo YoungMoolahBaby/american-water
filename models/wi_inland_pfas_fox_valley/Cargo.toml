@@ -1,8 +1,0 @@
-[package]
-name = "american-water-wi-inland-pfas-fox-valley"
-version = "0.1.0"
-edition = "2024"
-description = "Goodhart-gated CortenForge model for Priority #10 Wisconsin: Inland PFAS treatment hubs (Madison, Eau Claire, La Crosse/French Island) & Green Bay Fox Valley Lake Michigan wholesale."
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

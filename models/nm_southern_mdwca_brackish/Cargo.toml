@@ -1,8 +1,0 @@
-[package]
-name = "american-water-nm-southern-mdwca-brackish"
-version = "0.1.0"
-edition = "2024"
-description = "Goodhart-gated CortenForge model for Priority #14 New Mexico: Southern & Eastern NM basins (Las Cruces, Roswell SV cure, Alamogordo 7.4 ppt PFOA & brackish RO, MDWCA consolidation)."
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

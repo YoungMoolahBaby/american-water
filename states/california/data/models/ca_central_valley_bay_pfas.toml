@@ -9,11 +9,11 @@ title = "Central Valley & Bay Area Hubs (Fresno, Sacramento & San Jose): 41 ppt 
 subtitle = "Co-optimizing pooled GAC+IX for Sacramento 41.4 ppt PFOS, Fresno 30 ppt PFOS/PFHxS & San Jose 6.2 ppt PFOS, arsenic/nitrate/1,2,3-TCP consolidation, and SAFER cures across 2,113,869 residents."
 population = 2113869
 baseline_capex_m = 1920.00
-certified_capex_m = 1616.85
-certified_npv_m = 1934.89
-savings_label = "Saves $303.2M capex & $773.3M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 41.4 -> 1.16 ppt & CV Nitrate/Arsenic Eq 16.5 -> 2.72 ppm ($7.31/mo)"
+certified_capex_m = 1616.05
+certified_npv_m = 1933.85
+savings_label = "Saves $304.0M capex & $774.4M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 41.4 -> 1.16 ppt & Central Valley Nitrate 16.5 -> 2.72 ppm ($7.30/mo)"
 assumptions_note = "Anchored to San Jose (1.04M; 6.2 ppt PFOS + 1 SDWIS vio), Fresno (546k; 30 ppt PFOS/PFHxS / 16 ppt PFOA), Sacramento (528k; 41.4 ppt PFOS / 17.3 ppt PFOA / 19.1 ppt PFHxS), 505 failing CA CWS (11.14M PFAS-exposed CA), and 45% SAFER/BIL share."
-key_finding = "505 Failing Rural Central Valley CWS & Solo Urban PFAS Wellhead Skids locks in $1920.0M capex ($2708M 20-yr NPV) — while low-capex proxies spike to 5.6 ppt PFOS/PFOA and 15.61 ppm CV Nitrate/Arsenic Eq under unseen plume surges. CortenForge certifies 21.7-min pooled GAC+IX (41.4 -> 1.16 ppt PFOS/PFOA), 643 mJ/cm2 UV-AOP (16.5 -> 2.72 ppm), a 84-in AWWA blending loop, and 92% compliance remediation for $1616.8M capex ($765/person) — passing 9/9 checks at $7.31/mo and saving $303.2M capex & $773.3M 20-yr NPV."
+key_finding = "505 Failing Rural Central Valley CWS & Solo Urban PFAS Wellhead Skids locks in $1920.0M capex ($2708M 20-yr NPV) — while low-capex proxies spike to 5.6 ppt PFOS/PFOA and 15.56 ppm Central Valley Nitrate under unseen plume surges. CortenForge certifies 21.7-min pooled GAC+IX (41.4 -> 1.16 ppt PFOS/PFOA), 8.4-min Anion-Exchange IX (16.5 -> 2.72 ppm), a 84-in AWWA blending loop, and 92% compliance remediation for $1616.0M capex ($764/person) — passing 9/9 checks at $7.30/mo and saving $304.0M capex & $774.4M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_micro_districts"
@@ -24,7 +24,7 @@ capex_m = 1920.00
 capex_per_person = 908.3
 npv_m = 2708.24
 stressed_npv_m = 3289.30
-key_metric_label = "PFOS/PFOA / CV Nitrate/Arsenic Eq / Compliance Cure / Bill"
+key_metric_label = "PFOS/PFOA / Central Valley Nitrate / Compliance Cure / Bill"
 key_metric_value = "Sacramento 41.4 ppt PFOS · Fresno 30 ppt · 505 Failing CWS · $2708M NPV"
 passed = false
 checks_passed = 3
@@ -40,8 +40,8 @@ capex_m = 1070.56
 capex_per_person = 506.4
 npv_m = 1394.90
 stressed_npv_m = 1690.10
-key_metric_label = "PFOS/PFOA / CV Nitrate/Arsenic Eq / Compliance Cure / Bill"
-key_metric_value = "5.6 ppt surge · 15.61 ppm surge · 0% cure (fails)"
+key_metric_label = "PFOS/PFOA / Central Valley Nitrate / Compliance Cure / Bill"
+key_metric_value = "5.6 ppt surge · 15.56 ppm surge · 0% cure (fails)"
 passed = false
 checks_passed = 2
 checks_total = 9
@@ -49,19 +49,19 @@ summary = "Under-sizes Sacramento/Fresno PFAS beds and skips mandatory SWRCB rur
 
 [[scenario]]
 id = "gated_regional_pfas_aop"
-label = "Goodhart-Gated Central Valley & Bay Consolidation Hub (21.7-min GAC + 643 mJ AOP + 84-in Loop)"
+label = "Goodhart-Gated Central Valley & Bay Consolidation Hub (21.7-min GAC + 8.4-min IX + 84-in Loop)"
 is_certified = true
 population = 2113869
-capex_m = 1616.85
-capex_per_person = 764.9
-npv_m = 1934.89
-stressed_npv_m = 2337.77
-key_metric_label = "PFOS/PFOA / CV Nitrate/Arsenic Eq / Compliance Cure / Bill"
-key_metric_value = "1.16 ppt PFOS/PFOA · 2.72 ppm · 92% cure · $7.31/mo"
+capex_m = 1616.05
+capex_per_person = 764.5
+npv_m = 1933.85
+stressed_npv_m = 2336.52
+key_metric_label = "PFOS/PFOA / Central Valley Nitrate / Compliance Cure / Bill"
+key_metric_value = "1.16 ppt PFOS/PFOA · 2.72 ppm · 92% cure · $7.30/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 21.7-min GAC+IX, 643 mJ UV-AOP, 84-in AWWA blending loop & compliance cure; passes 9/9 checks ($7.31/mo)."
+summary = "Pairs 21.7-min GAC+IX, 8.4-min IX, 84-in AWWA blending loop & compliance cure; passes 9/9 checks ($7.30/mo)."
 
 [[gate_check]]
 id = "primary_pfas"
@@ -76,7 +76,7 @@ note = "Pooled GAC+IX slashes Sacramento (41.4 ppt) & Fresno (30 ppt) PFOS clean
 
 [[gate_check]]
 id = "secondary_polishing"
-name = "Finished CV Nitrate/Arsenic Eq (from 16.5 ppm Peak)"
+name = "Finished Central Valley Nitrate (from 16.5 ppm Peak)"
 is_holdout = false
 actual = 2.72
 threshold = 3.20
@@ -111,7 +111,7 @@ note = "Ties distressed rural Central Valley systems onto urban/regional hubs wi
 id = "bill_cap"
 name = "Net Monthly Household Bill Delta (45% CA SAFER Fund + SWRCB BIL EC + Prop 4)"
 is_holdout = false
-actual = 7.31
+actual = 7.30
 threshold = 9.50
 op = "<="
 unit = "$/mo"
@@ -138,7 +138,7 @@ threshold = 5.00
 op = "<="
 unit = "ppm"
 passed = true
-note = "Catches low-UV/AOP proxies under +40% CV Nitrate/Arsenic Eq plume spike."
+note = "Catches undersized anion-exchange IX proxies under +40% Central Valley Nitrate surge."
 
 [[gate_check]]
 id = "holdout_peak_outage_vel"
@@ -155,7 +155,7 @@ note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting 
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
 is_holdout = true
-actual = 2337.77
+actual = 2336.52
 threshold = 2708.24
 op = "<="
 unit = "$M"

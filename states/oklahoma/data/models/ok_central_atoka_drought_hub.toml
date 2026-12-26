@@ -9,11 +9,11 @@ title = "Central Oklahoma Drought Backbone (OKC Second Atoka & Norman): Arsenic/
 subtitle = "Co-optimizing OKC's Second Atoka surface pipeline, Norman Garber-Wellington arsenic/chromium blending, and AMI conservation across 748,868 residents."
 population = 748868
 baseline_capex_m = 1120.00
-certified_capex_m = 893.50
-certified_npv_m = 1113.10
-savings_label = "Saves $226.5M capex & $496.2M 20-yr NPV vs. siloed wellfields while cutting Garber-Wellington Arsenic/Cr6 Eq 12.0 -> 1.92 ppb & home use 263 -> 153 L/d ($10.48/mo)"
+certified_capex_m = 893.72
+certified_npv_m = 1113.36
+savings_label = "Saves $226.3M capex & $495.9M 20-yr NPV vs. siloed wellfields while cutting Garber-Wellington Arsenic 12.0 -> 1.92 ppb & home use 263 -> 153 L/d ($10.48/mo)"
 assumptions_note = "Anchored to Oklahoma City (644k; Second Atoka 100-mile pipeline), Norman (105k; 1 SDWIS vio, Garber-Wellington arsenic/Cr6 & potable reuse pilot), 263 L/d use, and 44% OWRB/WIFIA share."
-key_finding = "Garber-Wellington Arsenic/Chromium Overdraft & Single-Pipeline OKC Drought Risk locks in $1120.0M capex ($1609M 20-yr NPV) — while low-reuse proxies fall to 66% drought coverage and spike to 7.63 ppb Garber-Wellington Arsenic/Cr6 Eq under surge. CortenForge certifies 33.1 MGD conjunctive reuse/ASR via a 48-in AWWA trunk, 12.2-min polishing (12.0 -> 1.92 ppb), and 100% metering/xeriscape (263 -> 153 L/d) for $893.5M capex ($1193/person) — passing 9/9 checks at $10.48/mo and saving $226.5M capex & $496.2M 20-yr NPV."
+key_finding = "Garber-Wellington Arsenic/Chromium Overdraft & Single-Pipeline OKC Drought Risk locks in $1120.0M capex ($1609M 20-yr NPV) — while low-reuse proxies fall to 66% drought coverage and spike to 7.68 ppb Garber-Wellington Arsenic under surge. CortenForge certifies 33.1 MGD conjunctive reuse/ASR via a 48-in AWWA trunk, 7.6-min ferric-oxide GFO adsorption (12.0 -> 1.92 ppb), and 100% metering/xeriscape (263 -> 153 L/d) for $893.7M capex ($1193/person) — passing 9/9 checks at $10.48/mo and saving $226.3M capex & $495.9M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_aquifer_mining"
@@ -24,7 +24,7 @@ capex_m = 1120.00
 capex_per_person = 1495.6
 npv_m = 1609.25
 stressed_npv_m = 1955.56
-key_metric_label = "Garber-Wellington Arsenic/Cr6 Eq / Home Use / Drought Cov / Bill"
+key_metric_label = "Garber-Wellington Arsenic / Home Use / Drought Cov / Bill"
 key_metric_value = "Norman SDWIS Vio · $13.1B OK Backlog · 70.7% Impaired Waters · $1609M NPV"
 passed = false
 checks_passed = 3
@@ -40,8 +40,8 @@ capex_m = 708.79
 capex_per_person = 946.5
 npv_m = 883.74
 stressed_npv_m = 1069.24
-key_metric_label = "Garber-Wellington Arsenic/Cr6 Eq / Home Use / Drought Cov / Bill"
-key_metric_value = "66% drought cov · 7.63 ppb surge · 221 L/d (fails)"
+key_metric_label = "Garber-Wellington Arsenic / Home Use / Drought Cov / Bill"
+key_metric_value = "66% drought cov · 7.68 ppb surge · 221 L/d (fails)"
 passed = false
 checks_passed = 4
 checks_total = 9
@@ -49,23 +49,23 @@ summary = "Fails multi-year plains drought resilience and skips Norman potable r
 
 [[scenario]]
 id = "gated_arid_conjunctive"
-label = "Goodhart-Gated Central Oklahoma Atoka & Reuse Spine (33.1 MGD Reuse/ASR + 12.2-min Polish + 48-in Trunk)"
+label = "Goodhart-Gated Central Oklahoma Atoka & Reuse Spine (33.1 MGD Reuse/ASR + 7.6-min GFO + 48-in Trunk)"
 is_certified = true
 population = 748868
-capex_m = 893.50
-capex_per_person = 1193.1
-npv_m = 1113.10
-stressed_npv_m = 1346.70
-key_metric_label = "Garber-Wellington Arsenic/Cr6 Eq / Home Use / Drought Cov / Bill"
+capex_m = 893.72
+capex_per_person = 1193.4
+npv_m = 1113.36
+stressed_npv_m = 1347.01
+key_metric_label = "Garber-Wellington Arsenic / Home Use / Drought Cov / Bill"
 key_metric_value = "1.92 ppb · 153 L/d · 132% cov · $10.48/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 33.1 MGD reuse/ASR, 12.2-min polishing, 48-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($10.48/mo)."
+summary = "Pairs 33.1 MGD reuse/ASR, 7.6-min GFO, 48-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($10.48/mo)."
 
 [[gate_check]]
 id = "arid_contaminant_polish"
-name = "Finished Garber-Wellington Arsenic/Cr6 Eq (from 12.0 ppb Peak)"
+name = "Finished Garber-Wellington Arsenic (from 12.0 ppb Peak)"
 is_holdout = false
 actual = 1.92
 threshold = 2.20
@@ -78,7 +78,7 @@ note = "Surface blending + IX/RO polishing holds Garber-Wellington arsenic & chr
 id = "arid_supply_balance"
 name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
 is_holdout = false
-actual = 131.75
+actual = 131.71
 threshold = 115.00
 op = ">="
 unit = "%"
@@ -122,7 +122,7 @@ note = "44% OWRB FAP/BIL + EPA WIFIA Second Atoka Loan hold household bills stri
 id = "holdout_arid_drought"
 name = "Unseen -28% Southern Plains Multi-Year Drought Coverage"
 is_holdout = true
-actual = 107.75
+actual = 107.72
 threshold = 100.00
 op = ">="
 unit = "%"
@@ -131,14 +131,14 @@ note = "Second Atoka redundancy, potable reuse & AMI conservation sustain >=100%
 
 [[gate_check]]
 id = "holdout_contam_surge"
-name = "Unseen +45% Garber-Wellington Arsenic/Cr6 Eq Plume Surge"
+name = "Unseen +45% Garber-Wellington Arsenic Plume Surge"
 is_holdout = true
-actual = 2.78
+actual = 2.79
 threshold = 3.50
 op = "<="
 unit = "ppb"
 passed = true
-note = "Catches thin-bed polishing proxies under +45% Garber-Wellington Arsenic/Cr6 Eq surge."
+note = "Catches thin-bed polishing proxies under +45% Garber-Wellington Arsenic surge."
 
 [[gate_check]]
 id = "holdout_heatwave_vel"
@@ -155,7 +155,7 @@ note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks.
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
 is_holdout = true
-actual = 1346.70
+actual = 1347.01
 threshold = 1609.25
 op = "<="
 unit = "$M"

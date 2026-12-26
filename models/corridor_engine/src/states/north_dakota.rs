@@ -22,7 +22,7 @@ pub fn run() -> Result<Vec<CorridorOutput>, OptError> {
         baseline_home_use_lpd: 303.0,
         target_home_use_lpd: 190.0,
         raw_contaminant_val: 8.91,
-        contaminant_name: "Grand Forks Lead/Turbidity Eq",
+        contaminant_name: "Grand Forks Tap Lead",
         contaminant_unit: "ppb",
         contaminant_bar: 2.00,
         contaminant_holdout_bar: 3.20,

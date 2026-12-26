@@ -1,9 +1,0 @@
-[package]
-name = "american-water-ct-fairfield-swrp"
-version = "0.1.0"
-edition = "2021"
-description = "Goodhart-gated CortenForge model for Fairfield County Southwest Regional Pipeline (SWRP) vs. scattered wellhead PFAS retrofits (Connecticut L4)."
-publish = false
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

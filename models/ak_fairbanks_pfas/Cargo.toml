@@ -1,9 +1,0 @@
-[package]
-name = "american-water-ak-fairbanks-pfas"
-version = "0.1.0"
-edition = "2021"
-description = "Goodhart-gated CortenForge subarctic thermal-hydraulic & PFAS model for Fairbanks/College/Moose Creek heated municipal backbone vs. perpetual private-well POET filters (Alaska L4)."
-publish = false
-
-[dependencies]
-cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

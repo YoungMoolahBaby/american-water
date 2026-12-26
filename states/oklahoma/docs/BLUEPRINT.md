@@ -8,21 +8,21 @@ Priority #41 national triage action plan: completing OKC's Second Atoka regional
 
 ## Coupled Oklahoma CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,331,198 residents**): certified regionalized designs total **$1568.9M** capex vs. **$1910.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **1,331,198 residents**): certified regionalized designs total **$1569.1M** capex vs. **$1910.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
-| Central Oklahoma Drought Backbone (OKC Second Atoka & Norman): Arsenic/Cr6 & Surface Spine | 748,868 | $1120.0M | **$893.5M** | $1113.1M | **PASS (9/9)** | Saves $226.5M capex & $496.2M 20-yr NPV vs. siloed wellfields while cutting Garber-Wellington Arsenic/Cr6 Eq 12.0 -> 1.92 ppb & home use 263 -> 153 L/d ($10.48/mo) |
-| Northeast Oklahoma Hubs (Tulsa, Broken Arrow & Stillwater): 51.3 ppt PFOS & 101 Rural Violators | 582,330 | $790.0M | **$675.4M** | $990.0M | **PASS (9/9)** | Saves $114.6M capex & $234.9M 20-yr NPV vs. siloed micro-districts while cutting Broken Arrow PFOS 51.3 -> 1.36 ppt & PFHxS/DBP Eq 15.2 -> 1.87 ppt ($10.77/mo) |
+| Central Oklahoma Drought Backbone (OKC Second Atoka & Norman): Arsenic/Cr6 & Surface Spine | 748,868 | $1120.0M | **$893.7M** | $1113.4M | **PASS (9/9)** | Saves $226.3M capex & $495.9M 20-yr NPV vs. siloed wellfields while cutting Garber-Wellington Arsenic 12.0 -> 1.92 ppb & home use 263 -> 153 L/d ($10.48/mo) |
+| Northeast Oklahoma Hubs (Tulsa, Broken Arrow & Stillwater): 51.3 ppt PFOS & 101 Rural Violators | 582,330 | $790.0M | **$675.4M** | $990.0M | **PASS (9/9)** | Saves $114.6M capex & $234.9M 20-yr NPV vs. siloed micro-districts while cutting Broken Arrow PFOS 51.3 -> 1.36 ppt & Broken Arrow PFHxS 15.2 -> 1.87 ppt ($10.77/mo) |
 
 ## Sequenced 10-Year Action Plan
 
-### 01. Scale 33.1 MGD Conjunctive Reuse/Surface Backup & 12.2-Min Arsenic/Cr6 Polishing (Years 1–6 · OKC Second Atoka Spine, Norman Garber-Wellington Arsenic/Cr6 & Drought Reuse)
+### 01. Scale 33.1 MGD Conjunctive Reuse/Surface Backup & 7.6-Min GFO Arsenic Adsorption (Years 1–6 · OKC Second Atoka Spine, Norman Garber-Wellington Arsenic/Cr6 & Drought Reuse)
 
-*Save $226.5M capex & $496.2M NPV while cutting arsenic/Cr6 12.0 -> 1.92 ppb & use 263 -> 153 L/d ($10.48/mo)*
+*Save $226.3M capex & $495.9M NPV while cutting Garber-Wellington arsenic 12.0 -> 1.92 ppb & use 263 -> 153 L/d ($10.48/mo)*
 
-- **Capital:** $893.5M certified Central Oklahoma Atoka & potable-reuse spine ($1,193/person) · **Savings / Impact:** Saves $226.5M capex & $496.2M 20-yr NPV vs. solo wellfields; 100% AMI/xeriscape & drought backup ($10.48/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ok_central_atoka_drought_hub, 9/9 checks) proves forcing Norman (1 SDWIS vio) and Central Oklahoma suburbs to over-pump Garber-Wellington arsenic/chromium wells while OKC relies on a single aging Atoka pipeline locks in $1,120.0M capex ($1,609M NPV) — while low-reuse proxies fall to 66% coverage in -28% Southern Plains droughts and spike to 7.63 ppb arsenic/Cr6. Certifying 33.1 MGD conjunctive surface/potable reuse via a 48-in AWWA trunk, 12.2-min IX/RO polishing (12.0 -> 1.92 ppb), and 100% AMI metering (263 -> 153 L/d) passes 9/9 checks at $10.48/mo.
+- **Capital:** $893.7M certified Central Oklahoma Atoka, reuse & GFO arsenic spine ($1,193/person) · **Savings / Impact:** Saves $226.3M capex & $495.9M 20-yr NPV vs. solo wellfields; 7.6-min GFO arsenic & AMI ($10.48/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ok_central_atoka_drought_hub, 9/9 checks) proves forcing Norman (1 SDWIS vio) and Central Oklahoma suburbs to over-pump Garber-Wellington arsenic/chromium wells while OKC relies on a single aging Atoka pipeline locks in $1,120.0M capex ($1,609M NPV) — while low-reuse proxies fall to 66% coverage in -28% Southern Plains droughts and spike to 7.68 ppb Garber-Wellington arsenic. Certifying 33.1 MGD conjunctive surface/potable reuse via a 48-in AWWA trunk, 7.6-min ferric-oxide GFO adsorption (12.0 -> 1.92 ppb arsenic), and 100% AMI metering (263 -> 153 L/d) passes 9/9 checks at $10.48/mo.
 - **Concrete next action:** OKC Water Utilities Trust, Norman Utilities Authority, and OWRB pair EPA WIFIA loans and OWRB Financial Assistance Program (FAP) bonds to complete Second Atoka redundancy, scale Norman's Lake Thunderbird indirect potable reuse, and extend wholesale interties.
 - **Oklahoma statutory / board lever:** OWRB Financial Assistance Program & Oklahoma Water for 2060 + EPA WIFIA + Tribal-State Water Compacts.
 - **Cities anchored:** Oklahoma City, Norman

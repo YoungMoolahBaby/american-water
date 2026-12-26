@@ -9,11 +9,11 @@ title = "Southern Nevada SNWA Grid (Las Vegas, Henderson & North Las Vegas): Hor
 subtitle = "Co-optimizing the Horizon Lateral redundant feeder, 99% indoor return-flow reuse, and non-functional turf bans cutting 463 L/d Nevada use under Lake Mead shortage across 2,252,326 residents."
 population = 2252326
 baseline_capex_m = 2650.00
-certified_capex_m = 1967.79
-certified_npv_m = 2274.04
-savings_label = "Saves $682.2M capex & $1300.1M 20-yr NPV vs. siloed wellfields while cutting Lake Mead Salinity/DBP Eq 7.5 -> 1.53 ppb & home use 463 -> 269 L/d ($8.92/mo)"
+certified_capex_m = 2029.77
+certified_npv_m = 2347.92
+savings_label = "Saves $620.2M capex & $1226.2M 20-yr NPV vs. siloed wellfields while cutting Lake Mead Salinity (TDS) 620.0 -> 145.15 mg/L & home use 463 -> 269 L/d ($9.19/mo)"
 assumptions_note = "Anchored to Las Vegas LVVWD (1.54M; 2.08 ppb lead), North Las Vegas (377k), Henderson (337k; 3.8 ppb lead), SNWA Low Lake Level Pumping Station & Horizon Lateral, AB 356 turf ban, and 36% USBR/NDEP share."
-key_finding = "Single-Lateral South Valley Vulnerability & 463 L/d Desert Outdoor Use Under Lake Mead Cuts locks in $2650.0M capex ($3574M 20-yr NPV) — while low-reuse proxies fall to 66% drought coverage and spike to 4.77 ppb Lake Mead Salinity/DBP Eq under surge. CortenForge certifies 61.8 MGD conjunctive reuse/ASR via a 72-in AWWA trunk, 10.6-min polishing (7.5 -> 1.53 ppb), and 100% metering/xeriscape (463 -> 269 L/d) for $1967.8M capex ($874/person) — passing 9/9 checks at $8.92/mo and saving $682.2M capex & $1300.1M 20-yr NPV."
+key_finding = "Single-Lateral South Valley Vulnerability & 463 L/d Desert Outdoor Use Under Lake Mead Cuts locks in $2650.0M capex ($3574M 20-yr NPV) — while low-reuse proxies fall to 66% drought coverage and spike to 694.48 mg/L Lake Mead Salinity (TDS) under surge. CortenForge certifies 61.8 MGD conjunctive reuse/ASR via a 72-in AWWA trunk, 84% brackish RO salt-rejection blend (620.0 -> 145.15 mg/L), and 100% metering/xeriscape (463 -> 269 L/d) for $2029.8M capex ($901/person) — passing 9/9 checks at $9.19/mo and saving $620.2M capex & $1226.2M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_aquifer_mining"
@@ -24,7 +24,7 @@ capex_m = 2650.00
 capex_per_person = 1176.6
 npv_m = 3574.14
 stressed_npv_m = 4335.18
-key_metric_label = "Lake Mead Salinity/DBP Eq / Home Use / Drought Cov / Bill"
+key_metric_label = "Lake Mead Salinity (TDS) / Home Use / Drought Cov / Bill"
 key_metric_value = "463 L/d NV Use · Lake Mead Tier-2 Cuts · $6.9B NV Backlog · $3574M NPV"
 passed = false
 checks_passed = 3
@@ -40,8 +40,8 @@ capex_m = 1518.50
 capex_per_person = 674.2
 npv_m = 1748.24
 stressed_npv_m = 2109.38
-key_metric_label = "Lake Mead Salinity/DBP Eq / Home Use / Drought Cov / Bill"
-key_metric_value = "66% drought cov · 4.77 ppb surge · 391 L/d (fails)"
+key_metric_label = "Lake Mead Salinity (TDS) / Home Use / Drought Cov / Bill"
+key_metric_value = "66% drought cov · 694.48 mg/L surge · 391 L/d (fails)"
 passed = false
 checks_passed = 4
 checks_total = 9
@@ -49,28 +49,28 @@ summary = "Falls short under deep Lake Mead shortage and skips Horizon Lateral +
 
 [[scenario]]
 id = "gated_arid_conjunctive"
-label = "Goodhart-Gated SNWA Horizon Lateral & Reuse Spine (61.8 MGD Reuse/ASR + 10.6-min Polish + 72-in Trunk)"
+label = "Goodhart-Gated SNWA Horizon Lateral & Reuse Spine (61.8 MGD Reuse/ASR + 84% RO Blend + 72-in Trunk)"
 is_certified = true
 population = 2252326
-capex_m = 1967.79
-capex_per_person = 873.7
-npv_m = 2274.04
-stressed_npv_m = 2744.15
-key_metric_label = "Lake Mead Salinity/DBP Eq / Home Use / Drought Cov / Bill"
-key_metric_value = "1.53 ppb · 269 L/d · 132% cov · $8.92/mo"
+capex_m = 2029.77
+capex_per_person = 901.2
+npv_m = 2347.92
+stressed_npv_m = 2833.41
+key_metric_label = "Lake Mead Salinity (TDS) / Home Use / Drought Cov / Bill"
+key_metric_value = "145.15 mg/L · 269 L/d · 132% cov · $9.19/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 61.8 MGD reuse/ASR, 10.6-min polishing, 72-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($8.92/mo)."
+summary = "Pairs 61.8 MGD reuse/ASR, 84% RO Blend, 72-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($9.19/mo)."
 
 [[gate_check]]
 id = "arid_contaminant_polish"
-name = "Finished Lake Mead Salinity/DBP Eq (from 7.5 ppb Peak)"
+name = "Finished Lake Mead Salinity (TDS) (from 620.0 mg/L Peak)"
 is_holdout = false
-actual = 1.53
-threshold = 1.80
+actual = 145.15
+threshold = 180.00
 op = "<="
-unit = "ppb"
+unit = "mg/L"
 passed = true
 note = "Ozone/GAC polishing controls Lake Mead organic/salinity spikes cleanly below health bars."
 
@@ -78,7 +78,7 @@ note = "Ozone/GAC polishing controls Lake Mead organic/salinity spikes cleanly b
 id = "arid_supply_balance"
 name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
 is_holdout = false
-actual = 131.98
+actual = 131.99
 threshold = 115.00
 op = ">="
 unit = "%"
@@ -111,7 +111,7 @@ note = "Commercial AWWA C151 velocity ceiling across 28 miles of regional spine.
 id = "arid_bill_cap"
 name = "Net Monthly Household Bill Delta (36% USBR Colorado River Conservation + NDEP BIL + SNWA)"
 is_holdout = false
-actual = 8.92
+actual = 9.19
 threshold = 11.50
 op = "<="
 unit = "$/mo"
@@ -122,7 +122,7 @@ note = "36% USBR Colorado River Conservation + NDEP BIL + SNWA hold household bi
 id = "holdout_arid_drought"
 name = "Unseen -28% Colorado River / Lake Mead Deep-Shortage Coverage"
 is_holdout = true
-actual = 107.89
+actual = 107.90
 threshold = 100.00
 op = ">="
 unit = "%"
@@ -131,14 +131,14 @@ note = "Horizon Lateral, indoor reuse banking & AB 356 turf removal sustain >=10
 
 [[gate_check]]
 id = "holdout_contam_surge"
-name = "Unseen +45% Lake Mead Salinity/DBP Eq Plume Surge"
+name = "Unseen +45% Lake Mead Salinity (TDS) Plume Surge"
 is_holdout = true
-actual = 2.22
-threshold = 2.90
+actual = 210.46
+threshold = 280.00
 op = "<="
-unit = "ppb"
+unit = "mg/L"
 passed = true
-note = "Catches thin-bed polishing proxies under +45% Lake Mead Salinity/DBP Eq surge."
+note = "Catches thin-bed polishing proxies under +45% Lake Mead Salinity (TDS) surge."
 
 [[gate_check]]
 id = "holdout_heatwave_vel"
@@ -155,7 +155,7 @@ note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks.
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
 is_holdout = true
-actual = 2744.15
+actual = 2833.41
 threshold = 3574.14
 op = "<="
 unit = "$M"
