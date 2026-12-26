@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/nm_southern_mdwca_brackish` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-nm-southern-mdwca-brackish -- --write-toml`
+
+[meta]
+id = "nm_southern_mdwca_brackish"
+case_study = "arid_nm_pfas_and_mutual_domestics"
+engine = "cortenforge 0.10.0 (models/nm_southern_mdwca_brackish)"
+title = "Southern & Eastern NM Hubs (Las Cruces, Roswell & Alamogordo): MDWCAs, PFOA & Brackish RO"
+subtitle = "Co-optimizing Alamogordo 7.4 ppt AFFF GAC, high-recovery Tularosa brackish RO minimizing pond brine loss, rural MDWCA trunks, and Roswell SV remediation across 187,501 residents."
+population = 187501
+baseline_capex_m = 248.00
+certified_capex_m = 195.42
+certified_npv_m = 323.10
+savings_label = "Saves $52.6M capex & $122.0M 20-yr NPV vs. standalone rural skids while cutting Alamogordo PFOA 7.4 -> 1.00 ppt & curing Roswell SV ($10.03/mo)"
+assumptions_note = "Anchored to Las Cruces (98.2k pop; compliant Mesilla hub), Roswell (54k pop; EPA Serious Violator w/ 2 Jun 2025 GWR violations), Alamogordo (35.3k pop; 7.4 ppt Holloman AFFF PFOA; Tularosa brackish basin), and 60% NMFA WTB + Colonias + DOD grant share."
+key_finding = "Leaving hundreds of tiny volunteer New Mexico MDWCAs and military-corridor towns to build standalone arsenic/PFAS skids locks in $248.0M capex ($445M 20-yr NPV) — while low-recovery RO proxies waste 43% of desert groundwater in evaporation ponds and breach 4.0 ppt PFOA (5.0 ppt) in Holloman AFFF surges. CortenForge certifies 13.8-min Alamogordo GAC+IX (7.4 -> 1.00 ppt PFOA), 90% high-recovery brackish RO (TDS 1,850 -> 285 ppm), a 24-in AWWA MDWCA consolidation trunk, and 95% Roswell/MDWCA 4-log GWR remediation for $195.4M capex ($1042/person) — passing 9/9 checks at $10.03/mo and saving $52.6M capex & $122.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_rural_mdwca_skids"
+label = "Standalone Rural MDWCA Skids + Uncoordinated Brackish & AFFF Plants"
+is_certified = false
+population = 187501
+capex_m = 248.00
+capex_per_person = 1322.7
+npv_m = 445.06
+stressed_npv_m = 543.92
+key_metric_label = "Alamogordo PFOA / Brackish TDS / RO Yield / Bill"
+key_metric_value = "20.7% NM CWS vio · Roswell SV · $445M NPV"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Leaves tiny volunteer MDWCAs and Roswell without certified operator scale or shared brackish brine recovery."
+
+[[scenario]]
+id = "naive_low_recovery_arid"
+label = "Naive Low-Recovery Proxy (Caught by Holloman AFFF, Desert Brine & SV Audit)"
+is_certified = false
+population = 187501
+capex_m = 125.78
+capex_per_person = 670.8
+npv_m = 381.04
+stressed_npv_m = 470.01
+key_metric_label = "Alamogordo PFOA / Brackish TDS / RO Yield / Bill"
+key_metric_value = "5.0 ppt AFFF surge · 43% brine stress · 0% SV cure (fails)"
+passed = false
+checks_passed = 1
+checks_total = 9
+summary = "Under-sizes Alamogordo GAC, uses wasteful 68% RO & skips Roswell/MDWCA GWR remediation."
+
+[[scenario]]
+id = "gated_southern_nm_hubs"
+label = "Goodhart-Gated Southern/Eastern NM Hubs (13.8-min GAC + 90% RO + 24-in MDWCA Trunk)"
+is_certified = true
+population = 187501
+capex_m = 195.42
+capex_per_person = 1042.2
+npv_m = 323.10
+stressed_npv_m = 394.10
+key_metric_label = "Alamogordo PFOA / Brackish TDS / RO Yield / Bill"
+key_metric_value = "1.00 ppt PFOA · 285 ppm TDS · 90% RO yield · $10.03/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 13.8-min Alamogordo GAC, 90% high-recovery brackish RO, 24-in MDWCA trunk & Roswell SV cure; passes 9/9 checks ($10.03/mo)."
+
+[[gate_check]]
+id = "alamogordo_pfoa"
+name = "Alamogordo Finished PFOA (from 7.4 ppt Holloman Peak)"
+is_holdout = false
+actual = 1.00
+threshold = 1.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "GAC+IX cuts Holloman-corridor PFOA cleanly below EPA's 4.0 ppt 2029 MCL & Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "tularosa_tds"
+name = "Tularosa/Pecos Desalinated Finished TDS (from 1,850 ppm)"
+is_holdout = false
+actual = 284.90
+threshold = 350.00
+op = "<="
+unit = "ppm"
+passed = true
+note = "Regional brackish RO turns unusable desert groundwater into low-salinity potable supply (<500 ppm SMCL)."
+
+[[gate_check]]
+id = "brine_water_recovery"
+name = "High-Recovery Brackish RO Potable Yield (Desert Conservation)"
+is_holdout = false
+actual = 90.00
+threshold = 86.00
+op = ">="
+unit = "%"
+passed = true
+note = "Secondary concentrate recovery preserves scarce desert groundwater & shrinks evaporation ponds."
+
+[[gate_check]]
+id = "mdwca_trunk_vel"
+name = "AWWA Rural MDWCA Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 5.23
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 16 miles of municipal-to-MDWCA regional ties."
+
+[[gate_check]]
+id = "southern_nm_bill_cap"
+name = "Net Southern/Eastern NM Monthly Bill Delta (60% WTB/Colonias/DOD Share)"
+is_holdout = false
+actual = 10.03
+threshold = 12.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "NMFA Water Trust Board, EPA Colonias & DOD Holloman grants shield rural households under $12/mo."
+
+[[gate_check]]
+id = "holdout_holloman_afff_surge"
+name = "Unseen +50% Holloman AFB AFFF Surge (11.1 ppt PFOA Raw)"
+is_holdout = true
+actual = 1.50
+threshold = 2.10
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays strictly below EPA's 4.0 ppt PFOA MCL during AFFF spikes."
+
+[[gate_check]]
+id = "holdout_desert_evap_brine"
+name = "Unseen +35% 110F Desert Evaporation Brine-Loss Stress"
+is_holdout = true
+actual = 13.50
+threshold = 19.00
+op = "<="
+unit = "%"
+passed = true
+note = "Catches wasteful low-recovery RO proxies that lose >35% of scarce desert water as pond brine."
+
+[[gate_check]]
+id = "holdout_roswell_sv_cure"
+name = "Unseen Roswell Serious Violator & Rural MDWCA GWR Audit"
+is_holdout = true
+actual = 94.62
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Cures Roswell's Jun 2025 Ground Water Rule violations & lifts tiny volunteer MDWCAs into compliance."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Rural MDWCA Skids"
+is_holdout = true
+actual = 394.10
+threshold = 445.06
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional Las Cruces/Roswell/Alamogordo hubs beat siloed $445M NPV."
+

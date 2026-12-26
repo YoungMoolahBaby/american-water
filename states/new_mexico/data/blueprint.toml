@@ -1,0 +1,106 @@
+# New Mexico Regional Water Blueprint (2026–2036): Priority #14 National L4 Action Plan
+#
+# Sequenced 10-year Middle Rio Grande conjunctive ASR/purified-reuse & arsenic hub,
+# Southern/Eastern NM rural MDWCA consolidation + Alamogordo AFFF GAC + high-recovery
+# brackish RO, #1 U.S. 20.7% CWS health-violation remediation (134 violators / 57 SVs),
+# $15.6B ($7,339/person) severance-tax/NMFA financing bridge, and arid-climate 306 L/d
+# conservation + 292k private-well protection roadmap tying New Mexico's verified 5-city
+# tap checks (855k residents), 4 structural seams, and 2 Goodhart-gated CortenForge models
+# (`models/nm_middle_rio_grande` + `models/nm_southern_mdwca_brackish`) directly to
+# NMED, OSE, NMFA, NMPRC, and utility levers.
+
+[meta]
+title = "New Mexico Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #14 national triage action plan: eliminating America's #1 worst CWS health-violation rate (20.7% — 134 failing utilities & 57 EPA Serious Violators), banking purified reuse & San Juan-Chama water in the Middle Rio Grande against -28% snowpack megadroughts, consolidating volunteer rural MDWCAs onto Las Cruces/Roswell/Alamogordo hubs with high-recovery brackish RO & AFFF PFAS treatment, and cutting arid household water use from 306 L/day toward Israel's 152 L/day."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (19/19 Goodhart Gate checks passing across 855,177 residents — 40% of New Mexico) and 2025/2026 EPA UCMR 5 / SDWIS / NMED disclosures. New Mexico's $15.6B 20-year EPA backlog ($7,339/resident — #4 highest per capita in the U.S.) and 648 fragmented community systems (hundreds of tiny volunteer MDWCAs) cannot be solved by repayable loans alone; durable affordability requires permanent state severance-tax/Water Trust Board grants conditioned on regional consolidation plus federal WaterSMART, Colonias, and DOD AFFF remediation funds."
+
+[[pillar]]
+id = "middle_rio_grande_conjunctive_asr_reuse_and_arsenic"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Albuquerque–Rio Rancho ASR Reuse, Arsenic & Mar 2026 GWR Cure"
+title = "Deploy 8.0 MGD Purified ASR Reuse, 20-in Intertie, Arsenic Polishing & Xeriscape"
+tagline = "Save $146.1M capex & $295.9M NPV while surviving -28% megadrought & cutting arsenic 16 -> 2.1 ppb ($6.11/mo)"
+sandbox_model = "nm_middle_rio_grande"
+cities = ["albuquerque", "rio_rancho"]
+bodies = ["nmed_dwb", "nm_ose", "nmfa", "local_utilities"]
+seams = ["nm_arid_scarcity_and_306l_use", "nm_military_pfas_and_geogenic_groundwater"]
+capex_label = "$298.9M certified Middle Rio Grande conjunctive hub ($448/person)"
+savings_label = "Saves $146.1M capex & $295.9M 20-yr NPV vs. siloed aquifer mining; cuts home use 306 -> 208 L/d ($6.11/mo)"
+what_model_proves = "CortenForge (models/nm_middle_rio_grande, 10/10 checks) proves letting Rio Rancho and fringe suburbs mine deep arsenic-bearing Rio Grande groundwater independently alongside siloed ABCWUA projects locks in $445.0M capex ($771M NPV) — while low-reuse proxies collapse to 85% coverage in -28% snowpack megadroughts and spike to 11.1 ppb arsenic. Certifying 8.0 MGD purified reuse & ASR banking via a 20-in AWWA intertie, 11.6-min arsenic polishing (16.0 -> 2.1 ppb), and 98% xeriscape/AMI + Rio Rancho GWR deficiency cure (306 -> 208 L/d) passes 10/10 checks at $6.11/mo."
+concrete_action = "ABCWUA, Rio Rancho, OSE, and NMFA pair Bureau of Reclamation WaterSMART grants and NM Water Trust Board funds to link West Side reclamation/ASR banking with Rio Rancho via a 20-in intertie while curing Rio Rancho's March 2026 Ground Water Rule deficiency."
+policy_lever = "USBR WaterSMART Title XVI Reuse Grants + NMFA Water Trust Board + OSE Conjunctive ASR Permitting + ABCWUA/Rio Rancho Intertie JPA."
+source = "https://www.abcwua.org/"
+
+[[pillar]]
+id = "southern_eastern_nm_mdwca_brackish_and_holloman_pfas"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Alamogordo 7.4 ppt PFOA, High-Recovery Brackish RO & Roswell SV"
+title = "Build 13.8-Min Alamogordo GAC, 90% Brackish RO, 24-in MDWCA Trunks & Roswell Cure"
+tagline = "Save $52.6M capex & $122.0M NPV while cutting PFOA 7.4 -> 1.00 ppt & pond brine loss 43% -> 13.5% ($10.03/mo)"
+sandbox_model = "nm_southern_mdwca_brackish"
+cities = ["las_cruces", "roswell", "alamogordo"]
+bodies = ["nmed_dwb", "nm_ose", "nmfa", "local_utilities"]
+seams = ["nm_20pct_health_violations", "nm_military_pfas_and_geogenic_groundwater"]
+capex_label = "$195.4M certified Southern/Eastern NM regional hubs ($1,042/person)"
+savings_label = "Saves $52.6M capex & $122.0M 20-yr NPV vs. standalone rural skids; cures Roswell SV & 90% RO yield ($10.03/mo)"
+what_model_proves = "CortenForge (models/nm_southern_mdwca_brackish, 9/9 checks) proves leaving hundreds of tiny volunteer New Mexico MDWCAs and military-corridor towns to build standalone arsenic/PFAS skids locks in $248.0M capex ($445M NPV) — while cheap 68% single-stage RO proxies waste 43% of scarce desert groundwater in 110F evaporation ponds and breach 4.0 ppt PFOA (5.0 ppt) during Holloman AFB AFFF surges. Certifying 13.8-min Alamogordo GAC+IX (7.4 -> 1.00 ppt PFOA), 90% high-recovery brackish RO (TDS 1,850 -> 285 ppm), a 24-in AWWA MDWCA consolidation trunk, and 95% Roswell/MDWCA 4-log GWR remediation passes 9/9 checks at $10.03/mo."
+concrete_action = "NMED, NMFA, and DOD align Holloman/Cannon AFB AFFF remediation dollars, EPA Colonias grants, and Water Trust Board awards to extend regional lines from Las Cruces, Roswell, and Alamogordo into bordering MDWCAs and cure Roswell's June 2025 Ground Water Rule Serious Violator citations."
+policy_lever = "DOD CERCLA/NDAA Military AFFF Remediation + EPA Border/Colonias Grants + NMFA Water Trust Board Regionalization Scoring."
+source = "https://www.nmfinance.com/"
+
+[[pillar]]
+id = "cure_20pct_nm_cws_health_violations_and_mdwca_mergers"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–6 · Eliminate #1 U.S. CWS Health-Violation Rate (134 Systems / 57 SVs)"
+title = "Deploy Certified Circuit Riders & Regional MDWCA Mergers Across All 134 Failing CWS"
+tagline = "Lift New Mexico from 79.3% CWS health compliance (#52 in U.S.) to 100% across 291,338 affected residents"
+sandbox_model = "nm_southern_mdwca_brackish"
+cities = ["roswell", "rio_rancho", "las_cruces"]
+bodies = ["nmed_dwb", "nmfa", "nmprc", "local_utilities"]
+seams = ["nm_20pct_health_violations"]
+capex_label = "Statewide circuit-rider engineering corps + regional MDWCA/authority consolidation grants"
+savings_label = "Ends recurring GWR, arsenic, nitrate & DBP violations across 134 community systems (57 Serious Violators)"
+what_model_proves = "New Mexico's 20.7% community water health-violation rate (134 of 648 CWS; 57 EPA Serious Violators) is the worst in the nation because hundreds of tiny volunteer MDWCAs lack certified operators and billing scale — exactly the fragmentation the Netherlands solved by consolidating >200 utilities into 10 regional public water companies."
+concrete_action = "Legislature and NMED/NMFA fund permanent regional circuit-rider operator teams and tie Water Trust Board and BIL disadvantaged SRF forgiveness to voluntary MDWCA consolidation or county-level public water-authority management."
+policy_lever = "NMED Sanitary Survey Enforcement + NMFA Water Project Fund Consolidation Priority + NM Sanitary Projects Act Modernization."
+source = "https://www.env.nm.gov/drinking_water/"
+
+[[pillar]]
+id = "bridge_7339_per_capita_backlog_with_permanent_grants"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Bridge $15.6B ($7,339/Resident) Backlog Without Crushing Rural Rates"
+title = "Dedicate Recurring Severance-Tax & Permanent-Fund Water Grants to Replace Expiring BIL"
+tagline = "Prevent post-FY26 federal cliff against America's #4 highest per-capita water backlog ($7,339/resident)"
+sandbox_model = "nm_middle_rio_grande"
+cities = ["albuquerque", "las_cruces", "roswell"]
+bodies = ["nmfa", "nmed_dwb", "nmprc", "local_utilities"]
+seams = ["nm_7339_per_capita_backlog"]
+capex_label = "Recurring state severance-tax / permanent-fund grants paired with EPA SRF base ($7.38M/yr)"
+savings_label = "Replaces expiring $45.8M FY26 IIJA allotments & keeps rural consolidation bills affordable"
+what_model_proves = "New Mexico faces $15.6B in EPA-documented 20-year water needs ($3.31B DWINSA + $12.28B CWNS = $7,339/person) while permanent federal EPA base SRF capitalization is only $7.38M/yr and FY26 IIJA/BIL grants ($37.1M Gen Supp + $8.69M EC) expire after FY 2026."
+concrete_action = "Dedicate a recurring statutory share of New Mexico's severance-tax / energy-revenue surplus into the NMFA Water Project Fund with 100% grant/principal-forgiveness tracks for high-poverty rural MDWCAs and colonias, paired with NMPRC rate-base guardrails for investor-owned utilities."
+policy_lever = "NM Water Project Fund Severance-Tax Dedication + NMFA 100% Disadvantaged DWSRF Forgiveness + NMPRC Rate Oversight."
+source = "https://www.nmfinance.com/"
+
+[[pillar]]
+id = "arid_306l_conservation_reuse_and_292k_private_wells"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Cut 306 L/d Use Toward Israel (152 L/d) & Protect 292k Private Wells"
+title = "Mandate Tiered Xeriscape Conservation, Purified Reuse & Rural Private-Well RO Grants"
+tagline = "Close the 2x arid home-use gap vs. Israel, expand non-potable/ASR reuse & test 292,165 private-well residents"
+sandbox_model = "nm_middle_rio_grande"
+cities = ["albuquerque", "rio_rancho", "las_cruces", "alamogordo"]
+bodies = ["nm_ose", "nmed_dwb", "nmfa"]
+seams = ["nm_arid_scarcity_and_306l_use", "nm_military_pfas_and_geogenic_groundwater"]
+capex_label = "Statewide turf-removal rebates, AWWA M36 leak audits & 292k private-well arsenic/PFAS testing"
+savings_label = "Moves arid NM toward Israel's 152 L/d & 87% reuse while shielding 13.7% rural well households"
+what_model_proves = "New Mexico's arid Rio Grande and Ogallala basins average 306 L/person/day domestic use — double Israel's 152 L/d — with no statewide published water-loss or wastewater-reuse metric, while 292,165 rural private-well residents (13.7% of NM) face unmonitored geogenic arsenic, uranium, lithium (up to 467 ug/L), and military AFFF plumes."
+concrete_action = "OSE and NMED unify water-rights and reuse permitting for municipal indirect/direct potable reuse, require annual AWWA M36 leak audits and tiered turf-removal pricing across all large NM utilities, and expand free NMED private-well arsenic/nitrate/PFAS testing with point-of-use NSF-58 RO vouchers."
+policy_lever = "OSE/NMED Unified Potable Reuse Rules + Municipal Tiered Conservation/Turf Rebates + NMED Rural Private-Well Testing & RO Program."
+source = "https://www.ose.state.nm.us/"

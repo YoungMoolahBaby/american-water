@@ -1,0 +1,8 @@
+[package]
+name = "american-water-nm-middle-rio-grande"
+version = "0.1.0"
+edition = "2024"
+description = "Goodhart-gated CortenForge model for Priority #14 New Mexico: Middle Rio Grande conjunctive surface/ASR & purified reuse (Albuquerque ABCWUA & Rio Rancho)."
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

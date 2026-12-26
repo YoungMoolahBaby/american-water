@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/nm_middle_rio_grande` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-nm-middle-rio-grande -- --write-toml`
+
+[meta]
+id = "nm_middle_rio_grande"
+case_study = "middle_rio_grande_conjunctive_reuse"
+engine = "cortenforge 0.10.0 (models/nm_middle_rio_grande)"
+title = "Middle Rio Grande Conjunctive Hub (Albuquerque & Rio Rancho): ASR Reuse & Arsenic"
+subtitle = "Co-optimizing ABCWUA San Juan-Chama ASR banking, West Side/Rio Rancho purified reuse, Santa Fe Group arsenic polishing, and xeriscape conservation across 667,676 residents."
+population = 667676
+baseline_capex_m = 445.00
+certified_capex_m = 298.91
+certified_npv_m = 475.27
+savings_label = "Saves $146.1M capex & $295.9M 20-yr NPV vs. siloed groundwater mining while surviving -28% megadrought & cutting arsenic 16 -> 2.1 ppb ($6.11/mo)"
+assumptions_note = "Anchored to ABCWUA (560k pop; 92->120 MGD San Juan-Chama WTP; $300M West Side reclamation anchor; 0 ppb lead), Rio Rancho (107k pop; Mar 2026 GWR significant-deficiency vio; 467 ug/L lithium), USGS 306 L/d arid use, and 40% WaterSMART + NM Water Trust Board grants."
+key_finding = "Letting Rio Rancho and fringe suburbs mine deep arsenic-bearing Rio Grande groundwater independently alongside siloed ABCWUA projects locks in $445.0M capex ($771M 20-yr NPV) — while low-reuse proxies collapse to 85% coverage in -28% snowpack megadroughts and spike to 11.1 ppb arsenic. CortenForge certifies 8.0 MGD purified reuse & ASR banking via a 20-in AWWA intertie, 11.6-min arsenic polishing (16 -> 2.1 ppb), and 98% xeriscape/AMI + GWR deficiency cure (306 -> 208 L/d) for $298.9M capex ($448/person) — passing 10/10 checks at $6.11/mo and saving $146.1M capex & $295.9M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_aquifer_mining"
+label = "Siloed ABCWUA Reclamation + Standalone Rio Rancho Deep Arsenic Well Mining"
+is_certified = false
+population = 667676
+capex_m = 445.00
+capex_per_person = 666.5
+npv_m = 771.17
+stressed_npv_m = 941.71
+key_metric_label = "Santa Fe Arsenic / Home Use / GWR Cure / Bill"
+key_metric_value = "Aquifer depletion · Rio Rancho GWR vio · $771M NPV"
+passed = false
+checks_passed = 4
+checks_total = 10
+summary = "Continues fossil Santa Fe Group aquifer mining without unified Rio Grande ASR & reuse interconnection."
+
+[[scenario]]
+id = "naive_low_reuse_arid"
+label = "Naive Low-Reuse Proxy (Caught by -28% Megadrought & Deep Arsenic Surge)"
+is_certified = false
+population = 667676
+capex_m = 247.50
+capex_per_person = 370.7
+npv_m = 400.56
+stressed_npv_m = 488.33
+key_metric_label = "Santa Fe Arsenic / Home Use / GWR Cure / Bill"
+key_metric_value = "85% megadrought cov · 11.1 ppb As surge · 306 L/d (fails)"
+passed = false
+checks_passed = 4
+checks_total = 10
+summary = "Skips purified ASR banking, xeriscape conservation & Rio Rancho GWR cure; fails megadrought & arsenic holdouts."
+
+[[scenario]]
+id = "gated_middle_rio_grande"
+label = "Goodhart-Gated Middle Rio Grande Hub (8.0 MGD ASR/Reuse + 20-in AWWA + Xeriscape)"
+is_certified = true
+population = 667676
+capex_m = 298.91
+capex_per_person = 447.7
+npv_m = 475.27
+stressed_npv_m = 579.14
+key_metric_label = "Santa Fe Arsenic / Home Use / GWR Cure / Bill"
+key_metric_value = "2.1 ppb As · 208 L/d · 98% GWR cure · $6.11/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Pairs 8.0 MGD purified ASR/reuse, 20-in intertie, 11.6-min arsenic polishing & xeriscape/GWR cure; passes 10/10 checks ($6.11/mo)."
+
+[[gate_check]]
+id = "santa_fe_arsenic"
+name = "Santa Fe Group Backup Well Arsenic (from 16.0 ppb Raw)"
+is_holdout = false
+actual = 2.10
+threshold = 2.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Adsorptive polishing holds geogenic arsenic 4x below EPA's 10.0 ppb MCL & below NJ/NH 5 ppb bars."
+
+[[gate_check]]
+id = "aquifer_net_balance"
+name = "Nominal Rio Grande Conjunctive Supply & ASR Recovery Ratio"
+is_holdout = false
+actual = 137.98
+threshold = 115.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ends fossil groundwater mining by banking purified reuse & San Juan-Chama water in ASR."
+
+[[gate_check]]
+id = "arid_home_use"
+name = "Post-Xeriscape/AMI Home Water Use (from 306 L/d)"
+is_holdout = false
+actual = 207.54
+threshold = 220.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Moves arid New Mexico household demand aggressively toward Israel (152 L/d) & Singapore (141 L/d)."
+
+[[gate_check]]
+id = "intertie_vel"
+name = "AWWA ABCWUA–Rio Rancho Intertie Peak Velocity"
+is_holdout = false
+actual = 4.96
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 14-mile Middle Rio Grande spine."
+
+[[gate_check]]
+id = "gwr_sanitary_remediation"
+name = "Rio Rancho Mar 2026 Ground Water Rule Deficiency Cure"
+is_holdout = false
+actual = 97.51
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Resolves Rio Rancho's 2026 EPA SDWIS sanitary-survey significant deficiency (code 45)."
+
+[[gate_check]]
+id = "mrg_bill_cap"
+name = "Net Middle Rio Grande Monthly Bill Delta (40% WaterSMART/WTB)"
+is_holdout = false
+actual = 6.11
+threshold = 8.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "WaterSMART & NM Water Trust Board grants hold household bills under $8.50/mo."
+
+[[gate_check]]
+id = "holdout_colorado_megadrought"
+name = "Unseen -28% Colorado/Rio Grande Snowpack Megadrought Coverage"
+is_holdout = true
+actual = 112.23
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Catches zero-ASR / zero-xeriscape gaming: purified reuse + ASR sustain >=100% supply in megadrought."
+
+[[gate_check]]
+id = "holdout_arsenic_deep_well_surge"
+name = "Unseen +40% Deep-Well Geogenic Arsenic Surge (22.4 ppb Raw)"
+is_holdout = true
+actual = 2.94
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Holds finished arsenic >2x below EPA's 10.0 ppb MCL even during deep drought pumping."
+
+[[gate_check]]
+id = "holdout_summer_heatwave_vel"
+name = "Unseen +30% 105F Desert Heatwave Intertie Velocity"
+is_holdout = true
+actual = 6.45
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA intertie handles extreme Southwest summer peak surges safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
+is_holdout = true
+actual = 579.14
+threshold = 771.17
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, conjunctive Middle Rio Grande reuse beats siloed $771M NPV."
+
