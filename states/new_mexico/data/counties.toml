@@ -1,0 +1,7187 @@
+[meta]
+state_id = "new_mexico"
+state_name = "New Mexico"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2024
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "35001"
+name = "Bernalillo County"
+population = 672572
+cws_count = 46
+small_cws_count = 41
+cws_pop_served = 641873
+gw_cws_count = 41
+sw_cws_count = 5
+health_vio_cws = 23
+serious_vio_cws = 0
+health_vio_total = 103
+max_lead_ppb = 21
+lead_over_5ppb_cws = 5
+pfas_exceed_cws = 0
+pfas_tested_cws = 5
+
+[[county]]
+fips = "35003"
+name = "Catron County"
+population = 3803
+cws_count = 9
+small_cws_count = 9
+cws_pop_served = 1970
+gw_cws_count = 9
+sw_cws_count = 0
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 5
+max_lead_ppb = 26
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "35005"
+name = "Chaves County"
+population = 63668
+cws_count = 10
+small_cws_count = 8
+cws_pop_served = 63200
+gw_cws_count = 10
+sw_cws_count = 0
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 5
+max_lead_ppb = 7
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "35006"
+name = "Cibola County"
+population = 26741
+cws_count = 9
+small_cws_count = 8
+cws_pop_served = 15653
+gw_cws_count = 9
+sw_cws_count = 0
+health_vio_cws = 5
+serious_vio_cws = 0
+health_vio_total = 21
+max_lead_ppb = 4
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "35007"
+name = "Colfax County"
+population = 12312
+cws_count = 14
+small_cws_count = 12
+cws_pop_served = 22078
+gw_cws_count = 7
+sw_cws_count = 7
+health_vio_cws = 10
+serious_vio_cws = 0
+health_vio_total = 70
+max_lead_ppb = 17
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 3
+
+[[county]]
+fips = "35009"
+name = "Curry County"
+population = 47321
+cws_count = 9
+small_cws_count = 7
+cws_pop_served = 52420
+gw_cws_count = 9
+sw_cws_count = 0
+health_vio_cws = 4
+serious_vio_cws = 0
+health_vio_total = 14
+max_lead_ppb = 19
+lead_over_5ppb_cws = 1
+max_pfas_ppt = 17.7
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 2
+
+[[county]]
+fips = "35011"
+name = "De Baca County"
+population = 1672
+cws_count = 2
+small_cws_count = 2
+cws_pop_served = 2243
+gw_cws_count = 2
+sw_cws_count = 0
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 9
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "35013"
+name = "Doña Ana County"
+population = 226534
+cws_count = 45
+small_cws_count = 34
+cws_pop_served = 252882
+gw_cws_count = 45
+sw_cws_count = 0
+health_vio_cws = 17
+serious_vio_cws = 0
+health_vio_total = 56
+max_lead_ppb = 7
+lead_over_5ppb_cws = 2
+max_pfas_ppt = 4.2
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 12
+
+[[county]]
+fips = "35015"
+name = "Eddy County"
+population = 60654
+cws_count = 14
+small_cws_count = 11
+cws_pop_served = 61523
+gw_cws_count = 14
+sw_cws_count = 0
+health_vio_cws = 7
+serious_vio_cws = 0
+health_vio_total = 19
+max_lead_ppb = 17.9
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 3
+
+[[county]]
+fips = "35017"
+name = "Grant County"
+population = 27512
+cws_count = 17
+small_cws_count = 16
+cws_pop_served = 26073
+gw_cws_count = 17
+sw_cws_count = 0
+health_vio_cws = 4
+serious_vio_cws = 0
+health_vio_total = 9
+max_lead_ppb = 12
+lead_over_5ppb_cws = 4
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "35019"
+name = "Guadalupe County"
+population = 4334
+cws_count = 7
+small_cws_count = 7
+cws_pop_served = 4412
+gw_cws_count = 7
+sw_cws_count = 0
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 23
+max_lead_ppb = 2.5
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "35021"
+name = "Harding County"
+population = 643
+cws_count = 2
+small_cws_count = 2
+cws_pop_served = 758
+gw_cws_count = 2
+sw_cws_count = 0
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 0
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "35023"
+name = "Hidalgo County"
+population = 3979
+cws_count = 4
+small_cws_count = 4
+cws_pop_served = 3741
+gw_cws_count = 4
+sw_cws_count = 0
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 23
+max_lead_ppb = 4.8
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "35025"
+name = "Lea County"
+population = 73503
+cws_count = 10
+small_cws_count = 6
+cws_pop_served = 65382
+gw_cws_count = 10
+sw_cws_count = 0
+health_vio_cws = 4
+serious_vio_cws = 0
+health_vio_total = 9
+max_lead_ppb = 3.5
+lead_over_5ppb_cws = 0
+max_pfas_ppt = 5.3
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 3
+
+[[county]]
+fips = "35027"
+name = "Lincoln County"
+population = 20047
+cws_count = 21
+small_cws_count = 20
+cws_pop_served = 27677
+gw_cws_count = 20
+sw_cws_count = 1
+health_vio_cws = 8
+serious_vio_cws = 0
+health_vio_total = 21
+max_lead_ppb = 36.1
+lead_over_5ppb_cws = 6
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "35028"
+name = "Los Alamos County"
+population = 19420
+cws_count = 1
+small_cws_count = 0
+cws_pop_served = 25000
+gw_cws_count = 1
+sw_cws_count = 0
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 1.3
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "35029"
+name = "Luna County"
+population = 25573
+cws_count = 5
+small_cws_count = 4
+cws_pop_served = 19426
+gw_cws_count = 5
+sw_cws_count = 0
+health_vio_cws = 4
+serious_vio_cws = 0
+health_vio_total = 16
+max_lead_ppb = 13
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "35031"
+name = "McKinley County"
+population = 69073
+cws_count = 16
+small_cws_count = 15
+cws_pop_served = 26362
+gw_cws_count = 16
+sw_cws_count = 0
+health_vio_cws = 11
+serious_vio_cws = 0
+health_vio_total = 52
+max_lead_ppb = 17
+lead_over_5ppb_cws = 4
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "35033"
+name = "Mora County"
+population = 4125
+cws_count = 15
+small_cws_count = 15
+cws_pop_served = 3881
+gw_cws_count = 15
+sw_cws_count = 0
+health_vio_cws = 7
+serious_vio_cws = 0
+health_vio_total = 20
+max_lead_ppb = 6
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "35035"
+name = "Otero County"
+population = 69354
+cws_count = 36
+small_cws_count = 33
+cws_pop_served = 66334
+gw_cws_count = 33
+sw_cws_count = 3
+health_vio_cws = 12
+serious_vio_cws = 0
+health_vio_total = 46
+max_lead_ppb = 17.5
+lead_over_5ppb_cws = 2
+max_pfas_ppt = 7.4
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 3
+
+[[county]]
+fips = "35037"
+name = "Quay County"
+population = 8553
+cws_count = 8
+small_cws_count = 7
+cws_pop_served = 9921
+gw_cws_count = 8
+sw_cws_count = 0
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 7
+max_lead_ppb = 2
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "35039"
+name = "Rio Arriba County"
+population = 39921
+cws_count = 41
+small_cws_count = 40
+cws_pop_served = 26556
+gw_cws_count = 37
+sw_cws_count = 4
+health_vio_cws = 24
+serious_vio_cws = 0
+health_vio_total = 104
+max_lead_ppb = 16
+lead_over_5ppb_cws = 5
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "35041"
+name = "Roosevelt County"
+population = 18879
+cws_count = 6
+small_cws_count = 4
+cws_pop_served = 18619
+gw_cws_count = 6
+sw_cws_count = 0
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 6
+max_lead_ppb = 1.1
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "35043"
+name = "Sandoval County"
+population = 155943
+cws_count = 28
+small_cws_count = 26
+cws_pop_served = 130847
+gw_cws_count = 25
+sw_cws_count = 3
+health_vio_cws = 15
+serious_vio_cws = 0
+health_vio_total = 75
+max_lead_ppb = 38
+lead_over_5ppb_cws = 3
+pfas_exceed_cws = 0
+pfas_tested_cws = 3
+
+[[county]]
+fips = "35045"
+name = "San Juan County"
+population = 120907
+cws_count = 17
+small_cws_count = 9
+cws_pop_served = 104077
+gw_cws_count = 2
+sw_cws_count = 15
+health_vio_cws = 6
+serious_vio_cws = 0
+health_vio_total = 20
+max_lead_ppb = 10
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 8
+
+[[county]]
+fips = "35047"
+name = "San Miguel County"
+population = 26633
+cws_count = 26
+small_cws_count = 25
+cws_pop_served = 20306
+gw_cws_count = 24
+sw_cws_count = 2
+health_vio_cws = 20
+serious_vio_cws = 0
+health_vio_total = 74
+max_lead_ppb = 8.4
+lead_over_5ppb_cws = 3
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "35049"
+name = "Santa Fe County"
+population = 156507
+cws_count = 44
+small_cws_count = 40
+cws_pop_served = 126326
+gw_cws_count = 37
+sw_cws_count = 7
+health_vio_cws = 28
+serious_vio_cws = 0
+health_vio_total = 85
+max_lead_ppb = 45
+lead_over_5ppb_cws = 6
+pfas_exceed_cws = 0
+pfas_tested_cws = 4
+
+[[county]]
+fips = "35051"
+name = "Sierra County"
+population = 11535
+cws_count = 6
+small_cws_count = 5
+cws_pop_served = 10738
+gw_cws_count = 6
+sw_cws_count = 0
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 30
+max_lead_ppb = 2.7
+lead_over_5ppb_cws = 0
+max_pfas_ppt = 6.7
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 2
+
+[[county]]
+fips = "35053"
+name = "Socorro County"
+population = 16028
+cws_count = 7
+small_cws_count = 6
+cws_pop_served = 17705
+gw_cws_count = 7
+sw_cws_count = 0
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 4
+max_lead_ppb = 5.2
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "35055"
+name = "Taos County"
+population = 34484
+cws_count = 43
+small_cws_count = 42
+cws_pop_served = 19890
+gw_cws_count = 43
+sw_cws_count = 0
+health_vio_cws = 21
+serious_vio_cws = 0
+health_vio_total = 58
+max_lead_ppb = 14
+lead_over_5ppb_cws = 6
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "35057"
+name = "Torrance County"
+population = 15699
+cws_count = 18
+small_cws_count = 18
+cws_pop_served = 9132
+gw_cws_count = 18
+sw_cws_count = 0
+health_vio_cws = 11
+serious_vio_cws = 0
+health_vio_total = 40
+max_lead_ppb = 19
+lead_over_5ppb_cws = 4
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "35059"
+name = "Union County"
+population = 3972
+cws_count = 3
+small_cws_count = 3
+cws_pop_served = 3513
+gw_cws_count = 3
+sw_cws_count = 0
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 10
+max_lead_ppb = 1
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "35061"
+name = "Valencia County"
+population = 79263
+cws_count = 18
+small_cws_count = 13
+cws_pop_served = 49873
+gw_cws_count = 18
+sw_cws_count = 0
+health_vio_cws = 8
+serious_vio_cws = 0
+health_vio_total = 28
+max_lead_ppb = 5
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 4
+
+[[utility]]
+pwsid = "NM3510701"
+name = "ALBUQUERQUE WATER SYSTEM"
+county_fips = "35001"
+population = 560326
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3575501"
+name = "UNIVERSITY OF NEW MEXICO"
+county_fips = "35001"
+population = 35000
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3567701"
+name = "KIRTLAND AIR FORCE BASE"
+county_fips = "35001"
+population = 22500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524626"
+name = "ENTRANOSA WATER ASSOCIATION"
+county_fips = "35001"
+population = 8500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3562201"
+name = "SANDIA PEAK UTILITY"
+county_fips = "35001"
+population = 6079
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511701"
+name = "TIERRA WEST ESTATES MHP"
+county_fips = "35001"
+population = 1447
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511001"
+name = "SANDIA KNOLLS WATER SYSTEM"
+county_fips = "35001"
+population = 1098
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3561101"
+name = "TRANQUILLO PINES MDWCA"
+county_fips = "35001"
+population = 814
+source_type = "GW"
+health_vio_3yr = 11
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3553401"
+name = "CORONADO VILLAGE COUNTRY CLUB"
+county_fips = "35001"
+population = 802
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500601"
+name = "TIJERAS (VILLAGE OF)"
+county_fips = "35001"
+population = 541
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510201"
+name = "SOUTH HILLS WATER COMPANY"
+county_fips = "35001"
+population = 506
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3553601"
+name = "SIERRA VISTA MUTUAL DOMESTIC ASSOCIATION"
+county_fips = "35001"
+population = 342
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3562101"
+name = "THE RINCON WATER COOPERATIVE"
+county_fips = "35001"
+population = 276
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3573501"
+name = "DESERT PALMS MOBILE HOME PARK"
+county_fips = "35001"
+population = 270
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3548501"
+name = "GREEN ACRES MOBILE HOME VILLAGE"
+county_fips = "35001"
+population = 255
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3548301"
+name = "FOREST PARK PROPERTY OWNERS COOP"
+county_fips = "35001"
+population = 213
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3553501"
+name = "OLD SANDIA PARK SERVICE CO-OP"
+county_fips = "35001"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3547501"
+name = "BARCELONA MOBILE HOME PARK"
+county_fips = "35001"
+population = 199
+source_type = "SW"
+health_vio_3yr = 14
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510801"
+name = "CHILILI WATER USERS ASSN"
+county_fips = "35001"
+population = 175
+source_type = "GW"
+health_vio_3yr = 18
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3503401"
+name = "PAJARITO MESA MDWCA"
+county_fips = "35001"
+population = 175
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3549301"
+name = "LEISURE MOUNTAIN MHP"
+county_fips = "35001"
+population = 161
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502401"
+name = "GREEN RIDGE MDWCA, INC."
+county_fips = "35001"
+population = 154
+source_type = "GW"
+health_vio_3yr = 14
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3548801"
+name = "HACIENDA DEL SOL #1"
+county_fips = "35001"
+population = 152
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3575801"
+name = "TIJERAS WATER COOPERATIVE"
+county_fips = "35001"
+population = 139
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 21
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511201"
+name = "SIERRA VISTA SOUTH WATER COOP"
+county_fips = "35001"
+population = 128
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3550201"
+name = "HOMESTEAD MOBILE HOME COMMUNITY"
+county_fips = "35001"
+population = 127
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3548901"
+name = "NORTH COURT MOBILE HOME PARK"
+county_fips = "35001"
+population = 117
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501901"
+name = "PAAKWEREE VILLAGE WATER CO-OP ASSOC, INC"
+county_fips = "35001"
+population = 117
+source_type = "GW"
+health_vio_3yr = 13
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500501"
+name = "VENTURA ESTATES HOA"
+county_fips = "35001"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511101"
+name = "LOST HORIZON COOP ASSOCIATION"
+county_fips = "35001"
+population = 95
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3549801"
+name = "LA MESA VILLA MOBILE HOME PARK, LLC"
+county_fips = "35001"
+population = 90
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3548201"
+name = "TIERRA MONTE WATER USERS ASSOCIATION"
+county_fips = "35001"
+population = 78
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3531001"
+name = "WESTERN TERRACE"
+county_fips = "35001"
+population = 76
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.27
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501001"
+name = "SUNSET HILLS ESTATES HOA"
+county_fips = "35001"
+population = 76
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3550001"
+name = "MOUNTAIN VIEW MOBILE HOME PARK"
+county_fips = "35001"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500701"
+name = "FOX HILLS WATER USERS ASSOC"
+county_fips = "35001"
+population = 69
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501201"
+name = "VISTA DE MANANA"
+county_fips = "35001"
+population = 63
+source_type = "GW"
+health_vio_3yr = 10
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500101"
+name = "BEARCAT HOMEOWNERS ASSOCIATION"
+county_fips = "35001"
+population = 60
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3549101"
+name = "CHAMISA MOBILE HOME PARK"
+county_fips = "35001"
+population = 53
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3599801"
+name = "CEDAR CREST MDWC & SWA"
+county_fips = "35001"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3550501"
+name = "SAFARILAND MOBILE HOME PARK"
+county_fips = "35001"
+population = 44
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520001"
+name = "SHIRK MOBILE HOME PARK"
+county_fips = "35001"
+population = 39
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.37
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500901"
+name = "VISTA BONITA WATER COOP"
+county_fips = "35001"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521001"
+name = "QUAIL HOLLOW MDWUA"
+county_fips = "35001"
+population = 28
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 14
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500801"
+name = "OAKLAND HEIGHTS HOMEOWNERS ASSOCIATION"
+county_fips = "35001"
+population = 26
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3503301"
+name = "EAST MOUNTAIN WATER HAULING"
+county_fips = "35001"
+population = 0
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3523402"
+name = "RESERVE WATER WORKS"
+county_fips = "35003"
+population = 601
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3580202"
+name = "QUEMADO LAKE WATER ASSOCIATION"
+county_fips = "35003"
+population = 344
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500202"
+name = "QUEMADO MUTUAL WATER & SWA"
+county_fips = "35003"
+population = 286
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3580102"
+name = "HOMESTEAD LANDOWNERS ASSOCIATION"
+county_fips = "35003"
+population = 170
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3523502"
+name = "RANCHO GRANDE WATER ASSOCIATION INC"
+county_fips = "35003"
+population = 166
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500402"
+name = "COYOTE CREEK MUTUAL DOMESTIC WUA"
+county_fips = "35003"
+population = 133
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500902"
+name = "SPRING CANYON RANCH"
+county_fips = "35003"
+population = 116
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3523202"
+name = "PIE TOWN MDWCA"
+county_fips = "35003"
+population = 107
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3523102"
+name = "ARAGON MDWCA"
+county_fips = "35003"
+population = 47
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 26
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520203"
+name = "ROSWELL MUNICIPAL WATER SYSTEM"
+county_fips = "35005"
+population = 54025
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3552903"
+name = "BERRENDO COOPERATIVE WUA"
+county_fips = "35005"
+population = 4304
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3519703"
+name = "DEXTER MUNICIPAL WATER SYSTEM"
+county_fips = "35005"
+population = 1554
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3519903"
+name = "HAGERMAN WATER SYSTEM"
+county_fips = "35005"
+population = 1248
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520103"
+name = "CUMBERLAND COOPERATIVE WUA"
+county_fips = "35005"
+population = 588
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510403"
+name = "FAMBROUGH MDWCA"
+county_fips = "35005"
+population = 439
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520003"
+name = "LAKE ARTHUR WATER DEPARTMENT"
+county_fips = "35005"
+population = 374
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3552803"
+name = "ROSWELL CORRECTIONAL CENTER"
+county_fips = "35005"
+population = 280
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3519803"
+name = "GREENFIELD MDWCA"
+county_fips = "35005"
+population = 246
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3593003"
+name = "WILD WILLYS RV PARK"
+county_fips = "35005"
+population = 142
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3526133"
+name = "GRANTS DOMESTIC WATER SYSTEM"
+county_fips = "35006"
+population = 10523
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3525533"
+name = "MILAN COMMUNITY WATER SYSTEM"
+county_fips = "35006"
+population = 2560
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3525833"
+name = "SAN RAFAEL WATER & SANITATION DISTRICT"
+county_fips = "35006"
+population = 1060
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3525033"
+name = "BLUEWATER WATER AND SANITATION DISTRICT"
+county_fips = "35006"
+population = 492
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510333"
+name = "BLUEWATER ACRES WUA"
+county_fips = "35006"
+population = 331
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3526033"
+name = "BIBO MUTUAL DOMESTIC WATER ASSOC"
+county_fips = "35006"
+population = 241
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3525933"
+name = "SEBOYETA WATER SYSTEM"
+county_fips = "35006"
+population = 209
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3525733"
+name = "SAN MATEO MDWCA"
+county_fips = "35006"
+population = 182
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3525633"
+name = "MOQUINO WATER SYSTEM"
+county_fips = "35006"
+population = 55
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3526704"
+name = "CITY OF RATON/RATON WATER WORKS"
+county_fips = "35007"
+population = 9733
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3531904"
+name = "VILLAGE OF ANGEL FIRE"
+county_fips = "35007"
+population = 6045
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 15
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3530504"
+name = "PHILMONT BOY SCOUT RANCH - HEADQUARTERS"
+county_fips = "35007"
+population = 2000
+source_type = "SW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3526204"
+name = "CIMARRON WATER SYSTEM"
+county_fips = "35007"
+population = 1260
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3526604"
+name = "SPRINGER WATER SYSTEM"
+county_fips = "35007"
+population = 1170
+source_type = "SW"
+health_vio_3yr = 14
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3531804"
+name = "VILLAGE OF EAGLE NEST"
+county_fips = "35007"
+population = 613
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3526404"
+name = "MAXWELL WATER SYSTEM"
+county_fips = "35007"
+population = 340
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 17
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510104"
+name = "MAXWELL COOPERATIVE WATER USERS ASSOC"
+county_fips = "35007"
+population = 261
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500204"
+name = "FRENCH MDWCA/SWA"
+county_fips = "35007"
+population = 209
+source_type = "SW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3526504"
+name = "MIAMI WATER USERS ASSOCIATION"
+county_fips = "35007"
+population = 135
+source_type = "SW"
+health_vio_3yr = 20
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3550504"
+name = "VERMEJO PARK  -  HEADQUARTERS"
+county_fips = "35007"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500904"
+name = "VAL VERDE 5 PROPERTY OWNERS ASSOCIATION"
+county_fips = "35007"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500404"
+name = "CARISBROOK PROPERTY OWNERS ASSOCIATION"
+county_fips = "35007"
+population = 47
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3526804"
+name = "ANGEL NEST APARTMENTS"
+county_fips = "35007"
+population = 45
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3527305"
+name = "EPCOR WATER NEW MEXICO INC CLOVIS"
+county_fips = "35009"
+population = 41066
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3567905"
+name = "CANNON AIR FORCE BASE WATER SYSTEM"
+county_fips = "35009"
+population = 7832
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.59
+lead_year = 2026
+pfas_peak_ppt = 17.7
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NM3527605"
+name = "TEXICO WATER SYSTEM"
+county_fips = "35009"
+population = 1426
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3527505"
+name = "MELROSE WATER SYSTEM"
+county_fips = "35009"
+population = 1296
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520005"
+name = "LONGHORN ESTATES MDWCA"
+county_fips = "35009"
+population = 264
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3553205"
+name = "DESERT VILLAGE RV & MOBILE HOME PARK"
+county_fips = "35009"
+population = 223
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3527405"
+name = "GRADY WATER SYSTEM"
+county_fips = "35009"
+population = 127
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 19
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3550905"
+name = "TURQUOISE ESTATES WATER COOP"
+county_fips = "35009"
+population = 97
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510005"
+name = "DESERT RANCH MDWCA"
+county_fips = "35009"
+population = 89
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3527706"
+name = "FORT SUMNER MUNICIPAL WATER SYSTEM"
+county_fips = "35011"
+population = 1789
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3552206"
+name = "VALLEY MDWCA"
+county_fips = "35011"
+population = 454
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511707"
+name = "LAS CRUCES MUNICIPAL WATER SYSTEM"
+county_fips = "35013"
+population = 98175
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3528707"
+name = "NEW MEXICO STATE UNIVERSITY"
+county_fips = "35013"
+population = 24000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502507"
+name = "CAMINO REAL REGIONAL UTILITY AUTHORITY"
+county_fips = "35013"
+population = 21930
+source_type = "GW"
+health_vio_3yr = 18
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3554307"
+name = "DONA ANA MDWCA"
+county_fips = "35013"
+population = 16987
+source_type = "GW"
+health_vio_3yr = 13
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_peak_ppt = 4.2
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NM3529207"
+name = "LAKE SECTION WATER COMPANY"
+county_fips = "35013"
+population = 14619
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501207"
+name = "MOONGATE WEST"
+county_fips = "35013"
+population = 13362
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.56
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502407"
+name = "LOWER RIO GRANDE PWWA SOUTH VALLEY"
+county_fips = "35013"
+population = 11542
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.31
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3572007"
+name = "MOONGATE WATER SYSTEM"
+county_fips = "35013"
+population = 9170
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.51
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511207"
+name = "ANTHONY W&SD"
+county_fips = "35013"
+population = 8691
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3512407"
+name = "UNIVERSITY ESTATES WATER SYSTEM (LCU)"
+county_fips = "35013"
+population = 5292
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3568007"
+name = "WHITE SANDS MISSILE RANGE (MAIN POST)-FF"
+county_fips = "35013"
+population = 4300
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.13
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511507"
+name = "HACIENDA ACRES WATER SYSTEM (LCU)"
+county_fips = "35013"
+population = 3042
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3529007"
+name = "GARFIELD MDWCA"
+county_fips = "35013"
+population = 2504
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511607"
+name = "HATCH WATER SUPPLY SYSTEM"
+county_fips = "35013"
+population = 2366
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3560007"
+name = "MESILLA WATER SYSTEM"
+county_fips = "35013"
+population = 2167
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3512007"
+name = "LOWER RIO GRANDE PWWA EAST MESA"
+county_fips = "35013"
+population = 2104
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500707"
+name = "LA UNION MDS & WA"
+county_fips = "35013"
+population = 1177
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510707"
+name = "CBG WATER COMPANY"
+county_fips = "35013"
+population = 1115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3529107"
+name = "LAS ALTURAS ESTATES (LCU)"
+county_fips = "35013"
+population = 936
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500507"
+name = "DESERT AIRE MDW AND SWA"
+county_fips = "35013"
+population = 929
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3545907"
+name = "PICACHO MDWCA"
+county_fips = "35013"
+population = 847
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3554207"
+name = "LEASBURG MDWCA"
+county_fips = "35013"
+population = 831
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500807"
+name = "CHAMBERINO MDWC & SA"
+county_fips = "35013"
+population = 777
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3531207"
+name = "SAN ANDRES ESTATES WATER SYSTEM (LCU)"
+county_fips = "35013"
+population = 747
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3536907"
+name = "ALTO DE LAS FLORES MDWCA"
+county_fips = "35013"
+population = 695
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3512207"
+name = "LOWER RIO GRANDE PWWA RINCON"
+county_fips = "35013"
+population = 552
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.64
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500607"
+name = "SAN PABLO MDWCA"
+county_fips = "35013"
+population = 548
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3539607"
+name = "VILLA DEL SOL MOBILE HOME PARK"
+county_fips = "35013"
+population = 542
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3540007"
+name = "ST JOHNS MHP"
+county_fips = "35013"
+population = 431
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3576207"
+name = "DOVE CANYON LLC"
+county_fips = "35013"
+population = 393
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3539307"
+name = "ALAMEDA ACRES MHP"
+county_fips = "35013"
+population = 291
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513607"
+name = "LOWER RIO GRANDE PWWA VALLE DEL RIO"
+county_fips = "35013"
+population = 252
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3554107"
+name = "COUNTRY MOBILE MANOR"
+county_fips = "35013"
+population = 202
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3577407"
+name = "TALAVERA MDWCA"
+county_fips = "35013"
+population = 166
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3539807"
+name = "LAS CRUCES MOBILE HOME PARK"
+county_fips = "35013"
+population = 158
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3540407"
+name = "SONTERA ACRES MOBILE MANOR"
+county_fips = "35013"
+population = 156
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3572307"
+name = "VALVERDE MOBILE HOME PARK"
+county_fips = "35013"
+population = 155
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3555407"
+name = "WINTERHAVEN MDWC AND SWA"
+county_fips = "35013"
+population = 147
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3541707"
+name = "VISTA REAL MHP"
+county_fips = "35013"
+population = 124
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3540307"
+name = "COVERED WAGON MOBILE HOME MANOR"
+county_fips = "35013"
+population = 99
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510207"
+name = "CERCADO COURTS"
+county_fips = "35013"
+population = 96
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510107"
+name = "ORGAN VIEW ESTATES"
+county_fips = "35013"
+population = 92
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513307"
+name = "MADRID MHP"
+county_fips = "35013"
+population = 65
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.25
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513107"
+name = "LOWER RIO GRANDE PWWA HIGH VALLEY"
+county_fips = "35013"
+population = 63
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502007"
+name = "VISTA DEL REY ESTATES MDWCA"
+county_fips = "35013"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520608"
+name = "CARLSBAD MUNICIPAL WATER SYSTEM"
+county_fips = "35015"
+population = 33626
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.73
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520308"
+name = "ARTESIA MUNICIPAL WATER SYSTEM"
+county_fips = "35015"
+population = 15176
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521308"
+name = "OTIS MDWCA"
+county_fips = "35015"
+population = 4464
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3530608"
+name = "ARTESIA RURAL WATER COOPERATIVE"
+county_fips = "35015"
+population = 1950
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0.99
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521108"
+name = "LOVING WATER SYSTEM"
+county_fips = "35015"
+population = 1862
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3555008"
+name = "COTTONWOOD WATER MDWCA"
+county_fips = "35015"
+population = 1781
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521208"
+name = "MALAGA MDWC  SWA"
+county_fips = "35015"
+population = 868
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520708"
+name = "HAPPY VALLEY COOPERATIVE WATER WORKS"
+county_fips = "35015"
+population = 638
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520408"
+name = "MORNINGSIDE WATER USERS COOPERATIVE"
+county_fips = "35015"
+population = 348
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520808"
+name = "HOPE WATER SYSTEM"
+county_fips = "35015"
+population = 245
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520508"
+name = "RIVERSIDE MDWA"
+county_fips = "35015"
+population = 227
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 17.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521008"
+name = "CAPROCK WATER COMPANY"
+county_fips = "35015"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3590708"
+name = "INTREPID POTASH  WEST"
+county_fips = "35015"
+population = 71
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521408"
+name = "WHITES CITY WATER SYSTEM"
+county_fips = "35015"
+population = 67
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3522609"
+name = "SILVER CITY WATER SYSTEM"
+county_fips = "35017"
+population = 14400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.76
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3522109"
+name = "BAYARD MUNICIPAL WATER SYSTEM"
+county_fips = "35017"
+population = 2616
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3522209"
+name = "SANTA CLARA WATER SYSTEM"
+county_fips = "35017"
+population = 1682
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.4
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500609"
+name = "HURLEY, TOWN OF"
+county_fips = "35017"
+population = 1613
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.57
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3523009"
+name = "ARENAS VALLEY MDWCA"
+county_fips = "35017"
+population = 1204
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3522409"
+name = "FREEPORT MCMORAN CHINO MINES"
+county_fips = "35017"
+population = 1050
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500309"
+name = "TYRONE TOWNSITE"
+county_fips = "35017"
+population = 782
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.67
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510209"
+name = "CASAS ADOBES MDWCA"
+county_fips = "35017"
+population = 610
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3591309"
+name = "BURRO MOUNTAIN HOMESTEAD"
+county_fips = "35017"
+population = 415
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3522509"
+name = "NORTH HURLEY MDWCA"
+county_fips = "35017"
+population = 404
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.85
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510609"
+name = "PINOS ALTOS MDWCA"
+county_fips = "35017"
+population = 348
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.43
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500109"
+name = "ROSEDALE MDWCA"
+county_fips = "35017"
+population = 254
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3522309"
+name = "HANOVER MDWCA"
+county_fips = "35017"
+population = 215
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3556109"
+name = "RIO DE ARENAS"
+county_fips = "35017"
+population = 205
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510509"
+name = "WHISKEY CREEK PROPERTIES"
+county_fips = "35017"
+population = 113
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501309"
+name = "HACHITA MDWCA"
+county_fips = "35017"
+population = 92
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3538309"
+name = "TYRONE MDWCA"
+county_fips = "35017"
+population = 70
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3515010"
+name = "SANTA ROSA WATER SUPPLY"
+county_fips = "35019"
+population = 2681
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3515310"
+name = "VAUGHN DURAN WATER SYSTEM"
+county_fips = "35019"
+population = 785
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3514810"
+name = "PUERTO DE LUNA MDWCA"
+county_fips = "35019"
+population = 426
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3515110"
+name = "SANGRE DE CRISTO REGIONAL MDWCA"
+county_fips = "35019"
+population = 346
+source_type = "GW"
+health_vio_3yr = 14
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500410"
+name = "HOLLYWOOD RANCH DOMESTIC WUA"
+county_fips = "35019"
+population = 79
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3566510"
+name = "RIVERAS MDWUA"
+county_fips = "35019"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3547010"
+name = "RIO PECOS VILLA MDWCA"
+county_fips = "35019"
+population = 35
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3526911"
+name = "ROY (VILLAGE OF)"
+county_fips = "35021"
+population = 498
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3526811"
+name = "MOSQUERO WATER SYSTEM"
+county_fips = "35021"
+population = 260
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3522812"
+name = "LORDSBURG WATER SUPPLY SYSTEM"
+county_fips = "35023"
+population = 3298
+source_type = "GW"
+health_vio_3yr = 21
+serious_violator = false
+lead_90th_ppb = 0.72
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3556212"
+name = "GLEN ACRES WATER COOP"
+county_fips = "35023"
+population = 180
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500112"
+name = "VIRDEN WATER SYSTEM"
+county_fips = "35023"
+population = 145
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3522912"
+name = "RODEO MDW & MSWA"
+county_fips = "35023"
+population = 118
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521613"
+name = "HOBBS MUNICIPAL WATER SUPPLY"
+county_fips = "35025"
+population = 40418
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_peak_ppt = 5.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NM3521813"
+name = "LOVINGTON MUNICIPAL WATER SUPPLY"
+county_fips = "35025"
+population = 13539
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521713"
+name = "JAL WATER SUPPLY SYSTEM"
+county_fips = "35025"
+population = 5500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521513"
+name = "EUNICE WATER SUPPLY SYSTEM"
+county_fips = "35025"
+population = 4487
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.99
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3522013"
+name = "TATUM MUNICIPAL WATER SYSTEM"
+county_fips = "35025"
+population = 948
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3537113"
+name = "MONUMENT MDWCA"
+county_fips = "35025"
+population = 279
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3557513"
+name = "ADOBE VILLAGE"
+county_fips = "35025"
+population = 83
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521913"
+name = "MESCALERO RIDGE WATER CO-OP"
+county_fips = "35025"
+population = 76
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3557713"
+name = "MONARCHY COUNTRY ESTATES"
+county_fips = "35025"
+population = 52
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500113"
+name = "MORWEST CORPORATION"
+county_fips = "35025"
+population = 0
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513114"
+name = "RUIDOSO WATER SYSTEM"
+county_fips = "35027"
+population = 15947
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3558514"
+name = "ALTO LAKES WATER AND SANITATION DISTRICT"
+county_fips = "35027"
+population = 2870
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513214"
+name = "RUIDOSO DOWNS WATER SYSTEM"
+county_fips = "35027"
+population = 2146
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3512514"
+name = "CAPITAN WATER SYSTEM"
+county_fips = "35027"
+population = 1821
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3512614"
+name = "CARRIZOZO WATER SYSTEM"
+county_fips = "35027"
+population = 1136
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521014"
+name = "CDS RAINMAKERS UTIL LLC RANCHO RUIDOSO"
+county_fips = "35027"
+population = 877
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3533914"
+name = "BONITA PARK NAZARENE CONFERENCE CENTER"
+county_fips = "35027"
+population = 460
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.2
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3533814"
+name = "SUN VALLEY WATER AND SANITATION DISTRICT"
+county_fips = "35027"
+population = 443
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 36.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502314"
+name = "LINCOLN HILLS WATER CO-OP"
+county_fips = "35027"
+population = 338
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3512714"
+name = "CORONA WATER SYSTEM"
+county_fips = "35027"
+population = 333
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3530414"
+name = "ALTO MOUNTAIN VILLAGE"
+county_fips = "35027"
+population = 271
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3563814"
+name = "ENCHANTED FOREST WATER MDWCA"
+county_fips = "35027"
+population = 261
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3512914"
+name = "LINCOLN MDWCA"
+county_fips = "35027"
+population = 125
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513414"
+name = "ALTO NORTH WATER COOP"
+county_fips = "35027"
+population = 107
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3512814"
+name = "FORT STANTON HISTORIC SITE"
+county_fips = "35027"
+population = 102
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3580514"
+name = "HIGH SIERRA ESTATES WATER ASSN"
+county_fips = "35027"
+population = 98
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500214"
+name = "LOMA GRANDE ESTATES WATER ASSOCIATION"
+county_fips = "35027"
+population = 89
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513014"
+name = "NOGAL MDWCA"
+county_fips = "35027"
+population = 82
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3558014"
+name = "ALPINE VILLAGE W AND SD"
+county_fips = "35027"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3521114"
+name = "SAFE HAVEN RV PARK"
+county_fips = "35027"
+population = 58
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3558214"
+name = "CEDAR CREEK MUTUAL WATER CONSUMERS ASSOC"
+county_fips = "35027"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500115"
+name = "LOS ALAMOS MUNICIPAL WATER SYSTEM"
+county_fips = "35028"
+population = 25000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3528616"
+name = "DEMING MUNICIPAL WATER SYSTEM"
+county_fips = "35029"
+population = 16788
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3523016"
+name = "COLUMBUS WATER SYSTEM"
+county_fips = "35029"
+population = 2230
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3590616"
+name = "DESERT VISTA RV VILLAGE"
+county_fips = "35029"
+population = 222
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3559316"
+name = "PECAN PARK MDWCA"
+county_fips = "35029"
+population = 110
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510016"
+name = "PEOPLES WATER COOP"
+county_fips = "35029"
+population = 76
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 13
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3508317"
+name = "GALLUP WATER SYSTEM"
+county_fips = "35031"
+population = 20880
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3508517"
+name = "GAMERCO WATER & SANITATION"
+county_fips = "35031"
+population = 1744
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3508817"
+name = "THOREAU WATER & SANITATION DISTRICT"
+county_fips = "35031"
+population = 1173
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3508717"
+name = "RAMAH WATER & SANITATION DISTRICT"
+county_fips = "35031"
+population = 517
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3532717"
+name = "YAH TA HEY W & SD"
+county_fips = "35031"
+population = 435
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510517"
+name = "WHISPERING CEDARS WATER ASSOCIATION"
+county_fips = "35031"
+population = 425
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500117"
+name = "WHITE CLIFFS MDWUA"
+county_fips = "35031"
+population = 323
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3532617"
+name = "TOP OF THE WORLD WATER ASSOCIATION CORP"
+county_fips = "35031"
+population = 177
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510117"
+name = "BLUEWATER LAKE MDWCA"
+county_fips = "35031"
+population = 135
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3508217"
+name = "COAL BASIN DWUA"
+county_fips = "35031"
+population = 116
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3559717"
+name = "D & S TRAILER RANCH"
+county_fips = "35031"
+population = 109
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3532517"
+name = "BLOCK A WELL CO-OP"
+county_fips = "35031"
+population = 92
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 17
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500217"
+name = "ST WILLIAMS MOBILE HOME PARK"
+county_fips = "35031"
+population = 82
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3559417"
+name = "CEDAR RIDGE TRAILER PARK"
+county_fips = "35031"
+population = 65
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3561317"
+name = "SAGEBRUSH WATER CO-OP"
+county_fips = "35031"
+population = 54
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3560617"
+name = "MANUELITO NAVAJO CHILDRENS HOME"
+county_fips = "35031"
+population = 35
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3516218"
+name = "MORA MDWCA & SWA"
+county_fips = "35033"
+population = 1100
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3516618"
+name = "WAGON MOUND WATER SYSTEM"
+county_fips = "35033"
+population = 402
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3545618"
+name = "AGUA PURA MDWCA"
+county_fips = "35033"
+population = 357
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3535518"
+name = "UPPER HOLMAN MDWCA"
+county_fips = "35033"
+population = 325
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3515518"
+name = "CLEVELAND MDWCA"
+county_fips = "35033"
+population = 270
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3535618"
+name = "SAN ANTONIO DE CLEVELAND MDWCA"
+county_fips = "35033"
+population = 269
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3515918"
+name = "AGUA NEGRA MDWCA"
+county_fips = "35033"
+population = 242
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3515418"
+name = "BUENA VISTA MDWC & SWA"
+county_fips = "35033"
+population = 225
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 0.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510218"
+name = "RAINSVILLE WATER & SANITATION DISTRICT"
+county_fips = "35033"
+population = 177
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3516718"
+name = "WATROUS MDWCA"
+county_fips = "35033"
+population = 135
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500318"
+name = "LEDOUX MDWCA"
+county_fips = "35033"
+population = 117
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500418"
+name = "NORTH CLEVELAND MDWCA"
+county_fips = "35033"
+population = 82
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3515818"
+name = "GUADALUPITA MDWCA"
+county_fips = "35033"
+population = 82
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510018"
+name = "OJO FELIZ MDWCA"
+county_fips = "35033"
+population = 63
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3516518"
+name = "SOUTH HOLMAN MDWCA"
+county_fips = "35033"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513319"
+name = "ALAMOGORDO DOMESTIC WATER SYSTEM"
+county_fips = "35035"
+population = 35301
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_peak_ppt = 7.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NM3562719"
+name = "HOLLOMAN AIR FORCE BASE"
+county_fips = "35035"
+population = 13000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3514019"
+name = "TULAROSA WATER SYSTEM"
+county_fips = "35035"
+population = 3485
+source_type = "SW"
+health_vio_3yr = 13
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513519"
+name = "CLOUDCROFT WATER SYSTEM"
+county_fips = "35035"
+population = 2865
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3546419"
+name = "TIMBERON W AND SD"
+county_fips = "35035"
+population = 2698
+source_type = "GW"
+health_vio_3yr = 10
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513719"
+name = "LA LUZ MDWCA"
+county_fips = "35035"
+population = 1917
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3571119"
+name = "TWIN FORKS MDWCA"
+county_fips = "35035"
+population = 1274
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511019"
+name = "CLOUD COUNTRY WEST WATER SYSTEM"
+county_fips = "35035"
+population = 684
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513419"
+name = "BOLES ACRES WATER SYSTEM"
+county_fips = "35035"
+population = 657
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3564019"
+name = "EILEEN ACRES MDWCA"
+county_fips = "35035"
+population = 457
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3534619"
+name = "ROBINHOOD WATER USERS ASSOCIATION"
+county_fips = "35035"
+population = 426
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513619"
+name = "HIGH ROLLS COMMUNITY WATER USERS COOP"
+county_fips = "35035"
+population = 364
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3563019"
+name = "CLOUD COUNTRY ESTATES WUA"
+county_fips = "35035"
+population = 356
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3564319"
+name = "WATERFALL COMMUNITY WUA"
+county_fips = "35035"
+population = 342
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3546019"
+name = "PINEYWOODS ESTATES WATER ASSOCIATION"
+county_fips = "35035"
+population = 320
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3592219"
+name = "CHALET CAMPER VILLAGE"
+county_fips = "35035"
+population = 226
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.98
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3537219"
+name = "PINON MDWCA"
+county_fips = "35035"
+population = 215
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510019"
+name = "SILVER CLOUD WATER ASSOCIATION"
+county_fips = "35035"
+population = 205
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.29
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3565419"
+name = "CHIPPEWAY PARK WATER ASSOCIATION"
+county_fips = "35035"
+population = 193
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510119"
+name = "PONDEROSA PINES PROPERTY OWNERS ASSOC"
+county_fips = "35035"
+population = 147
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513819"
+name = "MAYHILL MDWCA"
+county_fips = "35035"
+population = 143
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3513919"
+name = "OROGRANDE MDWCA"
+county_fips = "35035"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500219"
+name = "KARR CANYON ESTATES"
+county_fips = "35035"
+population = 108
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3563619"
+name = "MOUNTAIN ORCHARD MDWCA"
+county_fips = "35035"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510219"
+name = "PETE RAGAN MEMORIAL WUA"
+county_fips = "35035"
+population = 82
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502519"
+name = "SKY COUNTRY ESTATES MDWCA"
+county_fips = "35035"
+population = 81
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 17.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500119"
+name = "WEED WATER USERS ASSOCIATION"
+county_fips = "35035"
+population = 81
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3574519"
+name = "CIDER MILL FARMS MDWCA"
+county_fips = "35035"
+population = 76
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3568819"
+name = "JUNIPER MOBILE PARK"
+county_fips = "35035"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.8
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3562919"
+name = "LABORCITA WATER USERS ASSOCIATION"
+county_fips = "35035"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3550019"
+name = "DUNGAN MDWCA"
+county_fips = "35035"
+population = 64
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3564219"
+name = "ROLLING HILLS WUA"
+county_fips = "35035"
+population = 57
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3568919"
+name = "ALAMO HEIGHTS WUA"
+county_fips = "35035"
+population = 52
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3563319"
+name = "ENCHANTED VALLEY WUA"
+county_fips = "35035"
+population = 40
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3562819"
+name = "CANYON HILLS AREA WUA"
+county_fips = "35035"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3564119"
+name = "NATIONAL SOLAR OBSERVATORY"
+county_fips = "35035"
+population = 26
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3528020"
+name = "TUCUMCARI WATER SYSTEM"
+county_fips = "35037"
+population = 6064
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3526920"
+name = "LOGAN WATER SYSTEM"
+county_fips = "35037"
+population = 2321
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3564420"
+name = "RAD WATER USERS COOP"
+county_fips = "35037"
+population = 641
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3527920"
+name = "SAN JON WATER SUPPLY"
+county_fips = "35037"
+population = 360
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510020"
+name = "LIBERTY MDWCA"
+county_fips = "35037"
+population = 266
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0.55
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510120"
+name = "HILLS VILLAGE WATER SYSTEM"
+county_fips = "35037"
+population = 126
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510220"
+name = "HOUSE WATER SYSTEM"
+county_fips = "35037"
+population = 84
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3535320"
+name = "NARA VISA MDWCA"
+county_fips = "35037"
+population = 59
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501921"
+name = "ESPANOLA WATER SYSTEM"
+county_fips = "35039"
+population = 12012
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501021"
+name = "CHAMA WATER SYSTEM"
+county_fips = "35039"
+population = 1573
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502421"
+name = "AGUA SANA WUA"
+county_fips = "35039"
+population = 1514
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504021"
+name = "EL RITO REGIONAL WATER & WASTE WATER ASN"
+county_fips = "35039"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502426"
+name = "GREATER CHIMAYO MDWCA"
+county_fips = "35039"
+population = 1050
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3535021"
+name = "ALCALDE MDWCA"
+county_fips = "35039"
+population = 927
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 0.56
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500121"
+name = "CHAMITA MDWCA"
+county_fips = "35039"
+population = 902
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3503421"
+name = "TRUCHAS MDWCA"
+county_fips = "35039"
+population = 629
+source_type = "GW"
+health_vio_3yr = 12
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3529421"
+name = "VELARDE MDWCA"
+county_fips = "35039"
+population = 543
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501421"
+name = "DIXON MDWCA"
+county_fips = "35039"
+population = 500
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500521"
+name = "CANJILON WATER SYSTEM"
+county_fips = "35039"
+population = 469
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500221"
+name = "ABIQUIU MDWCA"
+county_fips = "35039"
+population = 424
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.47
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500921"
+name = "CEBOLLA MDWCA"
+county_fips = "35039"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3503321"
+name = "TIERRA AMARILLA MDWCA"
+county_fips = "35039"
+population = 340
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501221"
+name = "CORDOVA MDWCA"
+county_fips = "35039"
+population = 325
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501821"
+name = "ENSENADA MDWCA"
+county_fips = "35039"
+population = 300
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3536221"
+name = "EL RITO CANYON MDWCA"
+county_fips = "35039"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.88
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3592121"
+name = "CORONADO HIGH SCHOOL"
+county_fips = "35039"
+population = 263
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502221"
+name = "RUTHERON MUTUAL WATER ASSOCIATION"
+county_fips = "35039"
+population = 239
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502921"
+name = "LOS OJOS MDWCA"
+county_fips = "35039"
+population = 237
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3556821"
+name = "OJO SARCO MDWCA"
+county_fips = "35039"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502721"
+name = "LUMBERTON MDWCA"
+county_fips = "35039"
+population = 223
+source_type = "SW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500821"
+name = "CAPULIN MDWCA"
+county_fips = "35039"
+population = 215
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3503621"
+name = "VALLEY ESTATES WATER & SEWER ASSOCIATION"
+county_fips = "35039"
+population = 194
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3533021"
+name = "LYBROOK MDWCA"
+county_fips = "35039"
+population = 175
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500721"
+name = "RIO EMBUDO MDWCA"
+county_fips = "35039"
+population = 159
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500621"
+name = "CANONES MDWCA"
+county_fips = "35039"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502621"
+name = "APODACA MDWCA"
+county_fips = "35039"
+population = 129
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502121"
+name = "LA MADERA MDWCA"
+county_fips = "35039"
+population = 124
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502021"
+name = "GALLINA WATER SYSTEM"
+county_fips = "35039"
+population = 99
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3503821"
+name = "CHAMA WEST WATER USERS ASSOCIATION"
+county_fips = "35039"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.26
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500321"
+name = "BARRANCO MDWCA"
+county_fips = "35039"
+population = 89
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502321"
+name = "LINDRITH COMMUNITY WATER COOP INC"
+county_fips = "35039"
+population = 85
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3503521"
+name = "VALLECITOS MDWCA"
+county_fips = "35039"
+population = 84
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511021"
+name = "DELANCEY STREET FOUNDATION"
+county_fips = "35039"
+population = 83
+source_type = "GW"
+health_vio_3yr = 11
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501321"
+name = "COYOTE MDWCA"
+county_fips = "35039"
+population = 77
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3566221"
+name = "LA ASOCIACION DE AGUA DE LOS BRAZOS"
+county_fips = "35039"
+population = 64
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500421"
+name = "CANON PLAZA MDWCA"
+county_fips = "35039"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504121"
+name = "ANCONES MDWWCA"
+county_fips = "35039"
+population = 60
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5.5
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3503721"
+name = "YOUNGSVILLE MDWCA"
+county_fips = "35039"
+population = 45
+source_type = "GW"
+health_vio_3yr = 15
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504321"
+name = "PINON RIDGE WUA"
+county_fips = "35039"
+population = 29
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3528522"
+name = "PORTALES WATER SYSTEM"
+county_fips = "35041"
+population = 14284
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3562222"
+name = "ROOSEVELT COUNTY WUA"
+county_fips = "35041"
+population = 3720
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3528322"
+name = "ELIDA WATER SYSTEM"
+county_fips = "35041"
+population = 273
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0.41
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3528222"
+name = "DORA WATER SYSTEM"
+county_fips = "35041"
+population = 161
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3528422"
+name = "FLOYD WS VILLAGE OF"
+county_fips = "35041"
+population = 101
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.64
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3528122"
+name = "CAUSEY WATER SYSTEM"
+county_fips = "35041"
+population = 80
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509623"
+name = "RIO RANCHO WATER & WW SERVICES"
+county_fips = "35043"
+population = 107350
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3508923"
+name = "BERNALILLO WATER SYSTEM"
+county_fips = "35043"
+population = 11810
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509023"
+name = "CUBA WATER SYSTEM"
+county_fips = "35043"
+population = 1789
+source_type = "GW"
+health_vio_3yr = 12
+serious_violator = false
+lead_90th_ppb = 7.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509123"
+name = "JEMEZ SPRINGS DWUA"
+county_fips = "35043"
+population = 1385
+source_type = "GW"
+health_vio_3yr = 12
+serious_violator = false
+lead_90th_ppb = 6.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500123"
+name = "LA MESA WATER COOP"
+county_fips = "35043"
+population = 911
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.57
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509523"
+name = "REGINA MDWCA"
+county_fips = "35043"
+population = 705
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3531623"
+name = "PENA BLANCA WATER & SANITATION DISTRICT"
+county_fips = "35043"
+population = 700
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3546223"
+name = "NORTH RANCHOS DE PLACITAS W&SD"
+county_fips = "35043"
+population = 659
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509323"
+name = "LAS ACEQUIAS DE PLACITAS"
+county_fips = "35043"
+population = 596
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3533223"
+name = "PONDEROSA MDWCA"
+county_fips = "35043"
+population = 567
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509223"
+name = "LA JARA WATER USERS ASSOCIATION"
+county_fips = "35043"
+population = 458
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3535123"
+name = "ALGODONES WUA"
+county_fips = "35043"
+population = 416
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3576723"
+name = "PLACITAS TRAILS WATER COOP"
+county_fips = "35043"
+population = 413
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501523"
+name = "ANASAZI TRAILS WATER CO-OP"
+county_fips = "35043"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509423"
+name = "RANCHOS DE PLACITAS SANITATION DISTRICT"
+county_fips = "35043"
+population = 374
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.68
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501823"
+name = "SAN LUIS CABEZON MDWCA"
+county_fips = "35043"
+population = 320
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3535223"
+name = "CANON MDWCA"
+county_fips = "35043"
+population = 320
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3565423"
+name = "SIERRA LOS PINOS HOA"
+county_fips = "35043"
+population = 300
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 38
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520023"
+name = "PUEBLO LOS CERROS"
+county_fips = "35043"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501223"
+name = "DESERT SKY MOUNTAIN WATER COOPERATIVE"
+county_fips = "35043"
+population = 177
+source_type = "GW"
+health_vio_3yr = 12
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500323"
+name = "OVERLOOK WATER CO-OP INC"
+county_fips = "35043"
+population = 174
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509723"
+name = "SAN YSIDRO WATER SUPPLY SYSTEM"
+county_fips = "35043"
+population = 166
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3543723"
+name = "SILE MDWCA"
+county_fips = "35043"
+population = 154
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500423"
+name = "CEDAR CREEK WATER COOPERATIVE INC"
+county_fips = "35043"
+population = 141
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500623"
+name = "VISTA DE ORO DE PLACITAS WATER USERS COO"
+county_fips = "35043"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3543623"
+name = "PLACITAS WEST WATER CO-OP"
+county_fips = "35043"
+population = 106
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3576623"
+name = "HOFHEINS/MARCEL THOMAS ASSOC COOP INC"
+county_fips = "35043"
+population = 98
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.96
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500923"
+name = "ORCHARD ESTATES FLMDWC & SW"
+county_fips = "35043"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510224"
+name = "FARMINGTON WATER SYSTEM"
+county_fips = "35045"
+population = 47655
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509824"
+name = "AZTEC DOMESTIC WATER SYSTEM"
+county_fips = "35045"
+population = 9673
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510124"
+name = "BLOOMFIELD WATER SUPPLY SYSTEM"
+county_fips = "35045"
+population = 9536
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500624"
+name = "LEE HAMMOND WATER"
+county_fips = "35045"
+population = 8817
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.83
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510324"
+name = "LOWER VALLEY WATER USERS ASSOCIATION"
+county_fips = "35045"
+population = 8683
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510524"
+name = "MORNINGSTAR WATER SYSTEM"
+county_fips = "35045"
+population = 5694
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.55
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520024"
+name = "NORTHSTAR MDWCA"
+county_fips = "35045"
+population = 3784
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510024"
+name = "FLORA VISTA MUTUAL DOMESTIC"
+county_fips = "35045"
+population = 3726
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510624"
+name = "UPPER LA PLATA WATER USERS ASSOCIATION"
+county_fips = "35045"
+population = 2265
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509924"
+name = "SOUTHSIDE MUTUAL DOMESTIC WATER"
+county_fips = "35045"
+population = 1609
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3531524"
+name = "BLANCO MDWCA"
+county_fips = "35045"
+population = 1148
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0.69
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3536724"
+name = "NAVAJO DAM DOMESTIC WATER CONSUMERS INC"
+county_fips = "35045"
+population = 545
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511524"
+name = "APPLE ORCHARD MDWCA"
+county_fips = "35045"
+population = 460
+source_type = "SW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500324"
+name = "ROSA JOINT VENTURES WATER SYSTEM"
+county_fips = "35045"
+population = 239
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500224"
+name = "LA VIDA MISSION COMMUNITY WATER SUPPLY"
+county_fips = "35045"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501024"
+name = "PINE RIVER MDCA"
+county_fips = "35045"
+population = 43
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 7.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501124"
+name = "NGWSP CUTTER LATERAL"
+county_fips = "35045"
+population = 0
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3518025"
+name = "LAS VEGAS (CITY OF)"
+county_fips = "35047"
+population = 14530
+source_type = "SW"
+health_vio_3yr = 27
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3518325"
+name = "PECOS WATER SYSTEM"
+county_fips = "35047"
+population = 2133
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 8.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3574125"
+name = "PENDARIES MDWCA"
+county_fips = "35047"
+population = 500
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3516925"
+name = "EAST PECOS MDWCA"
+county_fips = "35047"
+population = 413
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3519625"
+name = "VILLANUEVA MDWCA"
+county_fips = "35047"
+population = 268
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3573725"
+name = "BIG MESA WATER MDWCA"
+county_fips = "35047"
+population = 250
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500125"
+name = "ILFELD MDWCA"
+county_fips = "35047"
+population = 249
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3519425"
+name = "TECOLOTITO MDWCA"
+county_fips = "35047"
+population = 212
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3519025"
+name = "SENA MDWCA"
+county_fips = "35047"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3517725"
+name = "LA PASADA MDWCA"
+county_fips = "35047"
+population = 164
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3519125"
+name = "SAN JUAN MDWCA"
+county_fips = "35047"
+population = 136
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3518225"
+name = "NORTH SAN YSIDRO MDWCA"
+county_fips = "35047"
+population = 133
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.67
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3519325"
+name = "TECOLOTE MDWCA"
+county_fips = "35047"
+population = 126
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3518825"
+name = "SAN JOSE MDWCA"
+county_fips = "35047"
+population = 119
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500625"
+name = "GONZALES RANCH MDWCA"
+county_fips = "35047"
+population = 114
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3518525"
+name = "RIBERA MDWCA"
+county_fips = "35047"
+population = 108
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3518625"
+name = "ROWE MDWCA"
+county_fips = "35047"
+population = 100
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501725"
+name = "EL CRESTON MDWCA"
+county_fips = "35047"
+population = 95
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6.4
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3517025"
+name = "EL ANCON MDWCA"
+county_fips = "35047"
+population = 89
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3516825"
+name = "EL CORUCO MDWCA"
+county_fips = "35047"
+population = 80
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3518925"
+name = "SAN MIGUEL DEL VADO MDWCA"
+county_fips = "35047"
+population = 79
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501825"
+name = "CHAPELLE MDWCA"
+county_fips = "35047"
+population = 60
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500525"
+name = "GABALDON MDWCA"
+county_fips = "35047"
+population = 47
+source_type = "GW"
+health_vio_3yr = 11
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3517625"
+name = "LA CUEVA MDWCA"
+county_fips = "35047"
+population = 46
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501225"
+name = "LOWER COLONIAS MDWCA"
+county_fips = "35047"
+population = 40
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3519225"
+name = "SOUTH SAN YSIDRO MDWCA"
+county_fips = "35047"
+population = 35
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3505126"
+name = "SANTA FE WATER SYSTEM (CITY OF)"
+county_fips = "35049"
+population = 90810
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3537326"
+name = "ELDORADO AREA WATER AND SANITATION DIST."
+county_fips = "35049"
+population = 7082
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500326"
+name = "EPCOR WATER NEW MEXICO INC., EDGEWOOD"
+county_fips = "35049"
+population = 6795
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500826"
+name = "SANTA FE COUNTY SOUTH SECTOR"
+county_fips = "35049"
+population = 6775
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500926"
+name = "SANTA FE COUNTY WEST SECTOR"
+county_fips = "35049"
+population = 3150
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504626"
+name = "GLORIETA CAMPS"
+county_fips = "35049"
+population = 2700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500626"
+name = "LAS CAMPANAS WATER SYSTEM"
+county_fips = "35049"
+population = 1937
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3505226"
+name = "SUNLIT HILLS WATER SYSTEM"
+county_fips = "35049"
+population = 1018
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3503926"
+name = "AGUA FRIA WATER ASSOCIATION"
+county_fips = "35049"
+population = 611
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504126"
+name = "EL VADITO DE LOS CERRILLOS WATER ASSOC"
+county_fips = "35049"
+population = 461
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3593226"
+name = "BISHOPS LODGE"
+county_fips = "35049"
+population = 450
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3533526"
+name = "CUATRO VILLAS MDWCA"
+county_fips = "35049"
+population = 420
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3572926"
+name = "SANTA CRUZ WATER ASSOCIATION"
+county_fips = "35049"
+population = 394
+source_type = "GW"
+health_vio_3yr = 12
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3537526"
+name = "LA CIENEGA MDWCA"
+county_fips = "35049"
+population = 321
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504826"
+name = "MADRID WATER"
+county_fips = "35049"
+population = 297
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3505326"
+name = "TESUQUE MDWCA"
+county_fips = "35049"
+population = 258
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504426"
+name = "GALISTEO MDWCA"
+county_fips = "35049"
+population = 215
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3572826"
+name = "TRAILER RANCH SENIOR MOBILE HOME COMMUN."
+county_fips = "35049"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510026"
+name = "CANONCITO AT APACHE CANYON"
+county_fips = "35049"
+population = 178
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.95
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3544926"
+name = "HYDE PARK ESTATES WATER USERS ASSOC"
+county_fips = "35049"
+population = 172
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 4.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3572126"
+name = "POJOAQUE TERRACES MHP"
+county_fips = "35049"
+population = 160
+source_type = "GW"
+health_vio_3yr = 11
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3553321"
+name = "ENCHANTED MESA MOBILE HOME PARK"
+county_fips = "35049"
+population = 157
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504526"
+name = "GREATER GLORIETA REGIONAL MDC"
+county_fips = "35049"
+population = 153
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504926"
+name = "RIO CHIQUITO MDWCA"
+county_fips = "35049"
+population = 152
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3533126"
+name = "LAMY MUTUAL DOMESTIC WATER ASSOCIATION"
+county_fips = "35049"
+population = 132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3536126"
+name = "VISTA REDONDA MDWCA"
+county_fips = "35049"
+population = 132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3566026"
+name = "CHUPADERO MDWCA"
+county_fips = "35049"
+population = 131
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3533426"
+name = "RIO EN MEDIO MDWCA"
+county_fips = "35049"
+population = 130
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3569626"
+name = "VILLAGE MOBILE HOME PARK"
+county_fips = "35049"
+population = 99
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500526"
+name = "RANCHITOS DE GALISTEO WUA"
+county_fips = "35049"
+population = 94
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3571426"
+name = "LONE STAR TRAILER RANCH"
+county_fips = "35049"
+population = 74
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3575026"
+name = "SHALOM MOBILE HOME PARK"
+county_fips = "35049"
+population = 72
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504026"
+name = "CANADA DE LOS ALAMOS MDWCA"
+county_fips = "35049"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502926"
+name = "LA BAJADA MDWCA"
+county_fips = "35049"
+population = 66
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3574826"
+name = "JUNIPER HILLS RANCH"
+county_fips = "35049"
+population = 65
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3569826"
+name = "ASI LA MAR TRAILER PARK"
+county_fips = "35049"
+population = 61
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3580526"
+name = "WILD AND WOOLEY TRAILER RANCH"
+county_fips = "35049"
+population = 59
+source_type = "GW"
+health_vio_3yr = 10
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504326"
+name = "GLORIETA EAST WATER SUPPLY"
+county_fips = "35049"
+population = 59
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3504226"
+name = "CUNDIYO MDWCA"
+county_fips = "35049"
+population = 58
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.32
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3571026"
+name = "JUNIPER HILLS MHP"
+county_fips = "35049"
+population = 56
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3573126"
+name = "CIELO LINDO"
+county_fips = "35049"
+population = 38
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 45
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3551026"
+name = "LA VISTA HOMEOWNERS ASSOCIATION"
+county_fips = "35049"
+population = 37
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 23.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3511426"
+name = "SOLACITO MDWCA"
+county_fips = "35049"
+population = 29
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3502826"
+name = "BUCKMAN REGIONAL WATER TREATMENT PLANT"
+county_fips = "35049"
+population = 0
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3514327"
+name = "TRUTH OR CONSEQUENCES"
+county_fips = "35051"
+population = 6783
+source_type = "GW"
+health_vio_3yr = 17
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3530827"
+name = "ELEPHANT BUTTE WATER SYSTEM"
+county_fips = "35051"
+population = 2286
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 6.7
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NM3573627"
+name = "ELEPHANT BUTTE, CITY OF"
+county_fips = "35051"
+population = 1350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3514127"
+name = "HILLSBORO MDWCA"
+county_fips = "35051"
+population = 172
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510027"
+name = "CABALLO LAKE MDWCA"
+county_fips = "35051"
+population = 102
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3520027"
+name = "DESERTAIRE WATER COMPANY"
+county_fips = "35051"
+population = 45
+source_type = "GW"
+health_vio_3yr = 13
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3523728"
+name = "SOCORRO WATER SYSTEM"
+county_fips = "35053"
+population = 12026
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3566628"
+name = "POLVADERA MDWCA"
+county_fips = "35053"
+population = 2470
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3573928"
+name = "SAN ANTONIO MDWCA"
+county_fips = "35053"
+population = 1344
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3523528"
+name = "MAGDALENA VILLAGE OF"
+county_fips = "35053"
+population = 1321
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3523628"
+name = "SAN ACACIA MDWCA"
+county_fips = "35053"
+population = 284
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3552728"
+name = "LA JOYA MDWCA"
+county_fips = "35053"
+population = 200
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3573828"
+name = "NEW MEXICO BOYS AND GIRLS RANCH"
+county_fips = "35053"
+population = 60
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 5.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3507529"
+name = "TAOS MUNICIPAL WATER SYSTEM"
+county_fips = "35055"
+population = 5528
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3506829"
+name = "QUESTA WATER SYSTEM"
+county_fips = "35055"
+population = 2337
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3515029"
+name = "EL PRADO WATER & SANITATION DISTRICT"
+county_fips = "35055"
+population = 1076
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3533329"
+name = "VILLAGE OF TAOS SKI VALLEY"
+county_fips = "35055"
+population = 1025
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3506329"
+name = "LLANO QUEMADO MDWCA"
+county_fips = "35055"
+population = 800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3507029"
+name = "RANCHOS DE TAOS MDWCA"
+county_fips = "35055"
+population = 750
+source_type = "GW"
+health_vio_3yr = 18
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3507429"
+name = "TALPA MDWCA"
+county_fips = "35055"
+population = 700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3507129"
+name = "RED RIVER WATER SYSTEM"
+county_fips = "35055"
+population = 679
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3505829"
+name = "CHAMISAL MDWCA"
+county_fips = "35055"
+population = 550
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3506729"
+name = "PENASCO MDWCA"
+county_fips = "35055"
+population = 549
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3505529"
+name = "ARROYO SECO MDWCA"
+county_fips = "35055"
+population = 444
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3574429"
+name = "UNION DEL LLANO MDWCA"
+county_fips = "35055"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3574529"
+name = "VALLE ESCONDIDO HOMEOWNERS ASSOCIATION"
+county_fips = "35055"
+population = 354
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3507729"
+name = "TRES PIEDRAS MDWCA"
+county_fips = "35055"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3507229"
+name = "RIO LUCIO MDWCA"
+county_fips = "35055"
+population = 342
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3574729"
+name = "LOWER DES MONTES MDWCA"
+county_fips = "35055"
+population = 319
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3505929"
+name = "COSTILLA MDWCA"
+county_fips = "35055"
+population = 244
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3522329"
+name = "EL SALTO MDWCA AND SA"
+county_fips = "35055"
+population = 232
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3574229"
+name = "CERRO REGIONAL MDWCA/SWA"
+county_fips = "35055"
+population = 232
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3506621"
+name = "OJO CALIENTE MDWCA"
+county_fips = "35055"
+population = 226
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3575129"
+name = "UPPER RANCHITOS MDWCASW"
+county_fips = "35055"
+population = 222
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3575029"
+name = "UPPER DES MONTES MDWCA"
+county_fips = "35055"
+population = 222
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3503221"
+name = "DURANES Y GAVILAN MDWCA"
+county_fips = "35055"
+population = 215
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 9
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3505629"
+name = "CANON MDWCA"
+county_fips = "35055"
+population = 200
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3507829"
+name = "UPPER ARROYO HONDO MDWCA"
+county_fips = "35055"
+population = 195
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3505429"
+name = "LOWER ARROYO HONDO MDWCA"
+county_fips = "35055"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 14
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3574929"
+name = "SAN CRISTOBAL MDWCA"
+county_fips = "35055"
+population = 165
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510329"
+name = "ENCHANTED MOBILE HOME PARK"
+county_fips = "35055"
+population = 150
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3507629"
+name = "TRAMPAS MDWCA"
+county_fips = "35055"
+population = 132
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3507329"
+name = "RODARTE MDWCA"
+county_fips = "35055"
+population = 115
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501529"
+name = "WEST RIM MDWUA"
+county_fips = "35055"
+population = 113
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3507929"
+name = "VADITO MDWCA"
+county_fips = "35055"
+population = 111
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510029"
+name = "VIGILS TRAILER PARK"
+county_fips = "35055"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3508029"
+name = "VALDEZ MDWCA"
+county_fips = "35055"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509029"
+name = "LA LOMITA TRAILER PARK"
+county_fips = "35055"
+population = 97
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500529"
+name = "SANCHEZ MOBILE HOME PARK"
+county_fips = "35055"
+population = 80
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500629"
+name = "EL RANCHO MHP TAOS"
+county_fips = "35055"
+population = 72
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3508129"
+name = "LAS HACIENDAS HOMEOWNERS WUA"
+county_fips = "35055"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.6
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510429"
+name = "LAS COLONIAS MHP"
+county_fips = "35055"
+population = 49
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3503129"
+name = "EL VALLE DE LOS RANCHOS W & SD"
+county_fips = "35055"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501129"
+name = "LA LAMA MDWCA"
+county_fips = "35055"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.4
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500329"
+name = "EAGLE ROCK VILLAGE"
+county_fips = "35055"
+population = 35
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0.59
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500129"
+name = "BMG TRAILER PARK"
+county_fips = "35055"
+population = 30
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524230"
+name = "MORIARTY WATER SYSTEM"
+county_fips = "35057"
+population = 2825
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 8.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524330"
+name = "MOUNTAINAIR WATER SYSTEM"
+county_fips = "35057"
+population = 1505
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524030"
+name = "ESTANCIA WATER SYSTEM"
+county_fips = "35057"
+population = 1355
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3546930"
+name = "INDIAN HILLS WATER SYSTEM"
+county_fips = "35057"
+population = 715
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3575330"
+name = "CLINES CORNERS WATER SYSTEM"
+county_fips = "35057"
+population = 450
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 19
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3575430"
+name = "ECHO VALLEY WATER COMPANY"
+county_fips = "35057"
+population = 411
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500430"
+name = "EMWT RWA SUNSET ACRES"
+county_fips = "35057"
+population = 317
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524730"
+name = "WILLARD VILLAGE OF"
+county_fips = "35057"
+population = 279
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524630"
+name = "TORREON MDWCA"
+county_fips = "35057"
+population = 250
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500130"
+name = "MELODY RANCH WATER CO"
+county_fips = "35057"
+population = 209
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3575530"
+name = "EMWT RWA HOMESTEAD"
+county_fips = "35057"
+population = 208
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3523930"
+name = "ENCINO WATER SYSTEM"
+county_fips = "35057"
+population = 169
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524530"
+name = "TAJIQUE MDWCA"
+county_fips = "35057"
+population = 158
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524830"
+name = "EDGEWOOD MEADOWS WATER CORP."
+county_fips = "35057"
+population = 84
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0.83
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500930"
+name = "CARLOS LUCERO SUBDIVISION"
+county_fips = "35057"
+population = 68
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524130"
+name = "MANZANO MDWCA"
+county_fips = "35057"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 17
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524430"
+name = "PUNTA DE AGUA MDWCA"
+county_fips = "35057"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500330"
+name = "CASSANDRA WATER SYSTEM"
+county_fips = "35057"
+population = 34
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3527031"
+name = "CLAYTON MUNICIPAL SUPPLY"
+county_fips = "35059"
+population = 3250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3527131"
+name = "DES MOINES WATER SYSTEM"
+county_fips = "35059"
+population = 218
+source_type = "GW"
+health_vio_3yr = 10
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3527231"
+name = "GRENVILLE WATER SYSTEM"
+county_fips = "35059"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3525332"
+name = "LOS LUNAS WATER SYSTEM"
+county_fips = "35061"
+population = 19400
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524932"
+name = "BELEN WATER SYSTEM"
+county_fips = "35061"
+population = 10830
+source_type = "GW"
+health_vio_3yr = 14
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3524832"
+name = "RIO COMMUNITIES WATER SYSTEM"
+county_fips = "35061"
+population = 5513
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3580232"
+name = "RIO DEL ORO WATER SYSTEM"
+county_fips = "35061"
+population = 4387
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3510732"
+name = "BOSQUE FARMS WATER SUPPLY SYSTEM"
+county_fips = "35061"
+population = 4367
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3532032"
+name = "MEADOW LAKE WATER SYSTEM"
+county_fips = "35061"
+population = 2760
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509032"
+name = "MONTEREY WATER COMPANY INC."
+county_fips = "35061"
+population = 1472
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500232"
+name = "HI MESA WATER SYSTEM"
+county_fips = "35061"
+population = 259
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500332"
+name = "CORREO WATER ASSOCIATION"
+county_fips = "35061"
+population = 201
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3509232"
+name = "BOSQUE GARDENS MDWCA"
+county_fips = "35061"
+population = 141
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3577432"
+name = "TRAILS END MHP"
+county_fips = "35061"
+population = 112
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3522532"
+name = "EL SHADDAI WATER CO OP"
+county_fips = "35061"
+population = 87
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500432"
+name = "LOMA ESCONDIDA WATER ASSOCIATION"
+county_fips = "35061"
+population = 84
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3517532"
+name = "MOUNTAIN VIEW MHP"
+county_fips = "35061"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3515032"
+name = "TRINITY MOBILE HOME PARK"
+county_fips = "35061"
+population = 51
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3500532"
+name = "SENIOR LIVING SYSTEMS INC."
+county_fips = "35061"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3577532"
+name = "VALENCIA STORAGE AND MHP"
+county_fips = "35061"
+population = 48
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.37
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NM3501232"
+name = "HIGHLAND MEADOWS ESTATES MDWCA"
+county_fips = "35061"
+population = 43
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+

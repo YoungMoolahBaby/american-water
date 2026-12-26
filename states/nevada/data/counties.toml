@@ -1,0 +1,2590 @@
+[meta]
+state_id = "nevada"
+state_name = "Nevada"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2024
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "32001"
+name = "Churchill County"
+population = 25915
+cws_count = 9
+small_cws_count = 8
+cws_pop_served = 14140
+gw_cws_count = 9
+sw_cws_count = 0
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 4
+max_lead_ppb = 6
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "32003"
+name = "Clark County"
+population = 2354285
+cws_count = 46
+small_cws_count = 36
+cws_pop_served = 2355130
+gw_cws_count = 35
+sw_cws_count = 11
+health_vio_cws = 11
+serious_vio_cws = 0
+health_vio_total = 42
+max_lead_ppb = 7.88
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 10
+
+[[county]]
+fips = "32005"
+name = "Douglas County"
+population = 49422
+cws_count = 24
+small_cws_count = 18
+cws_pop_served = 45948
+gw_cws_count = 19
+sw_cws_count = 5
+health_vio_cws = 5
+serious_vio_cws = 0
+health_vio_total = 5
+max_lead_ppb = 8
+lead_over_5ppb_cws = 2
+max_pfas_ppt = 4
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 0
+pfas_tested_cws = 6
+
+[[county]]
+fips = "32007"
+name = "Elko County"
+population = 54383
+cws_count = 16
+small_cws_count = 12
+cws_pop_served = 47111
+gw_cws_count = 15
+sw_cws_count = 1
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 4.3
+lead_over_5ppb_cws = 0
+max_pfas_ppt = 46
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 4
+
+[[county]]
+fips = "32009"
+name = "Esmeralda County"
+population = 725
+cws_count = 2
+small_cws_count = 2
+cws_pop_served = 488
+gw_cws_count = 2
+sw_cws_count = 0
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 0
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "32011"
+name = "Eureka County"
+population = 1898
+cws_count = 4
+small_cws_count = 4
+cws_pop_served = 987
+gw_cws_count = 4
+sw_cws_count = 0
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 5
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "32013"
+name = "Humboldt County"
+population = 17160
+cws_count = 7
+small_cws_count = 6
+cws_pop_served = 11204
+gw_cws_count = 7
+sw_cws_count = 0
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 6.2
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "32015"
+name = "Lander County"
+population = 5809
+cws_count = 3
+small_cws_count = 2
+cws_pop_served = 4335
+gw_cws_count = 3
+sw_cws_count = 0
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 3
+max_lead_ppb = 1.2
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "32017"
+name = "Lincoln County"
+population = 4424
+cws_count = 5
+small_cws_count = 5
+cws_pop_served = 3660
+gw_cws_count = 5
+sw_cws_count = 0
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 4.9
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "32019"
+name = "Lyon County"
+population = 62656
+cws_count = 6
+small_cws_count = 3
+cws_pop_served = 49152
+gw_cws_count = 6
+sw_cws_count = 0
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 3
+max_lead_ppb = 1.9
+lead_over_5ppb_cws = 0
+max_pfas_ppt = 5.6
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 3
+
+[[county]]
+fips = "32021"
+name = "Mineral County"
+population = 4524
+cws_count = 4
+small_cws_count = 4
+cws_pop_served = 3796
+gw_cws_count = 4
+sw_cws_count = 0
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 3
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "32023"
+name = "Nye County"
+population = 55708
+cws_count = 26
+small_cws_count = 24
+cws_pop_served = 26819
+gw_cws_count = 26
+sw_cws_count = 0
+health_vio_cws = 5
+serious_vio_cws = 0
+health_vio_total = 13
+max_lead_ppb = 6.3
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 3
+
+[[county]]
+fips = "32027"
+name = "Pershing County"
+population = 6403
+cws_count = 4
+small_cws_count = 3
+cws_pop_served = 5652
+gw_cws_count = 4
+sw_cws_count = 0
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 0
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "32029"
+name = "Storey County"
+population = 4171
+cws_count = 2
+small_cws_count = 2
+cws_pop_served = 2730
+gw_cws_count = 1
+sw_cws_count = 1
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 2
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "32031"
+name = "Washoe County"
+population = 500159
+cws_count = 25
+small_cws_count = 21
+cws_pop_served = 483279
+gw_cws_count = 22
+sw_cws_count = 3
+health_vio_cws = 4
+serious_vio_cws = 0
+health_vio_total = 55
+max_lead_ppb = 5
+lead_over_5ppb_cws = 0
+max_pfas_ppt = 20
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 4
+
+[[county]]
+fips = "32033"
+name = "White Pine County"
+population = 8495
+cws_count = 7
+small_cws_count = 6
+cws_pop_served = 7969
+gw_cws_count = 7
+sw_cws_count = 0
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 8
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "32510"
+name = "Carson City"
+population = 58226
+cws_count = 0
+small_cws_count = 0
+cws_pop_served = 0
+gw_cws_count = 0
+sw_cws_count = 0
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[utility]]
+pwsid = "NV0000045"
+name = "FALLON CITY OF"
+county_fips = "32001"
+population = 9184
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000350"
+name = "FALLON NAVAL AIR STATION"
+county_fips = "32001"
+population = 3000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000406"
+name = "SAND CREEK"
+county_fips = "32001"
+population = 953
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000303"
+name = "OLD RIVER WATER COMPANY"
+county_fips = "32001"
+population = 300
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000055"
+name = "TOLAS WATERWORKS CO OP"
+county_fips = "32001"
+population = 190
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002023"
+name = "SAGE VALLEY MHP LLC"
+county_fips = "32001"
+population = 188
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000054"
+name = "SAGE VALLEY PARK ANNEX"
+county_fips = "32001"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0003068"
+name = "CARSON RIVER ESTATES"
+county_fips = "32001"
+population = 105
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000052"
+name = "OK MOBILE HOME PARK"
+county_fips = "32001"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000090"
+name = "LAS VEGAS VALLEY WATER DISTRICT"
+county_fips = "32003"
+population = 1539277
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.08
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000175"
+name = "NORTH LAS VEGAS UTILITIES"
+county_fips = "32003"
+population = 376515
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.38
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000076"
+name = "HENDERSON CITY OF"
+county_fips = "32003"
+population = 336534
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000167"
+name = "VIRGIN VALLEY WATER DISTRICT"
+county_fips = "32003"
+population = 26000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0003028"
+name = "NELLIS AIR FORCE BASE"
+county_fips = "32003"
+population = 19081
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6.66
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000011"
+name = "BOULDER CITY"
+county_fips = "32003"
+population = 15000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.41
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0004092"
+name = "BIG BEND WATER DISTRICT"
+county_fips = "32003"
+population = 9000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.89
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000160"
+name = "MOAPA VALLEY WATER DISTRICT"
+county_fips = "32003"
+population = 8500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0001073"
+name = "PRIMM VALLEY CASINO RESORTS"
+county_fips = "32003"
+population = 7000
+source_type = "GW"
+health_vio_3yr = 12
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0005062"
+name = "SOUTHERN DESERT CORRECTIONAL CTR  NDOC"
+county_fips = "32003"
+population = 6200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0001116"
+name = "SIGNATURE TOWERS"
+county_fips = "32003"
+population = 2356
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000142"
+name = "KYLE CANYON WATER DISTRICT"
+county_fips = "32003"
+population = 1040
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.88
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000082"
+name = "INDIAN SPRINGS WATER CO INC"
+county_fips = "32003"
+population = 900
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000287"
+name = "KINGS ROW TP"
+county_fips = "32003"
+population = 860
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000219"
+name = "SEARCHLIGHT WATER COMPANY"
+county_fips = "32003"
+population = 760
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000699"
+name = "NEVADA STATE VETERANS HOME BOULDER CITY"
+county_fips = "32003"
+population = 708
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0003005"
+name = "NPS BOULDER BEACH"
+county_fips = "32003"
+population = 690
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000089"
+name = "JEAN UTILITY SERVICES INC"
+county_fips = "32003"
+population = 560
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.15
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000010"
+name = "BLUE DIAMOND WATER COMPANY"
+county_fips = "32003"
+population = 527
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000145"
+name = "HILLCREST MANOR WATER USERS ASSOCIATION"
+county_fips = "32003"
+population = 450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000106"
+name = "EASTLAND HEIGHTS WATER ASSOCIATION"
+county_fips = "32003"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.68
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000221"
+name = "SPIRIT MOUNTAIN UTILITY COMPANY"
+county_fips = "32003"
+population = 375
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0001015"
+name = "MT CHARLESTON WATER COMPANY"
+county_fips = "32003"
+population = 335
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002503"
+name = "NPS ECHO BAY"
+county_fips = "32003"
+population = 274
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002506"
+name = "NPS CALLVILLE BAY"
+county_fips = "32003"
+population = 250
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000124"
+name = "SUNRISE ACRES WATER ASSOCIATION"
+county_fips = "32003"
+population = 231
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0004000"
+name = "COLD CREEK CANYON HOMEOWNERS"
+county_fips = "32003"
+population = 180
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000292"
+name = "SPRING MOUNTAIN YOUTH CAMP"
+county_fips = "32003"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000129"
+name = "RANCHO COOPERATIVE WATER COMPANY"
+county_fips = "32003"
+population = 112
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.23
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0004031"
+name = "SKY RANCH ESTATES"
+county_fips = "32003"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.84
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000109"
+name = "EQUESTRIAN ESTATES CO OP WATER ASSOC"
+county_fips = "32003"
+population = 108
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000092"
+name = "BLUE DIAMOND WATER CO OP INC"
+county_fips = "32003"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000314"
+name = "TORREY PINES TINA LN WTR ASSOC"
+county_fips = "32003"
+population = 70
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000140"
+name = "LUNA VISTA"
+county_fips = "32003"
+population = 66
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000147"
+name = "BERMUDA PALMS MANAGEMENT LLC"
+county_fips = "32003"
+population = 60
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000319"
+name = "ROARK ESTATES WATER ASSOC"
+county_fips = "32003"
+population = 60
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000370"
+name = "RAINBOW GARDENS WATER USERS"
+county_fips = "32003"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0004060"
+name = "TROUT CANYON LAND AND WATER USERS ASSOC"
+county_fips = "32003"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000819"
+name = "PALM GARDENS WATER CO OP"
+county_fips = "32003"
+population = 42
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0001080"
+name = "HARRIS SPRINGS RANCH"
+county_fips = "32003"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000126"
+name = "SHETLAND WATER DISTRICT"
+county_fips = "32003"
+population = 38
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000298"
+name = "RED COACH ESTATES"
+county_fips = "32003"
+population = 26
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000426"
+name = "DESERT SUNRISE WATER USERS ASSOC"
+county_fips = "32003"
+population = 25
+source_type = "GW"
+health_vio_3yr = 11
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000431"
+name = "ELKHORN WATER ASSOCIATION LLC"
+county_fips = "32003"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0001102"
+name = "SNWA COYOTE SPRING VALLEY-MOAPA PWS"
+county_fips = "32003"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000430"
+name = "FORT APACHE ANN NE WATER ASSOC"
+county_fips = "32003"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000066"
+name = "GARDNERVILLE RANCHOS GID"
+county_fips = "32005"
+population = 11300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002216"
+name = "DOUGLAS COUNTY CARSON VALLEY SYSTEM"
+county_fips = "32005"
+population = 6488
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000355"
+name = "INDIAN HILLS GID"
+county_fips = "32005"
+population = 5962
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000065"
+name = "GARDNERVILLE WATER COMPANY"
+county_fips = "32005"
+population = 5800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2025
+pfas_peak_ppt = 4
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000004"
+name = "KINGSBURY GID"
+county_fips = "32005"
+population = 3839
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000168"
+name = "TOWN OF MINDEN"
+county_fips = "32005"
+population = 3500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000239"
+name = "TOPAZ RANCH ESTATES GID AND WATER CO"
+county_fips = "32005"
+population = 1545
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000259"
+name = "CAVE ROCK SKYLAND"
+county_fips = "32005"
+population = 1267
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000258"
+name = "ZEPHYR COVE WATER UTILITY DISTR"
+county_fips = "32005"
+population = 1209
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.36
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000260"
+name = "ROUND HILL GID"
+county_fips = "32005"
+population = 1200
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002540"
+name = "FAIRGROUNDS/SUNRISE ESTATES"
+county_fips = "32005"
+population = 1011
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000356"
+name = "GLENBROOK WATER COOPERATIVE INC"
+county_fips = "32005"
+population = 1000
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000172"
+name = "PINEVIEW ESTATES"
+county_fips = "32005"
+population = 450
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000959"
+name = "FOOTHILL WATER SYSTEM"
+county_fips = "32005"
+population = 346
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.22
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000271"
+name = "ELK POINT COUNTRY CLUB"
+county_fips = "32005"
+population = 325
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002046"
+name = "HOLBROOK STATION RV AND MHP"
+county_fips = "32005"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000030"
+name = "SIERRA ESTATES GID"
+county_fips = "32005"
+population = 170
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000817"
+name = "UPPAWAY WATER SYSTEM"
+county_fips = "32005"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000068"
+name = "RIVERVIEW MOBILE HOME PARK"
+county_fips = "32005"
+population = 59
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002050"
+name = "LOGAN CREEK ESTATES GID"
+county_fips = "32005"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000931"
+name = "SIERRA COUNTRY ESTATES"
+county_fips = "32005"
+population = 47
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0003081"
+name = "MOUNTAIN VIEW MHP"
+county_fips = "32005"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000070"
+name = "TOPAZ LAKE WATER CO INC"
+county_fips = "32005"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000067"
+name = "PINION PINES MHP"
+county_fips = "32005"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000272"
+name = "ELKO CITY OF"
+county_fips = "32007"
+population = 23000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_peak_ppt = 46
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NV0000036"
+name = "GREAT BASIN WATER CO  SPRING CREEK"
+county_fips = "32007"
+population = 9340
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000246"
+name = "WEST WENDOVER WATER SYSTEM"
+county_fips = "32007"
+population = 4535
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0005027"
+name = "GREAT BASIN WATER CO  SPRING CREEK MHP"
+county_fips = "32007"
+population = 3640
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000014"
+name = "CARLIN UTILITIES"
+county_fips = "32007"
+population = 2500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000245"
+name = "WELLS MUNICIPAL WATER DEPARTMENT"
+county_fips = "32007"
+population = 1300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000088"
+name = "JACKPOT WATER SYSTEM"
+county_fips = "32007"
+population = 1240
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002075"
+name = "RUBY DOME HOLDINGS DBA ELKO RV PARK"
+county_fips = "32007"
+population = 357
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000169"
+name = "MONTELLO WATER SYSTEM"
+county_fips = "32007"
+population = 287
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000805"
+name = "VALLEY VIEW RV PARK"
+county_fips = "32007"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002070"
+name = "JARBIDGE WATER SYSTEM"
+county_fips = "32007"
+population = 200
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000273"
+name = "LAMOILLE WATER USERS ASSOC"
+county_fips = "32007"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000037"
+name = "NEVADA YOUTH TRAINING CENTER"
+county_fips = "32007"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000189"
+name = "TUSCARORA WATER SYSTEM"
+county_fips = "32007"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000351"
+name = "SOUTH CRESTVIEW ASSOCIATION"
+county_fips = "32007"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000170"
+name = "MOUNTAIN CITY WATER AND SEWER"
+county_fips = "32007"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000072"
+name = "GOLDFIELD TOWN WATER"
+county_fips = "32009"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000363"
+name = "SILVER PEAK WATER SYSTEM"
+county_fips = "32009"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000044"
+name = "EUREKA WATER ASSOCIATION"
+county_fips = "32011"
+population = 450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000043"
+name = "CRESCENT VALLEY WATER SYSTEM"
+county_fips = "32011"
+population = 340
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002573"
+name = "DEVILS GATE WATER SYSTEM GID 2"
+county_fips = "32011"
+population = 132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002574"
+name = "DEVILS GATE GID DISTRICT 1"
+county_fips = "32011"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000248"
+name = "WINNEMUCCA CITY OF"
+county_fips = "32013"
+population = 8518
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0003079"
+name = "GOLD COUNTRY ESTATES"
+county_fips = "32013"
+population = 1695
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000252"
+name = "STAR CITY PROPERTIES"
+county_fips = "32013"
+population = 285
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0005029"
+name = "GOLCONDA GID"
+county_fips = "32013"
+population = 210
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0003032"
+name = "OROVADA WATER DISTRICT"
+county_fips = "32013"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000162"
+name = "MCDERMITT WATER SYSTEM"
+county_fips = "32013"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0003016"
+name = "VALMY STATION MOBILE HOME PARK"
+county_fips = "32013"
+population = 96
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000008"
+name = "LANDER CO SEWER AND WATER DIST 1  BM"
+county_fips = "32015"
+population = 3635
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000265"
+name = "KINGSTON TOWN WATER UTILITIES"
+county_fips = "32015"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000006"
+name = "LANDER CO SEWER AND WATER DIST 2  AUSTIN"
+county_fips = "32015"
+population = 350
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000013"
+name = "CALIENTE PUBLIC UTILITIES"
+county_fips = "32017"
+population = 1100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000005"
+name = "ALAMO SEWER AND WATER GID"
+county_fips = "32017"
+population = 900
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000185"
+name = "PANACA FARMSTEAD ASSOCIATION"
+county_fips = "32017"
+population = 900
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000186"
+name = "PIOCHE PUBLIC UTILITIES"
+county_fips = "32017"
+population = 700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000187"
+name = "PIOCHE PUBLIC UTILITIES CASTLETON"
+county_fips = "32017"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000062"
+name = "FERNLEY PUBLIC WORKS"
+county_fips = "32019"
+population = 23064
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 5.6
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NV0000032"
+name = "DAYTON VALLEY WATER SYSTEM"
+county_fips = "32019"
+population = 16000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000255"
+name = "YERINGTON CITY OF"
+county_fips = "32019"
+population = 5050
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000223"
+name = "SILVER SPRINGS MUTUAL WATER COMPANY"
+county_fips = "32019"
+population = 3070
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000224"
+name = "STAGECOACH GID"
+county_fips = "32019"
+population = 1628
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000242"
+name = "WEED HEIGHTS DEVELOPMENT"
+county_fips = "32019"
+population = 340
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000073"
+name = "HAWTHORNE UTILITIES"
+county_fips = "32021"
+population = 2876
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000268"
+name = "WALKER LAKE GID"
+county_fips = "32021"
+population = 450
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.77
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000357"
+name = "HAWTHORNE ARMY DEPOT"
+county_fips = "32021"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000074"
+name = "MINA LUNING WATER SYSTEM"
+county_fips = "32021"
+population = 170
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000270"
+name = "GREAT BASIN WATER COMPANY"
+county_fips = "32023"
+population = 12255
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000920"
+name = "MOUNTAIN FALLS WATER SYSTEM GBWC"
+county_fips = "32023"
+population = 4345
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000237"
+name = "TONOPAH PUBLIC UTILITIES"
+county_fips = "32023"
+population = 2853
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0004074"
+name = "ROUND MOUNTAIN PUC"
+county_fips = "32023"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000300"
+name = "DESERT UTILITIES"
+county_fips = "32023"
+population = 1086
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0005032"
+name = "COUNTRY VIEW ESTATES GBWC"
+county_fips = "32023"
+population = 1072
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000009"
+name = "BEATTY WATER AND SANITATION DISTRICT"
+county_fips = "32023"
+population = 1024
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000926"
+name = "PAHRUMP UTILITY COMPANY INC"
+county_fips = "32023"
+population = 985
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000218"
+name = "CARVERS SMOKEY VALLEY RV AND MHP"
+county_fips = "32023"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0005028"
+name = "SHOSHONE ESTATES WATER CO INC"
+county_fips = "32023"
+population = 240
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000063"
+name = "GABBS WATER SYSTEM"
+county_fips = "32023"
+population = 237
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000831"
+name = "DESERT MIRAGE HOMEOWNERS ASSOCIATION"
+county_fips = "32023"
+population = 230
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002552"
+name = "ESCAPEE CO OP OF NEVADA"
+county_fips = "32023"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000408"
+name = "CALVADA MEADOWS  GBWC"
+county_fips = "32023"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000402"
+name = "PLEASANT VALLEY"
+county_fips = "32023"
+population = 110
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0005066"
+name = "SUNSET MHP"
+county_fips = "32023"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0001093"
+name = "SPRING MOUNTAIN MOTOR SPORTS RANCH"
+county_fips = "32023"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000362"
+name = "BIG FIVE PARK"
+county_fips = "32023"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002538"
+name = "C VALLEY MHP"
+county_fips = "32023"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002558"
+name = "AMARGOSA WATER COMPANY"
+county_fips = "32023"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0005039"
+name = "RANCHO VISTA 3"
+county_fips = "32023"
+population = 50
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 6.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000369"
+name = "BIG VALLEY MHP"
+county_fips = "32023"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002571"
+name = "RANCHO VISTA 4"
+county_fips = "32023"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002554"
+name = "CHIPMUNK RETREAT"
+county_fips = "32023"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000165"
+name = "MANHATTAN TOWN WATER"
+county_fips = "32023"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0005033"
+name = "ANCHOR IN MHP"
+county_fips = "32023"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000161"
+name = "LOVELOCK MEADOWS WATER DISTRICT"
+county_fips = "32027"
+population = 3562
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000861"
+name = "LOVELOCK CORRECTIONAL CENTER NDOC"
+county_fips = "32027"
+population = 1630
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000809"
+name = "DUTCHMAN ACRES"
+county_fips = "32027"
+population = 260
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000226"
+name = "IMLAY WATER SYSTEM"
+county_fips = "32027"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000240"
+name = "STOREY COUNTY WATER DISTRICT"
+county_fips = "32029"
+population = 1420
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0005056"
+name = "CANYON GID"
+county_fips = "32029"
+population = 1310
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000190"
+name = "TRUCKEE MEADOWS WATER AUTHORITY"
+county_fips = "32031"
+population = 442000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 20
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NV0000211"
+name = "SUN VALLEY GID"
+county_fips = "32031"
+population = 17000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000207"
+name = "GREAT BASIN WATER CO  COLD SPRINGS"
+county_fips = "32031"
+population = 9910
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000158"
+name = "INCLINE VILLAGE GID"
+county_fips = "32031"
+population = 9313
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0001086"
+name = "GREAT BASIN WATER CO  SPANISH SPRINGS"
+county_fips = "32031"
+population = 1450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000282"
+name = "STEAMBOAT SPRINGS WATERWORKS INC"
+county_fips = "32031"
+population = 998
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000196"
+name = "VERDI MEADOWS UTILITY COMPANY INC"
+county_fips = "32031"
+population = 510
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000042"
+name = "EMPIRE MINING COMPANY"
+county_fips = "32031"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000035"
+name = "GRANDVIEW TERRACE WATER DISTRICT"
+county_fips = "32031"
+population = 328
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000071"
+name = "GERLACH GID"
+county_fips = "32031"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000865"
+name = "LIGHTNING W"
+county_fips = "32031"
+population = 163
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002526"
+name = "OLD WASHOE ESTATES"
+county_fips = "32031"
+population = 135
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0004021"
+name = "SILVER KNOLLS MUTUAL WATER COMPANY"
+county_fips = "32031"
+population = 120
+source_type = "GW"
+health_vio_3yr = 11
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000277"
+name = "CONESTOGA MHP"
+county_fips = "32031"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000801"
+name = "STAMPMILL"
+county_fips = "32031"
+population = 118
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002525"
+name = "SUNRISE ESTATES"
+county_fips = "32031"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000281"
+name = "WADSWORTH MOBILE HOME PARK"
+county_fips = "32031"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000191"
+name = "RIO VISTA NV LLC"
+county_fips = "32031"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000701"
+name = "RENO SAHARA TRAILER PARK"
+county_fips = "32031"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000199"
+name = "KE TA MOBILE HOME PARK"
+county_fips = "32031"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000765"
+name = "SUTCLIFFE MOBILE PARK"
+county_fips = "32031"
+population = 60
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000767"
+name = "ROSEMOUNT WATER CO"
+county_fips = "32031"
+population = 54
+source_type = "GW"
+health_vio_3yr = 36
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000732"
+name = "MOUNT ROSE BOWL PROPERTY OWNERS WATER CO"
+county_fips = "32031"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000200"
+name = "ALPINE MOBILE HOME PARK"
+county_fips = "32031"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000280"
+name = "LARK MOBILE HOME PARK"
+county_fips = "32031"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000038"
+name = "ELY MUNICIPAL WATER DEPARTMENT"
+county_fips = "32033"
+population = 5000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000163"
+name = "MCGILL WATER AND SEWER DIST"
+county_fips = "32033"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0005071"
+name = "ELY MAXIMUM SECURITY PRISON  NDOC"
+county_fips = "32033"
+population = 1099
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000164"
+name = "RUTH WATER DISTRICT"
+county_fips = "32033"
+population = 470
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0000863"
+name = "BAKER WATER AND SEWER GID"
+county_fips = "32033"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0002174"
+name = "KOA OF ELY CAMPGROUND"
+county_fips = "32033"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NV0005057"
+name = "COLD CREEK MHP"
+county_fips = "32033"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+

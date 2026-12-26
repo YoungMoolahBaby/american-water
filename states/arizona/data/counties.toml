@@ -1,0 +1,9293 @@
+[meta]
+state_id = "arizona"
+state_name = "Arizona"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2024
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "04001"
+name = "Apache County"
+population = 65121
+cws_count = 18
+small_cws_count = 16
+cws_pop_served = 18567
+gw_cws_count = 18
+sw_cws_count = 0
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 5
+max_lead_ppb = 6
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 3
+
+[[county]]
+fips = "04003"
+name = "Cochise County"
+population = 124881
+cws_count = 53
+small_cws_count = 46
+cws_pop_served = 119361
+gw_cws_count = 52
+sw_cws_count = 1
+health_vio_cws = 25
+serious_vio_cws = 0
+health_vio_total = 52
+max_lead_ppb = 18
+lead_over_5ppb_cws = 5
+max_pfas_ppt = 14.7
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 2
+pfas_tested_cws = 8
+
+[[county]]
+fips = "04005"
+name = "Coconino County"
+population = 144934
+cws_count = 38
+small_cws_count = 31
+cws_pop_served = 159989
+gw_cws_count = 33
+sw_cws_count = 5
+health_vio_cws = 22
+serious_vio_cws = 0
+health_vio_total = 29
+max_lead_ppb = 13
+lead_over_5ppb_cws = 5
+max_pfas_ppt = 10
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 8
+
+[[county]]
+fips = "04007"
+name = "Gila County"
+population = 54060
+cws_count = 42
+small_cws_count = 38
+cws_pop_served = 53615
+gw_cws_count = 37
+sw_cws_count = 5
+health_vio_cws = 14
+serious_vio_cws = 0
+health_vio_total = 26
+max_lead_ppb = 23
+lead_over_5ppb_cws = 8
+max_pfas_ppt = 42.2
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 3
+pfas_tested_cws = 4
+
+[[county]]
+fips = "04009"
+name = "Graham County"
+population = 39561
+cws_count = 7
+small_cws_count = 5
+cws_pop_served = 27410
+gw_cws_count = 7
+sw_cws_count = 0
+health_vio_cws = 6
+serious_vio_cws = 0
+health_vio_total = 6
+max_lead_ppb = 32
+lead_over_5ppb_cws = 3
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "04011"
+name = "Greenlee County"
+population = 9383
+cws_count = 7
+small_cws_count = 6
+cws_pop_served = 7585
+gw_cws_count = 6
+sw_cws_count = 1
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 12
+max_lead_ppb = 1.4
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "04012"
+name = "La Paz County"
+population = 16812
+cws_count = 22
+small_cws_count = 22
+cws_pop_served = 14574
+gw_cws_count = 14
+sw_cws_count = 8
+health_vio_cws = 9
+serious_vio_cws = 0
+health_vio_total = 26
+max_lead_ppb = 9.9
+lead_over_5ppb_cws = 3
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "04013"
+name = "Maricopa County"
+population = 4615625
+cws_count = 100
+small_cws_count = 58
+cws_pop_served = 4387249
+gw_cws_count = 78
+sw_cws_count = 22
+health_vio_cws = 23
+serious_vio_cws = 0
+health_vio_total = 50
+max_lead_ppb = 14
+lead_over_5ppb_cws = 7
+max_pfas_ppt = 70.5
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 7
+pfas_tested_cws = 41
+
+[[county]]
+fips = "04015"
+name = "Mohave County"
+population = 223801
+cws_count = 59
+small_cws_count = 48
+cws_pop_served = 219495
+gw_cws_count = 58
+sw_cws_count = 1
+health_vio_cws = 24
+serious_vio_cws = 0
+health_vio_total = 50
+max_lead_ppb = 22
+lead_over_5ppb_cws = 3
+max_pfas_ppt = 7.3
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 2
+pfas_tested_cws = 12
+
+[[county]]
+fips = "04017"
+name = "Navajo County"
+population = 109281
+cws_count = 42
+small_cws_count = 33
+cws_pop_served = 94921
+gw_cws_count = 42
+sw_cws_count = 0
+health_vio_cws = 9
+serious_vio_cws = 0
+health_vio_total = 24
+max_lead_ppb = 13
+lead_over_5ppb_cws = 5
+pfas_exceed_cws = 0
+pfas_tested_cws = 8
+
+[[county]]
+fips = "04019"
+name = "Pima County"
+population = 1068579
+cws_count = 142
+small_cws_count = 119
+cws_pop_served = 1064305
+gw_cws_count = 142
+sw_cws_count = 0
+health_vio_cws = 16
+serious_vio_cws = 0
+health_vio_total = 23
+max_lead_ppb = 27
+lead_over_5ppb_cws = 10
+max_pfas_ppt = 23
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 4
+pfas_tested_cws = 25
+
+[[county]]
+fips = "04021"
+name = "Pinal County"
+population = 486395
+cws_count = 64
+small_cws_count = 49
+cws_pop_served = 501275
+gw_cws_count = 63
+sw_cws_count = 1
+health_vio_cws = 35
+serious_vio_cws = 0
+health_vio_total = 99
+max_lead_ppb = 19
+lead_over_5ppb_cws = 5
+max_pfas_ppt = 19
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 16
+
+[[county]]
+fips = "04023"
+name = "Santa Cruz County"
+population = 49647
+cws_count = 17
+small_cws_count = 15
+cws_pop_served = 47801
+gw_cws_count = 17
+sw_cws_count = 0
+health_vio_cws = 10
+serious_vio_cws = 0
+health_vio_total = 13
+max_lead_ppb = 8
+lead_over_5ppb_cws = 1
+max_pfas_ppt = 40.9
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 3
+
+[[county]]
+fips = "04025"
+name = "Yavapai County"
+population = 249499
+cws_count = 106
+small_cws_count = 97
+cws_pop_served = 198578
+gw_cws_count = 106
+sw_cws_count = 0
+health_vio_cws = 34
+serious_vio_cws = 0
+health_vio_total = 104
+max_lead_ppb = 30
+lead_over_5ppb_cws = 14
+max_pfas_ppt = 21
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 3
+pfas_tested_cws = 9
+
+[[county]]
+fips = "04027"
+name = "Yuma County"
+population = 215448
+cws_count = 29
+small_cws_count = 23
+cws_pop_served = 212505
+gw_cws_count = 21
+sw_cws_count = 8
+health_vio_cws = 18
+serious_vio_cws = 0
+health_vio_total = 111
+max_lead_ppb = 5.3
+lead_over_5ppb_cws = 1
+max_pfas_ppt = 3.1
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 0
+pfas_tested_cws = 7
+
+[[utility]]
+pwsid = "AZ0401004"
+name = "EAGAR TOWN OF"
+county_fips = "04001"
+population = 4590
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401012"
+name = "ST JOHNS CITY OF"
+county_fips = "04001"
+population = 3500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401013"
+name = "SPRINGERVILLE TOWN OF"
+county_fips = "04001"
+population = 1972
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401704"
+name = "PETRIFIED FOREST NP"
+county_fips = "04001"
+population = 1742
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401049"
+name = "CEDAR GROVE WATER COMPANY"
+county_fips = "04001"
+population = 1564
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401001"
+name = "ALPINE DWID"
+county_fips = "04001"
+population = 1320
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401047"
+name = "LORD AZ WATER 2 - WINCHESTER TRAILS"
+county_fips = "04001"
+population = 1289
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401018"
+name = "LIVCO WATER COMPANY"
+county_fips = "04001"
+population = 1120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401056"
+name = "ASPC APACHE"
+county_fips = "04001"
+population = 540
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 5.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401022"
+name = "SANDERS SCHOOL DISTRICT"
+county_fips = "04001"
+population = 350
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401015"
+name = "TIMBER KNOLL DWID"
+county_fips = "04001"
+population = 153
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401019"
+name = "VERNON DWID"
+county_fips = "04001"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401010"
+name = "PINECREST WATER COMPANY"
+county_fips = "04001"
+population = 84
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401076"
+name = "SHOW LOW PINES WELL 3"
+county_fips = "04001"
+population = 57
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401039"
+name = "OJO BONITO ESTATES DWID"
+county_fips = "04001"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401054"
+name = "VERNON VALLEY WATER SYSTEM"
+county_fips = "04001"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401011"
+name = "CS OLD CONCHO WATER USERS"
+county_fips = "04001"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0401372"
+name = "SHOW LOW CROSSROADS HOA"
+county_fips = "04001"
+population = 38
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402010"
+name = "BELLA VISTA CITY WATER SYSTEM"
+county_fips = "04003"
+population = 20045
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402014"
+name = "DOUGLAS CITY OF"
+county_fips = "04003"
+population = 16656
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402078"
+name = "US ARMY FORT HUACHUCA"
+county_fips = "04003"
+population = 15603
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 14.7
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0402044"
+name = "PUEBLO DEL SOL WATER COMPANY"
+county_fips = "04003"
+population = 12804
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402004"
+name = "ARIZONA WATER CO - SIERRA VISTA"
+county_fips = "04003"
+population = 9233
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402001"
+name = "ARIZONA WATER CO - BISBEE"
+county_fips = "04003"
+population = 8590
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 9.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0402005"
+name = "BENSON, CITY OF WATER SYSTEM"
+county_fips = "04003"
+population = 5355
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402035"
+name = "CITY OF WILLCOX"
+county_fips = "04003"
+population = 3236
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402039"
+name = "ST DAVID DWID"
+county_fips = "04003"
+population = 2192
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402007"
+name = "BELLA VISTA WATER SOUTH"
+county_fips = "04003"
+population = 2178
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402028"
+name = "EAST SLOPE WATER COMPANY"
+county_fips = "04003"
+population = 2012
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402019"
+name = "TOWN OF HUACHUCA CITY"
+county_fips = "04003"
+population = 1750
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402061"
+name = "BISBEE DOUGLAS INTL AIRPORT"
+county_fips = "04003"
+population = 1700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402029"
+name = "SOUTHLAND UTILITIES - GOLDEN ACRES"
+county_fips = "04003"
+population = 1635
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402012"
+name = "POMERENE DWID"
+county_fips = "04003"
+population = 1618
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402011"
+name = "SOUTHERN SUNRISE WC COCHISE HORSESHOE"
+county_fips = "04003"
+population = 1588
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402033"
+name = "TOMBSTONE CITY OF"
+county_fips = "04003"
+population = 1545
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402052"
+name = "MESCAL LAKES WATER SYSTEM"
+county_fips = "04003"
+population = 1398
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402008"
+name = "CLEAR SPRINGS UTILITY MAIN"
+county_fips = "04003"
+population = 1385
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402038"
+name = "WHETSTONE DWID"
+county_fips = "04003"
+population = 940
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.69
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402017"
+name = "ELFRIDA WID"
+county_fips = "04003"
+population = 800
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402024"
+name = "NACO WATER CO MAIN"
+county_fips = "04003"
+population = 658
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402094"
+name = "EAST SLOPE WATER - WEST"
+county_fips = "04003"
+population = 655
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402023"
+name = "SOUTHERN SUNRISE WC MIRACLE VALLEY"
+county_fips = "04003"
+population = 620
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402013"
+name = "NORTHERN SUNRISE WC CORONADO"
+county_fips = "04003"
+population = 553
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402006"
+name = "BOWIE WID"
+county_fips = "04003"
+population = 453
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402110"
+name = "CS WINCHESTER WATER COMPANY"
+county_fips = "04003"
+population = 402
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402125"
+name = "WHETSTONE RANCH WATER SYSTEM"
+county_fips = "04003"
+population = 398
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402018"
+name = "CS HOLIDAY WATER COMPANY"
+county_fips = "04003"
+population = 395
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402101"
+name = "SIERRA VISTA MH VILLAGE"
+county_fips = "04003"
+population = 328
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402054"
+name = "NORTHERN SUNRISE WC MUSTANG CRYSTAL"
+county_fips = "04003"
+population = 315
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402027"
+name = "SAN SIMON DWID"
+county_fips = "04003"
+population = 312
+source_type = "GW"
+health_vio_3yr = 12
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402015"
+name = "DRAGOON WATER COMPANY"
+county_fips = "04003"
+population = 286
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402042"
+name = "WILLOW LAKES PROPERTY OWNERS ASSOC"
+county_fips = "04003"
+population = 190
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402043"
+name = "MONTE VISTA WATER COMPANY"
+county_fips = "04003"
+population = 150
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 4.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402009"
+name = "CLOUD NINE WATER COMPANY"
+county_fips = "04003"
+population = 143
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402112"
+name = "NACO WATER CO BISBEE"
+county_fips = "04003"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402036"
+name = "CS SUNIZONA WATER COMPANY"
+county_fips = "04003"
+population = 136
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402122"
+name = "EMPIRITA WATER COMPANY"
+county_fips = "04003"
+population = 120
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402075"
+name = "STRATMAN WATER COMPANY"
+county_fips = "04003"
+population = 105
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402327"
+name = "SWEET SPRINGS MOBILE HOME PARK"
+county_fips = "04003"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 14
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402040"
+name = "COCHISE COLLEGE PARK WATER ASSOC"
+county_fips = "04003"
+population = 83
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402360"
+name = "TWIN BUTTES RV, LLC"
+county_fips = "04003"
+population = 79
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 15
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402345"
+name = "NACO ESTATES"
+county_fips = "04003"
+population = 75
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402120"
+name = "SULGER WATER COMPANY 2"
+county_fips = "04003"
+population = 67
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402016"
+name = "MCNEAL WATER COMPANY"
+county_fips = "04003"
+population = 66
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402105"
+name = "ASHLEY ROSE MHP"
+county_fips = "04003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402104"
+name = "WHETSTONE VILLAGE MHP"
+county_fips = "04003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 12
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402049"
+name = "CLEAR SPRINGS UTILITY WELL 6"
+county_fips = "04003"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 18
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402401"
+name = "NTM AVIATION"
+county_fips = "04003"
+population = 47
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.48
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402353"
+name = "DESERT WINDS MOBILE PARK"
+county_fips = "04003"
+population = 34
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402041"
+name = "LA COSTA WATER USERS ASSOC"
+county_fips = "04003"
+population = 30
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0402026"
+name = "PALOMINAS WATER SEWER CO"
+county_fips = "04003"
+population = 27
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403008"
+name = "FLAGSTAFF CITY OF"
+county_fips = "04005"
+population = 79796
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403702"
+name = "GRAND CANYON NATIONAL PARK"
+county_fips = "04005"
+population = 16590
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403003"
+name = "ARIZONA WATER CO - SEDONA"
+county_fips = "04005"
+population = 12104
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_peak_ppt = 10
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0403005"
+name = "DONEY PARK WATER"
+county_fips = "04005"
+population = 9222
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403002"
+name = "ARIZONA WATER CO - PINEWOOD"
+county_fips = "04005"
+population = 8115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403017"
+name = "PAGE CITY OF"
+county_fips = "04005"
+population = 7445
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403013"
+name = "KACHINA VILLAGE DWID"
+county_fips = "04005"
+population = 3500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403026"
+name = "WILLIAMS CITY OF"
+county_fips = "04005"
+population = 3145
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 8.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403063"
+name = "BLUE RIDGE DWID"
+county_fips = "04005"
+population = 1920
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403032"
+name = "FOREST LAKES WATER IMPROVEMENT DISTRICT"
+county_fips = "04005"
+population = 1746
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403312"
+name = "CS HYDRO RESOURCES-TUSAYAN"
+county_fips = "04005"
+population = 1710
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403300"
+name = "UTILITY SOURCE LLC"
+county_fips = "04005"
+population = 1710
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403073"
+name = "FOREST HIGHLANDS WATER COMPANY"
+county_fips = "04005"
+population = 1681
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403018"
+name = "PONDEROSA UTILITY CORP"
+county_fips = "04005"
+population = 1585
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403105"
+name = "BEARIZONA"
+county_fips = "04005"
+population = 1423
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403009"
+name = "FREDONIA TOWN OF"
+county_fips = "04005"
+population = 1327
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403006"
+name = "CAMERON TRADING POST"
+county_fips = "04005"
+population = 1270
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403010"
+name = "ADOT AIRPORT GRAND CANYON"
+county_fips = "04005"
+population = 1140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403037"
+name = "GREENEHAVEN WATER COMPANY"
+county_fips = "04005"
+population = 883
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403712"
+name = "GLEN CANYON NRA WAHWEAP"
+county_fips = "04005"
+population = 579
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403084"
+name = "GRAND CANYON JUNCTION HYDRO"
+county_fips = "04005"
+population = 430
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403362"
+name = "HIDDEN HOLLOW MHC"
+county_fips = "04005"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403014"
+name = "CS MORMON LAKE WATER COMPANY"
+county_fips = "04005"
+population = 353
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403088"
+name = "CS FLAGSTAFF RANCH WATER COMPANY"
+county_fips = "04005"
+population = 350
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403015"
+name = "MOUNTAIN DELL WATER INC"
+county_fips = "04005"
+population = 250
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403385"
+name = "PAINTED DESERT DEMO PROJECT STAR SCHOOL"
+county_fips = "04005"
+population = 250
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403021"
+name = "CS WEST VILLAGE WATER COMPANY"
+county_fips = "04005"
+population = 210
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403024"
+name = "TALL PINES ESTATES WATER"
+county_fips = "04005"
+population = 156
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403067"
+name = "LAKE MARY COUNTRY STORE"
+county_fips = "04005"
+population = 130
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403081"
+name = "LIVING SPRINGS MHP - RAINBOW TROUT FARM"
+county_fips = "04005"
+population = 100
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403011"
+name = "HECKETHORN WATER COMPANY"
+county_fips = "04005"
+population = 90
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403659"
+name = "USFS KNF TUSAYAN ADMIN"
+county_fips = "04005"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403004"
+name = "OAK CREEK UTILITY CORP"
+county_fips = "04005"
+population = 72
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403044"
+name = "MAJESTIC VIEW WATER IMPROVEMENT DISTRICT"
+county_fips = "04005"
+population = 70
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403299"
+name = "SAGE VALLEY MHP"
+county_fips = "04005"
+population = 55
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403087"
+name = "A1 RANCH DWID"
+county_fips = "04005"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403175"
+name = "LOCKETT ESTATES"
+county_fips = "04005"
+population = 30
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0403331"
+name = "JACOB LAKE LODGE"
+county_fips = "04005"
+population = 27
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404032"
+name = "PAYSON TOWN OF"
+county_fips = "04007"
+population = 17682
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_peak_ppt = 42.2
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0404002"
+name = "ARIZONA WATER CO - MIAMI CLAYPOOL"
+county_fips = "04007"
+population = 8616
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 12
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0404034"
+name = "PINE STRAWBERRY WID"
+county_fips = "04007"
+population = 8013
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404008"
+name = "GLOBE CITY OF"
+county_fips = "04007"
+population = 7536
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.68
+lead_year = 2026
+pfas_peak_ppt = 23.7
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0404047"
+name = "TONTO BASIN WATER - LR GARDENS WEST"
+county_fips = "04007"
+population = 1172
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 8.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404037"
+name = "TOWN OF STAR VALLEY WATER DEPARTMENT"
+county_fips = "04007"
+population = 1157
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404030"
+name = "PAYSON WATER - MESA DE CABALLO"
+county_fips = "04007"
+population = 976
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404054"
+name = "HAYDEN TOWN OF"
+county_fips = "04007"
+population = 517
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404023"
+name = "CS TONTO VILLAGE WATER COMPANY"
+county_fips = "04007"
+population = 512
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404036"
+name = "TONTO BASIN WATER ROOSEVELT LAKE ESTATES"
+county_fips = "04007"
+population = 508
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404346"
+name = "GISELA"
+county_fips = "04007"
+population = 508
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404005"
+name = "CS CHRISTOPHER CREEK HAVEN"
+county_fips = "04007"
+population = 497
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404342"
+name = "ROOSEVELT RANCH RV & MHP"
+county_fips = "04007"
+population = 430
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404039"
+name = "PAYSON WATER - WHISPERING PINES"
+county_fips = "04007"
+population = 403
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404314"
+name = "MOUNTAIN GATE ESTATES MHP"
+county_fips = "04007"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404003"
+name = "ARIZONA WATER CO - WINKELMAN"
+county_fips = "04007"
+population = 393
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404026"
+name = "PAYSON WATER - EAST VERDE ESTATES"
+county_fips = "04007"
+population = 375
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 13
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404064"
+name = "PAYSON WATER - DEER CREEK"
+county_fips = "04007"
+population = 308
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404324"
+name = "LAMPLIGHTER RV RESORT"
+county_fips = "04007"
+population = 308
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404341"
+name = "QUAIL RUN WATER SYSTEM"
+county_fips = "04007"
+population = 300
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404038"
+name = "CS GARDNER WATER COMPANY"
+county_fips = "04007"
+population = 266
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.68
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404028"
+name = "GERONIMO ESTATES"
+county_fips = "04007"
+population = 212
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404035"
+name = "RIM TRAIL DWID"
+county_fips = "04007"
+population = 200
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404104"
+name = "W RANCH RESORT"
+county_fips = "04007"
+population = 200
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404021"
+name = "TONTO CREEK WATER COMPANY"
+county_fips = "04007"
+population = 190
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 23
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404015"
+name = "PAYSON WATER - MEADS RANCH"
+county_fips = "04007"
+population = 172
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404049"
+name = "NORTH BAY ESTATES"
+county_fips = "04007"
+population = 156
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404004"
+name = "BEAVER VALLEY WATER COMPANY"
+county_fips = "04007"
+population = 150
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404083"
+name = "ARROYO WATER COMPANY"
+county_fips = "04007"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404044"
+name = "PINE CREEK CANYON DWID"
+county_fips = "04007"
+population = 140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404200"
+name = "ROOSEVELT RESORT LLC"
+county_fips = "04007"
+population = 139
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404300"
+name = "APACHE MOBILE HOME AND RV PARK, LLC"
+county_fips = "04007"
+population = 130
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404112"
+name = "CANYON WATER IMPROVEMENT DISTRICT"
+county_fips = "04007"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404022"
+name = "LAKE ROOSEVELT GARDENS EAST"
+county_fips = "04007"
+population = 121
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404040"
+name = "VERDE GLEN DWID"
+county_fips = "04007"
+population = 117
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404020"
+name = "PONDEROSA WATER, L.L.C"
+county_fips = "04007"
+population = 117
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404016"
+name = "PINE WATER ASSOCIATION DWID"
+county_fips = "04007"
+population = 100
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404233"
+name = "SOLITUDE TRAILS DWID"
+county_fips = "04007"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404027"
+name = "PAYSON WATER - FLOWING SPRINGS"
+county_fips = "04007"
+population = 86
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404024"
+name = "BONITA CREEK WATER COMPANY"
+county_fips = "04007"
+population = 67
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404400"
+name = "RIM COUNTRY ESTATES MHP"
+county_fips = "04007"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0404029"
+name = "JAKES CORNER WATER SYSTEM"
+county_fips = "04007"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0405005"
+name = "SAFFORD CITY OF"
+county_fips = "04009"
+population = 20600
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0405002"
+name = "GRAHAM COUNTY UTILITIES - PIMA"
+county_fips = "04009"
+population = 3899
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0405306"
+name = "USDJ FBP FED CORR INST SAFFORD"
+county_fips = "04009"
+population = 949
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0405303"
+name = "ADOC ASPC FORT GRANT"
+county_fips = "04009"
+population = 800
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 9.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0405001"
+name = "GRAHAM COUNTY UTILITIES-FORT THOMAS"
+county_fips = "04009"
+population = 452
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 32
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0405003"
+name = "EDEN WATER COMPANY INC"
+county_fips = "04009"
+population = 400
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0405007"
+name = "ASH CREEK WATER COMPANY"
+county_fips = "04009"
+population = 310
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0406003"
+name = "MORENCI WATER ELEC CO MAIN"
+county_fips = "04011"
+population = 4078
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.68
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0406002"
+name = "MORENCI WATER ELEC CO CLIFTON"
+county_fips = "04011"
+population = 1680
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0406001"
+name = "DUNCAN TOWN OF"
+county_fips = "04011"
+population = 605
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0406004"
+name = "CS VERDE LEE WATER COMPANY"
+county_fips = "04011"
+population = 604
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0406005"
+name = "CS LOMA LINDA WATER COMPANY"
+county_fips = "04011"
+population = 351
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0406305"
+name = "VALLEY VIEW MHC & RV PARK"
+county_fips = "04011"
+population = 142
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0406009"
+name = "HUNTER WATER - TOWN OF DUNCAN"
+county_fips = "04011"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415346"
+name = "QUARTZSITE TOWN OF"
+county_fips = "04012"
+population = 2761
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415010"
+name = "EPCOR - LAKESIDE"
+county_fips = "04012"
+population = 1775
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415029"
+name = "CS HARRISBURG UTILITY COMPANY"
+county_fips = "04012"
+population = 1759
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415006"
+name = "EPCOR - MOOVALYA KEYS"
+county_fips = "04012"
+population = 1298
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415096"
+name = "CS Q MOUNTAIN WATER COMPANY"
+county_fips = "04012"
+population = 1224
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415497"
+name = "EHRENBERG IMPROVEMENT DISTRICT"
+county_fips = "04012"
+population = 989
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415058"
+name = "EPCOR - HOLIDAY HARBOR"
+county_fips = "04012"
+population = 559
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415011"
+name = "EPCOR - MARINA VILLAGE"
+county_fips = "04012"
+population = 528
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415435"
+name = "88 SHADES RV PARK"
+county_fips = "04012"
+population = 488
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415026"
+name = "HILLCREST WATER COMPANY"
+county_fips = "04012"
+population = 459
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415509"
+name = "Q MOUNTAIN VISTA MHP"
+county_fips = "04012"
+population = 440
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415027"
+name = "EPCOR - PARKER DAM"
+county_fips = "04012"
+population = 429
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415023"
+name = "WENDEN DWID"
+county_fips = "04012"
+population = 360
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415021"
+name = "SALOME WATER COMPANY"
+county_fips = "04012"
+population = 289
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415038"
+name = "BOUSE DWID"
+county_fips = "04012"
+population = 284
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415801"
+name = "VICKSBURG FARM"
+county_fips = "04012"
+population = 220
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415373"
+name = "JUST FOR FUN RV PARK"
+county_fips = "04012"
+population = 212
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415123"
+name = "CIBOLA WATER IMPROVEMENT DISTRICT"
+county_fips = "04012"
+population = 197
+source_type = "SW"
+health_vio_3yr = 10
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415002"
+name = "CIENEGA WATER COMPANY INC"
+county_fips = "04012"
+population = 108
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415040"
+name = "EPCOR - RIO LINDO"
+county_fips = "04012"
+population = 79
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415122"
+name = "DESERT SKY DWID"
+county_fips = "04012"
+population = 72
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0415220"
+name = "SHADY SPOT RV PARK"
+county_fips = "04012"
+population = 44
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407025"
+name = "PHOENIX CITY OF"
+county_fips = "04013"
+population = 1695000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.74
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407095"
+name = "MESA CITY OF"
+county_fips = "04013"
+population = 466000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.01
+lead_year = 2024
+pfas_peak_ppt = 9.3
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407092"
+name = "GILBERT, TOWN OF"
+county_fips = "04013"
+population = 247600
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 9.8
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0407090"
+name = "CHANDLER CITY OF"
+county_fips = "04013"
+population = 247328
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407098"
+name = "SCOTTSDALE CITY OF"
+county_fips = "04013"
+population = 241361
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407093"
+name = "GLENDALE CITY OF"
+county_fips = "04013"
+population = 234766
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.11
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407096"
+name = "PEORIA CITY OF"
+county_fips = "04013"
+population = 187676
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 5.6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0407100"
+name = "TEMPE CITY OF"
+county_fips = "04013"
+population = 165000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.4
+lead_year = 2024
+pfas_peak_ppt = 70.5
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0407695"
+name = "EPCOR - AGUA FRIA"
+county_fips = "04013"
+population = 128040
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407088"
+name = "AVONDALE CITY OF"
+county_fips = "04013"
+population = 96130
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 13.5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0407033"
+name = "QUEEN CREEK TOWN OF"
+county_fips = "04013"
+population = 95502
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407046"
+name = "LIBERTY WATER LPSCO"
+county_fips = "04013"
+population = 57070
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 18.9
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0407094"
+name = "GOODYEAR WATER DEPARTMENT"
+county_fips = "04013"
+population = 50001
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 7.9
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0407500"
+name = "SURPRISE CITY OF - MOUNTAIN VISTA"
+county_fips = "04013"
+population = 40007
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407091"
+name = "EL MIRAGE CITY OF"
+county_fips = "04013"
+population = 39884
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407099"
+name = "EPCOR - SUN CITY"
+county_fips = "04013"
+population = 38016
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407078"
+name = "CITY OF BUCKEYE - VALENCIA TOWN DIVISION"
+county_fips = "04013"
+population = 30377
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407017"
+name = "EPCOR - CHAPARRAL CITY"
+county_fips = "04013"
+population = 26026
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407150"
+name = "EPCOR - SUN CITY WEST"
+county_fips = "04013"
+population = 25796
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407523"
+name = "DESERT OASIS"
+county_fips = "04013"
+population = 23963
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407504"
+name = "EPCOR - ANTHEM"
+county_fips = "04013"
+population = 23826
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407154"
+name = "CITY OF BUCKEYE SONORA - SUNDANCE"
+county_fips = "04013"
+population = 21405
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407120"
+name = "PIMA UTILITIES"
+county_fips = "04013"
+population = 20000
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407128"
+name = "ARIZONA WATER CO - WHITE TANKS"
+county_fips = "04013"
+population = 18858
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407531"
+name = "EPCOR - NORTH EAST AGUA FRIA"
+county_fips = "04013"
+population = 14723
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407056"
+name = "EPCOR - PARADISE VALLEY/SCOTTSDALE"
+county_fips = "04013"
+population = 14107
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407007"
+name = "BEARDSLEY WATER COMPANY 1"
+county_fips = "04013"
+population = 10881
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407765"
+name = "FESTIVAL RANCH"
+county_fips = "04013"
+population = 10313
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407526"
+name = "CITY OF BUCKEYE TARTESSO WATER SYSTEM"
+county_fips = "04013"
+population = 10123
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407101"
+name = "TOLLESON CITY OF"
+county_fips = "04013"
+population = 9300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.66
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407305"
+name = "USAF LUKE AIR FORCE BASE"
+county_fips = "04013"
+population = 8440
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 11.7
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0407089"
+name = "BUCKEYE CITY OF"
+county_fips = "04013"
+population = 7998
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407045"
+name = "WICKENBURG TOWN OF"
+county_fips = "04013"
+population = 6581
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407070"
+name = "SUNRISE WATER COMPANY"
+county_fips = "04013"
+population = 6500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407065"
+name = "ROSE VALLEY WATER COMPANY"
+county_fips = "04013"
+population = 6202
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407079"
+name = "VALLEY UTILITIES WATER COMPANY GLENDALE"
+county_fips = "04013"
+population = 6003
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407016"
+name = "CAVE CREEK WATER"
+county_fips = "04013"
+population = 5895
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407121"
+name = "EPCOR- RIO VERDE"
+county_fips = "04013"
+population = 5330
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407532"
+name = "EPCOR - TIERRA DEL RIO"
+county_fips = "04013"
+population = 4868
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407555"
+name = "ASPC LEWIS COMPLEX WATER SYSTEM"
+county_fips = "04013"
+population = 4300
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407026"
+name = "DESERT HILLS WATER"
+county_fips = "04013"
+population = 4220
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407015"
+name = "CAREFREE WATER COMPANY"
+county_fips = "04013"
+population = 3588
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407019"
+name = "CLEARWATER UTILITY COMPANY INC"
+county_fips = "04013"
+population = 2747
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407409"
+name = "CHANDLER HEIGHTS CITRUS IRRIGATION DIST"
+county_fips = "04013"
+population = 2620
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407069"
+name = "GILA BEND TOWN OF"
+county_fips = "04013"
+population = 1922
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407700"
+name = "FEDERAL CORRECTION INSTITUTION"
+county_fips = "04013"
+population = 1500
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407008"
+name = "BERNEIL WATER COMPANY"
+county_fips = "04013"
+population = 1388
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407195"
+name = "VWC BUCKEYE DIVISION SUN VALLEY"
+county_fips = "04013"
+population = 1378
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407067"
+name = "WEST END WATER COMPANY - WITTMAN"
+county_fips = "04013"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407773"
+name = "TRILLIUM WATER SYSTEM"
+county_fips = "04013"
+population = 1100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407003"
+name = "AGUILA WATER SERVICE"
+county_fips = "04013"
+population = 995
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407064"
+name = "CHAPARRAL WATER COMPANY"
+county_fips = "04013"
+population = 963
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407112"
+name = "CIRCLE CITY - CITY OF SURPRISE"
+county_fips = "04013"
+population = 897
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407538"
+name = "SURPRISE, CITY OF BUENA VISTA"
+county_fips = "04013"
+population = 870
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407001"
+name = "ADAMAN MUTUAL WATER COMPANY"
+county_fips = "04013"
+population = 700
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407517"
+name = "PATTON PLACE ESTATES"
+county_fips = "04013"
+population = 687
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407307"
+name = "ADJC ADOBE MOUNTAIN SCHOOL"
+county_fips = "04013"
+population = 680
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407071"
+name = "GW -BWC, INC- SUNSHINE"
+county_fips = "04013"
+population = 605
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407624"
+name = "PIONEER RV RESORT"
+county_fips = "04013"
+population = 583
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407528"
+name = "PEAK VIEW RANCH"
+county_fips = "04013"
+population = 508
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407682"
+name = "ORANGEWOOD MOBILE HOME PARK"
+county_fips = "04013"
+population = 500
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407021"
+name = "COUNTRY CLUB ACRES WATER INC"
+county_fips = "04013"
+population = 431
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407618"
+name = "GW -BWC, INC- BUCKEYE RANCH"
+county_fips = "04013"
+population = 418
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407169"
+name = "SAGUARO VIEW MGMT COMPANY"
+county_fips = "04013"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407086"
+name = "MOBILE GARDENS DWID"
+county_fips = "04013"
+population = 400
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407621"
+name = "MICHIGAN TRAILER PARK"
+county_fips = "04013"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 14
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407076"
+name = "TONTO HILLS DWID"
+county_fips = "04013"
+population = 350
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407660"
+name = "SHANGRI LA RANCH"
+county_fips = "04013"
+population = 345
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407179"
+name = "GW -BWC, INC.- NSWC"
+county_fips = "04013"
+population = 301
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407366"
+name = "HACIENDA DEL SOL MHP"
+county_fips = "04013"
+population = 300
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407343"
+name = "BUCKEYE ESTATES"
+county_fips = "04013"
+population = 300
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407032"
+name = "GW -BWC, INC- EAGLETAIL"
+county_fips = "04013"
+population = 289
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407114"
+name = "VWC BUCKEYE DIV BULFER PRIMROSE"
+county_fips = "04013"
+population = 280
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407670"
+name = "SAGUARO ACRES CFD"
+county_fips = "04013"
+population = 175
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407030"
+name = "GW- BWC, INC- DIXIE"
+county_fips = "04013"
+population = 132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407111"
+name = "MORRISTOWN WATER COMPANY"
+county_fips = "04013"
+population = 131
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407630"
+name = "APACHE LAKE MARINA RESORT"
+county_fips = "04013"
+population = 123
+source_type = "SW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 5.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407411"
+name = "PALOMA RANCH"
+county_fips = "04013"
+population = 112
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407671"
+name = "PEEKABOO WATER COOP"
+county_fips = "04013"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407012"
+name = "CABALLEROS WATER COMPANY"
+county_fips = "04013"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407511"
+name = "BEARDSLEY WATER COMPANY 3"
+county_fips = "04013"
+population = 96
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407903"
+name = "GILBERT RIGG WELL COOP"
+county_fips = "04013"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407633"
+name = "HOPEVILLE WATER SYSTEM"
+county_fips = "04013"
+population = 89
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407549"
+name = "WHITE TANK WELL INC"
+county_fips = "04013"
+population = 87
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407713"
+name = "TRIPLE G DAIRY"
+county_fips = "04013"
+population = 84
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407900"
+name = "SONTEL WATER COOP"
+county_fips = "04013"
+population = 80
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.33
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407524"
+name = "TWO TANKS COMMUNITY WELL"
+county_fips = "04013"
+population = 76
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407082"
+name = "GW- BWC, INC- ROSEVIEW"
+county_fips = "04013"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407736"
+name = "BELMONT MOUNTAIN DAIRY"
+county_fips = "04013"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407392"
+name = "BUCKEYE ACRES MHP"
+county_fips = "04013"
+population = 71
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407733"
+name = "GW -BWC, INC.- WPE #6"
+county_fips = "04013"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407037"
+name = "GW- BWC, INC- GARDEN CITY"
+county_fips = "04013"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407677"
+name = "VALLEY VIEW WATER COMPANY"
+county_fips = "04013"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407482"
+name = "RANCHO WELLS INC"
+county_fips = "04013"
+population = 59
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407492"
+name = "GREENFIELD RANCHETTES"
+county_fips = "04013"
+population = 53
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407167"
+name = "WEST END WATER COMPANY - WHEAT"
+county_fips = "04013"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407039"
+name = "GRANDVIEW WATER COMPANY"
+county_fips = "04013"
+population = 50
+source_type = "GW"
+health_vio_3yr = 10
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407280"
+name = "67 AVE PROPERTY OWNERS ASSOCIATION"
+county_fips = "04013"
+population = 40
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407493"
+name = "G LAZY B MOBILE HOME PARK"
+county_fips = "04013"
+population = 25
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0407484"
+name = "OLIVE AVENUE HOA"
+county_fips = "04013"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408022"
+name = "LAKE HAVASU CITY OF"
+county_fips = "04015"
+population = 54610
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408020"
+name = "KINGMAN MUNICIPAL WATER"
+county_fips = "04015"
+population = 45000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408032"
+name = "BULLHEAD CITY MOHAVE"
+county_fips = "04015"
+population = 36330
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_peak_ppt = 7.3
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0408063"
+name = "BERMUDA WATER COMPANY INC"
+county_fips = "04015"
+population = 25000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408038"
+name = "VALLEY PIONEERS WATER COMPANY INC"
+county_fips = "04015"
+population = 6263
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408068"
+name = "NORTH MOHAVE VALLEY"
+county_fips = "04015"
+population = 5190
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 22
+lead_year = 2026
+pfas_peak_ppt = 5.5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0408015"
+name = "EPCOR - LAKE HAVASU"
+county_fips = "04015"
+population = 4712
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408024"
+name = "GOLDEN SHORES WATER COMPANY"
+county_fips = "04015"
+population = 3970
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408081"
+name = "GOLDEN VALLEY IMPROVEMENT DISTRICT"
+county_fips = "04015"
+population = 3950
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408040"
+name = "EPCOR - WILLOW VALLEY/KING STREET"
+county_fips = "04015"
+population = 3566
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408184"
+name = "AZ STATE PRISON - GEO GROUP - KINGMAN"
+county_fips = "04015"
+population = 3500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408137"
+name = "DESERT FOOTHILLS"
+county_fips = "04015"
+population = 3091
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408035"
+name = "FOOTHILLS UTILITIES KINGMAN EAST"
+county_fips = "04015"
+population = 2538
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408059"
+name = "MT TIPTON WATER COMPANY"
+county_fips = "04015"
+population = 2257
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408090"
+name = "CENTENNIAL PARK DWID"
+county_fips = "04015"
+population = 1839
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408021"
+name = "LAGOON ESTATES WC UNIT 7"
+county_fips = "04015"
+population = 1578
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408133"
+name = "SUNRISE VISTA UTILITIES"
+county_fips = "04015"
+population = 1500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408017"
+name = "JOSHUA VALLEY UTILITY COMPANY"
+county_fips = "04015"
+population = 1500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408701"
+name = "KATHERINE LANDING DWTP"
+county_fips = "04015"
+population = 1300
+source_type = "SW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408006"
+name = "BEAVER DAM WC SYSTEM 1"
+county_fips = "04015"
+population = 1048
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408164"
+name = "SILVERVIEW RV PARK"
+county_fips = "04015"
+population = 800
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408078"
+name = "WALNUT CREEK WATER COMPANY"
+county_fips = "04015"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408062"
+name = "LAKE MOHAVE HIGHLANDS"
+county_fips = "04015"
+population = 746
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408341"
+name = "FOOTHILLS UTILITIES KINGMAN WEST"
+county_fips = "04015"
+population = 653
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408026"
+name = "HAVASU HEIGHTS DWID"
+county_fips = "04015"
+population = 599
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408129"
+name = "EPCOR - WILLOW VALLEY/LAKE CIMARRON"
+county_fips = "04015"
+population = 596
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408122"
+name = "HORIZON SIX DWID"
+county_fips = "04015"
+population = 560
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408041"
+name = "SO HI DWID"
+county_fips = "04015"
+population = 513
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408174"
+name = "KATHERINE HEIGHTS"
+county_fips = "04015"
+population = 415
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408005"
+name = "CHLORIDE DWID"
+county_fips = "04015"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.93
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408149"
+name = "CS WHITE HILLS WATER COMPANY UNIT 1"
+county_fips = "04015"
+population = 338
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408039"
+name = "CS WHITE HILLS WATER COMPANY UNITS 3 4 6"
+county_fips = "04015"
+population = 333
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408138"
+name = "BIASI WATER COMPANY"
+county_fips = "04015"
+population = 284
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408150"
+name = "GHR LANDOWNERS ASSN WATER COOP"
+county_fips = "04015"
+population = 280
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408064"
+name = "SILVER CREEK RV PARK"
+county_fips = "04015"
+population = 280
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408083"
+name = "CROSSROADS RV PARK"
+county_fips = "04015"
+population = 272
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408072"
+name = "CS WATER COMPANY"
+county_fips = "04015"
+population = 258
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408042"
+name = "YUCCA WATER ASSOCIATION"
+county_fips = "04015"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408001"
+name = "OATMAN WATER COMPANY"
+county_fips = "04015"
+population = 230
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408037"
+name = "CAMP MOHAVE"
+county_fips = "04015"
+population = 224
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408173"
+name = "VIRGIN MOUNTAIN UTILITIES COMPANY"
+county_fips = "04015"
+population = 200
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408071"
+name = "RIVER CITY RV PARK"
+county_fips = "04015"
+population = 183
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408066"
+name = "SNOWBIRD RV PARK"
+county_fips = "04015"
+population = 180
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408093"
+name = "BEAVER DAM WC SYSTEM 2"
+county_fips = "04015"
+population = 162
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408014"
+name = "HATCH VALLEY DWID"
+county_fips = "04015"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408080"
+name = "SUN SHINERS MHP"
+county_fips = "04015"
+population = 136
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408082"
+name = "RANCH WATER SERVICE INC"
+county_fips = "04015"
+population = 135
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408046"
+name = "LAGOON ESTATES WC UNIT 2"
+county_fips = "04015"
+population = 125
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408089"
+name = "CHIEF SLEEP EASY TP"
+county_fips = "04015"
+population = 124
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408178"
+name = "DOUBLE R WATER DISTRIBUTORS, INC."
+county_fips = "04015"
+population = 108
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408142"
+name = "VIRGIN MOUNTAIN ESTATES MHP"
+county_fips = "04015"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408177"
+name = "BEAVER DAM WC SYSTEM 3"
+county_fips = "04015"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408145"
+name = "LAKE JUNIPER COUNTY IMPROVEMENT DISTRICT"
+county_fips = "04015"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408333"
+name = "RIO VISTA RANCHES"
+county_fips = "04015"
+population = 59
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408018"
+name = "KATHERINE RESORTS WATER COMPANY"
+county_fips = "04015"
+population = 58
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408127"
+name = "BEAVER DAM EAST DWID"
+county_fips = "04015"
+population = 47
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408342"
+name = "HARDYVILLE ON THE RIVER"
+county_fips = "04015"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408074"
+name = "EZ LIVIN RV PARK"
+county_fips = "04015"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0408057"
+name = "BEAVER DAM FILLING STATION"
+county_fips = "04015"
+population = 35
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409026"
+name = "CITY OF SHOW LOW"
+county_fips = "04017"
+population = 17139
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409004"
+name = "ARIZONA WATER CO - OVERGAARD"
+county_fips = "04017"
+population = 13797
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409003"
+name = "ARIZONA WATER CO - LAKESIDE"
+county_fips = "04017"
+population = 12191
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409035"
+name = "WINSLOW CITY OF"
+county_fips = "04017"
+population = 9789
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409029"
+name = "SNOWFLAKE TOWN OF"
+county_fips = "04017"
+population = 5590
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409023"
+name = "PONDEROSA DWID"
+county_fips = "04017"
+population = 5375
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409015"
+name = "HOLBROOK CITY OF"
+county_fips = "04017"
+population = 4833
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409031"
+name = "TOWN OF TAYLOR"
+county_fips = "04017"
+population = 4190
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409018"
+name = "ARIZONA WATER CO - PINETOP LAKES"
+county_fips = "04017"
+population = 3558
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409021"
+name = "PINETOP WATER COMMUNITY FACILITIES DIST"
+county_fips = "04017"
+population = 3250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409034"
+name = "VOYAGER AT WHITE MOUNTAIN LAKES WC"
+county_fips = "04017"
+population = 1997
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409016"
+name = "JOSEPH CITY DWID"
+county_fips = "04017"
+population = 1811
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409036"
+name = "WHITE MOUNTAIN SUMMER HOMES DWID"
+county_fips = "04017"
+population = 1233
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409049"
+name = "WATCO WATER"
+county_fips = "04017"
+population = 1039
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409090"
+name = "MOUNTAIN GLEN WATER SERVIC LINDEN TRAILS"
+county_fips = "04017"
+population = 975
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409005"
+name = "TIMBERLAND ACRES DWID"
+county_fips = "04017"
+population = 922
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409014"
+name = "HEBER DWID"
+county_fips = "04017"
+population = 839
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409329"
+name = "CS HIGH COUNTRY PINES WATER COMPANY"
+county_fips = "04017"
+population = 668
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409030"
+name = "NAVAJO WATER - SUMMER PINES"
+county_fips = "04017"
+population = 580
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409330"
+name = "WHITE MOUNTAIN WATER COMPANY"
+county_fips = "04017"
+population = 475
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409009"
+name = "CLAY SPRINGS DWID"
+county_fips = "04017"
+population = 425
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409028"
+name = "SKY HI DWID"
+county_fips = "04017"
+population = 390
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409060"
+name = "WONDERLAND ACRES DWID"
+county_fips = "04017"
+population = 380
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 3.8
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409041"
+name = "PINEDALE DWID"
+county_fips = "04017"
+population = 376
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409300"
+name = "TIMBERLINE MHP"
+county_fips = "04017"
+population = 350
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409024"
+name = "PORTER MOUNTAIN DWID"
+county_fips = "04017"
+population = 322
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.49
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409305"
+name = "BUCKSKIN ARTISTS COMMUNITY"
+county_fips = "04017"
+population = 320
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409001"
+name = "SUN VALLEY UTILITIES"
+county_fips = "04017"
+population = 287
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409013"
+name = "PORTER CREEK DWID"
+county_fips = "04017"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409039"
+name = "NAVAJO WATER - CHAPARRAL PINES"
+county_fips = "04017"
+population = 237
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409040"
+name = "PINEDALE ESTATES DWID"
+county_fips = "04017"
+population = 208
+source_type = "GW"
+health_vio_3yr = 11
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409086"
+name = "SWEETWATER RANCH - TOWN OF TAYLOR"
+county_fips = "04017"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409032"
+name = "A PETERSEN WATER COMPANY"
+county_fips = "04017"
+population = 160
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.28
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409316"
+name = "APACHE ACRES MHP"
+county_fips = "04017"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409050"
+name = "WOODRUFF DOMESTIC WATER COMPANY INC"
+county_fips = "04017"
+population = 140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409343"
+name = "HEBER DWID - BLACK CANYON SUBDIVISION"
+county_fips = "04017"
+population = 103
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409046"
+name = "HOLBROOK SDA INDIAN SCHOOL"
+county_fips = "04017"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409000"
+name = "NAVAJO WATER - LAGUNA ESTATES"
+county_fips = "04017"
+population = 89
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409091"
+name = "CANYON VISTA ESTATES"
+county_fips = "04017"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409017"
+name = "RETAW WATER COMPANY"
+county_fips = "04017"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409075"
+name = "MISTY MOUNTAIN DWID"
+county_fips = "04017"
+population = 44
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0409074"
+name = "AMERICAN INDIAN CHRISTIAN MISSION"
+county_fips = "04017"
+population = 37
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410112"
+name = "TUCSON CITY OF"
+county_fips = "04019"
+population = 732906
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.65
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410076"
+name = "METROPOLITAN DWID"
+county_fips = "04019"
+population = 45570
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.57
+lead_year = 2025
+pfas_peak_ppt = 3.9
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410164"
+name = "ORO VALLEY WATER UTILITY"
+county_fips = "04019"
+population = 42316
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410004"
+name = "COMMUNITY WC OF GREEN VALLEY"
+county_fips = "04019"
+population = 22085
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420549"
+name = "USAF DAVIS MONTHAN AFB"
+county_fips = "04019"
+population = 18640
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410312"
+name = "SAHUARITA WATER COMPANY"
+county_fips = "04019"
+population = 18178
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410041"
+name = "VAIL WATER COMPANY"
+county_fips = "04019"
+population = 17500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410051"
+name = "FLOWING WELLS IRRIGATION DISTRICT"
+county_fips = "04019"
+population = 16000
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 9
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0410150"
+name = "MARANA MUNICIPAL - MARANA"
+county_fips = "04019"
+population = 15162
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 20.7
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0410169"
+name = "TUCSON WATER CORONA DE TUCSON"
+county_fips = "04019"
+population = 10217
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.78
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410157"
+name = "GREEN VALLEY DWID"
+county_fips = "04019"
+population = 8687
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410262"
+name = "QUAIL CREEK WATER COMPANY"
+county_fips = "04019"
+population = 6812
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410006"
+name = "AVRA WATER COOP INC"
+county_fips = "04019"
+population = 6685
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410175"
+name = "ORO VALLEY WATER COUNTRYSIDE"
+county_fips = "04019"
+population = 6031
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410357"
+name = "METROPOLITAN DWID - DIABLO VILLAGE"
+county_fips = "04019"
+population = 5542
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410329"
+name = "MARANA MUNICIPAL - HARTMAN VISTAS"
+county_fips = "04019"
+population = 5408
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 23
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0410092"
+name = "MARANA MUNICIPAL - PICTURE ROCKS"
+county_fips = "04019"
+population = 5270
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410138"
+name = "MARANA MUNICIPAL - AIRLINE LAMBERT"
+county_fips = "04019"
+population = 4948
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420557"
+name = "ADOC TUCSON"
+county_fips = "04019"
+population = 4500
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410095"
+name = "RAY WATER COMPANY INC"
+county_fips = "04019"
+population = 4495
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410049"
+name = "GW FARMERS WATER CO - CONTINENTAL"
+county_fips = "04019"
+population = 4475
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410060"
+name = "METROPOLITAN DWID - HUB"
+county_fips = "04019"
+population = 4252
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410127"
+name = "SPANISH TRAIL WATER COMPANY"
+county_fips = "04019"
+population = 3822
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410177"
+name = "SAGUARO WATER COMPANY"
+county_fips = "04019"
+population = 3243
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410213"
+name = "GW FARMERS WATER CO - SANTA RITA SPRINGS"
+county_fips = "04019"
+population = 3235
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0410035"
+name = "VOYAGER WATER COMPANY"
+county_fips = "04019"
+population = 3121
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410064"
+name = "GW SAGUARO DIST WATER CO - LAS QUINTAS"
+county_fips = "04019"
+population = 3055
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.48
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410173"
+name = "GW OCOTILLO WATER - RANCHO DEL SOL LINDO"
+county_fips = "04019"
+population = 2782
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410001"
+name = "AJO IMPROVEMENT COMPANY"
+county_fips = "04019"
+population = 2654
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410128"
+name = "CS LOS CERROS WATER COMPANY INC"
+county_fips = "04019"
+population = 2613
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410003"
+name = "ARIZONA WATER CO - AJO"
+county_fips = "04019"
+population = 2100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410139"
+name = "MARANA DWID - DERRINGER"
+county_fips = "04019"
+population = 1950
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410171"
+name = "GW OCOTILLO WATER - CATALINA"
+county_fips = "04019"
+population = 1102
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420109"
+name = "TOWN & COUNTRY ESTATES"
+county_fips = "04019"
+population = 960
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420602"
+name = "RINCON COUNTRY EAST RV PARK"
+county_fips = "04019"
+population = 912
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 27
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410063"
+name = "LAKEWOOD ESTATES WATER COMPANY"
+county_fips = "04019"
+population = 905
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410142"
+name = "RANCHO DEL CONEJO COMM WATER COOP"
+county_fips = "04019"
+population = 900
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410093"
+name = "SANDARIO WATER COMPANY"
+county_fips = "04019"
+population = 885
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410046"
+name = "METROPOLITAN DWID - E&T SYSTEM"
+county_fips = "04019"
+population = 880
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420443"
+name = "FAR HORIZONS EAST MHP"
+county_fips = "04019"
+population = 870
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410701"
+name = "ORGAN PIPE NM HEADQUARTERS"
+county_fips = "04019"
+population = 755
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.59
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410501"
+name = "MARANA MUNICIPAL - SILVERBELL GATEWAY"
+county_fips = "04019"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420570"
+name = "MISSION PALMS APARTMENTS"
+county_fips = "04019"
+population = 720
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410070"
+name = "MARANA DWID - CULVER"
+county_fips = "04019"
+population = 709
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410119"
+name = "WINTERHAVEN WATER DEVELOPMENT"
+county_fips = "04019"
+population = 685
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410159"
+name = "GW OCOTILLO WATER - DIAMOND BELL"
+county_fips = "04019"
+population = 649
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420606"
+name = "LA CASITA WATER COMPANY 3"
+county_fips = "04019"
+population = 598
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420439"
+name = "VISTA DEL NORTE MHP"
+county_fips = "04019"
+population = 554
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410354"
+name = "ANWAY MANVILLE WATER COMPANY"
+county_fips = "04019"
+population = 550
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410408"
+name = "TRAILS WEST MHP"
+county_fips = "04019"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410158"
+name = "GW OCOTILLO WATER - VALLEY VIEW ACRES"
+county_fips = "04019"
+population = 458
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420019"
+name = "CAMPBELL ESTATES MHP"
+county_fips = "04019"
+population = 450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410228"
+name = "THIM UTILITY COMPANY 2"
+county_fips = "04019"
+population = 445
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420197"
+name = "CACTUS COUNTRY RV RESORT"
+county_fips = "04019"
+population = 420
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410153"
+name = "AJO DWID"
+county_fips = "04019"
+population = 405
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410118"
+name = "WHY DWID"
+county_fips = "04019"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410048"
+name = "GW FARMERS WATER CO - SAHUARITA"
+county_fips = "04019"
+population = 396
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420542"
+name = "DIAMOND GROVE MOBILE HOME ESTATES"
+county_fips = "04019"
+population = 385
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410414"
+name = "GW FARMERS WATER CO - SAHUARITA HIGHLAND"
+county_fips = "04019"
+population = 384
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410065"
+name = "LAZY C WATER SERVICE"
+county_fips = "04019"
+population = 359
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410187"
+name = "FEDERAL CORRECTIONAL INST"
+county_fips = "04019"
+population = 350
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420445"
+name = "BELLA CAPRI MHP"
+county_fips = "04019"
+population = 342
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410117"
+name = "THIM UTILITY COMPANY"
+county_fips = "04019"
+population = 310
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410450"
+name = "SHILOH WATER COMPANY"
+county_fips = "04019"
+population = 309
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420175"
+name = "LOS ARBOLES MOBILE HOME PARK"
+county_fips = "04019"
+population = 303
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410152"
+name = "VALLE VERDE DEL NORTE"
+county_fips = "04019"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410074"
+name = "MESALAND WATER COMPANY"
+county_fips = "04019"
+population = 294
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410140"
+name = "MT LEMMON DWID"
+county_fips = "04019"
+population = 290
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410011"
+name = "RIO VIEJO WATER"
+county_fips = "04019"
+population = 272
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410968"
+name = "RIO MERCADO WATER"
+county_fips = "04019"
+population = 266
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410410"
+name = "LA CASITA WATER COMPANY 2"
+county_fips = "04019"
+population = 264
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410208"
+name = "SIERRITA MOUNTAIN WATER COOP"
+county_fips = "04019"
+population = 258
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.62
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420042"
+name = "FAR HORIZONS MHP"
+county_fips = "04019"
+population = 258
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410411"
+name = "TIERRA LINDA HOA WATER COMPANY"
+county_fips = "04019"
+population = 258
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410206"
+name = "THIM UTILITY COMPANY - WELL 9"
+county_fips = "04019"
+population = 254
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420597"
+name = "LA CHOLLA AIRPARK"
+county_fips = "04019"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410264"
+name = "THIM WATER COMPANY 2"
+county_fips = "04019"
+population = 247
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410162"
+name = "GW OCOTILLO WATER -  SILVERBELL WEST"
+county_fips = "04019"
+population = 231
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420205"
+name = "RANCHWOOD COMMUNITY"
+county_fips = "04019"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410283"
+name = "GW SAGUARO DIST WATER CO - TALA WAY"
+county_fips = "04019"
+population = 221
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420033"
+name = "DESERT SHORES RV MHP"
+county_fips = "04019"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420487"
+name = "RIO VISTA MOBILE HOME PARK"
+county_fips = "04019"
+population = 217
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410057"
+name = "HALCYON ACRES WATER USERS ASSOCIATION"
+county_fips = "04019"
+population = 215
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410144"
+name = "GW SAGUARO DIST WATER CO - RINCON"
+county_fips = "04019"
+population = 209
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410505"
+name = "MARANA MUNICIPAL - TORTOLITA MOUNTAIN"
+county_fips = "04019"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420026"
+name = "CRESCENT MANOR MHP"
+county_fips = "04019"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410409"
+name = "LA CASITA WATER COMPANY 1"
+county_fips = "04019"
+population = 171
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420478"
+name = "SILVER CHOLLA LLC"
+county_fips = "04019"
+population = 168
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420531"
+name = "CASITAS DE CASTILIAN"
+county_fips = "04019"
+population = 167
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410098"
+name = "RILLITO WATER USERS ASSOC"
+county_fips = "04019"
+population = 165
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 12
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410178"
+name = "GW SAGUARO DIST WATER CO - MIRABELL"
+county_fips = "04019"
+population = 162
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410265"
+name = "WILDFLOWER WATER COOP"
+county_fips = "04019"
+population = 157
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420420"
+name = "VIA VERDE WEST MHP"
+county_fips = "04019"
+population = 156
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410281"
+name = "PANTANO WATER COOP"
+county_fips = "04019"
+population = 156
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410179"
+name = "GW OCOTILLO WATER -  THUNDERHEAD"
+county_fips = "04019"
+population = 153
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410101"
+name = "SAMALAYUCA IMPROVEMENT ASSOC"
+county_fips = "04019"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410002"
+name = "ARIVACA TOWNSITE WATER COOP"
+county_fips = "04019"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410188"
+name = "DESERT WATER COOP"
+county_fips = "04019"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420043"
+name = "NORTH LA CHOLLA MHP"
+county_fips = "04019"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410278"
+name = "RAINDANCE WATER COOP"
+county_fips = "04019"
+population = 148
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410058"
+name = "HALCYON ACRES 2"
+county_fips = "04019"
+population = 144
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420159"
+name = "ORCHARD VALLEY MOBILE HOME PARK"
+county_fips = "04019"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410136"
+name = "MARANA MUNICIPAL - PALO VERDE"
+county_fips = "04019"
+population = 128
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410272"
+name = "RANCHO TIERRA BLANCA POA"
+county_fips = "04019"
+population = 126
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410319"
+name = "MOBILE HOME PROPERTIES"
+county_fips = "04019"
+population = 114
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410219"
+name = "CATALINA VILLAGE"
+county_fips = "04019"
+population = 107
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410007"
+name = "GW SAGUARO DIST WATER CO - LYN LEE"
+county_fips = "04019"
+population = 106
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410351"
+name = "THIM UTILITY COMPANY - RANCHO VISTA"
+county_fips = "04019"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420096"
+name = "CROSSROADS PARK MHP"
+county_fips = "04019"
+population = 100
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410405"
+name = "KAHLUA WELL COOP"
+county_fips = "04019"
+population = 99
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410123"
+name = "SAHUARITA VILLAGE WATER COMPANY"
+county_fips = "04019"
+population = 93
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.32
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410317"
+name = "GW SAGUARO DIST WATER CO - AMBER ANN"
+county_fips = "04019"
+population = 93
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420546"
+name = "DESERT PARADISE MHP LLC"
+county_fips = "04019"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410269"
+name = "WELLS FARGO WATER COMPANY"
+county_fips = "04019"
+population = 86
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410270"
+name = "GW OCOTILLO WATER - SIERRITA FOOTHILLS"
+county_fips = "04019"
+population = 79
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420500"
+name = "CATALINA COUNTRY ESTATES"
+county_fips = "04019"
+population = 77
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410218"
+name = "METROPOLITAN DWID - LAZY B"
+county_fips = "04019"
+population = 77
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.43
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420176"
+name = "LAZY ACRES MHP"
+county_fips = "04019"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410199"
+name = "RINCON MESA LANDOWNERS"
+county_fips = "04019"
+population = 75
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420129"
+name = "RIVERSIDE APARTMENTS"
+county_fips = "04019"
+population = 75
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410282"
+name = "HIGH CHAPARRAL WATER COOP"
+county_fips = "04019"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420529"
+name = "CAROLANNE DRIVE HOA"
+county_fips = "04019"
+population = 72
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410008"
+name = "POCKETKNIFE WATER COOP"
+county_fips = "04019"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.28
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410250"
+name = "THIM UTILITY COMPANY - PARKIN"
+county_fips = "04019"
+population = 69
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420575"
+name = "CAMMIES FOOTHILLS VISTA MHC"
+county_fips = "04019"
+population = 62
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410132"
+name = "WORDEN WATER COMPANY"
+county_fips = "04019"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410154"
+name = "GW SAGUARO DIST WATER CO - TORTOLITA"
+county_fips = "04019"
+population = 57
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410268"
+name = "SHAE WATER COMPANY"
+county_fips = "04019"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420600"
+name = "PITA WATER COMPANY"
+county_fips = "04019"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420595"
+name = "SUMMIT WATER COOP"
+county_fips = "04019"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420092"
+name = "SIERRA COURT MHC LLC"
+county_fips = "04019"
+population = 52
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410810"
+name = "WILDCAT ONE WELL COOP"
+county_fips = "04019"
+population = 52
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.42
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410286"
+name = "RANCHO SIERRITA WELL ASSOC"
+county_fips = "04019"
+population = 51
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420419"
+name = "SANTA RITA HEIGHTS MHP"
+county_fips = "04019"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410435"
+name = "PICO VISTA COMMUNITY WELL"
+county_fips = "04019"
+population = 49
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410311"
+name = "SUPERSTITION WATER COOP"
+county_fips = "04019"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410400"
+name = "KLAFTER WELL COOP"
+county_fips = "04019"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410481"
+name = "GARIGANS GULCH WATER COOP"
+county_fips = "04019"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.63
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0420475"
+name = "CORONADO FOREST DRIVE WATER COOP"
+county_fips = "04019"
+population = 34
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410402"
+name = "WILMOT WATER USERS GROUP"
+county_fips = "04019"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410445"
+name = "GATOR WATER COMPANY"
+county_fips = "04019"
+population = 29
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0410242"
+name = "SIETE CASAS JOINT VENTURE"
+county_fips = "04019"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.28
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411009"
+name = "ARIZONA WATER CO - PINAL VALLEY"
+county_fips = "04021"
+population = 134432
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 6.1
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411128"
+name = "EPCOR - SAN TAN"
+county_fips = "04021"
+population = 87435
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411131"
+name = "GW SANTA CRUZ WATER CO"
+county_fips = "04021"
+population = 84000
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411004"
+name = "ARIZONA WATER CO - APACHE JUNCTION"
+county_fips = "04021"
+population = 62055
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411117"
+name = "LAGO DEL ORO WATER COMPANY"
+county_fips = "04021"
+population = 18132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411039"
+name = "APACHE JUNCTION WATER DISTRICT"
+county_fips = "04021"
+population = 15610
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411017"
+name = "FLORENCE WATER COMPANY"
+county_fips = "04021"
+population = 14593
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 7
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411019"
+name = "ARIZONA WATER CO - ORACLE"
+county_fips = "04021"
+population = 10585
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411136"
+name = "EPCOR - SAN TAN ANTHEM"
+county_fips = "04021"
+population = 10362
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 19
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0411030"
+name = "ELOY CITY OF"
+county_fips = "04021"
+population = 8999
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411115"
+name = "CCA - ELOY COMPLEX"
+county_fips = "04021"
+population = 8852
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411020"
+name = "ARIZONA WATER CO - SAN MANUEL"
+county_fips = "04021"
+population = 4737
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411160"
+name = "GW SANTA CRUZ WATER CO - RED ROCK"
+county_fips = "04021"
+population = 4248
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411021"
+name = "ARIZONA WATER CO - SUPERIOR"
+county_fips = "04021"
+population = 4232
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411705"
+name = "ADOC EYMAN UNIT"
+county_fips = "04021"
+population = 3969
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411130"
+name = "GOODMAN WATER COMPANY"
+county_fips = "04021"
+population = 2668
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411135"
+name = "PICACHO WATER COMPANY"
+county_fips = "04021"
+population = 2440
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411100"
+name = "THUNDERBIRD FARMS DWID"
+county_fips = "04021"
+population = 2315
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411031"
+name = "KEARNY TOWN OF"
+county_fips = "04021"
+population = 1950
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411575"
+name = "GW SANTA CRUZ WATER - MARICOPA SW"
+county_fips = "04021"
+population = 1848
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411076"
+name = "ARIZONA WATER CO - TIERRA GRANDE"
+county_fips = "04021"
+population = 1819
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411044"
+name = "QUEEN VALLEY DWID"
+county_fips = "04021"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411018"
+name = "MAMMOTH TOWN OF"
+county_fips = "04021"
+population = 1181
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 19
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411328"
+name = "COPPER MOUNTAIN RANCH CFD"
+county_fips = "04021"
+population = 1071
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411066"
+name = "ADOC FLORENCE ASP"
+county_fips = "04021"
+population = 1001
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411024"
+name = "AWC - CASA GRANDE WEST WATER COMPANY"
+county_fips = "04021"
+population = 951
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411036"
+name = "MARICOPA CONSOLIDATED DWID"
+county_fips = "04021"
+population = 928
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411560"
+name = "PINAL COUNTY JUSTICE COMPLEX"
+county_fips = "04021"
+population = 820
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.57
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411052"
+name = "TONTO BASIN WATER - CACTUS FOREST"
+county_fips = "04021"
+population = 730
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411097"
+name = "PAPAGO BUTTE DWID"
+county_fips = "04021"
+population = 700
+source_type = "GW"
+health_vio_3yr = 12
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411012"
+name = "ARIZONA WATER CO - STANFIELD"
+county_fips = "04021"
+population = 628
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411111"
+name = "SUN VALLEY FARMS UNIT VI"
+county_fips = "04021"
+population = 600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411129"
+name = "DESERT GARDENS RV RESORT CO-OP, INC"
+county_fips = "04021"
+population = 532
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 15
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411037"
+name = "ARIZONA TRAINING PROGRAM"
+county_fips = "04021"
+population = 470
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411087"
+name = "MARICOPA MOUNTAIN DWID 1"
+county_fips = "04021"
+population = 450
+source_type = "GW"
+health_vio_3yr = 10
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411407"
+name = "PARK WATER COMPANY INC"
+county_fips = "04021"
+population = 427
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411409"
+name = "VALLE ESCONDIDO"
+county_fips = "04021"
+population = 405
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411547"
+name = "PICACHO PEAK RV RESORT"
+county_fips = "04021"
+population = 400
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411556"
+name = "SKYLINE RESORT RV PARK"
+county_fips = "04021"
+population = 375
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411005"
+name = "SILVERBELL IRRIGATION & DRAINAGE DIST"
+county_fips = "04021"
+population = 375
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411042"
+name = "PICACHO DWID"
+county_fips = "04021"
+population = 285
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411321"
+name = "VILLA GRANDE DWID"
+county_fips = "04021"
+population = 283
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411334"
+name = "SUNLAND WATER COMPANY"
+county_fips = "04021"
+population = 227
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411708"
+name = "ARIZONIAN RV RESORT"
+county_fips = "04021"
+population = 225
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411365"
+name = "WHISPERING WIND MOBILE HOME PARK"
+county_fips = "04021"
+population = 200
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411062"
+name = "THE OAKS MOBILE HOME PARK"
+county_fips = "04021"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411061"
+name = "AWC - CASA GRANDE SOUTH WATER COMPANY"
+county_fips = "04021"
+population = 176
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411383"
+name = "SIERRA VISTA RV PARK"
+county_fips = "04021"
+population = 160
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411712"
+name = "ANTELOPE PEAK DWID"
+county_fips = "04021"
+population = 150
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411322"
+name = "MARICOPA MOUNTAIN DWID 2"
+county_fips = "04021"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411557"
+name = "NEW SADDLEBACK VISTA"
+county_fips = "04021"
+population = 100
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411079"
+name = "SIGNAL PEAK WATER COMPANY"
+county_fips = "04021"
+population = 99
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411460"
+name = "GW SANTA CRUZ WATER -TWIN HAWKS WATER"
+county_fips = "04021"
+population = 64
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411003"
+name = "ARAVAIPA WATER COMPANY"
+county_fips = "04021"
+population = 60
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411301"
+name = "AMERICAN REALTY MORTGAGE COMPANY"
+county_fips = "04021"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411038"
+name = "PICACHO PEAK WATER COMPANY"
+county_fips = "04021"
+population = 55
+source_type = "GW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411022"
+name = "BIDEGAIN WATER COMPANY"
+county_fips = "04021"
+population = 49
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411201"
+name = "NORTHERN SECTION 4 COOP"
+county_fips = "04021"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.62
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411090"
+name = "DAVIS RANCH LAND OWNERS"
+county_fips = "04021"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411315"
+name = "BREEZEWAY TRAILER PARK"
+county_fips = "04021"
+population = 38
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411151"
+name = "GW SANTA CRUZ WATER - CP WATER CO"
+county_fips = "04021"
+population = 37
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411381"
+name = "SAGUARO MOBILE HOME PARK"
+county_fips = "04021"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411324"
+name = "INDIAN HILLS ESTATES"
+county_fips = "04021"
+population = 30
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0411114"
+name = "CS CARTER WATER COMPANY"
+county_fips = "04021"
+population = 28
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412004"
+name = "NOGALES CITY OF"
+county_fips = "04023"
+population = 22000
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412011"
+name = "LIBERTY WATER RIO RICO"
+county_fips = "04023"
+population = 17960
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 40.9
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0412009"
+name = "VALLE VERDE WATER COMPANY - EAST"
+county_fips = "04023"
+population = 2397
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412001"
+name = "EPCOR - TUBAC"
+county_fips = "04023"
+population = 2076
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412037"
+name = "BACA FLOAT WATER COMPANY"
+county_fips = "04023"
+population = 1162
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412006"
+name = "PATAGONIA WATER DEPARTMENT"
+county_fips = "04023"
+population = 819
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412311"
+name = "TOWN & COUNTRY - PRESTON"
+county_fips = "04023"
+population = 430
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412015"
+name = "KINO RANCH 2"
+county_fips = "04023"
+population = 173
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412005"
+name = "SONOITA VALLEY (SOUTH) WATER COMPANY"
+county_fips = "04023"
+population = 172
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412305"
+name = "THE GRAND ACRES"
+county_fips = "04023"
+population = 153
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412306"
+name = "MOUNTAIN VIEW RV RANCH"
+county_fips = "04023"
+population = 100
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412044"
+name = "AVALON GARDENS WATER SYSTEM"
+county_fips = "04023"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412012"
+name = "CS SANTA CRUZ WATER CO"
+county_fips = "04023"
+population = 82
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412040"
+name = "TRUJILLO TRAIL DWID"
+county_fips = "04023"
+population = 78
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412308"
+name = "SONOITA VALLEY (NORTH) WATER COMPANY"
+county_fips = "04023"
+population = 49
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412020"
+name = "CASAS ARROYO ASSOCIATION INC"
+county_fips = "04023"
+population = 27
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0412321"
+name = "RED ROCK ACRES HOA"
+county_fips = "04023"
+population = 23
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413048"
+name = "TOWN OF PRESCOTT VALLEY"
+county_fips = "04025"
+population = 57048
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413045"
+name = "PRESCOTT CITY OF"
+county_fips = "04025"
+population = 42217
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 11.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0413025"
+name = "COTTONWOOD MUNICIPAL WATER CW1"
+county_fips = "04025"
+population = 11288
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413012"
+name = "BIG PARK WATER COMPANY"
+county_fips = "04025"
+population = 7392
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 21
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0413015"
+name = "TOWN OF CAMP VERDE UTILITIES"
+county_fips = "04025"
+population = 5380
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413024"
+name = "CLARKDALE MUNICIPAL WATER SYSTEM"
+county_fips = "04025"
+population = 5201
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413106"
+name = "COTTONWOOD MUNICIPAL WATER VV6"
+county_fips = "04025"
+population = 4518
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 18
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413023"
+name = "CORDES LAKES WATER COMPANY"
+county_fips = "04025"
+population = 4425
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413046"
+name = "ARIZONA WATER CO - RIMROCK"
+county_fips = "04025"
+population = 3532
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413011"
+name = "FREEPORT MCMORAN BAGDAD TOWN"
+county_fips = "04025"
+population = 3200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413104"
+name = "COTTONWOOD MUNICIPAL WATER VV2"
+county_fips = "04025"
+population = 2891
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413358"
+name = "WICKENBURG RANCH ESTATES"
+county_fips = "04025"
+population = 2877
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413137"
+name = "CHINO VALLEY TOWN OF"
+county_fips = "04025"
+population = 2742
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413051"
+name = "BLACK CANYON CITY WID"
+county_fips = "04025"
+population = 2437
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413008"
+name = "ASH FORK WATER SERVICE"
+county_fips = "04025"
+population = 2350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413079"
+name = "CHINO MEADOWS II"
+county_fips = "04025"
+population = 2350
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413164"
+name = "COTTONWOOD MUNICIPAL WATER VSF1"
+county_fips = "04025"
+population = 2196
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413017"
+name = "DIAMOND VALLEY WATER DISTRICT"
+county_fips = "04025"
+population = 2000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413001"
+name = "ABRA WATER COMPANY"
+county_fips = "04025"
+population = 1932
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413021"
+name = "CONGRESS DWID"
+county_fips = "04025"
+population = 1870
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413114"
+name = "AWC - VALLEY VISTA"
+county_fips = "04025"
+population = 1788
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413041"
+name = "OAK CREEK WATER DISTRICT"
+county_fips = "04025"
+population = 1507
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413105"
+name = "COTTONWOOD MUNICIPAL WATER VV3"
+county_fips = "04025"
+population = 1450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413039"
+name = "MAYER DWID"
+county_fips = "04025"
+population = 1400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413155"
+name = "GRANITE OAKS WATER USERS ASSOCIATION"
+county_fips = "04025"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413062"
+name = "BRADSHAW MOUNTAIN VIEW WATER"
+county_fips = "04025"
+population = 1149
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413184"
+name = "WALDEN MEADOWS COMM COOP"
+county_fips = "04025"
+population = 880
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413059"
+name = "VERDE LAKES WATER - DINKY CREEK"
+county_fips = "04025"
+population = 875
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413130"
+name = "VERDE LAKES WATER - BIG VALLEY"
+county_fips = "04025"
+population = 870
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413052"
+name = "HUMBOLDT WATER SYSTEM"
+county_fips = "04025"
+population = 830
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413060"
+name = "COTTONWOOD MUNICIPAL WATER VV 1"
+county_fips = "04025"
+population = 783
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413010"
+name = "YAVAPAI WATER COMPANY"
+county_fips = "04025"
+population = 720
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413078"
+name = "CS PEEPLES VALLEY WATER COMPANY"
+county_fips = "04025"
+population = 658
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413042"
+name = "CS OAK CREEK PUBLIC SERVICE LLC"
+county_fips = "04025"
+population = 650
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413263"
+name = "INSCRIPTION CANYON WATER COMPANY"
+county_fips = "04025"
+population = 607
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413247"
+name = "MINGUS WEST WATER SYSTEM"
+county_fips = "04025"
+population = 602
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413044"
+name = "PONDEROSA PARK DWID"
+county_fips = "04025"
+population = 602
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 11
+lead_year = 2025
+pfas_peak_ppt = 7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "AZ0413208"
+name = "APPALOOSA WATER COMPANY"
+county_fips = "04025"
+population = 600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413020"
+name = "COLDWATER CANYON 1"
+county_fips = "04025"
+population = 541
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413303"
+name = "INSCRIPTION CANYON WATER COMPANY"
+county_fips = "04025"
+population = 532
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413268"
+name = "ON THE GREENS"
+county_fips = "04025"
+population = 516
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413057"
+name = "YARNELL WATER IMPROVEMENT ASSOCIATION"
+county_fips = "04025"
+population = 515
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413141"
+name = "BRADSHAW WATER COMPANY INC"
+county_fips = "04025"
+population = 510
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413148"
+name = "ESCAPEES AT NORTH RANCH"
+county_fips = "04025"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413108"
+name = "SEDONA VENTURE WATER COMPANY"
+county_fips = "04025"
+population = 480
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413040"
+name = "GROOM CREEK WATER USERS"
+county_fips = "04025"
+population = 458
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413034"
+name = "HIGHLAND PINE DWID"
+county_fips = "04025"
+population = 450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413121"
+name = "OAK CREEK VALLEY"
+county_fips = "04025"
+population = 450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413037"
+name = "JEROME TOWN OF"
+county_fips = "04025"
+population = 440
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413071"
+name = "MONTEZUMA RIMROCK WATER COMPANY"
+county_fips = "04025"
+population = 439
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413103"
+name = "PINE VALLEY WATER COMPANY"
+county_fips = "04025"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413150"
+name = "GRANITE MOUNTAIN WATER COMPANY"
+county_fips = "04025"
+population = 381
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413069"
+name = "KRAZY K RV PARK"
+county_fips = "04025"
+population = 380
+source_type = "GW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413485"
+name = "VENTURA RANCH DWID"
+county_fips = "04025"
+population = 300
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413221"
+name = "WHITE HORSE RANCH OWNERS ASSOCIATION"
+county_fips = "04025"
+population = 292
+source_type = "GW"
+health_vio_3yr = 13
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413127"
+name = "VERDE VALLEY MANOR"
+county_fips = "04025"
+population = 275
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413075"
+name = "LITTLE PARK WATER COMPANY"
+county_fips = "04025"
+population = 264
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413067"
+name = "CORDES JUNCTION MOTEL RV PARK"
+county_fips = "04025"
+population = 250
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413373"
+name = "SUNSET MOBILE HOME PARK"
+county_fips = "04025"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413192"
+name = "COLDWATER CANYON 2"
+county_fips = "04025"
+population = 245
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413077"
+name = "ACME WATER - YAVAPAI ESTATES"
+county_fips = "04025"
+population = 243
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413027"
+name = "CROWN KING WATER COMPANY"
+county_fips = "04025"
+population = 220
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413016"
+name = "CATHEDRAL VISTA WATER COMPANY"
+county_fips = "04025"
+population = 196
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413248"
+name = "SEVEN CANYONS OF SEDONA"
+county_fips = "04025"
+population = 195
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 30
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413348"
+name = "GREEN VALLEY MHP"
+county_fips = "04025"
+population = 190
+source_type = "GW"
+health_vio_3yr = 13
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413307"
+name = "QUAIL RIDGE DWID"
+county_fips = "04025"
+population = 179
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413038"
+name = "CS LAKE VERDE WATER COMPANY"
+county_fips = "04025"
+population = 169
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413029"
+name = "ACME WATER -DELLS WATER"
+county_fips = "04025"
+population = 163
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413419"
+name = "MOUNTAIN VIEW MHP"
+county_fips = "04025"
+population = 160
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413072"
+name = "TOWN OF CAMP VERDE - VERDE RIVER ESTATES"
+county_fips = "04025"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413035"
+name = "HOLIDAY HILLS  DWID"
+county_fips = "04025"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413378"
+name = "WHITE HILLS TRAILER PARK"
+county_fips = "04025"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413340"
+name = "RAINBOW ACRES"
+county_fips = "04025"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413258"
+name = "AMERICAN RANCH DWID"
+county_fips = "04025"
+population = 140
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413055"
+name = "ACME WATER - BLUE HILLS"
+county_fips = "04025"
+population = 138
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413281"
+name = "MINGUS MOUNTAIN ACADEMY"
+county_fips = "04025"
+population = 130
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413202"
+name = "COLDWATER CANYON 3"
+county_fips = "04025"
+population = 127
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413408"
+name = "BEVERLY GARDENS TRAILER PARK"
+county_fips = "04025"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413341"
+name = "ARCOSANTI CAMP"
+county_fips = "04025"
+population = 115
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413049"
+name = "SHERMAN PINES WATER COMPANY"
+county_fips = "04025"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413058"
+name = "YAVAPAI COUNTRY CLUB ESTATES WATER CO"
+county_fips = "04025"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413351"
+name = "BEAVER CREEK STORE"
+county_fips = "04025"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413193"
+name = "CHIMNEY ESTATES"
+county_fips = "04025"
+population = 90
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413425"
+name = "RIO VERDE RV PARK"
+county_fips = "04025"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413393"
+name = "MOUNTAIN VU RV COURT"
+county_fips = "04025"
+population = 80
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413122"
+name = "SOFTWINDS MOBILE HOME PARK"
+county_fips = "04025"
+population = 70
+source_type = "GW"
+health_vio_3yr = 11
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413431"
+name = "CHINO VALLEY PARK"
+county_fips = "04025"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413487"
+name = "WHISPERING WINDS APARTMENTS"
+county_fips = "04025"
+population = 60
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413190"
+name = "MONTEZUMA HEIGHTS WATER"
+county_fips = "04025"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413338"
+name = "ROAD RUNNER MHP"
+county_fips = "04025"
+population = 60
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413330"
+name = "RANCHO VIDA RV PARK"
+county_fips = "04025"
+population = 57
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413026"
+name = "LAKESIDE WATER COMPANY"
+county_fips = "04025"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413256"
+name = "CROSS CREEK RANCH"
+county_fips = "04025"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413109"
+name = "MICHAELS RANCH WATER USERS ASSOCIATION"
+county_fips = "04025"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413423"
+name = "C-OASIS PARK"
+county_fips = "04025"
+population = 54
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413043"
+name = "PINEHURST WATER COMPANY"
+county_fips = "04025"
+population = 54
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 11
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413298"
+name = "RETREAT AT OAK CREEK DWID"
+county_fips = "04025"
+population = 52
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413030"
+name = "GRANITE DELLS WATER COMPANY"
+county_fips = "04025"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413267"
+name = "BENT RIVER APT ENCHANTMENT RESORT"
+county_fips = "04025"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413074"
+name = "RED ROCK CROSSING MOBILE VILLAGE"
+county_fips = "04025"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413028"
+name = "CUP OF GOLD WATER COMPANY"
+county_fips = "04025"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413113"
+name = "PHILADELPHIA WATER SYSTEM"
+county_fips = "04025"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413264"
+name = "MANNEKEN APARTMENTS"
+county_fips = "04025"
+population = 34
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413036"
+name = "JACKSON ACRES DWID"
+county_fips = "04025"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413415"
+name = "CLEAR CREEK RV PARK"
+county_fips = "04025"
+population = 25
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0413119"
+name = "CATHEDRAL ROCK ESTATES WATER COOP"
+county_fips = "04025"
+population = 19
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414024"
+name = "CITY OF YUMA"
+county_fips = "04027"
+population = 103264
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414005"
+name = "SAN LUIS CITY OF"
+county_fips = "04027"
+population = 39705
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414004"
+name = "FOOTHILLS WATER AND SEWER LLC"
+county_fips = "04027"
+population = 32425
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414015"
+name = "SOMERTON CITY OF"
+county_fips = "04027"
+population = 14197
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414082"
+name = "USMC YUMA MAIN SYSTEM"
+county_fips = "04027"
+population = 8353
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_peak_ppt = 3.1
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414099"
+name = "ASPC YUMA"
+county_fips = "04027"
+population = 4197
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.93
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414022"
+name = "WELLTON TOWN OF"
+county_fips = "04027"
+population = 3000
+source_type = "SW"
+health_vio_3yr = 22
+serious_violator = false
+lead_90th_ppb = 0.52
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414403"
+name = "HOWARD CANTONMENT AREA"
+county_fips = "04027"
+population = 1500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414098"
+name = "SIERRA PACIFIC MOBILE MANOR"
+county_fips = "04027"
+population = 816
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.54
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414080"
+name = "CS TIERRA MESA ESTATES WATER COMPANY"
+county_fips = "04027"
+population = 632
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414037"
+name = "CS GADSDEN WATER COMPANY"
+county_fips = "04027"
+population = 540
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414515"
+name = "TACNA WATER IMPROVEMENT DISTRICT"
+county_fips = "04027"
+population = 500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414322"
+name = "LAGUNA MOBILE HOME AND RV PARK"
+county_fips = "04027"
+population = 450
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414014"
+name = "SHEPARD WATER COMPANY"
+county_fips = "04027"
+population = 430
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414442"
+name = "CS EL PRADO WATER COMPANY"
+county_fips = "04027"
+population = 404
+source_type = "GW"
+health_vio_3yr = 11
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414039"
+name = "FISHERS LANDING RESORT"
+county_fips = "04027"
+population = 402
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414003"
+name = "DATELAND PUBLIC SERVICE CO"
+county_fips = "04027"
+population = 319
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414030"
+name = "CS MOHAWK UTILITY COMPANY"
+county_fips = "04027"
+population = 243
+source_type = "SW"
+health_vio_3yr = 14
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414095"
+name = "LOST TRAVELER RV PARK"
+county_fips = "04027"
+population = 200
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414001"
+name = "CS ANTELOPE WATER COMPANY"
+county_fips = "04027"
+population = 163
+source_type = "SW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414075"
+name = "SUN LEISURE ESTATES IMPROVEMENT DISTRICT"
+county_fips = "04027"
+population = 143
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414073"
+name = "CS RANCHEROS BONITOS WATER COMPANY"
+county_fips = "04027"
+population = 120
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414065"
+name = "CS GREEN ACRES WATER COMPANY"
+county_fips = "04027"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414107"
+name = "CS CITRUS PARK WATER COMPANY"
+county_fips = "04027"
+population = 102
+source_type = "GW"
+health_vio_3yr = 18
+serious_violator = false
+lead_90th_ppb = 0.37
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414463"
+name = "G & L MOBILE PARK"
+county_fips = "04027"
+population = 90
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414432"
+name = "MOUNTAIN VIEW MOBILE VILLAGE"
+county_fips = "04027"
+population = 75
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414086"
+name = "RIVER RV RANCH"
+county_fips = "04027"
+population = 71
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414391"
+name = "YUMA WEST MHP"
+county_fips = "04027"
+population = 30
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "AZ0414070"
+name = "JONES COOP WATER ASSOC"
+county_fips = "04027"
+population = 29
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+

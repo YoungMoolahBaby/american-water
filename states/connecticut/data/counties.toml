@@ -1,0 +1,5916 @@
+[meta]
+state_id = "connecticut"
+state_name = "Connecticut"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2021
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "09001"
+name = "Fairfield County"
+population = 959768
+cws_count = 61
+small_cws_count = 49
+cws_pop_served = 747901
+gw_cws_count = 42
+sw_cws_count = 19
+health_vio_cws = 9
+serious_vio_cws = 0
+health_vio_total = 14
+max_lead_ppb = 8
+lead_over_5ppb_cws = 2
+max_pfas_ppt = 15.9
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 11
+pfas_tested_cws = 12
+
+[[county]]
+fips = "09003"
+name = "Hartford County"
+population = 896854
+cws_count = 47
+small_cws_count = 33
+cws_pop_served = 823516
+gw_cws_count = 34
+sw_cws_count = 13
+health_vio_cws = 17
+serious_vio_cws = 0
+health_vio_total = 27
+max_lead_ppb = 5.1
+lead_over_5ppb_cws = 1
+max_pfas_ppt = 16
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 10
+pfas_tested_cws = 14
+
+[[county]]
+fips = "09005"
+name = "Litchfield County"
+population = 185000
+cws_count = 75
+small_cws_count = 69
+cws_pop_served = 95940
+gw_cws_count = 68
+sw_cws_count = 7
+health_vio_cws = 12
+serious_vio_cws = 0
+health_vio_total = 14
+max_lead_ppb = 13
+lead_over_5ppb_cws = 5
+pfas_exceed_cws = 0
+pfas_tested_cws = 8
+
+[[county]]
+fips = "09007"
+name = "Middlesex County"
+population = 164759
+cws_count = 50
+small_cws_count = 46
+cws_pop_served = 76494
+gw_cws_count = 45
+sw_cws_count = 5
+health_vio_cws = 16
+serious_vio_cws = 0
+health_vio_total = 20
+max_lead_ppb = 21.6
+lead_over_5ppb_cws = 3
+max_pfas_ppt = 8.7
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 4
+
+[[county]]
+fips = "09009"
+name = "New Haven County"
+population = 863700
+cws_count = 32
+small_cws_count = 24
+cws_pop_served = 708999
+gw_cws_count = 20
+sw_cws_count = 12
+health_vio_cws = 4
+serious_vio_cws = 0
+health_vio_total = 5
+max_lead_ppb = 13.8
+lead_over_5ppb_cws = 2
+max_pfas_ppt = 13.9
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 7
+pfas_tested_cws = 9
+
+[[county]]
+fips = "09011"
+name = "New London County"
+population = 268805
+cws_count = 88
+small_cws_count = 79
+cws_pop_served = 185198
+gw_cws_count = 74
+sw_cws_count = 14
+health_vio_cws = 28
+serious_vio_cws = 0
+health_vio_total = 33
+max_lead_ppb = 15
+lead_over_5ppb_cws = 8
+max_pfas_ppt = 16.2
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 3
+pfas_tested_cws = 8
+
+[[county]]
+fips = "09013"
+name = "Tolland County"
+population = 150293
+cws_count = 68
+small_cws_count = 67
+cws_pop_served = 42962
+gw_cws_count = 61
+sw_cws_count = 7
+health_vio_cws = 29
+serious_vio_cws = 0
+health_vio_total = 33
+max_lead_ppb = 12.2
+lead_over_5ppb_cws = 11
+max_pfas_ppt = 5
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 2
+
+[[county]]
+fips = "09015"
+name = "Windham County"
+population = 116418
+cws_count = 53
+small_cws_count = 50
+cws_pop_served = 45979
+gw_cws_count = 51
+sw_cws_count = 2
+health_vio_cws = 36
+serious_vio_cws = 0
+health_vio_total = 67
+max_lead_ppb = 7.9
+lead_over_5ppb_cws = 3
+max_pfas_ppt = 9.9
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 2
+pfas_tested_cws = 3
+
+[[utility]]
+pwsid = "CT0150011"
+name = "AQUARION-EASTERN FAIRFIELD COUNTY"
+county_fips = "09001"
+population = 351756
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 10.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1350011"
+name = "AQUARION-STAMFORD"
+county_fips = "09001"
+population = 119214
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 4.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0340011"
+name = "DANBURY WATER DEPARTMENT"
+county_fips = "09001"
+population = 62055
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 5.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0570011"
+name = "AQUARION-GREENWICH"
+county_fips = "09001"
+population = 53297
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 5.6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1030021"
+name = "SOUTH NORWALK ELECTRIC & WATER"
+county_fips = "09001"
+population = 42000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1030011"
+name = "NORWALK FIRST TAXING DISTRICT"
+county_fips = "09001"
+population = 40256
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 11.2
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0350011"
+name = "AQUARION-DARIEN"
+county_fips = "09001"
+population = 18737
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_peak_ppt = 5.8
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0960011"
+name = "AQUARION-NEW MILFORD REGIONAL"
+county_fips = "09001"
+population = 13331
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_peak_ppt = 5.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0900011"
+name = "AQUARION-NEW CANAAN"
+county_fips = "09001"
+population = 10097
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 5.6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0090011"
+name = "BETHEL WATER DEPT"
+county_fips = "09001"
+population = 9507
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 5.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1180011"
+name = "AQUARION-RIDGEFIELD"
+county_fips = "09001"
+population = 7476
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2025
+pfas_peak_ppt = 10.6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0970011"
+name = "AQUARION-NEWTOWN REGIONAL"
+county_fips = "09001"
+population = 6054
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_peak_ppt = 15.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0970021"
+name = "FAIRFIELD HILLS"
+county_fips = "09001"
+population = 2610
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0180061"
+name = "CANDLEWOOD SHORES TAX DISTRICT"
+county_fips = "09001"
+population = 1315
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1180021"
+name = "AQUARION-RIDGEFIELD KNOLLS"
+county_fips = "09001"
+population = 958
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340171"
+name = "LAKE WAUBEEKA ASSOCIATION"
+county_fips = "09001"
+population = 712
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0910011"
+name = "AQUARION-BALL POND"
+county_fips = "09001"
+population = 629
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0579143"
+name = "BRUNSWICK SCHOOL (LOWER & LOWER MIDDLE)"
+county_fips = "09001"
+population = 567
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0910591"
+name = "CANDLEWOOD KNOLLS WATER AUTHORITY"
+county_fips = "09001"
+population = 524
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0971011"
+name = "STONE BRIDGE CENTER FOR HEALTH & REHAB"
+county_fips = "09001"
+population = 504
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0915221"
+name = "AQUARION-NEW FAIRFIELD"
+county_fips = "09001"
+population = 406
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0180251"
+name = "STONY HILL VILLAGE CONDOMINIUM ASSN"
+county_fips = "09001"
+population = 392
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340111"
+name = "AQUA VISTA ASSOC, INC"
+county_fips = "09001"
+population = 388
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0910081"
+name = "KNOLLCREST TAX DISTRICT"
+county_fips = "09001"
+population = 356
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1270021"
+name = "AQUARION-TIMBER TRAILS"
+county_fips = "09001"
+population = 310
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0910041"
+name = "AQUARION-POSSUM RIDGE"
+county_fips = "09001"
+population = 307
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0180091"
+name = "ARROWHEAD POINT HOMEOWNERS ASSN INC."
+county_fips = "09001"
+population = 296
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0910031"
+name = "AQUARION-OAKWOOD ACRES"
+county_fips = "09001"
+population = 286
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340191"
+name = "AQUARION-INDIAN SPRING"
+county_fips = "09001"
+population = 242
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340251"
+name = "AQUARION-HOLLANDALE ESTATES"
+county_fips = "09001"
+population = 200
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0970071"
+name = "55 SUGAR STREET"
+county_fips = "09001"
+population = 158
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340151"
+name = "HAWTHORNE TERRACE ASSOC"
+county_fips = "09001"
+population = 156
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340211"
+name = "AQUARION-KEN OAKS"
+county_fips = "09001"
+population = 152
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0180131"
+name = "AQUARION-INDIAN FIELDS"
+county_fips = "09001"
+population = 147
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340231"
+name = "SNUG HARBOR DEVELOPMENT CORP"
+county_fips = "09001"
+population = 144
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0180181"
+name = "CANDLEWOOD ORCHARDS PROPERTY OWNERS CORP"
+county_fips = "09001"
+population = 144
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0180171"
+name = "BROOKFIELD HILLS CONDOMINIUM UNIT OWNERS"
+county_fips = "09001"
+population = 144
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340081"
+name = "AQUARION-PEARCE MANOR"
+county_fips = "09001"
+population = 133
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0180101"
+name = "AQUARION-HICKORY HILLS"
+county_fips = "09001"
+population = 132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1180041"
+name = "AQUARION-SCODON"
+county_fips = "09001"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0180231"
+name = "LAKE LILLINONAH SHORES CONDOS"
+county_fips = "09001"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.2
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0180021"
+name = "AQUARION-BUTTERNUT"
+county_fips = "09001"
+population = 124
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1189171"
+name = "AQUARION-BARNUM"
+county_fips = "09001"
+population = 120
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0347031"
+name = "SHADY ACRES MOBILE HOME PARK"
+county_fips = "09001"
+population = 117
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340051"
+name = "DANBURY WATER DEPT-RIDGEVIEW GARDENS"
+county_fips = "09001"
+population = 116
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340271"
+name = "AQUARION-ROLLING RIDGE"
+county_fips = "09001"
+population = 115
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340181"
+name = "CORNELL HILLS ASSOC, INC"
+county_fips = "09001"
+population = 108
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1570011"
+name = "WESTON WATER SUPPLY"
+county_fips = "09001"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0910021"
+name = "AQUARION-FIELDSTONE RIDGE"
+county_fips = "09001"
+population = 84
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0090292"
+name = "AQUARION-BERKSHIRE"
+county_fips = "09001"
+population = 75
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0180201"
+name = "WOODCREEK VILLAGE CONDOMINIUM ASSN, INC"
+county_fips = "09001"
+population = 72
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1189161"
+name = "AQUARION-MCKEON"
+county_fips = "09001"
+population = 67
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0911091"
+name = "AQUARION-BIRCHES"
+county_fips = "09001"
+population = 66
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0340141"
+name = "CEDAR TERRACE PROP OWNERS ASSN"
+county_fips = "09001"
+population = 66
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0911061"
+name = "AQUARION-INTERLAKEN"
+county_fips = "09001"
+population = 64
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1180091"
+name = "BROOKVIEW WATER COMPANY"
+county_fips = "09001"
+population = 55
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.44
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0090114"
+name = "ELMWOOD COURT, LLC"
+county_fips = "09001"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0859071"
+name = "27 MAPLE DRIVE"
+county_fips = "09001"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0184011"
+name = "BROOKFIELD HOUSING AUTHORITY"
+county_fips = "09001"
+population = 37
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0189971"
+name = "39 HOP BROOK RD - APT COMPLEX"
+county_fips = "09001"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1440021"
+name = "TASHUA VILLAGE ASSOCIATION, INC."
+county_fips = "09001"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.77
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0640011"
+name = "METROPOLITAN DISTRICT COMMISSION"
+county_fips = "09003"
+population = 390887
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0473011"
+name = "CTWC - NORTHERN REG-WESTERN SYSTEM"
+county_fips = "09003"
+population = 101313
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 8
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0890011"
+name = "NEW BRITAIN WATER DEPARTMENT"
+county_fips = "09003"
+population = 73534
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0170011"
+name = "BRISTOL WATER DEPARTMENT"
+county_fips = "09003"
+population = 52079
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 4.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0770021"
+name = "MANCHESTER WATER DEPARTMENT"
+county_fips = "09003"
+population = 51198
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 16
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1310011"
+name = "SOUTHINGTON WATER DEPARTMENT"
+county_fips = "09003"
+population = 43069
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 8
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0490021"
+name = "HAZARDVILLE WATER COMPANY"
+county_fips = "09003"
+population = 18544
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2024
+pfas_peak_ppt = 8.6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1100011"
+name = "AQUARION-PLAINVILLE REGIONAL"
+county_fips = "09003"
+population = 18231
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 6.8
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0520011"
+name = "CTWC - UNIONVILLE SYSTEM"
+county_fips = "09003"
+population = 14693
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_peak_ppt = 6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1280021"
+name = "AQUARION-SIMSBURY REGIONAL"
+county_fips = "09003"
+population = 14691
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.3
+lead_year = 2025
+pfas_peak_ppt = 4.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0040011"
+name = "AVON WATER CO"
+county_fips = "09003"
+population = 11590
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 8
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0070011"
+name = "KENSINGTON FIRE DISTRICT"
+county_fips = "09003"
+population = 7553
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0230011"
+name = "CTWC - NAUGATUCK REG-COLLINSVILLE SYS"
+county_fips = "09003"
+population = 6324
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 5.6
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0070021"
+name = "BERLIN WATER CONTROL COMMISSION"
+county_fips = "09003"
+population = 5128
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 3.8
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0070031"
+name = "WORTHINGTON FIRE DISTRICT"
+county_fips = "09003"
+population = 2875
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0490031"
+name = "CONNECTICUT CORRECTIONAL INSTITUTE"
+county_fips = "09003"
+population = 2385
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0560011"
+name = "SALMON BROOK DISTRICT WATER DEPT"
+county_fips = "09003"
+population = 2151
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1280011"
+name = "TARIFFVILLE FIRE DISTRICT WATER DEPT"
+county_fips = "09003"
+population = 1477
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0798013"
+name = "AQUARION-MARLBOROUGH"
+county_fips = "09003"
+population = 1348
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1390021"
+name = "AQUARION-SUFFIELD"
+county_fips = "09003"
+population = 595
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0770041"
+name = "CTWC - REDWOOD FARMS DIVISION"
+county_fips = "09003"
+population = 424
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0400031"
+name = "TURKEY HILL OF EAST GRANBY, LLC"
+county_fips = "09003"
+population = 360
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0400041"
+name = "GQC WELL COMMISSION"
+county_fips = "09003"
+population = 360
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1280051"
+name = "ETHEL WALKER SCHOOL"
+county_fips = "09003"
+population = 325
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1190021"
+name = "APPLE REHAB"
+county_fips = "09003"
+population = 238
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0529051"
+name = "CTWC - CHIMNEY HILL"
+county_fips = "09003"
+population = 227
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0400051"
+name = "OLD NEWGATE RIDGE WATER COMPANY INC"
+county_fips = "09003"
+population = 208
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0490041"
+name = "SHAKER HEIGHTS WATER COMPANY"
+county_fips = "09003"
+population = 172
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0792011"
+name = "CTWC - SACHEM VILLAGE CONDO"
+county_fips = "09003"
+population = 166
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0791001"
+name = "MARLBOROUGH HEALTH CARE CENTER, INC"
+county_fips = "09003"
+population = 165
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0408011"
+name = "CHELSEA COMMON CONDOMINIUM ASSOCIATION"
+county_fips = "09003"
+population = 126
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.55
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0790031"
+name = "CTWC - MARLBOROUGH GARDENS"
+county_fips = "09003"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0110051"
+name = "JUNIPER CLUB INC."
+county_fips = "09003"
+population = 104
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0790011"
+name = "CTWC - FOREST HOMES DIVISION"
+county_fips = "09003"
+population = 100
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0110011"
+name = "GRANT HILL ASSOCIATES, INC."
+county_fips = "09003"
+population = 97
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0470071"
+name = "EAST WINDSOR HOUSING AUTHORITY"
+county_fips = "09003"
+population = 94
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0790041"
+name = "LAUREL HILL WATER ASSOCIATION"
+county_fips = "09003"
+population = 86
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.12
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0470021"
+name = "SCHOOL HILL ASSOCIATION, INC."
+county_fips = "09003"
+population = 77
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1310031"
+name = "APPLE VALLEY VILLAGE"
+county_fips = "09003"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0400061"
+name = "METACOMET HOMES-WELL 1 AND WELL 2"
+county_fips = "09003"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0201021"
+name = "WOODCREST ASSOCIATION, INC"
+county_fips = "09003"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0110031"
+name = "SHARON HEIGHTS WATER ASSOCIATION"
+county_fips = "09003"
+population = 51
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0201011"
+name = "FARMINGTON LINE WEST CONDOMINIUMS"
+county_fips = "09003"
+population = 51
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0110041"
+name = "ORCHARD HILL ASSOCIATION"
+county_fips = "09003"
+population = 30
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0791201"
+name = "CTWC - FLORENCE LORD (MASH)"
+county_fips = "09003"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0470031"
+name = "WINDSORVILLE WATER ASSOCIATION"
+county_fips = "09003"
+population = 29
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0231011"
+name = "298-302 ALBANY TURNPIKE"
+county_fips = "09003"
+population = 28
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1430011"
+name = "TORRINGTON WATER COMPANY"
+county_fips = "09005"
+population = 37915
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1530021"
+name = "WATERTOWN WATER & SEWER AUTHORITY"
+county_fips = "09005"
+population = 9972
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1620011"
+name = "WINSTED WATER WORKS"
+county_fips = "09005"
+population = 7784
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1530011"
+name = "WATERTOWN FIRE DISTRICT"
+county_fips = "09005"
+population = 6718
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1110011"
+name = "CTWC - NAUGATUCK REG-TERRYVILLE SYSTEM"
+county_fips = "09005"
+population = 5607
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1400011"
+name = "CTWC - NAUGATUCK REG-THOMASTON SYSTEM"
+county_fips = "09005"
+population = 3789
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0740011"
+name = "AQUARION-LITCHFIELD REGIONAL"
+county_fips = "09005"
+population = 3097
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1220011"
+name = "AQUARION-SALISBURY"
+county_fips = "09005"
+population = 1932
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0920011"
+name = "AQUARION-NEW HARTFORD"
+county_fips = "09005"
+population = 1872
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1000011"
+name = "AQUARION-NORTH CANAAN"
+county_fips = "09005"
+population = 1481
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1680011"
+name = "AQUARION-WOODBURY"
+county_fips = "09005"
+population = 1209
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0980011"
+name = "AQUARION-NORFOLK"
+county_fips = "09005"
+population = 913
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1680031"
+name = "WOODLAKE TAX DISTRICT"
+county_fips = "09005"
+population = 912
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0680011"
+name = "AQUARION-KENT"
+county_fips = "09005"
+population = 817
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1250011"
+name = "SHARON WATER & SEWER COMMISSION"
+county_fips = "09005"
+population = 803
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960071"
+name = "CLC OWNERS CORPORATION"
+county_fips = "09005"
+population = 736
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0680021"
+name = "KENT SCHOOL CORP (VALLEY CAMPUS)"
+county_fips = "09005"
+population = 722
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1539031"
+name = "WATERTOWN WATER & SEWER - WESTGATE"
+county_fips = "09005"
+population = 600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1220061"
+name = "SALISBURY SCHOOL"
+county_fips = "09005"
+population = 520
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960031"
+name = "SUNNY VALLEY TAX DISTRICT"
+county_fips = "09005"
+population = 500
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0210011"
+name = "AQUARION-FALLS VILLAGE"
+county_fips = "09005"
+population = 488
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0550321"
+name = "VILLAGE MARKET PLACE"
+county_fips = "09005"
+population = 462
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1501111"
+name = "RUMSEY HALL SCHOOL"
+county_fips = "09005"
+population = 398
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960201"
+name = "AQUARION-MEADOWBROOK"
+county_fips = "09005"
+population = 396
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960101"
+name = "AQUARION-CARMEN HILL"
+county_fips = "09005"
+population = 322
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960091"
+name = "CANDLEWOOD TRAILS ASSOCIATION, INC."
+county_fips = "09005"
+population = 312
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.94
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960061"
+name = "BIRCH GROVES ASSOCIATION, INC"
+county_fips = "09005"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.03
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1500051"
+name = "THE FREDERICK GUNN SCHOOL, INC."
+county_fips = "09005"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960191"
+name = "OLD FARMS CONDOMINIUM ASSOCIATION INC"
+county_fips = "09005"
+population = 285
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960141"
+name = "AQUARION-FOREST HILLS"
+county_fips = "09005"
+population = 265
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1680051"
+name = "WOODBURY KNOLL, LLC."
+county_fips = "09005"
+population = 258
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 8.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960151"
+name = "CANDLE HILL MOBILE HOME PARK"
+county_fips = "09005"
+population = 233
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0680082"
+name = "SOUTH KENT SCHOOL"
+county_fips = "09005"
+population = 228
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.65
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0680031"
+name = "THE MARVELWOOD SCHOOL"
+county_fips = "09005"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1500021"
+name = "AQUARION-JUDEA MAIN"
+county_fips = "09005"
+population = 219
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960161"
+name = "AQUARION-DEAN HEIGHTS"
+county_fips = "09005"
+population = 162
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0968011"
+name = "AQUARION-TWIN OAKS"
+county_fips = "09005"
+population = 152
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960211"
+name = "CANDLEWOOD SPRINGS PROPERTY OWNERS ASSN"
+county_fips = "09005"
+population = 148
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0550011"
+name = "AQUARION-TYLER LAKE"
+county_fips = "09005"
+population = 142
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1500011"
+name = "NEW PRESTON WATER CO"
+county_fips = "09005"
+population = 139
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960171"
+name = "LILLINONAH PARK ESTATES HOMEOWNERS ASSN"
+county_fips = "09005"
+population = 128
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1500031"
+name = "BEE BROOK CROSSING CONDOMINIUMS"
+county_fips = "09005"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.69
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1680061"
+name = "HERITAGE HILL CONDOMINIUM ASSN, INC"
+county_fips = "09005"
+population = 120
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1680021"
+name = "TOWN IN COUNTRY CONDOMINIUMS - UPPER SYS"
+county_fips = "09005"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1686091"
+name = "TOWN IN COUNTRY CONDOMINIUMS - LOWER SYS"
+county_fips = "09005"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0688011"
+name = "BROOKWOODS II"
+county_fips = "09005"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1680041"
+name = "QUASSUK HEIGHTS CONDOMINIUM ASSN"
+county_fips = "09005"
+population = 108
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0740301"
+name = "FERNWOOD REST HOME"
+county_fips = "09005"
+population = 107
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1660011"
+name = "LAKE HILLS VILLAGE CONDOMINIUMS"
+county_fips = "09005"
+population = 102
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0878011"
+name = "BREEZY KNOLL ASSOCIATION"
+county_fips = "09005"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0310011"
+name = "AQUARION-CORNWALL"
+county_fips = "09005"
+population = 98
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0743011"
+name = "BANTAM VILLAGE"
+county_fips = "09005"
+population = 96
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1500341"
+name = "AQUARION-QUARRY RIDGE"
+county_fips = "09005"
+population = 84
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1490021"
+name = "ARROW POINT WATER CO"
+county_fips = "09005"
+population = 84
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0960221"
+name = "AQUARION-LAUREL RIDGE"
+county_fips = "09005"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1680071"
+name = "WOODBURY PLACE CONDOMINIUM ASSN"
+county_fips = "09005"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0100011"
+name = "NORTH PURCHASE ELDERLY HOUSING"
+county_fips = "09005"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1221031"
+name = "CHATFIELD HILL ASSN., INC."
+county_fips = "09005"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1500091"
+name = "AQUARION-JUDEA DEPOT"
+county_fips = "09005"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0105033"
+name = "WOODHALL SCHOOL, INC"
+county_fips = "09005"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0920041"
+name = "LITTLE BROOK RD PROPERTY OWNERS ASSN"
+county_fips = "09005"
+population = 64
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1250021"
+name = "SHARON RIDGE APARTMENTS"
+county_fips = "09005"
+population = 62
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0050011"
+name = "ROCKTREE APARTMENTS"
+county_fips = "09005"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0311021"
+name = "KUGEMAN VILLAGE"
+county_fips = "09005"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0161011"
+name = "BRIDGEWATER COMMONS CONDOMINIUMS"
+county_fips = "09005"
+population = 51
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0051031"
+name = "BARKHAMSTED HILLS LLC"
+county_fips = "09005"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0311011"
+name = "CORNWALL WATER COMPANY"
+county_fips = "09005"
+population = 48
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.55
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0745093"
+name = "TOUCHSTONE N.A.F.I."
+county_fips = "09005"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1500321"
+name = "DODGE FARM"
+county_fips = "09005"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0660341"
+name = "GARDEN LANE APARTMENTS"
+county_fips = "09005"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0878021"
+name = "ELDRIDGE ELDERLY HOUSING"
+county_fips = "09005"
+population = 40
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0969361"
+name = "AQUARION-PARK GLEN"
+county_fips = "09005"
+population = 37
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1200071"
+name = "BERNHARDT MEADOW"
+county_fips = "09005"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0051011"
+name = "FOXRIDGE APARTMENTS-WELL 1"
+county_fips = "09005"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0055071"
+name = "FOXRIDGE APARTMENTS-WELL 2"
+county_fips = "09005"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0830011"
+name = "MIDDLETOWN WATER DEPARTMENT"
+county_fips = "09007"
+population = 41019
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0330011"
+name = "CROMWELL FIRE DISTRICT WATER DEPARTMENT"
+county_fips = "09007"
+population = 14316
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 8.7
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0261031"
+name = "CTWC - SHORELINE REGION-CHESTER SYSTEM"
+county_fips = "09007"
+population = 5030
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1130011"
+name = "PORTLAND WATER DEPARTMENT"
+county_fips = "09007"
+population = 5010
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0830021"
+name = "CONNECTICUT VALLEY HOSPITAL"
+county_fips = "09007"
+population = 2928
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0380021"
+name = "DURHAM CENTER DIVISION"
+county_fips = "09007"
+population = 1601
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0700011"
+name = "CTWC - JENSENS BEECHWOOD SYSTEM"
+county_fips = "09007"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0428031"
+name = "CTWC - SPICE HILL DIVISION"
+county_fips = "09007"
+population = 712
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0420021"
+name = "EDGEMERE CONDOMINIUM ASSN., INC."
+county_fips = "09007"
+population = 540
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0380041"
+name = "YESHIVA OF WATERBURY-DURHAM CAMPUS"
+county_fips = "09007"
+population = 490
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0429031"
+name = "EAST HAMPTON WPCA - VILLAGE CENTER"
+county_fips = "09007"
+population = 366
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0429121"
+name = "EAST HAMPTON WPCA - ROYAL OAKS SYSTEM"
+county_fips = "09007"
+population = 328
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0410744"
+name = "CTWC - BANNER VILLAGE"
+county_fips = "09007"
+population = 265
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0261081"
+name = "CTWC - SHORELINE REG-CHESTER VLLG WEST"
+county_fips = "09007"
+population = 216
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0500011"
+name = "HERITAGE COVE CONDOMINIUMS"
+county_fips = "09007"
+population = 208
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0429011"
+name = "CTWC - BAKER HILL DIVISION"
+county_fips = "09007"
+population = 203
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0420011"
+name = "AQUARION-EAST HAMPTON"
+county_fips = "09007"
+population = 189
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0427011"
+name = "MALLARD COVE CONDOMINIUM ASSN."
+county_fips = "09007"
+population = 177
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0427021"
+name = "CTWC - WESTCHESTER EAST"
+county_fips = "09007"
+population = 153
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0421011"
+name = "COBALT LODGE HEALTHCARE & REHAB CENTER"
+county_fips = "09007"
+population = 130
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0411061"
+name = "CHESTELM HEALTH & REHABILITATION CENTER"
+county_fips = "09007"
+population = 120
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0270111"
+name = "EVERGREEN SPRINGS - SYSTEM #4"
+county_fips = "09007"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0381011"
+name = "TWIN MAPLES NURSING HOME"
+county_fips = "09007"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1130064"
+name = "SOLANO INN LLC"
+county_fips = "09007"
+population = 96
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1130021"
+name = "CTWC - RIVERCREST DIVISION"
+county_fips = "09007"
+population = 88
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0709133"
+name = "M&M REALTY HOLDINGS LLC"
+county_fips = "09007"
+population = 87
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0827071"
+name = "LAKEVIEW ESTATES - MIDDLEFIELD"
+county_fips = "09007"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.93
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0826061"
+name = "SYLVAN RIDGE CONDOMINIUMS"
+county_fips = "09007"
+population = 84
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0261001"
+name = "AARON MANOR NURSING & REHAB CENTER"
+county_fips = "09007"
+population = 81
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0418011"
+name = "FRANKLIN ACADEMY"
+county_fips = "09007"
+population = 81
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0413011"
+name = "OAK GROVE SENIOR HOUSING CORP"
+county_fips = "09007"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0500021"
+name = "ESSEX GARDENS"
+county_fips = "09007"
+population = 72
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0270101"
+name = "EVERGREEN SPRINGS - SYSTEM #3"
+county_fips = "09007"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0419241"
+name = "GREEN VILLAGE"
+county_fips = "09007"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0820031"
+name = "MIDDLEFIELD HOUSING AUTHORITY"
+county_fips = "09007"
+population = 62
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0424011"
+name = "CHATHAM ACRES ELDERLY HOUSING"
+county_fips = "09007"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0380641"
+name = "DURHAM ELDERLY HOUSING DIVISION"
+county_fips = "09007"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1548011"
+name = "SAFE HARBOR, INC."
+county_fips = "09007"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0270041"
+name = "EVERGREEN SPRINGS - SYSTEM #1"
+county_fips = "09007"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0380651"
+name = "DURHAM LEXINGTON PLACE DIVISION"
+county_fips = "09007"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0827081"
+name = "BITTERSWEET RIDGE WATER ASSOCIATION"
+county_fips = "09007"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0420071"
+name = "CHATHAM APARTMENTS"
+county_fips = "09007"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0419211"
+name = "GOODSPEED ACTOR HOUSING - THE VILLAGE"
+county_fips = "09007"
+population = 40
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 21.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0614021"
+name = "HIGH MEADOW"
+county_fips = "09007"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0361011"
+name = "RIDGEWOOD HILLS ASSOCIATION SYSTEM 1"
+county_fips = "09007"
+population = 36
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0270091"
+name = "EVERGREEN SPRINGS - SYSTEM #2"
+county_fips = "09007"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0820501"
+name = "OLD INDIAN TRAIL"
+county_fips = "09007"
+population = 32
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0420031"
+name = "BELLWOOD COURT"
+county_fips = "09007"
+population = 31
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0419221"
+name = "31 GRIST MILL RD"
+county_fips = "09007"
+population = 30
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0421001"
+name = "WESTSIDE MANOR"
+county_fips = "09007"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0930011"
+name = "REGIONAL WATER AUTHORITY"
+county_fips = "09009"
+population = 418900
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 10.7
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1510011"
+name = "WATERBURY WATER DEPARTMENT"
+county_fips = "09009"
+population = 107271
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.01
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0800011"
+name = "MERIDEN WATER DIVISION"
+county_fips = "09009"
+population = 58441
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 9.5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1480011"
+name = "WALLINGFORD WATER DEPARTMENT"
+county_fips = "09009"
+population = 37267
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 13.9
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0608011"
+name = "CTWC - SHORELINE REGION-GUILFORD SYSTEM"
+county_fips = "09009"
+population = 33975
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 12
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0880011"
+name = "CTWC - NAUGATUCK REGION-CENTRAL SYSTEM"
+county_fips = "09009"
+population = 22735
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1240011"
+name = "AQUARION-VALLEY"
+county_fips = "09009"
+population = 13080
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_peak_ppt = 8.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1300021"
+name = "HERITAGE WATER COMPANY"
+county_fips = "09009"
+population = 7300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2026
+pfas_peak_ppt = 4.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1661423"
+name = "WOLCOTT WATER DEPARTMENT"
+county_fips = "09009"
+population = 2550
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0765101"
+name = "CTWC - LEGEND HILL SYSTEM"
+county_fips = "09009"
+population = 1368
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0378011"
+name = "AQUARION-EAST DERBY"
+county_fips = "09009"
+population = 1101
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1300011"
+name = "SOUTHBURY TRAINING SCHOOL"
+county_fips = "09009"
+population = 816
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0600041"
+name = "QUONNIPAUG HILLS - MAIN SYSTEM"
+county_fips = "09009"
+population = 564
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1150031"
+name = "HARMONY ACRES MOBILE HOME PARK"
+county_fips = "09009"
+population = 465
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1300031"
+name = "AQUARION-LAKESIDE"
+county_fips = "09009"
+population = 455
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1085061"
+name = "AQUARION-OXFORD TOWNE CENTER"
+county_fips = "09009"
+population = 449
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0807021"
+name = "MERIDEN CARE CENTER LLC-SILVER SPRINGS"
+county_fips = "09009"
+population = 334
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1669011"
+name = "ARROWHEAD BY THE LAKE ASSOCIATION, INC."
+county_fips = "09009"
+population = 288
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0990011"
+name = "BLUE TRAILS WATER ASSOCIATION"
+county_fips = "09009"
+population = 224
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1662051"
+name = "COUNTRYSIDE APARTMENTS"
+county_fips = "09009"
+population = 218
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1668011"
+name = "AQUARION-CLEARVIEW HILLS"
+county_fips = "09009"
+population = 215
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0081011"
+name = "BETHANY MOBILE HOME PARK"
+county_fips = "09009"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0880031"
+name = "IDLEVIEW MOBILE HOME PARK"
+county_fips = "09009"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1080011"
+name = "AQUARION-HAWKSTONE"
+county_fips = "09009"
+population = 120
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0760021"
+name = "CTWC - GREEN SPRINGS SYSTEM"
+county_fips = "09009"
+population = 104
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0819061"
+name = "AQUARION-WEST SHORE"
+county_fips = "09009"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0251021"
+name = "CRESTVIEW CONDOMINIUM ASSOCIATION"
+county_fips = "09009"
+population = 84
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0990031"
+name = "NORTHFORD GLEN CONDOMINIUM ASSOCIATION"
+county_fips = "09009"
+population = 84
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0815051"
+name = "MIDDLEBURY COMMONS"
+county_fips = "09009"
+population = 76
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1666011"
+name = "AQUARION-WOODRICH VILLAGE"
+county_fips = "09009"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_peak_ppt = 6.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1300071"
+name = "OAKDALE MANOR WATER ASSOCIATION"
+county_fips = "09009"
+population = 40
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0606011"
+name = "QUONNIPAUG HILLS - SECTION I"
+county_fips = "09009"
+population = 27
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1040011"
+name = "NORWICH PUBLIC UTILITIES"
+county_fips = "09011"
+population = 36163
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 16.2
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0590011"
+name = "GROTON UTILITIES"
+county_fips = "09011"
+population = 30200
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0950011"
+name = "NEW LONDON DEPT. OF PUBLIC UTILITIES"
+county_fips = "09011"
+population = 27620
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1520071"
+name = "WATERFORD WPCA"
+county_fips = "09011"
+population = 16578
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0450011"
+name = "EAST LYME WATER & SEWER COMMISSION"
+county_fips = "09011"
+population = 15245
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 9.2
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1370011"
+name = "AQUARION-MYSTIC"
+county_fips = "09011"
+population = 10788
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0580011"
+name = "JEWETT CITY WATER COMPANY"
+county_fips = "09011"
+population = 6840
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0280011"
+name = "COLCHESTER SEWER & WATER COMMISSION"
+county_fips = "09011"
+population = 4020
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 9
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1050732"
+name = "CTWC - SHORELINE REGION-SOUND VIEW"
+county_fips = "09011"
+population = 3397
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0727091"
+name = "LEDYARD WPCA - LEDYARD CENTER"
+county_fips = "09011"
+population = 3294
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860011"
+name = "SCWA, MONTVILLE DIVISION (MTV)"
+county_fips = "09011"
+population = 2570
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0720041"
+name = "SCWA, TOWER-FERRY VIEW DIVISION"
+county_fips = "09011"
+population = 2567
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0590051"
+name = "GROTON LONG POINT ASSOCIATION"
+county_fips = "09011"
+population = 2400
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0727051"
+name = "LEDYARD WPCA, GALES FERRY SYSTEM"
+county_fips = "09011"
+population = 2369
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0590031"
+name = "NOANK FIRE DISTRICT"
+county_fips = "09011"
+population = 1947
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1020021"
+name = "SCWA, NORTH STONINGTON DIVISION (NST)"
+county_fips = "09011"
+population = 1860
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860021"
+name = "SCWA, MOHEGAN DIVISION"
+county_fips = "09011"
+population = 1428
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0864011"
+name = "MONTVILLE WATER SUPPLY"
+county_fips = "09011"
+population = 1300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1050752"
+name = "CTWC - SHORELINE REGION-POINT O WOODS"
+county_fips = "09011"
+population = 1068
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1330021"
+name = "SPRAGUE WATER & SEWER AUTHORITY"
+county_fips = "09011"
+population = 1058
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860031"
+name = "SCWA, OAKDALE HEIGHTS DIVISION"
+county_fips = "09011"
+population = 876
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0720313"
+name = "SCWA, LEDYARD CENTER DIVISION"
+county_fips = "09011"
+population = 652
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1140011"
+name = "PRESTON PLAINS WATER COMPANY"
+county_fips = "09011"
+population = 550
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860081"
+name = "SCWA, CHESTERFIELD DIVISION"
+county_fips = "09011"
+population = 524
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860041"
+name = "KITEMAUG ORCHARD ASSOCIATION, INC."
+county_fips = "09011"
+population = 490
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860131"
+name = "SCWA, HILLCREST DIVISION (HLC)"
+county_fips = "09011"
+population = 450
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1370051"
+name = "CTWC - SHORELINE REGION-MASONS ISLAND"
+county_fips = "09011"
+population = 445
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0580041"
+name = "CTWC - BAY MOUNTAIN"
+county_fips = "09011"
+population = 440
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1370071"
+name = "AQUARION-ARLINGTON ACRES"
+county_fips = "09011"
+population = 392
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0867101"
+name = "SCWA, ROBIN HILL DIVISION (RBN)"
+county_fips = "09011"
+population = 388
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1020011"
+name = "SCWA, CEDAR RIDGE DIVISION"
+county_fips = "09011"
+population = 370
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1041001"
+name = "AQUARION-PLEASURE VALLEY"
+county_fips = "09011"
+population = 328
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0580051"
+name = "JEWETT CITY WATER CO., S & W SYSTEM"
+county_fips = "09011"
+population = 320
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1040091"
+name = "SUNNY WATERS MOBILE HOME PARK"
+county_fips = "09011"
+population = 303
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0861021"
+name = "MEADOWS APARTMENTS"
+county_fips = "09011"
+population = 301
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0720011"
+name = "SCWA, BARRETT DIVISION (BAR)"
+county_fips = "09011"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1050011"
+name = "CHADWICK HOMEOWNERS ASSN., INC."
+county_fips = "09011"
+population = 292
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0280041"
+name = "COLCHESTER ESTATES"
+county_fips = "09011"
+population = 276
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0861251"
+name = "ST. THOMAS MORE SCHOOL-MAIN SYSTEM"
+county_fips = "09011"
+population = 270
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0282001"
+name = "CTWC - WESTCHESTER VILLAGE"
+county_fips = "09011"
+population = 252
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0280031"
+name = "WESTCHESTER HILLS CONDOMINIUM ASSN."
+county_fips = "09011"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0286011"
+name = "COLCHESTER COMMONS"
+county_fips = "09011"
+population = 224
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1470011"
+name = "CTWC - SDC WATER"
+county_fips = "09011"
+population = 216
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0580021"
+name = "CTWC - COUNTRY MOBILE DIV."
+county_fips = "09011"
+population = 186
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1210021"
+name = "CRYSTAL LAKE CONDOMINIUMS"
+county_fips = "09011"
+population = 184
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1520061"
+name = "WATERFORD COUNTRY SCHOOL, INC."
+county_fips = "09011"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0710011"
+name = "CAREFREE HOMEOWNERS ASSOCIATION"
+county_fips = "09011"
+population = 172
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0727031"
+name = "SCWA, CHRISWOOD DIVISION (CWD)"
+county_fips = "09011"
+population = 164
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0730031"
+name = "LISBON MOBILE HOMES"
+county_fips = "09011"
+population = 155
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0710021"
+name = "AQUARION-LEBANON"
+county_fips = "09011"
+population = 149
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0730021"
+name = "JEWETT CITY WATER CO-HILL-N-DALE"
+county_fips = "09011"
+population = 146
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.34
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0720101"
+name = "ASH WATER COMPANY, LLC"
+county_fips = "09011"
+population = 108
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0869011"
+name = "SCWA, BIRCHWOOD DIVISION (BWD)"
+county_fips = "09011"
+population = 108
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0861051"
+name = "MOUNTVIEW APARTMENTS"
+county_fips = "09011"
+population = 105
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0580031"
+name = "GRISWOLD MHP LLC"
+county_fips = "09011"
+population = 99
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 15
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1219141"
+name = "GREEN VILLAGE II"
+county_fips = "09011"
+population = 96
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860051"
+name = "DEER RUN SUPPLY"
+county_fips = "09011"
+population = 84
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0280051"
+name = "KNOB HILL CONDOMINIUMS"
+county_fips = "09011"
+population = 84
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1140021"
+name = "LINCOLN PARK ELDERLY HOUSING"
+county_fips = "09011"
+population = 80
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1021001"
+name = "NORTHSTONE GARDENS"
+county_fips = "09011"
+population = 79
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1056241"
+name = "RYE FIELD MANOR ELDERLY HOUSING"
+county_fips = "09011"
+population = 78
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0867071"
+name = "THOMPSON HILL WATER CO - BEECHWOOD ACRES"
+county_fips = "09011"
+population = 77
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0580061"
+name = "ASHLAND POND MOBILE HOME PARK"
+county_fips = "09011"
+population = 74
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0731021"
+name = "ROUND HILL LLC - WELL# 1&2"
+county_fips = "09011"
+population = 72
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860091"
+name = "LAKESIDE MANOR APARTMENTS"
+county_fips = "09011"
+population = 72
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860171"
+name = "OAKRIDGE GARDENS, LLC"
+county_fips = "09011"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860141"
+name = "MARINA COVE"
+county_fips = "09011"
+population = 70
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0711071"
+name = "CTWC - LEBANON ELDERLY DIV."
+county_fips = "09011"
+population = 67
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0590071"
+name = "MYSTIC VILLAGE APARTMENTS"
+county_fips = "09011"
+population = 66
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1050131"
+name = "MILE CREEK APARTMENTS"
+county_fips = "09011"
+population = 60
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0280071"
+name = "CTWC - PONEMAH VILLAGE"
+county_fips = "09011"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0597021"
+name = "NEIGHBORS OF ROGERS, LLC"
+county_fips = "09011"
+population = 57
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860191"
+name = "INDEPENDENCE VILLAGE ELDERLY HOUSING"
+county_fips = "09011"
+population = 55
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 7.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1056221"
+name = "LYMEWOOD ELDERLY HOUSING"
+county_fips = "09011"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1059251"
+name = "LYME ACADEMY APARTMENTS,LLC"
+county_fips = "09011"
+population = 48
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1056231"
+name = "LAUREL HEIGHTS ASSOCIATION, INC."
+county_fips = "09011"
+population = 45
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0866301"
+name = "FREEDOM VILLAGE ELDERLY HOUSING"
+county_fips = "09011"
+population = 43
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 10.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1479021"
+name = "VOLUNTOWN HOUSING AUTHORITY"
+county_fips = "09011"
+population = 42
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5.92
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0861111"
+name = "FOX LAUREL MOBILE HOME PARK, LLC"
+county_fips = "09011"
+population = 40
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0731011"
+name = "TUNNEL HILL MOBILE HOME PARK"
+county_fips = "09011"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0711001"
+name = "VILLAGE HILL APARTMENTS"
+county_fips = "09011"
+population = 36
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0860211"
+name = "OAKRIDGE VILLAGE"
+county_fips = "09011"
+population = 33
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1210011"
+name = "SALEM MANOR CONDOMINIUMS, SYSTEM #1"
+county_fips = "09011"
+population = 32
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1050141"
+name = "LYME REGIS, INC."
+county_fips = "09011"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1051011"
+name = "BOXWOOD CONDOMINIUM ASSOCIATION"
+county_fips = "09011"
+population = 28
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0869121"
+name = "SCWA, SEVEN OAKS (OAK)"
+county_fips = "09011"
+population = 26
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1219111"
+name = "SALEM MANOR CONDOMINIUMS, SYSTEM #2"
+county_fips = "09011"
+population = 25
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0868011"
+name = "ST. THOMAS MORE SCHOOL-THE COVE"
+county_fips = "09011"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780021"
+name = "UNIVERSITY OF CONNECTICUT - MAIN CAMPUS"
+county_fips = "09013"
+population = 27199
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.6
+lead_year = 2026
+pfas_peak_ppt = 5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0672031"
+name = "CTWC - HEBRON CENTER DIVISION"
+county_fips = "09013"
+population = 1927
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1423011"
+name = "TOLLAND WATER DEPARTMENT"
+county_fips = "09013"
+population = 1251
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0670331"
+name = "CTWC - AMSTON LAKE DIVISION"
+county_fips = "09013"
+population = 910
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0787111"
+name = "CTWC - UCONN SOUTH EAGLEVILLE DIV."
+county_fips = "09013"
+population = 750
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0320021"
+name = "CTWC - NORTHERN REG - LAKEWOOD/LAKEVIEW"
+county_fips = "09013"
+population = 748
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0320091"
+name = "CTWC - COVENTRY HILLS DIV"
+county_fips = "09013"
+population = 700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0320051"
+name = "CTWC - SOUTH COVENTRY SYSTEM"
+county_fips = "09013"
+population = 501
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1600031"
+name = "WOODHAVEN APARTMENTS"
+county_fips = "09013"
+population = 489
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1463011"
+name = "VERNON VILLAGE INC."
+county_fips = "09013"
+population = 430
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1341303"
+name = "STAFFORD HOLLOW WATER ASSOCIATION"
+county_fips = "09013"
+population = 429
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1299031"
+name = "HAZARDVILLE - RYE HILL SYSTEM"
+county_fips = "09013"
+population = 352
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1609141"
+name = "WILLINGTON SENIOR CENTER & HOUSING"
+county_fips = "09013"
+population = 327
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780051"
+name = "KNOLLWOOD APARTMENTS"
+county_fips = "09013"
+population = 312
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0320071"
+name = "CTWC - GENERAL WATER DIVISION"
+county_fips = "09013"
+population = 306
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1600041"
+name = "WALDEN APARTMENTS"
+county_fips = "09013"
+population = 276
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.61
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1340032"
+name = "JOHNSON MEMORIAL HOSPITAL, INC"
+county_fips = "09013"
+population = 250
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 10.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0787101"
+name = "CTWC - UCONN HUNTING LODGE DIV."
+county_fips = "09013"
+population = 234
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0320041"
+name = "CTWC - PILGRIM HILLS DIVISION"
+county_fips = "09013"
+population = 229
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0670011"
+name = "CTWC - LONDON PARK DIVISION"
+county_fips = "09013"
+population = 221
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1420041"
+name = "WOODLAND SUMMIT COMMUNITY WATER ASSN"
+county_fips = "09013"
+population = 216
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1429201"
+name = "IVY WOODS"
+county_fips = "09013"
+population = 207
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1429191"
+name = "TOLLAND WATER DEPT - TORRY ROAD"
+county_fips = "09013"
+population = 204
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780181"
+name = "CARRIAGE HOUSE APARTMENTS"
+county_fips = "09013"
+population = 196
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780041"
+name = "WHITE OAK CONDOMINIUMS"
+county_fips = "09013"
+population = 192
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0120021"
+name = "CTWC - NORTHERN REG-LLYNWOOD SYSTEM"
+county_fips = "09013"
+population = 192
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780171"
+name = "RENWOOD APARTMENTS"
+county_fips = "09013"
+population = 190
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1609111"
+name = "CTWC - RIVERSEDGE DIVISION"
+county_fips = "09013"
+population = 179
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780061"
+name = "ORCHARD ACRES ASSOCIATION"
+county_fips = "09013"
+population = 176
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1420021"
+name = "BAXTER FARMS COMMUNITY WATER ASSOC"
+county_fips = "09013"
+population = 175
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0787011"
+name = "CTWC - CRYSTAL SPRINGS DIV."
+county_fips = "09013"
+population = 169
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0320031"
+name = "CTWC - NORTHERN REG-NATHAN HALE SYSTEM"
+county_fips = "09013"
+population = 160
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0320061"
+name = "TWIN HILLS WATER DISTRICT"
+county_fips = "09013"
+population = 156
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0787091"
+name = "CTWC - UCONN DEPOT DIV."
+county_fips = "09013"
+population = 153
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780161"
+name = "MAPLEWOOD-MILLBROOK APARTMENTS"
+county_fips = "09013"
+population = 153
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0787121"
+name = "CTWC - UCONN WILLOWBROOK DIV."
+county_fips = "09013"
+population = 134
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780211"
+name = "AQUARION-VALLEY VIEW"
+county_fips = "09013"
+population = 131
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1600071"
+name = "DEER PARK APARTMENTS"
+county_fips = "09013"
+population = 125
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780101"
+name = "CLUB HOUSE APARTMENTS"
+county_fips = "09013"
+population = 115
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780091"
+name = "HUNTING LODGE APARTMENTS"
+county_fips = "09013"
+population = 115
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0671021"
+name = "WELLSWOOD ESTATES FOUNDATION, INC."
+county_fips = "09013"
+population = 112
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1606111"
+name = "WILLINGTON RIDGE CONDOS - SYSTEM #1"
+county_fips = "09013"
+population = 102
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1606211"
+name = "WILLINGTON RIDGE CONDOS - SYSTEM #2"
+county_fips = "09013"
+population = 102
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0670021"
+name = "ABBY WATER LLC"
+county_fips = "09013"
+population = 100
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0670051"
+name = "HILLSIDE CONDOMINIUMS"
+county_fips = "09013"
+population = 96
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1600051"
+name = "RIDGEVIEW HEIGHTS"
+county_fips = "09013"
+population = 96
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780131"
+name = "WOODS EDGE APARTMENTS"
+county_fips = "09013"
+population = 96
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0320181"
+name = "COVENTRY HOUSING AUTHORITY-UPPER SYSTEM"
+county_fips = "09013"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0320171"
+name = "COVENTRY HOUSING AUTHORITY-LOWER SYSTEM"
+county_fips = "09013"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780121"
+name = "CTWC - BIRCHWOOD HEIGHTS"
+county_fips = "09013"
+population = 76
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780081"
+name = "CTWC - PINEWOODS LANE DIV"
+county_fips = "09013"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1600061"
+name = "NORTH WILLINGTON VILLAGE CONDO ASSOC."
+county_fips = "09013"
+population = 66
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1462011"
+name = "CTWC - NORTHERN REG-RESERVOIR HEIGHTS"
+county_fips = "09013"
+population = 62
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1420081"
+name = "EASTVIEW KOZLEY WATER ASSOCIATION"
+county_fips = "09013"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0672021"
+name = "CTWC - WELLSWOOD VILLAGE DIV"
+county_fips = "09013"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0121081"
+name = "890 BOSTON TURNPIKE"
+county_fips = "09013"
+population = 60
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1600101"
+name = "NATURAL PARK APARTMENTS"
+county_fips = "09013"
+population = 60
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.62
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0120031"
+name = "SOUTHRIDGE PARK APARTMENTS"
+county_fips = "09013"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0120111"
+name = "COOK DRIVE ASSOCIATION"
+county_fips = "09013"
+population = 49
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0010111"
+name = "WHISPERING HILLS, LLC - WELL D SYSTEM"
+county_fips = "09013"
+population = 48
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0120041"
+name = "SUNSET APARTMENTS LLC"
+county_fips = "09013"
+population = 46
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 11.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0780251"
+name = "MANSFIELD VILLAGE, LLC"
+county_fips = "09013"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0670041"
+name = "HEBRON ARMS APARTMENTS"
+county_fips = "09013"
+population = 39
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0300011"
+name = "CTWC - COLUMBIA HEIGHTS DIV."
+county_fips = "09013"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0300071"
+name = "WOODLAND TERRACE"
+county_fips = "09013"
+population = 27
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.4
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0012011"
+name = "HOP RIVER HOMES"
+county_fips = "09013"
+population = 26
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0309051"
+name = "DARTMOUTH VILLAGE ELDERLY HOUSING"
+county_fips = "09013"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1429171"
+name = "VILLAGE AT CRYSTAL SPRINGS"
+county_fips = "09013"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1630011"
+name = "WINDHAM WATER WORKS"
+county_fips = "09015"
+population = 21214
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1160011"
+name = "PUTNAM WATER POLLUTION CONTROL AUTHORITY"
+county_fips = "09015"
+population = 7300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 8.5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT0690011"
+name = "CTWC - CRYSTAL SYSTEM"
+county_fips = "09015"
+population = 6378
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2026
+pfas_peak_ppt = 9.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "CT1090031"
+name = "CTWC - GALLUP SYSTEM"
+county_fips = "09015"
+population = 2538
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1090081"
+name = "CTWC - PLAINFIELD SYSTEM"
+county_fips = "09015"
+population = 1713
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1410011"
+name = "CTWC - THOMPSON SYSTEM"
+county_fips = "09015"
+population = 1070
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1691171"
+name = "WOODSTOCK ACADEMY SOUTH CAMPUS"
+county_fips = "09015"
+population = 620
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 7.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1120051"
+name = "POMFRET SCHOOL"
+county_fips = "09015"
+population = 400
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0030031"
+name = "CTWC - ASHFORD PARK DIVISION"
+county_fips = "09015"
+population = 334
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1630021"
+name = "WYNDHAM PARK APARTMENTS"
+county_fips = "09015"
+population = 312
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1360011"
+name = "STERLING WATER SYSTEM"
+county_fips = "09015"
+population = 308
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1120061"
+name = "THE RECTORY SCHOOL"
+county_fips = "09015"
+population = 300
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1090221"
+name = "MOOSUP GARDEN APARTMENTS"
+county_fips = "09015"
+population = 270
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1160021"
+name = "MATULAITIS NURSING HOME"
+county_fips = "09015"
+population = 254
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1411041"
+name = "QUINEBAUG MOBILE HOME PARK"
+county_fips = "09015"
+population = 205
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1698011"
+name = "WOODSTOCK MEADOWS CONDOMINIUM ASSN."
+county_fips = "09015"
+population = 180
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0229031"
+name = "CAMPBELL HEIGHTS APARTMENTS"
+county_fips = "09015"
+population = 152
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0030021"
+name = "PERRY HILL ESTATES APARTMENTS INC."
+county_fips = "09015"
+population = 144
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0030011"
+name = "ASHFORD HILLS APARTMENTS"
+county_fips = "09015"
+population = 136
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1631031"
+name = "DOUGLAS MANOR"
+county_fips = "09015"
+population = 135
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0030041"
+name = "BIRCH HILLS CONDOMINIUMS"
+county_fips = "09015"
+population = 132
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1410051"
+name = "MARIANAPOLIS PREP SCHOOL - ST JOHNS"
+county_fips = "09015"
+population = 128
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 7.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1698041"
+name = "PINECREST CONDOMINIUMS"
+county_fips = "09015"
+population = 110
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1690021"
+name = "ROSELAND TERRACE ASSOCIATION, INC."
+county_fips = "09015"
+population = 100
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0690051"
+name = "FALL BROOK MOBILE HOME PARK"
+county_fips = "09015"
+population = 98
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0030051"
+name = "WOODLAWN APARTMENTS"
+county_fips = "09015"
+population = 96
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1410661"
+name = "THOMPSON HILL WATER CO - PAULA LANE DIV"
+county_fips = "09015"
+population = 85
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0037001"
+name = "EVANGELICAL CHRISTIAN CENTER - MAIN"
+county_fips = "09015"
+population = 84
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0690141"
+name = "CRANBERRY BOG APARTMENTS"
+county_fips = "09015"
+population = 72
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0248011"
+name = "CHAPLIN WOODS CONDOMINIUMS"
+county_fips = "09015"
+population = 69
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0220011"
+name = "LONGVIEW ESTATES, LLC"
+county_fips = "09015"
+population = 69
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1120041"
+name = "COUNTRY MANOR"
+county_fips = "09015"
+population = 66
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1090161"
+name = "WESTVIEW TERRACE MOBILE HOME PARK"
+county_fips = "09015"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0690071"
+name = "CONRADS PARK"
+county_fips = "09015"
+population = 60
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1698051"
+name = "CTWC - CORNFIELD POINT DIV."
+county_fips = "09015"
+population = 57
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1419071"
+name = "JUSTICE RESOURCE INSTITUTE, INC."
+county_fips = "09015"
+population = 56
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1419081"
+name = "MARIANAPOLIS PREP SCHOOL - ST ALBERTS"
+county_fips = "09015"
+population = 51
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0030061"
+name = "MAR-LEA PARK APARTMENTS"
+county_fips = "09015"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 4.33
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0199091"
+name = "GORMAN ROAD APARTMENTS"
+county_fips = "09015"
+population = 48
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0220191"
+name = "KNOLLBROOK VILLAGE ELDERLY HOUSING"
+county_fips = "09015"
+population = 48
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1121131"
+name = "SEELY - BROWN VILLAGE"
+county_fips = "09015"
+population = 48
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0690061"
+name = "COUNTRY ACRES PARK"
+county_fips = "09015"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1099181"
+name = "MOOSUP POND TERRACE, LLC"
+county_fips = "09015"
+population = 46
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1699011"
+name = "BROOKWOOD APARTMENTS"
+county_fips = "09015"
+population = 44
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0699231"
+name = "HUBBARD HILL APARTMENTS"
+county_fips = "09015"
+population = 36
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1699081"
+name = "FAWN RIDGE ASSOCIATION INC."
+county_fips = "09015"
+population = 36
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1121011"
+name = "BROOKSCROSSING APARTMENTS"
+county_fips = "09015"
+population = 36
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1094201"
+name = "JUMBO APARTMENTS"
+county_fips = "09015"
+population = 35
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1099141"
+name = "ARNIO DRIVE LLC"
+county_fips = "09015"
+population = 33
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0030411"
+name = "CTWC - POMPEY HOLLOW DIVISION"
+county_fips = "09015"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT0190051"
+name = "BROOKLYN MANOR"
+county_fips = "09015"
+population = 30
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1099131"
+name = "MOOSUP MANOR"
+county_fips = "09015"
+population = 27
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "CT1690031"
+name = "WOODSTOCK HOUSING AUTHORITY"
+county_fips = "09015"
+population = 26
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+

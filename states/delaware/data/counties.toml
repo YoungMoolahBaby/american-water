@@ -1,0 +1,2539 @@
+[meta]
+state_id = "delaware"
+state_name = "Delaware"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2024
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "10001"
+name = "Kent County"
+population = 190123
+cws_count = 62
+small_cws_count = 52
+cws_pop_served = 148181
+gw_cws_count = 62
+sw_cws_count = 0
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 2
+max_lead_ppb = 9
+lead_over_5ppb_cws = 2
+max_pfas_ppt = 9.8
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 8
+
+[[county]]
+fips = "10003"
+name = "New Castle County"
+population = 582325
+cws_count = 31
+small_cws_count = 23
+cws_pop_served = 528883
+gw_cws_count = 26
+sw_cws_count = 5
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 12.7
+lead_over_5ppb_cws = 7
+max_pfas_ppt = 25.3
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 4
+pfas_tested_cws = 8
+
+[[county]]
+fips = "10005"
+name = "Sussex County"
+population = 263975
+cws_count = 111
+small_cws_count = 94
+cws_pop_served = 348594
+gw_cws_count = 111
+sw_cws_count = 0
+health_vio_cws = 7
+serious_vio_cws = 0
+health_vio_total = 8
+max_lead_ppb = 21.6
+lead_over_5ppb_cws = 24
+max_pfas_ppt = 36
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 8
+pfas_tested_cws = 18
+
+[[utility]]
+pwsid = "DE0000571"
+name = "DOVER WATER DEPARTMENT"
+county_fips = "10001"
+population = 39491
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000124"
+name = "CAMDEN PUMP DISTRICT"
+county_fips = "10001"
+population = 17208
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000004"
+name = "GARRISON LAKE PUMP DISTRICT"
+county_fips = "10001"
+population = 17148
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.62
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000657"
+name = "SMYRNA WATER DEPARTMENT"
+county_fips = "10001"
+population = 11813
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 9.8
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000579"
+name = "DOVER AIR FORCE BASE"
+county_fips = "10001"
+population = 11000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000616"
+name = "MILFORD WATER DEPARTMENT"
+county_fips = "10001"
+population = 9800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0428"
+name = "CHURCH CREEK (AWC)"
+county_fips = "10001"
+population = 9654
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0673"
+name = "ARTESIAN NORTHERN KENT REGIONAL"
+county_fips = "10001"
+population = 7014
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000563"
+name = "CAMDEN WYOMING SEWER AND WATER AUTHORITY"
+county_fips = "10001"
+population = 5000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000126"
+name = "HARRINGTON WATER DEPARTMENT"
+county_fips = "10001"
+population = 3562
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000580"
+name = "FELTON WATER DEPARTMENT"
+county_fips = "10001"
+population = 1591
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0740"
+name = "BURTONWOOD"
+county_fips = "10001"
+population = 1503
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000547"
+name = "PINEWOOD ACRES"
+county_fips = "10001"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.44
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000587"
+name = "FREDERICA WATER DEPARTMENT"
+county_fips = "10001"
+population = 1100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0159"
+name = "WILD QUAIL PUMP DISTRICT"
+county_fips = "10001"
+population = 1017
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.48
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020007"
+name = "FREDERICA PUMP DISTRICT"
+county_fips = "10001"
+population = 861
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.82
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000939"
+name = "HOLLY HILL ESTATES"
+county_fips = "10001"
+population = 831
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000613"
+name = "SOUTHWOOD ACRES PUMP DISTRICT"
+county_fips = "10001"
+population = 591
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.45
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0787"
+name = "DEER MEADOWS"
+county_fips = "10001"
+population = 534
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0696"
+name = "FOX POINTE SUBDIVISION"
+county_fips = "10001"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0440"
+name = "BARKERS LANDING"
+county_fips = "10001"
+population = 498
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0348"
+name = "CANTERBURY CROSSING PUMP DISTRICT"
+county_fips = "10001"
+population = 471
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.31
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0868"
+name = "KENTON PUMP DISTRICT"
+county_fips = "10001"
+population = 465
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.33
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000546"
+name = "LAKELAND/BEECHWOOD PUMP DISTRICT"
+county_fips = "10001"
+population = 459
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.29
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000960"
+name = "FOREST GROVE PUMP DISTRICT"
+county_fips = "10001"
+population = 330
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000545"
+name = "KITTS HUMMOCK IMPROVEMENT ASSOC"
+county_fips = "10001"
+population = 305
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000610"
+name = "MAGNOLIA WATER DEPARTMENT"
+county_fips = "10001"
+population = 289
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000125"
+name = "VOSHELLS COVE PUMP DISTRICT"
+county_fips = "10001"
+population = 267
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000104"
+name = "HUNTERS POINTE PUMP DISTRICT"
+county_fips = "10001"
+population = 261
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.21
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000118"
+name = "COOPER FARM PUMP DISTRICT"
+county_fips = "10001"
+population = 261
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000841"
+name = "EVERGREEN POST ACUTE"
+county_fips = "10001"
+population = 256
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000573"
+name = "DOVER AIR PARK"
+county_fips = "10001"
+population = 252
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0420"
+name = "MISTY PINES PUMP DISTRICT"
+county_fips = "10001"
+population = 168
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000548"
+name = "OAK GROVE ESTATES"
+county_fips = "10001"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000660"
+name = "HEDGEROW HOLLOW"
+county_fips = "10001"
+population = 147
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000611"
+name = "GRANADA MOBILE HOME COURT"
+county_fips = "10001"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000309"
+name = "FISHERMANS VILLAGE (TUI)"
+county_fips = "10001"
+population = 129
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A1745"
+name = "PARADISE ESTATES"
+county_fips = "10001"
+population = 126
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020022"
+name = "PONDS OF WILLOW GROVE"
+county_fips = "10001"
+population = 126
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000134"
+name = "WILLOW TREE PROPERTIES LLC"
+county_fips = "10001"
+population = 123
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000596"
+name = "TWIN MAPLES TRAILER PARK"
+county_fips = "10001"
+population = 123
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0411"
+name = "LONG FARM ESTATES PUMP DISTRICT"
+county_fips = "10001"
+population = 123
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000121"
+name = "SERENITY MANOR ESTATES"
+county_fips = "10001"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.67
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000572"
+name = "VILLAGE OF GRANDVIEW"
+county_fips = "10001"
+population = 108
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020065"
+name = "MESSICK'S MHC LLC SYSTEM 5"
+county_fips = "10001"
+population = 97
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000468"
+name = "HARTLY MOBILE HOME PARK"
+county_fips = "10001"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000133"
+name = "J & J MHP"
+county_fips = "10001"
+population = 84
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0003581"
+name = "FLYING DUTCHMAN MOBILE HOME PARK 3"
+county_fips = "10001"
+population = 81
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000987"
+name = "BLANTON'S MANUFACTURED HOME COMMUNITY"
+county_fips = "10001"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020064"
+name = "MESSICK'S MHC LLC SYSTEM 4"
+county_fips = "10001"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000560"
+name = "HILLTOP TRAILER PARK"
+county_fips = "10001"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020066"
+name = "MESSICK'S MHC LLC SYSTEM 6"
+county_fips = "10001"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0002581"
+name = "FLYING DUTCHMAN MOBILE HOME PARK 2"
+county_fips = "10001"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000574"
+name = "MARANATHA COURT"
+county_fips = "10001"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000561"
+name = "LAW MOBILE HOME PARK"
+county_fips = "10001"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000129"
+name = "COUNTRYSIDE ESTATES"
+county_fips = "10001"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020063"
+name = "MESSICK'S MHC LLC SYSTEM 3"
+county_fips = "10001"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000549"
+name = "WOODS EDGE MOBILE HOME PARK"
+county_fips = "10001"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000661"
+name = "WOODLAND TRAILER COURT"
+county_fips = "10001"
+population = 41
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000492"
+name = "STRIMEL'S MHP LLC."
+county_fips = "10001"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020062"
+name = "MESSICK'S MHC LLC SYSTEM 2"
+county_fips = "10001"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000888"
+name = "WHITE OAK SUBDIVISION"
+county_fips = "10001"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000552"
+name = "ARTESIAN WATER COMPANY"
+county_fips = "10003"
+population = 231114
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_peak_ppt = 23.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000663"
+name = "WILMINGTON WATER DEPARTMENT"
+county_fips = "10003"
+population = 107976
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_peak_ppt = 9.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000564"
+name = "VEOLIA WATER DELAWARE, INC"
+county_fips = "10003"
+population = 100495
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_peak_ppt = 24.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000630"
+name = "NEWARK WATER DEPARTMENT"
+county_fips = "10003"
+population = 40000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_peak_ppt = 25.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000614"
+name = "MIDDLETOWN WATER DEPARTMENT"
+county_fips = "10003"
+population = 17700
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000634"
+name = "MUNICIPAL SERVICES COMMISSION"
+county_fips = "10003"
+population = 5549
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0334"
+name = "EAST NCC DISTRICT"
+county_fips = "10003"
+population = 5538
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0347"
+name = "NORTH WEST PUMP DISTRICT"
+county_fips = "10003"
+population = 4149
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020122"
+name = "WILLOW GROVE MILL"
+county_fips = "10003"
+population = 3090
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000566"
+name = "DELAWARE CITY WATER DEPARTMENT (AWC)"
+county_fips = "10003"
+population = 2610
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000011"
+name = "DELAWARE CORRECTIONAL CENTER"
+county_fips = "10003"
+population = 2000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020123"
+name = "PARKSIDE"
+county_fips = "10003"
+population = 1467
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0376"
+name = "SOUTH EAST PUMP DISTRICT"
+county_fips = "10003"
+population = 951
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020124"
+name = "DOVE RUN"
+county_fips = "10003"
+population = 909
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020141"
+name = "VILLAGEBROOK"
+county_fips = "10003"
+population = 847
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000503"
+name = "WINTERTHUR"
+county_fips = "10003"
+population = 687
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020139"
+name = "HUNTERS RUN"
+county_fips = "10003"
+population = 683
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020140"
+name = "KINGSMILL"
+county_fips = "10003"
+population = 381
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020144"
+name = "ST ANDREWS APARTMENTS"
+county_fips = "10003"
+population = 360
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020148"
+name = "ASCOT LANDING SUBDIVISION"
+county_fips = "10003"
+population = 338
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020137"
+name = "ST ANDREWS APARTMENT NEW ADDITION"
+county_fips = "10003"
+population = 272
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020138"
+name = "GLASGOW PINES II"
+county_fips = "10003"
+population = 235
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020149"
+name = "MERIDIAN CROSSING APARTMENTS"
+county_fips = "10003"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020088"
+name = "PONDS OF ODESSA (AWC)"
+county_fips = "10003"
+population = 216
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000553"
+name = "BAYVIEW IMPROVEMENT COMPANY (AWC)"
+county_fips = "10003"
+population = 214
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0353"
+name = "DRAWYERS CREEK PUMP DISTRICT"
+county_fips = "10003"
+population = 204
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000007"
+name = "FREDERICK LODGE PUMP DISTRICT"
+county_fips = "10003"
+population = 204
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000140"
+name = "SUMMIT POND PUMP DISTRICT"
+county_fips = "10003"
+population = 177
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020143"
+name = "ST ANDREWS SINGLE FAMILY HOMES"
+county_fips = "10003"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000008"
+name = "MT PLEASANT MHP, LLC"
+county_fips = "10003"
+population = 117
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000399"
+name = "CARPENTERS ROW"
+county_fips = "10003"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000991"
+name = "REHOBOTH PUMP DISTRICT (TUI)"
+county_fips = "10005"
+population = 81417
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.71
+lead_year = 2024
+pfas_peak_ppt = 4.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000221"
+name = "BETHANY BAY PUMP DISTRICT"
+county_fips = "10005"
+population = 52684
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2023
+pfas_peak_ppt = 6.1
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000825"
+name = "DEWEY BEACH WATER DEPARTMENT"
+county_fips = "10005"
+population = 31000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_peak_ppt = 11
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000723"
+name = "REHOBOTH BEACH WATER DEPARTMENT"
+county_fips = "10005"
+population = 25000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 14.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE00A0323"
+name = "ARTESIAN SOUTHERN SUSSEX REGIONAL"
+county_fips = "10005"
+population = 20145
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_peak_ppt = 4.7
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000557"
+name = "SUSSEX SHORES WATER COMPANY"
+county_fips = "10005"
+population = 12450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000556"
+name = "BETHANY BEACH WATER DEPARTMENT"
+county_fips = "10005"
+population = 12000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000625"
+name = "LONG NECK WATER COMPANY"
+county_fips = "10005"
+population = 11000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000602"
+name = "LEWES BOARD OF PUBLIC WORKS"
+county_fips = "10005"
+population = 9627
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 21.6
+lead_year = 2026
+pfas_peak_ppt = 9.5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000622"
+name = "MILLSBORO WATER DEPARTMENT"
+county_fips = "10005"
+population = 8568
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0837"
+name = "BAYSIDE PUMP DISTRICT (TUI)"
+county_fips = "10005"
+population = 8400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000592"
+name = "GEORGETOWN WATER DEPARTMENT"
+county_fips = "10005"
+population = 7259
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_peak_ppt = 36
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000246"
+name = "SEAFORD WATER DEPARTMENT"
+county_fips = "10005"
+population = 6699
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000559"
+name = "BRIDGEVILLE WATER DEPARTMENT"
+county_fips = "10005"
+population = 6000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020003"
+name = "ARTESIAN NORTHERN SUSSEX REGIONAL"
+county_fips = "10005"
+population = 5511
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 5.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "DE0000597"
+name = "LAUREL WATER DEPARTMENT"
+county_fips = "10005"
+population = 3984
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000654"
+name = "SELBYVILLE WATER DEPARTMENT"
+county_fips = "10005"
+population = 3502
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000629"
+name = "MILTON WATER DEPARTMENT"
+county_fips = "10005"
+population = 3200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000238"
+name = "BROADKILN BEACH WATER COMPANY (TUI)"
+county_fips = "10005"
+population = 3171
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000567"
+name = "DELMAR UTILITY COMM  (TN OF DELMAR)"
+county_fips = "10005"
+population = 2027
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000465"
+name = "SWANN KEYS"
+county_fips = "10005"
+population = 1764
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000645"
+name = "REHOBOTH BAY COMMUNITY"
+county_fips = "10005"
+population = 1575
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.69
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000949"
+name = "BRIDGEVILLE PUMP DISTRICT"
+county_fips = "10005"
+population = 1542
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0169"
+name = "MALLARD LAKES"
+county_fips = "10005"
+population = 1500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000840"
+name = "ANGOLA BEACH ESTATES"
+county_fips = "10005"
+population = 1400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000865"
+name = "BLADES, TOWN OF"
+county_fips = "10005"
+population = 1400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000558"
+name = "GREENWOOD WATER DEPARTMENT"
+county_fips = "10005"
+population = 973
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0799"
+name = "DAGSBORO WATER DEPT"
+county_fips = "10005"
+population = 934
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000265"
+name = "LAUREL VILLAGE MHC"
+county_fips = "10005"
+population = 918
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0425"
+name = "BAYWOOD GREENS"
+county_fips = "10005"
+population = 909
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0002618"
+name = "SLAUGHTER BEACH PWS"
+county_fips = "10005"
+population = 858
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0326"
+name = "CLEARBROOKE ESTATES PUMP DISTRICT"
+county_fips = "10005"
+population = 768
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.59
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000276"
+name = "STOCKLEY CENTER"
+county_fips = "10005"
+population = 749
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020117"
+name = "SEAGLASS AT REHOBOTH BEACH"
+county_fips = "10005"
+population = 674
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.58
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0377"
+name = "HOME TOWN VILLAGE OF COOL BRANCH"
+county_fips = "10005"
+population = 654
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.46
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0522"
+name = "GRANTS WAY PUMP DISTRICT"
+county_fips = "10005"
+population = 639
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000439"
+name = "CAPE WINDSOR COMMUNITY ASSOCIATION INC"
+county_fips = "10005"
+population = 600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000155"
+name = "BRIDGEVILLE MALL (TUI)"
+county_fips = "10005"
+population = 550
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0001605"
+name = "TALL PINES RESORT COMMUNITY SYS1"
+county_fips = "10005"
+population = 538
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000252"
+name = "BAYSHORE MOBILE HOME PARK"
+county_fips = "10005"
+population = 533
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000251"
+name = "HENLOPEN ACRES, TOWN OF"
+county_fips = "10005"
+population = 522
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020052"
+name = "INGRAM VILLAGE (AWC)"
+county_fips = "10005"
+population = 498
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000651"
+name = "MOBILE GARDENS I"
+county_fips = "10005"
+population = 476
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000254"
+name = "CEDAR VILLAGE LLC"
+county_fips = "10005"
+population = 445
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000220"
+name = "HUNTER MILL ESTATES PUMP DISTRICT"
+county_fips = "10005"
+population = 432
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020020"
+name = "COUNTRY GROVE"
+county_fips = "10005"
+population = 426
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020021"
+name = "PEPPER CREEK DISTRICT (TUI)"
+county_fips = "10005"
+population = 414
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.27
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0404"
+name = "SOUTH SHORES (TUI)"
+county_fips = "10005"
+population = 402
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000641"
+name = "SILVER VIEW FARM"
+county_fips = "10005"
+population = 398
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000115"
+name = "SAND HILL ACRES"
+county_fips = "10005"
+population = 384
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020119"
+name = "FRIENDSHIP CREEK"
+county_fips = "10005"
+population = 366
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0424"
+name = "CEDAR LANDING"
+county_fips = "10005"
+population = 357
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020112"
+name = "GREATER ELLENDALE WATER DISTRICT"
+county_fips = "10005"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0188"
+name = "LONG NECK VILLAGE"
+county_fips = "10005"
+population = 345
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 8.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0001646"
+name = "SHAWNS HIDEAWAY SYSTEM #1"
+county_fips = "10005"
+population = 341
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020099"
+name = "THE VINES OF SANDHILL (AWC)"
+county_fips = "10005"
+population = 336
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000269"
+name = "NEW MARKET VILLAGE"
+county_fips = "10005"
+population = 321
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.84
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000521"
+name = "CAREY ESTATES, LLC"
+county_fips = "10005"
+population = 312
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000885"
+name = "AVALON WOODS OWNERS ASSOC INC"
+county_fips = "10005"
+population = 306
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000227"
+name = "INDIAN RIVER ACRES PUMP DISTRICT"
+county_fips = "10005"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000599"
+name = "SCOTTSDALE MOBILE HOME PARK"
+county_fips = "10005"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000901"
+name = "COUNTY SEAT GARDENS"
+county_fips = "10005"
+population = 297
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000438"
+name = "BRIARWOOD MANOR MHP"
+county_fips = "10005"
+population = 296
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020121"
+name = "SYCAMORE CHASE (AWC)"
+county_fips = "10005"
+population = 291
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0379"
+name = "POINT FARM"
+county_fips = "10005"
+population = 270
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000623"
+name = "COUNTRY LIVING MOBILE COURT"
+county_fips = "10005"
+population = 255
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0699"
+name = "SANDY RIDGE PUMP DISTRICT"
+county_fips = "10005"
+population = 243
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.74
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000264"
+name = "HOMESTEAD PARK"
+county_fips = "10005"
+population = 230
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000259"
+name = "ENCHANTED ACRES MHC LLC"
+county_fips = "10005"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000270"
+name = "PINE RIDGE MOBILE HOME PARK"
+county_fips = "10005"
+population = 222
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0327"
+name = "GREEN ACRES PUMP DISTRICT"
+county_fips = "10005"
+population = 213
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0001254"
+name = "CROSSWINDS MHP, LLC"
+county_fips = "10005"
+population = 210
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000606"
+name = "LOVE CREEK MHC"
+county_fips = "10005"
+population = 210
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000568"
+name = "HOLLY OAK MOBILE HOME PARK"
+county_fips = "10005"
+population = 210
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000464"
+name = "PEPPER RIDGE PARK"
+county_fips = "10005"
+population = 209
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000226"
+name = "HOLLY VIEW MOBILE HOME PARK"
+county_fips = "10005"
+population = 207
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0212"
+name = "MEADOWS AT CUBBAGE POND"
+county_fips = "10005"
+population = 201
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000442"
+name = "SUSSEX MANOR MOBILE HOME PARK"
+county_fips = "10005"
+population = 195
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0679"
+name = "COUNTRY CLUB VILLAGE (TUI)"
+county_fips = "10005"
+population = 192
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000253"
+name = "TODDS MOBILE COURT"
+county_fips = "10005"
+population = 189
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0279"
+name = "WOODLANDS OF MILLSBORO PUMP DISTRICT"
+county_fips = "10005"
+population = 177
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.35
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000267"
+name = "COLONIAL ESTATES MOBILE HOME PARK"
+county_fips = "10005"
+population = 165
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000999"
+name = "ANGOLA CREST II"
+county_fips = "10005"
+population = 159
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000600"
+name = "SHADY ACRES MOBILE HOME PARK"
+county_fips = "10005"
+population = 152
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000924"
+name = "QUILLENS POINT"
+county_fips = "10005"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000644"
+name = "PINE VALLEY MOBILE HOME PARK"
+county_fips = "10005"
+population = 145
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0516"
+name = "SEA WINDS PUMP DISTRICT"
+county_fips = "10005"
+population = 141
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000523"
+name = "HOLIDAY ACRES, LLC"
+county_fips = "10005"
+population = 132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0757"
+name = "WILLOW LAKE PUMP DISTRICT"
+county_fips = "10005"
+population = 129
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000982"
+name = "SAND HILL MOBILE HOME PARK"
+county_fips = "10005"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0321"
+name = "TEAL POINT (TUI)"
+county_fips = "10005"
+population = 117
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.85
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000628"
+name = "BETHANY CREST LLC"
+county_fips = "10005"
+population = 115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000112"
+name = "DOVE ESTATES"
+county_fips = "10005"
+population = 111
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0680"
+name = "BLUE HERON ESTATES"
+county_fips = "10005"
+population = 111
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000272"
+name = "SHADY OAK TRAILER COURT"
+county_fips = "10005"
+population = 108
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020111"
+name = "CAPTAIN'S WAY"
+county_fips = "10005"
+population = 102
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020120"
+name = "GREENWOOD LIFE COMMUNITY"
+county_fips = "10005"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0020103"
+name = "INGRAMS POINT (AWC)"
+county_fips = "10005"
+population = 87
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0575"
+name = "LAUREL PUMP DISTRICT"
+county_fips = "10005"
+population = 81
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000608"
+name = "CHERRY CREEK VALLEY"
+county_fips = "10005"
+population = 78
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000260"
+name = "FISH HOOK MOBILE HOME PARK"
+county_fips = "10005"
+population = 72
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000615"
+name = "EDS MOBILE HOME PARK"
+county_fips = "10005"
+population = 66
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000102"
+name = "UPCOUNTRY MANUFACTURED HOME COMMUNITY"
+county_fips = "10005"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000275"
+name = "COUNTRY REST HOME"
+county_fips = "10005"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000430"
+name = "PLEASANT ACRES, LLC"
+county_fips = "10005"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0002605"
+name = "TALL PINES RESORT COMMUNITY SYS2"
+county_fips = "10005"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000650"
+name = "LAKESIDE HOME LLC"
+county_fips = "10005"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0002275"
+name = "GREENWOOD COUNTRY RETIREMENT"
+county_fips = "10005"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0697"
+name = "BRUMBLEY'S FAMILY PARK"
+county_fips = "10005"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE00A0770"
+name = "GANDER WOODS PUMP DISTRICT"
+county_fips = "10005"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DE0000590"
+name = "FOREST PARK"
+county_fips = "10005"
+population = 25
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+

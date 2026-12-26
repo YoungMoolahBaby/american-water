@@ -1,0 +1,7504 @@
+[meta]
+state_id = "new_hampshire"
+state_name = "New Hampshire"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2024
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "33001"
+name = "Belknap County"
+population = 65019
+cws_count = 70
+small_cws_count = 68
+cws_pop_served = 37255
+gw_cws_count = 65
+sw_cws_count = 5
+health_vio_cws = 4
+serious_vio_cws = 0
+health_vio_total = 20
+max_lead_ppb = 210
+lead_over_5ppb_cws = 9
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "33003"
+name = "Carroll County"
+population = 52373
+cws_count = 110
+small_cws_count = 107
+cws_pop_served = 38192
+gw_cws_count = 107
+sw_cws_count = 3
+health_vio_cws = 18
+serious_vio_cws = 0
+health_vio_total = 44
+max_lead_ppb = 199
+lead_over_5ppb_cws = 19
+pfas_exceed_cws = 0
+pfas_tested_cws = 6
+
+[[county]]
+fips = "33005"
+name = "Cheshire County"
+population = 77632
+cws_count = 34
+small_cws_count = 32
+cws_pop_served = 48342
+gw_cws_count = 31
+sw_cws_count = 3
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 126
+lead_over_5ppb_cws = 4
+max_pfas_ppt = 11
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 2
+
+[[county]]
+fips = "33007"
+name = "Coos County"
+population = 31209
+cws_count = 19
+small_cws_count = 18
+cws_pop_served = 23797
+gw_cws_count = 16
+sw_cws_count = 3
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 0
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "33009"
+name = "Grafton County"
+population = 92909
+cws_count = 74
+small_cws_count = 69
+cws_pop_served = 69289
+gw_cws_count = 67
+sw_cws_count = 7
+health_vio_cws = 5
+serious_vio_cws = 0
+health_vio_total = 13
+max_lead_ppb = 37
+lead_over_5ppb_cws = 12
+pfas_exceed_cws = 0
+pfas_tested_cws = 5
+
+[[county]]
+fips = "33011"
+name = "Hillsborough County"
+population = 427719
+cws_count = 74
+small_cws_count = 67
+cws_pop_served = 300623
+gw_cws_count = 61
+sw_cws_count = 13
+health_vio_cws = 10
+serious_vio_cws = 0
+health_vio_total = 21
+max_lead_ppb = 110
+lead_over_5ppb_cws = 7
+max_pfas_ppt = 9
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 4
+pfas_tested_cws = 9
+
+[[county]]
+fips = "33013"
+name = "Merrimack County"
+population = 157059
+cws_count = 63
+small_cws_count = 58
+cws_pop_served = 89539
+gw_cws_count = 57
+sw_cws_count = 6
+health_vio_cws = 6
+serious_vio_cws = 0
+health_vio_total = 28
+max_lead_ppb = 381
+lead_over_5ppb_cws = 6
+max_pfas_ppt = 6.5
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 2
+pfas_tested_cws = 6
+
+[[county]]
+fips = "33015"
+name = "Rockingham County"
+population = 320665
+cws_count = 199
+small_cws_count = 188
+cws_pop_served = 199157
+gw_cws_count = 181
+sw_cws_count = 18
+health_vio_cws = 17
+serious_vio_cws = 0
+health_vio_total = 22
+max_lead_ppb = 225
+lead_over_5ppb_cws = 11
+max_pfas_ppt = 8.5
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 9
+pfas_tested_cws = 12
+
+[[county]]
+fips = "33017"
+name = "Strafford County"
+population = 133608
+cws_count = 48
+small_cws_count = 44
+cws_pop_served = 92160
+gw_cws_count = 44
+sw_cws_count = 4
+health_vio_cws = 6
+serious_vio_cws = 0
+health_vio_total = 8
+max_lead_ppb = 43
+lead_over_5ppb_cws = 3
+pfas_exceed_cws = 0
+pfas_tested_cws = 4
+
+[[county]]
+fips = "33019"
+name = "Sullivan County"
+population = 44006
+cws_count = 15
+small_cws_count = 12
+cws_pop_served = 24526
+gw_cws_count = 12
+sw_cws_count = 3
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 19
+lead_over_5ppb_cws = 3
+pfas_exceed_cws = 0
+pfas_tested_cws = 3
+
+[[utility]]
+pwsid = "NH1281010"
+name = "LACONIA WATER WORKS"
+county_fips = "33001"
+population = 17125
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1521010"
+name = "MEREDITH WATER DEPT"
+county_fips = "33001"
+population = 3750
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0142010"
+name = "LOCKE LAKE"
+county_fips = "33001"
+population = 2308
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0061010"
+name = "ALTON WATER WORKS"
+county_fips = "33001"
+population = 1800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 210
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0201010"
+name = "BELMONT WATER DEPT"
+county_fips = "33001"
+population = 1612
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0881020"
+name = "GUNSTOCK ACRES VILLAGE DIST"
+county_fips = "33001"
+population = 1440
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1691010"
+name = "NEW HAMPTON VILLAGE PCT"
+county_fips = "33001"
+population = 600
+source_type = "SW"
+health_vio_3yr = 17
+serious_violator = false
+lead_90th_ppb = 23
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0203040"
+name = "PINE GARDENS MHP"
+county_fips = "33001"
+population = 413
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2351020"
+name = "LOCHMERE VILLAGE DIST"
+county_fips = "33001"
+population = 405
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0202010"
+name = "ABENAKI WATER /LAKELAND"
+county_fips = "33001"
+population = 395
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882160"
+name = "SAMOSET AT WINNIPESAUKEE"
+county_fips = "33001"
+population = 343
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0203080"
+name = "MALLARDS LANDING"
+county_fips = "33001"
+population = 325
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0203090"
+name = "LAKES REGION MHP COOP II"
+county_fips = "33001"
+population = 276
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0063020"
+name = "MERRYMEETING MHP"
+county_fips = "33001"
+population = 265
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0202020"
+name = "SUNRAY SHORES WATER DIST"
+county_fips = "33001"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0883040"
+name = "LRMHV"
+county_fips = "33001"
+population = 233
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1522010"
+name = "PATRICIAN SHORES"
+county_fips = "33001"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2353010"
+name = "RODGERS DEV"
+county_fips = "33001"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1522150"
+name = "BROOK HILL"
+county_fips = "33001"
+population = 218
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1522090"
+name = "GROUSE POINT CLUB"
+county_fips = "33001"
+population = 205
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1282030"
+name = "PENDLETON COVE"
+county_fips = "33001"
+population = 204
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 36
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0881010"
+name = "ABENAKI WATER/GILFORD VILLAGE"
+county_fips = "33001"
+population = 190
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882190"
+name = "DOCKHAM SHORES ESTATES"
+county_fips = "33001"
+population = 152
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882150"
+name = "LAKE SHORE PARK"
+county_fips = "33001"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0201020"
+name = "BELMONT WATER DEPT/NORTH"
+county_fips = "33001"
+population = 150
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0883030"
+name = "MOUNTAIN VIEW HOUSING"
+county_fips = "33001"
+population = 148
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1282020"
+name = "WENTWORTH COVE ESTATES"
+county_fips = "33001"
+population = 140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882090"
+name = "GUNSTOCK GLEN WATER"
+county_fips = "33001"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882180"
+name = "BROOKSIDE CROSSING"
+county_fips = "33001"
+population = 138
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0062010"
+name = "EAGLES REST MHP"
+county_fips = "33001"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0203010"
+name = "CATES MOBILE HOME COLONY"
+county_fips = "33001"
+population = 134
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2352040"
+name = "WINNISQUAM VILLAGE CONDOS"
+county_fips = "33001"
+population = 133
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1524010"
+name = "FORESTVIEW MANOR"
+county_fips = "33001"
+population = 131
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882130"
+name = "BROADVIEW CONDOS"
+county_fips = "33001"
+population = 128
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0883010"
+name = "OLD LAKE SHORE"
+county_fips = "33001"
+population = 128
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882060"
+name = "WINNSTOCK CONDOS"
+county_fips = "33001"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0883060"
+name = "EDGE OF WOODS"
+county_fips = "33001"
+population = 123
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0203060"
+name = "SOLAR VILLAGE"
+county_fips = "33001"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882020"
+name = "GILFORD FOREST ESTATES"
+county_fips = "33001"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 23
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882170"
+name = "COUNTRY VILLAGE WAY"
+county_fips = "33001"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882140"
+name = "MARINA BAY CONDOS I AND II"
+county_fips = "33001"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1282010"
+name = "MOUNTAIN VIEW APTS"
+county_fips = "33001"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 72
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882050"
+name = "BRAKE HILL ACRES"
+county_fips = "33001"
+population = 98
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882420"
+name = "STONEWALL VILLAGE"
+county_fips = "33001"
+population = 93
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2352020"
+name = "NORTHERN SHORES"
+county_fips = "33001"
+population = 93
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882220"
+name = "BRETON WOODS DEV"
+county_fips = "33001"
+population = 90
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882080"
+name = "CHERRY VALLEY CONDOS"
+county_fips = "33001"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2353040"
+name = "COUNTRY MEADOWS"
+county_fips = "33001"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0062050"
+name = "LAKESIDE AT WINNIPESAUKEE"
+county_fips = "33001"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1522070"
+name = "PINE HILL COMMUNITY ASSN"
+county_fips = "33001"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0203030"
+name = "NORTHBROOK MHP"
+county_fips = "33001"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1522040"
+name = "SANDS OF BROOKHURST"
+county_fips = "33001"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0203070"
+name = "GRANITE STATE CAMPGROUND"
+county_fips = "33001"
+population = 77
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882210"
+name = "GILFORD MEADOWS"
+county_fips = "33001"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2353090"
+name = "WINDY HILL/SOUTH"
+county_fips = "33001"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0203020"
+name = "LADD HILL MHP"
+county_fips = "33001"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1692030"
+name = "MANSFIELD WOODS"
+county_fips = "33001"
+population = 66
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882100"
+name = "BELKNAP HEIGHTS WATER"
+county_fips = "33001"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0202040"
+name = "WESTVIEW MEADOWS"
+county_fips = "33001"
+population = 58
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1282050"
+name = "WINDEMERE RIDGE"
+county_fips = "33001"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0202030"
+name = "ABENAKI WATER/TIOGA  BELMONT"
+county_fips = "33001"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 34
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882040"
+name = "LIBERTY HIGHLANDS WATER"
+county_fips = "33001"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0202060"
+name = "SUN LAKE VILLAGE"
+county_fips = "33001"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1522030"
+name = "EASTBLUFF VILLAGE CONDOS"
+county_fips = "33001"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1522020"
+name = "EAST BLUFF HIGHLANDS CONDOS"
+county_fips = "33001"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2353020"
+name = "WINDY HILL/NORTH"
+county_fips = "33001"
+population = 47
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2352010"
+name = "WINNISQUAM RESORT CONDOS"
+county_fips = "33001"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882410"
+name = "HAMPSHIRE VILLAGE"
+county_fips = "33001"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0882010"
+name = "CHALET VILLAGE"
+county_fips = "33001"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0883070"
+name = "LILY POND MHP"
+county_fips = "33001"
+population = 26
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2561010"
+name = "WOLFEBORO WATER AND SEWER"
+county_fips = "33003"
+population = 6000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0511030"
+name = "NORTH CONWAY WATER PCT"
+county_fips = "33003"
+population = 5500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0161020"
+name = "LOWER BARTLETT WATER PCT"
+county_fips = "33003"
+population = 3850
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0511010"
+name = "CONWAY WATER AND SEWER"
+county_fips = "33003"
+population = 2745
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612010"
+name = "PARADISE SHORES"
+county_fips = "33003"
+population = 2060
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2391010"
+name = "SANBORNVILLE WATER DEPT"
+county_fips = "33003"
+population = 1425
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1461010"
+name = "VILLAGE DISTRICT OF EIDELWEISS"
+county_fips = "33003"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1841010"
+name = "OSSIPEE WATER DEPT"
+county_fips = "33003"
+population = 860
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 19
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162170"
+name = "RIVER RUN CONDOS"
+county_fips = "33003"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 20
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0161010"
+name = "BARTLETT VILLAGE PCT"
+county_fips = "33003"
+population = 625
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0862010"
+name = "LOV WATER"
+county_fips = "33003"
+population = 590
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512010"
+name = "BIRCH HILL EAST"
+county_fips = "33003"
+population = 560
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1211010"
+name = "JACKSON WATER PCT"
+county_fips = "33003"
+population = 500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512240"
+name = "ROCKHOUSE MOUNTAIN"
+county_fips = "33003"
+population = 480
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0513100"
+name = "MOUNTAIN VALE VILLAGE MHP"
+county_fips = "33003"
+population = 388
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1021010"
+name = "HALES LOCATION"
+county_fips = "33003"
+population = 385
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162270"
+name = "NORDIC VILLAGE"
+county_fips = "33003"
+population = 315
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2372020"
+name = "HIDDEN VALLEY/MASON"
+county_fips = "33003"
+population = 298
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162070"
+name = "LINDERHOF PROP OWNR ASSN"
+county_fips = "33003"
+population = 295
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162400"
+name = "EAGLE RIDGE RESORT"
+county_fips = "33003"
+population = 270
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2311010"
+name = "TAMWORTH WATER WORKS"
+county_fips = "33003"
+population = 265
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1842010"
+name = "BLUFFS AT OSSIPEE LAKE"
+county_fips = "33003"
+population = 265
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 30
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1842030"
+name = "INDIAN MOUND GOLF CLUB"
+county_fips = "33003"
+population = 260
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1844010"
+name = "CARROLL COUNTY COMPLEX"
+county_fips = "33003"
+population = 258
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1843010"
+name = "OSSIPEE MOUNTAINS ESTATES"
+county_fips = "33003"
+population = 255
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2312030"
+name = "WHITE LAKE ESTATES"
+county_fips = "33003"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 18
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512250"
+name = "SACO WOODS CONDOS"
+county_fips = "33003"
+population = 240
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512270"
+name = "HALE ESTATES"
+county_fips = "33003"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612030"
+name = "FAR ECHO HARBOR"
+county_fips = "33003"
+population = 213
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 20
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0732030"
+name = "LOST VALLEY"
+county_fips = "33003"
+population = 206
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512130"
+name = "WOODLAND GROVE"
+county_fips = "33003"
+population = 185
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162350"
+name = "GOODRICH PROPERTY"
+county_fips = "33003"
+population = 175
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0861010"
+name = "FREEDOM VILLAGE WATER PRECINCT"
+county_fips = "33003"
+population = 170
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162210"
+name = "MOUNTAINSIDE ON ATTITASH"
+county_fips = "33003"
+population = 167
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0862030"
+name = "FREEDOM VILLAGE CONDOS"
+county_fips = "33003"
+population = 165
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162200"
+name = "TOP NOTCH CONDOS"
+county_fips = "33003"
+population = 163
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 22
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2563010"
+name = "BIRCHES OF WOLFEBORO COOP"
+county_fips = "33003"
+population = 159
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612170"
+name = "JONATHANS LANDING CONDOS"
+county_fips = "33003"
+population = 158
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512080"
+name = "REBECCA LANE WATER SYS"
+county_fips = "33003"
+population = 155
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512030"
+name = "CATHEDRAL LEDGE"
+county_fips = "33003"
+population = 153
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162160"
+name = "COW HILL WELLHOUSE"
+county_fips = "33003"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2373010"
+name = "NORTH COUNTRY VILLAGE"
+county_fips = "33003"
+population = 143
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 37
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162410"
+name = "STILLINGS GRANT"
+county_fips = "33003"
+population = 141
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1842060"
+name = "DEER COVE WATER"
+county_fips = "33003"
+population = 135
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 47
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2313020"
+name = "TAMWORTH PINES"
+county_fips = "33003"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0023010"
+name = "ALBANY ACRES COOPERATIVE"
+county_fips = "33003"
+population = 125
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1843020"
+name = "SANDY RIDGE ESTATES"
+county_fips = "33003"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512230"
+name = "MELODY PINES CONDOS"
+county_fips = "33003"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 88
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0022010"
+name = "WILDWOOD DEV"
+county_fips = "33003"
+population = 123
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 59
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162050"
+name = "NORTH LEDGE"
+county_fips = "33003"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2392030"
+name = "MICHAWANIC VILLAGE CONDOS"
+county_fips = "33003"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2392010"
+name = "BEVERLY HILLS WATER"
+county_fips = "33003"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512060"
+name = "FOREST EDGE"
+county_fips = "33003"
+population = 118
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162190"
+name = "CRAWFORD HILLS"
+county_fips = "33003"
+population = 118
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2562030"
+name = "POINT BREEZE CONDOS"
+county_fips = "33003"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 20
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612270"
+name = "STANYAN ROAD"
+county_fips = "33003"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162180"
+name = "BLUEBERRY VILLAGE CONDOS"
+county_fips = "33003"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512050"
+name = "ECHO LAKE WOODS"
+county_fips = "33003"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612040"
+name = "WEST POINT"
+county_fips = "33003"
+population = 108
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512200"
+name = "CEDAR CREEK"
+county_fips = "33003"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612210"
+name = "WINDWARD HARBOR CONDOS"
+county_fips = "33003"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612250"
+name = "WENTWORTH ACRES"
+county_fips = "33003"
+population = 88
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512150"
+name = "DEERBROOK CONDOS"
+county_fips = "33003"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2313010"
+name = "TAMWORTH MOBILE HOME PARK"
+county_fips = "33003"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162140"
+name = "RIVERSIDE COBB FARM"
+county_fips = "33003"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512260"
+name = "DAVIS HILL"
+county_fips = "33003"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612260"
+name = "CROSSWINDS"
+county_fips = "33003"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162250"
+name = "BARTLETT PLACE"
+county_fips = "33003"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512140"
+name = "SOUTH PINES"
+county_fips = "33003"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1212130"
+name = "EAGLE BROOK"
+county_fips = "33003"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612230"
+name = "KILNWOOD ON KANASATKA"
+county_fips = "33003"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512110"
+name = "NORTH PINES"
+county_fips = "33003"
+population = 67
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512120"
+name = "SACO RIVER FOREST"
+county_fips = "33003"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512170"
+name = "OAKWOOD HEIGHTS"
+county_fips = "33003"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512210"
+name = "NEAR LEDGE"
+county_fips = "33003"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2312050"
+name = "REMICK ACRES"
+county_fips = "33003"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0732040"
+name = "18 HUGHES LN/EFFINGHAM"
+county_fips = "33003"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162260"
+name = "VILLAGGIO BIANCO"
+county_fips = "33003"
+population = 58
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162330"
+name = "CRAWFORD POND"
+county_fips = "33003"
+population = 58
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 18
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2312070"
+name = "CHOCORUA MEADOWS"
+county_fips = "33003"
+population = 58
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162130"
+name = "ROLLING RIDGE"
+county_fips = "33003"
+population = 58
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2562050"
+name = "SHERWOOD FOREST"
+county_fips = "33003"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1463010"
+name = "BROOKWOOD PARK"
+county_fips = "33003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 25
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612200"
+name = "LANDS END"
+county_fips = "33003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 199
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162100"
+name = "RIVERSBEND"
+county_fips = "33003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2562010"
+name = "WENTWORTH ESTATES"
+county_fips = "33003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0862020"
+name = "PINE LANDING CONDOS"
+county_fips = "33003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512180"
+name = "SACO PINES"
+county_fips = "33003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1212090"
+name = "HIGH PASTURES AT BLACK MTN"
+county_fips = "33003"
+population = 47
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512070"
+name = "FOREST PARK VILLAGE"
+county_fips = "33003"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2372050"
+name = "WINMIIR CONDOS"
+county_fips = "33003"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1212080"
+name = "BLACK MOUNTAIN MEADOW CONDOS"
+county_fips = "33003"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 31
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1842050"
+name = "POLAND BROOK WOODS"
+county_fips = "33003"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2318090"
+name = "NORTHWAY APTS/DAYS INN"
+county_fips = "33003"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0512190"
+name = "BROOK VIEW VILLAGE"
+county_fips = "33003"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2312020"
+name = "MOUNTAIN VIEW ESTATES"
+county_fips = "33003"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612220"
+name = "HARBOURSIDE ON WINNIPESAUKEE"
+county_fips = "33003"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1212050"
+name = "MT JEFFERSON/WASHINGTON CONDOS"
+county_fips = "33003"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1842070"
+name = "THE PLACE IN OSSIPEE"
+county_fips = "33003"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162390"
+name = "SUGARWOOD ON THE SACO"
+county_fips = "33003"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162310"
+name = "WHISPERING BROOK"
+county_fips = "33003"
+population = 30
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2312090"
+name = "HIGHLAND PLACE"
+county_fips = "33003"
+population = 30
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162340"
+name = "BEAR VILLAGE SOUTH"
+county_fips = "33003"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2392020"
+name = "WAKEFIELD ACRES"
+county_fips = "33003"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 116
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1218010"
+name = "DANA PLACE"
+county_fips = "33003"
+population = 29
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0162430"
+name = "BEARFOOT CREEK"
+county_fips = "33003"
+population = 28
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1212030"
+name = "WILDCAT TOWNHOUSE RESORT"
+county_fips = "33003"
+population = 28
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1612080"
+name = "WEST WYNDE VILLAGE"
+county_fips = "33003"
+population = 26
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1462040"
+name = "SILVER LAKE LANDING SR HOUSING"
+county_fips = "33003"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2312060"
+name = "CHOCORUA WOODS"
+county_fips = "33003"
+population = 16
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1241010"
+name = "KEENE WATER DEPT"
+county_fips = "33005"
+population = 30000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1221010"
+name = "JAFFREY WATER WORKS"
+county_fips = "33005"
+population = 3800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_peak_ppt = 11
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH2531010"
+name = "WINCHESTER WATER DEPT"
+county_fips = "33005"
+population = 2800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1151010"
+name = "NORTH HINSDALE WATER DEPT"
+county_fips = "33005"
+population = 1800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2301010"
+name = "N SWANZEY WATER AND FIRE PRCT"
+county_fips = "33005"
+population = 1700
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1151020"
+name = "HINSDALE WATER DEPT/DOWNTOWN"
+county_fips = "33005"
+population = 1600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2361010"
+name = "TROY WATER WORKS"
+county_fips = "33005"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2401010"
+name = "WALPOLE WATER DEPT"
+county_fips = "33005"
+population = 1057
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1481010"
+name = "MARLBOROUGH WATER WORKS"
+county_fips = "33005"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2401020"
+name = "N WALPOLE VILLAGE DISTRICT/LOW"
+county_fips = "33005"
+population = 625
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2301020"
+name = "WEST SWANZEY WATER"
+county_fips = "33005"
+population = 430
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2494010"
+name = "CHESHIRE COUNTY COMPLEX"
+county_fips = "33005"
+population = 380
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 32
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2303010"
+name = "PINE GROVE MOBILE HOME PARK"
+county_fips = "33005"
+population = 305
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2303020"
+name = "VIEW POINT COOP"
+county_fips = "33005"
+population = 248
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1993010"
+name = "MONADNOCK TENANTS"
+county_fips = "33005"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 126
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2302050"
+name = "FOREST VIEW ESTATES"
+county_fips = "33005"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2533010"
+name = "SOUTH PARRISH"
+county_fips = "33005"
+population = 140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2533020"
+name = "GREEN VALLEY MOBILE HOME PARK"
+county_fips = "33005"
+population = 127
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2401030"
+name = "N WALPOLE VILLAGE DIST/HIGH"
+county_fips = "33005"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2302040"
+name = "EASTFIELD CROSSING"
+county_fips = "33005"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2302010"
+name = "ASHUELOT RIVER APTS"
+county_fips = "33005"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1482010"
+name = "MARLBOROUGH ESTATES"
+county_fips = "33005"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0821020"
+name = "FITZWILLIAM VILLAGE/LAUGHNER"
+county_fips = "33005"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 53
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1992020"
+name = "DUNBAR PROPERTIES"
+county_fips = "33005"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0053010"
+name = "WELL HILL"
+county_fips = "33005"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1992070"
+name = "PAYSON VILLAGE"
+county_fips = "33005"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0821030"
+name = "FITZWILLIAM VILLAGE/MASSIN"
+county_fips = "33005"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2281010"
+name = "SURRY VILLAGE WATER"
+county_fips = "33005"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1992040"
+name = "HAMPSHIRE COURT WATER"
+county_fips = "33005"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0821010"
+name = "FITZWILLIAM VILLAGE/PRIGGE"
+county_fips = "33005"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1992050"
+name = "CARRIAGE APTS"
+county_fips = "33005"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0823010"
+name = "20 JAFFREY RD"
+county_fips = "33005"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 25
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1227070"
+name = "RESIDENTIAL CAMP MONADNOCK"
+county_fips = "33005"
+population = 28
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0052010"
+name = "PAPERMILL VILLAGE"
+county_fips = "33005"
+population = 24
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0231010"
+name = "BERLIN WATER WORKS"
+county_fips = "33007"
+population = 9575
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1781010"
+name = "GROVETON WATER SYS"
+county_fips = "33007"
+population = 2650
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0921010"
+name = "GORHAM WATER AND SEWER DEPT"
+county_fips = "33007"
+population = 2630
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1291010"
+name = "LANCASTER WATER DEPT"
+county_fips = "33007"
+population = 2500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2501010"
+name = "WHITEFIELD WATER"
+county_fips = "33007"
+population = 1640
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0481010"
+name = "COLEBROOK WATER WORKS"
+county_fips = "33007"
+population = 1300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0382010"
+name = "ROSEBROOK WATER"
+county_fips = "33007"
+population = 1050
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0381010"
+name = "CARROLL WATER WORKS"
+county_fips = "33007"
+population = 875
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2191020"
+name = "W STEWARTSTOWN WATER PCT"
+county_fips = "33007"
+population = 428
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2221010"
+name = "NORTH STRATFORD WATER DEPT"
+county_fips = "33007"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1901010"
+name = "PITTSBURG WATER DEPT"
+county_fips = "33007"
+population = 233
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0781010"
+name = "ERROL WATER WORKS/WEST"
+county_fips = "33007"
+population = 183
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0493020"
+name = "MOUNTAIN VIEW PARK ESTATES"
+county_fips = "33007"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1781030"
+name = "LOST NATION WATER"
+county_fips = "33007"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2223010"
+name = "PLEASANT VALLEY PARK ESTATES"
+county_fips = "33007"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0921020"
+name = "GORHAM HILL SPRING"
+county_fips = "33007"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1553010"
+name = "DEER ESTATES"
+county_fips = "33007"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2223020"
+name = "NORTH STRATFORD MHP"
+county_fips = "33007"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2192020"
+name = "NORTHERN VIEW APARTMENTS"
+county_fips = "33007"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1321010"
+name = "LEBANON WATER DEPT"
+county_fips = "33009"
+population = 13600
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1071010"
+name = "HANOVER WATER DEPT"
+county_fips = "33009"
+population = 9600
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1941010"
+name = "PLYMOUTH VLG WATER AND SEWER"
+county_fips = "33009"
+population = 6700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1381010"
+name = "LITTLETON WATER AND LIGHT"
+county_fips = "33009"
+population = 6500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0301010"
+name = "BRISTOL WATER WORKS"
+county_fips = "33009"
+population = 3575
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1351010"
+name = "LINCOLN WATER WORKS"
+county_fips = "33009"
+population = 3300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2441010"
+name = "WATERVILLE VALLEY WATER DIST"
+county_fips = "33009"
+population = 3150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2571020"
+name = "WOODSTOCK WATER DEPT"
+county_fips = "33009"
+population = 2950
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1101040"
+name = "WOODSVILLE WATER AND LIGHT"
+county_fips = "33009"
+population = 1950
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0241010"
+name = "BETHLEHEM VILLAGE DIST"
+county_fips = "33009"
+population = 1750
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0101010"
+name = "ASHLAND WATER DEPT"
+county_fips = "33009"
+population = 1525
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0751010"
+name = "ENFIELD WATER DEPT"
+county_fips = "33009"
+population = 1345
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0341030"
+name = "WATERVILLE ESTATE VLG DIST/W"
+county_fips = "33009"
+population = 1250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 37
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1361010"
+name = "LISBON WATER DEPT"
+county_fips = "33009"
+population = 1010
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1101050"
+name = "MOUNTAIN LAKES WATER DISTRICT"
+county_fips = "33009"
+population = 787
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1101020"
+name = "NO HAVERHILL WATER AND LIGHT"
+county_fips = "33009"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0351010"
+name = "CANAAN WATER DEPT"
+county_fips = "33009"
+population = 684
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0341010"
+name = "CAMPTON VILLAGE PCT"
+county_fips = "33009"
+population = 600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 31
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1101010"
+name = "PRECINCT OF HAVERHILL CORNER"
+county_fips = "33009"
+population = 540
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0841010"
+name = "FRANCONIA VILLAGE WATER"
+county_fips = "33009"
+population = 535
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0841020"
+name = "MITTERSILL WATER DEPT"
+county_fips = "33009"
+population = 475
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 19
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0752020"
+name = "LAKEVIEW CONDOS"
+county_fips = "33009"
+population = 328
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0032010"
+name = "LEDGES AT NEWFOUND LAKE"
+county_fips = "33009"
+population = 307
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1591010"
+name = "MONROE WATER DEPT"
+county_fips = "33009"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0354010"
+name = "CARDIGAN MOUNTAIN SCH"
+county_fips = "33009"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0102010"
+name = "ROPEWALK SERVICES"
+county_fips = "33009"
+population = 290
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1431010"
+name = "LYME WATER"
+county_fips = "33009"
+population = 283
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2348110"
+name = "OWLS NEST GOLF CLUB AND CONDOS"
+county_fips = "33009"
+population = 272
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0753030"
+name = "LOWER SHAKER VILLAGE"
+county_fips = "33009"
+population = 263
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0102020"
+name = "VILLAGE AT RIVERBEND"
+county_fips = "33009"
+population = 258
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0343020"
+name = "TWO RIVERS MHCC"
+county_fips = "33009"
+population = 234
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0224010"
+name = "GLENCLIFF HOME FOR THE ELDERLY"
+county_fips = "33009"
+population = 230
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 24
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1942010"
+name = "TENNEY BROOK II"
+county_fips = "33009"
+population = 228
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2342060"
+name = "WHITE MOUNTAIN RESORT/GATEWAY"
+county_fips = "33009"
+population = 213
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2422010"
+name = "SOUTH MAIN STREET WATER DIST"
+county_fips = "33009"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2342040"
+name = "MOUNTAIN RIVER CONDOS EAST"
+county_fips = "33009"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1163010"
+name = "TOWN LINE VILLAGE"
+county_fips = "33009"
+population = 193
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1943010"
+name = "WHIP O WILL"
+county_fips = "33009"
+population = 165
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0342050"
+name = "DEER RUN"
+county_fips = "33009"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0753020"
+name = "LAKESIDE COOPERATIVE"
+county_fips = "33009"
+population = 136
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0292010"
+name = "WHITTEMORE SHORES"
+county_fips = "33009"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1831010"
+name = "ORFORD VILLAGE DIST"
+county_fips = "33009"
+population = 128
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1323020"
+name = "MASCOMA MEADOWS"
+county_fips = "33009"
+population = 125
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2342110"
+name = "MILL BROOK VILLAGE"
+county_fips = "33009"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2342010"
+name = "175 ESTATES"
+county_fips = "33009"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0171010"
+name = "BATH VILLAGE WATER WORKS"
+county_fips = "33009"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2572010"
+name = "JACK O LANTERN CONDOS"
+county_fips = "33009"
+population = 98
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2342080"
+name = "STAR RIDGE"
+county_fips = "33009"
+population = 96
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1942020"
+name = "TENNEY BROOK CONDOS I"
+county_fips = "33009"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1162010"
+name = "HIGHLAND COLONY"
+county_fips = "33009"
+population = 88
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 32
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0353020"
+name = "MASCOMA VALLEY COOP"
+county_fips = "33009"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0353010"
+name = "COUNTRY VILLAGE MHP"
+county_fips = "33009"
+population = 66
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1113010"
+name = "HILLSIDE INN CONDOS"
+county_fips = "33009"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1112010"
+name = "STONE GATE ACRES"
+county_fips = "33009"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0342010"
+name = "BEEBE RIVER"
+county_fips = "33009"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2342030"
+name = "MOUNTAIN RIVER CONDOS"
+county_fips = "33009"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0342020"
+name = "TRIPPLEWOOD RESORT CONDOS"
+county_fips = "33009"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0343010"
+name = "CHESLEYS MHP"
+county_fips = "33009"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2032010"
+name = "HAWTHORNE VILLAGE"
+county_fips = "33009"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 21
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2342070"
+name = "WATERVILLE ACRES CONDOS"
+county_fips = "33009"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0342100"
+name = "COACHMAN CONDOS"
+county_fips = "33009"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2342020"
+name = "NORTHPOINTE WATER"
+county_fips = "33009"
+population = 48
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1323030"
+name = "OLYMPIC MOBILE HOME VILL/UPPER"
+county_fips = "33009"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0297020"
+name = "WHIP O WILL CONDOS"
+county_fips = "33009"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0342090"
+name = "RED SLEIGH CONDOS"
+county_fips = "33009"
+population = 44
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1323050"
+name = "OLYMPIC MOBILE HOME VILL/LOWER"
+county_fips = "33009"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2421010"
+name = "GLENCLIFF IMPROVEMENT"
+county_fips = "33009"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0753010"
+name = "WILSONS MHP"
+county_fips = "33009"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2342090"
+name = "BIRCH BEND"
+county_fips = "33009"
+population = 28
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 23
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1102020"
+name = "FRENCH POND ESTATES"
+county_fips = "33009"
+population = 27
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0293010"
+name = "NEWFOUND ACRES MHP"
+county_fips = "33009"
+population = 26
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0342080"
+name = "VALLEY VIEW CONDOS"
+county_fips = "33009"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1323040"
+name = "CURRIERS MHP"
+county_fips = "33009"
+population = 24
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1432010"
+name = "POND VIEW APARTMENTS"
+county_fips = "33009"
+population = 23
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 36
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1471010"
+name = "MANCHESTER WATER WORKS"
+county_fips = "33011"
+population = 123500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH1621010"
+name = "PENNICHUCK WATER WORKS"
+county_fips = "33011"
+population = 88853
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1531010"
+name = "MERRIMACK VILLAGE DIST"
+county_fips = "33011"
+population = 25500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1201010"
+name = "HUDSON WATER DEPT"
+county_fips = "33011"
+population = 16700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH1561010"
+name = "MILFORD WATER UTILITIES DEPT"
+county_fips = "33011"
+population = 9500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1371010"
+name = "LITCHFIELD"
+county_fips = "33011"
+population = 6920
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 8.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH1871010"
+name = "PETERBOROUGH WATER WORKS"
+county_fips = "33011"
+population = 4500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0911010"
+name = "GOFFSTOWN VILLAGE PCT"
+county_fips = "33011"
+population = 3250
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0192080"
+name = "LITTLE POND ESTATES"
+county_fips = "33011"
+population = 3000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_peak_ppt = 5.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH1141010"
+name = "HILLSBOROUGH WATER WORKS"
+county_fips = "33011"
+population = 2000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2521010"
+name = "WILTON WATER WORKS"
+county_fips = "33011"
+population = 1790
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1141020"
+name = "EMERALD LAKE"
+county_fips = "33011"
+population = 1300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0192050"
+name = "POWDER HILL"
+county_fips = "33011"
+population = 1148
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0911020"
+name = "GRASMERE WATER PCT/MAIN"
+county_fips = "33011"
+population = 1125
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0991010"
+name = "GREENVILLE WATER DEPT"
+county_fips = "33011"
+population = 1100
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 110
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0192070"
+name = "CABOT PRESERVE"
+county_fips = "33011"
+population = 965
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0091010"
+name = "ANTRIM DPW/UTILITIES DIV"
+county_fips = "33011"
+population = 920
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1851010"
+name = "WILLIAMSBURG"
+county_fips = "33011"
+population = 910
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0211010"
+name = "BENNINGTON WATER DEPT"
+county_fips = "33011"
+population = 775
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0993020"
+name = "GREENVILLE EST VILLAGE DIST"
+county_fips = "33011"
+population = 472
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 18
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1562030"
+name = "BADGER HILL"
+county_fips = "33011"
+population = 455
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1061010"
+name = "HANCOCK WATER WORKS"
+county_fips = "33011"
+population = 450
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0972010"
+name = "CROTCHED MOUNTAIN SCHOOL"
+county_fips = "33011"
+population = 300
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 66
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0072070"
+name = "SOUHEGAN WOODS"
+county_fips = "33011"
+population = 298
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2552010"
+name = "WEDIKO SCHOOL"
+county_fips = "33011"
+population = 280
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 46
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0603010"
+name = "CONTOOCOOK RIVER COOPERATIVE"
+county_fips = "33011"
+population = 245
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1203010"
+name = "HUDSON MOBILE HOME ESTS"
+county_fips = "33011"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1173020"
+name = "HOLLIS PINES COOP MHP WEST"
+county_fips = "33011"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2452030"
+name = "SOUTH WEARE WATER"
+county_fips = "33011"
+population = 200
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2452040"
+name = "COLLINS LANDING"
+county_fips = "33011"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0212020"
+name = "MOUNTAINSIDE AT CROTCHED MTN"
+county_fips = "33011"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852120"
+name = "SKY VIEW ESTATES"
+county_fips = "33011"
+population = 168
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0831010"
+name = "FRANCESTOWN VILLAGE WATER"
+county_fips = "33011"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852040"
+name = "REVEL PELHAM"
+county_fips = "33011"
+population = 123
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852060"
+name = "HIGHLAND ESTATES APARTMENTS"
+county_fips = "33011"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0912050"
+name = "MT LAUREL ESTATES"
+county_fips = "33011"
+population = 115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852130"
+name = "GARLAND WOODS"
+county_fips = "33011"
+population = 115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0832010"
+name = "CROTCHED MOUNTAIN MNTNC"
+county_fips = "33011"
+population = 115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0073030"
+name = "RIDGEWOOD ESTATES"
+county_fips = "33011"
+population = 115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0912040"
+name = "BRIAR COURT ESTATES"
+county_fips = "33011"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0912020"
+name = "ORCHARD HIGHLANDS"
+county_fips = "33011"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852150"
+name = "LANDMARK ESTATES CONDOS"
+county_fips = "33011"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1713010"
+name = "FREEDOM POND"
+county_fips = "33011"
+population = 104
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852140"
+name = "LONG POND WOODS"
+county_fips = "33011"
+population = 102
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1172030"
+name = "SILVER LAKE ESTATES"
+county_fips = "33011"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1603010"
+name = "ROLLING ACRES MHP"
+county_fips = "33011"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 40
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852160"
+name = "STONEGATE ESTATES"
+county_fips = "33011"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0911030"
+name = "GRASMERE WP/LANDMARK"
+county_fips = "33011"
+population = 90
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1622010"
+name = "FARLEY RD ESTATES"
+county_fips = "33011"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2452010"
+name = "DANIELS LAKE"
+county_fips = "33011"
+population = 78
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2453010"
+name = "SUGAR HILL MANOR MHP"
+county_fips = "33011"
+population = 76
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1562020"
+name = "ASHLEY COMMONS"
+county_fips = "33011"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2453020"
+name = "KUNCANOWET HILLS MOBILE HOME"
+county_fips = "33011"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1172020"
+name = "RUNNELLS LANDING"
+county_fips = "33011"
+population = 74
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0993030"
+name = "FROST TRAILER PARK"
+county_fips = "33011"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852020"
+name = "GAGE HILL"
+county_fips = "33011"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1563020"
+name = "FAIRHAVEN MOBILE HOME PARK"
+county_fips = "33011"
+population = 63
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0212010"
+name = "SOUTH FACE CONDOS"
+county_fips = "33011"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0192060"
+name = "ENGLISH WOODS"
+county_fips = "33011"
+population = 58
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1202010"
+name = "FRANCOEUR APT/HUDSON MOTOR INN"
+county_fips = "33011"
+population = 58
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1712010"
+name = "APPLETON GARDENS"
+county_fips = "33011"
+population = 57
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0072080"
+name = "GOWING WOODS"
+county_fips = "33011"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0212030"
+name = "BIRCHES OF BENNINGTON"
+county_fips = "33011"
+population = 52
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0072090"
+name = "CONNOR COURT"
+county_fips = "33011"
+population = 51
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1562040"
+name = "HERITAGE WAY"
+county_fips = "33011"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0974010"
+name = "GREENFIELD COMMONS"
+county_fips = "33011"
+population = 48
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0603020"
+name = "HEDGEHOG COMMUNITY COOP"
+county_fips = "33011"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852110"
+name = "PARADISE ESTATES CONDOMINIUM"
+county_fips = "33011"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1712040"
+name = "WILDER VILLAGE CLUSTER"
+county_fips = "33011"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852100"
+name = "BOULDER HILLS"
+county_fips = "33011"
+population = 39
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1176010"
+name = "HOLLIS VILLAGE MARKETPLACE"
+county_fips = "33011"
+population = 36
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852090"
+name = "SIMPSON MILL ROAD"
+county_fips = "33011"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1852080"
+name = "OLD LAWRENCE ROAD"
+county_fips = "33011"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1472030"
+name = "ROCKWOOD TERRACE CONDOS"
+county_fips = "33011"
+population = 25
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0501010"
+name = "CONCORD WATER DEPT"
+county_fips = "33013"
+population = 44215
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0851010"
+name = "FRANKLIN WATER WORKS"
+county_fips = "33013"
+population = 7200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1861010"
+name = "PEMBROKE WATER WORKS"
+county_fips = "33013"
+population = 5200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 6.5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH1181010"
+name = "CENTRAL HOOKSETT WATER PCT"
+county_fips = "33013"
+population = 4650
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_peak_ppt = 4.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH0251010"
+name = "PENACOOK BOSCAWEN WATER PCT"
+county_fips = "33013"
+population = 3800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1721010"
+name = "NEW LONDON SPRINGFIELD WATER"
+county_fips = "33013"
+population = 3250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1121010"
+name = "COGSWELL SPRINGS WATER WORKS"
+county_fips = "33013"
+population = 3000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1181020"
+name = "HOOKSETT VILLAGE WATER PCT"
+county_fips = "33013"
+population = 3000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2351010"
+name = "TILTON NORTHFIELD WATER DIST"
+county_fips = "33013"
+population = 2500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1911010"
+name = "PITTSFIELD AQUEDUCT"
+county_fips = "33013"
+population = 1625
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1191010"
+name = "CONTOOCOOK VILLAGE PCT"
+county_fips = "33013"
+population = 1600
+source_type = "SW"
+health_vio_3yr = 19
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0043050"
+name = "BEAR VIEW CROSSING"
+county_fips = "33013"
+population = 800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0771010"
+name = "EPSOM VILLAGE WATER DISTRICT"
+county_fips = "33013"
+population = 800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2411010"
+name = "WARNER VILLAGE WATER DIST"
+county_fips = "33013"
+population = 660
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0081010"
+name = "ANDOVER VILLAGE DIST"
+county_fips = "33013"
+population = 650
+source_type = "SW"
+health_vio_3yr = 5
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1131010"
+name = "HILL WATER WORKS"
+county_fips = "33013"
+population = 600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0043040"
+name = "CATAMOUNT HILL"
+county_fips = "33013"
+population = 383
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1403030"
+name = "FREEDOM HILL/PINE RIDGE EST"
+county_fips = "33013"
+population = 370
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0773010"
+name = "KINGS TOWNE MHP"
+county_fips = "33013"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1402020"
+name = "VILLAGES AT LOUDON"
+county_fips = "33013"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0043020"
+name = "OLDE TOWNE"
+county_fips = "33013"
+population = 243
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0774010"
+name = "EPSOM HEALTHCARE CTR"
+county_fips = "33013"
+population = 240
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0262020"
+name = "ABENAKI WATER/WHITE ROCK WATER"
+county_fips = "33013"
+population = 238
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2413010"
+name = "PLEASANT POND COOP AND CMPGRND"
+county_fips = "33013"
+population = 218
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1191020"
+name = "HOPKINTON VILLAGE PCT"
+county_fips = "33013"
+population = 215
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1182050"
+name = "WESCO UTILITIES"
+county_fips = "33013"
+population = 210
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1652020"
+name = "CHALK POND WATER"
+county_fips = "33013"
+population = 208
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 22
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1193010"
+name = "THE MEADOWS"
+county_fips = "33013"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1722020"
+name = "SLOPE N SHORE CLUB"
+county_fips = "33013"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1182040"
+name = "SMYTHE WOODS"
+county_fips = "33013"
+population = 168
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1722010"
+name = "SEASONS AT LAKE SUNAPEE"
+county_fips = "33013"
+population = 153
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0261010"
+name = "BOW MUNICIPAL WATER SYSTEM"
+county_fips = "33013"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1193030"
+name = "DEER MEADOWS"
+county_fips = "33013"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1403010"
+name = "KOS MANUFACTURED HOUSING CMNTY"
+county_fips = "33013"
+population = 137
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0773030"
+name = "SHELTERING PINES MHP"
+county_fips = "33013"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 24
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0262050"
+name = "WHITE ROCK SENIOR LIVING"
+county_fips = "33013"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0262060"
+name = "STONE SLED FARM"
+county_fips = "33013"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0771020"
+name = "KINGS GRANT"
+county_fips = "33013"
+population = 99
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1762010"
+name = "HIGHLANDS VILLAGE DISTRICT"
+county_fips = "33013"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1123020"
+name = "LIBERTY RIDGE MHP"
+county_fips = "33013"
+population = 91
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 23
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1193020"
+name = "ELM BROOK VILLAGE"
+county_fips = "33013"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2462050"
+name = "PILLSBURY LAKE/PENINSULA"
+county_fips = "33013"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0262010"
+name = "EVERGREEN DRIVE WATER"
+county_fips = "33013"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2462040"
+name = "PILLSBURY LAKE/FRANKLIN PIERCE"
+county_fips = "33013"
+population = 75
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0262040"
+name = "COTTAGES AT WINDCHIMES"
+county_fips = "33013"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0774030"
+name = "MEADOW BROOK"
+county_fips = "33013"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1913010"
+name = "GRIGGS MOBILE HOMES"
+county_fips = "33013"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0773020"
+name = "COLBY BROOK ESTATES"
+county_fips = "33013"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1763010"
+name = "SODA BROOK"
+county_fips = "33013"
+population = 64
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1403020"
+name = "PRESIDENTIAL PINES/UPPER"
+county_fips = "33013"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0453020"
+name = "ROBINSONS MHP/UPPER"
+county_fips = "33013"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2512010"
+name = "POUND ROAD WATER WORKS"
+county_fips = "33013"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1403040"
+name = "PRESIDENTIAL PINES/LOWER"
+county_fips = "33013"
+population = 51
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1652050"
+name = "NEWBURY ELDERLY HOUSING"
+county_fips = "33013"
+population = 51
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0262030"
+name = "BELLA BROOK WATER"
+county_fips = "33013"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1402030"
+name = "VOA/NNE SENIOR HOUSING"
+county_fips = "33013"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0272010"
+name = "FISHERFIELD TOWNHOUSES"
+county_fips = "33013"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 381
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1862010"
+name = "MEETING HOUSE WATER"
+county_fips = "33013"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 28
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1767020"
+name = "CANTERBURY CROSSINGS"
+county_fips = "33013"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1402010"
+name = "FLINTLOCK APTS"
+county_fips = "33013"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1862030"
+name = "BOROUGH RD APARTMENTS"
+county_fips = "33013"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1762020"
+name = "CROSS MILL VILLAGE"
+county_fips = "33013"
+population = 28
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0374010"
+name = "CANTERBURY SPRUCES HOUSING"
+county_fips = "33013"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1051010"
+name = "AQUARION WATER/NH"
+county_fips = "33015"
+population = 34000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 4.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH1951010"
+name = "PORTSMOUTH WATER WORKS"
+county_fips = "33015"
+population = 33000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH2051010"
+name = "SALEM WATER DEPT"
+county_fips = "33015"
+population = 21080
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_peak_ppt = 8.5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH0611010"
+name = "DERRY WATER DEPT"
+county_fips = "33015"
+population = 17528
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_peak_ppt = 4.6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH2111010"
+name = "SEABROOK WATER DEPT"
+county_fips = "33015"
+population = 14000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_peak_ppt = 8
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH0801010"
+name = "EXETER WATER DEPT"
+county_fips = "33015"
+population = 12236
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH1951020"
+name = "PEASE TRADE PORT"
+county_fips = "33015"
+population = 9900
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1031010"
+name = "HAMPSTEAD AREA WATER"
+county_fips = "33015"
+population = 7153
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_peak_ppt = 7.5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH1391010"
+name = "LONDONDERRY"
+county_fips = "33015"
+population = 6255
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 6.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH1731010"
+name = "NEWMARKET WATER WORKS"
+county_fips = "33015"
+population = 5030
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2041010"
+name = "RYE WATER DIST"
+county_fips = "33015"
+population = 4300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 8.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "NH1971010"
+name = "RAYMOND WATER DEPT"
+county_fips = "33015"
+population = 3300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0761010"
+name = "EPPING WATER AND SEWER DEPT"
+county_fips = "33015"
+population = 1600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0612150"
+name = "DREW WOODS"
+county_fips = "33015"
+population = 1413
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0284010"
+name = "ROCKINGHAM COUNTY COMPLEX"
+county_fips = "33015"
+population = 1387
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0803020"
+name = "EXETER RIVER MOBILE HOME PARK"
+county_fips = "33015"
+population = 980
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1661010"
+name = "NEW CASTLE WATER WORKS"
+county_fips = "33015"
+population = 910
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392060"
+name = "BROOK PARK ESTS"
+county_fips = "33015"
+population = 880
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1792030"
+name = "VLG OF NORTHWOOD RDG WTR DIST"
+county_fips = "33015"
+population = 688
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1973030"
+name = "GREEN HILLS ESTS"
+county_fips = "33015"
+population = 618
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1681010"
+name = "NEWFIELDS VLG WATER AND SEWER"
+county_fips = "33015"
+population = 550
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542030"
+name = "W AND E"
+county_fips = "33015"
+population = 528
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0612020"
+name = "MAPLE HILL ACRES"
+county_fips = "33015"
+population = 500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1851020"
+name = "WHISPERING WINDS"
+county_fips = "33015"
+population = 488
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0582010"
+name = "COLBY POND"
+county_fips = "33015"
+population = 485
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1931010"
+name = "PLAISTOW WATER DEPT"
+county_fips = "33015"
+population = 465
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0803030"
+name = "RIVER RUN"
+county_fips = "33015"
+population = 411
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0583030"
+name = "COTTON FARMS MHP"
+county_fips = "33015"
+population = 390
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392250"
+name = "AVERY ESTATES"
+county_fips = "33015"
+population = 383
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2053020"
+name = "ACKERMAN RETIREMENT PARK"
+county_fips = "33015"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932050"
+name = "TWIN RIDGE CONDOS"
+county_fips = "33015"
+population = 348
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542010"
+name = "GOLDEN BROOK"
+county_fips = "33015"
+population = 328
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1973060"
+name = "TRANQUILITY ESTATES"
+county_fips = "33015"
+population = 315
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0612010"
+name = "OAKWOOD TERRACE"
+county_fips = "33015"
+population = 310
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392310"
+name = "MINISTERIAL/PARRISH HILLS"
+county_fips = "33015"
+population = 305
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2052030"
+name = "LANCASTER FARMS"
+county_fips = "33015"
+population = 303
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0612070"
+name = "GLEN RIDGE DEV"
+county_fips = "33015"
+population = 263
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0612170"
+name = "MAPLE HAVEN"
+county_fips = "33015"
+population = 258
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392010"
+name = "OAKRIDGE CONDOS"
+county_fips = "33015"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0702030"
+name = "MAPLEVALE AND CRICKET HILL"
+county_fips = "33015"
+population = 248
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1752070"
+name = "SARGENT WOODS"
+county_fips = "33015"
+population = 230
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1732030"
+name = "GREAT BAY WATER SYSTEM"
+county_fips = "33015"
+population = 228
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392260"
+name = "SPRINGWOOD HILLS"
+county_fips = "33015"
+population = 228
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0872020"
+name = "BLACKROCKS VILLAGE"
+county_fips = "33015"
+population = 226
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232070"
+name = "MONTROSE CONDOS"
+county_fips = "33015"
+population = 210
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1053020"
+name = "HEMLOCK HAVEN"
+county_fips = "33015"
+population = 207
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0762120"
+name = "WOODLANDS"
+county_fips = "33015"
+population = 203
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082060"
+name = "CORNERSTONE ESTATES"
+county_fips = "33015"
+population = 202
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932070"
+name = "VALLEY FIELD APTS NORTHLAND"
+county_fips = "33015"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1052010"
+name = "SUN VALLEY"
+county_fips = "33015"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0583050"
+name = "ROCK RIMMON COOPERATIVE"
+county_fips = "33015"
+population = 200
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232030"
+name = "SALT RIVER CONDOS"
+county_fips = "33015"
+population = 195
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2052070"
+name = "AUTUMN WOODS"
+county_fips = "33015"
+population = 193
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1972010"
+name = "LIBERTY TREE ACRES"
+county_fips = "33015"
+population = 190
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082050"
+name = "STONEFORD"
+county_fips = "33015"
+population = 188
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392290"
+name = "HARVEST VILLAGE"
+county_fips = "33015"
+population = 185
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232020"
+name = "THORNHILL CONDOS"
+county_fips = "33015"
+population = 175
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542170"
+name = "LAMPLIGHTER VILLAGE"
+county_fips = "33015"
+population = 173
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1972070"
+name = "CLEARWATER ESTATES"
+county_fips = "33015"
+population = 173
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232010"
+name = "GLENGARRY CONDOS"
+county_fips = "33015"
+population = 171
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082070"
+name = "MILL PINE VILLAGE"
+county_fips = "33015"
+population = 170
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232200"
+name = "CHISHOLM FARM"
+county_fips = "33015"
+population = 168
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0112030"
+name = "WRIGHT FARM CONDOS"
+county_fips = "33015"
+population = 160
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2544010"
+name = "WARDE REHABILITATION/NURSING"
+county_fips = "33015"
+population = 155
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232160"
+name = "BURNHAVEN"
+county_fips = "33015"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0432020"
+name = "OAK HILL"
+county_fips = "33015"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232050"
+name = "STRATHAM GREEN CONDOS"
+county_fips = "33015"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0612140"
+name = "HI AND LO ESTATES"
+county_fips = "33015"
+population = 150
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1793030"
+name = "NORTHWOOD MOUNTAIN VIEW MHP"
+county_fips = "33015"
+population = 148
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542070"
+name = "VILLAGES OF WINDHAM"
+county_fips = "33015"
+population = 145
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0112100"
+name = "ATKINSON WOODS"
+county_fips = "33015"
+population = 140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542150"
+name = "FLETCHER CORNER ESTATES"
+county_fips = "33015"
+population = 140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0802040"
+name = "FOREST RIDGE"
+county_fips = "33015"
+population = 140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0613060"
+name = "CENTENNIAL ESTATES"
+county_fips = "33015"
+population = 140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1973050"
+name = "HILL TOP"
+county_fips = "33015"
+population = 140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542180"
+name = "SPRUCE POND ESTS"
+county_fips = "33015"
+population = 133
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392030"
+name = "OLDE COUNTRY VILLAGE"
+county_fips = "33015"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232040"
+name = "PENINSULA AT WINDING BROOK"
+county_fips = "33015"
+population = 128
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0613010"
+name = "ANNIE OAKLEY MHP"
+county_fips = "33015"
+population = 127
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0583020"
+name = "IRON WHEEL MHP"
+county_fips = "33015"
+population = 124
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082110"
+name = "TOWNHOUSES AT WELLS VILLAGE"
+county_fips = "33015"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542060"
+name = "HARDWOOD HTS BIRCH HILL"
+county_fips = "33015"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932060"
+name = "MOONGATE FARM"
+county_fips = "33015"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1972040"
+name = "BRANCH RIVER APARTMENTS"
+county_fips = "33015"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232110"
+name = "TURNBERRY"
+county_fips = "33015"
+population = 115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1752030"
+name = "PACKER MEADOWS"
+county_fips = "33015"
+population = 115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1972060"
+name = "WESTGATE ESTATES"
+county_fips = "33015"
+population = 115
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0762080"
+name = "VILLAGES ON THE LAMPREY"
+county_fips = "33015"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0432010"
+name = "VILLAGES AT CHESTER CONDOS"
+county_fips = "33015"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542200"
+name = "WOOD MEADOW ESTATES"
+county_fips = "33015"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1272030"
+name = "LAMPLIGHTER ESTATES"
+county_fips = "33015"
+population = 112
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232190"
+name = "VINEYARDS"
+county_fips = "33015"
+population = 111
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932090"
+name = "GREENFIELD HILL ESTATES"
+county_fips = "33015"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542140"
+name = "CASTLE REACH"
+county_fips = "33015"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1393060"
+name = "PONDEROSA MHP"
+county_fips = "33015"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932020"
+name = "GOLDEN HILL"
+county_fips = "33015"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1972020"
+name = "RIVERVIEW MANOR CONDOS"
+county_fips = "33015"
+population = 110
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0132010"
+name = "THE CLIFFS AT EVERGREEN"
+county_fips = "33015"
+population = 107
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392330"
+name = "HANAFIN FARM"
+county_fips = "33015"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082090"
+name = "WATERFORD VILLAGE ESTATES"
+county_fips = "33015"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232060"
+name = "BALMORAL CONDOS"
+county_fips = "33015"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0762040"
+name = "MELLING GLEN"
+county_fips = "33015"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0762070"
+name = "PLUMER COURT"
+county_fips = "33015"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1752020"
+name = "MEADOWVIEW APARTMENTS"
+county_fips = "33015"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1042010"
+name = "MEADOWS AT GRAPEVINE RUN"
+county_fips = "33015"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0432030"
+name = "CHESTER BROOK"
+county_fips = "33015"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2544020"
+name = "WINDHAM TERRACE"
+county_fips = "33015"
+population = 99
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 37
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1972080"
+name = "BLACKSTONE RESERVE"
+county_fips = "33015"
+population = 99
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082080"
+name = "LITTLE MILL WOODS"
+county_fips = "33015"
+population = 98
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0872010"
+name = "GOVERNORS FOREST"
+county_fips = "33015"
+population = 97
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1272080"
+name = "ALL AMERICAN ASSISTED LIVING"
+county_fips = "33015"
+population = 97
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0112060"
+name = "COMMONS OF ATKINSON"
+county_fips = "33015"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082020"
+name = "FAIRFIELD"
+county_fips = "33015"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392040"
+name = "PINEHAVEN WATER TRUST"
+county_fips = "33015"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542160"
+name = "HADLEIGH WOODS"
+county_fips = "33015"
+population = 93
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0612110"
+name = "FARMSTEAD ACRES"
+county_fips = "33015"
+population = 93
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0583010"
+name = "SPRUCE VALLEY MHP"
+county_fips = "33015"
+population = 92
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082040"
+name = "PINE ACRES CONDOS"
+county_fips = "33015"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0702040"
+name = "COUNTRY HILLS OF EAST KINGSTON"
+county_fips = "33015"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1053030"
+name = "TAYLOR RIVER ESTATES"
+county_fips = "33015"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1753010"
+name = "WILLOW GROVE TRAILER PARK"
+county_fips = "33015"
+population = 88
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392200"
+name = "ROLLING MEADOWS CONDOS I"
+county_fips = "33015"
+population = 88
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0874020"
+name = "COLONIAL POPLIN NURSING HOME"
+county_fips = "33015"
+population = 88
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0432040"
+name = "SHAKER HEIGHTS"
+county_fips = "33015"
+population = 88
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542080"
+name = "WYNRIDGE CONDOS"
+county_fips = "33015"
+population = 87
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1272060"
+name = "VILLAGE AT GRANITE FIELDS"
+county_fips = "33015"
+population = 86
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0112070"
+name = "WATER WHEEL ESTATES"
+county_fips = "33015"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0363010"
+name = "COUNTRY LANE MANOR"
+county_fips = "33015"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932200"
+name = "SWEET HILL ESTATES"
+county_fips = "33015"
+population = 85
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932240"
+name = "THE RESERVE AT SNOWS BROOK"
+county_fips = "33015"
+population = 85
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0362020"
+name = "CANDIA CROSSING"
+county_fips = "33015"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932180"
+name = "TUXBURY MEADOWS"
+county_fips = "33015"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1793020"
+name = "LOON ESTATES"
+county_fips = "33015"
+population = 74
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 34
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0612220"
+name = "AUTUMN WOODS"
+county_fips = "33015"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082130"
+name = "WIGHT ISLE ESTATES"
+county_fips = "33015"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932120"
+name = "CROSS RIDGE ESTATES"
+county_fips = "33015"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0282010"
+name = "MILL POND CROSSING"
+county_fips = "33015"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392050"
+name = "BOUMIL GROVE CONDOS"
+county_fips = "33015"
+population = 72
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0702020"
+name = "BRANDYWINE"
+county_fips = "33015"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932040"
+name = "FOREST GLEN CONDOS"
+county_fips = "33015"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232080"
+name = "PHEASANT RUN CONDOS"
+county_fips = "33015"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0803040"
+name = "BEECH TREE COOPERATIVE"
+county_fips = "33015"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232130"
+name = "MUIRFIELD CLUSTER"
+county_fips = "33015"
+population = 69
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1272040"
+name = "ROWELL ESTATES"
+county_fips = "33015"
+population = 67
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1272070"
+name = "KINGS LANDING"
+county_fips = "33015"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0362010"
+name = "HILLCREST MANOR APTS"
+county_fips = "33015"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1272020"
+name = "ANNS LANDING"
+county_fips = "33015"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 26
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932230"
+name = "LITTLE RIVER VILLAGE"
+county_fips = "33015"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1032070"
+name = "COACH RUN CONDOS"
+county_fips = "33015"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932080"
+name = "STONEBRIDGE VILLAGE"
+county_fips = "33015"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932210"
+name = "WEST PINE CONDOS"
+county_fips = "33015"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0282030"
+name = "RIVER RUN BRENTWOOD"
+county_fips = "33015"
+population = 59
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2053030"
+name = "SHADOW LAKE MOBILE HOME PARK"
+county_fips = "33015"
+population = 58
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0594020"
+name = "INN AT DEERFIELD"
+county_fips = "33015"
+population = 57
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2052060"
+name = "MILLVILLE CIRCLE/NORTH"
+county_fips = "33015"
+population = 57
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1793010"
+name = "TOWER VIEW"
+county_fips = "33015"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2087010"
+name = "THE DOX CONDOS"
+county_fips = "33015"
+population = 55
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1053010"
+name = "FOUR SEASONS MOBILE HOME PARK"
+county_fips = "33015"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232140"
+name = "JEWETT HILL"
+county_fips = "33015"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0802030"
+name = "LOUISBURG CIRCLE"
+county_fips = "33015"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0612240"
+name = "WILLOW BEND"
+county_fips = "33015"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932110"
+name = "BRYANT BROOK"
+county_fips = "33015"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0762050"
+name = "GOVERNORS GREEN"
+county_fips = "33015"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232210"
+name = "STONEARCH CONDO ASSN/KIRKWALL"
+county_fips = "33015"
+population = 52
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1272010"
+name = "KINGSTON PINES ELDERLY HOUSING"
+county_fips = "33015"
+population = 52
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1032090"
+name = "GLENWOOD NORTH"
+county_fips = "33015"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392220"
+name = "ROLLING MEADOWS CONDOS III"
+county_fips = "33015"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 225
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932100"
+name = "STRAWBERRY HILL"
+county_fips = "33015"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0802020"
+name = "EXETER HIGHLANDS"
+county_fips = "33015"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0612210"
+name = "OLD COACH VILLAGE"
+county_fips = "33015"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2052010"
+name = "MILLVILLE CIRCLE/SOUTH"
+county_fips = "33015"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 111
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0613030"
+name = "RUNNING BROOK"
+county_fips = "33015"
+population = 47
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 19
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0763010"
+name = "EVANS TRAILER PARK"
+county_fips = "33015"
+population = 47
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232150"
+name = "ABERDEEN/WEST"
+county_fips = "33015"
+population = 46
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1272050"
+name = "COOPERS GROVE"
+county_fips = "33015"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1802020"
+name = "CAMELOT COURT"
+county_fips = "33015"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082120"
+name = "FOX DEN RETIREMENT COMM"
+county_fips = "33015"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392230"
+name = "ROLLING MEADOWS CONDOS IV"
+county_fips = "33015"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1272090"
+name = "PINE VALLEY ESTATES"
+county_fips = "33015"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082030"
+name = "REEDS CROSSING"
+county_fips = "33015"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1732020"
+name = "WADE FARM CONDOS"
+county_fips = "33015"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232090"
+name = "STRATHAM WOODS"
+county_fips = "33015"
+population = 38
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1972050"
+name = "PAWTUCKAWAY FARMS"
+county_fips = "33015"
+population = 38
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932170"
+name = "RAINBOW RIDGE"
+county_fips = "33015"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 28
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392300"
+name = "SOUTHVIEW CONDOS"
+county_fips = "33015"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2232170"
+name = "LAMINGTON HILL"
+county_fips = "33015"
+population = 35
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 18
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542190"
+name = "CAMELOT III"
+county_fips = "33015"
+population = 33
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 66
+lead_year = 2016
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932150"
+name = "BLUEBERRY KNOLL ESTATES"
+county_fips = "33015"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1792050"
+name = "THE MEADOW AT NORTHWOOD"
+county_fips = "33015"
+population = 31
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1932140"
+name = "RUTLEDGE PLACE"
+county_fips = "33015"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2082010"
+name = "BEAVER HOLLOW"
+county_fips = "33015"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0982010"
+name = "SUMMERWIND PLACE SR HSNG"
+county_fips = "33015"
+population = 28
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1392320"
+name = "BITIM APARTMENTS"
+county_fips = "33015"
+population = 28
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0112090"
+name = "DEARBORN RIDGE"
+county_fips = "33015"
+population = 27
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0802010"
+name = "PICKPOCKET WOODS"
+county_fips = "33015"
+population = 26
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 19
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0594030"
+name = "SHERBURN WOODS"
+county_fips = "33015"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0594010"
+name = "CORNERSTONE PLACE"
+county_fips = "33015"
+population = 25
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2542130"
+name = "MCAULEY COMMONS"
+county_fips = "33015"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0702010"
+name = "BARTON MHP"
+county_fips = "33015"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0651010"
+name = "DOVER WATER DEPT"
+county_fips = "33017"
+population = 29000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2001010"
+name = "ROCHESTER WATER DEPT"
+county_fips = "33017"
+population = 25000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0691010"
+name = "UNH/DURHAM WATER SYS"
+county_fips = "33017"
+population = 16000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2151010"
+name = "SOMERSWORTH WATER WORKS"
+county_fips = "33017"
+population = 12200
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0811010"
+name = "FARMINGTON WATER DEPT"
+county_fips = "33017"
+population = 3250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2011010"
+name = "ROLLINSFORD WATER SEWER DIST"
+county_fips = "33017"
+population = 1688
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 43
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1581010"
+name = "MILTON WATER DIST"
+county_fips = "33017"
+population = 800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1583010"
+name = "PINELAND PARK"
+county_fips = "33017"
+population = 425
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0153060"
+name = "EMERALD ACRES"
+county_fips = "33017"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1542030"
+name = "SUNRISE ESTATES"
+county_fips = "33017"
+population = 235
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0151010"
+name = "SWAINS LAKE VILLAGE WATER"
+county_fips = "33017"
+population = 227
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0694010"
+name = "BROOKDALE SPRUCE WOOD"
+county_fips = "33017"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2003020"
+name = "ACORN TERRACE"
+county_fips = "33017"
+population = 215
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1333020"
+name = "PINE KNOLL VILLAGE"
+county_fips = "33017"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0153050"
+name = "BARRINGTON MOBILE HOME ESTATES"
+county_fips = "33017"
+population = 198
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2001030"
+name = "ROCHESTER CONSECUTIVE WTR SYS"
+county_fips = "33017"
+population = 171
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0692020"
+name = "STAGECOACH FARMS"
+county_fips = "33017"
+population = 167
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0153040"
+name = "LEE OAK COOPERATIVE"
+county_fips = "33017"
+population = 163
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0153030"
+name = "BARRINGTON OAKS"
+county_fips = "33017"
+population = 123
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0152090"
+name = "PEPPERIDGE WOODS"
+county_fips = "33017"
+population = 113
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2212010"
+name = "BOW LAKE ESTATES"
+county_fips = "33017"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0152100"
+name = "DREW POND"
+county_fips = "33017"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1332050"
+name = "THURSTON WOODS"
+county_fips = "33017"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2002020"
+name = "PROFILE APARTMENTS"
+county_fips = "33017"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1672020"
+name = "COPPLE CROWN VILLAGE DISTRICT"
+county_fips = "33017"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1332020"
+name = "DARBY FIELD COMMONS"
+county_fips = "33017"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0692010"
+name = "JOHNSON CREEK"
+county_fips = "33017"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0152110"
+name = "CROSSINGS AT VILLAGE CTR"
+county_fips = "33017"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0152060"
+name = "OYSTER RIVER APTS EAST/WEST"
+county_fips = "33017"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1333060"
+name = "PACKERS FALLS VILLAGE"
+county_fips = "33017"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0153020"
+name = "HALCYON HILL"
+county_fips = "33017"
+population = 58
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2004010"
+name = "INN AT SECRETARIAT ESTATES"
+county_fips = "33017"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1332010"
+name = "OYSTER RIVER CONDOS"
+county_fips = "33017"
+population = 53
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1334010"
+name = "HAVEN AT LEE"
+county_fips = "33017"
+population = 51
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 21
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0153010"
+name = "GREEN HILLS MHP"
+county_fips = "33017"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0152010"
+name = "ELLISON FARM APTS"
+county_fips = "33017"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1333030"
+name = "EVERGREEN TERRACE"
+county_fips = "33017"
+population = 45
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0152050"
+name = "BARRINGTON HILLS APTS/UPPER"
+county_fips = "33017"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2002040"
+name = "MEADOWBROOK VILLAGE"
+county_fips = "33017"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0152030"
+name = "BARRINGTON HILLS APTS/LOWER"
+county_fips = "33017"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2003090"
+name = "HEATH BROOK ESTATES"
+county_fips = "33017"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2001020"
+name = "COUNTRY RIDGE MOBILE HOME PARK"
+county_fips = "33017"
+population = 35
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0152020"
+name = "OLD STAGECOACH ARMS"
+county_fips = "33017"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1672010"
+name = "MANITOOS SHORES"
+county_fips = "33017"
+population = 31
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2002050"
+name = "GRANDVIEW ESTATES"
+county_fips = "33017"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1332040"
+name = "CEDAR WOOD ESTATES"
+county_fips = "33017"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1456020"
+name = "MADBURY WOODS APARTMENTS"
+county_fips = "33017"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 28
+lead_year = 2017
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1332030"
+name = "GREYSTONE COMMONS"
+county_fips = "33017"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0461010"
+name = "CLAREMONT WATER DEPT"
+county_fips = "33019"
+population = 9000
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1741010"
+name = "NEWPORT WATER WORKS"
+county_fips = "33019"
+population = 5000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 14
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0951010"
+name = "VILLAGE DIST OF EASTMAN"
+county_fips = "33019"
+population = 3400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0411010"
+name = "CHARLESTOWN WATER WORKS"
+county_fips = "33019"
+population = 2850
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 19
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2271010"
+name = "SUNAPEE WATER WORKS"
+county_fips = "33019"
+population = 1680
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1921020"
+name = "MERIDEN VILLAGE WATER DIST"
+county_fips = "33019"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2384010"
+name = "SULLIVAN COUNTY COMPLEX"
+county_fips = "33019"
+population = 625
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2271020"
+name = "GEORGES MILLS WATER WORKS"
+county_fips = "33019"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1921010"
+name = "PLAINFIELD WATER DEPT"
+county_fips = "33019"
+population = 284
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0413030"
+name = "WINDY ACRES"
+county_fips = "33019"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0412010"
+name = "MEADOWVIEW APTS"
+county_fips = "33019"
+population = 58
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH2272020"
+name = "MEADOW BROOK AT SUNAPEE"
+county_fips = "33019"
+population = 56
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0413020"
+name = "CONNECTICUT RIVER MHP"
+county_fips = "33019"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH0952020"
+name = "GRAY LEDGES"
+county_fips = "33019"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "NH1742010"
+name = "CARY AND ALLEN ST DEV"
+county_fips = "33019"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+

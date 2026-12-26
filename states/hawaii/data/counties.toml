@@ -1,0 +1,1502 @@
+[meta]
+state_id = "hawaii"
+state_name = "Hawaii"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2024
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "15001"
+name = "Hawaii County"
+population = 208043
+cws_count = 37
+small_cws_count = 27
+cws_pop_served = 143721
+gw_cws_count = 36
+sw_cws_count = 1
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 10.75
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 11
+
+[[county]]
+fips = "15003"
+name = "Honolulu County"
+population = 994576
+cws_count = 30
+small_cws_count = 12
+cws_pop_served = 1119635
+gw_cws_count = 29
+sw_cws_count = 1
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 0
+lead_over_5ppb_cws = 0
+max_pfas_ppt = 3
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 0
+pfas_tested_cws = 18
+
+[[county]]
+fips = "15005"
+name = "Kalawao County"
+population = 81
+cws_count = 0
+small_cws_count = 0
+cws_pop_served = 0
+gw_cws_count = 0
+sw_cws_count = 0
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "15007"
+name = "Kauai County"
+population = 73933
+cws_count = 16
+small_cws_count = 10
+cws_pop_served = 76806
+gw_cws_count = 15
+sw_cws_count = 1
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 0
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 6
+
+[[county]]
+fips = "15009"
+name = "Maui County"
+population = 164754
+cws_count = 35
+small_cws_count = 27
+cws_pop_served = 167019
+gw_cws_count = 29
+sw_cws_count = 6
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 9.34
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 9
+
+[[utility]]
+pwsid = "HI0000101"
+name = "HILO"
+county_fips = "15001"
+population = 39477
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000131"
+name = "NORTH KONA"
+county_fips = "15001"
+population = 29581
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000135"
+name = "WAIKOLOA"
+county_fips = "15001"
+population = 12100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000130"
+name = "SOUTH KOHALA"
+county_fips = "15001"
+population = 9612
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000132"
+name = "SOUTH KONA"
+county_fips = "15001"
+population = 6512
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000112"
+name = "OLAA-MOUNTAIN VIEW"
+county_fips = "15001"
+population = 6467
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000129"
+name = "NORTH KOHALA"
+county_fips = "15001"
+population = 4933
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000161"
+name = "HAINA"
+county_fips = "15001"
+population = 4563
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000146"
+name = "HAWAII VOLCANOES NAT.PARK"
+county_fips = "15001"
+population = 4201
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.99
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000117"
+name = "HAWAIIAN BEACHES"
+county_fips = "15001"
+population = 3546
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000108"
+name = "WAIOHINU-NAALEHU"
+county_fips = "15001"
+population = 2948
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000107"
+name = "PAPAIKOU"
+county_fips = "15001"
+population = 2203
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000163"
+name = "KAUPULEHU"
+county_fips = "15001"
+population = 1945
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000160"
+name = "LALAMILO"
+county_fips = "15001"
+population = 1895
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000111"
+name = "PAHOA"
+county_fips = "15001"
+population = 1885
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000106"
+name = "PEPEEKEO"
+county_fips = "15001"
+population = 1450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000156"
+name = "HAWAIIAN SHORES"
+county_fips = "15001"
+population = 1360
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000109"
+name = "PAHALA"
+county_fips = "15001"
+population = 1226
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000102"
+name = "LAUPAHOEHOE-KAPEHU"
+county_fips = "15001"
+population = 1169
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000169"
+name = "HAWAIIAN OCEAN VIEW ESTATES"
+county_fips = "15001"
+population = 1000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000151"
+name = "KOHALA RANCH WATER CO."
+county_fips = "15001"
+population = 850
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10.75
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000134"
+name = "PAAUILO"
+county_fips = "15001"
+population = 716
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000105"
+name = "HONOMU"
+county_fips = "15001"
+population = 645
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000133"
+name = "KUKUIHAELE"
+county_fips = "15001"
+population = 483
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000150"
+name = "NAPUU WATER INC."
+county_fips = "15001"
+population = 468
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000154"
+name = "HAKALAU-WAILEA"
+county_fips = "15001"
+population = 402
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000110"
+name = "KALAPANA"
+county_fips = "15001"
+population = 275
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000104"
+name = "OOKALA (DWS)"
+county_fips = "15001"
+population = 264
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000165"
+name = "KONA WATER SERVICE COMPANY"
+county_fips = "15001"
+population = 260
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000139"
+name = "NIULII"
+county_fips = "15001"
+population = 254
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000168"
+name = "KEOPU WATER ASSOCIATION"
+county_fips = "15001"
+population = 250
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000114"
+name = "PUNALU'U"
+county_fips = "15001"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000164"
+name = "KAWAIHAE UNIT #1"
+county_fips = "15001"
+population = 193
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000103"
+name = "NINOLE"
+county_fips = "15001"
+population = 151
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000162"
+name = "WAIKI'I RANCH"
+county_fips = "15001"
+population = 102
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000166"
+name = "WOOD VALLEY"
+county_fips = "15001"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000167"
+name = "PEPEEKEO WATER ASSOCIATION"
+county_fips = "15001"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000331"
+name = "HNL-WINDWARD-PEARL HARBOR"
+county_fips = "15003"
+population = 631389
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2018
+pfas_peak_ppt = 3
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000335"
+name = "WAIPAHU-EWA-WAIANAE"
+county_fips = "15003"
+population = 217479
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000360"
+name = "JOINT BASE PEARL HARBOR-HICKAM"
+county_fips = "15003"
+population = 65230
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000367"
+name = "MILILANI"
+county_fips = "15003"
+population = 50573
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000345"
+name = "SCHOFIELD BARRACKS"
+county_fips = "15003"
+population = 37920
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000333"
+name = "WAHIAWA"
+county_fips = "15003"
+population = 23348
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000356"
+name = "MARINE CORPS BASE HAWAII"
+county_fips = "15003"
+population = 16300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000334"
+name = "WAIPIO HEIGHTS"
+county_fips = "15003"
+population = 11516
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000332"
+name = "WAIALUA-HALEIWA"
+county_fips = "15003"
+population = 9996
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000341"
+name = "FORT SHAFTER"
+county_fips = "15003"
+population = 7067
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000357"
+name = "NCTAMS EASTPAC"
+county_fips = "15003"
+population = 6470
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000337"
+name = "ALIAMANU"
+county_fips = "15003"
+population = 6406
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000325"
+name = "LAIE WATER COMPANY"
+county_fips = "15003"
+population = 5577
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000346"
+name = "TRIPLER ARMY MEDICAL CNTR"
+county_fips = "15003"
+population = 5555
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000355"
+name = "BARBERS POINT"
+county_fips = "15003"
+population = 5256
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000366"
+name = "WAIALEE-SUNSET BEACH"
+county_fips = "15003"
+population = 4916
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000319"
+name = "KAMEHAMEHA SCHOOLS"
+county_fips = "15003"
+population = 4000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000312"
+name = "THE QUEEN'S MEDICAL CENTER"
+county_fips = "15003"
+population = 3440
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000365"
+name = "KAHUKU"
+county_fips = "15003"
+population = 2730
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000338"
+name = "DILLINGHAM AIRFIELD"
+county_fips = "15003"
+population = 1800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000303"
+name = "KUNIA VILLAGE"
+county_fips = "15003"
+population = 650
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000354"
+name = "CAMP STOVER"
+county_fips = "15003"
+population = 595
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000348"
+name = "WAIAWA CORRECTIONAL FACILITY"
+county_fips = "15003"
+population = 444
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000309"
+name = "WAIALUA SUGAR PUMP 2"
+county_fips = "15003"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000368"
+name = "WAIAHOLE"
+county_fips = "15003"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000326"
+name = "DILLINGHAM RANCH"
+county_fips = "15003"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000315"
+name = "KAHUKU AIR BASE"
+county_fips = "15003"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000372"
+name = "WOODLANDS AT NUUANU"
+county_fips = "15003"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000374"
+name = "VILLA ROSE"
+county_fips = "15003"
+population = 30
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000371"
+name = "POAMOHO"
+county_fips = "15003"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000400"
+name = "LIHUE-KAPAA"
+county_fips = "15007"
+population = 34854
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000434"
+name = "KALAHEO-KOLOA"
+county_fips = "15007"
+population = 12660
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000428"
+name = "PRINCEVILLE"
+county_fips = "15007"
+population = 6911
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000406"
+name = "KEKAHA-WAIMEA"
+county_fips = "15007"
+population = 5998
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000404"
+name = "HANAPEPE-ELEELE"
+county_fips = "15007"
+population = 5592
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000407"
+name = "KILAUEA"
+county_fips = "15007"
+population = 3420
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000401"
+name = "ANAHOLA"
+county_fips = "15007"
+population = 2473
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000417"
+name = "GAY & ROBINSON"
+county_fips = "15007"
+population = 1271
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000430"
+name = "PACIFIC MISSILE RANGE FACILITY"
+county_fips = "15007"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000415"
+name = "HAENA-WAINIHA"
+county_fips = "15007"
+population = 833
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000403"
+name = "HANALEI"
+county_fips = "15007"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000432"
+name = "ANAHOLA FARM LOTS"
+county_fips = "15007"
+population = 385
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000423"
+name = "KEALIA"
+county_fips = "15007"
+population = 260
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000422"
+name = "KAHILI MOUNTAIN PARK"
+county_fips = "15007"
+population = 175
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000402"
+name = "ANINI"
+county_fips = "15007"
+population = 174
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000437"
+name = "MOLOAA IRRIGATION COOPERATIVE"
+county_fips = "15007"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000212"
+name = "WAILUKU"
+county_fips = "15009"
+population = 74511
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000213"
+name = "MAKAWAO"
+county_fips = "15009"
+population = 29868
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.88
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000214"
+name = "LAHAINA"
+county_fips = "15009"
+population = 20065
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.78
+lead_year = 2018
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000205"
+name = "KAANAPALI"
+county_fips = "15009"
+population = 8000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000215"
+name = "UPPER KULA"
+county_fips = "15009"
+population = 7686
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000204"
+name = "KAPALUA"
+county_fips = "15009"
+population = 4200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000234"
+name = "KAUNAKAKAI"
+county_fips = "15009"
+population = 3702
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.77
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000247"
+name = "LOWER KULA"
+county_fips = "15009"
+population = 3522
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000237"
+name = "LANAI CITY"
+county_fips = "15009"
+population = 3200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000230"
+name = "HOOLEHUA"
+county_fips = "15009"
+population = 2400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000217"
+name = "HANA"
+county_fips = "15009"
+population = 1284
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000222"
+name = "HALEAKALA NATIONAL PARK"
+county_fips = "15009"
+population = 1200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000233"
+name = "UALAPUE"
+county_fips = "15009"
+population = 1119
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000267"
+name = "HOKU'ULA WATER SYSTEM"
+county_fips = "15009"
+population = 1000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000231"
+name = "MAUNALOA-KALUAKOI"
+county_fips = "15009"
+population = 1000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000201"
+name = "HANA WATER SYSTEMS - SOUTH"
+county_fips = "15009"
+population = 816
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000251"
+name = "MAHANALUA NUI SUBDIVISON"
+county_fips = "15009"
+population = 606
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000248"
+name = "KAWELA PLANTATION"
+county_fips = "15009"
+population = 553
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000229"
+name = "KUALAPUU"
+county_fips = "15009"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000235"
+name = "KALAE"
+county_fips = "15009"
+population = 360
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000219"
+name = "KEANAE"
+county_fips = "15009"
+population = 270
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000243"
+name = "HANA WATER SYSTEMS - NORTH"
+county_fips = "15009"
+population = 160
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000249"
+name = "KAHAKULOA WATER CO."
+county_fips = "15009"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000239"
+name = "KALAUPAPA NHP"
+county_fips = "15009"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000220"
+name = "NAHIKU"
+county_fips = "15009"
+population = 107
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000254"
+name = "MAUNAOLU PLANTATION"
+county_fips = "15009"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000209"
+name = "OLOWALU"
+county_fips = "15009"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000203"
+name = "KAILUA"
+county_fips = "15009"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000255"
+name = "KULA NANI"
+county_fips = "15009"
+population = 80
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000245"
+name = "KIPU"
+county_fips = "15009"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.34
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000252"
+name = "WEST KUIAHA MEADOWS"
+county_fips = "15009"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000218"
+name = "HONOKOHAU"
+county_fips = "15009"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000266"
+name = "BALDWIN RANCH ESTATES"
+county_fips = "15009"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000256"
+name = "MAUI HIGHLANDS"
+county_fips = "15009"
+population = 26
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "HI0000263"
+name = "HAIKU TOWN WATER ASSOCIATION, INC."
+county_fips = "15009"
+population = 20
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+

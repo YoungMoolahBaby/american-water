@@ -3,18 +3,22 @@
 **American Water** is a zero-drift Rust drinking-water scorecard and national
 engineering pyramid spanning **all 53 U.S. jurisdictions**—**all 50 U.S. states,
 D.C., and Puerto Rico** (52 core jurisdictions) plus a non-double-counted
-**Tribal Nations (Indian Country) Federal Overlay**—covering **277 utilities
-(103.8 million residents)**, **107 CortenForge Goodhart-gated L4 models**
-(**992/992 checks**), and **live Rust→WebAssembly interactive sliders on every
-jurisdiction page**, measured against global best-in-class peers (Israel,
-Singapore, the Netherlands, and Denmark).
+**Tribal Nations (Indian Country) Federal Overlay**—covering **277 flagship
+utilities (103.8 million residents)**, **all 3,221 U.S. counties/municipios and
+48,374 active community water systems (EPA SDWIS 2026Q3 + UCMR 5 July 2026)**,
+**107 CortenForge Goodhart-gated L4 models** (**992/992 checks**), and **live
+Rust→WebAssembly interactive sliders on every jurisdiction and county**,
+measured against global best-in-class peers (Israel, Singapore, the
+Netherlands, and Denmark).
 
 The interactive static website is generated directly from validated TOML packs
 into [site/index.html](site/index.html) (American Water — Interactive 52-Tile
-U.S. Map, National L4 Blueprint Rollup, National L3.5 Regionalization Backbone,
-Tribal Nations spotlight, 6-Pillar Priority Triage, and 277-Utility Tap
-Explorer) and symmetrically at `site/<id>/index.html` for all 53 jurisdictions
-(including Minnesota's flagship apex at
+U.S. Map, National L4 Blueprint Rollup, National Comparison & Federal Funding
+Allocator, Search All 3,221 U.S. Counties (`site/counties_index.json`),
+National L3.5 Regionalization Backbone, Tribal Nations spotlight, 6-Pillar
+Priority Triage, and 277-Utility Tap Explorer) and symmetrically at
+`site/<id>/index.html` (+ lazy-loaded `site/<id>/counties.json` for all 52 core
+jurisdictions) for all 53 jurisdictions (including Minnesota's flagship apex at
 [site/minnesota/index.html](site/minnesota/index.html) and Indian Country at
 [site/tribal_nations/index.html](site/tribal_nations/index.html)) via
 `cargo run -- site` and deployed live at
@@ -62,10 +66,20 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
     and Southwest Tribal water-hauling/GFO/IX, plus 68 domain-dispatched
     archetype corridors).
   - `models/explorer_wasm`: compiles all **107 L4 models & 992 Goodhart Gate
-    checks** into one standalone zero-host-import WebAssembly binary
-    (`site/explorer.wasm`, ~562 KB / ~170 KB gzipped) powering the interactive
-    **Live Sandbox** tab on all 53 jurisdiction pages (`<1 ms` per slider
-    change, zero Rust↔JS drift).
+    checks** plus county-level parametric screening (`eval_county_screening`)
+    into one standalone zero-host-import WebAssembly binary
+    (`site/explorer.wasm`, ~569 KB / ~172 KB gzipped) powering the interactive
+    **Live Sandbox** tab on all 53 jurisdiction pages and **All Counties**
+    screening across all 3,221 counties (`<1 ms` per slider change, zero
+    Rust↔JS drift).
+- `data/counties.toml` + `states/<id>/data/counties.toml` + `src/counties.rs`:
+  all-county & all-active-CWS granularity layer covering **3,221 U.S. counties,
+  parishes, boroughs, independent cities, and PR municipios** and **48,374
+  active community water systems** compiled directly from EPA ECHO/SDWIS
+  (`2026Q3`: 3-year health violations + recent `>= 2016` LCR 90th-percentile
+  lead with clerical `> 500 ppb` unit corruptions filtered) and EPA UCMR 5
+  (`July 2026` PFAS), emitted to `site/counties_index.json` (~478 KB) and
+  lazy-loaded per-state `site/<id>/counties.json` files.
 - `data/governance.toml` maps agencies vs. global benchmarks, separates grants
   from repayable loans and watershed funds, and ties structural seams to real
   cities and policy levers.

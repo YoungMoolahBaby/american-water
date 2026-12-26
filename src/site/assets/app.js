@@ -70,6 +70,8 @@
       }
     } else if (view === "sandbox" && sub && typeof selectSandboxModel === "function") {
       selectSandboxModel(sub, false);
+    } else if (view === "counties" && typeof window.__awSelectCounty === "function") {
+      window.__awSelectCounty(sub);
     }
   }
 
@@ -1230,6 +1232,120 @@
     }
   }
 
+  // National All-3,221-County Search (site/index.html -> counties_index.json)
+  const ncsSection = document.getElementById("national-county-search");
+  if (ncsSection) {
+    let ncsData = null;
+    let ncsFilter = "all";
+    let ncsSort = "risk";
+    let ncsLimit = 25;
+    const ncsSearchEl = document.getElementById("ncs-search");
+    const ncsStatus = document.getElementById("ncs-status");
+    const ncsTbody = document.getElementById("ncs-tbody");
+    const ncsMore = document.getElementById("ncs-more");
+
+    function ncsRisk(c) {
+      return (c.pex * 50) + (c.vio * 18) + (c.l5 * 14) + (Math.min(c.pfas || 0, 100) * 0.8) + (Math.min(c.lead || 0, 50) * 1.0) + (c.sm * 0.4);
+    }
+
+    function renderNcs() {
+      if (!ncsData || !ncsTbody) return;
+      const q = (ncsSearchEl ? ncsSearchEl.value : "").trim().toLowerCase();
+      const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+      const matches = ncsData.counties.filter((c) => {
+        if (ncsFilter === "pfas" && c.pex <= 0) return false;
+        if (ncsFilter === "lead5" && c.l5 <= 0) return false;
+        if (ncsFilter === "vio" && c.vio <= 0) return false;
+        if (ncsFilter === "frag" && c.sm < 15) return false;
+        if (tokens.length > 0) {
+          const hay = (c.name + " " + c.sh + " " + c.st.replace(/_/g, " ") + " " + c.fips).toLowerCase();
+          for (let i = 0; i < tokens.length; i++) {
+            if (!hay.includes(tokens[i])) return false;
+          }
+        }
+        return true;
+      }).sort((a, b) => {
+        if (ncsSort === "pfas") return (b.pfas || -1) - (a.pfas || -1) || b.pop - a.pop;
+        if (ncsSort === "lead") return (b.lead || -1) - (a.lead || -1) || b.pop - a.pop;
+        if (ncsSort === "vio") return b.vio - a.vio || b.pop - a.pop;
+        if (ncsSort === "small") return b.sm - a.sm || b.pop - a.pop;
+        if (ncsSort === "pop") return b.pop - a.pop;
+        return ncsRisk(b) - ncsRisk(a) || b.pop - a.pop;
+      });
+
+      const shown = matches.slice(0, ncsLimit);
+      if (ncsStatus) {
+        ncsStatus.textContent = "Showing " + shown.length.toLocaleString() + " of " + matches.length.toLocaleString() + " matching counties (" + ncsData.total_counties.toLocaleString() + " total · " + ncsData.total_cws.toLocaleString() + " active CWS nationwide)";
+      }
+      ncsTbody.innerHTML = shown.map((c) => {
+        const href = c.st + "/index.html#counties/" + c.fips;
+        const vioCell = c.vio > 0 ? '<span class="pill pill-fail mono">' + c.vio + ' CWS</span>' : '<span class="muted mono">0</span>';
+        const leadCls = c.lead !== null && c.lead > 10 ? "txt-fail" : c.lead !== null && c.lead > 5 ? "txt-warn" : "";
+        const leadCell = c.lead !== null ? '<span class="' + leadCls + '"><strong>' + c.lead.toFixed(1) + ' ppb</strong></span>' : '<span class="muted">—</span>';
+        const pfasCell = c.pfas !== null ? '<span class="' + (c.pex > 0 ? "pill pill-fail mono" : "mono") + '">' + c.pfas.toFixed(1) + ' ppt ' + escHtml(c.pn || "") + '</span>' : '<span class="muted">—</span>';
+        return '<tr><td><a class="state-row-link" href="' + escHtml(href) + '"><span class="mono state-code-box">' + escHtml(c.sh) + '</span> <strong>' + escHtml(c.name) + '</strong></a><div class="cell-sub mono">FIPS ' + escHtml(c.fips) + ' · ' + c.sm + ' small CWS (&le;3,300 pop)</div></td>'
+          + '<td class="num mono">' + c.pop.toLocaleString() + '</td>'
+          + '<td class="num mono">' + c.cws + '</td>'
+          + '<td class="num">' + vioCell + '</td>'
+          + '<td class="num mono">' + leadCell + '</td>'
+          + '<td class="num">' + pfasCell + '</td>'
+          + '<td><a class="jump-chip" href="' + escHtml(href) + '">Inspect &rarr;</a></td></tr>';
+      }).join("");
+
+      if (ncsMore) {
+        if (matches.length > ncsLimit) {
+          ncsMore.hidden = false;
+          ncsMore.textContent = "Show " + Math.min(matches.length, ncsLimit + 50).toLocaleString() + " of " + matches.length.toLocaleString() + " matching counties";
+        } else {
+          ncsMore.hidden = true;
+        }
+      }
+    }
+
+    document.querySelectorAll("[data-ncs-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ncsFilter = btn.dataset.ncsFilter;
+        ncsLimit = 25;
+        document.querySelectorAll("[data-ncs-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderNcs();
+      });
+    });
+    document.querySelectorAll("[data-ncs-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ncsSort = btn.dataset.ncsSort;
+        ncsLimit = 25;
+        document.querySelectorAll("[data-ncs-sort]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderNcs();
+      });
+    });
+    if (ncsSearchEl) {
+      ncsSearchEl.addEventListener("input", () => {
+        ncsLimit = 25;
+        renderNcs();
+      });
+    }
+    if (ncsMore) {
+      ncsMore.addEventListener("click", () => {
+        ncsLimit += 50;
+        renderNcs();
+      });
+    }
+
+    (async function loadNationalCountyIndex() {
+      try {
+        const src = ncsSection.dataset.countiesIndex || "counties_index.json";
+        const resp = await fetch(src);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        ncsData = await resp.json();
+        renderNcs();
+      } catch (err) {
+        if (ncsStatus) {
+          ncsStatus.textContent = "All-county index unavailable (" + err.message + "). Open via GitHub Pages or a local HTTP server in site/ (browsers block fetch() on file://).";
+        }
+      }
+    })();
+  }
+
   // All-County & Active Utility Explorer (#view-counties)
   const ctySection = document.getElementById("view-counties");
   if (ctySection) {
@@ -1238,6 +1354,7 @@
     let ctyFilter = "all";
     let ctySort = "risk";
     let activeFips = "";
+    let pendingFips = ((location.hash || "").match(/^#counties\/(\d{5})/) || [])[1] || "";
     const ctySearchEl = document.getElementById("cty-search");
     const sConsol = document.getElementById("cty-s-consol");
     const sEbct = document.getElementById("cty-s-ebct");
@@ -1245,7 +1362,7 @@
     const sGrant = document.getElementById("cty-s-grant");
 
     function ctyRiskScore(c) {
-      return (c.pfas_ex * 50) + (c.vio_cws * 18) + (c.lead_gt5 * 14) + ((c.pfas || 0) * 1.2) + ((c.lead || 0) * 1.0) + (c.small_cws * 0.4);
+      return (c.pfas_ex * 50) + (c.vio_cws * 18) + (c.lead_gt5 * 14) + (Math.min(c.pfas || 0, 100) * 0.8) + (Math.min(c.lead || 0, 50) * 1.0) + (c.small_cws * 0.4);
     }
 
     function runCountyWasm() {
@@ -1297,13 +1414,20 @@
       }
     }
 
-    function selectCounty(fips) {
+    function selectCounty(fips, pushHash) {
       if (!ctyData) return;
       const c = ctyData.counties.find((x) => x.fips === fips);
       if (!c) return;
       activeFips = fips;
+      if (pushHash) {
+        history.replaceState(null, "", "#counties/" + fips);
+      }
       document.querySelectorAll("[data-cty-row]").forEach((tr) => {
-        tr.classList.toggle("active", tr.dataset.ctyRow === fips);
+        const on = tr.dataset.ctyRow === fips;
+        tr.classList.toggle("active", on);
+        if (on && pushHash === false) {
+          tr.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       });
       const nameEl = document.getElementById("cty-sel-name");
       const metaEl = document.getElementById("cty-sel-meta");
@@ -1375,15 +1499,28 @@
           return '<tr class="cty-row' + (c.fips === activeFips ? ' active' : '') + '" data-cty-row="' + c.fips + '"><td><strong>' + escHtml(c.name.replace(/ County$/, '')) + '</strong></td><td class="num mono small">' + (c.pop >= 1000 ? Math.round(c.pop / 1000) + 'k' : c.pop) + '</td><td class="num mono small">' + c.cws + '</td><td class="num mono small">' + vioStr + '</td><td class="num mono small">' + leadStr + '</td><td class="num mono small">' + pfasStr + '</td></tr>';
         }).join("");
         tbody.querySelectorAll("[data-cty-row]").forEach((tr) => {
-          tr.addEventListener("click", () => selectCounty(tr.dataset.ctyRow));
+          tr.addEventListener("click", () => selectCounty(tr.dataset.ctyRow, true));
         });
       }
-      if (list.length > 0 && !list.some((x) => x.fips === activeFips)) {
-        selectCounty(list[0].fips);
+      if (pendingFips && list.some((x) => x.fips === pendingFips)) {
+        const target = pendingFips;
+        pendingFips = "";
+        selectCounty(target, false);
+      } else if (list.length > 0 && !list.some((x) => x.fips === activeFips)) {
+        selectCounty(list[0].fips, false);
       } else if (activeFips) {
-        selectCounty(activeFips);
+        selectCounty(activeFips, false);
       }
     }
+
+    window.__awSelectCounty = function (fips) {
+      if (fips) pendingFips = fips;
+      if (ctyData && fips) {
+        selectCounty(fips, false);
+      } else {
+        loadCountiesOnce();
+      }
+    };
 
     async function loadCountiesOnce() {
       if (ctyLoaded) { runCountyWasm(); return; }

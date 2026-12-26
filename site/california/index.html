@@ -98,6 +98,7 @@
       <div class="container nav-inner" role="tablist">
         <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-nav="scorecard">Scorecard <span class="tab-count mono">12</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">5 cities</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="counties">All Counties <span class="tab-count mono">58 &middot; 2803 CWS</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">10</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">4 seams</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="blueprint">Blueprint <span class="tab-count mono">10-yr</span></button>
@@ -428,6 +429,151 @@
 <tr><td><strong>Hexavalent Chromium (Cr-6, CA State MCL)</strong></td><td><span class="mono">10 ppb</span> <span class="muted">(CA SWRCB MCL (eff. Oct 2024))</span> <a class="src-link" href="https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/Chromium6.html" target="_blank" rel="noopener noreferrer">waterboards.ca.gov &#8599;</a></td><td><span class="mono">0.02 ppb</span> <span class="muted">(CA OEHHA Public Health Goal (PHG))</span> <a class="src-link" href="https://oehha.ca.gov/water/public-health-goal/hexavalent-chromium-phg" target="_blank" rel="noopener noreferrer">oehha.ca.gov &#8599;</a></td><td><span class="pill pill-warn">500x looser legal</span></td><td class="small">California reinstated the nation&#39;s only binding Hexavalent Chromium MCL (10 ppb, effective Oct 1, 2024; EPA only regulates total chromium at 100 ppb), yet California OEHHA&#39;s cancer-based Public Health Goal is 500x stricter at 0.02 ppb.</td></tr>
 <tr><td><strong>1,2,3-Trichloropropane (1,2,3-TCP, CA State MCL)</strong></td><td><span class="mono">5 ppt</span> <span class="muted">(CA SWRCB MCL (eff. Dec 2017))</span> <a class="src-link" href="https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/123TCP.html" target="_blank" rel="noopener noreferrer">waterboards.ca.gov &#8599;</a></td><td><span class="mono">0.7 ppt</span> <span class="muted">(CA OEHHA Public Health Goal (PHG))</span> <a class="src-link" href="https://oehha.ca.gov/water/public-health-goal/public-health-goal-123-trichloropropane-drinking-water" target="_blank" rel="noopener noreferrer">oehha.ca.gov &#8599;</a></td><td><span class="pill pill-warn">7.1x looser legal</span></td><td class="small">California enforces a binding 5 ppt (0.005 ppb) MCL for this legacy Central Valley soil-fumigant carcinogen (EPA has no federal MCL), while OEHHA&#39;s Public Health Goal is 0.7 ppt.</td></tr>
 </tbody></table></div></details>
+</section>
+<section id="view-counties" class="view-panel" data-view="counties" data-counties-src="counties.json" data-wasm-src="../explorer.wasm" hidden>
+<div class="callout-bar">
+  <div>
+    <h2 class="callout-title">All 58 California Counties &amp; 2803 Active Community Water Systems</h2>
+    <p class="callout-sub">100% primary federal records (2026Q3 &middot; July 2026 &middot; U.S. Census 2024). Search any county, small town, or PWSID below—click any county to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
+  </div>
+  <span class="pill pill-pass mono" id="cty-status-pill">58 Counties &middot; 2803 CWS</span>
+</div>
+
+<div class="kpi-grid" style="margin-bottom:1rem">
+  <article class="kpi-card">
+    <div class="kpi-label">Counties covered</div>
+    <div class="kpi-big mono">58 / 58</div>
+    <div class="kpi-foot">Zero unmapped systems across 2803 active community water systems</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">Small-system fragmentation</div>
+    <div class="kpi-big mono">2161</div>
+    <div class="kpi-foot">Active CWS serving &le;3,300 residents (77% of all California public systems)</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">3-yr SDWIS health violations</div>
+    <div class="kpi-big mono txt-warn">647 CWS</div>
+    <div class="kpi-foot">Across 56 counties (EPA ECHO SDWA 3-yr health-based window)</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">LCR lead &amp; UCMR 5 PFAS</div>
+    <div class="kpi-big mono txt-fail">161 PFAS &middot; 227 Lead</div>
+    <div class="kpi-foot">161 CWS &gt; 2024 EPA PFAS MCLs · 227 CWS &gt; 5 ppb lead (2745 w/ PB90)</div>
+  </article>
+</div>
+
+<div class="toolbar">
+  <div class="filter-group" role="group" aria-label="Filter counties">
+    <button type="button" class="chip active" data-cty-filter="all">All 58</button>
+    <button type="button" class="chip" data-cty-filter="pfas">PFAS &gt; MCL</button>
+    <button type="button" class="chip" data-cty-filter="lead">Lead &gt; 5 ppb</button>
+    <button type="button" class="chip" data-cty-filter="vio">3-Yr Health Vio</button>
+    <button type="button" class="chip" data-cty-filter="frag">10+ Small CWS</button>
+  </div>
+  <div class="filter-group" role="group" aria-label="Sort counties">
+    <button type="button" class="chip active" data-cty-sort="risk">Sort: Risk</button>
+    <button type="button" class="chip" data-cty-sort="pfas">Peak PFAS</button>
+    <button type="button" class="chip" data-cty-sort="lead">Peak Lead</button>
+    <button type="button" class="chip" data-cty-sort="small">Small CWS</button>
+    <button type="button" class="chip" data-cty-sort="pop">Population</button>
+  </div>
+  <div class="toolbar-right">
+    <input type="search" id="cty-search" class="search-input" placeholder="Search county, town, utility, or PWSID..." aria-label="Search counties or utilities">
+  </div>
+</div>
+
+<div class="card" id="cty-fallback" hidden>
+  <h3 class="card-title">County Explorer requires HTTP/HTTPS</h3>
+  <p class="small muted" style="margin:0.35rem 0 0" id="cty-fallback-msg">Browsers block <code>fetch("counties.json")</code> on <code>file://</code>. Open via GitHub Pages or a local static HTTP server in <code>site/</code>.</p>
+</div>
+
+<div class="cty-layout" id="cty-workspace">
+  <div class="card cty-list-card">
+    <div class="small muted" style="margin-bottom:0.45rem">Click any county row to inspect all public water systems &amp; run live screening physics:</div>
+    <div class="table-wrap cty-table-scroll">
+      <table class="data-table cty-table">
+        <thead>
+          <tr>
+            <th>County</th>
+            <th class="num">Pop</th>
+            <th class="num">CWS</th>
+            <th class="num">Vio</th>
+            <th class="num">Peak Lead</th>
+            <th class="num">Peak PFAS</th>
+          </tr>
+        </thead>
+        <tbody id="cty-list-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cty-detail-col" id="cty-detail-col">
+    <div class="card" id="cty-dossier-head">
+      <h3 class="card-title" id="cty-sel-name">Select a county</h3>
+      <p class="card-desc" id="cty-sel-meta">Loading 58 counties and 2803 active water systems&hellip;</p>
+      <div class="sb-kpi-grid" id="cty-sel-kpis" style="margin-top:0.75rem"></div>
+    </div>
+
+    <div class="card" id="cty-wasm-card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" style="margin:0">Live County Screening Simulator (Rust WASM)</h3>
+          <p class="card-desc" style="margin:0.2rem 0 0">Parametric screening model anchored to this county&rsquo;s real EPA SDWIS fragmentation, LCR lead &amp; UCMR 5 PFAS (distinct from site-specific L4 corridor blueprints).</p>
+        </div>
+        <span class="pill pill-neutral mono" id="cty-wasm-verdict">&mdash;</span>
+      </div>
+      <div class="cty-sliders-grid" style="margin-top:0.75rem">
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-consol">Small-System Consolidation / Circuit-Rider</label><span class="sb-ctrl-val mono" id="cty-v-consol">85%</span></div>
+          <input type="range" id="cty-s-consol" min="0" max="100" step="5" value="85">
+        </div>
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-ebct">Pooled GAC+IX EBCT (PFAS)</label><span class="sb-ctrl-val mono" id="cty-v-ebct">15.0 min</span></div>
+          <input type="range" id="cty-s-ebct" min="0" max="22" step="0.5" value="15">
+        </div>
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-lslr">Block LSLR Horizon</label><span class="sb-ctrl-val mono" id="cty-v-lslr">10.0 yr</span></div>
+          <input type="range" id="cty-s-lslr" min="5" max="20" step="1" value="10">
+        </div>
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-grant">Federal / State SRF Grant Share</label><span class="sb-ctrl-val mono" id="cty-v-grant">55%</span></div>
+          <input type="range" id="cty-s-grant" min="0" max="95" step="5" value="55">
+        </div>
+      </div>
+      <div class="sb-kpi-grid" id="cty-wasm-kpis" style="margin-top:0.75rem"></div>
+      <div class="table-wrap" style="margin-top:0.75rem">
+        <table class="data-table">
+          <thead><tr><th>Type</th><th>Screening Check</th><th class="num">Actual</th><th class="num">Req.</th><th>Result</th></tr></thead>
+          <tbody id="cty-wasm-checks"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" style="margin:0" id="cty-utils-title">Active Public Water Systems in County</h3>
+          <p class="card-desc" style="margin:0.2rem 0 0">Primary federal EPA ECHO SDWA (2026Q3) &amp; UCMR 5 (July 2026) utility-level records — sorted by population.</p>
+        </div>
+      </div>
+      <div class="table-wrap cty-utils-scroll" style="margin-top:0.5rem">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Utility &amp; PWSID</th>
+              <th class="num">Pop</th>
+              <th>Source</th>
+              <th class="num">3-Yr Vio</th>
+              <th class="num">Lead 90th</th>
+              <th class="num">UCMR 5 PFAS</th>
+            </tr>
+          </thead>
+          <tbody id="cty-utils-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
 </section>
 <section id="view-fixes" class="view-panel" data-view="fixes" hidden>
 <div class="section-head"><h2 class="section-h2">California Regionalization vs. Standalone Plants (L3.5)</h2><p class="card-desc">Core regional supply &amp; treatment hubs and real consolidation corridors in California — bridging L3 tap checks to candidate Goodhart-gated L4 models in CortenForge.</p></div>

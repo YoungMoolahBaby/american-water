@@ -1,0 +1,6808 @@
+[meta]
+state_id = "massachusetts"
+state_name = "Massachusetts"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2024
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "25001"
+name = "Barnstable County"
+population = 232759
+cws_count = 30
+small_cws_count = 10
+cws_pop_served = 606315
+gw_cws_count = 29
+sw_cws_count = 1
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 9.3
+lead_over_5ppb_cws = 1
+max_pfas_ppt = 7.6
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 3
+pfas_tested_cws = 20
+
+[[county]]
+fips = "25003"
+name = "Berkshire County"
+population = 128863
+cws_count = 41
+small_cws_count = 33
+cws_pop_served = 114258
+gw_cws_count = 31
+sw_cws_count = 10
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 7.5
+lead_over_5ppb_cws = 4
+max_pfas_ppt = 5.9
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 8
+
+[[county]]
+fips = "25005"
+name = "Bristol County"
+population = 585053
+cws_count = 29
+small_cws_count = 11
+cws_pop_served = 629223
+gw_cws_count = 16
+sw_cws_count = 13
+health_vio_cws = 5
+serious_vio_cws = 0
+health_vio_total = 17
+max_lead_ppb = 12
+lead_over_5ppb_cws = 5
+max_pfas_ppt = 92
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 10
+pfas_tested_cws = 18
+
+[[county]]
+fips = "25007"
+name = "Dukes County"
+population = 20879
+cws_count = 7
+small_cws_count = 4
+cws_pop_served = 39491
+gw_cws_count = 7
+sw_cws_count = 0
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 7.2
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 3
+
+[[county]]
+fips = "25009"
+name = "Essex County"
+population = 816197
+cws_count = 39
+small_cws_count = 5
+cws_pop_served = 894820
+gw_cws_count = 13
+sw_cws_count = 26
+health_vio_cws = 6
+serious_vio_cws = 0
+health_vio_total = 11
+max_lead_ppb = 10
+lead_over_5ppb_cws = 2
+max_pfas_ppt = 12
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 15
+pfas_tested_cws = 32
+
+[[county]]
+fips = "25011"
+name = "Franklin County"
+population = 70860
+cws_count = 26
+small_cws_count = 22
+cws_pop_served = 50236
+gw_cws_count = 19
+sw_cws_count = 7
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 4
+max_lead_ppb = 32.9
+lead_over_5ppb_cws = 4
+max_pfas_ppt = 4.8
+max_pfas_name = "PFNA"
+pfas_exceed_cws = 0
+pfas_tested_cws = 5
+
+[[county]]
+fips = "25013"
+name = "Hampden County"
+population = 462128
+cws_count = 29
+small_cws_count = 17
+cws_pop_served = 428359
+gw_cws_count = 16
+sw_cws_count = 13
+health_vio_cws = 5
+serious_vio_cws = 0
+health_vio_total = 30
+max_lead_ppb = 9
+lead_over_5ppb_cws = 4
+pfas_exceed_cws = 0
+pfas_tested_cws = 12
+
+[[county]]
+fips = "25015"
+name = "Hampshire County"
+population = 165686
+cws_count = 28
+small_cws_count = 20
+cws_pop_served = 138649
+gw_cws_count = 23
+sw_cws_count = 5
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 8
+lead_over_5ppb_cws = 1
+max_pfas_ppt = 7.1
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 10
+
+[[county]]
+fips = "25017"
+name = "Middlesex County"
+population = 1644932
+cws_count = 98
+small_cws_count = 45
+cws_pop_served = 1611540
+gw_cws_count = 59
+sw_cws_count = 39
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 4
+max_lead_ppb = 45
+lead_over_5ppb_cws = 13
+max_pfas_ppt = 37.3
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 24
+pfas_tested_cws = 54
+
+[[county]]
+fips = "25019"
+name = "Nantucket County"
+population = 14534
+cws_count = 2
+small_cws_count = 1
+cws_pop_served = 30703
+gw_cws_count = 2
+sw_cws_count = 0
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 2
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "25021"
+name = "Norfolk County"
+population = 732379
+cws_count = 39
+small_cws_count = 11
+cws_pop_served = 1626275
+gw_cws_count = 21
+sw_cws_count = 18
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 10
+max_lead_ppb = 21
+lead_over_5ppb_cws = 5
+max_pfas_ppt = 29
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 20
+pfas_tested_cws = 27
+
+[[county]]
+fips = "25023"
+name = "Plymouth County"
+population = 537807
+cws_count = 45
+small_cws_count = 21
+cws_pop_served = 548666
+gw_cws_count = 35
+sw_cws_count = 10
+health_vio_cws = 6
+serious_vio_cws = 0
+health_vio_total = 12
+max_lead_ppb = 158.5
+lead_over_5ppb_cws = 5
+max_pfas_ppt = 35
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 14
+pfas_tested_cws = 24
+
+[[county]]
+fips = "25025"
+name = "Suffolk County"
+population = 781678
+cws_count = 5
+small_cws_count = 0
+cws_pop_served = 3377936
+gw_cws_count = 0
+sw_cws_count = 5
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 8.3
+lead_over_5ppb_cws = 4
+pfas_exceed_cws = 0
+pfas_tested_cws = 4
+
+[[county]]
+fips = "25027"
+name = "Worcester County"
+population = 872813
+cws_count = 110
+small_cws_count = 68
+cws_pop_served = 733447
+gw_cws_count = 76
+sw_cws_count = 34
+health_vio_cws = 8
+serious_vio_cws = 0
+health_vio_total = 10
+max_lead_ppb = 16.9
+lead_over_5ppb_cws = 7
+max_pfas_ppt = 15.8
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 18
+pfas_tested_cws = 43
+
+[[utility]]
+pwsid = "MA4096000"
+name = "FALMOUTH WATER DEPT"
+county_fips = "25001"
+population = 97551
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4075000"
+name = "DENNIS WATER DISTRICT"
+county_fips = "25001"
+population = 65000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4261024"
+name = "UPPER CAPE REGIONAL WATER COOPERATIVE"
+county_fips = "25001"
+population = 56250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4020002"
+name = "CENTERVILLE OSTERVILLE MARSTONS MILLS WD"
+county_fips = "25001"
+population = 50000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.82
+lead_year = 2026
+pfas_peak_ppt = 4.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4126000"
+name = "HARWICH WATER DEPARTMENT"
+county_fips = "25001"
+population = 39144
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4351000"
+name = "YARMOUTH WATER DEPARTMENT"
+county_fips = "25001"
+population = 38900
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_peak_ppt = 3.1
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4172039"
+name = "MASHPEE WATER DISTRICT"
+county_fips = "25001"
+population = 36922
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4041000"
+name = "BREWSTER WATER DEPARTMENT"
+county_fips = "25001"
+population = 35000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4020004"
+name = "HYANNIS WATER SYSTEM, TOWN OF BARNSTABLE"
+county_fips = "25001"
+population = 35000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4055000"
+name = "CHATHAM WATER DEPARTMENT"
+county_fips = "25001"
+population = 30000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.05
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4261000"
+name = "SANDWICH WATER DISTRICT"
+county_fips = "25001"
+population = 23000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4036000"
+name = "BOURNE WATER DISTRICT"
+county_fips = "25001"
+population = 22500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.4
+lead_year = 2025
+pfas_peak_ppt = 7.6
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4242000"
+name = "PROVINCETOWN WATER DEPARTMENT"
+county_fips = "25001"
+population = 22250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4224000"
+name = "ORLEANS WATER DEPARTMENT"
+county_fips = "25001"
+population = 17460
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4036001"
+name = "BUZZARDS BAY WATER DISTRICT"
+county_fips = "25001"
+population = 7700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4086095"
+name = "TOWN OF EASTHAM"
+county_fips = "25001"
+population = 6199
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4096001"
+name = "OTIS AIR NATIONAL GUARD BASE"
+county_fips = "25001"
+population = 6000
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4020000"
+name = "BARNSTABLE FIRE DISTRICT"
+county_fips = "25001"
+population = 5400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.35
+lead_year = 2026
+pfas_peak_ppt = 7.1
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4020003"
+name = "COTUIT FIRE DISTRICT  WATER DEPARTMENT"
+county_fips = "25001"
+population = 4938
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4036002"
+name = "NORTH SAGAMORE WATER DISTRICT"
+county_fips = "25001"
+population = 4668
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4318094"
+name = "WELLFLEET MUNICIPAL WATER SYSTEM"
+county_fips = "25001"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4036015"
+name = "BARNSTABLE COUNTY JAIL"
+county_fips = "25001"
+population = 600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4172033"
+name = "SEA OAKS CONDOMINIUMS"
+county_fips = "25001"
+population = 222
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.35
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4318091"
+name = "PLEASANT WATER"
+county_fips = "25001"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.85
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4318040"
+name = "HARBORSIDE VILLAGE"
+county_fips = "25001"
+population = 165
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4036011"
+name = "SCHOONER PASS TRUSTEES CONDOMINIUMS"
+county_fips = "25001"
+population = 136
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4318056"
+name = "MASSASOIT HILLS TRAILER PARK"
+county_fips = "25001"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4172035"
+name = "BEECHWOOD POINT CONDOS"
+county_fips = "25001"
+population = 112
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4300040"
+name = "STONES THROW CONDOS"
+county_fips = "25001"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4318107"
+name = "WELLFLEET APARTMENTS"
+county_fips = "25001"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1236000"
+name = "PITTSFIELD DPU WATER DEPT"
+county_fips = "25003"
+population = 43927
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1209000"
+name = "NORTH ADAMS WATER DEPT"
+county_fips = "25003"
+population = 13000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 5.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA1152000"
+name = "LENOX DPW WATER DIVISION"
+county_fips = "25003"
+population = 9800
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1004000"
+name = "ADAMS FIRE DISTRICT"
+county_fips = "25003"
+population = 7945
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1341000"
+name = "WILLIAMSTOWN WATER DEPT"
+county_fips = "25003"
+population = 7326
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1070000"
+name = "DALTON FIRE DISTRICT"
+county_fips = "25003"
+population = 6330
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1150000"
+name = "LEE WATER DEPT"
+county_fips = "25003"
+population = 5686
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.88
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1113000"
+name = "GREAT BARRINGTON FIRE DIST"
+county_fips = "25003"
+population = 4380
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1283003"
+name = "STOCKBRIDGE WATER DEPT"
+county_fips = "25003"
+population = 2800
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1148000"
+name = "LANESBOROUGH FIRE AND WATER DISTRICT"
+county_fips = "25003"
+population = 2342
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1058000"
+name = "CHESHIRE WATER DEPT"
+county_fips = "25003"
+population = 1407
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1113003"
+name = "HOUSATONIC WATER WORKS"
+county_fips = "25003"
+population = 1391
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.66
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1090000"
+name = "EGREMONT WATER DEPT"
+county_fips = "25003"
+population = 1000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1121004"
+name = "JIMINY PEAK RESORT"
+county_fips = "25003"
+population = 1000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1132000"
+name = "HINSDALE WATER DEPT"
+county_fips = "25003"
+population = 1000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1267000"
+name = "AQUARION WATER COMPANY"
+county_fips = "25003"
+population = 987
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1326000"
+name = "WEST STOCKBRIDGE WATER DEPT"
+county_fips = "25003"
+population = 535
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1113017"
+name = "BARD COLLEGE AT SIMONS ROCK"
+county_fips = "25003"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.55
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1267001"
+name = "BERKSHIRE SCHOOL"
+county_fips = "25003"
+population = 425
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.33
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1058001"
+name = "HUTCHINSON WATER LLC"
+county_fips = "25003"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1283015"
+name = "WHITE PINES CONDOMINIUMS"
+county_fips = "25003"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1341003"
+name = "SWEET WOOD RETIREMENT COMMUNITY"
+county_fips = "25003"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.62
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1058002"
+name = "BERKSHIRE ESTATES"
+county_fips = "25003"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.45
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1063003"
+name = "BRIGGSVILLE WATER DISTRICT"
+county_fips = "25003"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.92
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1121011"
+name = "BEAVER POND MEADOWS"
+county_fips = "25003"
+population = 160
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1132002"
+name = "SOUTH ASHMERE WATER ASSOCIATION INC"
+county_fips = "25003"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.55
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1203000"
+name = "MILL RIVER WATER TAKERS ASSOCIATION"
+county_fips = "25003"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1193000"
+name = "MONTEREY WATER COMPANY"
+county_fips = "25003"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.95
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1260001"
+name = "BERKSHIRE REHAB SKILLED CARE CTR"
+county_fips = "25003"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.65
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1193003"
+name = "GOULD FARM"
+county_fips = "25003"
+population = 93
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1203002"
+name = "SOUTHFIELD WATER COMPANY"
+county_fips = "25003"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1132009"
+name = "BISSELVILLE ESTATE"
+county_fips = "25003"
+population = 74
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.36
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1132008"
+name = "ASHMERE WATER SERVICE"
+county_fips = "25003"
+population = 66
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1283017"
+name = "HERON POND AT STOCKBRIDGE"
+county_fips = "25003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1341004"
+name = "WAUBEEKA SPRINGS"
+county_fips = "25003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1150003"
+name = "HIGH LAWN FARM"
+county_fips = "25003"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.55
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1249008"
+name = "VIEW DRIVE WATER ASSOCIATION"
+county_fips = "25003"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1341030"
+name = "SWEET FARM HOMEOWNERS ASSOCIATION"
+county_fips = "25003"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.33
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1148008"
+name = "GREYLOCK ESTATES HOMEOWNERS ASSOCIATION"
+county_fips = "25003"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1225038"
+name = "BARTOWS MOBILE HOME PARK"
+county_fips = "25003"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1283019"
+name = "ORONOQUE CONDOMINIUM TRUST"
+county_fips = "25003"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4076004"
+name = "INIMA USA / AQUARIA LLC"
+county_fips = "25005"
+population = 105643
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4201000"
+name = "CITY OF NEW BEDFORD DPI"
+county_fips = "25005"
+population = 101079
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4095000"
+name = "FALL RIVER WATER DEPARTMENT"
+county_fips = "25005"
+population = 94000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4293000"
+name = "TAUNTON WATER DIVISION"
+county_fips = "25005"
+population = 62165
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4016000"
+name = "ATTLEBORO WATER DEPT"
+county_fips = "25005"
+population = 46461
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.33
+lead_year = 2026
+pfas_peak_ppt = 12
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4211000"
+name = "NORTH ATTLEBORO WATER DEPT"
+county_fips = "25005"
+population = 31410
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.1
+lead_year = 2025
+pfas_peak_ppt = 9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4088000"
+name = "EASTON WATER DIV"
+county_fips = "25005"
+population = 25058
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2026
+pfas_peak_ppt = 16.3
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4072000"
+name = "DARTMOUTH WATER DIVISION"
+county_fips = "25005"
+population = 24696
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2025
+pfas_peak_ppt = 50.6
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4167000"
+name = "MANSFIELD WATER DIVISION"
+county_fips = "25005"
+population = 21797
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2026
+pfas_peak_ppt = 6.2
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4218000"
+name = "NORTON WATER DEPARTMENT"
+county_fips = "25005"
+population = 19161
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_peak_ppt = 8.8
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4273000"
+name = "SOMERSET WATER DEPARTMENT"
+county_fips = "25005"
+population = 18303
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4292000"
+name = "SWANSEA WATER DISTRICT"
+county_fips = "25005"
+population = 17375
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_peak_ppt = 7.7
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4094000"
+name = "FAIRHAVEN WATER DEPT"
+county_fips = "25005"
+population = 15155
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4265000"
+name = "SEEKONK WATER DISTRICT"
+county_fips = "25005"
+population = 13801
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.32
+lead_year = 2026
+pfas_peak_ppt = 5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4245000"
+name = "RAYNHAM CENTER WATER DISTRICT"
+county_fips = "25005"
+population = 10964
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2023
+pfas_peak_ppt = 92
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4003000"
+name = "ACUSHNET WATER DEPARTMENT"
+county_fips = "25005"
+population = 8430
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4076000"
+name = "DIGHTON WATER DISTRICT"
+county_fips = "25005"
+population = 5280
+source_type = "SW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_peak_ppt = 5.5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4245002"
+name = "NORTH RAYNHAM WATER DISTRICT"
+county_fips = "25005"
+population = 3902
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4102035"
+name = "FREETOWN WATER COMMISSION"
+county_fips = "25005"
+population = 1600
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4076002"
+name = "NORTH DIGHTON FIRE DISTRICT"
+county_fips = "25005"
+population = 1300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4211001"
+name = "KINGS GRANT WATER CO INC"
+county_fips = "25005"
+population = 434
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4334090"
+name = "TOWN OF WESTPORT"
+county_fips = "25005"
+population = 328
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4247061"
+name = "THE RESERVE AT SPRING HILL"
+county_fips = "25005"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.75
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4334092"
+name = "NOQUOCHOKE VILLAGE LLC"
+county_fips = "25005"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4334088"
+name = "WESTPORT SENIOR VILLAGE"
+county_fips = "25005"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4003004"
+name = "ACUSHNET MANUFACTURED HOMES"
+county_fips = "25005"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4003002"
+name = "BROOKSIDE MOBILE HOME PARK"
+county_fips = "25005"
+population = 67
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4247055"
+name = "HORTON ESTATES CONDOMINIUM TRUST, INC."
+county_fips = "25005"
+population = 64
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4334078"
+name = "MAYNARD STATE LLC"
+county_fips = "25005"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4221000"
+name = "OAK BLUFFS WATER DISTRICT"
+county_fips = "25007"
+population = 24000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4089000"
+name = "EDGARTOWN WATER DEPARTMENT"
+county_fips = "25007"
+population = 8027
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4296000"
+name = "TISBURY WATER WORKS"
+county_fips = "25007"
+population = 6082
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4062000"
+name = "MENEMSHA WATER COMPANY"
+county_fips = "25007"
+population = 841
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.33
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4109000"
+name = "GOSNOLD WATER DEPT"
+county_fips = "25007"
+population = 425
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4296018"
+name = "KUEHNS WAY LLC"
+county_fips = "25007"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4296017"
+name = "SCOTTS GROVE LLC"
+county_fips = "25007"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3163000"
+name = "LYNN WATER AND SEWER COMM"
+county_fips = "25009"
+population = 101253
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2023
+pfas_peak_ppt = 4.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3030001"
+name = "SALEM AND BEVERLY WATER SUPPLY BOARD"
+county_fips = "25009"
+population = 90330
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3149000"
+name = "LAWRENCE WATER WORKS"
+county_fips = "25009"
+population = 89143
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3128000"
+name = "HAVERHILL WATER DEPT"
+county_fips = "25009"
+population = 61277
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3229000"
+name = "PEABODY WATER DEPT."
+county_fips = "25009"
+population = 54481
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.18
+lead_year = 2025
+pfas_peak_ppt = 7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3181000"
+name = "METHUEN WATER DEPT"
+county_fips = "25009"
+population = 53059
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_peak_ppt = 4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3030000"
+name = "BEVERLY WATER DEPT"
+county_fips = "25009"
+population = 47461
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3258000"
+name = "SALEM WATER DEPARTMENT"
+county_fips = "25009"
+population = 44480
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3107000"
+name = "GLOUCESTER PUBLIC UTILITY DIVISION"
+county_fips = "25009"
+population = 37440
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3009000"
+name = "ANDOVER WATER DEPT"
+county_fips = "25009"
+population = 36569
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3210000"
+name = "NORTH ANDOVER WATER DEPT"
+county_fips = "25009"
+population = 30915
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3071000"
+name = "DANVERS WATER DEPT."
+county_fips = "25009"
+population = 28087
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_peak_ppt = 5.2
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3262000"
+name = "SAUGUS WATER DEPT. (MWRA)"
+county_fips = "25009"
+population = 27844
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.43
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3168000"
+name = "MARBLEHEAD WATER DEPT. (MWRA)"
+county_fips = "25009"
+population = 20441
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.11
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3206000"
+name = "NEWBURYPORT WATER DEPARTMENT"
+county_fips = "25009"
+population = 20335
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 4.6
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3007000"
+name = "AMESBURY DPW  WATER DIV."
+county_fips = "25009"
+population = 17366
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3291000"
+name = "SWAMPSCOTT WATER DEPT. (MWRA)"
+county_fips = "25009"
+population = 15300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.34
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3144000"
+name = "IPSWICH DPU  WATER DEPT"
+county_fips = "25009"
+population = 13138
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2025
+pfas_peak_ppt = 7.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3252000"
+name = "ROCKPORT WATER DEPT"
+county_fips = "25009"
+population = 10000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3259000"
+name = "SALISBURY WATER DIVISION"
+county_fips = "25009"
+population = 9334
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_peak_ppt = 6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3105000"
+name = "GEORGETOWN WATER DEPARTMENT"
+county_fips = "25009"
+population = 8766
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3164000"
+name = "LYNNFIELD CENTER WATER DISTRICT"
+county_fips = "25009"
+population = 8525
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2026
+pfas_peak_ppt = 6.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3119000"
+name = "HAMILTON WATER DEPT"
+county_fips = "25009"
+population = 7674
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2025
+pfas_peak_ppt = 11.2
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3184000"
+name = "MIDDLETON WATER DEPT."
+county_fips = "25009"
+population = 7291
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 4.5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3180000"
+name = "MERRIMAC WATER DEPARTMENT"
+county_fips = "25009"
+population = 6988
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_peak_ppt = 6.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3116000"
+name = "GROVELAND WATER DEPARTMENT"
+county_fips = "25009"
+population = 6508
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_peak_ppt = 6.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3254000"
+name = "ROWLEY WATER DEPARTMENT"
+county_fips = "25009"
+population = 6161
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 7.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3298000"
+name = "TOPSFIELD WATER DEPARTMENT"
+county_fips = "25009"
+population = 5435
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3166000"
+name = "MANCHESTER BY THE SEA DPW"
+county_fips = "25009"
+population = 5201
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_peak_ppt = 12
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3164001"
+name = "LYNNFIELD WATER DIST. (MWRA)"
+county_fips = "25009"
+population = 4820
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.02
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3324000"
+name = "WEST NEWBURY WATER DEPARTMENT"
+county_fips = "25009"
+population = 4704
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3320000"
+name = "WENHAM WATER DEPT."
+county_fips = "25009"
+population = 3942
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2024
+pfas_peak_ppt = 7.2
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3092000"
+name = "ESSEX WATER DEPT."
+county_fips = "25009"
+population = 3675
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3196000"
+name = "NAHANT WATER DEPT. (MWRA)"
+county_fips = "25009"
+population = 3334
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.45
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3205001"
+name = "BYFIELD WATER DISTRICT"
+county_fips = "25009"
+population = 2228
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3258001"
+name = "PEQUOT HIGHLANDS"
+county_fips = "25009"
+population = 900
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3038020"
+name = "ANDREWS FARM WATER CO.,INC."
+county_fips = "25009"
+population = 150
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 1.55
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3038001"
+name = "FOUR MILE VILLAGE"
+county_fips = "25009"
+population = 133
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3038028"
+name = "WILLOWS AT BOXFORD"
+county_fips = "25009"
+population = 132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1114000"
+name = "GREENFIELD WATER DEPARTMENT"
+county_fips = "25011"
+population = 17768
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.32
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1192000"
+name = "TURNERS FALLS WATER DEPT"
+county_fips = "25011"
+population = 8080
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1223000"
+name = "ORANGE WATER DEPT"
+county_fips = "25011"
+population = 6526
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2023
+pfas_peak_ppt = 4.8
+pfas_peak_name = "PFNA"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1074001"
+name = "SOUTH DEERFIELD WATER SUPPLY DISTRICT"
+county_fips = "25011"
+population = 3800
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1289000"
+name = "SUNDERLAND WATER DISTRICT"
+county_fips = "25011"
+population = 3190
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1268000"
+name = "SHELBURNE FALLS FIRE DISTRICT"
+county_fips = "25011"
+population = 1806
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1029000"
+name = "BERNARDSTON FIRE  WATER DIST"
+county_fips = "25011"
+population = 1471
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1074000"
+name = "DEERFIELD FIRE DISTRICT"
+county_fips = "25011"
+population = 1300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1337010"
+name = "WHATELY WATER DEPARTMENT"
+county_fips = "25011"
+population = 900
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1217000"
+name = "NORTHFIELD WATER DISTRICT"
+county_fips = "25011"
+population = 800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1106002"
+name = "NORTHFIELD MT HERMON SCHOOL"
+county_fips = "25011"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1217001"
+name = "EAST NORTHFIELD WATER CO"
+county_fips = "25011"
+population = 659
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1091000"
+name = "ERVING WATER DEPT"
+county_fips = "25011"
+population = 561
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1289001"
+name = "CLIFFSIDE APARTMENTS"
+county_fips = "25011"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1192003"
+name = "MONTAGUE CENTER WATER DISTRICT"
+county_fips = "25011"
+population = 450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1013000"
+name = "ASHFIELD WATER DISTRICT"
+county_fips = "25011"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1074005"
+name = "EAGLEBROOK SCHOOL"
+county_fips = "25011"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1106000"
+name = "RIVERSIDE WATER DISTRICT"
+county_fips = "25011"
+population = 341
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.15
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1066001"
+name = "GRISWOLDVILLE WATER DISTRICT"
+county_fips = "25011"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1074007"
+name = "PAN AM SOUTHERN RAILROAD"
+county_fips = "25011"
+population = 120
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 32.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1066000"
+name = "COLRAIN FIRE DISTRICT #1"
+county_fips = "25011"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1289002"
+name = "POND RIDGE CONDO ASSN"
+county_fips = "25011"
+population = 88
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1190000"
+name = "MONROE WATER DISTRICT"
+county_fips = "25011"
+population = 55
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 6.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1053030"
+name = "WOODLAND MHP LLC"
+county_fips = "25011"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.32
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1268011"
+name = "DRAGON HILL CONDOMINIUMS"
+county_fips = "25011"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1053033"
+name = "122 MAIN STREET"
+county_fips = "25011"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1281000"
+name = "SPRINGFIELD WATER AND SEWER COMMISSION"
+county_fips = "25013"
+population = 169170
+source_type = "SW"
+health_vio_3yr = 11
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1061000"
+name = "CHICOPEE WATER DEPT (MWRA)"
+county_fips = "25013"
+population = 55560
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1329000"
+name = "WESTFIELD DPWWATER DIVISION"
+county_fips = "25013"
+population = 41094
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1137000"
+name = "HOLYOKE WATER WORKS"
+county_fips = "25013"
+population = 37838
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1325000"
+name = "WEST SPRINGFIELD DPW WATER DIVISION"
+county_fips = "25013"
+population = 28835
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1005000"
+name = "AGAWAM WATER DEPARTMENT"
+county_fips = "25013"
+population = 28692
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1085000"
+name = "EAST LONGMEADOW DPW WATER DEPT"
+county_fips = "25013"
+population = 16358
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1159000"
+name = "LONGMEADOW WATER DEPT"
+county_fips = "25013"
+population = 15853
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1339000"
+name = "WILBRAHAM WATER DEPT (MWRA)"
+county_fips = "25013"
+population = 8533
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.63
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1279000"
+name = "SOUTHWICK WATER DEPT"
+county_fips = "25013"
+population = 7669
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1227000"
+name = "PALMER WATER DISTRICT NO.1"
+county_fips = "25013"
+population = 4789
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 4.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1191000"
+name = "MONSON WATER AND SEWER DEPT"
+county_fips = "25013"
+population = 4222
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1227003"
+name = "THREE RIVERS FIRE DISTRICT"
+county_fips = "25013"
+population = 3258
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1227001"
+name = "THORNDIKE FIRE AND WATER DISTRICT"
+county_fips = "25013"
+population = 1435
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1227002"
+name = "BONDSVILLE FIRE AND WATER DISTRICT"
+county_fips = "25013"
+population = 1429
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1256000"
+name = "RUSSELL WATER DEPT"
+county_fips = "25013"
+population = 1228
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1059000"
+name = "CHESTER WATER DEPT"
+county_fips = "25013"
+population = 750
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 4.7
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1329009"
+name = "LIBERTY MANOR INC"
+county_fips = "25013"
+population = 500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.91
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1033000"
+name = "BLANDFORD WATER DEPT"
+county_fips = "25013"
+population = 442
+source_type = "SW"
+health_vio_3yr = 12
+serious_violator = false
+lead_90th_ppb = 7.54
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1043001"
+name = "MEADOWBROOK ACRES MOBILE HOME PARK"
+county_fips = "25013"
+population = 137
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1120023"
+name = "SCANTIC VALLEY WATER DISTRICT"
+county_fips = "25013"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1120001"
+name = "VANTAGE AT HAMPDEN"
+county_fips = "25013"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.89
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1306001"
+name = "BROOKSIDE VILLAGE"
+county_fips = "25013"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1112000"
+name = "GRANVILLE CENTRE WATER CO"
+county_fips = "25013"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1043002"
+name = "BRIMFIELD HOUSING AUTHORITY"
+county_fips = "25013"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1120002"
+name = "HAMPDEN HOUSING AUTHORITY"
+county_fips = "25013"
+population = 59
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.05
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1227015"
+name = "BRETON ESTATES"
+county_fips = "25013"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1120015"
+name = "WHITE BIRCH GARDEN APARTMENTS"
+county_fips = "25013"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1306006"
+name = "SILVER MEADOW"
+county_fips = "25013"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1008000"
+name = "AMHERST DPW  WATER DIVISION"
+county_fips = "25015"
+population = 39263
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1214000"
+name = "NORTHAMPTON WATER DIVISION"
+county_fips = "25015"
+population = 29571
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1087000"
+name = "EASTHAMPTON WATER DEPT"
+county_fips = "25015"
+population = 16211
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1275000"
+name = "SOUTH HADLEY FD #1 (MWRA)"
+county_fips = "25015"
+population = 14800
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1309000"
+name = "WARE WATER DEPT"
+county_fips = "25015"
+population = 10066
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.7
+lead_year = 2023
+pfas_peak_ppt = 7.1
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA1275001"
+name = "SOUTH HADLEY FIRE DISTRICT #2 WATER DEPT"
+county_fips = "25015"
+population = 6200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1276000"
+name = "SOUTHAMPTON WATER DEPT"
+county_fips = "25015"
+population = 4853
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1117002"
+name = "HADLEY DPW WATER DIVISION"
+county_fips = "25015"
+population = 4819
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1024000"
+name = "BELCHERTOWN WATER DISTRICT"
+county_fips = "25015"
+population = 3253
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1127000"
+name = "HATFIELD WATER DEPT"
+county_fips = "25015"
+population = 3164
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1143000"
+name = "HUNTINGTON WATER DEPT"
+county_fips = "25015"
+population = 2180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1340000"
+name = "WILLIAMSBURG WATER DEPT"
+county_fips = "25015"
+population = 1575
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1024002"
+name = "PINE VALLEY PLANTATION"
+county_fips = "25015"
+population = 600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1349000"
+name = "WORTHINGTON FIRE DISTRICT"
+county_fips = "25015"
+population = 565
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1069001"
+name = "CUMMINGTON WATER DEPT"
+county_fips = "25015"
+population = 320
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.65
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1111001"
+name = "THE MACDUFFIE SCHOOL"
+county_fips = "25015"
+population = 305
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1111003"
+name = "GRANBY HEIGHTS CONDOMINIUMS"
+county_fips = "25015"
+population = 152
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1214001"
+name = "LINDA MANOR NURSING HOME"
+county_fips = "25015"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.55
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1069002"
+name = "WEST CUMMINGTON WATER DEPT"
+county_fips = "25015"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.05
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1024001"
+name = "SPORTS HAVEN MOBILE HOME PARK"
+county_fips = "25015"
+population = 107
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1111000"
+name = "BACHELOR KNOLLS"
+county_fips = "25015"
+population = 101
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1111025"
+name = "CRESCENT VALLEY CONDOS"
+county_fips = "25015"
+population = 78
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1309001"
+name = "QUABBIN SUNRISE COOPERATIVE INC"
+county_fips = "25015"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1111002"
+name = "GRANBY HOUSING AUTHORITY"
+county_fips = "25015"
+population = 61
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1111039"
+name = "HILLSIDE HEIGHTS OF GRANBY"
+county_fips = "25015"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1024015"
+name = "WASHINGTON ACRES"
+county_fips = "25015"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1108009"
+name = "WILDWOOD CONDOMINIUM"
+county_fips = "25015"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.43
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1024009"
+name = "CEDARWOOD APARTMENTS"
+county_fips = "25015"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.25
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3160000"
+name = "LOWELL REGIONAL WATER UTILITY"
+county_fips = "25017"
+population = 120418
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 4.6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3049000"
+name = "CAMBRIDGE WATER DEPARTMENT"
+county_fips = "25017"
+population = 118214
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2023
+pfas_peak_ppt = 4.8
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3207000"
+name = "NEWTON WATER DEPT. (MWRA)"
+county_fips = "25017"
+population = 88931
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.28
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3274000"
+name = "SOMERVILLE WATER DEPT. (MWRA)"
+county_fips = "25017"
+population = 81045
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.92
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3100000"
+name = "FRAMINGHAM WATER DEPT. (MWRA)"
+county_fips = "25017"
+population = 72362
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3165000"
+name = "MALDEN WATER DIVISION (MWRA)"
+county_fips = "25017"
+population = 66263
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.74
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3308000"
+name = "WALTHAM WATER DEPARTMENT"
+county_fips = "25017"
+population = 65218
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.92
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3176000"
+name = "MEDFORD WATER DEPT. (MWRA)"
+county_fips = "25017"
+population = 61700
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 8.35
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3093000"
+name = "EVERETT WATER DEPT. (MWRA)"
+county_fips = "25017"
+population = 49075
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.67
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3010000"
+name = "ARLINGTON WATER DEPT. (MWRA)"
+county_fips = "25017"
+population = 46308
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.79
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3031000"
+name = "BILLERICA WATER WORKS"
+county_fips = "25017"
+population = 42119
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_peak_ppt = 5.5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2170000"
+name = "MARLBOROUGH DPW  WATER DIV. (MWRA)"
+county_fips = "25017"
+population = 41799
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3347000"
+name = "WOBURN WATER DEPT."
+county_fips = "25017"
+population = 40876
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.28
+lead_year = 2025
+pfas_peak_ppt = 8.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3198000"
+name = "NATICK WATER AND SEWER DIVISION"
+county_fips = "25017"
+population = 37006
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 37.3
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3314000"
+name = "WATERTOWN DEPARTMENT OF PUBLIC WORKS"
+county_fips = "25017"
+population = 35985
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.06
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3155000"
+name = "LEXINGTON WATER DEPT.    (MWRA)"
+county_fips = "25017"
+population = 34074
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.79
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3295000"
+name = "TEWKSBURY WATER DEPARTMENT"
+county_fips = "25017"
+population = 31342
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_peak_ppt = 5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3178000"
+name = "MELROSE WATER DIVISION (MWRA)"
+county_fips = "25017"
+population = 29938
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3056000"
+name = "CHELMSFORD WATER DISTRICT"
+county_fips = "25017"
+population = 28750
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_peak_ppt = 8.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3026000"
+name = "BELMONT WATER DEPT. (MWRA)"
+county_fips = "25017"
+population = 27442
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3305000"
+name = "WAKEFIELD WATER DEPT"
+county_fips = "25017"
+population = 27090
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.54
+lead_year = 2024
+pfas_peak_ppt = 6.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3246000"
+name = "READING WATER DEPARTMENT (MWRA)"
+county_fips = "25017"
+population = 26262
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.39
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3048000"
+name = "BURLINGTON WATER DEPT"
+county_fips = "25017"
+population = 25864
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3079000"
+name = "DRACUT WATER SUPPLY DISTRICT"
+county_fips = "25017"
+population = 25808
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 6.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3284000"
+name = "STONEHAM WATER DEPT (MWRA SUPPLY)"
+county_fips = "25017"
+population = 23244
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.44
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3344000"
+name = "WINCHESTER WATER DEPT"
+county_fips = "25017"
+population = 22970
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3342000"
+name = "WILMINGTON WATER DEPT"
+county_fips = "25017"
+population = 21654
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2002000"
+name = "ACTON WATER SUPPLY DISTRICT"
+county_fips = "25017"
+population = 21285
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2026
+pfas_peak_ppt = 13.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2141000"
+name = "HUDSON WATER SUPPLY"
+county_fips = "25017"
+population = 20032
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3330000"
+name = "WESTFORD WATER DEPARTMENT"
+county_fips = "25017"
+population = 18848
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_peak_ppt = 8.6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3014000"
+name = "ASHLAND WATER AND SEWER DEPT."
+county_fips = "25017"
+population = 18832
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3067000"
+name = "CONCORD WATER DEPT"
+county_fips = "25017"
+population = 18788
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.5
+lead_year = 2026
+pfas_peak_ppt = 6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3288000"
+name = "SUDBURY WATER DISTRICT"
+county_fips = "25017"
+population = 18416
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.66
+lead_year = 2026
+pfas_peak_ppt = 9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3213000"
+name = "NORTH READING WATER DEPT."
+county_fips = "25017"
+population = 16379
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2136000"
+name = "HOLLISTON WATER DEPARTMENT"
+county_fips = "25017"
+population = 15139
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2025
+pfas_peak_ppt = 6.5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3023000"
+name = "BEDFORD WATER DEPT."
+county_fips = "25017"
+population = 14955
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3315000"
+name = "WAYLAND WATER DEPARTMENT"
+county_fips = "25017"
+population = 14096
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.2
+lead_year = 2025
+pfas_peak_ppt = 9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2139000"
+name = "HOPKINTON WATER DEPARTMENT"
+county_fips = "25017"
+population = 12680
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.4
+lead_year = 2025
+pfas_peak_ppt = 7.2
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3023002"
+name = "HANSCOM AFB"
+county_fips = "25017"
+population = 11789
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.82
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3333000"
+name = "WESTON WATER DEPT."
+county_fips = "25017"
+population = 11391
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.03
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2174000"
+name = "MAYNARD DPW, WATER DIVISION"
+county_fips = "25017"
+population = 10746
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2026
+pfas_peak_ppt = 7.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3079001"
+name = "KENWOOD WATER DISTRICT"
+county_fips = "25017"
+population = 9620
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_peak_ppt = 6.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2158000"
+name = "LITTLETON WATER DEPARTMENT"
+county_fips = "25017"
+population = 9334
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2232000"
+name = "PEPPERELL DPW WATER DIVISION"
+county_fips = "25017"
+population = 9217
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_peak_ppt = 11.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2019000"
+name = "AYER DPW  WATER DIVISION"
+county_fips = "25017"
+population = 8479
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3056002"
+name = "NORTH CHELMSFORD WATER DIST"
+county_fips = "25017"
+population = 7660
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2299000"
+name = "TOWNSEND WATER DEPARTMENT"
+county_fips = "25017"
+population = 6832
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_peak_ppt = 6.5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2019001"
+name = "DEVENS  MASSDEVELOPMENT"
+county_fips = "25017"
+population = 6500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3157000"
+name = "LINCOLN WATER DEPT"
+county_fips = "25017"
+population = 5593
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2026
+pfas_peak_ppt = 6.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2115000"
+name = "GROTON WATER DEPARTMENT"
+county_fips = "25017"
+population = 5017
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3301000"
+name = "TYNGSBOROUGH WATER DISTRICT"
+county_fips = "25017"
+population = 4416
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2026
+pfas_peak_ppt = 4.6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2270000"
+name = "SHIRLEY WATER DISTRICT"
+county_fips = "25017"
+population = 4165
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_peak_ppt = 6.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2270001"
+name = "MCI SHIRLEY"
+county_fips = "25017"
+population = 3500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 8.7
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3157001"
+name = "HANSCOM FAMILY HOUSING (LANDINGS)"
+county_fips = "25017"
+population = 3067
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3056001"
+name = "EAST CHELMSFORD WATER DISTRICT"
+county_fips = "25017"
+population = 2800
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3295001"
+name = "TEWKSBURY HOSPITAL"
+county_fips = "25017"
+population = 2500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2115001"
+name = "WEST GROTON WATER SUPPLY DISTRICT"
+county_fips = "25017"
+population = 1853
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2037013"
+name = "APPLEWOOD COMMUNITY CORPORATION"
+county_fips = "25017"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2037036"
+name = "PADDOCK ESTATES"
+county_fips = "25017"
+population = 463
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2037007"
+name = "BROOK VILLAGE CONDOMINIUM"
+county_fips = "25017"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2037001"
+name = "CODMAN HILL CONDOMINIUM"
+county_fips = "25017"
+population = 360
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2037002"
+name = "HARVARD RIDGE CONDOMINIUM"
+county_fips = "25017"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2081000"
+name = "DUNSTABLE WATER DEPARTMENT"
+county_fips = "25017"
+population = 337
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2286024"
+name = "VILLAGES AT STOW"
+county_fips = "25017"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2286016"
+name = "MASTERS ACADEMY INTERNATIONAL"
+county_fips = "25017"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2286000"
+name = "JUNIPER HILL WATER COMPANY"
+county_fips = "25017"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3023001"
+name = "BEDFORD VA HOSPITAL (ROGERS MEM. HOSP.)"
+county_fips = "25017"
+population = 177
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2286018"
+name = "PILOT GROVE APARTMENTS"
+county_fips = "25017"
+population = 175
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3301002"
+name = "RIVER CROSSING CONDOMINIUM"
+county_fips = "25017"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2286031"
+name = "PILOT GROVE APARTMENTS II"
+county_fips = "25017"
+population = 134
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2286033"
+name = "REGENCY AT STOW CONDOMINIUMS"
+county_fips = "25017"
+population = 132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2286026"
+name = "ARBOR GLEN CONDOMINIUMS"
+county_fips = "25017"
+population = 132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2270009"
+name = "WOODLAND RIDGE"
+county_fips = "25017"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3301020"
+name = "COLONY HEIGHTS CONDOMINIUM"
+county_fips = "25017"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3269032"
+name = "FIELDS AT SHERBORN CONDO TRUST"
+county_fips = "25017"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2037038"
+name = "ENCLAVE AT BOXBOROUGH"
+county_fips = "25017"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2139006"
+name = "DEERFIELD ESTATES"
+county_fips = "25017"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2139010"
+name = "ESTATES AT HIGHLAND RIDGE"
+county_fips = "25017"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3301035"
+name = "CURTIS HILL CONDOMINIUM"
+county_fips = "25017"
+population = 96
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2002010"
+name = "PINE HILL CONDOMINIUM"
+county_fips = "25017"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2286012"
+name = "THE MEETING HOUSE @ STOW CONDO"
+county_fips = "25017"
+population = 92
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2139008"
+name = "THE PRESERVE AT HOPKINTON CONDO"
+county_fips = "25017"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2037014"
+name = "LIBERTY HOUSE CONDOMINIUM"
+county_fips = "25017"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2037009"
+name = "CARRIAGE HOUSE CONDOMINIUM"
+county_fips = "25017"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3301008"
+name = "BENCHMARK CONDOMINIUMS"
+county_fips = "25017"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3330019"
+name = "HAYSTACK ESTATES"
+county_fips = "25017"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_peak_ppt = 5.6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2139011"
+name = "MAILLET WOODS CONDOMINIUMS"
+county_fips = "25017"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3051023"
+name = "WOODWARD VILLAGE"
+county_fips = "25017"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2286017"
+name = "ELIZABETH BROOK APARTMENTS"
+county_fips = "25017"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2115012"
+name = "THE VILLAGE AT SHEPLEY HILL"
+county_fips = "25017"
+population = 52
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2115009"
+name = "STILL MEADOW VILLAGE CONDOMINIUMS"
+county_fips = "25017"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3051021"
+name = "BENFIELD FARMS"
+county_fips = "25017"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2139007"
+name = "VILLAGE AT HIGHLAND PARK"
+county_fips = "25017"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2037006"
+name = "CENTRE VILLAGE APARTMENTS"
+county_fips = "25017"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 45
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3051022"
+name = "GARRISON PLACE CONDOMINIUM TRUST"
+county_fips = "25017"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3269002"
+name = "WOODHAVEN ELDER HOUSING COMMITTEE"
+county_fips = "25017"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3269028"
+name = "LELAND FARMS"
+county_fips = "25017"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3051025"
+name = "CARLISLE VILLAGE COURT"
+county_fips = "25017"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4197000"
+name = "WANNACOMET WATER COMPANY"
+county_fips = "25019"
+population = 27703
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4197001"
+name = "SIASCONSET WATER DEPARTMENT"
+county_fips = "25019"
+population = 3000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4040002"
+name = "TRI TOWN WATER BOARD"
+county_fips = "25021"
+population = 856000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3243000"
+name = "QUINCY WATER DEPT. (MWRA)"
+county_fips = "25021"
+population = 106000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 21
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3046000"
+name = "BROOKLINE WATER AND SEWER DIVISION"
+county_fips = "25021"
+population = 63191
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.29
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4336000"
+name = "WEYMOUTH WATER DEPARTMENT"
+county_fips = "25021"
+population = 57871
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4244001"
+name = "RANDOLPH/HOLBROOK JOINT WATER BOARD"
+county_fips = "25021"
+population = 46519
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3073000"
+name = "DEDHAM WESTWOOD WATER DIST."
+county_fips = "25021"
+population = 41630
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_peak_ppt = 6.5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4040000"
+name = "BRAINTREE WATER AND SEWER DEPT."
+county_fips = "25021"
+population = 39143
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2025
+pfas_peak_ppt = 8.5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4244000"
+name = "RANDOLPH WATER DEPARTMENT"
+county_fips = "25021"
+population = 35114
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_peak_ppt = 13
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2101000"
+name = "FRANKLIN WATER DEPARTMENT"
+county_fips = "25021"
+population = 33706
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_peak_ppt = 5.6
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3199000"
+name = "NEEDHAM WATER DEPT"
+county_fips = "25021"
+population = 31664
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_peak_ppt = 5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4220000"
+name = "NORWOOD WATER DEPT. (MWRA)"
+county_fips = "25021"
+population = 29909
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3317000"
+name = "WELLESLEY WATER DIVISION"
+county_fips = "25021"
+population = 29550
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_peak_ppt = 6.6
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4285000"
+name = "STOUGHTON WATER DEPARTMENT"
+county_fips = "25021"
+population = 29281
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_peak_ppt = 7.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3189000"
+name = "MILTON WATER DEPT. (MWRA)"
+county_fips = "25021"
+population = 28630
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.72
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4307000"
+name = "WALPOLE WATER DEPT"
+county_fips = "25021"
+population = 24070
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2024
+pfas_peak_ppt = 4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4050000"
+name = "CANTON WATER DEPT"
+county_fips = "25021"
+population = 22766
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_peak_ppt = 5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4099000"
+name = "FOXBORO WATER DEPARTMENT"
+county_fips = "25021"
+population = 18721
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 6.7
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4266000"
+name = "SHARON WATER DEPT"
+county_fips = "25021"
+population = 16846
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_peak_ppt = 29
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2025000"
+name = "BELLINGHAM DPW WATER  SEWER DIVISION"
+county_fips = "25021"
+population = 16556
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2025
+pfas_peak_ppt = 5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2177000"
+name = "MEDWAY WATER DEPARTMENT"
+county_fips = "25021"
+population = 14176
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 7.2
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2175000"
+name = "MEDFIELD WATER DEPT."
+county_fips = "25021"
+population = 12713
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7
+lead_year = 2025
+pfas_peak_ppt = 7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4350000"
+name = "WRENTHAM WATER DIVISION"
+county_fips = "25021"
+population = 12190
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_peak_ppt = 5.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4133000"
+name = "HOLBROOK PUBLIC WORKS DEPT"
+county_fips = "25021"
+population = 11405
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_peak_ppt = 11.9
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2187000"
+name = "MILLIS WATER DEPT"
+county_fips = "25021"
+population = 9055
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_peak_ppt = 7.3
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4238000"
+name = "PLAINVILLE WATER DEPARTMENT"
+county_fips = "25021"
+population = 8805
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_peak_ppt = 5.9
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2208000"
+name = "NORFOLK WATER DIVISION"
+county_fips = "25021"
+population = 7602
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4065000"
+name = "COHASSET WATER DEPT"
+county_fips = "25021"
+population = 7555
+source_type = "SW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_peak_ppt = 6.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4018000"
+name = "TOWN OF AVON"
+county_fips = "25021"
+population = 4777
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_peak_ppt = 6
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA3317001"
+name = "WELLESLEY COLLEGE"
+county_fips = "25021"
+population = 3000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4336007"
+name = "SOUTHFIELD REDEVELOPEMENT AUTHORITY"
+county_fips = "25021"
+population = 2300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2208001"
+name = "MCI NORFOLK/CEDAR JUNCTION/WALPOLE"
+county_fips = "25021"
+population = 2200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3078006"
+name = "AQUARION WATER COMPANY (DOVER)"
+county_fips = "25021"
+population = 1929
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4350001"
+name = "WRENTHAM DEVELOPMENTAL CENTER"
+county_fips = "25021"
+population = 937
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3078002"
+name = "GLEN RIDGE RESIDENTS TRUST"
+county_fips = "25021"
+population = 131
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2019
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3078008"
+name = "AQUARION WATER CO. (SPRINGDALE FARMS)"
+county_fips = "25021"
+population = 126
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4350003"
+name = "MOUNT ST MARYS ABBEY"
+county_fips = "25021"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 15.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3078005"
+name = "MEADOWBROOK WATER TRUST"
+county_fips = "25021"
+population = 57
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4285007"
+name = "BISHOPS LANDING CONDOMINIUMS"
+county_fips = "25021"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3078001"
+name = "OLD FARM ROAD WATER TRUST"
+county_fips = "25021"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4044000"
+name = "BROCKTON WATER DEPARTMENT"
+county_fips = "25023"
+population = 105788
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4239000"
+name = "PLYMOUTH WATER DEPARTMENT"
+county_fips = "25023"
+population = 47100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4131000"
+name = "WEIR RIVER WATER SYSTEM"
+county_fips = "25023"
+population = 45339
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 6.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4171000"
+name = "MARSHFIELD WATER DEPARTMENT"
+county_fips = "25023"
+population = 34000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_peak_ppt = 7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4001000"
+name = "ABINGTON/ROCKLAND JOINT WTR. WORKS"
+county_fips = "25023"
+population = 33387
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_peak_ppt = 12
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4173001"
+name = "MATTAPOISETT RIVER VALLEY W.D."
+county_fips = "25023"
+population = 29600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4042000"
+name = "BRIDGEWATER WATER DEPARTMENT"
+county_fips = "25023"
+population = 28633
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_peak_ppt = 9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4310000"
+name = "WAREHAM FIRE DISTRICT"
+county_fips = "25023"
+population = 20102
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4264000"
+name = "SCITUATE WATER DIVISION"
+county_fips = "25023"
+population = 19297
+source_type = "SW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_peak_ppt = 5.7
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4231000"
+name = "PEMBROKE WATER DIVISION DPW"
+county_fips = "25023"
+population = 18175
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4082000"
+name = "DUXBURY WATER DEPARTMENT"
+county_fips = "25023"
+population = 16387
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.4
+lead_year = 2023
+pfas_peak_ppt = 35
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4182000"
+name = "MIDDLEBOROUGH WATER SUPPLY"
+county_fips = "25023"
+population = 15350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_peak_ppt = 11
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4122000"
+name = "HANOVER WATER DEPT"
+county_fips = "25023"
+population = 14984
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_peak_ppt = 11.4
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4338000"
+name = "WHITMAN WATER SYSTEM"
+county_fips = "25023"
+population = 14947
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4145000"
+name = "KINGSTON WATER DEPARTMENT"
+county_fips = "25023"
+population = 14715
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4083000"
+name = "EAST BRIDGEWATER WATER DEPT"
+county_fips = "25023"
+population = 14526
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_peak_ppt = 5.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4219000"
+name = "NORWELL WATER DEPARTMENT"
+county_fips = "25023"
+population = 11495
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_peak_ppt = 18.4
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4123000"
+name = "HANSON WATER DEPARTMENT"
+county_fips = "25023"
+population = 9612
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2025
+pfas_peak_ppt = 5.6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4239055"
+name = "AQUARION WATER COMPANY, PINEHILLS"
+county_fips = "25023"
+population = 9478
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4322000"
+name = "WEST BRIDGEWATER WATER DEPT"
+county_fips = "25023"
+population = 7709
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_peak_ppt = 5.5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4173000"
+name = "MATTAPOISETT WATER DEPARTMENT"
+county_fips = "25023"
+population = 7685
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4118000"
+name = "HALIFAX WATER DEPARTMENT"
+county_fips = "25023"
+population = 7575
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2023
+pfas_peak_ppt = 7.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4169000"
+name = "MARION WATER DIVISION"
+county_fips = "25023"
+population = 6119
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4310003"
+name = "ONSET FIRE DISTRICTWATER DEPT."
+county_fips = "25023"
+population = 5392
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_peak_ppt = 7.1
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA4042001"
+name = "MCI BRIDGEWATER"
+county_fips = "25023"
+population = 2802
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4239060"
+name = "AGAWAM SPRINGS WATER COMPANY"
+county_fips = "25023"
+population = 2380
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4239045"
+name = "AQUARION WATER COMPANY PONDS OF PLYMOUTH"
+county_fips = "25023"
+population = 2267
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4052001"
+name = "SOUTH MEADOW VILLAGE"
+county_fips = "25023"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.45
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4052026"
+name = "CRANBERRY VILLAGE RESIDENTS ASSOCIATION"
+county_fips = "25023"
+population = 414
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4131005"
+name = "LINDEN PONDS"
+county_fips = "25023"
+population = 384
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 1.35
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4146006"
+name = "CLARK SHORES WATER CORPORATION"
+county_fips = "25023"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4052025"
+name = "PINETREE VILLAGE"
+county_fips = "25023"
+population = 348
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.85
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4052072"
+name = "NORTH CARVER WATER SYSTEM"
+county_fips = "25023"
+population = 300
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4239010"
+name = "MASAC PLYMOUTH"
+county_fips = "25023"
+population = 210
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4052070"
+name = "TOWNHOUSES @ COPPER LANTERN"
+county_fips = "25023"
+population = 176
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4182018"
+name = "JAKES PATH PWS"
+county_fips = "25023"
+population = 168
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4052054"
+name = "MEADOW WOODS ESTATE HOMEOWNERS ASSN, INC"
+county_fips = "25023"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.35
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4052044"
+name = "WATERVIEW PARK LLC"
+county_fips = "25023"
+population = 102
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4052061"
+name = "CARVER MUNICIPAL BUILDINGS"
+county_fips = "25023"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4239051"
+name = "LONG POND REALTY TRUST"
+county_fips = "25023"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 18
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4182015"
+name = "NEMASKET HEALTH CARE CENTER"
+county_fips = "25023"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 158.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4052074"
+name = "PINE RIDGE CONDOMINIUMS AT SAMPSONS POND"
+county_fips = "25023"
+population = 89
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4146004"
+name = "LAKE POINT VILLAGE"
+county_fips = "25023"
+population = 66
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4240008"
+name = "CRANBERRY KNOLL"
+county_fips = "25023"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA4239049"
+name = "HERRING COVE CONDOMINIUMS TRUST"
+county_fips = "25023"
+population = 25
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA6000000"
+name = "MWRA"
+county_fips = "25025"
+population = 2580000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3035000"
+name = "BOSTON WATER AND SEWER COMMISSION (MWRA)"
+county_fips = "25025"
+population = 675647
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3248000"
+name = "REVERE WATER DIVISION (MWRA)"
+county_fips = "25025"
+population = 62186
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.05
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3057000"
+name = "CHELSEA WATER DEPT. (MWRA)"
+county_fips = "25025"
+population = 40787
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.41
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA3346000"
+name = "WINTHROP WATER DIVISION, (MWRA)"
+county_fips = "25025"
+population = 19316
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2348000"
+name = "WORCESTER DPWP, WATER SUPPLY DIVISION"
+county_fips = "25027"
+population = 206518
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2097000"
+name = "FITCHBURG DPW  DIVISION OF WATER SUPPLY"
+county_fips = "25027"
+population = 41946
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_peak_ppt = 4.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2153000"
+name = "LEOMINSTER WATER DIVISION"
+county_fips = "25027"
+population = 41683
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_peak_ppt = 4.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2271000"
+name = "SHREWSBURY WATER DEPARTMENT"
+county_fips = "25027"
+population = 38325
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 5.6
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2185000"
+name = "MILFORD WATER DEPARTMENT"
+county_fips = "25027"
+population = 30379
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_peak_ppt = 7.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2328000"
+name = "WESTBOROUGH WATER DEPARTMENT"
+county_fips = "25027"
+population = 21567
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_peak_ppt = 7.5
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2103000"
+name = "GARDNER WATER DEPARTMENT"
+county_fips = "25027"
+population = 21381
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2278000"
+name = "SOUTHBRIDGE WATER DEPARTMENT"
+county_fips = "25027"
+population = 19562
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2134000"
+name = "HOLDEN WATER DIVISION, DPW"
+county_fips = "25027"
+population = 18016
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2025
+pfas_peak_ppt = 4.9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2316000"
+name = "WEBSTER WATER DEPARTMENT"
+county_fips = "25027"
+population = 17776
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_peak_ppt = 4.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2064000"
+name = "CLINTON WATER DEPT"
+county_fips = "25027"
+population = 15428
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2215000"
+name = "NORTHBOROUGH WATER DEPARTMENT (MWRA)"
+county_fips = "25027"
+population = 13551
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.95
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2017000"
+name = "AUBURN WATER DISTRICT"
+county_fips = "25027"
+population = 12255
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_peak_ppt = 5.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2304000"
+name = "UXBRIDGE DPW,  WATER DIVISION"
+county_fips = "25027"
+population = 11612
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_peak_ppt = 6.7
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2011004"
+name = "ASH/WIN JOINT WATER AUTHORITY"
+county_fips = "25027"
+population = 11394
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2186000"
+name = "AQUARION WATER COMPANY, MILLBURY"
+county_fips = "25027"
+population = 11368
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 15.8
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2110000"
+name = "GRAFTON WATER DISTRICT"
+county_fips = "25027"
+population = 10925
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.3
+lead_year = 2025
+pfas_peak_ppt = 6.9
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2277000"
+name = "SOUTHBOROUGH DPW WATER DIVISION (MWRA)"
+county_fips = "25027"
+population = 10638
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1015000"
+name = "ATHOL DPW  WATER DIVISION"
+county_fips = "25027"
+population = 10587
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2032000"
+name = "BLACKSTONE WATER DEPARTMENT"
+county_fips = "25027"
+population = 9463
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 5.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2216006"
+name = "NORTHBRIDGE WATER DIVISION"
+county_fips = "25027"
+population = 8127
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2216000"
+name = "WHITINSVILLE WATER COMPANY"
+county_fips = "25027"
+population = 7899
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2226000"
+name = "AQUARION WATER COMPANY OXFORD"
+county_fips = "25027"
+population = 7384
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2162000"
+name = "LUNENBURG WATER DISTRICT"
+county_fips = "25027"
+population = 7219
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2024
+pfas_peak_ppt = 5.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2280000"
+name = "SPENCER WATER DEPARTMENT"
+county_fips = "25027"
+population = 7037
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2321000"
+name = "WEST BOYLSTON WATER DISTRICT"
+county_fips = "25027"
+population = 6919
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_peak_ppt = 5.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2282000"
+name = "STERLING WATER DEPARTMENT"
+county_fips = "25027"
+population = 6814
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 9
+lead_year = 2026
+pfas_peak_ppt = 5.2
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2294000"
+name = "TEMPLETON MUNIC. LIGHT AND WATER PLANT"
+county_fips = "25027"
+population = 6159
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 5.2
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2257000"
+name = "RUTLAND WATER DEPARTMENT"
+county_fips = "25027"
+population = 6025
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2138000"
+name = "HOPEDALE WATER DEPARTMENT"
+county_fips = "25027"
+population = 6017
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2027
+pfas_peak_ppt = 6.8
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2147000"
+name = "LANCASTER WATER DEPARTMENT"
+county_fips = "25027"
+population = 6000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 16.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2343000"
+name = "WINCHENDON WATER DEPARTMENT"
+county_fips = "25027"
+population = 5706
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2080000"
+name = "DUDLEY WATER DEPARTMENT"
+county_fips = "25027"
+population = 5515
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2287000"
+name = "STURBRIDGE WATER DEPARTMENT"
+county_fips = "25027"
+population = 4746
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2303000"
+name = "UPTON DPW WATER/WASTEWATER DIVISION"
+county_fips = "25027"
+population = 4420
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2077000"
+name = "DOUGLAS WATER DEPARTMENT"
+county_fips = "25027"
+population = 4400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_peak_ppt = 4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2228000"
+name = "PAXTON WATER DEPARTMENT"
+county_fips = "25027"
+population = 4300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2332000"
+name = "WESTMINSTER DEPARTMENT OF PUBLIC WORKS"
+county_fips = "25027"
+population = 3889
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2212000"
+name = "NORTH BROOKFIELD WATER DEPARTMENT"
+county_fips = "25027"
+population = 3863
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2151001"
+name = "CHERRY VALLEY/ ROCHDALE WATER DISTRICT"
+county_fips = "25027"
+population = 3696
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2011000"
+name = "ASHBURNHAM WATER DEPARTMENT"
+county_fips = "25027"
+population = 3680
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2039000"
+name = "BOYLSTON WATER DISTRICT"
+county_fips = "25027"
+population = 3343
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2025
+pfas_peak_ppt = 6
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "MA2110001"
+name = "SOUTH GRAFTON WATER DISTRICT"
+county_fips = "25027"
+population = 3262
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2323000"
+name = "WEST BROOKFIELD WATER DEPARTMENT"
+county_fips = "25027"
+population = 3217
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2151000"
+name = "LEICESTER WATER SUPPLY DISTRICT"
+county_fips = "25027"
+population = 3200
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2290014"
+name = "WILKINSONVILLE WATER DISTRICT"
+county_fips = "25027"
+population = 2773
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2021000"
+name = "BARRE WATER DEPARTMENT"
+county_fips = "25027"
+population = 2610
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1311000"
+name = "WARREN WATER DISTRICT"
+county_fips = "25027"
+population = 2289
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2017001"
+name = "ELM HILL WATER DISTRICT"
+county_fips = "25027"
+population = 2278
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2084000"
+name = "EAST BROOKFIELD WATER DEPARTMENT"
+county_fips = "25027"
+population = 1526
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2151002"
+name = "HILLCREST WATER DISTRICT"
+county_fips = "25027"
+population = 1500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2125000"
+name = "HARVARD WATER DEPARTMENT"
+county_fips = "25027"
+population = 1422
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2028020"
+name = "RIVERBRIDGE"
+county_fips = "25027"
+population = 1330
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1124001"
+name = "GILBERTVILLE WATER DISTRICT"
+county_fips = "25027"
+population = 1089
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2045000"
+name = "BROOKFIELD WATER DEPARTMENT"
+county_fips = "25027"
+population = 1008
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1311001"
+name = "WEST WARREN WATER DISTRICT"
+county_fips = "25027"
+population = 927
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2034019"
+name = "BOLTON OFFICE PARK  ALTA NASHOBA VALLEY"
+county_fips = "25027"
+population = 788
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2290001"
+name = "MANCHAUG WATER DISTRICT OF SUTTON"
+county_fips = "25027"
+population = 476
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2179000"
+name = "MENDON WATER DEPARTMENT"
+county_fips = "25027"
+population = 470
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2186001"
+name = "MILLBURY IND. PARK/ PARK HILL VILLAGE"
+county_fips = "25027"
+population = 400
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2287020"
+name = "STURBRIDGE RETIREMENT COOP. CORP."
+county_fips = "25027"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1124002"
+name = "WHEELWRIGHT WATER DISTRICT"
+county_fips = "25027"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1124003"
+name = "EAGLE HILL SCHOOL"
+county_fips = "25027"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1255000"
+name = "SOUTH ROYALSTON IMPROVEMENT CORP"
+county_fips = "25027"
+population = 275
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2028017"
+name = "SAWYER HILL ECOVILLAGE"
+county_fips = "25027"
+population = 272
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2045004"
+name = "WAGON WHEEL COMMUNITY, INC."
+county_fips = "25027"
+population = 228
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1311002"
+name = "HERITAGE ASSOCIATION"
+county_fips = "25027"
+population = 158
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2125014"
+name = "HARVARD GREEN CONDOMINIUMS"
+county_fips = "25027"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2125021"
+name = "AYER ROAD PROPERTIES LLC"
+county_fips = "25027"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2028012"
+name = "MEADOWBROOK VILLAGE CONDOMINIUMS"
+county_fips = "25027"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2034030"
+name = "REGENCY AT BOLTON CONDOMINIUMS"
+county_fips = "25027"
+population = 148
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2151009"
+name = "STAFFORDSHIRE COUNTRY ESTATES"
+county_fips = "25027"
+population = 140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2034031"
+name = "CENTURY MILL ESTATES"
+county_fips = "25027"
+population = 135
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2028022"
+name = "HIGHLAND RIDGE CONDOMINIUMS"
+county_fips = "25027"
+population = 132
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2332001"
+name = "HOLMES PARK WATER DISTRICT"
+county_fips = "25027"
+population = 131
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2045001"
+name = "NANATOMQUA MOBILE HOME PARK"
+county_fips = "25027"
+population = 123
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2147008"
+name = "LANCASTER WOODS CONDOMINIUMS"
+county_fips = "25027"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2332005"
+name = "LEINO PARK WATER DISTRICT"
+county_fips = "25027"
+population = 120
+source_type = "SW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2045005"
+name = "BROOKFIELD MEADOWS MHP"
+county_fips = "25027"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.95
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2303005"
+name = "COBBLERS CREEK CONDOMINIUMS"
+county_fips = "25027"
+population = 118
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2021001"
+name = "BARRE MHP/WATERWHEEL VILLAGE"
+county_fips = "25027"
+population = 114
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2303004"
+name = "ROCKWOOD MEADOWS"
+county_fips = "25027"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2125016"
+name = "TRAIL RIDGE CONDOMINIUMS"
+county_fips = "25027"
+population = 104
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2125025"
+name = "PINE HILL VILLAGE CONDOMINIUMS"
+county_fips = "25027"
+population = 100
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1124000"
+name = "HARDWICK CENTER WATER DISTRICT"
+county_fips = "25027"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 16.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2028018"
+name = "NORTHBROOK VILLAGE II"
+county_fips = "25027"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2054040"
+name = "WOODLAND WALK APARTMENTS"
+county_fips = "25027"
+population = 76
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.55
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2054050"
+name = "CADY BROOK CROSSING CONDOMINIUMS"
+county_fips = "25027"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2257003"
+name = "COOL SANDY BEACH COMMUNITY WATER SYSTEM"
+county_fips = "25027"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2110006"
+name = "LAUREL HILL CONDOMINIUMS"
+county_fips = "25027"
+population = 64
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2034027"
+name = "BOLTON COUNTRY MANOR"
+county_fips = "25027"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2226007"
+name = "TORIA HEIGHTS CONDOMINIUM"
+county_fips = "25027"
+population = 60
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2287025"
+name = "STURBRIDGE CROSSING CONDOMINIUM"
+county_fips = "25027"
+population = 52
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2226011"
+name = "PINEWOOD ON THE GREEN CONDOS"
+county_fips = "25027"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA1015006"
+name = "APPLEWOOD HOME FOR ELDERS"
+county_fips = "25027"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.05
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2323002"
+name = "MADDEN ESTATES"
+county_fips = "25027"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2028007"
+name = "NORTHBROOK VILLAGE I / BERLIN RET."
+county_fips = "25027"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2280002"
+name = "SAINT JOSEPHS ABBEY"
+county_fips = "25027"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.6
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2034028"
+name = "SUNSET RIDGE CONDOMINIUMS"
+county_fips = "25027"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2125026"
+name = "CRAFTSMAN VILLAGE CONDOMINIUMS"
+county_fips = "25027"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2226008"
+name = "BUFFUMVILLE HEIGHTS ESTATES CONDOMINIUM"
+county_fips = "25027"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2125013"
+name = "FOXGLOVE APARTMENTS"
+county_fips = "25027"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2140011"
+name = "SILVERLEAF HOLLOW CONDOMINIUMS"
+county_fips = "25027"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2140013"
+name = "BRIARWOOD TOWNHOMES"
+county_fips = "25027"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2028015"
+name = "WHITNEY ESTATES CONDOMINIUMS"
+county_fips = "25027"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2140010"
+name = "HUBBARDSTON HOUSE APARTMENTS"
+county_fips = "25027"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2226009"
+name = "MAPLEBROOK APARTMENTS"
+county_fips = "25027"
+population = 33
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2179001"
+name = "MENDON HOUSING AUTHORITY"
+county_fips = "25027"
+population = 31
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2110004"
+name = "COUNTRYSIDE CONDOMINIUM"
+county_fips = "25027"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "MA2054005"
+name = "CHARLTON MANOR REST HOME"
+county_fips = "25027"
+population = 26
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+

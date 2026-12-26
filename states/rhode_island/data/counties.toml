@@ -1,0 +1,1157 @@
+[meta]
+state_id = "rhode_island"
+state_name = "Rhode Island"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2024
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "44001"
+name = "Bristol County"
+population = 50358
+cws_count = 3
+small_cws_count = 2
+cws_pop_served = 49445
+gw_cws_count = 1
+sw_cws_count = 2
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 1.6
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "44003"
+name = "Kent County"
+population = 171770
+cws_count = 9
+small_cws_count = 6
+cws_pop_served = 180219
+gw_cws_count = 6
+sw_cws_count = 3
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 7.4
+lead_over_5ppb_cws = 1
+max_pfas_ppt = 7.5
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 3
+
+[[county]]
+fips = "44005"
+name = "Newport County"
+population = 83843
+cws_count = 13
+small_cws_count = 8
+cws_pop_served = 87577
+gw_cws_count = 5
+sw_cws_count = 8
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 7.7
+lead_over_5ppb_cws = 1
+max_pfas_ppt = 5.1
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 5
+
+[[county]]
+fips = "44007"
+name = "Providence County"
+population = 667219
+cws_count = 27
+small_cws_count = 17
+cws_pop_served = 603436
+gw_cws_count = 14
+sw_cws_count = 13
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 14
+max_lead_ppb = 27
+lead_over_5ppb_cws = 5
+max_pfas_ppt = 7.7
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 2
+pfas_tested_cws = 8
+
+[[county]]
+fips = "44009"
+name = "Washington County"
+population = 130239
+cws_count = 36
+small_cws_count = 27
+cws_pop_served = 144407
+gw_cws_count = 36
+sw_cws_count = 0
+health_vio_cws = 6
+serious_vio_cws = 0
+health_vio_total = 15
+max_lead_ppb = 64
+lead_over_5ppb_cws = 3
+max_pfas_ppt = 16
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 6
+pfas_tested_cws = 9
+
+[[utility]]
+pwsid = "RI1647515"
+name = "BRISTOL COUNTY WATER AUTHORITY"
+county_fips = "44001"
+population = 49000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1615626"
+name = "TOUISSET POINT WATER TRUST"
+county_fips = "44001"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980478"
+name = "DAWN HILL HOME REHAB AND HEALTHCARE, THE"
+county_fips = "44001"
+population = 220
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1559511"
+name = "KENT COUNTY WATER AUTHORITY"
+county_fips = "44003"
+population = 94107
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2026
+pfas_peak_ppt = 7.5
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "RI1615627"
+name = "WARWICK-CITY OF"
+county_fips = "44003"
+population = 73289
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.09
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980453"
+name = "CNE - NEW LONDON TURNPIKE ENTRY POINT"
+county_fips = "44003"
+population = 9999
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1900051"
+name = "WARWICK-POTOWOMUT"
+county_fips = "44003"
+population = 2163
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980452"
+name = "CNE - HOPKINS HILL ROAD ENTRY POINT"
+county_fips = "44003"
+population = 317
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1900020"
+name = "PAIGE ASSOCIATES"
+county_fips = "44003"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2519426"
+name = "ALPINE NURSING HOME"
+county_fips = "44003"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2000004"
+name = "PINE ACRES ALR"
+county_fips = "44003"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2814410"
+name = "BLUEBERRY HEIGHTS HOUSING COOPERATIVE CO"
+county_fips = "44003"
+population = 44
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1592010"
+name = "NEWPORT-CITY OF"
+county_fips = "44005"
+population = 42155
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.4
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1592022"
+name = "PORTSMOUTH WATER & FIRE DISTRICT"
+county_fips = "44005"
+population = 17090
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1592018"
+name = "NORTH TIVERTON FIRE DISTRICT"
+county_fips = "44005"
+population = 8969
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2026
+pfas_peak_ppt = 5.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "RI1000016"
+name = "NAVAL STATION, NEWPORT"
+county_fips = "44005"
+population = 7870
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1858419"
+name = "JAMESTOWN WATER DEPARTMENT"
+county_fips = "44005"
+population = 3348
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1900042"
+name = "TIVERTON WATER AUTHORITY, TOWN HALL"
+county_fips = "44005"
+population = 3213
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1615619"
+name = "STONE BRIDGE FIRE DISTRICT"
+county_fips = "44005"
+population = 2793
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1592023"
+name = "PRUDENCE ISLAND WATER DISTRICT"
+county_fips = "44005"
+population = 1500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1900046"
+name = "UNITED STATES NAVY -FORT ADAMS"
+county_fips = "44005"
+population = 320
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2753326"
+name = "MEADOWLARK, INC."
+county_fips = "44005"
+population = 183
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2051311"
+name = "HERITAGE PARK HOME CO-OPERATIVE"
+county_fips = "44005"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980001"
+name = "FOUR SEASONS MHP CO-OP ASSN."
+county_fips = "44005"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980003"
+name = "LAWRENCE SUNSET COVE ASSOCIATION"
+county_fips = "44005"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1592024"
+name = "PROVIDENCE-CITY OF"
+county_fips = "44007"
+population = 333142
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1592021"
+name = "PAWTUCKET WATER SUPPLY BOARD VEOLIA-NA"
+county_fips = "44007"
+population = 98130
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1615610"
+name = "EAST PROVIDENCE-CITY OF"
+county_fips = "44007"
+population = 47961
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1559518"
+name = "WOONSOCKET WATER DIVISION"
+county_fips = "44007"
+population = 45828
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.6
+lead_year = 2025
+pfas_peak_ppt = 5.8
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "RI1858423"
+name = "LINCOLN WATER COMMISSION"
+county_fips = "44007"
+population = 21664
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1647530"
+name = "CUMBERLAND, TOWN OF"
+county_fips = "44007"
+population = 21235
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_peak_ppt = 7.7
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "RI1858410"
+name = "GREENVILLE WATER DISTRICT"
+county_fips = "44007"
+population = 9500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1615616"
+name = "SMITHFIELD WATER SUPPLY BOARD"
+county_fips = "44007"
+population = 9460
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1858411"
+name = "CLEAR RIVER ELECTRIC AND WATER DISTRICT"
+county_fips = "44007"
+population = 6000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1615614"
+name = "SLATERSVILLE PUBLIC SUPPLY"
+county_fips = "44007"
+population = 3403
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980476"
+name = "DOWLING VILLAGE"
+county_fips = "44007"
+population = 2720
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1615612"
+name = "SCITUATE HIGH SCHOOL & MIDDLE SCHOOL"
+county_fips = "44007"
+population = 1426
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2973130"
+name = "MAPLEHILL MOBILE HOME PARK"
+county_fips = "44007"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980461"
+name = "PROVIDENCE-CITY OF - WHIPPLE"
+county_fips = "44007"
+population = 471
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1647516"
+name = "ELEANOR SLATER HOSPITAL ZAMBARANO UNIT"
+county_fips = "44007"
+population = 270
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 16
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2000083"
+name = "LAKE FOREST HEALTH AND REHABILITATION"
+county_fips = "44007"
+population = 268
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 17
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2943224"
+name = "VILLAGE ON CHOPMIST HILL, THE"
+county_fips = "44007"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2000059"
+name = "HARMONY HILL SCHOOL, INC."
+county_fips = "44007"
+population = 199
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980414"
+name = "ECHO LAKE WATER DISTRICT"
+county_fips = "44007"
+population = 160
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 21
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1900034"
+name = "NASONVILLE WATER DISTRICT"
+county_fips = "44007"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2519424"
+name = "CHIMERA INC"
+county_fips = "44007"
+population = 133
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980490"
+name = "BETHANY HOME OF RHODE ISLAND"
+county_fips = "44007"
+population = 83
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1583825"
+name = "GLENDALE WATER ASSN"
+county_fips = "44007"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1000009"
+name = "ABBEY LANE COMMUNITY ASSN., INC."
+county_fips = "44007"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980146"
+name = "LAUREL CREST GLOCESTER HOUSING AUTHORITY"
+county_fips = "44007"
+population = 44
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980323"
+name = "JEMP 1 LLC"
+county_fips = "44007"
+population = 38
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 27
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1858435"
+name = "FOSTER SENIOR HOUSING INC."
+county_fips = "44007"
+population = 31
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1559512"
+name = "WESTERLY WATER DEPARTMENT"
+county_fips = "44009"
+population = 35298
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2026
+pfas_peak_ppt = 9
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "RI1559517"
+name = "NORTH KINGSTOWN TOWN OF"
+county_fips = "44009"
+population = 27732
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_peak_ppt = 8.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "RI1615624"
+name = "VEOLIA WATER WAKEFIELD RHODE ISLAND INC"
+county_fips = "44009"
+population = 21225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1858422"
+name = "UNIVERSITY OF RHODE ISLAND"
+county_fips = "44009"
+population = 19354
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.4
+lead_year = 2025
+pfas_peak_ppt = 16
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "RI1858430"
+name = "BLOCK ISLAND WATER COMPANY"
+county_fips = "44009"
+population = 9999
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1858428"
+name = "NARRAGANSETT WATER SYSTEM-POINT JUDITH"
+county_fips = "44009"
+population = 8210
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1615623"
+name = "SOUTH KINGSTOWN-SOUTH SHORE"
+county_fips = "44009"
+population = 6170
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_peak_ppt = 6.1
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "RI1858429"
+name = "NARRAGANSETT WATER DEPT-NORTH END"
+county_fips = "44009"
+population = 4432
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2024
+pfas_peak_ppt = 4.3
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "RI1858421"
+name = "KINGSTON WATER DISTRICT"
+county_fips = "44009"
+population = 3968
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_peak_ppt = 6.2
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "RI1000040"
+name = "RICHMOND, TOWN OF"
+county_fips = "44009"
+population = 2671
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1000015"
+name = "SOUTH KINGSTOWN-MIDDLEBRIDGE"
+county_fips = "44009"
+population = 694
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1647512"
+name = "CENTRAL BEACH FIRE DISTRICT"
+county_fips = "44009"
+population = 470
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980426"
+name = "SHADOW WOODS AT DEER BROOK"
+county_fips = "44009"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980475"
+name = "EXETER JOB CORPS CENTER"
+county_fips = "44009"
+population = 300
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 18.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1559513"
+name = "SHADY HARBOR FIRE DISTRICT"
+county_fips = "44009"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1647511"
+name = "QUONOCHONTAUG EAST BEACH WATER ASSOCIATI"
+county_fips = "44009"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1000035"
+name = "CASTLE ROCK CONDOMINIUMS"
+county_fips = "44009"
+population = 292
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1647529"
+name = "SHANNOCK WATER DISTRICT"
+county_fips = "44009"
+population = 269
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2882117"
+name = "SOUTH KINGSTOWN NURSING AND REHAB"
+county_fips = "44009"
+population = 232
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1000098"
+name = "LINDHBROOK WATER COMPANY"
+county_fips = "44009"
+population = 200
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1000045"
+name = "BETHEL VILLAGE WATER ASSN"
+county_fips = "44009"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980487"
+name = "SOUTH TRAIL COMMERCE"
+county_fips = "44009"
+population = 175
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980480"
+name = "RICHMOND RIDGE DEVELOPMENT"
+county_fips = "44009"
+population = 172
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2942525"
+name = "HILLSDALE HOUSING COOPERATIVE, INC."
+county_fips = "44009"
+population = 170
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1900053"
+name = "CANONCHET CLIFFS WATER ASSOCIATION INC."
+county_fips = "44009"
+population = 154
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2674925"
+name = "CHARLESTOWN CEDARS LLC"
+county_fips = "44009"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2585312"
+name = "SPLIT ROCK CORPORATION"
+county_fips = "44009"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2585313"
+name = "MOBILE VILLAGE, INC."
+county_fips = "44009"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2021
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI1592012"
+name = "LADD CENTER WATER SYSTEM"
+county_fips = "44009"
+population = 129
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 64
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980473"
+name = "HOPKINTON, TOWN OF"
+county_fips = "44009"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980423"
+name = "SAUGATUCKET SPRINGS"
+county_fips = "44009"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2674928"
+name = "NINIGRET REALTY"
+county_fips = "44009"
+population = 109
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980017"
+name = "CHURCH WOODS"
+county_fips = "44009"
+population = 98
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2674924"
+name = "BORDER HILL MOBILE HOME PARK"
+county_fips = "44009"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980481"
+name = "LIBERTY HILL"
+county_fips = "44009"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "RI2980447"
+name = "ROCKVILLE MILL HOPKINTON, LLC"
+county_fips = "44009"
+population = 28
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2023
+pfas_exceeds_epa = false
+

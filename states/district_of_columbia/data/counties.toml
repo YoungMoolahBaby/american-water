@@ -1,0 +1,73 @@
+[meta]
+state_id = "district_of_columbia"
+state_name = "District of Columbia"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2024
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "11001"
+name = "District of Columbia"
+population = 687324
+cws_count = 4
+small_cws_count = 1
+cws_pop_served = 669534
+gw_cws_count = 0
+sw_cws_count = 4
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 3
+max_lead_ppb = 2
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 3
+
+[[utility]]
+pwsid = "DC0000002"
+name = "D.C. WATER AND SEWER AUTHORITY"
+county_fips = "11001"
+population = 632323
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DC0000004"
+name = "JOINT BASE ANACOSTIA - BOLLING"
+county_fips = "11001"
+population = 20411
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DC0000003"
+name = "NAVAL STATION WASHINGTON - WNY"
+county_fips = "11001"
+population = 16800
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.81
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "DC0000001"
+name = "WASHINGTON AQUEDUCT DIVISION."
+county_fips = "11001"
+population = 0
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+

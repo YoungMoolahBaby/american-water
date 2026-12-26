@@ -79,6 +79,8 @@ pub struct StateDirectoryRow {
     pub private_well_people: Option<f64>,
     pub home_use_l: Option<f64>,
     pub cities_count: usize,
+    pub counties_count: usize,
+    pub active_cws_count: usize,
     pub projects_count: usize,
     pub projects_capex_low_m: f64,
     pub projects_capex_high_m: f64,

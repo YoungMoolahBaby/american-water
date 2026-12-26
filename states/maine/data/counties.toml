@@ -1,0 +1,4940 @@
+[meta]
+state_id = "maine"
+state_name = "Maine"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2024
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "23001"
+name = "Androscoggin County"
+population = 114477
+cws_count = 20
+small_cws_count = 17
+cws_pop_served = 55753
+gw_cws_count = 17
+sw_cws_count = 3
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 4
+max_lead_ppb = 12.3
+lead_over_5ppb_cws = 1
+max_pfas_ppt = 13.2
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 3
+
+[[county]]
+fips = "23003"
+name = "Aroostook County"
+population = 67149
+cws_count = 39
+small_cws_count = 36
+cws_pop_served = 30302
+gw_cws_count = 36
+sw_cws_count = 3
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 9
+max_lead_ppb = 14.3
+lead_over_5ppb_cws = 5
+max_pfas_ppt = 4.8
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 4
+
+[[county]]
+fips = "23005"
+name = "Cumberland County"
+population = 311258
+cws_count = 31
+small_cws_count = 27
+cws_pop_served = 176819
+gw_cws_count = 30
+sw_cws_count = 1
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 5
+max_lead_ppb = 28.9
+lead_over_5ppb_cws = 3
+max_pfas_ppt = 9.2
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 3
+
+[[county]]
+fips = "23007"
+name = "Franklin County"
+population = 30826
+cws_count = 13
+small_cws_count = 12
+cws_pop_served = 14566
+gw_cws_count = 9
+sw_cws_count = 4
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 4
+max_lead_ppb = 8.42
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "23009"
+name = "Hancock County"
+population = 56801
+cws_count = 30
+small_cws_count = 28
+cws_pop_served = 19732
+gw_cws_count = 22
+sw_cws_count = 8
+health_vio_cws = 5
+serious_vio_cws = 0
+health_vio_total = 17
+max_lead_ppb = 15
+lead_over_5ppb_cws = 6
+max_pfas_ppt = 3.3
+max_pfas_name = "PFHxS"
+pfas_exceed_cws = 0
+pfas_tested_cws = 3
+
+[[county]]
+fips = "23011"
+name = "Kennebec County"
+population = 127936
+cws_count = 31
+small_cws_count = 28
+cws_pop_served = 55771
+gw_cws_count = 27
+sw_cws_count = 4
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 5.6
+lead_over_5ppb_cws = 1
+max_pfas_ppt = 6.4
+max_pfas_name = "PFOA"
+pfas_exceed_cws = 1
+pfas_tested_cws = 3
+
+[[county]]
+fips = "23013"
+name = "Knox County"
+population = 41044
+cws_count = 16
+small_cws_count = 15
+cws_pop_served = 25360
+gw_cws_count = 13
+sw_cws_count = 3
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 12
+max_lead_ppb = 4.5
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "23015"
+name = "Lincoln County"
+population = 36460
+cws_count = 12
+small_cws_count = 11
+cws_pop_served = 14158
+gw_cws_count = 9
+sw_cws_count = 3
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 4
+max_lead_ppb = 5.3
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "23017"
+name = "Oxford County"
+population = 60115
+cws_count = 15
+small_cws_count = 14
+cws_pop_served = 19682
+gw_cws_count = 12
+sw_cws_count = 3
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 7
+max_lead_ppb = 9
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "23019"
+name = "Penobscot County"
+population = 156329
+cws_count = 54
+small_cws_count = 48
+cws_pop_served = 74370
+gw_cws_count = 48
+sw_cws_count = 6
+health_vio_cws = 6
+serious_vio_cws = 0
+health_vio_total = 10
+max_lead_ppb = 12
+lead_over_5ppb_cws = 10
+pfas_exceed_cws = 0
+pfas_tested_cws = 6
+
+[[county]]
+fips = "23021"
+name = "Piscataquis County"
+population = 17486
+cws_count = 9
+small_cws_count = 9
+cws_pop_served = 8292
+gw_cws_count = 7
+sw_cws_count = 2
+health_vio_cws = 4
+serious_vio_cws = 0
+health_vio_total = 12
+max_lead_ppb = 15
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "23023"
+name = "Sagadahoc County"
+population = 37541
+cws_count = 9
+small_cws_count = 8
+cws_pop_served = 12127
+gw_cws_count = 8
+sw_cws_count = 1
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 4.3
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "23025"
+name = "Somerset County"
+population = 51171
+cws_count = 17
+small_cws_count = 15
+cws_pop_served = 20933
+gw_cws_count = 14
+sw_cws_count = 3
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 3
+max_lead_ppb = 6.9
+lead_over_5ppb_cws = 3
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "23027"
+name = "Waldo County"
+population = 40490
+cws_count = 18
+small_cws_count = 17
+cws_pop_served = 10819
+gw_cws_count = 18
+sw_cws_count = 0
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 10
+max_lead_ppb = 10.3
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "23029"
+name = "Washington County"
+population = 31446
+cws_count = 22
+small_cws_count = 22
+cws_pop_served = 12154
+gw_cws_count = 20
+sw_cws_count = 2
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 14
+max_lead_ppb = 6.4
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "23031"
+name = "York County"
+population = 219117
+cws_count = 50
+small_cws_count = 43
+cws_pop_served = 141056
+gw_cws_count = 44
+sw_cws_count = 6
+health_vio_cws = 2
+serious_vio_cws = 0
+health_vio_total = 5
+max_lead_ppb = 6.3
+lead_over_5ppb_cws = 2
+max_pfas_ppt = 7.1
+max_pfas_name = "PFOS"
+pfas_exceed_cws = 1
+pfas_tested_cws = 8
+
+[[utility]]
+pwsid = "ME0090830"
+name = "LEWISTON WATER & SEWER DIVISION"
+county_fips = "23001"
+population = 23720
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090070"
+name = "AUBURN WATER DISTRICT"
+county_fips = "23001"
+population = 17245
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090870"
+name = "LISBON WATER DEPARTMENT"
+county_fips = "23001"
+population = 6643
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2026
+pfas_peak_ppt = 13.2
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "ME0090880"
+name = "LIVERMORE FALLS WATER DISTRICT"
+county_fips = "23001"
+population = 2995
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090960"
+name = "MECHANIC FALLS WATER DEPT"
+county_fips = "23001"
+population = 2010
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.85
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091580"
+name = "SABATTUS SANITARY DISTRICT"
+county_fips = "23001"
+population = 1688
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095585"
+name = "PINE RIDGE HUNTON BROOK ASSOCIATION"
+county_fips = "23001"
+population = 298
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0009244"
+name = "BEGIN TRAILER PARK"
+county_fips = "23001"
+population = 170
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095615"
+name = "SANDY BOTTOM ESTATES MHP"
+county_fips = "23001"
+population = 168
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003535"
+name = "HILLVIEW ESTATES"
+county_fips = "23001"
+population = 140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0005844"
+name = "POLAND COUNTRY VILLAGE MHP INC"
+county_fips = "23001"
+population = 140
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0006648"
+name = "COUNTRY ACRES TRAILER PARK"
+county_fips = "23001"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007940"
+name = "SUNSET GARDENS TRAILER PARK INC"
+county_fips = "23001"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0005847"
+name = "POLAND TRAILER PARK-POLAND"
+county_fips = "23001"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0004591"
+name = "NEZINSCOT VILLAGE"
+county_fips = "23001"
+population = 67
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095010"
+name = "THE MEADOWS"
+county_fips = "23001"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092150"
+name = "TURNER SQUARE APARTMENTS"
+county_fips = "23001"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092301"
+name = "SPRING ROCK PARK"
+county_fips = "23001"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003639"
+name = "SPRINGBROOK MOBILE HOME COURT"
+county_fips = "23001"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092583"
+name = "POLAND PLACE CONDO ASSOCIATION"
+county_fips = "23001"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091310"
+name = "PRESQUE ISLE UTILITIES DISTRICT"
+county_fips = "23003"
+population = 6128
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090700"
+name = "HOULTON WATER COMPANY"
+county_fips = "23003"
+population = 4735
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2023
+pfas_peak_ppt = 4.8
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "ME0090320"
+name = "CARIBOU UTILITIES DISTRICT"
+county_fips = "23003"
+population = 3943
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090920"
+name = "MADAWASKA WATER DISTRICT"
+county_fips = "23003"
+population = 2738
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091540"
+name = "VAN BUREN WATER DISTRICT"
+county_fips = "23003"
+population = 2190
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090550"
+name = "FORT FAIRFIELD UTILITIES DISTRICT"
+county_fips = "23003"
+population = 2025
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090560"
+name = "FORT KENT W & W DEPARTMENT"
+county_fips = "23003"
+population = 1578
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090940"
+name = "MARS HILL AND BLAINE WATER COMPANY"
+county_fips = "23003"
+population = 1500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090840"
+name = "LIMESTONE WATER & SEWER DISTRICT"
+county_fips = "23003"
+population = 875
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090060"
+name = "ASHLAND WATER & SEWER DISTRICT"
+county_fips = "23003"
+population = 713
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091570"
+name = "WASHBURN WATER & SEWER DISTRICT"
+county_fips = "23003"
+population = 688
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090480"
+name = "EAGLE LAKE WATER & SEWER DISTRICT"
+county_fips = "23003"
+population = 585
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090720"
+name = "ISLAND FALLS WATER DEPT"
+county_fips = "23003"
+population = 475
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092285"
+name = "GRAND ISLE WATER SYSTEM"
+county_fips = "23003"
+population = 278
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090915"
+name = "LORING DEVELOPMENT AUTHORITY"
+county_fips = "23003"
+population = 180
+source_type = "SW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095090"
+name = "ST JOSEPHS MEMORY CARE"
+county_fips = "23003"
+population = 143
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092359"
+name = "TOWN AND COUNTRY APARTMENTS"
+county_fips = "23003"
+population = 136
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 14.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0094534"
+name = "PINE GROVE TERRACE"
+county_fips = "23003"
+population = 123
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002429"
+name = "RIVERSIDE COURT"
+county_fips = "23003"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091390"
+name = "ST FRANCIS WATER DEPARTMENT"
+county_fips = "23003"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002439"
+name = "CARIBOU STREAM MOBILE HOME PK"
+county_fips = "23003"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0006954"
+name = "MOUNTAIN VIEW TRAILER PARK"
+county_fips = "23003"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092373"
+name = "A PLACE FOR ALL SEASONS"
+county_fips = "23003"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002456"
+name = "DEL-WOOD TRAILER PARK"
+county_fips = "23003"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0006203"
+name = "PINE VILLAGE MHP"
+county_fips = "23003"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092175"
+name = "MCCULLEY COMMONS APARTMENTS"
+county_fips = "23003"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092160"
+name = "MAPLE TREE ESTATES"
+county_fips = "23003"
+population = 62
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091890"
+name = "HERITAGE VIEW APTS"
+county_fips = "23003"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007968"
+name = "LORING WOODS PARK"
+county_fips = "23003"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092308"
+name = "WINDERMERE APARTMENTS"
+county_fips = "23003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092727"
+name = "PLEASANT RIDGE"
+county_fips = "23003"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092382"
+name = "OSGOOD FARMS"
+county_fips = "23003"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095330"
+name = "WEST RIDGE MANOR"
+county_fips = "23003"
+population = 41
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095020"
+name = "CREST VIEW MANOR"
+county_fips = "23003"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091032"
+name = "MONTICELLO HOUSING CORPORATION"
+county_fips = "23003"
+population = 33
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0094503"
+name = "HODGDON HOMESTEAD"
+county_fips = "23003"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091031"
+name = "MONTFORT HEIGHTS"
+county_fips = "23003"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091840"
+name = "ST AGATHA HOUSING"
+county_fips = "23003"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.68
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092806"
+name = "SKYLINE TRAILER PARK"
+county_fips = "23003"
+population = 28
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091300"
+name = "PORTLAND WATER DISTRICT-GREATER"
+county_fips = "23005"
+population = 135068
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090260"
+name = "BRUNSWICK/TOPSHAM WATER DISTRICT"
+county_fips = "23005"
+population = 18863
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091670"
+name = "YARMOUTH WATER DISTRICT"
+county_fips = "23005"
+population = 8000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9.52
+lead_year = 2025
+pfas_peak_ppt = 9.2
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "ME0090230"
+name = "BRIDGTON WATER DISTRICT"
+county_fips = "23005"
+population = 3660
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090580"
+name = "MAINE WATER COMPANY FREEPORT DIVISION"
+county_fips = "23005"
+population = 2700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090620"
+name = "GRAY WATER DISTRICT"
+county_fips = "23005"
+population = 2468
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091480"
+name = "SOUTH FREEPORT WATER DISTRICT"
+county_fips = "23005"
+population = 960
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090670"
+name = "HARRISON WATER DISTRICT"
+county_fips = "23005"
+population = 863
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007086"
+name = "FRIENDLY VILLAGE OF GORHAM MHP"
+county_fips = "23005"
+population = 763
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.74
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090800"
+name = "KNIGHTS HILL ASSOCIATION"
+county_fips = "23005"
+population = 718
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003240"
+name = "PINE TREE MOBILE ESTATES"
+county_fips = "23005"
+population = 560
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091302"
+name = "PORTLAND WATER DISTRICT/STEEP FALLS"
+county_fips = "23005"
+population = 480
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092747"
+name = "MIDCOAST REGIONAL REDEVELOP AUTHORITY"
+county_fips = "23005"
+population = 363
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092260"
+name = "MILLSTONE APARTMENTS"
+county_fips = "23005"
+population = 156
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007009"
+name = "WARDTOWN PARK"
+county_fips = "23005"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092428"
+name = "NEW GLOUCESTER WATER DISTRICT"
+county_fips = "23005"
+population = 145
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0098233"
+name = "WHITE TAIL RIDGE ASSOCIATION"
+county_fips = "23005"
+population = 123
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090450"
+name = "DINGLEY SPRING ESTATES"
+county_fips = "23005"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092338"
+name = "CASCO INN RESIDENTIAL CARE"
+county_fips = "23005"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002893"
+name = "CRYSTAL SPRING ESTATES"
+county_fips = "23005"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007001"
+name = "DUCK-A-WAY ON CASCO BAY"
+county_fips = "23005"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095510"
+name = "POND & POND TRAILER PARK"
+county_fips = "23005"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092372"
+name = "WOOD POND VILLAGE"
+county_fips = "23005"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0094694"
+name = "DIPPER COVE ASSOCIATION"
+county_fips = "23005"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092339"
+name = "SANDY CREEK HOUSING"
+county_fips = "23005"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092307"
+name = "RAYMOND WOODS TOWNHOUSES"
+county_fips = "23005"
+population = 50
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0004228"
+name = "322 ROOSEVELT TRAIL"
+county_fips = "23005"
+population = 46
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 28.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091416"
+name = "SCARBOROUGH GARDENS"
+county_fips = "23005"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092293"
+name = "NORTHEASTERN ESTATES"
+county_fips = "23005"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092365"
+name = "BROOK HOLLOW"
+county_fips = "23005"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092318"
+name = "TIDAL BROOK DEVELOPMENT"
+county_fips = "23005"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090540"
+name = "FARMINGTON VILLAGE CORP WATER DEPT"
+county_fips = "23007"
+population = 4050
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.42
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091620"
+name = "WILTON WATER DEPARTMENT"
+county_fips = "23007"
+population = 2800
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091690"
+name = "SUGARLOAF WATER ASSOCIATION"
+county_fips = "23007"
+population = 1730
+source_type = "SW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 2.98
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091330"
+name = "RANGELEY WATER DISTRICT"
+county_fips = "23007"
+population = 1378
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090740"
+name = "JAY VILLAGE WATER DISTRICT"
+county_fips = "23007"
+population = 975
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090780"
+name = "KINGFIELD WATER DISTRICT"
+county_fips = "23007"
+population = 950
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091260"
+name = "MT BLUE STANDARD WATER DISTRICT"
+county_fips = "23007"
+population = 650
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091530"
+name = "STRONG WATER DISTRICT"
+county_fips = "23007"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091160"
+name = "NORTH JAY WATER DISTRICT"
+county_fips = "23007"
+population = 500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091520"
+name = "EUSTIS WATER DEPARTMENT"
+county_fips = "23007"
+population = 475
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091080"
+name = "NEW SHARON WATER DISTRICT"
+county_fips = "23007"
+population = 245
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090530"
+name = "FARMINGTON FALLS STD WATER DIST"
+county_fips = "23007"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092361"
+name = "OQUOSSOC STANDARD WATER SYSTEM"
+county_fips = "23007"
+population = 88
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090120"
+name = "TOWN OF BAR HARBOR- WATER DIVISION"
+county_fips = "23009"
+population = 4443
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090520"
+name = "ELLSWORTH WATER DEPARTMENT"
+county_fips = "23009"
+population = 3910
+source_type = "SW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091490"
+name = "SOUTHWEST HARBOR WATER & SEWER DISTRICT"
+county_fips = "23009"
+population = 2480
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090280"
+name = "MAINE WATER COMPANY BUCKSPORT DIVISION"
+county_fips = "23009"
+population = 1700
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091140"
+name = "MOUNT DESERT WATER DIST NORTH"
+county_fips = "23009"
+population = 1623
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.48
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090330"
+name = "CASTINE WATER DEPARTMENT"
+county_fips = "23009"
+population = 983
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091420"
+name = "MOUNT DESERT WATER DIST -SEAL"
+county_fips = "23009"
+population = 865
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.77
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091630"
+name = "WINTER HARBOR WATER DISTRICT"
+county_fips = "23009"
+population = 700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091510"
+name = "STONINGTON WATER COMPANY"
+county_fips = "23009"
+population = 683
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090570"
+name = "FRANKLIN WATER DEPARTMENT"
+county_fips = "23009"
+population = 420
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2025
+pfas_peak_ppt = 3.3
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090890"
+name = "LONG POND WATER DISTRICT"
+county_fips = "23009"
+population = 308
+source_type = "SW"
+health_vio_3yr = 8
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090360"
+name = "COLD SPRING WATER COMPANY"
+county_fips = "23009"
+population = 305
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007242"
+name = "SUN HANCOCK HEIGHTS- EAST"
+county_fips = "23009"
+population = 158
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0107242"
+name = "SUN HANCOCK HEIGHTS-WEST"
+county_fips = "23009"
+population = 155
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092265"
+name = "PARKER RIDGE RETIREMENT COMMUNITY"
+county_fips = "23009"
+population = 120
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092722"
+name = "SILVER LAKE ESTATES"
+county_fips = "23009"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095663"
+name = "BIRCH TREE MEADOWS MHP"
+county_fips = "23009"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002527"
+name = "HANCOCK VILLAGE MHP"
+county_fips = "23009"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0015106"
+name = "SHERWOOD FOREST MHP"
+county_fips = "23009"
+population = 68
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092110"
+name = "BLUE HILL TERRACE"
+county_fips = "23009"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090425"
+name = "DEER RUN APTS"
+county_fips = "23009"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007237"
+name = "CRESCENT MOBILE HOME PARK"
+county_fips = "23009"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092875"
+name = "COASTAL ESTATES"
+county_fips = "23009"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 15
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090145"
+name = "BENJAMIN RIVER APTS"
+county_fips = "23009"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002245"
+name = "HARRIMAN COVE PARK LLC"
+county_fips = "23009"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095655"
+name = "SPINSFIELD COMMONS"
+county_fips = "23009"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092120"
+name = "STONINGTON MANOR"
+county_fips = "23009"
+population = 44
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007233"
+name = "BIRCH HAVEN TRAILER PARK"
+county_fips = "23009"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092165"
+name = "HARBOR VIEW I & II"
+county_fips = "23009"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092060"
+name = "SOUTH PENOBSCOT WATER ASSOCIATION"
+county_fips = "23009"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090750"
+name = "KENNEBEC WATER DISTRICT"
+county_fips = "23011"
+population = 22060
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.87
+lead_year = 2024
+pfas_peak_ppt = 6.4
+pfas_peak_name = "PFOA"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "ME0090080"
+name = "GREATER AUGUSTA UTILITY DISTRICT"
+county_fips = "23011"
+population = 13750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090610"
+name = "GARDINER WATER DISTRICT"
+county_fips = "23011"
+population = 9000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.44
+lead_year = 2027
+pfas_peak_ppt = 4.2
+pfas_peak_name = "PFHxS"
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091190"
+name = "MAINE WATER COMPANY OAKLAND DIVISION"
+county_fips = "23011"
+population = 2873
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091650"
+name = "WINTHROP UTILITIES DISTRICT"
+county_fips = "23011"
+population = 2750
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090650"
+name = "HALLOWELL WATER DISTRICT"
+county_fips = "23011"
+population = 2300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090350"
+name = "CLINTON WATER DISTRICT"
+county_fips = "23011"
+population = 1013
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091020"
+name = "MONMOUTH WATER ASSOCIATION"
+county_fips = "23011"
+population = 588
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090500"
+name = "EAST VASSALBORO WATER COMPANY LLC"
+county_fips = "23011"
+population = 205
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0009171"
+name = "BLUE ROCK COOPERATIVE"
+county_fips = "23011"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0004250"
+name = "PINE RIDGE VILLAGE"
+county_fips = "23011"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095635"
+name = "AVERILLS MOBILE HOME PARK"
+county_fips = "23011"
+population = 83
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095650"
+name = "DIRIGO MOBILE HOME PARK"
+county_fips = "23011"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095660"
+name = "TOWN AND COUNTRY WAYS MHP"
+county_fips = "23011"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.62
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0004295"
+name = "SQUIRE COURT LLC"
+county_fips = "23011"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095600"
+name = "ROUND STONE MOBILE HOME PARK"
+county_fips = "23011"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090815"
+name = "POND ACRES LLC"
+county_fips = "23011"
+population = 65
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092291"
+name = "SUMMER HAVEN APARTMENTS-BLDG 1"
+county_fips = "23011"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0005825"
+name = "GREENLEDGE PARK LLC"
+county_fips = "23011"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092100"
+name = "READFIELD CORNER WATER ASSOCIATION"
+county_fips = "23011"
+population = 54
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0005192"
+name = "KENNEBEC MOBILE HOME PARK"
+county_fips = "23011"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092255"
+name = "EAST PITTSTON WATER DISTRICT"
+county_fips = "23011"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095685"
+name = "TOGUS POND MOBILE HOME PARK"
+county_fips = "23011"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091590"
+name = "WEEKS MILLS WATER SYSTEM"
+county_fips = "23011"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0005826"
+name = "BROOKSIDE MHP"
+county_fips = "23011"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0019577"
+name = "LAKES REGION APARTMENTS"
+county_fips = "23011"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092915"
+name = "OAK HILL MOBILE HOME PARK"
+county_fips = "23011"
+population = 33
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0001194"
+name = "DEER RIDGE MOBILE HOME PARK"
+county_fips = "23011"
+population = 33
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095719"
+name = "BROCKS MOBILE HOME PARK"
+county_fips = "23011"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095679"
+name = "HALLOWELL ROAD MOBILE HOME PARK"
+county_fips = "23011"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0292291"
+name = "SUMMER HAVEN APARTMENTS-BLDG 3"
+county_fips = "23011"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090300"
+name = "MAINE WATER COMPANY CAMDEN & ROCKLAND"
+county_fips = "23013"
+population = 21315
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091550"
+name = "VINALHAVEN WATER DISTRICT"
+county_fips = "23013"
+population = 1053
+source_type = "SW"
+health_vio_3yr = 7
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091565"
+name = "MAINE WATER COMPANY WARREN DIVISION"
+county_fips = "23013"
+population = 815
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091130"
+name = "NORTH HAVEN WATER DEPARTMENT"
+county_fips = "23013"
+population = 740
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.64
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092335"
+name = "TENANTS HARBOR WATER DISTRICT"
+county_fips = "23013"
+population = 378
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091290"
+name = "PORT CLYDE WATER DISTRICT"
+county_fips = "23013"
+population = 330
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091537"
+name = "MAINE WATER COMPANY UNION DIVISION"
+county_fips = "23013"
+population = 238
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002346"
+name = "MOUNTAINSIDE MOBILE HOME PARK"
+county_fips = "23013"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092040"
+name = "FRIENDSHIP WATER DEPARTMENT"
+county_fips = "23013"
+population = 85
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092552"
+name = "ELLIOTT APARTMENTS"
+county_fips = "23013"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095190"
+name = "CRAWFORD COMMONS"
+county_fips = "23013"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092371"
+name = "FOUR WINDS HOMEOWNERS ASSN"
+county_fips = "23013"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0392711"
+name = "VILLAGE AT ROCKPORT #4"
+county_fips = "23013"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092711"
+name = "VILLAGE AT ROCKPORT #1"
+county_fips = "23013"
+population = 30
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0192711"
+name = "VILLAGE AT ROCKPORT #2"
+county_fips = "23013"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0292711"
+name = "VILLAGE AT ROCKPORT #3"
+county_fips = "23013"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090200"
+name = "BOOTHBAY REGION WATER DISTRICT"
+county_fips = "23015"
+population = 8448
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090410"
+name = "GREAT SALT BAY SANITARY DISTRICT"
+county_fips = "23015"
+population = 2143
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091660"
+name = "WISCASSET WATER DISTRICT"
+county_fips = "23015"
+population = 1970
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091560"
+name = "WALDOBORO WATER DEPT"
+county_fips = "23015"
+population = 1065
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095530"
+name = "INDIAN RUN ESTATES LLC"
+county_fips = "23015"
+population = 103
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0008716"
+name = "WHIPPOORWILL HILL MOBILE HOME"
+county_fips = "23015"
+population = 85
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0014643"
+name = "MAPLEWOOD MOBILE HOME PARK"
+county_fips = "23015"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092325"
+name = "EAST RIDGE MOBILE HOME PARK"
+county_fips = "23015"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095595"
+name = "BROOKSIDE MOBILE HOME COURT"
+county_fips = "23015"
+population = 58
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002093"
+name = "PEMAQUID VILLAS MHP"
+county_fips = "23015"
+population = 53
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0006513"
+name = "PINES MOBILE HOME PARK LLC"
+county_fips = "23015"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092303"
+name = "DRESDEN WATER DEPARTMENT"
+county_fips = "23015"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091380"
+name = "RUMFORD WATER DISTRICT"
+county_fips = "23017"
+population = 4050
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091230"
+name = "PARIS UTILITY DISTRICT"
+county_fips = "23017"
+population = 2940
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090970"
+name = "MEXICO WATER DISTRICT"
+county_fips = "23017"
+population = 2425
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090600"
+name = "FRYEBURG WATER COMPANY"
+county_fips = "23017"
+population = 2085
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091180"
+name = "NORWAY WATER DISTRICT"
+county_fips = "23017"
+population = 2043
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090160"
+name = "BETHEL WATER DISTRICT"
+county_fips = "23017"
+population = 1813
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090460"
+name = "DIXFIELD WATER & SEWER DEPT"
+county_fips = "23017"
+population = 1415
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091220"
+name = "OXFORD WATER DISTRICT"
+county_fips = "23017"
+population = 1100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091600"
+name = "WEST PARIS WATER DISTRICT"
+county_fips = "23017"
+population = 540
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090270"
+name = "BUCKFIELD VILLAGE CORPORATION"
+county_fips = "23017"
+population = 425
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090050"
+name = "ANDOVER WATER DISTRICT"
+county_fips = "23017"
+population = 265
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090310"
+name = "CANTON WATER DISTRICT"
+county_fips = "23017"
+population = 243
+source_type = "SW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091870"
+name = "MT ABRAM CHALET ASSOCIATION"
+county_fips = "23017"
+population = 160
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090690"
+name = "HEBRON WATER COMPANY"
+county_fips = "23017"
+population = 90
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095630"
+name = "CANTON POINT PARK"
+county_fips = "23017"
+population = 88
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090110"
+name = "BANGOR WATER DISTRICT"
+county_fips = "23019"
+population = 27298
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.45
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090220"
+name = "BREWER WATER DEPARTMENT"
+county_fips = "23019"
+population = 8860
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091200"
+name = "OLD TOWN WATER DISTRICT"
+county_fips = "23019"
+population = 7648
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091210"
+name = "ORONO-VEAZIE WATER DISTRICT"
+county_fips = "23019"
+population = 5793
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090990"
+name = "MAINE WATER COMPANY MILLINOCKET DIVISION"
+county_fips = "23019"
+population = 5400
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090660"
+name = "HAMPDEN WATER DISTRICT"
+county_fips = "23019"
+population = 4800
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.52
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090860"
+name = "LINCOLN WATER DISTRICT"
+county_fips = "23019"
+population = 3020
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.96
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090440"
+name = "DEXTER UTILITY  DISTRICT"
+county_fips = "23019"
+population = 2338
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091150"
+name = "EAST MILLINOCKET WATER WORKS"
+county_fips = "23019"
+population = 2133
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091100"
+name = "NEWPORT WATER DISTRICT"
+county_fips = "23019"
+population = 1900
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090710"
+name = "HOWLAND WATER DEPARTMENT"
+county_fips = "23019"
+population = 1025
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090342"
+name = "MOUNTAIN VIEW CORRECTIONAL FACILITY"
+county_fips = "23019"
+population = 468
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007363"
+name = "CEDAR HAVEN MHC"
+county_fips = "23019"
+population = 395
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091240"
+name = "PATTEN WATER DEPT"
+county_fips = "23019"
+population = 338
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0001363"
+name = "STREAMSIDE PINES MOBILE HOME PARK"
+county_fips = "23019"
+population = 183
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007543"
+name = "COUNTRY MOBILE HOME PARK"
+county_fips = "23019"
+population = 155
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092270"
+name = "PLYMOUTH WATER DISTRICT"
+county_fips = "23019"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0001978"
+name = "DOVER REALTY VENTURES MHP LLC"
+county_fips = "23019"
+population = 145
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095640"
+name = "HOMESTEAD ESTATES LLC"
+county_fips = "23019"
+population = 125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002580"
+name = "VILLAGE GREEN MHP"
+county_fips = "23019"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095656"
+name = "SOUTH SLOPE ESTATES MHP"
+county_fips = "23019"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003060"
+name = "GRANDEUR MOBILE HOME ESTATES"
+county_fips = "23019"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0008690"
+name = "WOODED GROVE MOBILE HOME PARK"
+county_fips = "23019"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095699"
+name = "HINGHAM HEIGHTS"
+county_fips = "23019"
+population = 90
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007154"
+name = "EVERGREEN COMMUNITY MH PARK"
+county_fips = "23019"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092305"
+name = "CORINNA WATER DISTRICT"
+county_fips = "23019"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0105637"
+name = "HAVASU PINES MHP"
+county_fips = "23019"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095717"
+name = "WILLOWBROOK MOBILE HOME PARK"
+county_fips = "23019"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002577"
+name = "WINDSWEPT ESTATES MH PARK"
+county_fips = "23019"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090373"
+name = "SCROGGINS MOBILE HOME PARK"
+county_fips = "23019"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0005645"
+name = "STILLWATER MOBILE HOME PARK"
+county_fips = "23019"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095701"
+name = "STREETS MOBILE HOME PARK"
+county_fips = "23019"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0005637"
+name = "HAVASU PINES MHP #1"
+county_fips = "23019"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092791"
+name = "ROCKY RIDGE SUBDIVISION"
+county_fips = "23019"
+population = 64
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092155"
+name = "HOLDEN SQUARE APARTMENTS"
+county_fips = "23019"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091750"
+name = "PERSISTENCE SENIORS HOUSING"
+county_fips = "23019"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090378"
+name = "CORINTHIAN MANOR"
+county_fips = "23019"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090615"
+name = "SUNNY GABLES- GLENBURN HOUSING"
+county_fips = "23019"
+population = 60
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091780"
+name = "FAIRGROUND APARTMENTS"
+county_fips = "23019"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092298"
+name = "TOWN HALL APTS - LAGRANGE"
+county_fips = "23019"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090205"
+name = "BOULIER PLACE APTS"
+county_fips = "23019"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091373"
+name = "TOWNE CENTER-RIDGEWOOD APARTMENTS"
+county_fips = "23019"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0009003"
+name = "VIGNEAULTS MOBILE HOME PARK"
+county_fips = "23019"
+population = 53
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092327"
+name = "GREENWOOD GARDEN APARTMENTS"
+county_fips = "23019"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007372"
+name = "GEORGE POND ESTATES LLC"
+county_fips = "23019"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095340"
+name = "MAPLE RIDGE MOBILE HOME PARK"
+county_fips = "23019"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0008921"
+name = "TOWN & COUNTRY TRAILER PARK"
+county_fips = "23019"
+population = 48
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007374"
+name = "TOWN & COUNTRY MOTEL APARTMENTS"
+county_fips = "23019"
+population = 44
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007336"
+name = "HERMON MHP LLC"
+county_fips = "23019"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0192791"
+name = "ROCKY RIDGE SUBDIVISION II"
+county_fips = "23019"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0093806"
+name = "FAITH BIBLE COLLEGE INTERNATIONAL"
+county_fips = "23019"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090949"
+name = "MATTAWAMKEAG HOUSING CORP"
+county_fips = "23019"
+population = 33
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092292"
+name = "EXETER WATER DEPARTMENT"
+county_fips = "23019"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0001972"
+name = "EVERGREEN MOBILE HOME PARK"
+county_fips = "23019"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090470"
+name = "DOVER-FOXCROFT WATER DISTRICT"
+county_fips = "23021"
+population = 2400
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091000"
+name = "MILO WATER DISTRICT"
+county_fips = "23021"
+population = 1720
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 15
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090640"
+name = "GUILFORD-SANGERVILLE UTILITIES DISTRICT"
+county_fips = "23021"
+population = 1535
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090630"
+name = "MAINE WATER COMPANY GREENVILLE DIVISION"
+county_fips = "23021"
+population = 1335
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090240"
+name = "BROWNVILLE JCT WATER DEPT"
+county_fips = "23021"
+population = 663
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091030"
+name = "MONSON UTILITIES DISTRICT"
+county_fips = "23021"
+population = 298
+source_type = "GW"
+health_vio_3yr = 4
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090250"
+name = "BROWNVILLE WATER DEPARTMENT"
+county_fips = "23021"
+population = 253
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0008251"
+name = "THREE RIVERS M H COMMUNITY"
+county_fips = "23021"
+population = 63
+source_type = "GW"
+health_vio_3yr = 6
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0094501"
+name = "COVERED BRIDGE APARTMENTS"
+county_fips = "23021"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090130"
+name = "BATH WATER DISTRICT"
+county_fips = "23023"
+population = 9205
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091370"
+name = "RICHMOND UTILITIES DISTRICT"
+county_fips = "23023"
+population = 1492
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090210"
+name = "BOWDOINHAM WATER DISTRICT"
+county_fips = "23023"
+population = 738
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003374"
+name = "TOPSHAM MOBILE HOME PARK INC"
+county_fips = "23023"
+population = 243
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095240"
+name = "HILLHOUSE INC"
+county_fips = "23023"
+population = 146
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003375"
+name = "CATHANCE TRAILER PARK"
+county_fips = "23023"
+population = 135
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.43
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0008855"
+name = "PINEWOOD ACRES TRAILER PARK"
+county_fips = "23023"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092363"
+name = "MEADOWVIEW APARTMENTS"
+county_fips = "23023"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003377"
+name = "HAPPY TRAILS MHP"
+county_fips = "23023"
+population = 33
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091450"
+name = "MAINE WATER COMPANY SKOWHEGAN DIVISION"
+county_fips = "23025"
+population = 6105
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090930"
+name = "ANSON AND MADISON WATER DISTRICT"
+county_fips = "23025"
+population = 5568
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091280"
+name = "PITTSFIELD WATER DEPT"
+county_fips = "23025"
+population = 3228
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090730"
+name = "JACKMAN UTILITY DISTRICT"
+county_fips = "23025"
+population = 1125
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090180"
+name = "BINGHAM WATER DISTRICT"
+county_fips = "23025"
+population = 1075
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091110"
+name = "NORRIDGEWOCK WATER DISTRICT"
+county_fips = "23025"
+population = 1055
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.87
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090680"
+name = "MAINE WATER COMPANY HARTLAND DIVISION"
+county_fips = "23025"
+population = 1043
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091460"
+name = "SOLON WATER DISTRICT"
+county_fips = "23025"
+population = 475
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003017"
+name = "RIVERSIDE TERRACE"
+county_fips = "23025"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091050"
+name = "MOSCOW WATER DISTRICT"
+county_fips = "23025"
+population = 313
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0005693"
+name = "PLEASANT ACRES ESTATES"
+county_fips = "23025"
+population = 193
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091090"
+name = "NEW PORTLAND WATER DISTRICT"
+county_fips = "23025"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095610"
+name = "TIMBERLINE VILLAGE"
+county_fips = "23025"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0000225"
+name = "GOOD WILL HOME ASSOCIATION"
+county_fips = "23025"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091500"
+name = "STARKS WATER DISTRICT"
+county_fips = "23025"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092853"
+name = "SUNRISE SERENITY TP"
+county_fips = "23025"
+population = 38
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 4.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092499"
+name = "LYNNS WAY"
+county_fips = "23025"
+population = 33
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.52
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090140"
+name = "BELFAST WATER DISTRICT"
+county_fips = "23027"
+population = 5698
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.96
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091440"
+name = "SEARSPORT WATER DISTRICT"
+county_fips = "23027"
+population = 2763
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091640"
+name = "WINTERPORT WATER DISTRICT"
+county_fips = "23027"
+population = 763
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.54
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091165"
+name = "NORTHPORT VILLAGE CORP WATER DEPT"
+county_fips = "23027"
+population = 550
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091040"
+name = "MORRILL VILLAGE WATER DISTRICT"
+county_fips = "23027"
+population = 143
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091400"
+name = "THE SANDY POINT WATER COMPANY"
+county_fips = "23027"
+population = 98
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092433"
+name = "BELFAST COHOUSING & ECOVILLAGE CONDOS"
+county_fips = "23027"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095550"
+name = "BIRCHWOOD TRAILER PARK"
+county_fips = "23027"
+population = 90
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.76
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095570"
+name = "UNITY BY THE STREAM LLC"
+county_fips = "23027"
+population = 88
+source_type = "GW"
+health_vio_3yr = 10
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0094847"
+name = "DUCKTRAP HARBOR CONDOMINIUMS"
+county_fips = "23027"
+population = 83
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095560"
+name = "PIPER STREAM MOBILE HOME PARK"
+county_fips = "23027"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003342"
+name = "HOWARDS TRAILER PARK"
+county_fips = "23027"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091850"
+name = "MOOSEHEAD TRAIL VILLAGE"
+county_fips = "23027"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091860"
+name = "SANDY STREAM VILLAGE"
+county_fips = "23027"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092893"
+name = "WHISPERING PINES MHP"
+county_fips = "23027"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092190"
+name = "SCHOOL STREET VILLAGE"
+county_fips = "23027"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092299"
+name = "LAKE ST GEORGE APARTMENTS"
+county_fips = "23027"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0094466"
+name = "BLACK HORSE INN"
+county_fips = "23027"
+population = 38
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090290"
+name = "CALAIS WATER DEPT"
+county_fips = "23029"
+population = 2775
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090510"
+name = "PASSAMAQUODDY WATER DISTRICT"
+county_fips = "23029"
+population = 2125
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090900"
+name = "LUBEC WATER  DISTRICT"
+county_fips = "23029"
+population = 1775
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.81
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090100"
+name = "BAILEYVILLE UTILITIES DISTRICT"
+county_fips = "23029"
+population = 1688
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.68
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090910"
+name = "MACHIAS WATER COMPANY"
+county_fips = "23029"
+population = 1390
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090719"
+name = "INDIAN TOWNSHIP TRIBAL WATER SYSTEM"
+county_fips = "23029"
+population = 535
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090980"
+name = "MILBRIDGE WATER DISTRICT"
+county_fips = "23029"
+population = 405
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090420"
+name = "DANFORTH WATER DISTRICT"
+county_fips = "23029"
+population = 313
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091320"
+name = "QUANTABACOOK WATER DISTRICT"
+county_fips = "23029"
+population = 303
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.62
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090010"
+name = "ADDISON POINT WATER DISTRICT"
+county_fips = "23029"
+population = 168
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091055"
+name = "NARRAGUAGUS ESTATES"
+county_fips = "23029"
+population = 97
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0004628"
+name = "MACHIAS TRAILER PARK"
+county_fips = "23029"
+population = 89
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092388"
+name = "PRINCETON WATER DISTRICT"
+county_fips = "23029"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0098560"
+name = "DOWNEAST CORRECTIONAL FACILITY"
+county_fips = "23029"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090745"
+name = "GAELIC SQUARE HOUSING"
+county_fips = "23029"
+population = 50
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091285"
+name = "PLEASANT VIEW MANOR"
+county_fips = "23029"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090030"
+name = "ALLEN WATER COMPANY"
+county_fips = "23029"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095575"
+name = "BOUDREAU TRAILER PARK"
+county_fips = "23029"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092296"
+name = "HADLEYS LAKE APARTMENTS"
+county_fips = "23029"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090427"
+name = "DENNYSVILLE HOUSING"
+county_fips = "23029"
+population = 43
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092287"
+name = "COUNTRY VIEW APARTMENTS"
+county_fips = "23029"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091830"
+name = "US COAST GUARD STATION-JONESPORT"
+county_fips = "23029"
+population = 25
+source_type = "SW"
+health_vio_3yr = 12
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090170"
+name = "MAINE WATER COMPANY BIDDEFORD SACO DIV"
+county_fips = "23031"
+population = 42508
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090760"
+name = "KENNEBUNK, KENNEBUNKPORT & WELLS WD"
+county_fips = "23031"
+population = 35663
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090790"
+name = "KITTERY WATER DISTRICT"
+county_fips = "23031"
+population = 14478
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091410"
+name = "SANFORD WATER DISTRICT"
+county_fips = "23031"
+population = 14328
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2026
+pfas_peak_ppt = 7.1
+pfas_peak_name = "PFOS"
+pfas_exceeds_epa = true
+
+[[utility]]
+pwsid = "ME0091680"
+name = "YORK WATER DISTRICT"
+county_fips = "23031"
+population = 13675
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091470"
+name = "SOUTH BERWICK WATER DISTRICT"
+county_fips = "23031"
+population = 3722
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090811"
+name = "LAKE ARROWHEAD COMMUNITY INC"
+county_fips = "23031"
+population = 3500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090150"
+name = "BERWICK WATER DEPARTMENT"
+county_fips = "23031"
+population = 2845
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091120"
+name = "NORTH BERWICK WATER DISTRICT"
+county_fips = "23031"
+population = 2125
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090770"
+name = "MAINE WATER COMPANY KEZAR FALLS DIVISION"
+county_fips = "23031"
+population = 1115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090020"
+name = "ALFRED WATER DISTRICT"
+county_fips = "23031"
+population = 783
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090380"
+name = "CORNISH WATER DISTRICT"
+county_fips = "23031"
+population = 758
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0090850"
+name = "LIMERICK WATER DISTRICT"
+county_fips = "23031"
+population = 625
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092250"
+name = "WATERBORO WATER DISTRICT"
+county_fips = "23031"
+population = 470
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0009644"
+name = "KEYWOOD MANOR MHP LLC"
+county_fips = "23031"
+population = 411
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092323"
+name = "OLD MARSH CONDOMINIUM"
+county_fips = "23031"
+population = 325
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092741"
+name = "HIGHPINE VILLAGE"
+county_fips = "23031"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0006735"
+name = "MARSHWOOD ESTATES"
+county_fips = "23031"
+population = 270
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007736"
+name = "COLONIAL MOBILE HOME PARK"
+county_fips = "23031"
+population = 270
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091665"
+name = "WOODLAND HILLS CONDO ASSOCIATION"
+county_fips = "23031"
+population = 253
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0091360"
+name = "PINE SPRING ROADS & WATER"
+county_fips = "23031"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0001009"
+name = "SHADY OAKS MOBILE HOME PARK"
+county_fips = "23031"
+population = 185
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0.68
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002809"
+name = "ESTES LAKE MOBILE HOME PARK"
+county_fips = "23031"
+population = 172
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095658"
+name = "BLUEBERRY RIDGE MOBILE VILLAGE"
+county_fips = "23031"
+population = 138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007990"
+name = "HIDDEN LAKE VILLAGE LLC"
+county_fips = "23031"
+population = 133
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003907"
+name = "HIGHPINE MOBILE HOME COURT"
+county_fips = "23031"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007963"
+name = "LIMERICK MOBILE HOME PARK LLC"
+county_fips = "23031"
+population = 115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0002782"
+name = "PINEWOOD PARK"
+county_fips = "23031"
+population = 108
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095659"
+name = "THE PINES AT ARUNDEL"
+county_fips = "23031"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0001006"
+name = "CHARTER OAKS VILLAGE COOPERATIVE"
+county_fips = "23031"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0107379"
+name = "TANGLEWOOD MOBILE ESTATES 2"
+county_fips = "23031"
+population = 103
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0095525"
+name = "SUNRISE HILL ESTATES"
+county_fips = "23031"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0008164"
+name = "OAKWOOD MOBILE COMMUNITY ASSOCIATION"
+county_fips = "23031"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0108164"
+name = "OAKWOOD MOBILE COMMUNITY ASSOCIATION-2"
+county_fips = "23031"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007378"
+name = "RIVERS EDGE MOBILE HOME COMMUNITY"
+county_fips = "23031"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092341"
+name = "BURNT MILL SETTLEMENT"
+county_fips = "23031"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0020883"
+name = "YORK COUNTY SHELTERS"
+county_fips = "23031"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092288"
+name = "MARSH BROOK ESTATES"
+county_fips = "23031"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003660"
+name = "TWIN PINES ESTATES #1"
+county_fips = "23031"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092654"
+name = "CROSSROADS COMMUNITY MHP"
+county_fips = "23031"
+population = 57
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092367"
+name = "APPLEWOOD"
+county_fips = "23031"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0103660"
+name = "TWIN PINES ESTATES #2"
+county_fips = "23031"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0007731"
+name = "EVERGREEN ESTATES OF LEBANON LLC"
+county_fips = "23031"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092364"
+name = "HARMON PINES DEVELOPMENT"
+county_fips = "23031"
+population = 50
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092708"
+name = "CLARKS MILLS APARTMENTS"
+county_fips = "23031"
+population = 42
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092475"
+name = "PINETREE VILLAGE HOMEOWNERS ASSOCIATION"
+county_fips = "23031"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092366"
+name = "ELWELL FARMS"
+county_fips = "23031"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0003990"
+name = "PHEASANT HILL MHP"
+county_fips = "23031"
+population = 35
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092709"
+name = "COUNTRYSIDE APARTMENTS"
+county_fips = "23031"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "ME0092710"
+name = "SACO RIVER APARTMENTS"
+county_fips = "23031"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+

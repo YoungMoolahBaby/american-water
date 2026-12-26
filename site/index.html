@@ -88,7 +88,8 @@
         <span>52 jurisdictions + Tribal overlay</span>
         <span>52 L4 blueprints</span>
         <span>Tribal L4 overlay</span>
-        <span>277 utilities</span>
+        <span>277 flagship cities</span>
+        <span>3,221 counties &middot; 48,374 active CWS</span>
         <span>72 hubs &middot; 106 corridors (+10,147 MGD)</span>
         <span>134 capital projects ($80B&ndash;$95B)</span>
       </div>
@@ -102,6 +103,7 @@
         <strong>Minnesota</strong> is our flagship L4 engineering apex — part of <strong>53/53 L4 jurisdictions (107 CortenForge Goodhart-gated models)</strong> all running live in your browser via Rust&rarr;WASM.
       </div>
       <div class="vision-actions">
+        <a class="vision-cta" href="#national-county-search">Search 3,221 U.S. Counties &darr;</a>
         <a class="vision-cta" href="#national-funding-tool">Compare States &amp; Allocate Funding &darr;</a>
         <a class="vision-cta" href="minnesota/index.html">Open Minnesota L4 Blueprint &amp; Live WASM &rarr;</a>
       </div>
@@ -1165,6 +1167,54 @@
       </div>
       <div class="small muted" style="margin-bottom:0.4rem"><strong>Largest spare-capacity regional hubs (click any jurisdiction to inspect its L3.5 hub table &amp; corridors):</strong></div>
       <div class="tribal-spotlight-stats"><a class="tribal-stat-pill mono" href="illinois/index.html"><strong>IL</strong> +1,370 MGD (1 hubs · 2 corridors)</a><a class="tribal-stat-pill mono" href="michigan/index.html"><strong>MI</strong> +1,260 MGD (1 hubs · 2 corridors)</a><a class="tribal-stat-pill mono" href="california/index.html"><strong>CA</strong> +1,045 MGD (2 hubs · 2 corridors)</a><a class="tribal-stat-pill mono" href="nevada/index.html"><strong>NV</strong> +485 MGD (1 hubs · 2 corridors)</a><a class="tribal-stat-pill mono" href="maryland/index.html"><strong>MD</strong> +413 MGD (2 hubs · 1 corridors)</a><a class="tribal-stat-pill mono" href="missouri/index.html"><strong>MO</strong> +405 MGD (2 hubs · 2 corridors)</a></div>
+    </section>
+    <section class="card nc-card" id="national-county-search" data-counties-index="counties_index.json" aria-label="National All-County Search">
+      <div class="card-head">
+        <div>
+          <h2 class="section-h2" style="margin:0">Search Every U.S. County &amp; Parish (3,221 Counties · 48,374 Active CWS)</h2>
+          <p class="card-desc">Every county, parish, borough, independent city, and Puerto Rico municipio across all 50 states, D.C., and PR — compiled directly from EPA ECHO/SDWIS (<code>2026Q3</code>), EPA UCMR 5 (<code>July 2026</code>), and U.S. Census. Click any county to open its full utility roster and live Rust&rarr;WASM screening sliders.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="Filter all U.S. counties">
+          <button type="button" class="chip active" data-ncs-filter="all">All <span class="mono">3,221</span></button>
+          <button type="button" class="chip" data-ncs-filter="pfas">PFAS &gt; EPA MCL</button>
+          <button type="button" class="chip" data-ncs-filter="lead5">Lead &gt; 5 ppb</button>
+          <button type="button" class="chip" data-ncs-filter="vio">3-Yr Health Vio</button>
+          <button type="button" class="chip" data-ncs-filter="frag">15+ Small CWS</button>
+        </div>
+        <div class="filter-group" role="group" aria-label="Sort all U.S. counties">
+          <button type="button" class="chip active" data-ncs-sort="risk">Sort: Priority Risk</button>
+          <button type="button" class="chip" data-ncs-sort="pfas">Peak PFAS</button>
+          <button type="button" class="chip" data-ncs-sort="lead">Peak Lead</button>
+          <button type="button" class="chip" data-ncs-sort="vio">Health Vio CWS</button>
+          <button type="button" class="chip" data-ncs-sort="small">Small Systems</button>
+          <button type="button" class="chip" data-ncs-sort="pop">Population</button>
+        </div>
+        <div class="toolbar-right">
+          <input type="search" id="ncs-search" class="search-input" placeholder="Search county, parish, state (e.g. Ramsey MN, Harris TX, FIPS)..." aria-label="Search all U.S. counties">
+        </div>
+      </div>
+      <div class="small muted" id="ncs-status" style="margin-bottom:0.5rem">Loading 3,221-county index&hellip;</div>
+      <div class="table-wrap">
+        <table class="data-table" id="ncs-table">
+          <thead>
+            <tr>
+              <th>County / Parish &amp; State</th>
+              <th class="num">Population</th>
+              <th class="num">Active CWS</th>
+              <th class="num">3-Yr Health Vio</th>
+              <th class="num">Peak Lead (90th)</th>
+              <th class="num">Peak UCMR 5 PFAS</th>
+              <th>Explore</th>
+            </tr>
+          </thead>
+          <tbody id="ncs-tbody"></tbody>
+        </table>
+      </div>
+      <div class="nc-more-wrap">
+        <button type="button" class="chip" id="ncs-more" hidden>Show more counties</button>
+      </div>
     </section>
     <section class="card nc-card" id="national-cities">
       <div class="card-head">

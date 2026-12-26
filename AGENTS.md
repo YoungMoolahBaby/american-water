@@ -28,12 +28,16 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
   Rico + non-double-counted **Tribal Nations Federal Overlay** at
   `states/tribal_nations/`, 748 active Tribal CWS, $4.07B separate EPA 7th
   DWINSA need) have graduated to **100% L4 Engineering Blueprint** (**53/53**:
-  all 50 states, D.C., Puerto Rico & Indian Country / Tribal Nations; 277 total
-  utilities / 103.8M residents) and build into one unified pyramid site
-  (`site/index.html` with interactive 52-tile U.S. SVG map, National L4
-  Blueprint Rollup, National L3.5 Regionalization Backbone, Tribal Nations
-  spotlight, & 277-utility tap explorer, plus `site/<id>/index.html` for every
-  jurisdiction sharing root `style.css`/`app.js`/`explorer.wasm`).
+  all 50 states, D.C., Puerto Rico & Indian Country / Tribal Nations; 277
+  flagship utilities / 103.8M residents + all 3,221 U.S. counties/municipios &
+  48,374 active CWS via `data/counties.toml` / `states/*/data/counties.toml`)
+  and build into one unified pyramid site (`site/index.html` with interactive
+  52-tile U.S. SVG map, National L4 Blueprint Rollup, National Comparison &
+  Funding Allocator, Search All 3,221 Counties via `site/counties_index.json`,
+  National L3.5 Regionalization Backbone, Tribal Nations spotlight, &
+  277-utility tap explorer, plus `site/<id>/index.html` & lazy-loaded
+  `site/<id>/counties.json` for every jurisdiction sharing root
+  `style.css`/`app.js`/`explorer.wasm`).
 - `models/corridor_engine`: consolidated zero-leakage CortenForge (`0.10.0`)
   L4 engine housing **all 52 non-Minnesota jurisdictions (102 corridors)** inside
   an **8-crate Cargo workspace** (root + 5 flagship Minnesota crates +
@@ -76,11 +80,12 @@ verified snapshots to `data/` so `docs/` and `site/` stay zero-drift.
   `docs/GOVERNANCE.md`, `docs/BLUEPRINT.md`, `states/*/docs/*.md`, and
   `site/{index.html,states.html,style.css,app.js,<state>/index.html}`: written
   by the program. Never edit by hand.
-- `tests/scorecard.rs`: 39 root tests (162 workspace tests total across all
+- `tests/scorecard.rs`: 39 root tests (163 workspace tests total across all
   CortenForge models + `models/corridor_engine` + WASM + 53-jurisdiction
-  directory, U.S. tile map, National L4 Rollup, 277-utility explorer, 52/52
-  ATTAINS + 53/53 FY26 SRF + 53/53 project-anchor + 100% UCMR 5 PFAS +
-  structured SDWIS health-violation validation, and workspace cross-validation).
+  directory, U.S. tile map, National L4 Rollup, 277-utility explorer,
+  3,221-county / 48,374-CWS index & per-state JSON, 52/52 ATTAINS + 53/53 FY26
+  SRF + 53/53 project-anchor + 100% UCMR 5 PFAS + structured SDWIS
+  health-violation validation, and workspace cross-validation).
 - `.cargo/config.toml` is gitignored and sends build output to
   `D:/cargo-target/american-water` (C: is nearly full). Keep it that way.
 
@@ -185,4 +190,4 @@ All 50 U.S. states, D.C., Puerto Rico, and the Indian Country / Tribal Nations F
 4. All 4 Twin Cities regionalization vs. standalone corridors modeled in CortenForge with independent Goodhart gates and inline SVG visuals: South St. Paul <-> SPRWS (`models/interconnect`), East Metro 3M 5-city backbone (`models/east_metro`), Northeast Metro / White Bear Lake aquifer recovery (`models/northeast_metro`), and Non-Settlement hybrid RO/GAC brine minimization & joint powers (`models/joint_powers`) (`docs/REGIONAL.md`, View 3 of `site/index.html`)
 5. Governance, honest funding math, and 7 structural seams (`docs/GOVERNANCE.md`)
 6. Actionable 10-year **Twin Cities Regional Water Blueprint** (`data/blueprint.toml` -> `docs/BLUEPRINT.md`, View 5 of `site/index.html`) proving simultaneous McCarrons Triad fit (`31.7/44 MGD` avg, `37.6/42 MGD` peak across 725,763 residents; 950,398 total metro reach), `$222M–$323M` net avoided capital (`$298M–$399M` gross minus `$75.8M` shared peak expansion), and exact board/legislative levers
-7. Interactive 6-view static website (`site/index.html`) + zero-JS-toolchain Rust->WASM live sandbox (`models/explorer_wasm` -> `site/explorer.wasm`, ~562 KB, zero host imports) running **all 107 L4 models & all 992 Goodhart Gate checks across all 53/53 U.S. jurisdictions** live in `<1 ms` and deployed via GitHub Pages
+7. Interactive 7-view static website (`site/index.html` + `site/counties_index.json` + 52 lazy-loaded `site/<id>/counties.json` files covering 3,221 counties & 48,374 active CWS) + zero-JS-toolchain Rust->WASM live sandbox (`models/explorer_wasm` -> `site/explorer.wasm`, ~569 KB, zero host imports) running **all 107 L4 models & all 992 Goodhart Gate checks across all 53/53 U.S. jurisdictions + county-level screening** live in `<1 ms` and deployed via GitHub Pages

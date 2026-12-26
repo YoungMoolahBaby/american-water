@@ -1,0 +1,5090 @@
+[meta]
+state_id = "vermont"
+state_name = "Vermont"
+sdwis_release = "2026Q3"
+ucmr5_release = "July 2026"
+census_year = 2024
+source_sdwis = "https://echo.epa.gov/tools/data-downloads"
+source_ucmr5 = "https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule"
+source_census = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html"
+
+[[county]]
+fips = "50001"
+name = "Addison County"
+population = 37886
+cws_count = 9
+small_cws_count = 6
+cws_pop_served = 21775
+gw_cws_count = 7
+sw_cws_count = 2
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 8.6
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 3
+
+[[county]]
+fips = "50003"
+name = "Bennington County"
+population = 37185
+cws_count = 31
+small_cws_count = 28
+cws_pop_served = 30779
+gw_cws_count = 18
+sw_cws_count = 13
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 3
+max_lead_ppb = 12.6
+lead_over_5ppb_cws = 2
+pfas_exceed_cws = 0
+pfas_tested_cws = 4
+
+[[county]]
+fips = "50005"
+name = "Caledonia County"
+population = 30623
+cws_count = 20
+small_cws_count = 18
+cws_pop_served = 14867
+gw_cws_count = 16
+sw_cws_count = 4
+health_vio_cws = 5
+serious_vio_cws = 0
+health_vio_total = 5
+max_lead_ppb = 8.2
+lead_over_5ppb_cws = 3
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "50007"
+name = "Chittenden County"
+population = 170092
+cws_count = 48
+small_cws_count = 38
+cws_pop_served = 143704
+gw_cws_count = 25
+sw_cws_count = 23
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 3
+max_lead_ppb = 25.6
+lead_over_5ppb_cws = 3
+pfas_exceed_cws = 0
+pfas_tested_cws = 10
+
+[[county]]
+fips = "50009"
+name = "Essex County"
+population = 5993
+cws_count = 9
+small_cws_count = 9
+cws_pop_served = 3566
+gw_cws_count = 8
+sw_cws_count = 1
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 2.4
+lead_over_5ppb_cws = 0
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "50011"
+name = "Franklin County"
+population = 50902
+cws_count = 22
+small_cws_count = 20
+cws_pop_served = 22742
+gw_cws_count = 18
+sw_cws_count = 4
+health_vio_cws = 4
+serious_vio_cws = 0
+health_vio_total = 4
+max_lead_ppb = 13
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "50013"
+name = "Grand Isle County"
+population = 7509
+cws_count = 7
+small_cws_count = 7
+cws_pop_served = 7151
+gw_cws_count = 0
+sw_cws_count = 7
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 6.3
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "50015"
+name = "Lamoille County"
+population = 26233
+cws_count = 23
+small_cws_count = 22
+cws_pop_served = 14256
+gw_cws_count = 21
+sw_cws_count = 2
+health_vio_cws = 0
+serious_vio_cws = 0
+health_vio_total = 0
+max_lead_ppb = 16.4
+lead_over_5ppb_cws = 4
+pfas_exceed_cws = 0
+pfas_tested_cws = 1
+
+[[county]]
+fips = "50017"
+name = "Orange County"
+population = 29930
+cws_count = 20
+small_cws_count = 20
+cws_pop_served = 9966
+gw_cws_count = 19
+sw_cws_count = 1
+health_vio_cws = 1
+serious_vio_cws = 0
+health_vio_total = 1
+max_lead_ppb = 5.6
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 0
+
+[[county]]
+fips = "50019"
+name = "Orleans County"
+population = 27697
+cws_count = 24
+small_cws_count = 22
+cws_pop_served = 20105
+gw_cws_count = 20
+sw_cws_count = 4
+health_vio_cws = 3
+serious_vio_cws = 0
+health_vio_total = 3
+max_lead_ppb = 5.9
+lead_over_5ppb_cws = 1
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "50021"
+name = "Rutland County"
+population = 60369
+cws_count = 54
+small_cws_count = 52
+cws_pop_served = 45989
+gw_cws_count = 47
+sw_cws_count = 7
+health_vio_cws = 6
+serious_vio_cws = 0
+health_vio_total = 11
+max_lead_ppb = 118
+lead_over_5ppb_cws = 13
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[county]]
+fips = "50023"
+name = "Washington County"
+population = 60258
+cws_count = 42
+small_cws_count = 38
+cws_pop_served = 48516
+gw_cws_count = 34
+sw_cws_count = 8
+health_vio_cws = 7
+serious_vio_cws = 0
+health_vio_total = 23
+max_lead_ppb = 58
+lead_over_5ppb_cws = 4
+pfas_exceed_cws = 0
+pfas_tested_cws = 4
+
+[[county]]
+fips = "50025"
+name = "Windham County"
+population = 45985
+cws_count = 48
+small_cws_count = 45
+cws_pop_served = 36329
+gw_cws_count = 41
+sw_cws_count = 7
+health_vio_cws = 5
+serious_vio_cws = 0
+health_vio_total = 5
+max_lead_ppb = 19.5
+lead_over_5ppb_cws = 6
+pfas_exceed_cws = 0
+pfas_tested_cws = 3
+
+[[county]]
+fips = "50027"
+name = "Windsor County"
+population = 58046
+cws_count = 47
+small_cws_count = 45
+cws_pop_served = 45305
+gw_cws_count = 46
+sw_cws_count = 1
+health_vio_cws = 5
+serious_vio_cws = 0
+health_vio_total = 7
+max_lead_ppb = 98
+lead_over_5ppb_cws = 7
+pfas_exceed_cws = 0
+pfas_tested_cws = 2
+
+[[utility]]
+pwsid = "VT0005004"
+name = "MIDDLEBURY WATER DEPT"
+county_fips = "50001"
+population = 9379
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005010"
+name = "VERGENNES PANTON WATER DISTRICT"
+county_fips = "50001"
+population = 5100
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005001"
+name = "TRI TOWN WATER DISTRICT"
+county_fips = "50001"
+population = 3800
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005002"
+name = "BRISTOL WATER DEPT"
+county_fips = "50001"
+population = 2103
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005003"
+name = "EAST MIDDLEBURY FD 1"
+county_fips = "50001"
+population = 642
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005005"
+name = "STARKSBORO VILLAGE WATER COOP"
+county_fips = "50001"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005007"
+name = "LAZY BROOK MHP"
+county_fips = "50001"
+population = 205
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005006"
+name = "BROOKSIDE MHP"
+county_fips = "50001"
+population = 135
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005012"
+name = "WHITING WATER CORP"
+county_fips = "50001"
+population = 61
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005016"
+name = "BENNINGTON WATER DEPT"
+county_fips = "50003"
+population = 13250
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005024"
+name = "BROMLEY WATER COMPANY"
+county_fips = "50003"
+population = 4300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005022"
+name = "MANCHESTER WATER DEPT"
+county_fips = "50003"
+population = 4140
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005017"
+name = "NORTH BENNINGTON WATER DEPT"
+county_fips = "50003"
+population = 1700
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005013"
+name = "ARLINGTON WATER DEPT"
+county_fips = "50003"
+population = 1250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020184"
+name = "BENNINGTON COLLEGE"
+county_fips = "50003"
+population = 1000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005469"
+name = "SHAFTSBURY WATER SYSTEM"
+county_fips = "50003"
+population = 950
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020734"
+name = "POWNAL FIRE DISTRICT 2"
+county_fips = "50003"
+population = 682
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005020"
+name = "DORSET FIRE DISTRICT 1"
+county_fips = "50003"
+population = 530
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005028"
+name = "READSBORO TOWN OF"
+county_fips = "50003"
+population = 375
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005592"
+name = "PIPER RIDGE CONDOMINIUM"
+county_fips = "50003"
+population = 362
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020800"
+name = "100 MOUNTAIN VIEW ROAD PARK"
+county_fips = "50003"
+population = 290
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020791"
+name = "APPLEGATE APARTMENTS"
+county_fips = "50003"
+population = 273
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005633"
+name = "INTERVALE AT STRATTON"
+county_fips = "50003"
+population = 241
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005021"
+name = "EAST DORSET FIRE DISTRICT 1"
+county_fips = "50003"
+population = 192
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005026"
+name = "LAMPMAN WATER SYSTEM"
+county_fips = "50003"
+population = 133
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020801"
+name = "WHITE BIRCHES MHP"
+county_fips = "50003"
+population = 125
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005018"
+name = "WEST ROAD MHP"
+county_fips = "50003"
+population = 105
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005023"
+name = "MANCHESTER MHP"
+county_fips = "50003"
+population = 100
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005471"
+name = "GORE ROAD MHP"
+county_fips = "50003"
+population = 100
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005629"
+name = "WINHALL ACRES"
+county_fips = "50003"
+population = 84
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020760"
+name = "EAST MOUNTAIN MHP"
+county_fips = "50003"
+population = 76
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021254"
+name = "STRATTON WEST LEISURE LODGE CORPORATION"
+county_fips = "50003"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005646"
+name = "VILLAGE AT EAGLE RISE"
+county_fips = "50003"
+population = 63
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 8.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020775"
+name = "WILLOWS MHP"
+county_fips = "50003"
+population = 63
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005517"
+name = "POWNAL FIRE DISTRICT 3"
+county_fips = "50003"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005027"
+name = "ROYAL PINE VILLA"
+county_fips = "50003"
+population = 55
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020722"
+name = "MOUNTAIN VIEW COURT"
+county_fips = "50003"
+population = 53
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020091"
+name = "VILLAGE AT ORMSBY HILL HOA"
+county_fips = "50003"
+population = 52
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020990"
+name = "DORSET COMMUNITY HOUSING"
+county_fips = "50003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005645"
+name = "EVERGREEN MHP"
+county_fips = "50003"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005045"
+name = "ST JOHNSBURY WATER SYSTEM"
+county_fips = "50005"
+population = 5000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005040"
+name = "LYNDONVILLE WATER SYSTEM"
+county_fips = "50005"
+population = 4000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005039"
+name = "HARDWICK TOWN WATER SYSTEM"
+county_fips = "50005"
+population = 1900
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005503"
+name = "BURKE MOUNTAIN WATER CO"
+county_fips = "50005"
+population = 1058
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005037"
+name = "DANVILLE FIRE DISTRICT 1"
+county_fips = "50005"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005046"
+name = "ST JOHNSBURY CENTER F D 1"
+county_fips = "50005"
+population = 370
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005038"
+name = "EAST HARDWICK FIRE DISTRICT 1"
+county_fips = "50005"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005029"
+name = "BARNET FIRE DISTRICT #2"
+county_fips = "50005"
+population = 205
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005048"
+name = "SUTTON WATER SYSTEM"
+county_fips = "50005"
+population = 185
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005441"
+name = "MCINDOE FALLS FIRE DISTRICT 3"
+county_fips = "50005"
+population = 176
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021054"
+name = "NORTHEAST KINGDOM MHP"
+county_fips = "50005"
+population = 156
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005042"
+name = "PEACHAM FIRE DISTRICT 1"
+county_fips = "50005"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005033"
+name = "BURKE FIRE DISTRICT 1"
+county_fips = "50005"
+population = 142
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005031"
+name = "PASSUMPSIC FIRE DISTRICT 1"
+county_fips = "50005"
+population = 140
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005537"
+name = "KARME CHOLING"
+county_fips = "50005"
+population = 140
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005043"
+name = "RYEGATE FIRE DISTRICT 2"
+county_fips = "50005"
+population = 131
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005041"
+name = "LYN HAVEN FIRE DISTRICT 1"
+county_fips = "50005"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005555"
+name = "WEST BURKE HOUSING"
+county_fips = "50005"
+population = 64
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005381"
+name = "SHEFFIELD FIRE DISTRICT 1"
+county_fips = "50005"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005049"
+name = "WHEELOCK FIRE DISTRICT 1"
+county_fips = "50005"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005053"
+name = "BURLINGTON DEPT PUBLIC WORKS WATER DIV"
+county_fips = "50007"
+population = 42000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005091"
+name = "SOUTH BURLINGTON CITY WATER SYSTEM"
+county_fips = "50007"
+population = 19500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021810"
+name = "COLCHESTER WATER SYSTEM"
+county_fips = "50007"
+population = 11299
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005065"
+name = "ESSEX TOWN WATER SYSTEM"
+county_fips = "50007"
+population = 9734
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005066"
+name = "ESSEX JCT WATER DEPT"
+county_fips = "50007"
+population = 9500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2027
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005102"
+name = "WINOOSKI WATER DEPT"
+county_fips = "50007"
+population = 8500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005059"
+name = "COLCHESTER FIRE DISTRICT 2"
+county_fips = "50007"
+population = 8300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005079"
+name = "MILTON WATER DEPT"
+county_fips = "50007"
+population = 8260
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005098"
+name = "WILLISTON WATER DEPT"
+county_fips = "50007"
+population = 7259
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005087"
+name = "SHELBURNE WATER DEPT"
+county_fips = "50007"
+population = 5764
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005070"
+name = "HINESBURG WATER DEPT"
+county_fips = "50007"
+population = 2800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005077"
+name = "VILLAGE OF JERICHO WATER SYSTEM"
+county_fips = "50007"
+population = 1410
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005084"
+name = "RICHMOND WATER DEPT"
+county_fips = "50007"
+population = 1048
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005051"
+name = "BOLTON COMMUNITY WATER SYSTEM"
+county_fips = "50007"
+population = 1030
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005096"
+name = "JERICHO UNDERHILL WATER"
+county_fips = "50007"
+population = 825
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020466"
+name = "WESTBURY PARK"
+county_fips = "50007"
+population = 663
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005057"
+name = "HILLCREST MHP INC"
+county_fips = "50007"
+population = 615
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020333"
+name = "MALLETTS BAY WATER CO"
+county_fips = "50007"
+population = 533
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020449"
+name = "WAKE ROBIN CORP"
+county_fips = "50007"
+population = 519
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005095"
+name = "ST GEORGE COMMUNITY COOPERATIVE"
+county_fips = "50007"
+population = 420
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005086"
+name = "RIVERVIEW COMMONS"
+county_fips = "50007"
+population = 388
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021071"
+name = "NORTH AVE CO-OP"
+county_fips = "50007"
+population = 301
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005652"
+name = "JERICHO EAST HOME OWNERS ASSOCIATION"
+county_fips = "50007"
+population = 300
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005090"
+name = "SOUTH BURLINGTON FIRE DISTRICT"
+county_fips = "50007"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005052"
+name = "FERNWOOD MANOR MHP"
+county_fips = "50007"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005602"
+name = "SHELBURNE FARMS"
+county_fips = "50007"
+population = 235
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020002"
+name = "NORTH HARBOR"
+county_fips = "50007"
+population = 225
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005100"
+name = "WILLISTON FIRE DISTRICT 1"
+county_fips = "50007"
+population = 212
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020000"
+name = "LYMAN MEADOWS"
+county_fips = "50007"
+population = 212
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020551"
+name = "WINDEMERE MHP"
+county_fips = "50007"
+population = 199
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005476"
+name = "JERICHO FIRE DISTRICT 1"
+county_fips = "50007"
+population = 190
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005076"
+name = "HUNTINGTON FIRE DISTRICT 1"
+county_fips = "50007"
+population = 120
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005640"
+name = "COUNTRY CLUB CONDOMINIUM"
+county_fips = "50007"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005094"
+name = "ST GEORGE FIRE DISTRICT #2"
+county_fips = "50007"
+population = 72
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021015"
+name = "COMMON PASTURES HOA"
+county_fips = "50007"
+population = 69
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005513"
+name = "WILDWOOD WEST"
+county_fips = "50007"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005557"
+name = "WEST WIND WATER SYSTEM"
+county_fips = "50007"
+population = 64
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 25.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020098"
+name = "ORCHARD COMMONS"
+county_fips = "50007"
+population = 64
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005426"
+name = "RICHMOND FIRE DISTRICT 1"
+county_fips = "50007"
+population = 56
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020867"
+name = "OAK HILL ESTATES WATER SYSTEM"
+county_fips = "50007"
+population = 52
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005450"
+name = "WESTFORD FIRE DISTRICT 1"
+county_fips = "50007"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.3
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005535"
+name = "SUNNY ACRES DEVELOPMENT WATER ASSOC INC"
+county_fips = "50007"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005089"
+name = "LIVINGSTON MHP"
+county_fips = "50007"
+population = 50
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005056"
+name = "PINE RIDGE WATER SYSTEM"
+county_fips = "50007"
+population = 46
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005654"
+name = "CHIMNEY HILL COLCHESTER"
+county_fips = "50007"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005093"
+name = "ST GEORGE FIRE DISTRICT 1"
+county_fips = "50007"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005078"
+name = "JERICHO HEIGHTS WATER COOP"
+county_fips = "50007"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005092"
+name = "CHAMPLAIN WATER DISTRICT"
+county_fips = "50007"
+population = 1
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005105"
+name = "BRIGHTON WATER SYSTEM"
+county_fips = "50009"
+population = 1200
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005106"
+name = "CANAAN FIRE DISTRICT 1"
+county_fips = "50009"
+population = 970
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005113"
+name = "LUNENBURG FIRE DISTRICT 2"
+county_fips = "50009"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005107"
+name = "CANAAN FD #2"
+county_fips = "50009"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005112"
+name = "LUNENBURG FIRE DISTRICT 1"
+county_fips = "50009"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005110"
+name = "AQUA HAVEN"
+county_fips = "50009"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005111"
+name = "GUILDHALL WATER SYSTEM"
+county_fips = "50009"
+population = 136
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021384"
+name = "CONCORD ESTATES MHP, LLC."
+county_fips = "50009"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005104"
+name = "BLOOMFIELD WATER SYSTEM"
+county_fips = "50009"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005130"
+name = "ST ALBANS WATER DEPT"
+county_fips = "50011"
+population = 10200
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005132"
+name = "SWANTON VILLAGE WATER"
+county_fips = "50011"
+population = 4000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005116"
+name = "ENOSBURG FALLS WATER SYSTEM"
+county_fips = "50011"
+population = 1700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005126"
+name = "RICHFORD WATER SYSTEM"
+county_fips = "50011"
+population = 1700
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005117"
+name = "FAIRFAX WATER DEPT"
+county_fips = "50011"
+population = 1550
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005125"
+name = "MONTGOMERY WATER SYSTEM"
+county_fips = "50011"
+population = 530
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005121"
+name = "SOUTH GEORGIA FIRE DISTRICT"
+county_fips = "50011"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005127"
+name = "SHELDON WATER SYSTEM"
+county_fips = "50011"
+population = 480
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005114"
+name = "BAKERSFIELD FIRE DISTRICT 1"
+county_fips = "50011"
+population = 446
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005120"
+name = "FRANKLIN WATER SYSTEM"
+county_fips = "50011"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005119"
+name = "EAST FAIRFIELD FIRE DISTRICT 1"
+county_fips = "50011"
+population = 184
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005115"
+name = "EAST BERKSHIRE FIRE DISTRICT 1"
+county_fips = "50011"
+population = 184
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020415"
+name = "FAIRFIELD FIRE DISTRICT 2"
+county_fips = "50011"
+population = 126
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005556"
+name = "GEORGIA STATION"
+county_fips = "50011"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 13
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005617"
+name = "DAIRY CENTER"
+county_fips = "50011"
+population = 109
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005118"
+name = "FAIRFAX HEIGHTS WATER CO"
+county_fips = "50011"
+population = 100
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005134"
+name = "HOMESTEAD ACRES MHP"
+county_fips = "50011"
+population = 81
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005403"
+name = "FAIRFAX FIRE DISTRICT 1"
+county_fips = "50011"
+population = 80
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020855"
+name = "COLONIAL ESTATES HOMEOWNERS ASSN"
+county_fips = "50011"
+population = 79
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005379"
+name = "RHODESIDE ACRES"
+county_fips = "50011"
+population = 65
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021020"
+name = "EASTFIELD CONDOMINIUM ASSN INC"
+county_fips = "50011"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005133"
+name = "SUNSET TERRACE ESTATES"
+county_fips = "50011"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020562"
+name = "NORTH HERO WATER SYSTEM"
+county_fips = "50013"
+population = 2750
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020614"
+name = "GRAND ISLE CONSOLIDATED WATER DISTRICT"
+county_fips = "50013"
+population = 1600
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005139"
+name = "GRAND ISLE FIRE DISTRICT 4"
+county_fips = "50013"
+population = 1078
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020080"
+name = "SOUTH HERO FIRE DISTRICT 4"
+county_fips = "50013"
+population = 760
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005136"
+name = "ALBURGH VILLAGE WATER SYSTEM"
+county_fips = "50013"
+population = 576
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020964"
+name = "SOUTH ALBURGH FIRE DISTRICT 2"
+county_fips = "50013"
+population = 300
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005137"
+name = "ALBURGH FIRE DISTRICT 1"
+county_fips = "50013"
+population = 87
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005163"
+name = "STOWE WATER DEPT"
+county_fips = "50015"
+population = 3600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 14.3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005151"
+name = "SMUGGLERS NOTCH WATER SYSTEM"
+county_fips = "50015"
+population = 2960
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.9
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005160"
+name = "MORRISVILLE WATER AND LIGHT"
+county_fips = "50015"
+population = 2935
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005156"
+name = "JOHNSON VILLAGE WATER DEPT"
+county_fips = "50015"
+population = 1350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005150"
+name = "JEFFERSONVILLE WATER SYSTEM"
+county_fips = "50015"
+population = 700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005154"
+name = "HYDE PARK WATER SYSTEM"
+county_fips = "50015"
+population = 462
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020092"
+name = "STERLING VIEW COOPERATIVE COMMUNITY INC"
+county_fips = "50015"
+population = 290
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005153"
+name = "HYDE PARK FIRE DISTRICT 1"
+county_fips = "50015"
+population = 275
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005149"
+name = "CAMBRIDGE VILLAGE WATER"
+county_fips = "50015"
+population = 262
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005165"
+name = "MOUNTAINSIDE RESORT"
+county_fips = "50015"
+population = 240
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005611"
+name = "NOTCHBROOK CONDOMINIUM"
+county_fips = "50015"
+population = 201
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005158"
+name = "MORRISTOWN CORNERS WATER CORP"
+county_fips = "50015"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005162"
+name = "PINECREST MOBILE HOME PARK"
+county_fips = "50015"
+population = 139
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005385"
+name = "MANSFIELD VIEW WATER CORP"
+county_fips = "50015"
+population = 121
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 16.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005523"
+name = "STOWE FIRE DISTRICT 4"
+county_fips = "50015"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005168"
+name = "STOWE F D 2 GOLD BROOK CIRCLE"
+county_fips = "50015"
+population = 86
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005169"
+name = "WATERVILLE FIRE DISTRICT 1"
+county_fips = "50015"
+population = 84
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005155"
+name = "MOUNTAIN VIEW MHP"
+county_fips = "50015"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005538"
+name = "RIVER ROAD APARTMENTS"
+county_fips = "50015"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005650"
+name = "BIRCH HILL WATER SYSTEM"
+county_fips = "50015"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020439"
+name = "COVERED BRIDGE HIGHLAND"
+county_fips = "50015"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021199"
+name = "NOTCHBROOK III"
+county_fips = "50015"
+population = 39
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005152"
+name = "ELMORE WATER DISTRICT"
+county_fips = "50015"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005179"
+name = "RANDOLPH VILLAGE"
+county_fips = "50017"
+population = 2700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005170"
+name = "BRADFORD VILLAGE WATER SYSTEM"
+county_fips = "50017"
+population = 1512
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005177"
+name = "RANDOLPH CENTER WATER SYSTEM"
+county_fips = "50017"
+population = 1138
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005186"
+name = "WILLIAMSTOWN WATER DEPT"
+county_fips = "50017"
+population = 985
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005174"
+name = "FAIRLEE TOWN WATER"
+county_fips = "50017"
+population = 967
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005176"
+name = "WELLS RIVER WATER SYSTEM"
+county_fips = "50017"
+population = 490
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005175"
+name = "NEWBURY VILLAGE INC"
+county_fips = "50017"
+population = 480
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005638"
+name = "CHELSEA WATER SYSTEM"
+county_fips = "50017"
+population = 450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005171"
+name = "MOBILE ACRES MHP"
+county_fips = "50017"
+population = 252
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005184"
+name = "EAST THETFORD WATER CO"
+county_fips = "50017"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005185"
+name = "WASHINGTON FIRE DISTRICT"
+county_fips = "50017"
+population = 170
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005181"
+name = "THETFORD WATER COOP INC"
+county_fips = "50017"
+population = 115
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005518"
+name = "LIMEHURST MHP"
+county_fips = "50017"
+population = 87
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005581"
+name = "CHELSEA ELDERLY HOUSING"
+county_fips = "50017"
+population = 68
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005502"
+name = "WASHINGTON NORTH MHP"
+county_fips = "50017"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005182"
+name = "UNION WATER CO"
+county_fips = "50017"
+population = 61
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005353"
+name = "WEST FAIRLEE MHP"
+county_fips = "50017"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005180"
+name = "ARMSTRONGS MHP"
+county_fips = "50017"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005582"
+name = "CHELSEA FAMILY HOUSING"
+county_fips = "50017"
+population = 44
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005490"
+name = "GREENES MHP"
+county_fips = "50017"
+population = 39
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005565"
+name = "JAY PEAK WATER SYSTEM"
+county_fips = "50019"
+population = 6740
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005202"
+name = "NEWPORT CITY WATER SYSTEM"
+county_fips = "50019"
+population = 4766
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005195"
+name = "DERBY CENTER WATER SYSTEM"
+county_fips = "50019"
+population = 1400
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005189"
+name = "BARTON WATER SYSTEM"
+county_fips = "50019"
+population = 950
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020568"
+name = "DERBY LINE VILLAGE WATER DISTRICT"
+county_fips = "50019"
+population = 897
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005205"
+name = "NORTH TROY WATER SYSTEM"
+county_fips = "50019"
+population = 864
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005190"
+name = "ORLEANS WATER SYSTEM"
+county_fips = "50019"
+population = 846
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005198"
+name = "GREENSBORO FIRE DISTRICT 1"
+county_fips = "50019"
+population = 551
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005194"
+name = "CRAFTSBURY FIRE DISTRICT 2"
+county_fips = "50019"
+population = 420
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005204"
+name = "NEWPORT CENTER WATER SYSTEM"
+county_fips = "50019"
+population = 330
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005206"
+name = "TROY WATER SYSTEM"
+county_fips = "50019"
+population = 315
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020744"
+name = "DERBY MHP"
+county_fips = "50019"
+population = 265
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005191"
+name = "COVENTRY FIRE DISTRICT 1"
+county_fips = "50019"
+population = 251
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005208"
+name = "ALPINE HAVEN"
+county_fips = "50019"
+population = 250
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005200"
+name = "IRASBURG FD #1"
+county_fips = "50019"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005188"
+name = "ALBANY WATER SYSTEM"
+county_fips = "50019"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005607"
+name = "MAPLE LANE NURSING HOME"
+county_fips = "50019"
+population = 181
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005625"
+name = "BEEBE PLAIN WATER SYSTEM"
+county_fips = "50019"
+population = 142
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020737"
+name = "SHATTUCK HILL MHP"
+county_fips = "50019"
+population = 129
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005207"
+name = "WESTFIELD FIRE DISTRICT 1"
+county_fips = "50019"
+population = 120
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005655"
+name = "HOLBROOK BAY COMMONS"
+county_fips = "50019"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005199"
+name = "GREENSBORO BEND FIRE DISTRICT #2"
+county_fips = "50019"
+population = 71
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005201"
+name = "JAY PEAK SUBDIVISION II"
+county_fips = "50019"
+population = 66
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005530"
+name = "UNION HOUSE NURSING HOME"
+county_fips = "50019"
+population = 56
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005229"
+name = "RUTLAND CITY WATER DEPT"
+county_fips = "50021"
+population = 18500
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005211"
+name = "BRANDON FIRE DISTRICT 1"
+county_fips = "50021"
+population = 3963
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005218"
+name = "FAIR HAVEN WATER DEPT"
+county_fips = "50021"
+population = 3076
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005227"
+name = "POULTNEY WATER DEPT"
+county_fips = "50021"
+population = 2400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005244"
+name = "WEST RUTLAND TOWN"
+county_fips = "50021"
+population = 2400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005228"
+name = "PROCTOR WATER DEPT"
+county_fips = "50021"
+population = 2000
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005212"
+name = "CASTLETON FIRE DISTRICT 1"
+county_fips = "50021"
+population = 1940
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005225"
+name = "PITTSFORD FLORENCE WATER DEPT"
+county_fips = "50021"
+population = 1652
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005539"
+name = "MOUNTAIN GREEN CONDOMINIUM"
+county_fips = "50021"
+population = 1300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005242"
+name = "WALLINGFORD FIRE DISTRICT 1"
+county_fips = "50021"
+population = 956
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005618"
+name = "SUNRISE COMMUNITY WATER SYSTEM"
+county_fips = "50021"
+population = 829
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005632"
+name = "KILLINGTON UPLAND WATER CO INC"
+county_fips = "50021"
+population = 518
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020889"
+name = "CASTLETON FIRE DISTRICT 3"
+county_fips = "50021"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005590"
+name = "HIGH RIDGE CONDOMINIUM"
+county_fips = "50021"
+population = 500
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005631"
+name = "WOODS AT KILLINGTON"
+county_fips = "50021"
+population = 450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005534"
+name = "RUTLAND TOWN FIRE DISTRICT 1"
+county_fips = "50021"
+population = 401
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005540"
+name = "PINNACLE CONDOMINIUM"
+county_fips = "50021"
+population = 400
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 73.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005217"
+name = "DANBY MOUNT TABOR F D 1"
+county_fips = "50021"
+population = 385
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021053"
+name = "MEADOWS - GABLES I WATER SYSTEM"
+county_fips = "50021"
+population = 310
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005499"
+name = "COLONIAL ESTATES WATER CORP"
+county_fips = "50021"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0000196"
+name = "VISTA SENIOR LIVING"
+county_fips = "50021"
+population = 237
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005619"
+name = "GLAZE BROOK"
+county_fips = "50021"
+population = 220
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005597"
+name = "TRAIL CREEK CONDOMINIUM"
+county_fips = "50021"
+population = 212
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005384"
+name = "WHIFFLETREE CONDOMINIUM"
+county_fips = "50021"
+population = 189
+source_type = "GW"
+health_vio_3yr = 5
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005378"
+name = "RUTLAND TOWN FIRE DISTRICT 6"
+county_fips = "50021"
+population = 137
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020885"
+name = "RUTLAND TOWN FIRE DISTRICT 4"
+county_fips = "50021"
+population = 136
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005213"
+name = "FORT WARREN MHP"
+county_fips = "50021"
+population = 129
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005347"
+name = "COBURN MHP"
+county_fips = "50021"
+population = 126
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005594"
+name = "WINDY HOLLOW"
+county_fips = "50021"
+population = 118
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005647"
+name = "FALL LINE TOWN HOUSES"
+county_fips = "50021"
+population = 116
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005429"
+name = "RUTLAND TOWN FIRE DISTRICT 5"
+county_fips = "50021"
+population = 110
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005241"
+name = "CUTTINGSVILLE FIRE DISTRICT"
+county_fips = "50021"
+population = 108
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005382"
+name = "EDGEMONT CONDOMINIUMS"
+county_fips = "50021"
+population = 108
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2020
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005237"
+name = "GRANDVIEW ACRES WATER COOP"
+county_fips = "50021"
+population = 102
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021051"
+name = "HERITAGE HILL ASSOCIATION"
+county_fips = "50021"
+population = 102
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005220"
+name = "EASTRIDGE ACRES ASSOCIATION"
+county_fips = "50021"
+population = 95
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005575"
+name = "MOON RIDGE CONDOMINIUM"
+county_fips = "50021"
+population = 94
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005238"
+name = "PICO VILLAGE WATER CORP"
+county_fips = "50021"
+population = 89
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005571"
+name = "TELEMARK VILLAGE"
+county_fips = "50021"
+population = 82
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021208"
+name = "KILLINGTON GATEWAY II CONDO ASSOC INC"
+county_fips = "50021"
+population = 73
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005573"
+name = "SPRING LAKE RANCH INC"
+county_fips = "50021"
+population = 70
+source_type = "GW"
+health_vio_3yr = 2
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021207"
+name = "KILLINGTON GATEWAY I CONDO ASSOCIATION"
+county_fips = "50021"
+population = 68
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 118
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005240"
+name = "HEMLOCK RIDGE CONDOMINIUM"
+county_fips = "50021"
+population = 63
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005243"
+name = "SOUTH WALLINGFORD WATER CO"
+county_fips = "50021"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005603"
+name = "WINTERGREEN AT KILLINGTON"
+county_fips = "50021"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005515"
+name = "CASTLETON MEADOWS"
+county_fips = "50021"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005626"
+name = "VALLEY PARK CONDOMINIUM"
+county_fips = "50021"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.1
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005570"
+name = "BENSON HEIGHTS"
+county_fips = "50021"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005221"
+name = "EAST MOUNTAIN WATER CORP"
+county_fips = "50021"
+population = 34
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005604"
+name = "NORTHSIDE CONDOMINIUM"
+county_fips = "50021"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005584"
+name = "PARSONS HILL PARTNERSHIP"
+county_fips = "50021"
+population = 32
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021023"
+name = "WINTERBERRY CONDOS"
+county_fips = "50021"
+population = 31
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.2
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021007"
+name = "RUTLAND TOWN FIRE DISTRICT 11"
+county_fips = "50021"
+population = 29
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 12.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021570"
+name = "GABLES II WATER SYSTEM"
+county_fips = "50021"
+population = 22
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005254"
+name = "BARRE CITY WATER SYSTEM"
+county_fips = "50023"
+population = 14000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005272"
+name = "MONTPELIER WATER SYSTEM"
+county_fips = "50023"
+population = 8912
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005284"
+name = "EDWARD FARRAR UTILITY DISTRICT"
+county_fips = "50023"
+population = 6003
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005275"
+name = "NORTHFIELD WATER DEPT"
+county_fips = "50023"
+population = 5145
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005281"
+name = "MOUNTAIN WATER COMPANY"
+county_fips = "50023"
+population = 2400
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021202"
+name = "BERLIN MUNICIPAL WATER SYSTEM"
+county_fips = "50023"
+population = 1819
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005566"
+name = "BARRE TOWN WATER SYSTEM"
+county_fips = "50023"
+population = 1638
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0008300"
+name = "CENTRAL VERMONT MEDICAL CENTER"
+county_fips = "50023"
+population = 1528
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005277"
+name = "PLAINFIELD WATER SYSTEM"
+county_fips = "50023"
+population = 985
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005248"
+name = "GRANITEVILLE FIRE DISTRICT 4"
+county_fips = "50023"
+population = 700
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020997"
+name = "WAITSFIELD WATER SUPPLY"
+county_fips = "50023"
+population = 450
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005593"
+name = "SOUTH VILLAGE"
+county_fips = "50023"
+population = 445
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 5.6
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005283"
+name = "BRIDGES RESORT"
+county_fips = "50023"
+population = 440
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005247"
+name = "WEBSTERVILLE WATER SYSTEM"
+county_fips = "50023"
+population = 367
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005269"
+name = "MARSHFIELD WATER SYSTEM"
+county_fips = "50023"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005289"
+name = "WORCESTER FIRE DISTRICT 1"
+county_fips = "50023"
+population = 350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005264"
+name = "CRYSTAL SPRINGS WATER SYSTEM"
+county_fips = "50023"
+population = 300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005261"
+name = "CABOT TOWN WATER SYSTEM"
+county_fips = "50023"
+population = 250
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005657"
+name = "CLUB SUGARBUSH WATER SYSTEM"
+county_fips = "50023"
+population = 245
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005258"
+name = "WESTONS MOBILE HOME PARK"
+county_fips = "50023"
+population = 218
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005262"
+name = "EAST CALAIS FIRE DISTRICT 1"
+county_fips = "50023"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005268"
+name = "SUGAR RUN ASSOCIATION INC"
+county_fips = "50023"
+population = 197
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 8.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005397"
+name = "BATTLEGROUND CONDOMINIUM"
+county_fips = "50023"
+population = 166
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005255"
+name = "BERLIN WATER CO INC"
+county_fips = "50023"
+population = 139
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021515"
+name = "NORTHWOODS VILLAGE APARTMENTS"
+county_fips = "50023"
+population = 130
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2022
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005589"
+name = "CHRISTMAS TREE - SUNDOWN CONDOMINIUM"
+county_fips = "50023"
+population = 110
+source_type = "GW"
+health_vio_3yr = 9
+serious_violator = false
+lead_90th_ppb = 58
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005608"
+name = "SOUTHFACE"
+county_fips = "50023"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005287"
+name = "EAST WIND MHP"
+county_fips = "50023"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005267"
+name = "SANDY PINES MHP"
+county_fips = "50023"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005282"
+name = "DRUMLEYS CONDOMINIUMS"
+county_fips = "50023"
+population = 92
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005280"
+name = "BUTTERNUT HILL"
+county_fips = "50023"
+population = 82
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005435"
+name = "COMMONS"
+county_fips = "50023"
+population = 79
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005525"
+name = "STERLING RIDGE WATER"
+county_fips = "50023"
+population = 66
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005524"
+name = "SNOWSIDE CONDOMINIUM"
+county_fips = "50023"
+population = 63
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005504"
+name = "FIDDLEHEAD CONDOMINIUMS"
+county_fips = "50023"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005442"
+name = "TIMBERLINE CONDOMINIUM ASSOCIATION"
+county_fips = "50023"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020135"
+name = "FARMS AT CLUB SUGARBUSH"
+county_fips = "50023"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021121"
+name = "WHEELER BROOK HOUSING DEVELOPMENT"
+county_fips = "50023"
+population = 47
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005344"
+name = "RMC MOBILE HOME PARK"
+county_fips = "50023"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005596"
+name = "FLY IN WATER SYSTEM"
+county_fips = "50023"
+population = 37
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005493"
+name = "RIVERSIDE MHP"
+county_fips = "50023"
+population = 30
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005253"
+name = "BIRCHWOOD PARK"
+county_fips = "50023"
+population = 30
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005290"
+name = "BRATTLEBORO WATER DEPT"
+county_fips = "50025"
+population = 12200
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005305"
+name = "WINHALL STRATTON F D 1"
+county_fips = "50025"
+population = 6200
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005298"
+name = "BELLOWS FALLS WATER DEPT"
+county_fips = "50025"
+population = 4000
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005312"
+name = "CHIMNEY HILL"
+county_fips = "50025"
+population = 2594
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.6
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005310"
+name = "TOWN OF WILMINGTON WATER SYSTEM"
+county_fips = "50025"
+population = 1400
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020934"
+name = "PUTNEY WATER SYSTEM"
+county_fips = "50025"
+population = 1300
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.6
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005615"
+name = "TIMBER CREEK COA INC"
+county_fips = "50025"
+population = 1116
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005649"
+name = "COLD BROOK FD BASE AREA"
+county_fips = "50025"
+population = 761
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 14.3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005313"
+name = "COLD BROOK FIRE DISTRICT 1"
+county_fips = "50025"
+population = 700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005636"
+name = "SEASONS ON MOUNT SNOW"
+county_fips = "50025"
+population = 623
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.7
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005630"
+name = "GREENSPRINGS"
+county_fips = "50025"
+population = 485
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020456"
+name = "KINGSWOOD AT MOUNT SNOW"
+county_fips = "50025"
+population = 425
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005578"
+name = "BEARS CROSSING WATER SYSTEM"
+county_fips = "50025"
+population = 333
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0006624"
+name = "PUTNEY SCHOOL"
+county_fips = "50025"
+population = 310
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005294"
+name = "MAGIC VILLAGE WATER COOP"
+county_fips = "50025"
+population = 308
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005303"
+name = "VERMONT ACADEMY"
+county_fips = "50025"
+population = 305
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005542"
+name = "SNOWTREE CONDOMINIUM"
+county_fips = "50025"
+population = 302
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 19.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005541"
+name = "SUNTEC FOREST CONDOMINIUM"
+county_fips = "50025"
+population = 240
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005623"
+name = "SNOW MOUNTAIN VILLAGE"
+county_fips = "50025"
+population = 210
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005452"
+name = "NEW ENGLAND KURN HATTIN HOMES"
+county_fips = "50025"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005536"
+name = "DOVER GREEN CONDOMINIUM"
+county_fips = "50025"
+population = 157
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005306"
+name = "WESTMINSTER AQUEDUCT SOCIETY"
+county_fips = "50025"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021005"
+name = "SUNDANCE SUBDIVISION"
+county_fips = "50025"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020151"
+name = "TRAILSIDE AT MAGIC MOUNTAIN"
+county_fips = "50025"
+population = 150
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021035"
+name = "BOULDER RIDGE AT MT SNOW"
+county_fips = "50025"
+population = 131
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.2
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005291"
+name = "MOUNT SNOW VILLAGE ASSOCIATION"
+county_fips = "50025"
+population = 123
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005563"
+name = "BEAR CREEK CONDOMINIUM"
+county_fips = "50025"
+population = 116
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020962"
+name = "BUTTERFIELD COMMON SENIOR HOUSING"
+county_fips = "50025"
+population = 105
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005600"
+name = "GLEN RUN CONDOMINIUM"
+county_fips = "50025"
+population = 100
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005653"
+name = "DEER CREEK CONDOMINIUMS"
+county_fips = "50025"
+population = 97
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005532"
+name = "VERNON GREEN NURSING HOME"
+county_fips = "50025"
+population = 96
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021057"
+name = "OUTLOOK AT MOUNT SNOW"
+county_fips = "50025"
+population = 96
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021029"
+name = "VALLEY CARES INC"
+county_fips = "50025"
+population = 92
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020455"
+name = "DEEPWOOD PARK"
+county_fips = "50025"
+population = 90
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005309"
+name = "SHADY PINES MHP"
+county_fips = "50025"
+population = 76
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005304"
+name = "NORTHSHORE MHP"
+county_fips = "50025"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 11.3
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020605"
+name = "GLEN PARK"
+county_fips = "50025"
+population = 55
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020031"
+name = "VERNON HALL"
+county_fips = "50025"
+population = 50
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020603"
+name = "BLACK MOUNTAIN PARK"
+county_fips = "50025"
+population = 50
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020986"
+name = "HUCKLE HILL HOUSING"
+county_fips = "50025"
+population = 49
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020003"
+name = "MOUNTAINDALE"
+county_fips = "50025"
+population = 48
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 11.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005545"
+name = "TARA TOWNHOUSES"
+county_fips = "50025"
+population = 48
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005577"
+name = "MOUNTAIN SIDE CONDOMINIUM"
+county_fips = "50025"
+population = 45
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.5
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005427"
+name = "WARNER PLACE WATER SYSTEM"
+county_fips = "50025"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020100"
+name = "VILLAGE AT SAWMILL FARMS"
+county_fips = "50025"
+population = 40
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005621"
+name = "CHARETTE WATER SYSTEM"
+county_fips = "50025"
+population = 37
+source_type = "SW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005583"
+name = "SMITH HAVEN CENTER"
+county_fips = "50025"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0008346"
+name = "WESTMINSTER HOUSING"
+county_fips = "50025"
+population = 25
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005333"
+name = "SPRINGFIELD WATER DEPT"
+county_fips = "50027"
+population = 9800
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005319"
+name = "HARTFORD WATER DEPT"
+county_fips = "50027"
+population = 7600
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005318"
+name = "CHESTER WATER DEPT"
+county_fips = "50027"
+population = 3200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005323"
+name = "LUDLOW VILLAGE WATER DEPT"
+county_fips = "50027"
+population = 2880
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005343"
+name = "TOWN OF WOODSTOCK WATER DEPARTMENT"
+county_fips = "50027"
+population = 2473
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005341"
+name = "WINDSOR WATER DEPT"
+county_fips = "50027"
+population = 2350
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005320"
+name = "QUECHEE CENTRAL"
+county_fips = "50027"
+population = 2262
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005315"
+name = "BETHEL WATER DEPT"
+county_fips = "50027"
+population = 1929
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020917"
+name = "JACKSON GORE OKEMO"
+county_fips = "50027"
+population = 1695
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005330"
+name = "ROYALTON FIRE DISTRICT 1"
+county_fips = "50027"
+population = 1500
+source_type = "SW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 6.5
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020508"
+name = "SOLITUDE WATER SYSTEM"
+county_fips = "50027"
+population = 976
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005317"
+name = "CAVENDISH TOWN WATER SYSTEM"
+county_fips = "50027"
+population = 950
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005326"
+name = "NORWICH FIRE DISTRICT 1"
+county_fips = "50027"
+population = 870
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.8
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005599"
+name = "WEST WINDSOR MOUNTAIN WATER SYSTEM"
+county_fips = "50027"
+population = 750
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005635"
+name = "WINTERPLACE WATER SYSTEM"
+county_fips = "50027"
+population = 700
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005325"
+name = "OKEMO TRAILSIDE CONDOMINIUM"
+county_fips = "50027"
+population = 540
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005339"
+name = "ASCUTNEY FIRE DISTRICT #2"
+county_fips = "50027"
+population = 485
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.8
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005328"
+name = "ROCHESTER WATER SYSTEM"
+county_fips = "50027"
+population = 440
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005609"
+name = "BULL RUN"
+county_fips = "50027"
+population = 420
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.5
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020153"
+name = "LEDGEWOOD"
+county_fips = "50027"
+population = 292
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.7
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005375"
+name = "TALL TIMBERS MHP"
+county_fips = "50027"
+population = 275
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005322"
+name = "NORTH HARTLAND COOP WATER SYSTEM INC"
+county_fips = "50027"
+population = 262
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005598"
+name = "LEDGES SYSTEM 1"
+county_fips = "50027"
+population = 252
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005462"
+name = "ROUND TOP"
+county_fips = "50027"
+population = 240
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 7.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005404"
+name = "WOODSIDE MANOR"
+county_fips = "50027"
+population = 240
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 98
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020552"
+name = "STERLING SPRING"
+county_fips = "50027"
+population = 200
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.3
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005324"
+name = "OKEMO VILLAGE CONDOMINIUMS"
+county_fips = "50027"
+population = 180
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.6
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020796"
+name = "CHAMBERS MOBILE HOME VILLAGE"
+county_fips = "50027"
+population = 150
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005399"
+name = "WINDY HILL ACRES MHP"
+county_fips = "50027"
+population = 139
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005424"
+name = "MERRIMAC MANOR MHP"
+county_fips = "50027"
+population = 122
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005359"
+name = "ALPEN MEADOWS"
+county_fips = "50027"
+population = 112
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005419"
+name = "BRIDGEWATER MILL"
+county_fips = "50027"
+population = 108
+source_type = "GW"
+health_vio_3yr = 1
+serious_violator = false
+lead_90th_ppb = 14.5
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020471"
+name = "OLCOTT FALLS MANOR MHP"
+county_fips = "50027"
+population = 104
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020790"
+name = "BIRCH LANDING CONDOMINIUM"
+county_fips = "50027"
+population = 82
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005357"
+name = "DIVIDED SKY FOUNDATION"
+county_fips = "50027"
+population = 75
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 6.4
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0021272"
+name = "SOUTH FACE VILLAGE AT OKEMO"
+county_fips = "50027"
+population = 70
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 4.4
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005586"
+name = "BLAKE HILL"
+county_fips = "50027"
+population = 69
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0.7
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020618"
+name = "BLACK RIVER OVERLOOK"
+county_fips = "50027"
+population = 66
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 10.9
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005374"
+name = "BIRCHWOOD CONDOMINIUM ASSOCIATION"
+county_fips = "50027"
+population = 63
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.9
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005637"
+name = "TUCKERVILLE MHP"
+county_fips = "50027"
+population = 60
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 5.8
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005331"
+name = "ROYALTON TERRACE"
+county_fips = "50027"
+population = 60
+source_type = "GW"
+health_vio_3yr = 3
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020308"
+name = "STARLAKE VILLAGE LEASEHOLDERS ASSOC"
+county_fips = "50027"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2026
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005314"
+name = "SONNENBERG WATER SYSTEM"
+county_fips = "50027"
+population = 50
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1.1
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005335"
+name = "CHALET VILLAGE"
+county_fips = "50027"
+population = 45
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 1
+lead_year = 2025
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005342"
+name = "MOUNT ASCUTNEY MHP"
+county_fips = "50027"
+population = 42
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 3.4
+lead_year = 2024
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0020847"
+name = "COBB HILL COHOUSING INC"
+county_fips = "50027"
+population = 41
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 0
+lead_year = 2023
+pfas_exceeds_epa = false
+
+[[utility]]
+pwsid = "VT0005475"
+name = "NORWICH MEADOWS"
+county_fips = "50027"
+population = 36
+source_type = "GW"
+health_vio_3yr = 0
+serious_violator = false
+lead_90th_ppb = 2.9
+lead_year = 2026
+pfas_exceeds_epa = false
+

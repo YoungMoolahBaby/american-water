@@ -6,7 +6,7 @@
 #![forbid(unsafe_code)]
 
 use crate::blueprint::{blueprint_report_for, compute_rollup, Blueprint};
-use crate::counties::CountyDataset;
+use crate::counties::{build_national_index_json, CountyDataset};
 use crate::fixes::{fixes_report_for, Fixes};
 use crate::governance::{governance_report_for, Governance};
 use crate::profile::{Profile, PyramidTier};
@@ -578,6 +578,16 @@ impl StatePack {
             private_well_people: metric_val("private_well_people"),
             home_use_l: metric_val("home_use"),
             cities_count: self.extra.as_ref().map_or(0, |ex| ex.cities.len()),
+            counties_count: self
+                .extra
+                .as_ref()
+                .and_then(|ex| ex.counties.as_ref())
+                .map_or(0, |cty| cty.county.len()),
+            active_cws_count: self
+                .extra
+                .as_ref()
+                .and_then(|ex| ex.counties.as_ref())
+                .map_or(0, |cty| cty.utility.len()),
             projects_count: self
                 .extra
                 .as_ref()
@@ -1164,6 +1174,31 @@ impl NationalWorkspace {
         let cities = self.national_cities();
         let dir_links = self.state_links("__directory__");
         build_national_directory_with_cities(&rows, &cities, &dir_links)
+    }
+
+    pub fn build_counties_index_json(&self) -> Option<String> {
+        let mut packs: Vec<(&str, &str, &CountyDataset)> = Vec::new();
+        if let Some(cty) = self.primary.extra.as_ref().and_then(|ex| ex.counties.as_ref()) {
+            packs.push((
+                self.primary.profile.id.as_str(),
+                self.primary.profile.short_name.as_str(),
+                cty,
+            ));
+        }
+        for child in &self.children {
+            if let Some(cty) = child.extra.as_ref().and_then(|ex| ex.counties.as_ref()) {
+                packs.push((
+                    child.profile.id.as_str(),
+                    child.profile.short_name.as_str(),
+                    cty,
+                ));
+            }
+        }
+        if packs.is_empty() {
+            None
+        } else {
+            Some(build_national_index_json(&packs))
+        }
     }
 }
 

@@ -1327,6 +1327,15 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     let mn_cty_json = std::fs::read_to_string(repo_root().join("site").join("minnesota").join("counties.json")).expect("read site/minnesota/counties.json");
     assert!(mn_cty_json.contains("\"fips\":\"27123\""), "Minnesota counties.json must include Ramsey County (27123)");
     assert!(mn_cty_json.contains("\"pwsid\":\"MN1620026\""), "Minnesota counties.json must include St. Paul Regional Water Services");
+    assert!(ca_html.contains("id=\"view-counties\""), "California page must render All-County & Utility Explorer tab");
+    assert!(tx_html.contains("id=\"view-counties\""), "Texas page must render All-County & Utility Explorer tab");
+    assert!(pr_html.contains("id=\"view-counties\""), "Puerto Rico page must render All-Municipio & Utility Explorer tab");
+    let ca_cty_json = std::fs::read_to_string(repo_root().join("site").join("california").join("counties.json")).expect("read site/california/counties.json");
+    assert!(ca_cty_json.contains("\"fips\":\"06037\""), "California counties.json must include Los Angeles County (06037)");
+    let nat_cty_idx = std::fs::read_to_string(repo_root().join("site").join("counties_index.json")).expect("read site/counties_index.json");
+    assert!(nat_cty_idx.contains("\"total_counties\":3221"), "counties_index.json must cover all 3,221 U.S. counties/municipios");
+    assert!(nat_cty_idx.contains("\"fips\":\"27123\"") && nat_cty_idx.contains("\"fips\":\"06037\"") && nat_cty_idx.contains("\"fips\":\"48201\"") && nat_cty_idx.contains("\"fips\":\"72127\""), "counties_index.json must include MN, CA, TX, and PR counties");
+    assert!(dir_html.contains("id=\"national-county-search\""), "site/index.html must render National All-County Search");
     assert!(ne_html.contains("data-wasm-src=\"../explorer.wasm\""), "Child L4 state pages must point to root ../explorer.wasm");
     assert!(ne_html.contains("data-sb-model="), "Child L4 state pages must render live WASM model tabs");
     assert!(trb_html.contains("data-wasm-src=\"../explorer.wasm\""), "Tribal Nations overlay must expose live WASM sandbox");

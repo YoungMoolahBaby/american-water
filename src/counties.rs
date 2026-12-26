@@ -143,8 +143,8 @@ impl CountyDataset {
                 }
             }
             if let Some(v) = c.max_lead_ppb {
-                if !v.is_finite() || v < 0.0 {
-                    problems.push(format!("county.{}: invalid max_lead_ppb {v}", c.name));
+                if !v.is_finite() || !(0.0..=500.0).contains(&v) {
+                    problems.push(format!("county.{}: implausible max_lead_ppb {v} (expected 0..=500 ppb)", c.name));
                 }
             }
             if let Some(v) = c.max_pfas_ppt {
@@ -239,6 +239,74 @@ impl CountyDataset {
         out.push_str("]}");
         out
     }
+}
+
+/// Build the unified national all-county search index (`site/counties_index.json`)
+/// across every jurisdiction that ships `data/counties.toml`.
+pub fn build_national_index_json(packs: &[(&str, &str, &CountyDataset)]) -> String {
+    let mut rows: Vec<(&str, &str, &CountyRecord, f64)> = Vec::new();
+    let mut total_cws: usize = 0;
+    let mut total_vio_cws: u64 = 0;
+    let mut total_pfas_ex: u64 = 0;
+    let mut total_lead_gt5: u64 = 0;
+
+    for &(st_id, st_short, ds) in packs {
+        total_cws += ds.utility.len();
+        for c in &ds.county {
+            total_vio_cws += u64::from(c.health_vio_cws);
+            total_pfas_ex += u64::from(c.pfas_exceed_cws);
+            total_lead_gt5 += u64::from(c.lead_over_5ppb_cws);
+            let risk = f64::from(c.pfas_exceed_cws) * 50.0
+                + f64::from(c.health_vio_cws) * 18.0
+                + f64::from(c.lead_over_5ppb_cws) * 14.0
+                + c.max_pfas_ppt.unwrap_or(0.0).min(100.0) * 0.8
+                + c.max_lead_ppb.unwrap_or(0.0).min(50.0) * 1.0
+                + f64::from(c.small_cws_count) * 0.4;
+            rows.push((st_id, st_short, c, risk));
+        }
+    }
+
+    rows.sort_by(|a, b| {
+        b.3.partial_cmp(&a.3)
+            .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| b.2.population.cmp(&a.2.population))
+            .then_with(|| a.2.fips.cmp(&b.2.fips))
+    });
+
+    let mut out = String::with_capacity(rows.len() * 145 + 160);
+    let _ = write!(
+        out,
+        "{{\"total_counties\":{},\"total_cws\":{},\"total_vio_cws\":{},\"total_pfas_ex\":{},\"total_lead_gt5\":{},\"counties\":[",
+        rows.len(),
+        total_cws,
+        total_vio_cws,
+        total_pfas_ex,
+        total_lead_gt5,
+    );
+    for (i, &(st_id, st_short, c, _)) in rows.iter().enumerate() {
+        if i > 0 {
+            out.push(',');
+        }
+        let _ = write!(
+            out,
+            "{{\"fips\":{},\"name\":{},\"st\":{},\"sh\":{},\"pop\":{},\"cws\":{},\"sm\":{},\"vio\":{},\"lead\":{},\"l5\":{},\"pfas\":{},\"pn\":{},\"pex\":{}}}",
+            json_str(&c.fips),
+            json_str(&c.name),
+            json_str(st_id),
+            json_str(st_short),
+            c.population,
+            c.cws_count,
+            c.small_cws_count,
+            c.health_vio_cws,
+            opt_f64(c.max_lead_ppb, 1),
+            c.lead_over_5ppb_cws,
+            opt_f64(c.max_pfas_ppt, 1),
+            opt_str(c.max_pfas_name.as_deref()),
+            c.pfas_exceed_cws,
+        );
+    }
+    out.push_str("]}");
+    out
 }
 
 fn json_str(s: &str) -> String {

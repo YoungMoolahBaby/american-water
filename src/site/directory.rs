@@ -805,6 +805,8 @@ pub fn build_national_directory_with_cities(
     let total_lead: f64 = rows.iter().filter_map(|r| r.lead_lines).sum();
     let total_wells: f64 = rows.iter().filter_map(|r| r.private_well_people).sum();
     let total_cities: usize = all_rows.iter().map(|r| r.cities_count).sum();
+    let total_counties: usize = all_rows.iter().map(|r| r.counties_count).sum();
+    let total_active_cws: usize = all_rows.iter().map(|r| r.active_cws_count).sum();
     let total_projects: usize = all_rows.iter().map(|r| r.projects_count).sum();
     let total_proj_low_bn: f64 = all_rows.iter().map(|r| r.projects_capex_low_m).sum::<f64>() / 1000.0;
     let total_proj_high_bn: f64 = all_rows.iter().map(|r| r.projects_capex_high_m).sum::<f64>() / 1000.0;
@@ -943,7 +945,8 @@ pub fn build_national_directory_with_cities(
         <span>{n_total} jurisdictions + Tribal overlay</span>
         <span>{n_l4} L4 {bp_word}</span>
         {tier_status_pill}
-        <span>{total_cities} utilities</span>
+        <span>{total_cities} flagship cities</span>
+        <span>{} counties &middot; {} active CWS</span>
         <span>{total_hubs} hubs &middot; {total_corridors} corridors (+{} MGD)</span>
         <span>{total_projects} capital projects (${total_proj_low_bn:.0}B&ndash;${total_proj_high_bn:.0}B)</span>
       </div>
@@ -952,6 +955,8 @@ pub fn build_national_directory_with_cities(
 
   <main class="container main-content" id="national-directory">
 "#,
+        esc(&number(total_counties as f64)),
+        esc(&number(total_active_cws as f64)),
         esc(&number(total_headroom_mgd.round())),
     );
     if let Some(apex) = rows.iter().find(|r| r.tier == PyramidTier::L4Blueprint) {
@@ -963,12 +968,14 @@ pub fn build_national_directory_with_cities(
         <strong>{}</strong> is our flagship L4 engineering apex — part of <strong>53/53 L4 jurisdictions (107 CortenForge Goodhart-gated models)</strong> all running live in your browser via Rust&rarr;WASM.
       </div>
       <div class="vision-actions">
+        <a class="vision-cta" href="#national-county-search">Search {} U.S. Counties &darr;</a>
         <a class="vision-cta" href="#national-funding-tool">Compare States &amp; Allocate Funding &darr;</a>
         <a class="vision-cta" href="{}">Open {} L4 Blueprint &amp; Live WASM &rarr;</a>
       </div>
     </div>
 "##,
             esc(&apex.name),
+            esc(&number(total_counties as f64)),
             esc(&apex.href),
             esc(&apex.name),
         );
@@ -1448,6 +1455,64 @@ pub fn build_national_directory_with_cities(
 "#,
             esc(&number(total_hub_comm as f64)),
             esc(&number(total_headroom_mgd.round())),
+        );
+    }
+    if total_counties > 0 {
+        let _ = write!(
+            html,
+            r##"    <section class="card nc-card" id="national-county-search" data-counties-index="counties_index.json" aria-label="National All-County Search">
+      <div class="card-head">
+        <div>
+          <h2 class="section-h2" style="margin:0">Search Every U.S. County &amp; Parish ({} Counties · {} Active CWS)</h2>
+          <p class="card-desc">Every county, parish, borough, independent city, and Puerto Rico municipio across all 50 states, D.C., and PR — compiled directly from EPA ECHO/SDWIS (<code>2026Q3</code>), EPA UCMR 5 (<code>July 2026</code>), and U.S. Census. Click any county to open its full utility roster and live Rust&rarr;WASM screening sliders.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="Filter all U.S. counties">
+          <button type="button" class="chip active" data-ncs-filter="all">All <span class="mono">{}</span></button>
+          <button type="button" class="chip" data-ncs-filter="pfas">PFAS &gt; EPA MCL</button>
+          <button type="button" class="chip" data-ncs-filter="lead5">Lead &gt; 5 ppb</button>
+          <button type="button" class="chip" data-ncs-filter="vio">3-Yr Health Vio</button>
+          <button type="button" class="chip" data-ncs-filter="frag">15+ Small CWS</button>
+        </div>
+        <div class="filter-group" role="group" aria-label="Sort all U.S. counties">
+          <button type="button" class="chip active" data-ncs-sort="risk">Sort: Priority Risk</button>
+          <button type="button" class="chip" data-ncs-sort="pfas">Peak PFAS</button>
+          <button type="button" class="chip" data-ncs-sort="lead">Peak Lead</button>
+          <button type="button" class="chip" data-ncs-sort="vio">Health Vio CWS</button>
+          <button type="button" class="chip" data-ncs-sort="small">Small Systems</button>
+          <button type="button" class="chip" data-ncs-sort="pop">Population</button>
+        </div>
+        <div class="toolbar-right">
+          <input type="search" id="ncs-search" class="search-input" placeholder="Search county, parish, state (e.g. Ramsey MN, Harris TX, FIPS)..." aria-label="Search all U.S. counties">
+        </div>
+      </div>
+      <div class="small muted" id="ncs-status" style="margin-bottom:0.5rem">Loading {}-county index&hellip;</div>
+      <div class="table-wrap">
+        <table class="data-table" id="ncs-table">
+          <thead>
+            <tr>
+              <th>County / Parish &amp; State</th>
+              <th class="num">Population</th>
+              <th class="num">Active CWS</th>
+              <th class="num">3-Yr Health Vio</th>
+              <th class="num">Peak Lead (90th)</th>
+              <th class="num">Peak UCMR 5 PFAS</th>
+              <th>Explore</th>
+            </tr>
+          </thead>
+          <tbody id="ncs-tbody"></tbody>
+        </table>
+      </div>
+      <div class="nc-more-wrap">
+        <button type="button" class="chip" id="ncs-more" hidden>Show more counties</button>
+      </div>
+    </section>
+"##,
+            esc(&number(total_counties as f64)),
+            esc(&number(total_active_cws as f64)),
+            esc(&number(total_counties as f64)),
+            esc(&number(total_counties as f64)),
         );
     }
     html.push_str(&render_national_cities_section(cities));
