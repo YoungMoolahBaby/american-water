@@ -924,6 +924,311 @@
     });
   }
 
+  // National Comparison & Federal Funding Allocator (site/index.html)
+  const natDataEl = document.getElementById("nat-tool-data");
+  if (natDataEl) {
+    let natRows = [];
+    try {
+      natRows = JSON.parse(natDataEl.textContent || "[]");
+    } catch (_) {
+      natRows = [];
+    }
+    const byId = {};
+    natRows.forEach((r) => { byId[r.id] = r; });
+    const coreRows = natRows.filter((r) => !r.overlay);
+    const tribalRow = natRows.find((r) => r.overlay) || null;
+
+    // Mode tabs (Allocator vs. Head-to-Head Comparator)
+    document.querySelectorAll("[data-nt-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.ntTab;
+        document.querySelectorAll("[data-nt-tab]").forEach((b) => {
+          const on = b.dataset.ntTab === target;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        document.querySelectorAll("[data-nt-panel]").forEach((p) => {
+          p.hidden = p.dataset.ntPanel !== target;
+        });
+      });
+    });
+
+    function fmtPop(n) {
+      if (!n || n <= 0) return "—";
+      if (n >= 1e6) return (n / 1e6).toFixed(2) + "M";
+      if (n >= 1e3) return Math.round(n / 1e3).toLocaleString() + "k";
+      return String(Math.round(n));
+    }
+
+    function fmtDollarsM(m) {
+      if (m >= 1000) return "$" + (m / 1000).toFixed(2) + "B";
+      if (m >= 100) return "$" + m.toFixed(0) + "M";
+      return "$" + m.toFixed(1) + "M";
+    }
+
+    // ---- Part A: Federal Funding Allocator ----
+    const budgetEl = document.getElementById("nt-budget");
+    const tribalEl = document.getElementById("nt-tribal");
+    const wNeedEl = document.getElementById("nt-w-need");
+    const wHealthEl = document.getElementById("nt-w-health");
+    const wPfasEl = document.getElementById("nt-w-pfas");
+    const wLeadEl = document.getElementById("nt-w-lead");
+    const wEquityEl = document.getElementById("nt-w-equity");
+    const regEffEl = document.getElementById("nt-regional-eff");
+    const allocSearchEl = document.getElementById("nt-alloc-search");
+    let allocSort = "alloc";
+
+    const sumCore = (fn) => coreRows.reduce((acc, r) => acc + Math.max(0, fn(r)), 0) || 1;
+    const totNeedCore = sumCore((r) => r.need_bn);
+    const totHealthCore = sumCore((r) => r.hb_cws + 1.5 * r.sv_cws);
+    const totPfasCore = sumCore((r) => r.pfas_pop);
+    const totLeadCore = sumCore((r) => r.lead);
+    const totEquityCore = sumCore((r) => (r.pop > 0 ? (r.need_bn * 1e9) / r.pop : 0));
+    const totBaseSrfM = natRows.reduce((a, r) => a + (r.srf_base_m || 0), 0);
+
+    const ALLOC_PRESETS = {
+      cliff: { budget: 1.1, tribal: 2.0, need: 100, health: 0, pfas: 0, lead: 0, equity: 0, reg: false },
+      fy26: { budget: 7.1, tribal: 2.0, need: 80, health: 0, pfas: 15, lead: 5, equity: 0, reg: true },
+      health: { budget: 15.0, tribal: 3.5, need: 35, health: 25, pfas: 20, lead: 15, equity: 5, reg: true },
+      lead: { budget: 20.0, tribal: 3.0, need: 20, health: 10, pfas: 10, lead: 60, equity: 0, reg: true },
+      half: { budget: 32.0, tribal: 4.0, need: 45, health: 20, pfas: 15, lead: 15, equity: 5, reg: true },
+    };
+
+    function effBacklogBn(r, useReg) {
+      if (!useReg || !r.l4_base_m || r.l4_base_m <= 0) return r.need_bn;
+      const eff = Math.min(0.25, Math.max(0, (r.l4_saved_m || 0) / r.l4_base_m));
+      return r.need_bn * (1 - eff);
+    }
+
+    function renderAllocator() {
+      const budgetBn = parseFloat(budgetEl.value || "15");
+      const tribalPct = parseFloat(tribalEl.value || "3.5");
+      const useReg = !!(regEffEl && regEffEl.checked);
+      const rawW = {
+        need: parseFloat(wNeedEl.value || "0"),
+        health: parseFloat(wHealthEl.value || "0"),
+        pfas: parseFloat(wPfasEl.value || "0"),
+        lead: parseFloat(wLeadEl.value || "0"),
+        equity: parseFloat(wEquityEl.value || "0"),
+      };
+      const wSum = rawW.need + rawW.health + rawW.pfas + rawW.lead + rawW.equity;
+      const w = wSum > 0
+        ? { need: rawW.need / wSum, health: rawW.health / wSum, pfas: rawW.pfas / wSum, lead: rawW.lead / wSum, equity: rawW.equity / wSum }
+        : { need: 1, health: 0, pfas: 0, lead: 0, equity: 0 };
+
+      const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+      setTxt("nt-v-budget", "$" + budgetBn.toFixed(1) + "B/yr");
+      setTxt("nt-v-tribal", tribalPct.toFixed(1) + "%");
+      setTxt("nt-v-w-need", Math.round(w.need * 100) + "%");
+      setTxt("nt-v-w-health", Math.round(w.health * 100) + "%");
+      setTxt("nt-v-w-pfas", Math.round(w.pfas * 100) + "%");
+      setTxt("nt-v-w-lead", Math.round(w.lead * 100) + "%");
+      setTxt("nt-v-w-equity", Math.round(w.equity * 100) + "%");
+
+      const totalBudgetM = budgetBn * 1000.0;
+      const tribalAwardM = tribalRow ? totalBudgetM * (tribalPct / 100.0) : 0;
+      const coreBudgetM = totalBudgetM - tribalAwardM;
+
+      const results = natRows.map((r) => {
+        let awardM = 0;
+        let needOnlyM = 0;
+        if (r.overlay) {
+          awardM = tribalAwardM;
+          needOnlyM = totalBudgetM * 0.02;
+        } else {
+          const sNeed = r.need_bn / totNeedCore;
+          const sHealth = (r.hb_cws + 1.5 * r.sv_cws) / totHealthCore;
+          const sPfas = r.pfas_pop / totPfasCore;
+          const sLead = r.lead / totLeadCore;
+          const sEq = (r.pop > 0 ? (r.need_bn * 1e9) / r.pop : 0) / totEquityCore;
+          const share = w.need * sNeed + w.health * sHealth + w.pfas * sPfas + w.lead * sLead + w.equity * sEq;
+          awardM = coreBudgetM * share;
+          needOnlyM = totalBudgetM * 0.98 * sNeed;
+        }
+        const effBn = effBacklogBn(r, useReg);
+        const annNeedM = (effBn * 1000.0) / 20.0;
+        const covPct = annNeedM > 0 ? (awardM / annNeedM) * 100.0 : 0;
+        const yrs = awardM > 0.01 ? (effBn * 1000.0) / awardM : 999;
+        const perCap = r.pop > 0 ? (awardM * 1e6) / r.pop : 0;
+        const mult = r.srf_base_m > 0.01 ? awardM / r.srf_base_m : 0;
+        const formulaRatio = needOnlyM > 0.01 ? awardM / needOnlyM : 1;
+        return { r, awardM, perCap, mult, covPct, yrs, effBn, formulaRatio };
+      });
+
+      const totEffBacklogBn = results.reduce((a, x) => a + x.effBn, 0);
+      const totRawBacklogBn = natRows.reduce((a, r) => a + r.need_bn, 0);
+      const savedBacklogBn = totRawBacklogBn - totEffBacklogBn;
+      const natAnnNeedBn = totEffBacklogBn / 20.0;
+      const natCovPct = natAnnNeedBn > 0 ? (budgetBn / natAnnNeedBn) * 100.0 : 0;
+      const natYrs = budgetBn > 0 ? totEffBacklogBn / budgetBn : 999;
+      const baseYrs = totBaseSrfM > 0 ? (totRawBacklogBn * 1000.0) / totBaseSrfM : 999;
+      const tribalRes = results.find((x) => x.r.overlay);
+      const topGainer = results.slice().sort((a, b) => b.formulaRatio - a.formulaRatio)[0];
+
+      const kpisEl = document.getElementById("nt-alloc-kpis");
+      if (kpisEl) {
+        kpisEl.innerHTML = [
+          {
+            label: "Simulated Federal Budget",
+            value: "$" + budgetBn.toFixed(1) + "B/yr",
+            sub: natCovPct.toFixed(1) + "% of $" + natAnnNeedBn.toFixed(1) + "B/yr effective need (" + (totalBudgetM / totBaseSrfM).toFixed(1) + "x FY26 Base)",
+          },
+          {
+            label: "Years to Clear National Need",
+            value: (natYrs > 500 ? ">500" : natYrs.toFixed(0)) + " yrs",
+            sub: (useReg ? "Regionalization trims $" + savedBacklogBn.toFixed(0) + "B · " : "") + "vs. " + Math.round(baseYrs) + " yrs at FY26 base SRF",
+          },
+          {
+            label: "Tribal Nations Trust Award",
+            value: tribalRes ? fmtDollarsM(tribalRes.awardM) + "/yr" : "—",
+            sub: tribalRes ? "Clears $" + tribalRes.effBn.toFixed(2) + "B DWINSA need in " + tribalRes.yrs.toFixed(1) + " yrs (vs. 178 yrs at $22.9M)" : "",
+          },
+          {
+            label: "Top Formula Gainer vs. Pure Need",
+            value: topGainer ? topGainer.r.short + " " + topGainer.formulaRatio.toFixed(2) + "x" : "—",
+            sub: topGainer ? topGainer.r.name + " (" + fmtDollarsM(topGainer.awardM) + "/yr · $" + Math.round(topGainer.perCap) + "/p)" : "",
+          },
+        ].map((k) =>
+          '<div class="sb-kpi"><div class="sb-kpi-lbl">' + escHtml(k.label) + '</div><div class="sb-kpi-val mono">' + escHtml(k.value) + '</div><div class="sb-kpi-sub">' + escHtml(k.sub) + '</div></div>'
+        ).join("");
+      }
+
+      const top12 = results.slice().sort((a, b) => b.awardM - a.awardM).slice(0, 12);
+      const maxBar = Math.max(...top12.map((x) => Math.max(x.awardM, x.r.srf_base_m)), 1) * 1.05;
+      const barsEl = document.getElementById("nt-alloc-bars");
+      if (barsEl) {
+        barsEl.innerHTML = top12.map((x) => {
+          const wPct = Math.min(100, (x.awardM / maxBar) * 100);
+          const bPct = Math.min(100, (x.r.srf_base_m / maxBar) * 100);
+          const lbl = x.r.short + " · " + x.r.name.split(" (")[0];
+          return '<div class="sb-bar-row"><span class="small"><strong>' + escHtml(lbl) + '</strong></span><div class="sb-bar-track"><div class="sb-bar-fill" style="width:' + wPct.toFixed(1) + '%;background:#0f4c81"></div><div class="sb-bar-mark" style="left:' + bPct.toFixed(1) + '%" title="FY26 Base SRF: ' + fmtDollarsM(x.r.srf_base_m) + '/yr"></div></div><span class="mono small" style="text-align:right">' + escHtml(fmtDollarsM(x.awardM) + "/yr") + '</span></div>';
+        }).join("");
+      }
+
+      const q = (allocSearchEl ? allocSearchEl.value : "").trim().toLowerCase();
+      const sorted = results
+        .filter((x) => !q || x.r.name.toLowerCase().includes(q) || x.r.short.toLowerCase().includes(q))
+        .sort((a, b) => {
+          if (allocSort === "percap") return b.perCap - a.perCap;
+          if (allocSort === "mult") return b.mult - a.mult;
+          if (allocSort === "years") return a.yrs - b.yrs;
+          return b.awardM - a.awardM;
+        });
+
+      const tbody = document.getElementById("nt-alloc-tbody");
+      if (tbody) {
+        tbody.innerHTML = sorted.map((x) => {
+          const multCls = x.mult >= 2.0 ? "txt-pass" : x.mult < 1.0 ? "txt-fail" : "";
+          const yrStr = x.yrs > 500 ? ">500 yr" : x.yrs.toFixed(1) + " yr";
+          return '<tr><td><a class="state-link" href="' + escHtml(x.r.href) + '"><strong>' + escHtml(x.r.name) + '</strong></a> <span class="mono small muted">' + escHtml(x.r.short) + '</span></td>'
+            + '<td class="num mono"><strong>' + escHtml(fmtDollarsM(x.awardM)) + '/yr</strong></td>'
+            + '<td class="num mono">$' + Math.round(x.perCap).toLocaleString() + '</td>'
+            + '<td class="num mono muted">' + escHtml(fmtDollarsM(x.r.srf_base_m)) + '</td>'
+            + '<td class="num mono ' + multCls + '"><strong>' + x.mult.toFixed(1) + 'x</strong></td>'
+            + '<td class="num mono">' + x.covPct.toFixed(0) + '%</td>'
+            + '<td class="num mono">' + escHtml(yrStr) + '</td>'
+            + '<td><a class="jump-chip" href="' + escHtml(x.r.href) + '#sandbox">Live WASM &rarr;</a></td></tr>';
+        }).join("");
+      }
+    }
+
+    [budgetEl, tribalEl, wNeedEl, wHealthEl, wPfasEl, wLeadEl, wEquityEl, regEffEl, allocSearchEl].forEach((el) => {
+      if (el) el.addEventListener("input", renderAllocator);
+    });
+    document.querySelectorAll("[data-nt-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = ALLOC_PRESETS[btn.dataset.ntPreset];
+        if (!p) return;
+        document.querySelectorAll("[data-nt-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+        budgetEl.value = String(p.budget);
+        tribalEl.value = String(p.tribal);
+        wNeedEl.value = String(p.need);
+        wHealthEl.value = String(p.health);
+        wPfasEl.value = String(p.pfas);
+        wLeadEl.value = String(p.lead);
+        wEquityEl.value = String(p.equity);
+        if (regEffEl) regEffEl.checked = p.reg;
+        renderAllocator();
+      });
+    });
+    document.querySelectorAll("[data-nt-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        allocSort = btn.dataset.ntSort;
+        document.querySelectorAll("[data-nt-sort]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderAllocator();
+      });
+    });
+
+    // ---- Part B: Head-to-Head Jurisdiction Comparator (2-4 of 53) ----
+    const cmpSels = [0, 1, 2, 3].map((i) => document.getElementById("nt-cmp-" + i));
+    function setMatchup(ids) {
+      cmpSels.forEach((sel, idx) => {
+        if (!sel) return;
+        const target = ids[idx] || "";
+        if (target && byId[target]) sel.value = target;
+        else if (idx >= 2) sel.value = "";
+      });
+      renderCompare();
+    }
+
+    function renderCompare() {
+      const picked = cmpSels.map((s) => (s ? byId[s.value] : null)).filter(Boolean);
+      const thead = document.getElementById("nt-cmp-thead");
+      const tbody = document.getElementById("nt-cmp-tbody");
+      if (!thead || !tbody || picked.length === 0) return;
+
+      thead.innerHTML = '<tr><th>Metric (Primary Federal &amp; L4 Data)</th>' + picked.map((r) =>
+        '<th><a class="state-link" href="' + escHtml(r.href) + '"><strong>' + escHtml(r.name) + '</strong></a><div class="small muted">' + escHtml(r.climate) + ' · ' + (r.overlay ? 'Federal Overlay' : 'US #' + r.rank + '/52') + '</div></th>'
+      ).join("") + '</tr>';
+
+      const rowsSpec = [
+        { label: "Priority Triage Score (0–100)", dir: "low", val: (r) => (r.score >= 0 ? r.score : null), fmt: (r) => (r.score >= 0 ? r.score.toFixed(1) + " (#" + r.rank + ")" : "Federal Overlay") },
+        { label: "Top Risk Driver", dir: "none", val: () => null, fmt: (r) => r.driver },
+        { label: "Population (Census 2025 / IHS)", dir: "none", val: () => null, fmt: (r) => fmtPop(r.pop) },
+        { label: "20-Yr EPA Backlog (DWINSA+CWNS)", dir: "low", val: (r) => r.need_bn, fmt: (r) => "$" + r.need_bn.toFixed(2) + "B ($" + (r.pop > 0 ? Math.round((r.need_bn * 1e9) / r.pop).toLocaleString() : "—") + "/p)" },
+        { label: "FY26 EPA Federal SRF Base", dir: "high", val: (r) => (r.pop > 0 ? (r.srf_base_m * 1e6) / r.pop : null), fmt: (r) => fmtDollarsM(r.srf_base_m) + "/yr (+ " + fmtDollarsM(r.iija_m) + " expiring IIJA)" },
+        { label: "Years to Clear @ FY26 Base SRF", dir: "low", val: (r) => (r.srf_base_m > 0 ? (r.need_bn * 1000) / r.srf_base_m : null), fmt: (r) => (r.srf_base_m > 0 ? Math.round((r.need_bn * 1000) / r.srf_base_m) + " yrs" : "—") },
+        { label: "SDWIS CWS Health Violations", dir: "low", val: (r) => (r.hb_pct >= 0 ? r.hb_pct : null), fmt: (r) => (r.hb_pct >= 0 ? r.hb_pct.toFixed(1) + "% (" + r.hb_cws + " CWS · " + r.sv_cws + " SV)" : "—") },
+        { label: "UCMR 5 PFAS > EPA MCL", dir: "low", val: (r) => (r.pfas_pct >= 0 ? r.pfas_pct : null), fmt: (r) => (r.pfas_pct >= 0 ? r.pfas_pct.toFixed(1) + "% (" + fmtPop(r.pfas_pop) + ")" : "—") },
+        { label: "Lead Service Lines (per 1k)", dir: "low", val: (r) => (r.pop > 0 && r.lead > 0 ? (r.lead / r.pop) * 1000 : null), fmt: (r) => (r.lead > 0 ? fmtPop(r.lead) + " (" + ((r.lead / Math.max(r.pop, 1)) * 1000).toFixed(1) + "/1k)" : "Unmeasured") },
+        { label: "Unregulated Private Wells", dir: "low", val: (r) => (r.pop > 0 && r.wells > 0 ? (r.wells / r.pop) * 100 : null), fmt: (r) => (r.wells > 0 ? ((r.wells / Math.max(r.pop, 1)) * 100).toFixed(1) + "% (" + fmtPop(r.wells) + ")" : "Unmeasured") },
+        { label: "Home Water Use (vs. DK 97 L/d)", dir: "low", val: (r) => (r.home_l > 0 ? r.home_l : null), fmt: (r) => (r.home_l > 0 ? Math.round(r.home_l) + " L/person/day" : "Unmeasured") },
+        { label: "CortenForge L4 Avoided Capex", dir: "high", val: (r) => r.l4_saved_m, fmt: (r) => "$" + r.l4_saved_m.toFixed(1) + "M saved (" + r.l4_models + " models · " + fmtPop(r.l4_pop) + ")" },
+        { label: "Live Blueprint & WASM Sandbox", dir: "none", val: () => null, fmt: (r) => '<a class="jump-chip" href="' + escHtml(r.href) + '#blueprint">Blueprint</a> <a class="jump-chip" href="' + escHtml(r.href) + '#sandbox">Live WASM &rarr;</a>', html: true },
+      ];
+
+      tbody.innerHTML = rowsSpec.map((row) => {
+        const nums = picked.map((r) => row.val(r)).filter((v) => v !== null && Number.isFinite(v));
+        const hasSpread = nums.length >= 2 && Math.max(...nums) > Math.min(...nums);
+        const bestVal = hasSpread ? (row.dir === "low" ? Math.min(...nums) : row.dir === "high" ? Math.max(...nums) : null) : null;
+        const worstVal = hasSpread ? (row.dir === "low" ? Math.max(...nums) : row.dir === "high" ? Math.min(...nums) : null) : null;
+        return '<tr><td><strong>' + escHtml(row.label) + '</strong></td>' + picked.map((r) => {
+          const v = row.val(r);
+          let cls = "mono small";
+          if (v !== null && bestVal !== null && Math.abs(v - bestVal) < 1e-9) cls += " nt-best";
+          else if (v !== null && worstVal !== null && Math.abs(v - worstVal) < 1e-9) cls += " nt-worst";
+          const content = row.html ? row.fmt(r) : escHtml(row.fmt(r));
+          return '<td class="' + cls + '">' + content + '</td>';
+        }).join("") + '</tr>';
+      }).join("");
+    }
+
+    cmpSels.forEach((sel) => {
+      if (sel) sel.addEventListener("change", renderCompare);
+    });
+    document.querySelectorAll("[data-nt-matchup]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-nt-matchup]").forEach((b) => b.classList.toggle("active", b === btn));
+        setMatchup((btn.dataset.ntMatchup || "").split(","));
+      });
+    });
+
+    if (natRows.length > 0) {
+      renderAllocator();
+      setMatchup(["minnesota", "wisconsin", "michigan", "new_jersey"]);
+    }
+  }
+
   if (document.getElementById("view-sandbox")) {
     initWasmSandbox();
   }

@@ -395,6 +395,255 @@ fn render_national_cities_section(cities: &[NationalCityRow]) -> String {
     out
 }
 
+fn json_str(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push('"');
+    for ch in s.chars() {
+        match ch {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            '<' => out.push_str("\\u003c"),
+            '>' => out.push_str("\\u003e"),
+            c if (c as u32) < 0x20 => {
+                let _ = write!(out, "\\u{:04x}", c as u32);
+            }
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
+fn render_national_comparison_and_funding_tool(
+    all_rows: &[StateDirectoryRow],
+    core_rows: &[StateDirectoryRow],
+    core_triage: &[ComputedTriage],
+) -> String {
+    if all_rows.is_empty() {
+        return String::new();
+    }
+
+    let mut rank_by_id = std::collections::HashMap::with_capacity(core_rows.len());
+    for (i, r) in core_rows.iter().enumerate() {
+        rank_by_id.insert(r.id.as_str(), &core_triage[i]);
+    }
+
+    let mut ordered: Vec<&StateDirectoryRow> = all_rows.iter().collect();
+    ordered.sort_by(|a, b| a.kind.is_overlay().cmp(&b.kind.is_overlay()).then_with(|| a.name.cmp(&b.name)));
+
+    let mut json = String::with_capacity(16_384);
+    json.push('[');
+    for (i, r) in ordered.iter().enumerate() {
+        if i > 0 {
+            json.push(',');
+        }
+        let ft = r.federal_triage.as_ref();
+        let pop = ft.map(|f| f.population).unwrap_or(0);
+        let need_bn = r.funding_need_bn.unwrap_or(0.0);
+        let lead_lines = r.lead_lines.unwrap_or(0.0);
+        let wells = r.private_well_people.unwrap_or(0.0);
+        let home_l = r.home_use_l.unwrap_or(-1.0);
+        let hb_cws = ft.map(|f| f.cws_health_vio_count).unwrap_or(0);
+        let sv_cws = ft.map(|f| f.cws_serious_vio_count).unwrap_or(0);
+        let active_cws = ft.map(|f| f.cws_count).unwrap_or(0);
+        let hb_pct = ft.map(|f| f.health_vio_sys_pct()).unwrap_or(-1.0);
+        let pfas_pop = ft.map(|f| f.ucmr5_pfas_exceed_pop).unwrap_or(0);
+        let pfas_pct = ft.map(|f| f.pfas_exceed_pop_pct()).unwrap_or(-1.0);
+        let tri = rank_by_id.get(r.id.as_str()).copied();
+        let rank = tri.map(|t| t.severity_rank).unwrap_or(0);
+        let score = tri.map(|t| t.severity_score).unwrap_or(-1.0);
+        let driver = tri.map(|t| t.top_driver).unwrap_or("Federal Trust Overlay");
+        let climate_lbl = match r.climate {
+            ClimateProfile::Arid => "Arid",
+            ClimateProfile::Mixed => "Mixed",
+            ClimateProfile::WaterRich => "Water-rich",
+        };
+        let _ = write!(
+            json,
+            "{{\"id\":{},\"name\":{},\"short\":{},\"href\":{},\"overlay\":{},\"climate\":{},\"pop\":{},\"need_bn\":{:.2},\"srf_base_m\":{:.2},\"iija_m\":{:.2},\"lead\":{:.0},\"pfas_pop\":{},\"pfas_pct\":{:.2},\"hb_cws\":{},\"sv_cws\":{},\"active_cws\":{},\"hb_pct\":{:.2},\"wells\":{:.0},\"home_l\":{:.1},\"rank\":{},\"score\":{:.1},\"driver\":{},\"l4_base_m\":{:.1},\"l4_cert_m\":{:.1},\"l4_saved_m\":{:.1},\"l4_pop\":{},\"l4_models\":{}}}",
+            json_str(&r.id),
+            json_str(&r.name),
+            json_str(&r.short_name),
+            json_str(&r.href),
+            r.kind.is_overlay(),
+            json_str(climate_lbl),
+            pop,
+            need_bn,
+            r.srf_base_fy26_m,
+            r.iija_fy26_m,
+            lead_lines,
+            pfas_pop,
+            pfas_pct,
+            hb_cws,
+            sv_cws,
+            active_cws,
+            hb_pct,
+            wells,
+            home_l,
+            rank,
+            score,
+            json_str(driver),
+            r.l4_baseline_capex_m,
+            r.l4_certified_capex_m,
+            r.l4_capex_saved_m,
+            r.l4_modeled_pop,
+            r.l4_models_count,
+        );
+    }
+    json.push(']');
+
+    let mut options_html = String::new();
+    for r in &ordered {
+        let suffix = if r.kind.is_overlay() { " (Federal Overlay)" } else { "" };
+        let _ = writeln!(
+            options_html,
+            "            <option value=\"{}\">{}{suffix}</option>",
+            esc(&r.id),
+            esc(&r.name),
+        );
+    }
+
+    let total_base_srf_bn: f64 = all_rows.iter().map(|r| r.srf_base_fy26_m).sum::<f64>() / 1000.0;
+    let total_iija_bn: f64 = all_rows.iter().map(|r| r.iija_fy26_m).sum::<f64>() / 1000.0;
+    let total_need_bn_all: f64 = all_rows.iter().filter_map(|r| r.funding_need_bn).sum();
+
+    let mut out = String::new();
+    let _ = write!(
+        out,
+        r##"    <section class="card nat-tool-card" id="national-funding-tool" aria-label="National Comparison and Federal Funding Allocator">
+      <div class="card-head">
+        <div>
+          <h2 class="section-h2" style="margin:0">National Comparison &amp; Federal Funding Allocator ({n_all} Jurisdictions)</h2>
+          <p class="card-desc">Every number below comes straight from validated EPA FY 2026 SRF allotments (<strong>${total_base_srf_bn:.2}B/yr</strong> recurring base + <strong>${total_iija_bn:.2}B</strong> expiring FY26 IIJA), EPA 7th DWINSA + 2022 CWNS (<strong>${total_need_bn_all:.0}B</strong> 20-yr backlog), UCMR 5, SDWIS, and our 107 CortenForge L4 blueprints. Compare any 2&ndash;4 jurisdictions head-to-head or reallocate federal water funding live.</p>
+        </div>
+        <div class="filter-group" role="tablist" aria-label="National tool mode">
+          <button type="button" class="chip active" role="tab" aria-selected="true" data-nt-tab="allocator">Federal Funding Allocator</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" data-nt-tab="compare">Head-to-Head Comparator (2&ndash;4)</button>
+        </div>
+      </div>
+
+      <div id="nt-panel-allocator" data-nt-panel="allocator">
+        <div class="sb-presets-wrap" style="margin-bottom:0.85rem">
+          <div class="small muted" style="margin-bottom:0.35rem;font-weight:600">One-click federal policy scenarios:</div>
+          <div class="filter-group" id="nt-alloc-presets">
+            <button type="button" class="chip" data-nt-preset="cliff">Post-IIJA Base Cliff ($1.1B/yr)</button>
+            <button type="button" class="chip" data-nt-preset="fy26">FY26 Base + IIJA ($7.1B/yr)</button>
+            <button type="button" class="chip active" data-nt-preset="health">Health &amp; PFAS Triage ($15B/yr)</button>
+            <button type="button" class="chip" data-nt-preset="lead">Lead-Free 2037 Push ($20B/yr)</button>
+            <button type="button" class="chip" data-nt-preset="half">50% Federal Match ($32B/yr)</button>
+          </div>
+        </div>
+
+        <div class="nt-alloc-layout">
+          <div class="nt-controls-panel">
+            <div class="sb-ctrl">
+              <div class="sb-ctrl-head"><label for="nt-budget">Annual Federal Water Appropriation</label><span class="sb-ctrl-val mono" id="nt-v-budget">$15.0B/yr</span></div>
+              <input type="range" id="nt-budget" min="1.0" max="65.0" step="0.5" value="15.0">
+            </div>
+            <div class="sb-ctrl">
+              <div class="sb-ctrl-head"><label for="nt-tribal">Tribal Nations Trust Set-Aside (%)</label><span class="sb-ctrl-val mono" id="nt-v-tribal">3.5%</span></div>
+              <input type="range" id="nt-tribal" min="1.0" max="10.0" step="0.5" value="3.5">
+            </div>
+            <div class="nt-weights-head small muted">Formula weights across the 52 core jurisdictions (auto-normalized to 100%):</div>
+            <div class="sb-ctrl">
+              <div class="sb-ctrl-head"><label for="nt-w-need">EPA 20-Yr Capital Backlog ($)</label><span class="sb-ctrl-val mono" id="nt-v-w-need">35%</span></div>
+              <input type="range" id="nt-w-need" min="0" max="100" step="5" value="35">
+            </div>
+            <div class="sb-ctrl">
+              <div class="sb-ctrl-head"><label for="nt-w-health">SDWIS Health Violations &amp; SVs</label><span class="sb-ctrl-val mono" id="nt-v-w-health">25%</span></div>
+              <input type="range" id="nt-w-health" min="0" max="100" step="5" value="25">
+            </div>
+            <div class="sb-ctrl">
+              <div class="sb-ctrl-head"><label for="nt-w-pfas">UCMR 5 PFAS &gt; EPA MCL</label><span class="sb-ctrl-val mono" id="nt-v-w-pfas">20%</span></div>
+              <input type="range" id="nt-w-pfas" min="0" max="100" step="5" value="20">
+            </div>
+            <div class="sb-ctrl">
+              <div class="sb-ctrl-head"><label for="nt-w-lead">Lead Service Lines (2037 LCRI)</label><span class="sb-ctrl-val mono" id="nt-v-w-lead">15%</span></div>
+              <input type="range" id="nt-w-lead" min="0" max="100" step="5" value="15">
+            </div>
+            <div class="sb-ctrl">
+              <div class="sb-ctrl-head"><label for="nt-w-equity">Per-Capita Backlog / Small-System Equity</label><span class="sb-ctrl-val mono" id="nt-v-w-equity">5%</span></div>
+              <input type="range" id="nt-w-equity" min="0" max="100" step="5" value="5">
+            </div>
+            <label class="nt-check-row">
+              <input type="checkbox" id="nt-regional-eff" checked>
+              <span><strong>Apply CortenForge L4 regionalization efficiency</strong> <span class="small muted">(applies each state&rsquo;s verified avoided-capex ratio, capped at 25% of statewide backlog)</span></span>
+            </label>
+          </div>
+
+          <div class="nt-results-panel">
+            <div class="sb-kpi-grid" id="nt-alloc-kpis"></div>
+            <div class="small muted" style="margin:0.75rem 0 0.35rem;font-weight:600">Top 12 recipients under this formula (solid bar = simulated annual award · dark tick = current FY26 EPA Base SRF):</div>
+            <div class="sb-bars" id="nt-alloc-bars"></div>
+          </div>
+        </div>
+
+        <div class="toolbar" style="margin-top:0.9rem">
+          <div class="filter-group" role="group" aria-label="Sort allocation table">
+            <button type="button" class="chip active" data-nt-sort="alloc">Sort: Annual Award ($M)</button>
+            <button type="button" class="chip" data-nt-sort="percap">$/Person/Yr</button>
+            <button type="button" class="chip" data-nt-sort="mult">vs. FY26 Base SRF</button>
+            <button type="button" class="chip" data-nt-sort="years">Fastest Backlog Clear</button>
+          </div>
+          <div class="toolbar-right">
+            <input type="search" id="nt-alloc-search" class="search-input" placeholder="Filter 53 jurisdictions..." aria-label="Filter allocation table">
+          </div>
+        </div>
+
+        <div class="table-wrap nt-table-scroll">
+          <table class="data-table" id="nt-alloc-table">
+            <thead>
+              <tr>
+                <th>Jurisdiction</th>
+                <th class="num">Simulated Award</th>
+                <th class="num">$/Resident/Yr</th>
+                <th class="num">FY26 Base SRF</th>
+                <th class="num">Shift vs. Base</th>
+                <th class="num">20-Yr Need Covered</th>
+                <th class="num">Yrs to Clear</th>
+                <th>L4 Action</th>
+              </tr>
+            </thead>
+            <tbody id="nt-alloc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="nt-panel-compare" data-nt-panel="compare" hidden>
+        <div class="sb-presets-wrap" style="margin-bottom:0.8rem">
+          <div class="small muted" style="margin-bottom:0.35rem;font-weight:600">Quick side-by-side matchups:</div>
+          <div class="filter-group" id="nt-cmp-presets">
+            <button type="button" class="chip active" data-nt-matchup="minnesota,wisconsin,michigan,new_jersey">MN vs. Great Lakes &amp; PFAS Peers</button>
+            <button type="button" class="chip" data-nt-matchup="puerto_rico,west_virginia,louisiana,tribal_nations">Acute Crisis Tier (PR · WV · LA · Tribal)</button>
+            <button type="button" class="chip" data-nt-matchup="california,arizona,nevada,colorado">Arid Colorado Basin (CA · AZ · NV · CO)</button>
+            <button type="button" class="chip" data-nt-matchup="florida,illinois,ohio,pennsylvania">Lead-Line Belt (FL · IL · OH · PA)</button>
+          </div>
+        </div>
+        <div class="nt-cmp-selectors">
+          <label class="nt-sel-wrap"><span class="small muted">Jurisdiction A</span><select id="nt-cmp-0" class="state-select">{options_html}</select></label>
+          <label class="nt-sel-wrap"><span class="small muted">Jurisdiction B</span><select id="nt-cmp-1" class="state-select">{options_html}</select></label>
+          <label class="nt-sel-wrap"><span class="small muted">Jurisdiction C (optional)</span><select id="nt-cmp-2" class="state-select"><option value="">— None —</option>{options_html}</select></label>
+          <label class="nt-sel-wrap"><span class="small muted">Jurisdiction D (optional)</span><select id="nt-cmp-3" class="state-select"><option value="">— None —</option>{options_html}</select></label>
+        </div>
+        <div class="table-wrap" style="margin-top:0.85rem">
+          <table class="data-table nt-cmp-table" id="nt-cmp-table">
+            <thead id="nt-cmp-thead"></thead>
+            <tbody id="nt-cmp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <script type="application/json" id="nat-tool-data">{json}</script>
+    </section>
+"##,
+        n_all = all_rows.len(),
+    );
+    out
+}
+
 fn render_public_data_blind_spots(
     all_rows: &[StateDirectoryRow],
     cities: &[NationalCityRow],
@@ -708,14 +957,17 @@ pub fn build_national_directory_with_cities(
     if let Some(apex) = rows.iter().find(|r| r.tier == PyramidTier::L4Blueprint) {
         let _ = write!(
             html,
-            r#"    <div class="vision-banner">
+            r##"    <div class="vision-banner">
       <div class="vision-copy">
         <span class="pill pill-pass mono">L4 Flagship Blueprint</span>
         <strong>{}</strong> is our flagship L4 engineering apex — part of <strong>53/53 L4 jurisdictions (107 CortenForge Goodhart-gated models)</strong> all running live in your browser via Rust&rarr;WASM.
       </div>
-      <a class="vision-cta" href="{}">Open {} L4 Blueprint &amp; Live WASM &rarr;</a>
+      <div class="vision-actions">
+        <a class="vision-cta" href="#national-funding-tool">Compare States &amp; Allocate Funding &darr;</a>
+        <a class="vision-cta" href="{}">Open {} L4 Blueprint &amp; Live WASM &rarr;</a>
+      </div>
     </div>
-"#,
+"##,
             esc(&apex.name),
             esc(&apex.href),
             esc(&apex.name),
@@ -1131,6 +1383,9 @@ pub fn build_national_directory_with_cities(
             esc(&fmt_millions_people(l4_pop_total)),
         );
     }
+    html.push_str(&render_national_comparison_and_funding_tool(
+        all_rows, rows, &triage,
+    ));
     if total_hubs > 0 {
         let mut by_headroom: Vec<&StateDirectoryRow> = all_rows
             .iter()

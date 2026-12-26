@@ -1333,6 +1333,13 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(ne_html.contains("rank-pill-link"), "Child state pages should display national priority rank pill");
     assert!(!trb_html.contains("rank-pill-link"), "Tribal overlay should not receive a distorted 52-state rank pill");
     assert!(dir_html.contains("data-dir-lens=\"scale\""));
+    assert!(dir_html.contains("id=\"national-funding-tool\""), "National directory must render Comparison & Federal Funding Allocator");
+    assert!(dir_html.contains("id=\"nat-tool-data\""), "National directory must embed validated 53-jurisdiction JSON dataset");
+    assert!(dir_html.contains("id=\"nt-budget\""), "Funding allocator must include annual federal budget slider");
+    assert!(dir_html.contains("id=\"nt-tribal\""), "Funding allocator must include Tribal Nations trust set-aside slider");
+    assert!(dir_html.contains("id=\"nt-cmp-3\""), "Head-to-head comparator must include 4 jurisdiction selectors");
+    assert!(dir_html.contains("\"id\":\"minnesota\"") && dir_html.contains("\"srf_base_m\":19.07"), "Embedded dataset must include Minnesota's exact verified FY26 EPA Base SRF ($19.07M)");
+    assert!(dir_html.contains("\"id\":\"tribal_nations\"") && dir_html.contains("\"srf_base_m\":22.87"), "Embedded dataset must include Tribal Nations' exact verified FY26 EPA Base SRF ($22.87M)");
     assert!(dir_html.contains("$149.0B total"), "EPA need total should align to one decimal place");
     assert!(dir_html.contains("sort-btn sort-active"), "default priority sort should be highlighted");
     assert!(dir_html.contains("West Virginia"), "West Virginia should appear in Priority Triage");

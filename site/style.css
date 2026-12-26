@@ -1309,6 +1309,80 @@ code {
   gap: 0.25rem;
 }
 
+.vision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* National Comparison & Federal Funding Allocator */
+.nat-tool-card { margin-top: 1.15rem; margin-bottom: 1.15rem; }
+.nt-alloc-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 370px) 1fr;
+  gap: 1.1rem;
+  align-items: start;
+}
+.nt-controls-panel {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.nt-weights-head {
+  border-top: 1px solid var(--border);
+  padding-top: 0.55rem;
+  font-weight: 600;
+}
+.nt-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.83rem;
+  line-height: 1.35;
+  border-top: 1px solid var(--border);
+  padding-top: 0.55rem;
+  cursor: pointer;
+}
+.nt-check-row input { margin-top: 0.2rem; accent-color: var(--accent); }
+.nt-table-scroll {
+  max-height: 460px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.nt-table-scroll thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-alt);
+  z-index: 2;
+}
+.nt-cmp-selectors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.nt-sel-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.nt-sel-wrap select { width: 100%; }
+.nt-cmp-table td.nt-best {
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 700;
+}
+.nt-cmp-table td.nt-worst {
+  background: #fef2f2;
+  color: #991b1b;
+  font-weight: 700;
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);
@@ -1321,12 +1395,13 @@ code {
 /* Responsive */
 @media (max-width: 960px) {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reg-kpi-grid, .plan-grid, .fix-grid, .seam-grid, .quarantine-grid { grid-template-columns: 1fr; }
+  .reg-kpi-grid, .plan-grid, .fix-grid, .seam-grid, .quarantine-grid, .nt-alloc-layout { grid-template-columns: 1fr; }
+  .nt-cmp-selectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bar-summary { grid-template-columns: 1fr; gap: 0.35rem; }
   .bar-val { text-align: left; }
 }
 @media (max-width: 600px) {
-  .kpi-grid { grid-template-columns: 1fr; }
+  .kpi-grid, .nt-cmp-selectors { grid-template-columns: 1fr; }
   .search-input { min-width: 100%; }
 }
 @media print {

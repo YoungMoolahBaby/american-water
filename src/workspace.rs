@@ -669,6 +669,88 @@ impl StatePack {
                     0
                 }
             }),
+            l4_baseline_capex_m: self.extra.as_ref().map_or(0.0, |ex| {
+                if !ex.state_models.is_empty() {
+                    ex.state_models
+                        .iter()
+                        .map(|m| m.meta.baseline_capex_m)
+                        .sum()
+                } else if ex.blueprint.is_some() && ex.interconnect_model.is_some() {
+                    let washco_base = ex
+                        .east_metro_model
+                        .as_ref()
+                        .and_then(|m| m.coalition.iter().find(|c| c.id == "washco_backbone_4city"))
+                        .map_or(0.0, |c| c.standalone_capex_low_m);
+                    let ne_base = ex
+                        .northeast_metro_model
+                        .as_ref()
+                        .and_then(|m| m.scenario.iter().find(|s| s.id == "phase1_full_peak"))
+                        .map_or(0.0, |s| s.capex_m);
+                    let jp_base = ex
+                        .joint_powers_model
+                        .as_ref()
+                        .map_or(0.0, |m| {
+                            m.scenario
+                                .iter()
+                                .filter(|s| matches!(s.id.as_str(), "av_full_ro_gated" | "stillwater_central_gac" | "brooklyn_park_hybrid"))
+                                .map(|s| s.standalone_anchor_low_m.max(s.capex_m))
+                                .sum()
+                        });
+                    let sp_base = ex
+                        .st_paul_upgrade_model
+                        .as_ref()
+                        .and_then(|m| m.scenario.last())
+                        .map_or(0.0, |s| s.total_capex_m);
+                    washco_base + ne_base + jp_base + sp_base
+                } else {
+                    0.0
+                }
+            }),
+            l4_certified_capex_m: self.extra.as_ref().map_or(0.0, |ex| {
+                if !ex.state_models.is_empty() {
+                    ex.state_models
+                        .iter()
+                        .map(|m| m.meta.certified_capex_m)
+                        .sum()
+                } else if ex.blueprint.is_some() && ex.interconnect_model.is_some() {
+                    let r = compute_rollup(
+                        ex.regional.as_ref(),
+                        ex.interconnect_model.as_ref(),
+                        ex.east_metro_model.as_ref(),
+                        ex.northeast_metro_model.as_ref(),
+                        ex.joint_powers_model.as_ref(),
+                        ex.st_paul_upgrade_model.as_ref(),
+                    );
+                    let washco_cert = ex
+                        .east_metro_model
+                        .as_ref()
+                        .and_then(|m| m.coalition.iter().find(|c| c.id == "washco_backbone_4city"))
+                        .map_or(0.0, |c| c.backbone_capex_m);
+                    let ne_cert = ex
+                        .northeast_metro_model
+                        .as_ref()
+                        .and_then(|m| m.scenario.iter().find(|s| s.id == "phase1_conjunctive"))
+                        .map_or(0.0, |s| s.capex_m);
+                    let jp_cert = ex
+                        .joint_powers_model
+                        .as_ref()
+                        .map_or(0.0, |m| {
+                            m.scenario
+                                .iter()
+                                .filter(|s| matches!(s.id.as_str(), "av_hybrid_gated" | "stillwater_central_gac" | "brooklyn_park_hybrid"))
+                                .map(|s| s.capex_m)
+                                .sum()
+                        });
+                    let sp_cert = ex
+                        .st_paul_upgrade_model
+                        .as_ref()
+                        .and_then(|m| m.scenario.last())
+                        .map_or(0.0, |s| s.total_capex_m);
+                    washco_cert + ne_cert + jp_cert + sp_cert + r.shared_mccarrons_expansion_adj_m
+                } else {
+                    0.0
+                }
+            }),
             l4_capex_saved_m: self.extra.as_ref().map_or(0.0, |ex| {
                 if !ex.state_models.is_empty() {
                     ex.state_models
@@ -689,6 +771,51 @@ impl StatePack {
                     0.0
                 }
             }),
+            srf_base_fy26_m: {
+                let from_gov = self
+                    .extra
+                    .as_ref()
+                    .and_then(|ex| ex.governance.as_ref())
+                    .map_or(0.0, |gov| {
+                        gov.funding_stream
+                            .iter()
+                            .filter(|s| s.id.ends_with("_epa_srf_base_fy26"))
+                            .filter_map(|s| s.annual_million_low)
+                            .sum()
+                    });
+                if from_gov > 0.0 {
+                    from_gov
+                } else if self.profile.id == "minnesota" {
+                    // Verified EPA FY 2026 Allotment Tables (Apr 2026): $5.812M DWSRF Base + $13.261M CWSRF Base
+                    19.07
+                } else {
+                    0.0
+                }
+            },
+            iija_fy26_m: {
+                let from_gov = self
+                    .extra
+                    .as_ref()
+                    .and_then(|ex| ex.governance.as_ref())
+                    .map_or(0.0, |gov| {
+                        gov.funding_stream
+                            .iter()
+                            .filter(|s| {
+                                s.id.ends_with("_iija_gen_supp_fy26")
+                                    || s.id.ends_with("_iija_ec_fy26")
+                            })
+                            .filter_map(|s| s.total_million_low)
+                            .sum()
+                    });
+                if from_gov > 0.0 {
+                    from_gov
+                } else if self.profile.id == "minnesota" {
+                    // Verified EPA FY 2026 Allotment Tables (Apr 2026): ($37.648M + $45.736M Gen Supp) + ($11.557M + $3.948M EC)
+                    98.89
+                } else {
+                    0.0
+                }
+            },
             has_water_loss: metric_val("water_loss").is_some(),
             has_wastewater_reuse: metric_val("wastewater_reuse").is_some(),
             measured_count: self
