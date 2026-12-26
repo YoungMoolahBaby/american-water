@@ -1,0 +1,8 @@
+[package]
+name = "american-water-fl-tampa-central-cfwi"
+version = "0.1.0"
+edition = "2024"
+description = "Goodhart-gated CortenForge model for Priority #12 Florida: Tampa Bay Water regional surface/desal grid & Central Florida Water Initiative (Tampa 6.9 ppt PFOS & Orlando OUC)."
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

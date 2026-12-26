@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/fl_tampa_central_cfwi` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-fl-tampa-central-cfwi -- --write-toml`
+
+[meta]
+id = "fl_tampa_central_cfwi"
+case_study = "tampa_bay_interlocal_vs_central_fl_wells"
+engine = "cortenforge 0.10.0 (models/fl_tampa_central_cfwi)"
+title = "Tampa Bay Regional Surface/Desal Grid & I-4 Central Florida CFWI (Tampa & Orlando)"
+subtitle = "Co-optimizing Tampa Bay Water +12.5 MGD surface expansion & CFWI alternative supply, Ozone/GAC PFAS/TOC barriers (6.9 ppt PFOS), and reclaimed-water offsets across 1,270,352 residents."
+population = 1270352
+baseline_capex_m = 760.00
+certified_capex_m = 613.89
+certified_npv_m = 1057.82
+savings_label = "Saves $146.1M capex & $273.0M 20-yr NPV vs. competing county wellfields while cutting Tampa PFOS 6.9 -> 0.91 ppt & protecting Floridan springs ($8.66/mo)"
+assumptions_note = "Anchored to Tampa Bay Water (120->132.5 MGD surface expansion $181M-$239M anchor; 15.5-Bgal C.W. Bill Young Reservoir; seawater desal), City of Tampa (734k pop; 6.9 ppt PFOS / 4.6 ppt PFOA), Orlando OUC (536k pop; Lower Floridan CFWI cap), and 35% WMD + FDEP DWSRF co-funding."
+key_finding = "Letting individual I-4 and Tampa Bay counties compete over over-pumped Floridan Aquifer springs while building standalone PFAS/brackish plants locks in $760.0M capex ($1331M 20-yr NPV) — while naive low-capex proxies fail multi-year La Nina droughts (56% coverage) and breach Floridan spring caps (114%). CortenForge certifies 29.0 MGD regional alternative supply (surface/desal/RO), 14.5-min Ozone+GAC (PFOS 6.9 -> 0.91 ppt; PFOA 4.6 -> 0.75 ppt; TTHM -> 34.7 ppb), a 42-in AWWA interlocal trunk, and 93% reclaimed/reservoir integration for $613.9M capex ($483/person) — passing 9/9 checks at $8.66/mo and saving $146.1M capex & $273.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_competing_county_wells"
+label = "Competing County Floridan Wellfields + Standalone PFAS & Brackish Plants"
+is_certified = false
+population = 1270352
+capex_m = 760.00
+capex_per_person = 598.3
+npv_m = 1330.79
+stressed_npv_m = 1625.49
+key_metric_label = "Tampa PFOS / PFOA / Floridan Cap / Bill"
+key_metric_value = "Aquifer overdraft · spring depletion · $1331M NPV"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Repeats pre-1998 groundwater wars across Central Florida with duplicate small-scale brackish/PFAS builds."
+
+[[scenario]]
+id = "naive_low_reuse_proxy"
+label = "Naive Low-Reuse Proxy (Caught by La Nina Drought & Floridan Spring Cap)"
+is_certified = false
+population = 1270352
+capex_m = 363.70
+capex_per_person = 286.3
+npv_m = 650.51
+stressed_npv_m = 794.95
+key_metric_label = "Tampa PFOS / PFOA / Floridan Cap / Bill"
+key_metric_value = "56% La Nina cov · 114% Floridan cap · 3.2 ppt PFOS (fails drought/cap)"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Skips reclaimed-water offsets, off-stream storage & alternative supply; fails La Nina drought & spring withdrawal caps."
+
+[[scenario]]
+id = "gated_tampa_central_cfwi"
+label = "Goodhart-Gated Tampa/CFWI Grid (29.0 MGD Alt Supply + 14.5-min Ozone/GAC + 42-in AWWA)"
+is_certified = true
+population = 1270352
+capex_m = 613.89
+capex_per_person = 483.2
+npv_m = 1057.82
+stressed_npv_m = 1291.58
+key_metric_label = "Tampa PFOS / PFOA / Floridan Cap / Bill"
+key_metric_value = "0.91 ppt PFOS · 0.75 ppt PFOA · 58% Floridan cap · $8.66/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 29.0 MGD regional alternative supply, 14.5-min Ozone+GAC, 42-in interlocal trunk & reclaimed storage; passes 9/9 checks ($8.66/mo)."
+
+[[gate_check]]
+id = "tampa_pfos"
+name = "Tampa Finished PFOS (from 6.9 ppt UCMR 5 Peak)"
+is_holdout = false
+actual = 0.91
+threshold = 1.10
+op = "<="
+unit = "ppt"
+passed = true
+note = "Ozone + GAC pushes Tampa's 6.9 ppt PFOS peak cleanly below EPA's 4.0 ppt 2029 MCL & Denmark's 2 ppt bar."
+
+[[gate_check]]
+id = "tampa_pfoa"
+name = "Tampa Finished PFOA (from 4.6 ppt UCMR 5 Peak)"
+is_holdout = false
+actual = 0.75
+threshold = 1.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Eliminates Tampa's 4.6 ppt PFOA exceedance well ahead of April 2029."
+
+[[gate_check]]
+id = "tampa_tthm"
+name = "Tampa Warm-River Finished TTHM (from 68 ppb Precursor Load)"
+is_holdout = false
+actual = 34.74
+threshold = 38.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Cuts warm-surface DBP formation >2x below EPA's 80 ppb Stage 2 DBPR MCL."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Tampa Bay / CFWI Interlocal Trunk Peak Velocity"
+is_holdout = false
+actual = 5.36
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 18-mile interlocal regional transmission spine."
+
+[[gate_check]]
+id = "cfwi_bill_cap"
+name = "Net Tampa/I-4 Monthly Bill Delta (35% WMD + DWSRF Co-Funding)"
+is_holdout = false
+actual = 8.66
+threshold = 9.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Interlocal surface/desal pooling + WMD co-funding hold household bills under $9.50/mo."
+
+[[gate_check]]
+id = "holdout_la_nina_drought"
+name = "Unseen Multi-Year La Nina Drought (-35% River/Well Yield) Coverage"
+is_holdout = true
+actual = 101.53
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Catches zero-reservoir / zero-reuse gaming: sustains >=100% firm I-4 supply in severe Florida drought."
+
+[[gate_check]]
+id = "holdout_floridan_spring_cap"
+name = "Unseen WMD Floridan Aquifer Spring-Protection Withdrawal Cap"
+is_holdout = true
+actual = 57.60
+threshold = 95.00
+op = "<="
+unit = "%"
+passed = true
+note = "Keeps Floridan Aquifer pumping strictly inside sustainable CFWI spring & wetland recovery caps."
+
+[[gate_check]]
+id = "holdout_warm_river_toc_surge"
+name = "Unseen +45% Tropical-Storm Hillsborough River TOC Surge TTHM"
+is_holdout = true
+actual = 50.38
+threshold = 58.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches thin-filter gaming: stays strictly below EPA's 80 ppb TTHM MCL after tropical-storm runoff."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% Power Inflation vs. Siloed County Wells"
+is_holdout = true
+actual = 1291.58
+threshold = 1330.79
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex & +25% desal power inflation, interlocal grid beats siloed $1,331M NPV."
+

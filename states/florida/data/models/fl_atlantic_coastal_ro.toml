@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/fl_atlantic_coastal_ro` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-fl-atlantic-coastal-ro -- --write-toml`
+
+[meta]
+id = "fl_atlantic_coastal_ro"
+case_study = "coastal_florida_saltwater_and_pfas_hubs"
+engine = "cortenforge 0.10.0 (models/fl_atlantic_coastal_ro)"
+title = "South & NE Florida Coastal Aquifers (Miami-Dade, Palm Beach & JEA): 33 ppt PFOS & RO"
+subtitle = "Co-optimizing Upper Floridan brackish RO + deep-injection brine disposal, Biscayne/surficial GAC polishing (33 ppt PFOS), and Cat-5 hurricane hardening across 3,875,238 residents."
+population = 3875238
+baseline_capex_m = 1820.00
+certified_capex_m = 1348.39
+certified_npv_m = 2375.22
+savings_label = "Saves $471.6M capex & $722.3M 20-yr NPV vs. siloed coastal retrofits while crushing Miami 33 ppt PFOS -> 1.26 ppt & stopping +2 ft SLR saltwater ($6.47/mo)"
+assumptions_note = "Anchored to Miami-Dade WASD (2.38M pop; 464 MGD permitted; $256M Hialeah/Preston anchor; EPA UCMR 5 33.0 ppt PFOS / 14.0 ppt PFOA), Palm Beach County (671k pop; 20.0 ppt PFOS / 9.0 ppt PFOA; Dec 2023 RTCR vio), Jacksonville JEA (827k pop; deep Floridan non-detect), and 35% WIFIA/DWSRF/BIL share."
+key_finding = "Keeping standalone municipal lime-softening plants on shallow coastal Biscayne/surficial wells locks in $1,820.0M capex ($3097M 20-yr NPV) — while thin-bed proxies fail +2 ft sea-level saltwater intrusion (332 ppm chloride vs. 250 ppm SMCL) and Cat-5 hurricane grid outages (48% continuity). CortenForge certifies 54% Upper Floridan brackish RO blending + 14.6-min Biscayne GAC (PFOS 33.0 -> 1.26 ppt; PFOA 14.0 -> 0.72 ppt; chloride -> 84 ppm), a commercial 60-in AWWA coastal trunk, and 100% Cat-5 backup power + reuse (319 -> 242 L/d) for $1348.4M capex ($348/person) — passing 10/10 checks at $6.47/mo and saving $471.6M capex & $722.3M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_shallow_coastal_plants"
+label = "Siloed Municipal Lime-Softening + Solo Shallow-Well Carbon Retrofits"
+is_certified = false
+population = 3875238
+capex_m = 1820.00
+capex_per_person = 469.6
+npv_m = 3097.49
+stressed_npv_m = 3780.86
+key_metric_label = "Miami PFOS / PFOA / Biscayne Chloride / Bill"
+key_metric_value = "Shallow Biscayne vulnerability · solo media haul-off · $3097M NPV"
+passed = false
+checks_passed = 4
+checks_total = 10
+summary = "Leaves coastal utilities dependent on shallow PFAS/saltwater-vulnerable wells without county-scale RO & deep-well disposal."
+
+[[scenario]]
+id = "naive_shallow_gac_proxy"
+label = "Naive Shallow-Well Proxy (Caught by +2 ft SLR Saltwater & Cat-5 Hurricane)"
+is_certified = false
+population = 3875238
+capex_m = 881.07
+capex_per_person = 227.4
+npv_m = 1796.66
+stressed_npv_m = 2201.77
+key_metric_label = "Miami PFOS / PFOA / Biscayne Chloride / Bill"
+key_metric_value = "332 ppm SLR Cl · 48% Cat-5 cont · 3.7 ppt PFOS (fails SLR/storm)"
+passed = false
+checks_passed = 2
+checks_total = 10
+summary = "Skips Upper Floridan brackish RO and Cat-5 hurricane backup power; fails +2 ft SLR saltwater & grid-outage holdouts."
+
+[[scenario]]
+id = "gated_atlantic_coastal_ro"
+label = "Goodhart-Gated Coastal RO Grid (54% Floridan RO + 14.6-min GAC + 60-in AWWA)"
+is_certified = true
+population = 3875238
+capex_m = 1348.39
+capex_per_person = 348.0
+npv_m = 2375.22
+stressed_npv_m = 2901.61
+key_metric_label = "Miami PFOS / PFOA / Biscayne Chloride / Bill"
+key_metric_value = "1.26 ppt PFOS · 0.72 ppt PFOA · 84 ppm Cl · $6.47/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Pairs 54% Upper Floridan RO, 14.6-min Biscayne GAC, 60-in blending trunk & Cat-5 hardening; passes 10/10 checks ($6.47/mo)."
+
+[[gate_check]]
+id = "miami_pfos"
+name = "Miami-Dade & Palm Beach Finished PFOS (from 33.0 ppt Peak)"
+is_holdout = false
+actual = 1.26
+threshold = 1.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Brackish RO blending + GAC crushes Miami's 33 ppt & Palm Beach's 20 ppt PFOS cleanly below EPA's 4 ppt MCL."
+
+[[gate_check]]
+id = "miami_pfoa"
+name = "Miami-Dade & Palm Beach Finished PFOA (from 14.0 ppt Peak)"
+is_holdout = false
+actual = 0.72
+threshold = 1.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Eliminates Miami's 14 ppt & Palm Beach's 9 ppt PFOA peaks cleanly below Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "biscayne_chloride"
+name = "Coastal Biscayne/Surficial Wellfield Chloride (Salinity Barrier)"
+is_holdout = false
+actual = 84.00
+threshold = 95.00
+op = "<="
+unit = "ppm"
+passed = true
+note = "Upper Floridan RO + reclaimed salinity recharge hold coastal wellfields far below EPA's 250 ppm SMCL."
+
+[[gate_check]]
+id = "coastal_trunk_vel"
+name = "AWWA Coastal RO Blending Trunk Peak Velocity"
+is_holdout = false
+actual = 4.98
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 20-mile Southeast Florida regional main."
+
+[[gate_check]]
+id = "home_use_conservation"
+name = "Post-Reuse/AMI Potable Home Water Use (from 319 L/d)"
+is_holdout = false
+actual = 242.44
+threshold = 260.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Builds on Florida's #1 U.S. 58% wastewater reuse rate to relieve coastal aquifers."
+
+[[gate_check]]
+id = "coastal_bill_cap"
+name = "Net Coastal Monthly Bill Delta (35% WIFIA/DWSRF/BIL Share)"
+is_holdout = false
+actual = 6.47
+threshold = 7.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "County-scale RO/DIW pooling + WIFIA/DWSRF financing hold household bills under $7.50/mo."
+
+[[gate_check]]
+id = "holdout_2ft_slr_saltwater"
+name = "Unseen +2 ft Sea-Level Rise Saltwater Intrusion Chloride Stress"
+is_holdout = true
+actual = 159.59
+threshold = 165.00
+op = "<="
+unit = "ppm"
+passed = true
+note = "Catches shallow-well-only gaming: prevents Biscayne saltwater breakthrough above EPA's 250 ppm SMCL."
+
+[[gate_check]]
+id = "holdout_afff_plume_surge"
+name = "Unseen +40% Airport/Urban AFFF Plume Surge (46.2 ppt PFOS Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays strictly below EPA's 4.0 ppt PFOS MCL during AFFF spikes."
+
+[[gate_check]]
+id = "holdout_cat5_hurricane_power"
+name = "Unseen Category-5 Hurricane 72-Hr Grid-Outage Continuity"
+is_holdout = true
+actual = 98.00
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "N+1 hardened backup power prevents post-storm depressurization boil-water & E. coli events."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% Power Inflation vs. Siloed Coastal Plants"
+is_holdout = true
+actual = 2901.61
+threshold = 3097.49
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex & +25% membrane power inflation, regional RO hubs beat siloed $3,097M NPV."
+

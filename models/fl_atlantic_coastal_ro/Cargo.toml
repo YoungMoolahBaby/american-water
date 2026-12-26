@@ -1,0 +1,8 @@
+[package]
+name = "american-water-fl-atlantic-coastal-ro"
+version = "0.1.0"
+edition = "2024"
+description = "Goodhart-gated CortenForge model for Priority #12 Florida: South & NE Florida coastal aquifers (Miami-Dade 33 ppt PFOS, Palm Beach 20 ppt PFOS, Brackish Floridan RO & hurricane hardening)."
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }
