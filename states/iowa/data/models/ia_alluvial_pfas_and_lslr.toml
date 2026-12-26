@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state iowa`
+
+[meta]
+id = "ia_alluvial_pfas_and_lslr"
+case_study = "eastern_and_western_iowa_alluvial_corridors"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ia_alluvial_pfas_and_lslr)"
+title = "Iowa Alluvial Corridors (Cedar Rapids, Davenport, Sioux City & Waterloo): PFAS & LSLR"
+subtitle = "Co-optimizing pooled GAC+IX for Sioux City 35 ppt PFHxS, Waterloo 13 ppt PFHxS & Davenport 4.1 ppt PFOA, alluvial nitrate/radium polishing, and 95k-line LSLR across 445,379 residents."
+population = 445379
+baseline_capex_m = 650.00
+certified_capex_m = 526.22
+certified_npv_m = 821.32
+savings_label = "Saves $123.8M capex & $188.8M 20-yr NPV vs. siloed micro-districts while cutting PFHxS/PFOA 35.0 -> 1.15 ppt & Alluvial Nitrate 12.0 -> 2.55 ppm ($12.07/mo)"
+assumptions_note = "Anchored to Davenport (148k; 4.1 ppt PFOA), Cedar Rapids (142k; 1.62 ppb lead), Sioux City (86k; 35 ppt PFHxS / 6.0 ppt PFOA / 4.3 ppt PFOS), Waterloo (70k; 13 ppt PFHxS), 95,724 IA lead/GRR lines, and 45% IFA BIL share."
+key_finding = "Standalone Alluvial Town PFAS/Nitrate Skids & Uncoordinated 95k-Line LSLR locks in $650.0M capex ($1010M 20-yr NPV) — while low-capex proxies spike to 5.5 ppt PFHxS/PFOA and 11.35 ppm Alluvial Nitrate under unseen plume surges. CortenForge certifies 20.7-min pooled GAC+IX (35.0 -> 1.15 ppt PFHxS/PFOA), 553 mJ/cm2 UV-AOP (12.0 -> 2.55 ppm), a 42-in AWWA blending loop, and 94% compliance remediation for $526.2M capex ($1182/person) — passing 9/9 checks at $12.07/mo and saving $123.8M capex & $188.8M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Standalone Alluvial Town PFAS/Nitrate Skids & Uncoordinated 95k-Line LSLR"
+is_certified = false
+population = 445379
+capex_m = 650.00
+capex_per_person = 1459.4
+npv_m = 1010.14
+stressed_npv_m = 1230.18
+key_metric_label = "PFHxS/PFOA / Alluvial Nitrate / Compliance Cure / Bill"
+key_metric_value = "Sioux City 35 ppt PFHxS · 29.6 Lead/1k IA · $1010M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves small river-valley towns and cities financing solo PFAS, radium, and lead-pipe projects."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% PFHxS & +40% Alluvial Nitrate Holdouts)"
+is_certified = false
+population = 445379
+capex_m = 359.33
+capex_per_person = 806.8
+npv_m = 609.89
+stressed_npv_m = 744.40
+key_metric_label = "PFHxS/PFOA / Alluvial Nitrate / Compliance Cure / Bill"
+key_metric_value = "5.5 ppt surge · 11.35 ppm surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Sioux City/Waterloo PFAS beds and skips pooled rural-water ties & LSLR."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated Iowa Alluvial & Rural Water Hubs (20.7-min GAC + 553 mJ AOP + 42-in Loop)"
+is_certified = true
+population = 445379
+capex_m = 526.22
+capex_per_person = 1181.5
+npv_m = 821.32
+stressed_npv_m = 1000.34
+key_metric_label = "PFHxS/PFOA / Alluvial Nitrate / Compliance Cure / Bill"
+key_metric_value = "1.15 ppt PFHxS/PFOA · 2.55 ppm · 94% cure · $12.07/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 20.7-min GAC+IX, 553 mJ UV-AOP, 42-in AWWA blending loop & compliance cure; passes 9/9 checks ($12.07/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished PFHxS/PFOA (from 35.0 ppt Peak)"
+is_holdout = false
+actual = 1.15
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled GAC+IX slashes Sioux City's 35 ppt PFHxS & Davenport's PFOA well below EPA's 2029 limits."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished Alluvial Nitrate (from 12.0 ppm Peak)"
+is_holdout = false
+actual = 2.55
+threshold = 3.00
+op = "<="
+unit = "ppm"
+passed = true
+note = "Alluvial collector polishing holds seasonal river nitrate cleanly below the 5.0 ppm health bar."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 5.23
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 18 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "Pooled Rural-Water Tie-Ins & 2037 Full LSLR Readiness"
+is_holdout = false
+actual = 93.89
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Links small alluvial towns onto Xenia/Iowa Lakes/metro hubs while clearing Iowa's 95,724 lead lines."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (52% Iowa IFA BIL EC/LSLR + PFAS Settlement + USDA)"
+is_holdout = false
+actual = 12.07
+threshold = 13.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "52% Iowa IFA BIL EC/LSLR + PFAS Settlement + USDA hold household bills strictly under $13.00/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Sioux City / Waterloo Alluvial PFAS Surge (52.5 ppt Raw)"
+is_holdout = true
+actual = 1.73
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Spring Alluvial Nitrate Runoff Spike (16.8 ppm Raw)"
+is_holdout = true
+actual = 3.57
+threshold = 4.80
+op = "<="
+unit = "ppm"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% Alluvial Nitrate plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 6.79
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 1000.34
+threshold = 1010.14
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $1010M NPV."
+

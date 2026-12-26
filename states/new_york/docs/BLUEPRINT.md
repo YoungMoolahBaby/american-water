@@ -8,21 +8,21 @@ Priority #16 national triage action plan: retiring 383,390 buried lead/GRR lines
 
 ## Coupled New York CortenForge L4 Model Summary
 
-Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **10,442,262 residents**): certified regionalized designs total **$3700.1M** capex vs. **$4540.0M** standalone/patchwork baseline.
+Across **2 verified Goodhart-gated CortenForge model(s)** (**18/18 checks passing**, covering **10,442,262 residents**): certified regionalized designs total **$3698.4M** capex vs. **$4540.0M** standalone/patchwork baseline.
 
 | Model | Residents | Baseline Capex | Certified Capex | Certified 20-yr NPV | Goodhart Gate | Key Outcome |
 |---|---:|---:|---:|---:|---|---|
 | Long Island & Lower Hudson Aquifer Hub (Suffolk SCWA & Rockland Veolia): GAC & AOP | 1,370,000 | $890.0M | **$721.7M** | $1017.8M | **PASS (9/9)** | Saves $168.3M capex & $293.5M 20-yr NPV vs. siloed micro-districts while cutting PFOS/PFOA 17.4 -> 1.16 ppt & 1,4-Dioxane 3.2 -> 0.40 ppb ($6.81/mo) |
-| NYC Aqueduct Redundancy & Upstate Great Lakes LSLR Grid (NYC, Monroe & Buffalo) | 9,072,262 | $3650.0M | **$2978.5M** | $3806.1M | **PASS (9/9)** | Saves $671.5M capex & $1012.7M 20-yr NPV vs. piecemeal urban patches while cutting lead 10.0 -> 1.96 ppb & holding 100%+ drought-outage backup ($3.82/mo) |
+| NYC Aqueduct Redundancy & Upstate Great Lakes LSLR Grid (NYC, Monroe & Buffalo) | 9,072,262 | $3650.0M | **$2976.7M** | $3610.5M | **PASS (9/9)** | Saves $673.3M capex & $1208.3M 20-yr NPV vs. piecemeal urban patches while cutting lead 10.0 -> 1.97 ppb & holding 100%+ drought-outage backup ($3.49/mo) |
 
 ## Sequenced 10-Year Action Plan
 
-### 01. Pair 214 MGD Aqueduct/Great Lakes Backup with 9.4-Yr No-Cost Block LSLR & OCCT Cure (Years 1–6 · NYC 10.0 ppb Lead, Monroe OCCT Vio & Delaware/Great Lakes Redundancy)
+### 01. Pair 215 MGD Aqueduct/Great Lakes Backup with 9.4-Yr No-Cost Block LSLR & OCCT Cure (Years 1–6 · NYC 10.0 ppb Lead, Monroe OCCT Vio & Delaware/Great Lakes Redundancy)
 
-*Save $671.5M capex & $1,012.7M NPV while cutting NYC lead 10.0 -> 1.96 ppb & curing Monroe OCCT ($3.82/mo)*
+*Save $673.3M capex & $1,208.3M NPV while cutting NYC lead 10.0 -> 1.97 ppb & curing Monroe OCCT ($3.49/mo)*
 
-- **Capital:** $2,978.5M certified NYC Aqueduct & Upstate Great Lakes grid ($328/person) · **Savings / Impact:** Saves $671.5M capex & $1,012.7M 20-yr NPV vs. piecemeal urban patches; sustains 108% drought-outage backup ($3.82/mo)
-- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ny_nyc_upstate_lslr_grid, 9/9 checks) proves leaving property-owner cost barriers to stall NYC/Buffalo/Rochester LSLR alongside solo upstate plants locks in $3,650.0M capex ($4,819M NPV) — while low-capex proxies drop to 67% coverage during multi-month aqueduct shutdowns and spike to 5.6 ppb lead during excavation. Certifying 214 MGD Croton/Great Lakes backup transfer via a 120-in AWWA trunk, 9.4-yr pooled curb-to-tap block LSLR (10.0 -> 1.96 ppb), and 95% Monroe OCCT/leak cure passes 9/9 checks at $3.82/mo.
+- **Capital:** $2,976.7M certified NYC Aqueduct & Upstate Great Lakes grid ($328/person) · **Savings / Impact:** Saves $673.3M capex & $1,208.3M 20-yr NPV vs. piecemeal urban patches; sustains 108% drought-outage backup ($3.49/mo)
+- **What the Goodhart-gated model proves:** CortenForge (models/corridor_engine/ny_nyc_upstate_lslr_grid, 9/9 checks) proves leaving property-owner cost barriers to stall NYC/Buffalo/Rochester LSLR alongside solo upstate plants locks in $3,650.0M capex ($4,819M NPV) — while low-capex proxies drop to 67% coverage during multi-month aqueduct shutdowns and spike to 5.6 ppb lead during excavation. Certifying 215 MGD Croton/Great Lakes backup transfer via a 120-in AWWA trunk, 9.4-yr pooled curb-to-tap block LSLR (10.0 -> 1.97 ppb), and 94% Monroe OCCT/leak cure passes 9/9 checks at $3.49/mo.
 - **Concrete next action:** NYC DEP, Buffalo Water Authority, MCWA, and NYS EFC pair WIIA grants, EPA WIFIA loans, and BIL LSLR funds to launch no-cost private-side block LSLR across NYC, Buffalo, and Rochester while curing Monroe County's Jan 2025 OCCT violation and expanding MCWA Lake Ontario wholesale.
 - **New York statutory / board lever:** NYS EFC WIIA + EPA WIFIA & BIL LSLR Grants + NYC/Upstate No-Cost Full LSLR Ordinances + EPA 2027/2037 LCRI.
 - **Cities anchored:** New York City, Monroe County (Rochester Suburbs), Buffalo

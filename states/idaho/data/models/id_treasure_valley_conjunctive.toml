@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state idaho`
+
+[meta]
+id = "id_treasure_valley_conjunctive"
+case_study = "treasure_valley_conjunctive_growth"
+engine = "cortenforge 0.10.0 (models/corridor_engine/id_treasure_valley_conjunctive)"
+title = "Treasure Valley Conjunctive Hub (Boise & Meridian): Boise River Reuse, PFOS & Metering"
+subtitle = "Co-optimizing Boise River Marden/Columbia expansion & ASR, Meridian 4.9 ppt PFOS polishing, and universal metering cutting Idaho's 704 L/d (#1 U.S.) home use across 417,048 residents."
+population = 417048
+baseline_capex_m = 445.00
+certified_capex_m = 357.85
+certified_npv_m = 511.62
+savings_label = "Saves $87.2M capex & $184.8M 20-yr NPV vs. siloed wellfields while cutting Meridian PFOS 4.9 -> 0.98 ppt & home use 704 -> 408 L/d ($9.89/mo)"
+assumptions_note = "Anchored to Boise Veolia (265k pop; 105 MGD hub; $272M EPA WIFIA modernization), Meridian (152k pop; 4.9 ppt PFOS / 3.8 ppt PFHxS), USGS 704 L/d (#1 U.S. domestic delivery), and 35% WIFIA/BIL/IDWR share."
+key_finding = "Solo Ada County Deep Arsenic/PFOS Wellfields & Unmetered Lawn Drawdown locks in $445.0M capex ($696M 20-yr NPV) — while low-reuse proxies fall to 67% drought coverage and spike to 3.11 ppt Meridian PFOS under surge. CortenForge certifies 15.2 MGD conjunctive reuse/ASR via a 36-in AWWA trunk, 10.7-min polishing (4.9 -> 0.98 ppt), and 100% metering/xeriscape (704 -> 408 L/d) for $357.8M capex ($858/person) — passing 9/9 checks at $9.89/mo and saving $87.2M capex & $184.8M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_aquifer_mining"
+label = "Solo Ada County Deep Arsenic/PFOS Wellfields & Unmetered Lawn Drawdown"
+is_certified = false
+population = 417048
+capex_m = 445.00
+capex_per_person = 1067.0
+npv_m = 696.42
+stressed_npv_m = 848.28
+key_metric_label = "Meridian PFOS / Home Use / Drought Cov / Bill"
+key_metric_value = "704 L/d (#1 U.S.) · Meridian 4.9 ppt PFOS · $696M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Drills deeper into Treasure Valley arsenic/uranium zones while keeping flat-rate outdoor water waste."
+
+[[scenario]]
+id = "naive_low_reuse_proxy"
+label = "Naive Low-Reuse Proxy (Caught by -28% Boise River Drought & PFOS Holdouts)"
+is_certified = false
+population = 417048
+capex_m = 258.64
+capex_per_person = 620.2
+npv_m = 405.07
+stressed_npv_m = 493.41
+key_metric_label = "Meridian PFOS / Home Use / Drought Cov / Bill"
+key_metric_value = "67% drought cov · 3.11 ppt surge · 606 L/d (fails)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Skips conjunctive ASR/reuse, universal metering & Meridian PFOS polishing."
+
+[[scenario]]
+id = "gated_arid_conjunctive"
+label = "Goodhart-Gated Treasure Valley Conjunctive Hub (15.2 MGD Reuse/ASR + 10.7-min Polish + 36-in Trunk)"
+is_certified = true
+population = 417048
+capex_m = 357.85
+capex_per_person = 858.1
+npv_m = 511.62
+stressed_npv_m = 621.63
+key_metric_label = "Meridian PFOS / Home Use / Drought Cov / Bill"
+key_metric_value = "0.98 ppt · 408 L/d · 132% cov · $9.89/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 15.2 MGD reuse/ASR, 10.7-min polishing, 36-in AWWA trunk & metering/xeriscape; passes 9/9 checks ($9.89/mo)."
+
+[[gate_check]]
+id = "arid_contaminant_polish"
+name = "Finished Meridian PFOS (from 4.9 ppt Peak)"
+is_holdout = false
+actual = 0.98
+threshold = 1.15
+op = "<="
+unit = "ppt"
+passed = true
+note = "Centralized GAC/IX cuts Meridian's 4.9 ppt PFOS cleanly below EPA's 4.0 ppt 2029 MCL & Denmark's 2 ppt bar."
+
+[[gate_check]]
+id = "arid_supply_balance"
+name = "Nominal Conjunctive Surface & ASR/Reuse Coverage"
+is_holdout = false
+actual = 131.98
+threshold = 115.00
+op = ">="
+unit = "%"
+passed = true
+note = "Replaces uncontrolled deep-aquifer drawdown with conjunctive surface & reuse banking."
+
+[[gate_check]]
+id = "arid_home_use_cut"
+name = "Post-Metering/Xeriscape Home Use (from 704 L/d)"
+is_holdout = false
+actual = 408.32
+threshold = 425.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "Universal metering & inclining-block outdoor rates cut extreme arid domestic deliveries."
+
+[[gate_check]]
+id = "arid_intertie_vel"
+name = "AWWA Conjunctive Regional Intertie Peak Velocity"
+is_holdout = false
+actual = 4.17
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 16 miles of regional spine."
+
+[[gate_check]]
+id = "arid_bill_cap"
+name = "Net Monthly Household Bill Delta (42% EPA WIFIA + BIL EC + WaterSMART/IDWR)"
+is_holdout = false
+actual = 9.89
+threshold = 11.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "42% EPA WIFIA + BIL EC + WaterSMART/IDWR hold household bills strictly under $11.00/mo."
+
+[[gate_check]]
+id = "holdout_arid_drought"
+name = "Unseen -28% Boise River Low-Snowpack Drought Coverage"
+is_holdout = true
+actual = 108.14
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Conjunctive surface expansion, ASR banking & metering hold >=100% supply in low snowpack."
+
+[[gate_check]]
+id = "holdout_contam_surge"
+name = "Unseen +45% Meridian PFOS Plume Surge"
+is_holdout = true
+actual = 1.42
+threshold = 1.80
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed polishing proxies under +45% Meridian PFOS surge."
+
+[[gate_check]]
+id = "holdout_heatwave_vel"
+name = "Unseen +30% 105F High-Desert Heatwave Peak Velocity"
+is_holdout = true
+actual = 5.42
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA intertie safely absorbs extreme summer irrigation peaks."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Aquifer Mining"
+is_holdout = true
+actual = 621.63
+threshold = 696.42
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, conjunctive reuse beats siloed $696M NPV."
+

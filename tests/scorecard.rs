@@ -1282,8 +1282,8 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert_eq!(dir_row_count, 52, "expected all 52 core U.S. jurisdictions in site/index.html");
     assert!(dir_html.contains("American Water"));
     assert!(dir_html.contains("50 States, DC, PR &amp; Tribal"));
-    assert!(dir_html.contains("17 L4 blueprints"));
-    assert!(dir_html.contains("35 L3.5 regional hubs"));
+    assert!(dir_html.contains("21 L4 blueprints"));
+    assert!(dir_html.contains("31 L3.5 regional hubs"));
     assert!(
         dir_html.contains("national-l4-rollup"),
         "expected National L4 Blueprint Rollup section in site/index.html"
@@ -1323,8 +1323,8 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(mn_html.contains("vision-banner"), "Minnesota L4 page should display the national vision banner");
     assert!(mn_html.contains("data-wasm-src=\"../explorer.wasm\""), "Minnesota L4 sandbox must point to root ../explorer.wasm");
     assert!(mn_html.contains("rank-pill-link"), "Minnesota header should display national priority rank pill");
-    assert!(mn_html.contains("L4 · Blueprint Apex (17)"));
-    assert!(mn_html.contains("L3 · Metro Tap States (35, A–Z)"));
+    assert!(mn_html.contains("L4 · Blueprint Apex (21)"));
+    assert!(mn_html.contains("L3 · Metro Tap States (31, A–Z)"));
     assert!(mn_html.contains("Tribal Nations · Federal Overlay (1)"));
     assert!(ne_html.contains("rank-pill-link"), "Child state pages should display national priority rank pill");
     assert!(!trb_html.contains("rank-pill-link"), "Tribal overlay should not receive a distorted 52-state rank pill");
@@ -2266,6 +2266,33 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     assert!(ny_html.contains("data-state-model=\"ny_nyc_upstate_lslr_grid\""), "NY site missing ny_nyc_upstate_lslr_grid model card");
     assert!(ny_html.contains("data-view=\"blueprint\""), "NY site missing L4 Blueprint view");
     assert!(!ny_html.contains("McCarrons Triad Fit"), "NY site leaked Minnesota McCarrons KPI");
+
+    // Verify Priority #17–#20 (Idaho, Iowa, Virginia, South Carolina) graduated to L4 via `models/corridor_engine`
+    for (st_id, m1, m2) in [
+        ("idaho", "id_treasure_valley_conjunctive", "id_snake_plain_nitrate_arsenic"),
+        ("iowa", "ia_ciww_des_moines_nitrate", "ia_alluvial_pfas_and_lslr"),
+        ("virginia", "va_nova_fairfax_potomac_pfas", "va_richmond_hampton_resilience"),
+        ("south_carolina", "sc_lowcountry_coastal_pfas", "sc_upstate_midlands_wholesale"),
+    ] {
+        let pack = ws.children.iter().find(|c| c.profile.id == st_id).unwrap();
+        assert_eq!(
+            pack.pyramid_tier(),
+            american_water::profile::PyramidTier::L4Blueprint,
+            "{st_id} should graduate to L4"
+        );
+        let ex = pack.extra.as_ref().unwrap();
+        assert_eq!(ex.state_models.len(), 2, "expected 2 CortenForge models for {st_id}");
+        assert!(ex.blueprint.is_some(), "expected data/blueprint.toml for {st_id}");
+        assert!(
+            repo_root().join(format!("states/{st_id}/docs/BLUEPRINT.md")).exists(),
+            "expected synced states/{st_id}/docs/BLUEPRINT.md"
+        );
+        let html = std::fs::read_to_string(repo_root().join(format!("site/{st_id}/index.html"))).unwrap();
+        assert!(html.contains(&format!("data-state-model=\"{m1}\"")), "{st_id} site missing {m1}");
+        assert!(html.contains(&format!("data-state-model=\"{m2}\"")), "{st_id} site missing {m2}");
+        assert!(html.contains("data-view=\"blueprint\""), "{st_id} site missing L4 Blueprint view");
+        assert!(!html.contains("McCarrons Triad Fit"), "{st_id} site leaked Minnesota McCarrons KPI");
+    }
 
     // Permanent zero-mojibake guard across all workspace TOML files and generated HTML
     let mojibake_markers = ["\u{00e2}\u{20ac}", "\u{00c2}\u{00b3}", "\u{00c2}\u{00b5}", "\u{fffd}"];

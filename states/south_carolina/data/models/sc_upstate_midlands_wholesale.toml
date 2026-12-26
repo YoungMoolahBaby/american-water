@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state south_carolina`
+
+[meta]
+id = "sc_upstate_midlands_wholesale"
+case_study = "upstate_and_midlands_regional_interconnects"
+engine = "cortenforge 0.10.0 (models/corridor_engine/sc_upstate_midlands_wholesale)"
+title = "Upstate & Midlands Spines (Greenville 165 MGD & Columbia 150 MGD): Consolidation & LSLR"
+subtitle = "Co-optimizing Greenville Blue Ridge & Columbia Lake Murray wholesale extensions to 40%-loss Piedmont towns, galvanized/lead removal (Columbia 5.0 ppb), and chlorite/PFAS upgrades across 780,125 residents."
+population = 780125
+baseline_capex_m = 825.00
+certified_capex_m = 595.65
+certified_npv_m = 791.50
+savings_label = "Saves $229.3M capex & $386.8M 20-yr NPV vs. piecemeal urban patches while cutting lead 5.0 -> 0.96 ppb & holding 100%+ drought-outage backup ($7.70/mo)"
+assumptions_note = "Anchored to Greenville Water (426k; 165 MGD Blue Ridge; $275M-$365M galvanized program), Columbia (354k; 5.0 ppb lead; 8.6 ppt PFOS / 9.2 ppt GenX; Dec 2024 chlorite vio), 30,786 SC lead/GRR lines, and 42% RIA/SCIIP/BIL share."
+key_finding = "Distressed 40%-Loss Mill-Town Plants & Standalone Greenville/Columbia Pipe Rehab locks in $825.0M capex ($1178M 20-yr NPV) — while low-capex proxies drop to 66% drought-outage coverage and spike to 2.8 ppb tap lead during excavation. CortenForge certifies 44 MGD regional backup transfer via a 54-in AWWA trunk, 9.4-yr pooled block LSLR (5.0 -> 0.96 ppb), and 98% OCCT/leak remediation for $595.7M capex ($764/person) — passing 9/9 checks at $7.70/mo and saving $229.3M capex & $386.8M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_urban_patches"
+label = "Distressed 40%-Loss Mill-Town Plants & Standalone Greenville/Columbia Pipe Rehab"
+is_certified = false
+population = 780125
+capex_m = 825.00
+capex_per_person = 1057.5
+npv_m = 1178.35
+stressed_npv_m = 1431.69
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "Columbia 5.0 ppb Lead + 8.6 ppt PFOS · $275M-$365M Greenville · $1178M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves rural Piedmont towns on failing legacy pipes while duplicating micro-plant upgrades near 165 MGD reservoirs."
+
+[[scenario]]
+id = "naive_slow_lslr_proxy"
+label = "Naive Slow-Pipe Proxy (Caught by Piedmont Drought & Lead Disturbance Holdouts)"
+is_certified = false
+population = 780125
+capex_m = 442.72
+capex_per_person = 567.5
+npv_m = 637.07
+stressed_npv_m = 774.20
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "66% outage cov · 2.8 ppb lead shock · 17.5-yr LSLR (fails)"
+passed = false
+checks_passed = 6
+checks_total = 9
+summary = "Delays galvanized/lead replacement past 2037 and skips mill-town DMA leak & chlorite remediation."
+
+[[scenario]]
+id = "gated_metro_redundancy_lslr"
+label = "Goodhart-Gated Upstate & Midlands Wholesale Backbone (44 MGD Backup + 54-in Trunk + 9.4-yr LSLR)"
+is_certified = true
+population = 780125
+capex_m = 595.65
+capex_per_person = 763.5
+npv_m = 791.50
+stressed_npv_m = 959.59
+key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
+key_metric_value = "0.96 ppb lead · 9.4-yr LSLR · 98% OCCT · $7.70/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 44 MGD regional backup, 54-in AWWA trunk, 9.4-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($7.70/mo)."
+
+[[gate_check]]
+id = "metro_post_lead"
+name = "Post-LSLR Metro Tap Lead (from 5.0 ppb Peak)"
+is_holdout = false
+actual = 0.96
+threshold = 2.30
+op = "<="
+unit = "ppb"
+passed = true
+note = "Pooled full galvanized/lead removal pulls Columbia (5.0 ppb) cleanly >2x under the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "lslr_2037_horizon"
+name = "Pooled Full Lead Line Replacement Horizon (EPA 2037 LCRI)"
+is_holdout = false
+actual = 9.36
+threshold = 10.00
+op = "<="
+unit = "yr"
+passed = true
+note = "Retires buried customer & public lead service lines ahead of EPA's binding 2037 deadline."
+
+[[gate_check]]
+id = "occt_and_leak_cure"
+name = "Columbia Dec 2024 Chlorite Cure & 40%-Loss Mill-Town DMA Repair"
+is_holdout = false
+actual = 97.76
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Eliminates recurring mill-town boil-water advisories and stabilizes Columbia disinfection chemistry."
+
+[[gate_check]]
+id = "regional_trunk_vel"
+name = "AWWA Regional Redundancy Trunk Peak Velocity"
+is_holdout = false
+actual = 4.97
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 14 miles of regional transmission."
+
+[[gate_check]]
+id = "metro_bill_cap"
+name = "Net Monthly Household Bill Delta (45% SC RIA SCIIP + BIL LSLR/EC Grants)"
+is_holdout = false
+actual = 7.70
+threshold = 9.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "45% SC RIA SCIIP + BIL LSLR/EC Grants hold household bills strictly under $9.50/mo."
+
+[[gate_check]]
+id = "holdout_aqueduct_drought_outage"
+name = "Unseen -28% Piedmont Drought & Mill-Town Main-Break Wholesale Coverage"
+is_holdout = true
+actual = 106.47
+threshold = 100.00
+op = ">="
+unit = "%"
+passed = true
+note = "Greenville's 165 MGD Blue Ridge & Columbia's Lake Murray hubs sustain >=100% regional supply."
+
+[[gate_check]]
+id = "holdout_lead_disturbance"
+name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
+is_holdout = true
+actual = 1.40
+threshold = 4.50
+op = "<="
+unit = "ppb"
+passed = true
+note = "Even during street work, full block LSLR holds tap lead strictly below the Dutch 5.0 ppb cap."
+
+[[gate_check]]
+id = "holdout_peak_surge_vel"
+name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
+is_holdout = true
+actual = 6.46
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
+is_holdout = true
+actual = 959.59
+threshold = 1178.35
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% inflation, pooled LSLR & Great Lakes/Croton backup beat siloed $1178M NPV."
+

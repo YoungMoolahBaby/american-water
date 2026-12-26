@@ -9,11 +9,11 @@ title = "NYC Aqueduct Redundancy & Upstate Great Lakes LSLR Grid (NYC, Monroe & 
 subtitle = "Co-optimizing Delaware Aqueduct/Croton 290 MGD backup, MCWA Lake Ontario wholesale, pooled 10-yr block LSLR (cutting NYC 10.0 ppb & Monroe 5.0 ppb lead), and OCCT cure across 9,072,262 residents."
 population = 9072262
 baseline_capex_m = 3650.00
-certified_capex_m = 2978.49
-certified_npv_m = 3806.05
-savings_label = "Saves $671.5M capex & $1012.7M 20-yr NPV vs. piecemeal urban patches while cutting lead 10.0 -> 1.96 ppb & holding 100%+ drought-outage backup ($3.82/mo)"
+certified_capex_m = 2976.71
+certified_npv_m = 3610.48
+savings_label = "Saves $673.3M capex & $1208.3M 20-yr NPV vs. piecemeal urban patches while cutting lead 10.0 -> 1.97 ppb & holding 100%+ drought-outage backup ($3.49/mo)"
 assumptions_note = "Anchored to NYC DEP (8.27M pop; 10.0 ppb Dec 2024 lead = 2x Dutch 5 ppb; 2,020 MGD UV + 290 MGD Croton + Delaware bypass), Monroe County MCWA (525k pop; 5.0 ppb lead + Jan 2025 OCCT vio), Buffalo (276k pop; Lake Erie), 383,390 NY lead/GRR lines, and 35% WIIA/WIFIA/BIL share."
-key_finding = "Uncoordinated NYC/Buffalo/Rochester Private-Side LSLR & Solo Upstate Plants locks in $3650.0M capex ($4819M 20-yr NPV) — while low-capex proxies drop to 67% drought-outage coverage and spike to 5.6 ppb tap lead during excavation. CortenForge certifies 214 MGD regional backup transfer via a 120-in AWWA trunk, 9.4-yr pooled block LSLR (10.0 -> 1.96 ppb), and 95% OCCT/leak remediation for $2978.5M capex ($328/person) — passing 9/9 checks at $3.82/mo and saving $671.5M capex & $1012.7M 20-yr NPV."
+key_finding = "Uncoordinated NYC/Buffalo/Rochester Private-Side LSLR & Solo Upstate Plants locks in $3650.0M capex ($4819M 20-yr NPV) — while low-capex proxies drop to 67% drought-outage coverage and spike to 5.6 ppb tap lead during excavation. CortenForge certifies 215 MGD regional backup transfer via a 120-in AWWA trunk, 9.4-yr pooled block LSLR (10.0 -> 1.97 ppb), and 94% OCCT/leak remediation for $2976.7M capex ($328/person) — passing 9/9 checks at $3.49/mo and saving $673.3M capex & $1208.3M 20-yr NPV."
 
 [[scenario]]
 id = "siloed_urban_patches"
@@ -38,8 +38,8 @@ is_certified = false
 population = 9072262
 capex_m = 2272.32
 capex_per_person = 250.5
-npv_m = 3000.56
-stressed_npv_m = 3637.09
+npv_m = 2882.39
+stressed_npv_m = 3489.37
 key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
 key_metric_value = "67% outage cov · 5.6 ppb lead shock · 17.5-yr LSLR (fails)"
 passed = false
@@ -49,25 +49,25 @@ summary = "Stretches LSLR past EPA's 2037 deadline, under-sizes Croton/Great Lak
 
 [[scenario]]
 id = "gated_metro_redundancy_lslr"
-label = "Goodhart-Gated NYC Aqueduct & Upstate Great Lakes Grid (214 MGD Backup + 120-in Trunk + 9.4-yr LSLR)"
+label = "Goodhart-Gated NYC Aqueduct & Upstate Great Lakes Grid (215 MGD Backup + 120-in Trunk + 9.4-yr LSLR)"
 is_certified = true
 population = 9072262
-capex_m = 2978.49
-capex_per_person = 328.3
-npv_m = 3806.05
-stressed_npv_m = 4608.64
+capex_m = 2976.71
+capex_per_person = 328.1
+npv_m = 3610.48
+stressed_npv_m = 4364.26
 key_metric_label = "Post-LSLR Lead / LSLR Pace / Outage Cov / Bill"
-key_metric_value = "1.96 ppb lead · 9.4-yr LSLR · 95% OCCT · $3.82/mo"
+key_metric_value = "1.97 ppb lead · 9.4-yr LSLR · 94% OCCT · $3.49/mo"
 passed = true
 checks_passed = 9
 checks_total = 9
-summary = "Pairs 214 MGD regional backup, 120-in AWWA trunk, 9.4-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($3.82/mo)."
+summary = "Pairs 215 MGD regional backup, 120-in AWWA trunk, 9.4-yr block LSLR & OCCT/leak cure; passes 9/9 checks ($3.49/mo)."
 
 [[gate_check]]
 id = "metro_post_lead"
 name = "Post-LSLR Metro Tap Lead (from 10.0 ppb Peak)"
 is_holdout = false
-actual = 1.96
+actual = 1.97
 threshold = 2.30
 op = "<="
 unit = "ppb"
@@ -89,7 +89,7 @@ note = "Retires buried customer & public lead service lines ahead of EPA's bindi
 id = "occt_and_leak_cure"
 name = "Monroe County Jan 2025 OCCT Violation & DMA Leak Remediation"
 is_holdout = false
-actual = 94.75
+actual = 93.79
 threshold = 92.00
 op = ">="
 unit = "%"
@@ -100,7 +100,7 @@ note = "Cures MCWA's Jan 2025 LCR treatment violation while cutting aging upstat
 id = "regional_trunk_vel"
 name = "AWWA Regional Redundancy Trunk Peak Velocity"
 is_holdout = false
-actual = 4.86
+actual = 4.87
 threshold = 6.00
 op = "<="
 unit = "ft/s"
@@ -111,7 +111,7 @@ note = "Commercial AWWA C151 velocity ceiling across 24 miles of regional transm
 id = "metro_bill_cap"
 name = "Net Monthly Household Bill Delta (35% NY WIIA + EPA WIFIA + BIL LSLR)"
 is_holdout = false
-actual = 3.82
+actual = 3.49
 threshold = 5.50
 op = "<="
 unit = "$/mo"
@@ -133,7 +133,7 @@ note = "Croton 290 MGD + Catskill/MCWA Great Lakes wholesale sustain >=100% supp
 id = "holdout_lead_disturbance"
 name = "Unseen +45% Street-Excavation Lead Disturbance Ceiling"
 is_holdout = true
-actual = 2.84
+actual = 2.85
 threshold = 4.50
 op = "<="
 unit = "ppb"
@@ -144,7 +144,7 @@ note = "Even during street work, full block LSLR holds tap lead strictly below t
 id = "holdout_peak_surge_vel"
 name = "Unseen +30% Peak Summer / Tunnel-Bypass Transfer Velocity"
 is_holdout = true
-actual = 6.32
+actual = 6.33
 threshold = 7.50
 op = "<="
 unit = "ft/s"
@@ -155,7 +155,7 @@ note = "Commercial AWWA trunk handles full aqueduct-bypass peak transfers safely
 id = "holdout_econ_vs_siloed"
 name = "Unseen +20% Capex / +25% O&M vs. Siloed Urban Patches"
 is_holdout = true
-actual = 4608.64
+actual = 4364.26
 threshold = 4818.77
 op = "<="
 unit = "$M"

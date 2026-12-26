@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state virginia`
+
+[meta]
+id = "va_richmond_hampton_resilience"
+case_study = "richmond_resilience_and_hampton_roads_interconnects"
+engine = "cortenforge 0.10.0 (models/corridor_engine/va_richmond_hampton_resilience)"
+title = "Central VA, Hampton Roads & Roanoke (Richmond, Norfolk, Newport News & WVWA): Outage & PFAS"
+subtitle = "Co-optimizing bidirectional Richmond-Henrico-Chesterfield transfer loops, 52-hr switchgear/clearwell autonomy (curing Jan 2025 outage), and regional PFAS GAC across 1,057,875 residents."
+population = 1057875
+baseline_capex_m = 860.00
+certified_capex_m = 716.66
+certified_npv_m = 895.18
+savings_label = "Saves $143.3M capex & $386.1M 20-yr NPV vs. standalone plants while cutting Roanoke/Hampton PFOA/PFOS 8.9 -> 1.11 ppt & holding 60-hr backup ($6.50/mo)"
+assumptions_note = "Anchored to Richmond (234k; 132 MGD Jan 2025 outage; $32.8M+ initial fix), Newport News (407k; 6.1 ppt PFOS), Norfolk (234k; 5.8 ppt PFOS), Roanoke WVWA (183k; 8.9 ppt PFOA / 81 ppb TTHM), SWIFT recharge, and 40% VRA/BRIC/BIL share."
+key_finding = "Single-Plant Richmond Vulnerability (Jan 2025 Outage) & Solo Coastal PFAS Plants locks in $860.0M capex ($1281M 20-yr NPV) — while low-capex proxies spike to 4.27 ppt Roanoke/Hampton PFOA/PFOS and leave only 6 hrs outage storage. CortenForge certifies 14.4-min regional treatment (8.9 -> 1.11 ppt), 60-hr hardened backup storage, a 54-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $716.7M capex ($677/person) — passing 9/9 checks at $6.50/mo and saving $143.3M capex & $386.1M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "Single-Plant Richmond Vulnerability (Jan 2025 Outage) & Solo Coastal PFAS Plants"
+is_certified = false
+population = 1057875
+capex_m = 860.00
+capex_per_person = 813.0
+npv_m = 1281.30
+stressed_npv_m = 1558.63
+key_metric_label = "Roanoke/Hampton PFOA/PFOS / Backup Storage / Readiness / Bill"
+key_metric_value = "Jan 2025 Richmond Outage · Roanoke 8.9 ppt PFOA · $1281M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves Richmond exposed to single-plant electrical/flood outages and splits Hampton Roads/Roanoke PFAS builds."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Backup Proxy (Caught by 48-Hr Winter Outage & +50% PFAS Holdouts)"
+is_certified = false
+population = 1057875
+capex_m = 384.61
+capex_per_person = 363.6
+npv_m = 641.44
+stressed_npv_m = 782.57
+key_metric_label = "Roanoke/Hampton PFOA/PFOS / Backup Storage / Readiness / Bill"
+key_metric_value = "4.27 ppt shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Skips N+1 floodproof switchgear, bidirectional county valves & full Roanoke/Hampton GAC beds."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated Central VA & Hampton Roads Fail-Safe Grid (14.4-min Treat + 60-hr Backup + 54-in Trunk)"
+is_certified = true
+population = 1057875
+capex_m = 716.66
+capex_per_person = 677.5
+npv_m = 895.18
+stressed_npv_m = 1083.14
+key_metric_label = "Roanoke/Hampton PFOA/PFOS / Backup Storage / Readiness / Bill"
+key_metric_value = "1.11 ppt · 60-hr backup · 94% cure · $6.50/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 14.4-min treatment, 60-hr backup storage, 54-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($6.50/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Roanoke/Hampton PFOA/PFOS (from 8.9 ppt Peak)"
+is_holdout = false
+actual = 1.11
+threshold = 1.30
+op = "<="
+unit = "ppt"
+passed = true
+note = "Regional GAC+IX cuts Roanoke (8.9 ppt PFOA) & Hampton Roads (6.1 ppt PFOS) >3x under EPA's 4 ppt MCL."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Hardened Clearwell & N+1 Switchgear Winter Outage Autonomy"
+is_holdout = false
+actual = 59.99
+threshold = 48.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Eliminates single-plant boil-water collapses like Richmond's January 2025 storm failure."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 5.11
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 20 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "Bidirectional Henrico/Chesterfield Valves & SWIFT Aquifer Resilience"
+is_holdout = false
+actual = 93.61
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Adds automatic bidirectional county transfer loops plus Hampton Roads SWIFT recharge protection."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (40% VDH/VRA BIL EC + FEMA BRIC + SWIFT Recharge)"
+is_holdout = false
+actual = 6.50
+threshold = 8.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "40% VDH/VRA BIL EC + FEMA BRIC + SWIFT Recharge hold household bills strictly under $8.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Roanoke / Coastal Low-Flow PFAS Surge (13.4 ppt Raw)"
+is_holdout = true
+actual = 1.67
+threshold = 2.10
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Roanoke/Hampton PFOA/PFOS shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen Multi-Day Winter Storm Grid-Outage Autonomy (+25% Main-Break Draw)"
+is_holdout = true
+actual = 48.00
+threshold = 43.20
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 93.61
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 1083.14
+threshold = 1281.30
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $1281M NPV."
+

@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state virginia`
+
+[meta]
+id = "va_nova_fairfax_potomac_pfas"
+case_study = "nova_fairfax_aqueduct_regional_backbone"
+engine = "cortenforge 0.10.0 (models/corridor_engine/va_nova_fairfax_potomac_pfas)"
+title = "Northern Virginia Potomac/Occoquan Backbone (Fairfax Water): Ozone/GAC PFAS & Storage"
+subtitle = "Co-optimizing Fairfax Water dual-basin GAC/ozone (7.4 ppt PFOA / 5.7 ppt PFOS), DBP precursor control, and quarry-storage transmission across 1,121,613 residents."
+population = 1121613
+baseline_capex_m = 1240.00
+certified_capex_m = 945.60
+certified_npv_m = 1202.02
+savings_label = "Saves $294.4M capex & $568.0M 20-yr NPV vs. siloed micro-districts while cutting PFOA/PFOS 7.4 -> 1.16 ppt & DBP Precursors (TTHM) 72.0 -> 28.87 ppb ($9.51/mo)"
+assumptions_note = "Anchored to Fairfax Water (1.12M retail / 2M wholesale; 345 MGD Corbalis+Griffith; $1.7B 10-yr CIP; 7.4 ppt PFOA / 5.7 ppt PFOS), Loudoun data-center growth, and 35% WIFIA/BIL share."
+key_finding = "Fragmented NoVA Single-Basin Plants Facing Data-Center Growth & 7.4 ppt PFOA locks in $1240.0M capex ($1770M 20-yr NPV) — while low-capex proxies spike to 4.1 ppt PFOA/PFOS and 68.11 ppb DBP Precursors (TTHM) under unseen plume surges. CortenForge certifies 11.2-min pooled GAC+IX (7.4 -> 1.16 ppt PFOA/PFOS), 326 mJ/cm2 UV-AOP (72.0 -> 28.87 ppb), a 72-in AWWA blending loop, and 93% compliance remediation for $945.6M capex ($843/person) — passing 9/9 checks at $9.51/mo and saving $294.4M capex & $568.0M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_micro_districts"
+label = "Fragmented NoVA Single-Basin Plants Facing Data-Center Growth & 7.4 ppt PFOA"
+is_certified = false
+population = 1121613
+capex_m = 1240.00
+capex_per_person = 1105.6
+npv_m = 1770.02
+stressed_npv_m = 2150.53
+key_metric_label = "PFOA/PFOS / DBP Precursors (TTHM) / Compliance Cure / Bill"
+key_metric_value = "Fairfax 7.4 ppt PFOA · $1.7B 10-Yr CIP Anchor · $1770M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Splits Northern Virginia capital across single-basin systems vulnerable to Potomac low-flow & PFAS."
+
+[[scenario]]
+id = "naive_thin_bed_proxy"
+label = "Naive Thin-Bed Proxy (Caught by +50% Potomac Low-Flow PFAS & DBP Holdouts)"
+is_certified = false
+population = 1121613
+capex_m = 670.70
+capex_per_person = 598.0
+npv_m = 920.88
+stressed_npv_m = 1117.57
+key_metric_label = "PFOA/PFOS / DBP Precursors (TTHM) / Compliance Cure / Bill"
+key_metric_value = "4.1 ppt surge · 68.11 ppb surge · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Corbalis/Griffith GAC & ozone while skipping quarry-storage & upstream controls."
+
+[[scenario]]
+id = "gated_regional_pfas_aop"
+label = "Goodhart-Gated NoVA Dual-Basin Potomac/Occoquan Hub (11.2-min GAC + 326 mJ AOP + 72-in Loop)"
+is_certified = true
+population = 1121613
+capex_m = 945.60
+capex_per_person = 843.1
+npv_m = 1202.02
+stressed_npv_m = 1455.25
+key_metric_label = "PFOA/PFOS / DBP Precursors (TTHM) / Compliance Cure / Bill"
+key_metric_value = "1.16 ppt PFOA/PFOS · 28.87 ppb · 93% cure · $9.51/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 11.2-min GAC+IX, 326 mJ UV-AOP, 72-in AWWA blending loop & compliance cure; passes 9/9 checks ($9.51/mo)."
+
+[[gate_check]]
+id = "primary_pfas"
+name = "Finished PFOA/PFOS (from 7.4 ppt Peak)"
+is_holdout = false
+actual = 1.16
+threshold = 1.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Pooled Corbalis/Griffith ozone+GAC cuts Potomac/Occoquan PFOA >3x below EPA's 4.0 ppt MCL."
+
+[[gate_check]]
+id = "secondary_polishing"
+name = "Finished DBP Precursors (TTHM) (from 72.0 ppb Peak)"
+is_holdout = false
+actual = 28.87
+threshold = 34.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Advanced TOC oxidation holds warm-season TTHM >2x below EPA's 80 ppb legal ceiling."
+
+[[gate_check]]
+id = "blending_trunk_vel"
+name = "AWWA Inter-District Blending Loop Peak Velocity"
+is_holdout = false
+actual = 4.45
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 20 miles of shared pressure loops."
+
+[[gate_check]]
+id = "compliance_cure"
+name = "VDH-to-VDEQ Upstream PFAS Enforcement & Quarry Drought Storage"
+is_holdout = false
+actual = 93.32
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Enforces industrial pretreatment upstream while maintaining dual-basin Potomac/Occoquan resilience."
+
+[[gate_check]]
+id = "bill_cap"
+name = "Net Monthly Household Bill Delta (35% EPA WIFIA + VDH BIL EC + VDEQ Upstream)"
+is_holdout = false
+actual = 9.51
+threshold = 11.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "35% EPA WIFIA + VDH BIL EC + VDEQ Upstream hold household bills strictly under $11.00/mo."
+
+[[gate_check]]
+id = "holdout_pfas_surge"
+name = "Unseen +50% Potomac Low-Flow Drought PFAS Surge (11.1 ppt Raw)"
+is_holdout = true
+actual = 1.74
+threshold = 2.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays cleanly below EPA's 4.0 ppt MCL under +50% surge."
+
+[[gate_check]]
+id = "holdout_secondary_surge"
+name = "Unseen +40% Warm-Weather Algae/TOC DBP Precursor Surge"
+is_holdout = true
+actual = 40.42
+threshold = 55.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Catches low-UV/AOP proxies under +40% DBP Precursors (TTHM) plume spike."
+
+[[gate_check]]
+id = "holdout_peak_outage_vel"
+name = "Unseen +30% Summer Well-Outage Peak Loop Velocity"
+is_holdout = true
+actual = 5.78
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA inter-district loop absorbs hot-well shutdown rerouting safely."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Micro-Districts"
+is_holdout = true
+actual = 1455.25
+threshold = 1770.02
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional pooling beats siloed $1770M NPV."
+

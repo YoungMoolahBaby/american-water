@@ -1,0 +1,97 @@
+# Idaho Regional Water Blueprint (2026–2036): Priority #17 National L4 Action Plan
+
+[meta]
+title = "Idaho Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #17 national triage action plan: slashing America's #1 highest arid domestic water use (704 L/person/day — 5x Singapore) through universal metering and Treasure Valley conjunctive reuse, cutting Meridian's 4.9 ppt PFOS below federal limits, curing 42 rural EPA Serious Violators across Snake River Plain nitrate/arsenic aquifers, and protecting 396,215 private-well Idahoans."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 665,438 residents — 33% of Idaho) and 2025/2026 EPA UCMR 5 / SDWIS / Idaho DEQ disclosures. Idaho's $5.7B 20-year EPA backlog ($2,808/resident), 704 L/day arid lawn demand, and 42 rural Serious Violators cannot be solved by drilling deeper solo wells; durable affordability requires universal metering, conjunctive Boise River/ESPA recharge, and DEQ disadvantaged consolidation grants."
+
+[[pillar]]
+id = "treasure_valley_conjunctive_metering_and_pfos"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Boise–Meridian Conjunctive Reuse, 704 L/d Metering & 4.9 ppt PFOS"
+title = "Deploy 15.2 MGD Conjunctive Reuse/ASR, 10.7-Min PFOS Polish & Universal Metering"
+tagline = "Save $87.2M capex & $184.8M NPV while cutting Meridian PFOS 4.9 -> 0.98 ppt & home use 704 -> 408 L/d ($9.89/mo)"
+sandbox_model = "id_treasure_valley_conjunctive"
+cities = ["boise", "meridian"]
+bodies = ["idaho_deq", "idaho_idwr", "idaho_ipuc", "local_utilities"]
+seams = ["id_704l_highest_home_use_in_us", "id_meridian_pfas_treasure_valley"]
+capex_label = "$357.8M certified Treasure Valley conjunctive hub ($858/person)"
+savings_label = "Saves $87.2M capex & $184.8M 20-yr NPV vs. siloed deep wellfields; survives -28% Boise River drought ($9.89/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/id_treasure_valley_conjunctive, 9/9 checks) proves letting Ada County cities drill deeper into arsenic/PFOS-bearing aquifers with flat-rate lawn watering locks in $445.0M capex ($696M NPV) — while low-reuse proxies fall to 67% coverage during -28% Boise River droughts and spike to 3.11 ppt PFOS. Certifying 15.2 MGD conjunctive reuse/ASR via a 36-in AWWA trunk, 10.7-min GAC/IX polishing (4.9 -> 0.98 ppt PFOS), and 100% metering/xeriscape (704 -> 408 L/d) passes 9/9 checks at $9.89/mo."
+concrete_action = "Veolia Water Idaho, Meridian, IDWR, IPUC, and Idaho DEQ pair Boise's $272M EPA WIFIA modernization, BIL Emerging Contaminants grants, and inclining-block outdoor tariffs to link Boise River filtration/ASR with Meridian PFOS polishing."
+policy_lever = "EPA WIFIA + Idaho DEQ BIL EC Grants + IPUC Inclining-Block Metering Tariffs + IDWR Treasure Valley Conjunctive Management."
+source = "https://www.epa.gov/wifia"
+
+[[pillar]]
+id = "snake_river_plain_nitrate_arsenic_and_42_svs"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Idaho Falls, Nampa & Caldwell Nitrate/Arsenic Hubs & 42 SVs"
+title = "Build Regional Nitrate/Arsenic Ion-Exchange Hubs, 52-Hr Backup & Circuit-Rider Cure"
+tagline = "Save $78.5M capex & $129.7M NPV while cutting Snake Plain nitrate 14.2 -> 2.38 ppm & curing 42 SVs ($11.19/mo)"
+sandbox_model = "id_snake_plain_nitrate_arsenic"
+cities = ["idaho_falls", "nampa", "caldwell"]
+bodies = ["idaho_deq", "idaho_idwr", "local_utilities"]
+seams = ["id_42_serious_violators_rural_tail", "id_private_wells_396k_nitrate_arsenic"]
+capex_label = "$261.5M certified Snake River Plain regional hubs ($1,053/person)"
+savings_label = "Saves $78.5M capex & $129.7M 20-yr NPV vs. solo rural skids; holds 52-hr curtailment backup ($11.19/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/id_snake_plain_nitrate_arsenic, 9/9 checks) proves forcing rural Canyon and Eastern Snake Plain subdivisions onto standalone arsenic/nitrate skids locks in $340.0M capex ($555M NPV) — while low-backup proxies spike to 8.85 ppm nitrate in spring dairy/ag runoff and leave only 6 hrs outage storage. Certifying 12.3-min regional ion exchange (14.2 -> 2.38 ppm), 52-hr backup storage, a 30-in AWWA trunk, and 94% Serious Violator remediation passes 9/9 checks at $11.19/mo."
+concrete_action = "Idaho DEQ, IDWR, Nampa, Caldwell, and Idaho Falls align 58% disadvantaged DWSRF forgiveness, USDA Rural Water grants, and ESPA managed aquifer recharge to tie peri-urban Nitrate Priority subdivisions onto municipal hubs."
+policy_lever = "Idaho DEQ DWSRF Principal Forgiveness + USDA Rural Development + Idaho Water Resource Board ESPA Recharge."
+source = "https://www.deq.idaho.gov/water-quality/drinking-water/"
+
+[[pillar]]
+id = "universal_metering_and_arid_turf_conservation"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–6 · Close America's #1 Home Water-Use Gap (704 L/d vs. 141 L/d Singapore)"
+title = "Mandate Universal Residential Metering, Tiered Outdoor Pricing & Purple-Pipe Reuse"
+tagline = "Eliminate flat-rate unmetered eastern Idaho taps & cut arid outdoor irrigation waste by 40%+"
+sandbox_model = "id_treasure_valley_conjunctive"
+cities = ["boise", "meridian", "nampa", "caldwell", "idaho_falls"]
+bodies = ["idaho_idwr", "idaho_ipuc", "local_utilities"]
+seams = ["id_704l_highest_home_use_in_us"]
+capex_label = "Universal AMI metering across unmetered towns + purple-pipe irrigation offsets"
+savings_label = "Moves Idaho from 704 L/d (#1 highest in U.S.) aggressively toward Israel (152 L/d) & Singapore (141 L/d)"
+what_model_proves = "Idaho's 704 L/person/day public-supply domestic deliveries are nearly 5x Singapore's 141 L/d because flat-rate unmetered towns (including legacy eastern Idaho systems) and low-tier lawn rates reward high-desert turf irrigation."
+concrete_action = "Condition IDWR water-supply grants and DEQ SRF financing on universal residential AMI metering, inclining-block summer pricing approved by IPUC/cities, and annual validated AWWA M36 water-loss audits."
+policy_lever = "IDWR Conservation Grant Conditions + IPUC Volumetric Tariff Rules + Municipal Purple-Pipe Ordinances."
+source = "https://idwr.idaho.gov/"
+
+[[pillar]]
+id = "cure_all_42_serious_violators_and_174k_pfas"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–6 · Clear 42 EPA Serious Violators & 173,570 PFAS-Exposed Residents"
+title = "Target DEQ Forgiveness & Military AFFF Recovery to Cure All 42 SVs & 3 PFAS Utilities"
+tagline = "Lift 96.1% CWS compliance to 100% & protect 13.0% tested Idahoans ahead of 2029 EPA PFAS rules"
+sandbox_model = "id_snake_plain_nitrate_arsenic"
+cities = ["meridian", "boise", "nampa"]
+bodies = ["idaho_deq", "local_utilities"]
+seams = ["id_42_serious_violators_rural_tail", "id_meridian_pfas_treasure_valley"]
+capex_label = "Circuit-rider operator pool + BIL EC ($8.69M FY26) & DOD Gowen/Mountain Home AFFF cleanup"
+savings_label = "Cures all 42 rural Serious Violators & retires 173,570-resident PFAS exceedance before 2029"
+what_model_proves = "Idaho's 5 largest cities have zero health violations, proving compliance failure concentrates in 42 tiny rural EPA Serious Violators lacking certified operators — while Meridian (4.9 ppt PFOS) and localized AFFF plumes account for 173,570 PFAS-exposed Idahoans."
+concrete_action = "Idaho DEQ deploys circuit-rider operator contracts funded via disadvantaged DWSRF forgiveness and enforces DOD remediation around Gowen Field and Mountain Home AFB."
+policy_lever = "Idaho DEQ Sanitary Survey Consolidation Priority + BIL Emerging Contaminants Grants + DOD AFFF CERCLA Orders."
+source = "https://www.deq.idaho.gov/water-quality/grants-and-loans/"
+
+[[pillar]]
+id = "protect_396k_private_wells_in_nitrate_areas"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Shield 396,215 Private-Well Idahoans (19.5% of State) from Nitrate & Arsenic"
+title = "Require Rural Home-Sale Nitrate/Arsenic Testing & Fund Point-of-Use RO Vouchers"
+tagline = "Protect nearly 1 in 5 Idahoans drinking outside SDWA rules in Canyon County & Magic Valley"
+sandbox_model = "id_snake_plain_nitrate_arsenic"
+cities = ["nampa", "caldwell"]
+bodies = ["idaho_deq", "idaho_idwr"]
+seams = ["id_private_wells_396k_nitrate_arsenic"]
+capex_label = "Home-sale private-well testing mandate + DEQ Nitrate Priority Area NSF-58 RO vouchers"
+savings_label = "Closes the SDWA testing blind spot for 396,215 rural Idaho private-well residents"
+what_model_proves = "19.5% of Idaho residents rely on private domestic wells above shallow agricultural nitrate and volcanic arsenic zones with zero recurring testing."
+concrete_action = "Enact certified nitrate, arsenic, and uranium testing at rural property transfer and fund low-income NSF-58 RO rebates in all DEQ-designated Nitrate Priority Areas."
+policy_lever = "Idaho Rural Well Transfer Testing Legislation + DEQ Nitrate Priority Area RO Rebates."
+source = "https://www.deq.idaho.gov/water-quality/drinking-water/"

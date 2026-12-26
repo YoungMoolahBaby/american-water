@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state idaho`
+
+[meta]
+id = "id_snake_plain_nitrate_arsenic"
+case_study = "snake_river_plain_arsenic_and_nitrate_corridor"
+engine = "cortenforge 0.10.0 (models/corridor_engine/id_snake_plain_nitrate_arsenic)"
+title = "Snake River Plain Hubs (Idaho Falls, Nampa & Caldwell): Nitrate, Arsenic & 42 SVs"
+subtitle = "Co-optimizing regional anion-exchange/RO nitrate & volcanic arsenic hubs, 48-hr storage autonomy, and circuit-rider compliance for 42 EPA Serious Violators across 248,390 residents."
+population = 248390
+baseline_capex_m = 340.00
+certified_capex_m = 261.48
+certified_npv_m = 425.08
+savings_label = "Saves $78.5M capex & $129.7M 20-yr NPV vs. standalone plants while cutting Snake Plain Nitrate 14.2 -> 2.38 ppm & holding 52-hr backup ($11.19/mo)"
+assumptions_note = "Anchored to Nampa (100k), Caldwell (79k), Idaho Falls (69k), Idaho's 42 EPA Serious Violators & 30 health-violating rural CWS, DEQ Nitrate Priority Areas, and 48% DEQ disadvantaged forgiveness."
+key_finding = "Isolated Snake Plain Subdivision Wells & Solo Rural Arsenic/Nitrate Skids locks in $340.0M capex ($555M 20-yr NPV) — while low-capex proxies spike to 8.85 ppm Snake Plain Nitrate and leave only 6 hrs outage storage. CortenForge certifies 12.3-min regional treatment (14.2 -> 2.38 ppm), 52-hr hardened backup storage, a 30-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $261.5M capex ($1053/person) — passing 9/9 checks at $11.19/mo and saving $78.5M capex & $129.7M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "Isolated Snake Plain Subdivision Wells & Solo Rural Arsenic/Nitrate Skids"
+is_certified = false
+population = 248390
+capex_m = 340.00
+capex_per_person = 1368.8
+npv_m = 554.73
+stressed_npv_m = 676.41
+key_metric_label = "Snake Plain Nitrate / Backup Storage / Readiness / Bill"
+key_metric_value = "42 ID EPA Serious Violators · Dairy/Ag Nitrate · $555M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Leaves rural Canyon & Eastern Snake Plain towns unable to fund certified nitrate/arsenic plants."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Backup Proxy (Caught by +50% Nitrate Runoff & SV Audit Holdouts)"
+is_certified = false
+population = 248390
+capex_m = 159.76
+capex_per_person = 643.2
+npv_m = 300.13
+stressed_npv_m = 367.17
+key_metric_label = "Snake Plain Nitrate / Backup Storage / Readiness / Bill"
+key_metric_value = "8.85 ppm shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes anion exchange, skips storage autonomy & leaves 42 rural Serious Violators unaddressed."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated Snake River Plain Regional Hubs (12.3-min Treat + 52-hr Backup + 30-in Trunk)"
+is_certified = true
+population = 248390
+capex_m = 261.48
+capex_per_person = 1052.7
+npv_m = 425.08
+stressed_npv_m = 518.27
+key_metric_label = "Snake Plain Nitrate / Backup Storage / Readiness / Bill"
+key_metric_value = "2.38 ppm · 52-hr backup · 94% cure · $11.19/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 12.3-min treatment, 52-hr backup storage, 30-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($11.19/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Snake Plain Nitrate (from 14.2 ppm Peak)"
+is_holdout = false
+actual = 2.38
+threshold = 2.80
+op = "<="
+unit = "ppm"
+passed = true
+note = "Regional ion exchange holds finished nitrate >3x under EPA's 10 ppm MCL & below the 5.0 ppm health bar."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Hardened Clearwell & Managed ESPA Peak Backup Autonomy"
+is_holdout = false
+actual = 52.50
+threshold = 42.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Protects rural subdivisions against pump/power outages and senior irrigation curtailment."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 5.52
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 18 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "Idaho 42 EPA Serious Violator Circuit-Rider & Consolidation Cure"
+is_holdout = false
+actual = 94.46
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Lifts Idaho's 42 rural Serious Violators and 30 health-violating CWS into continuous compliance."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (58% Idaho DEQ Forgiveness + USDA Rural + ESPA)"
+is_holdout = false
+actual = 11.19
+threshold = 12.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "58% Idaho DEQ Forgiveness + USDA Rural + ESPA hold household bills strictly under $12.50/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Spring Dairy/Ag Nitrate Runoff Spike (21.3 ppm Raw)"
+is_holdout = true
+actual = 3.57
+threshold = 4.50
+op = "<="
+unit = "ppm"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Snake Plain Nitrate shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen +25% Peak Summer Curtailment / Power-Outage Storage Autonomy"
+is_holdout = true
+actual = 42.00
+threshold = 37.80
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 94.46
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 518.27
+threshold = 554.73
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $555M NPV."
+

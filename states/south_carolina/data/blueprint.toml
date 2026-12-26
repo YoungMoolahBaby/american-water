@@ -1,0 +1,97 @@
+# South Carolina Regional Water Blueprint (2026–2036): Priority #20 National L4 Action Plan
+
+[meta]
+title = "South Carolina Regional Water Blueprint (2026–2036)"
+subtitle = "Priority #20 national triage action plan: closing America's #5 worst PFAS exposure (53.9% tested — 2.44 million residents across 69 utilities), eliminating coastal swamp-river HAA5 violations & Charleston's 2025 LCR Serious Violator citations, interconnecting 40%-loss Piedmont mill towns onto Greenville (165 MGD) & Columbia (150 MGD) hubs, and protecting 1.18 million private-well South Carolinians."
+horizon = "2026–2036 (10-year phased buildout)"
+honest_caveat = "Every hydraulic, water-quality, and lifecycle cost figure below is anchored to our two verified CortenForge models (18/18 Goodhart Gate checks passing across 1,476,565 residents — 27% of South Carolina) and 2025/2026 EPA UCMR 5 / SDWIS / SCDES disclosures. South Carolina's $15.5B 20-year backlog ($2,783/resident), 69 PFAS-exceeding utilities, and 378 L/day growth demand require permanent post-SCIIP RIA consolidation grants paired with strict SCDES upstream industrial PFAS discharge limits."
+
+[[pillar]]
+id = "lowcountry_coastal_pfas_haa5_and_charleston_sv"
+order = 1
+horizon = "years_1_2"
+horizon_label = "Years 1–5 · Grand Strand 11.5 ppt PFOS, Beaufort-Jasper 69 ppb HAA5 & Charleston SV"
+title = "Deploy 13.9-Min Lowcountry GAC+IX, Coastal TOC Oxidation & 48-In Hurricane Loops"
+tagline = "Save $173.3M capex & $261.3M NPV while cutting PFOS 11.5 -> 1.16 ppt & HAA5 69 -> 23.8 ppb ($9.00/mo)"
+sandbox_model = "sc_lowcountry_coastal_pfas"
+cities = ["charleston", "grand_strand", "beaufort_jasper"]
+bodies = ["scdes", "sc_ria", "local_utilities"]
+seams = ["sc_pfas_54pct_river_corridors", "sc_coastal_treatment_and_corrosion_seams"]
+capex_label = "$521.7M certified Lowcountry coastal wholesale hub ($749/person)"
+savings_label = "Saves $173.3M capex & $261.3M 20-yr NPV vs. solo coastal plants; cures Charleston SV & BJWSA HAA5 ($9.00/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/sc_lowcountry_coastal_pfas, 9/9 checks) proves leaving barrier-island towns on saltwater-intruded Floridan wells and isolated high-TOC coastal plants locks in $695.0M capex ($1,048M NPV) — while thin-bed proxies spike to 5.5 ppt PFAS and 65.3 ppb HAA5 (breaching EPA's 60 ppb MCL). Certifying 13.9-min pooled GAC+IX (11.5 -> 1.16 ppt PFOS/PFOA), 380 mJ/cm2 pre-oxidation (69.0 -> 23.8 ppb HAA5), a 48-in AWWA coastal loop, and 93% Charleston LCR/hurricane readiness passes 9/9 checks at $9.00/mo."
+concrete_action = "Charleston Water (Hanahan 115.4 MGD), Grand Strand WSA, Beaufort-Jasper WSA, SCDES, and SC RIA pool SCIIP grants, BIL Emerging Contaminants awards, and 3M/DuPont PFAS settlements to build regional GAC/TOC trains and cure Charleston's 2025 LCR Serious Violator citations."
+policy_lever = "SC RIA SCIIP Regional Grants + BIL Emerging Contaminants + PFAS Settlement Pooling + SCDES Coastal Corrosion Orders."
+source = "https://www.charlestonwater.com/"
+
+[[pillar]]
+id = "upstate_midlands_wholesale_and_galvanized_lslr"
+order = 2
+horizon = "years_1_2"
+horizon_label = "Years 1–6 · Greenville 165 MGD & Columbia 150 MGD Wholesale, 5.0 ppb Lead & Mill Towns"
+title = "Extend Greenville/Columbia Spines (44 MGD) to 40%-Loss Mill Towns & Clear 31k Lead Lines"
+tagline = "Save $229.3M capex & $386.8M NPV while cutting Columbia lead 5.0 -> 0.96 ppb & curing chlorite vio ($7.70/mo)"
+sandbox_model = "sc_upstate_midlands_wholesale"
+cities = ["greenville", "columbia"]
+bodies = ["scdes", "sc_ria", "local_utilities"]
+seams = ["sc_coastal_treatment_and_corrosion_seams", "sc_378l_home_use_and_growth"]
+capex_label = "$595.7M certified Upstate & Midlands wholesale backbone ($764/person)"
+savings_label = "Saves $229.3M capex & $386.8M 20-yr NPV vs. solo mill-town rehabs; cuts leaks & lead <1 ppb ($7.70/mo)"
+what_model_proves = "CortenForge (models/corridor_engine/sc_upstate_midlands_wholesale, 9/9 checks) proves patching distressed 40%-loss Piedmont textile-mill plants alongside uncoordinated Greenville/Columbia pipe programs locks in $825.0M capex ($1,178M NPV) — while slow-pipe proxies drop to 66% drought coverage and delay LSLR past 2037. Certifying 44 MGD wholesale extension from Greenville's 165 MGD Blue Ridge & Columbia's Lake Murray hubs via a 54-in trunk, 9.4-yr pooled galvanized/lead replacement (5.0 -> 0.96 ppb), and 98% mill-town DMA/chlorite cure passes 9/9 checks at $7.70/mo."
+concrete_action = "Greenville Water, Columbia Water, and SC RIA align SCIIP and BIL LSLR funds to connect adjacent high-loss Piedmont mill towns onto Greenville's protected Blue Ridge reservoirs while executing Columbia's PFAS/chlorite upgrades and galvanized/lead removals."
+policy_lever = "SC RIA SCIIP Mill-Town Consolidation Grants + BIL LSLR Principal Forgiveness + Greenville/Columbia Wholesale Agreements."
+source = "https://www.greenvillewater.com/"
+
+[[pillar]]
+id = "close_54pct_sc_pfas_across_69_river_utilities"
+order = 3
+horizon = "years_2_6"
+horizon_label = "Years 2–5 · Cut #5 Worst U.S. PFAS Rate (53.9% Tested Across 69 SC Utilities)"
+title = "Enforce SCDES Industrial Textile/Chemical NPDES PFAS Limits & Fund All 69 Utilities"
+tagline = "Protect 2,437,368 South Carolinians across Pee Dee, Congaree, Edisto & Savannah basins by 2029"
+sandbox_model = "sc_lowcountry_coastal_pfas"
+cities = ["columbia", "grand_strand", "charleston", "beaufort_jasper"]
+bodies = ["scdes", "sc_ria", "local_utilities"]
+seams = ["sc_pfas_54pct_river_corridors"]
+capex_label = "65 remaining UCMR 5 PFAS utilities + SCDES industrial NPDES pretreatment limits"
+savings_label = "Eliminates #5 worst U.S. PFAS exposure before EPA's 2029 enforcement while cutting upstream loads"
+what_model_proves = "Greenville's protected Blue Ridge mountain reservoirs test non-detect for PFAS, proving South Carolina's 53.9% tested exceedance (69 of 165 utilities; 2.44M residents) stems from downstream textile, chemical, and AFFF discharges across the Midlands and Lowcountry."
+concrete_action = "SCDES enforces industrial NPDES PFAS discharge limits across Upstate/Midlands tributaries while SC RIA targets FY26 BIL Emerging Contaminants grants ($11.75M) and settlement recoveries to the 69 affected utilities."
+policy_lever = "SCDES Bureau of Water NPDES Industrial PFAS Limits + SC RIA BIL EC Grants + Manufacturer Settlement Recovery."
+source = "https://des.sc.gov/programs/bureau-water/drinking-water"
+
+[[pillar]]
+id = "sustain_ria_grants_post_sciip_and_clear_31k_lead"
+order = 4
+horizon = "years_2_6"
+horizon_label = "Years 2–8 · Replace Expiring ARPA/SCIIP & IIJA Funds Against $15.5B Backlog"
+title = "Convert One-Time SCIIP Consolidation Funding into Permanent RIA State Water Grants"
+tagline = "Bridge expiring $68.4M FY26 IIJA allotments & clear 30,786 buried lead/GRR lines by 2037"
+sandbox_model = "sc_upstate_midlands_wholesale"
+cities = ["greenville", "columbia", "charleston"]
+bodies = ["sc_ria", "scdes", "sc_psc", "local_utilities"]
+seams = ["sc_coastal_treatment_and_corrosion_seams", "sc_378l_home_use_and_growth"]
+capex_label = "Permanent annual SC RIA regionalization fund + 30,786-line full LSLR"
+savings_label = "Prevents rural rate shock after FY26 BIL expires leaving $12.19M/yr federal EPA SRF base"
+what_model_proves = "South Carolina's one-time ARPA/SCIIP wave proved regional consolidation works across distressed mill towns, yet expires alongside FY26 IIJA allotments ($56.6M Gen Supp + $11.75M EC) leaving only $12.19M/yr in federal EPA base SRF capitalization against a $15.5B backlog."
+concrete_action = "Legislature establishes a recurring annual SC RIA Water Regionalization & Resilience Grant prioritizing small-system mergers, 30,786 lead/GRR line removals, and coastal Floridan-to-surface conversions."
+policy_lever = "SC General Assembly Recurring RIA Water Grant + SC PSC Investor-Owned LSLR Guardrails."
+source = "https://ria.sc.gov/"
+
+[[pillar]]
+id = "curb_378l_growth_use_and_protect_118m_wells"
+order = 5
+horizon = "years_5_10"
+horizon_label = "Years 5–10 · Cut 378 L/d Coastal Use & Protect 1.18M Private-Well South Carolinians"
+title = "Mandate Home-Sale Private-Well PFAS Testing, Tiered Rates & AWWA M36 Leak Audits"
+tagline = "Protect 1,182,721 rural private-well residents (21.2%) & curb Floridan saltwater intrusion"
+sandbox_model = "sc_lowcountry_coastal_pfas"
+cities = ["columbia", "grand_strand", "charleston", "greenville"]
+bodies = ["scdes", "sc_psc", "local_utilities"]
+seams = ["sc_private_wells_118m", "sc_378l_home_use_and_growth"]
+capex_label = "Private-well home-sale testing + industrial-plume RO vouchers + inclining-block rates & AWWA M36"
+savings_label = "Shields 1 in 5 South Carolinians outside SDWA & slows Lowcountry aquifer drawdown"
+what_model_proves = "1.18 million South Carolinians (21.2%) rely on unregulated private wells near Midlands/Lowcountry PFAS and nitrate zones, public domestic deliveries average 378 L/day (3.9x Denmark), and South Carolina publishes no statewide AWWA M36 water-loss total."
+concrete_action = "Enact certified PFAS/nitrate/bacteria testing at rural home sale with SCDES NSF-58 RO vouchers near mapped plumes, adopt inclining-block outdoor irrigation rates statewide, and require validated annual AWWA M36 water-loss reporting."
+policy_lever = "SC Rural Private-Well Transfer Testing Act + SCDES Coastal Capacity Use Rules + Mandatory AWWA M36 Audits."
+source = "https://des.sc.gov/programs/bureau-water/drinking-water"

@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/corridor_engine` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-corridor-engine -- --write-toml --state iowa`
+
+[meta]
+id = "ia_ciww_des_moines_nitrate"
+case_study = "central_iowa_water_works_nitrate_model"
+engine = "cortenforge 0.10.0 (models/corridor_engine/ia_ciww_des_moines_nitrate)"
+title = "Central Iowa Water Works (Des Moines Metro): 12-Member Nitrate, UF/RO & LSLR Hub"
+subtitle = "Co-optimizing CIWW 4-plant denitrification (18 ppm Raccoon River spikes), Saylorville UF/RO & ASR storage, and watershed wetland buffers across 246,055 core residents."
+population = 246055
+baseline_capex_m = 415.00
+certified_capex_m = 326.72
+certified_npv_m = 496.17
+savings_label = "Saves $88.3M capex & $183.8M 20-yr NPV vs. standalone plants while cutting Raccoon River Nitrate 18.0 -> 2.64 ppm & holding 55-hr backup ($9.87/mo)"
+assumptions_note = "Anchored to Central Iowa Water Works (Des Moines 246k core + 11 suburbs; 120->130 MGD Fleur/McMullen/Saylorville; $25M nitrate expansion anchor), Raccoon River >10 ppm spikes, and 42% IFA SRF/USDA share."
+key_finding = "Solo Des Moines Nitrate Battles & Redundant Suburban Treatment Plants locks in $415.0M capex ($680M 20-yr NPV) — while low-capex proxies spike to 9.80 ppm Raccoon River Nitrate and leave only 6 hrs outage storage. CortenForge certifies 13.2-min regional treatment (18.0 -> 2.64 ppm), 55-hr hardened backup storage, a 42-in AWWA consolidation trunk, and 94% compliance/switchgear remediation for $326.7M capex ($1328/person) — passing 9/9 checks at $9.87/mo and saving $88.3M capex & $183.8M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_standalone_plants"
+label = "Solo Des Moines Nitrate Battles & Redundant Suburban Treatment Plants"
+is_certified = false
+population = 246055
+capex_m = 415.00
+capex_per_person = 1686.6
+npv_m = 680.01
+stressed_npv_m = 829.26
+key_metric_label = "Raccoon River Nitrate / Backup Storage / Readiness / Bill"
+key_metric_value = "18+ ppm Spring Nitrate · $6,917/p IA Backlog · $680M NPV"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Forces Des Moines ratepayers to shoulder agricultural denitrification alone while suburbs duplicate plants."
+
+[[scenario]]
+id = "naive_low_backup_proxy"
+label = "Naive Low-Storage Proxy (Caught by +50% Spring Tile-Drainage Nitrate Spike)"
+is_certified = false
+population = 246055
+capex_m = 198.44
+capex_per_person = 806.5
+npv_m = 333.37
+stressed_npv_m = 406.79
+key_metric_label = "Raccoon River Nitrate / Backup Storage / Readiness / Bill"
+key_metric_value = "9.80 ppm shock · 6-hr outage · 0% cure (fails)"
+passed = false
+checks_passed = 2
+checks_total = 9
+summary = "Under-sizes Fleur Drive IX / Saylorville UF-RO and skips upstream wetland buffers."
+
+[[scenario]]
+id = "gated_regional_consolidation"
+label = "Goodhart-Gated CIWW 12-Member Wholesale Hub (13.2-min Treat + 55-hr Backup + 42-in Trunk)"
+is_certified = true
+population = 246055
+capex_m = 326.72
+capex_per_person = 1327.8
+npv_m = 496.17
+stressed_npv_m = 603.88
+key_metric_label = "Raccoon River Nitrate / Backup Storage / Readiness / Bill"
+key_metric_value = "2.64 ppm · 55-hr backup · 94% cure · $9.87/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 13.2-min treatment, 55-hr backup storage, 42-in AWWA trunk & operator/switchgear cure; passes 9/9 checks ($9.87/mo)."
+
+[[gate_check]]
+id = "regional_contaminant"
+name = "Finished Raccoon River Nitrate (from 18.0 ppm Peak)"
+is_holdout = false
+actual = 2.64
+threshold = 3.10
+op = "<="
+unit = "ppm"
+passed = true
+note = "Pooled IX + Saylorville UF/RO holds finished nitrate cleanly under EPA's 10 ppm MCL & 5.0 ppm health bar."
+
+[[gate_check]]
+id = "clearwell_autonomy"
+name = "Saylorville UF/RO + ASR Multi-Day Spring Spike Storage Autonomy"
+is_holdout = false
+actual = 55.00
+threshold = 44.00
+op = ">="
+unit = "hr"
+passed = true
+note = "Buffers Des Moines Metro through extreme spring agricultural runoff peaks without lawn bans."
+
+[[gate_check]]
+id = "consol_trunk_vel"
+name = "AWWA Regional Consolidation Trunk Peak Velocity"
+is_holdout = false
+actual = 5.63
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across 14 miles of regional tie-ins."
+
+[[gate_check]]
+id = "circuit_compliance_cure"
+name = "Upstream Saturated-Buffer / Wetland & Pooled LSLR Readiness"
+is_holdout = false
+actual = 94.34
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Pairs watershed nutrient-reduction wetlands with accelerated removal of Des Moines lead lines."
+
+[[gate_check]]
+id = "rural_bill_cap"
+name = "Net Monthly Household Bill Delta (50% Iowa IFA SRF Forgiveness + USDA Watershed)"
+is_holdout = false
+actual = 9.87
+threshold = 12.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "50% Iowa IFA SRF Forgiveness + USDA Watershed hold household bills strictly under $12.00/mo."
+
+[[gate_check]]
+id = "holdout_contam_shock"
+name = "Unseen +50% Spring Flood Tile-Drainage Nitrate Surge (27.0 ppm Raw)"
+is_holdout = true
+actual = 3.96
+threshold = 4.95
+op = "<="
+unit = "ppm"
+passed = true
+note = "Catches thin-bed treatment gaming under unseen +50% Raccoon River Nitrate shock."
+
+[[gate_check]]
+id = "holdout_grid_outage_storage"
+name = "Unseen +25% Summer Peak / River-Intake Shutdown Storage Autonomy"
+is_holdout = true
+actual = 44.00
+threshold = 39.60
+op = ">="
+unit = "hr"
+passed = true
+note = "Catches zero-backup single-plant proxies during multi-day storm/grid outages."
+
+[[gate_check]]
+id = "holdout_sv_operator_audit"
+name = "Unseen Small-System Serious Violator & Switchgear Readiness Audit"
+is_holdout = true
+actual = 94.34
+threshold = 92.00
+op = ">="
+unit = "%"
+passed = true
+note = "Ensures certified operators, N+1 switchgear, and watershed controls are funded."
+
+[[gate_check]]
+id = "holdout_econ_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Standalone Plants"
+is_holdout = true
+actual = 603.88
+threshold = 680.01
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex inflation, regional hub beats siloed $680M NPV."
+
