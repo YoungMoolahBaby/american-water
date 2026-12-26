@@ -77,7 +77,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Treated water lost between the plant and the customer** (`water_loss`)
   - Real physical leaks plus meter error and unbilled consumption.
   - Target: Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes.
-  - Texas: No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total.
+  - Texas: Texas Water Development Board mandates AWWA water loss audits (tracking >100 billion gallons/year lost statewide, including ~88B gal across the 6 largest metros), but evaluates systems in gallons/connection/day rather than publishing a single statewide percentage; left blank rather than guessed. [source](https://www.twdb.texas.gov/conservation/municipal/waterloss/index.asp)
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
@@ -85,7 +85,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 **Treated wastewater that is used again** (`wastewater_reuse`)
   - Honest caveat: states that return treated wastewater to rivers do not automatically need desert-scale farm reuse (Israel's 87%). Leave without a target unless local groundwater depletion or drought risk makes reuse a priority.
-  - Texas: No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed.
+  - Texas: Texas Water Development Board tracks reuse as a share of total water supply (~4% today, projected to reach ~15% of total supply / 14.4% of new supplies by 2070 under the State Water Plan) rather than % of treated wastewater; left blank rather than mixing denominators. [source](https://www.twdb.texas.gov/waterplanning/swp/index.asp)
   - Israel: 87 (range 82 to 90), confidence medium. Mostly reused for agriculture and recharge. [source](https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html)
   - Singapore: 40 (range 23 to 40), confidence medium. A different measure: NEWater capacity as a share of total demand (up to 40%). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 

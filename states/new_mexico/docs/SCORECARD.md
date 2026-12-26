@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 6 behind, 3 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 7 behind, 2 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -27,7 +27,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 | Measure | New Mexico | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
 | Treated water lost between the plant and the customer | no number | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 7.2% | **not measured** |
-| Treated wastewater that is used again | no number | 87% (2021) | 40% (2017) | n/a | n/a | 87% | **not measured** |
+| Treated wastewater that is used again | 18% (2025) | 87% (2021) | 40% (2017) | n/a | n/a | 87% | **behind** by 69% |
 | Water used at home, per person per day | 306 L (2015) | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 141 L | **behind** by 165 L |
 
 ## Running the system
@@ -77,7 +77,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Treated water lost between the plant and the customer** (`water_loss`)
   - Real physical leaks plus meter error and unbilled consumption.
   - Target: Singapore's audited 7.2% drinking-water distribution loss (Netherlands reaches 6.5%).
-  - New Mexico: No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total.
+  - New Mexico: New Mexico Office of the State Engineer sets a <=10% unaccounted-for water conservation target for public suppliers, but does not publish a single statewide audited loss percentage; left blank rather than guessed. [source](https://www.ose.nm.gov/WUC/wuc_guides.php)
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
@@ -86,7 +86,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Treated wastewater that is used again** (`wastewater_reuse`)
   - In arid states facing river or groundwater overdraft, Israel's 87% wastewater reuse (for agriculture and aquifer recharge) and Singapore's NEWater program are direct operational benchmarks.
   - Target: Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge.
-  - New Mexico: No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed.
+  - New Mexico: 18 (range 14 to 22), confidence medium. UCLA IoES & NRDC (April 2025 Colorado River Basin analysis of EPA/state records): New Mexico recycles ~18% of treated municipal wastewater statewide (trailing Nevada's 85% and Arizona's 52%). [source](https://www.ioes.ucla.edu/project/as-the-colorado-river-shrinks-states-fail-to-tap-one-of-their-most-promising-and-accessible-water-sources/)
   - Israel: 87 (range 82 to 90), confidence medium. Mostly reused for agriculture and recharge. [source](https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html)
   - Singapore: 40 (range 23 to 40), confidence medium. A different measure: NEWater capacity as a share of total demand (up to 40%). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 

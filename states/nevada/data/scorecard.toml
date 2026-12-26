@@ -247,7 +247,13 @@ value = 87
 from = "israel"
 why = "Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge."
 [metric.state]
-note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
+value = 85.0
+low = 80.0
+high = 90.0
+year = 2025
+conf = "medium"
+source = "https://www.ioes.ucla.edu/project/as-the-colorado-river-shrinks-states-fail-to-tap-one-of-their-most-promising-and-accessible-water-sources/"
+note = "UCLA Institute of the Environment and Sustainability & NRDC (April 2025 Colorado River Basin analysis of EPA/state records): Nevada recycles ~85% of treated municipal wastewater statewide—leading the U.S. (with SNWA return-flow credits near 99% of indoor use in Las Vegas)."
 [metric.benchmarks.israel]
 value = 87
 low = 82

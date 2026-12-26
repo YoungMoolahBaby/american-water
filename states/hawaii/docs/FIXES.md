@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Hawaii capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Hawaii projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 3 real Hawaii projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,8 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Honolulu–Windward–Pearl Harbor (BWS) | Honolulu BWS / NAVFAC — Red Hill Aquifer Mitigation & P-716 Drinking Water Treatment Plant | $309.7M–$1,200M | $491–1,901/person | 2029 | under_construction | Federal NAVFAC contract ($309.65M Project P-716 10-MGD WTP) & Honolulu BWS $1.2B federal cost-recovery claim |
+| Waipahu–Ewa–Waianae (Oʻahu) | Honolulu BWS — Kalaeloa Seawater Desalination Facility (1.7–2.55 MGD) | $187M–$222M | $860–1,021/person | 2028 | under_construction | $109M EPA WIFIA loan, ~$19M U.S. Dept. of the Interior grant, ARPA funds & BWS capital bonds |
+| Wailuku / Central Maui | Maui DWS — Lahaina Drinking Water Rebuild & R-1 Recycled Water Recovery | $64.5M–$94.1M | $866–1,263/person | 2028 | under_construction | $64.5M EPA funding package (up to 90% principal forgiveness), $15.6M USBR recycling grant & $14M Lahaina WWRF upgrade |
 
 ## City gap-to-fix plans
 
@@ -53,12 +55,16 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Wailuku / Central Maui (74,511 people)
 
 - **Open health/legal gaps (0):** none
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Maui DWS — Lahaina Drinking Water Rebuild & R-1 Recycled Water Recovery ($64.5M–$94.1M, 2028)
+- **Closed by those projects:** none
+- **Still open after those projects:** none
 
 ### Waipahu–Ewa–Waianae (Oʻahu) (217,479 people)
 
 - **Open health/legal gaps (0):** none
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Honolulu BWS — Kalaeloa Seawater Desalination Facility (1.7–2.55 MGD) ($187M–$222M, 2028)
+- **Closed by those projects:** none
+- **Still open after those projects:** none
 
 ## Notes and sources
 
@@ -105,3 +111,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Honolulu BWS / NAVFAC — Red Hill Aquifer Mitigation & P-716 Drinking Water Treatment Plant** (`honolulu_red_hill_remediation`)
   - NAVFAC's $309.65M Red Hill 10-MGD drinking water treatment plant contract (completion 2029) within Honolulu BWS's $1.2B aquifer protection, replacement-well, and remediation claim after the 2021 Navy fuel/AFFF spills.
   - Funding: Federal NAVFAC contract ($309.65M Project P-716 10-MGD WTP) & Honolulu BWS $1.2B federal cost-recovery claim. [source](https://www.boardofwatersupply.com/)
+
+**Honolulu BWS — Kalaeloa Seawater Desalination Facility (1.7–2.55 MGD)** (`honolulu_kalaeloa_desalination`)
+  - Oahu's first seawater RO desalination plant ($204M DBOM contract; $187M–$222M total project cost) easing reliance on the Pearl Harbor basal lens after the Red Hill shaft closures.
+  - Funding: $109M EPA WIFIA loan, ~$19M U.S. Dept. of the Interior grant, ARPA funds & BWS capital bonds. [source](https://www.boardofwatersupply.com/)
+
+**Maui DWS — Lahaina Drinking Water Rebuild & R-1 Recycled Water Recovery** (`maui_lahaina_epa_water_rebuild`)
+  - Initial federally backed wildfire recovery package rebuilding Lahaina drinking-water mains/storage and expanding West Maui R-1 reclaimed water reliability within broader long-term rebuild estimates.
+  - Funding: $64.5M EPA funding package (up to 90% principal forgiveness), $15.6M USBR recycling grant & $14M Lahaina WWRF upgrade. [source](https://www.mauirecovers.org/)

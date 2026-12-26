@@ -143,3 +143,29 @@ status = "under_construction"
 funding = "FEMA FAAST / COR3 disaster recovery grants, CDBG-DR, EPA DWSRF & IIJA Emerging Contaminants ($11.4M EC-SDC)"
 source = "https://www.acueductospr.com/"
 note = "PRASA's ~$1.4B active federally supported recovery portfolio (within a broader ~$6B 10-year CIP, including $66.9M FEMA obligations for the Rio Blanco and Maricao WTPs) rehabilitating filtration plants, intakes, and distribution resilience island-wide."
+
+[[project]]
+id = "prasa_ultrasonic_smart_meters"
+city = "san_juan_metro"
+name = "PRASA — Island-Wide Ultrasonic Smart Water Meter Replacement (1.4M Meters)"
+fixes = ["source_protection"]
+cost_million_low = 711.0
+cost_million_high = 711.0
+target_year = 2029
+status = "under_construction"
+funding = "FEMA Public Assistance grant ($711M) & COR3"
+source = "https://www.acueductospr.com/"
+note = "Landmark $711M FEMA grant replacing ~1.4 million mechanical water meters with ultrasonic AMI smart meters island-wide to expose leaks and commercial loss inside PRASA's 60–65% NRW."
+
+[[project]]
+id = "prasa_la_plata_sergio_cuevas_rehab"
+city = "san_juan_metro"
+name = "PRASA — La Plata (Enrique Ortega, $133.1M) & Sergio Cuevas ($152M) WTP Rebuilds"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 285.1
+cost_million_high = 392.1
+target_year = 2029
+status = "under_construction"
+funding = "FEMA Section 428 FAASt / Public Assistance ($133.12M La Plata WTP), PRASA ACCIONA contract ($152M Sergio Cuevas) & CDBG-DR ($86M–$107M Carraizo dredging)"
+source = "https://www.acueductospr.com/"
+note = "Core San Juan metro surface-water plant modernizations and Carraizo Reservoir dredging reducing TTHM organic precursors and hurricane outage risk."

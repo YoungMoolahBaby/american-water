@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Puerto Rico capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Puerto Rico projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 3 real Puerto Rico projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,8 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | San Juan Metro (PRASA Metropolitano) | PRASA — Federally Funded Drinking Water & System Recovery Portfolio (FEMA FAAST) | $1,400M | $1,291/person | 2030 | under_construction | FEMA FAAST / COR3 disaster recovery grants, CDBG-DR, EPA DWSRF & IIJA Emerging Contaminants ($11.4M EC-SDC) |
+| San Juan Metro (PRASA Metropolitano) | PRASA — Island-Wide Ultrasonic Smart Water Meter Replacement (1.4M Meters) | $711M | $656/person | 2029 | under_construction | FEMA Public Assistance grant ($711M) & COR3 |
+| San Juan Metro (PRASA Metropolitano) | PRASA — La Plata (Enrique Ortega, $133.1M) & Sergio Cuevas ($152M) WTP Rebuilds | $285.1M–$392.1M | $263–362/person | 2029 | under_construction | FEMA Section 428 FAASt / Public Assistance ($133.12M La Plata WTP), PRASA ACCIONA contract ($152M Sergio Cuevas) & CDBG-DR ($86M–$107M Carraizo dredging) |
 
 ## City gap-to-fix plans
 
@@ -62,7 +64,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### San Juan Metro (PRASA Metropolitano) (1,084,637 people)
 
 - **Open health/legal gaps (5):** Lead, PFOA (PFAS), PFOS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
-- **Current/planned projects:** PRASA — Federally Funded Drinking Water & System Recovery Portfolio (FEMA FAAST) ($1,400M, 2030)
+- **Current/planned projects:** PRASA — Federally Funded Drinking Water & System Recovery Portfolio (FEMA FAAST) ($1,400M, 2030); PRASA — Island-Wide Ultrasonic Smart Water Meter Replacement (1.4M Meters) ($711M, 2029); PRASA — La Plata (Enrique Ortega, $133.1M) & Sergio Cuevas ($152M) WTP Rebuilds ($285.1M–$392.1M, 2029)
 - **Closed by those projects:** PFOA (PFAS), PFOS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
 - **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
@@ -113,3 +115,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **PRASA — Federally Funded Drinking Water & System Recovery Portfolio (FEMA FAAST)** (`prasa_fema_faast_recovery`)
   - PRASA's ~$1.4B active federally supported recovery portfolio (within a broader ~$6B 10-year CIP, including $66.9M FEMA obligations for the Rio Blanco and Maricao WTPs) rehabilitating filtration plants, intakes, and distribution resilience island-wide.
   - Funding: FEMA FAAST / COR3 disaster recovery grants, CDBG-DR, EPA DWSRF & IIJA Emerging Contaminants ($11.4M EC-SDC). [source](https://www.acueductospr.com/)
+
+**PRASA — Island-Wide Ultrasonic Smart Water Meter Replacement (1.4M Meters)** (`prasa_ultrasonic_smart_meters`)
+  - Landmark $711M FEMA grant replacing ~1.4 million mechanical water meters with ultrasonic AMI smart meters island-wide to expose leaks and commercial loss inside PRASA's 60–65% NRW.
+  - Funding: FEMA Public Assistance grant ($711M) & COR3. [source](https://www.acueductospr.com/)
+
+**PRASA — La Plata (Enrique Ortega, $133.1M) & Sergio Cuevas ($152M) WTP Rebuilds** (`prasa_la_plata_sergio_cuevas_rehab`)
+  - Core San Juan metro surface-water plant modernizations and Carraizo Reservoir dredging reducing TTHM organic precursors and hurricane outage risk.
+  - Funding: FEMA Section 428 FAASt / Public Assistance ($133.12M La Plata WTP), PRASA ACCIONA contract ($152M Sergio Cuevas) & CDBG-DR ($86M–$107M Carraizo dredging). [source](https://www.acueductospr.com/)

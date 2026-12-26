@@ -247,7 +247,13 @@ value = 87
 from = "israel"
 why = "Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge."
 [metric.state]
-note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
+value = 0.5
+low = 0.0
+high = 1.0
+year = 2025
+conf = "medium"
+source = "https://www.ioes.ucla.edu/project/as-the-colorado-river-shrinks-states-fail-to-tap-one-of-their-most-promising-and-accessible-water-sources/"
+note = "UCLA IoES & NRDC (April 2025 Colorado River Basin analysis of EPA/state records) reports Utah recycles under 1% of treated municipal wastewater statewide (midpoint 0.5% shown within the 0–1% bound; most Wasatch effluent returns to the Great Salt Lake or rivers)."
 [metric.benchmarks.israel]
 value = 87
 low = 82

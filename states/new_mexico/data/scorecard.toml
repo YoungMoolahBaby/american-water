@@ -201,7 +201,8 @@ value = 7.2
 from = "singapore"
 why = "Singapore's audited 7.2% drinking-water distribution loss (Netherlands reaches 6.5%)."
 [metric.state]
-note = "No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total."
+source = "https://www.ose.nm.gov/WUC/wuc_guides.php"
+note = "New Mexico Office of the State Engineer sets a <=10% unaccounted-for water conservation target for public suppliers, but does not publish a single statewide audited loss percentage; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 6
 low = 6
@@ -247,7 +248,13 @@ value = 87
 from = "israel"
 why = "Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge."
 [metric.state]
-note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
+value = 18.0
+low = 14.0
+high = 22.0
+year = 2025
+conf = "medium"
+source = "https://www.ioes.ucla.edu/project/as-the-colorado-river-shrinks-states-fail-to-tap-one-of-their-most-promising-and-accessible-water-sources/"
+note = "UCLA IoES & NRDC (April 2025 Colorado River Basin analysis of EPA/state records): New Mexico recycles ~18% of treated municipal wastewater statewide (trailing Nevada's 85% and Arizona's 52%)."
 [metric.benchmarks.israel]
 value = 87
 low = 82

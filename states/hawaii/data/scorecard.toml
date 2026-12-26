@@ -194,7 +194,8 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark (Singapore achieves 7.2% across its island network)."
 [metric.state]
-note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
+source = "https://dlnr.hawaii.gov/cwrm/planning/hiwateraudit/"
+note = "Hawaii Act 169 requires Level-1 validated AWWA water loss audits from ~100 public potable water systems to CWRM annually, but CWRM does not publish one official statewide weighted percentage; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 6
 low = 6
@@ -236,7 +237,13 @@ unit = "%"
 better = "higher"
 note = "Island aquifers with limited freshwater recharge make Singapore's NEWater (40% of demand) and Israel's 87% reuse direct operational peers."
 [metric.state]
-note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
+value = 14.1
+low = 13.0
+high = 15.5
+year = 2022
+conf = "high"
+source = "https://dbedt.hawaii.gov/economic/databook/"
+note = "State of Hawaii Data Book Table 5.30 (Hawaii DOH Wastewater Branch operator reports): 18.90 MGD reused out of 134 MGD treated wastewater statewide in 2022 (14.10%; steady at 14.18% in 2020–2021)."
 [metric.benchmarks.israel]
 value = 87
 low = 82

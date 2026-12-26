@@ -201,7 +201,8 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-note = "No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total."
+source = "https://www.nj.gov/drbc/programs/supply/water-audit-program.html"
+note = "No single statewide Pennsylvania water-loss percentage is published; across the Delaware River Basin (~294 DRBC utilities, including Southeast PA), CY2024 audits logged ~214 MGD lost of ~817 MGD supplied (~26% basin-wide NRW), left blank statewide rather than extrapolated."
 [metric.benchmarks.israel]
 value = 6
 low = 6

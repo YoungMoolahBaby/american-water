@@ -201,7 +201,8 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-note = "No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total."
+source = "https://www.twdb.texas.gov/conservation/municipal/waterloss/index.asp"
+note = "Texas Water Development Board mandates AWWA water loss audits (tracking >100 billion gallons/year lost statewide, including ~88B gal across the 6 largest metros), but evaluates systems in gallons/connection/day rather than publishing a single statewide percentage; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 6
 low = 6
@@ -243,7 +244,8 @@ unit = "%"
 better = "higher"
 note = "Honest caveat: states that return treated wastewater to rivers do not automatically need desert-scale farm reuse (Israel's 87%). Leave without a target unless local groundwater depletion or drought risk makes reuse a priority."
 [metric.state]
-note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
+source = "https://www.twdb.texas.gov/waterplanning/swp/index.asp"
+note = "Texas Water Development Board tracks reuse as a share of total water supply (~4% today, projected to reach ~15% of total supply / 14.4% of new supplies by 2070 under the State Water Plan) rather than % of treated wastewater; left blank rather than mixing denominators."
 [metric.benchmarks.israel]
 value = 87
 low = 82

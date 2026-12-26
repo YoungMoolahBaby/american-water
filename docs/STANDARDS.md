@@ -237,7 +237,7 @@ Fast-growing East Metro 3M PFAS settlement hub running seven interim PFAS plants
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
-| Lead | 2.1 ppb (range 0–18.1), 90th pct of 30 homes, Aug 2022 | 15 ppb | 0 ppb | **passes legal, fails health** |
+| Lead | 2 ppb (range 0–18.1), 90th pct (EPA SDWIS LCR 2023–2025 compliance period, Sept 2025) | 15 ppb | 0 ppb | **passes legal, fails health** |
 | PFOA (PFAS) | 1.9 ppt (range 0–3), highest average | 4 ppt | 0 ppt | **passes legal, fails health** |
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | 0.66 ppt (range 0–0.91), highest average | 10 ppt | 10 ppt | passes both |
@@ -253,7 +253,7 @@ Fast-growing East Metro 3M PFAS settlement hub running seven interim PFAS plants
 | Sodium | 11.4 ppm (range 3.92–11.4), highest result | unregulated | 20 ppm | passes both |
 
 ### City notes
-- **Lead**: 1 of 30 homes exceeded 15 ppb (peak 18.1 ppb). As of October 16, 2024, inventory listed 0 confirmed lead lines, 0 galvanized requiring replacement, 537 unknown, and 13,852 non-lead service lines.
+- **Lead**: EPA SDWIS 90th-percentile tap lead fell to 2.0 ppb (0.002 mg/L) in the 2023–2025 compliance cycle (down from 2.1 ppb in Aug 2022 when 1 of 30 homes hit 18.1 ppb). As of October 16, 2024, inventory listed 0 confirmed lead lines, 0 galvanized requiring replacement, 537 unknown, and 13,852 non-lead service lines.
 - **PFOA (PFAS)**: Passes EPA's 4 ppt 2029 limit (CCR notes table includes wells not currently supplying water directly while 7 interim PFAS plants operate), but fails EPA's 0 ppt health goal and exceeds MDH's 0.24 ppt Health-Based Value.
 - **PFOS (PFAS)**: Not reported as detected in Cottage Grove's 2025 CCR monitoring tables (2024 data).
 - **PFHxS (PFAS)**: Passes EPA's 10 ppt MCL/MCLG. Cottage Grove also detected 7 other unregulated PFAS compounds, including PFBA up to 370 ppt (avg 226 ppt).

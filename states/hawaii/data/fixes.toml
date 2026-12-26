@@ -143,3 +143,29 @@ status = "under_construction"
 funding = "Federal NAVFAC contract ($309.65M Project P-716 10-MGD WTP) & Honolulu BWS $1.2B federal cost-recovery claim"
 source = "https://www.boardofwatersupply.com/"
 note = "NAVFAC's $309.65M Red Hill 10-MGD drinking water treatment plant contract (completion 2029) within Honolulu BWS's $1.2B aquifer protection, replacement-well, and remediation claim after the 2021 Navy fuel/AFFF spills."
+
+[[project]]
+id = "honolulu_kalaeloa_desalination"
+city = "waipahu_ewa"
+name = "Honolulu BWS — Kalaeloa Seawater Desalination Facility (1.7–2.55 MGD)"
+fixes = ["centralized_ro", "source_protection"]
+cost_million_low = 187.0
+cost_million_high = 222.0
+target_year = 2028
+status = "under_construction"
+funding = "$109M EPA WIFIA loan, ~$19M U.S. Dept. of the Interior grant, ARPA funds & BWS capital bonds"
+source = "https://www.boardofwatersupply.com/"
+note = "Oahu's first seawater RO desalination plant ($204M DBOM contract; $187M–$222M total project cost) easing reliance on the Pearl Harbor basal lens after the Red Hill shaft closures."
+
+[[project]]
+id = "maui_lahaina_epa_water_rebuild"
+city = "wailuku_maui"
+name = "Maui DWS — Lahaina Drinking Water Rebuild & R-1 Recycled Water Recovery"
+fixes = ["source_protection", "gac_filtration"]
+cost_million_low = 64.5
+cost_million_high = 94.1
+target_year = 2028
+status = "under_construction"
+funding = "$64.5M EPA funding package (up to 90% principal forgiveness), $15.6M USBR recycling grant & $14M Lahaina WWRF upgrade"
+source = "https://www.mauirecovers.org/"
+note = "Initial federally backed wildfire recovery package rebuilding Lahaina drinking-water mains/storage and expanding West Maui R-1 reclaimed water reliability within broader long-term rebuild estimates."

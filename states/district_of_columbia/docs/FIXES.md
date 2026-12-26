@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real District of Columbia capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real District of Columbia projects anchored, 3 cities analyzed.**
+**10 fixes cataloged, 2 real District of Columbia projects anchored, 3 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Washington, D.C. (DC Water) | DC Water — Lead Free DC Program (42,000+ lead, galvanized & brass lines) | $1,500M–$1,800M | $2,372–2,847/person | 2037 | under_construction | DC Water revenue bonds, federal IIJA LSLR grants & DOEE DWSRF |
+| Washington, D.C. (DC Water) | DC Water — Bryant Street Water Pumping & Storage Facilities Modernization | $146M | $231/person | 2029 | under_construction | DC Water Capital Improvement Program revenue bonds & federal SRF financing |
 
 ## City gap-to-fix plans
 
@@ -43,7 +44,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Washington, D.C. (DC Water) (632,323 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Current/planned projects:** DC Water — Lead Free DC Program (42,000+ lead, galvanized & brass lines) ($1,500M–$1,800M, 2037)
+- **Current/planned projects:** DC Water — Lead Free DC Program (42,000+ lead, galvanized & brass lines) ($1,500M–$1,800M, 2037); DC Water — Bryant Street Water Pumping & Storage Facilities Modernization ($146M, 2029)
 - **Closed by those projects:** Lead
 - **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement (Lead Free DC); Corrosion control treatment (orthophosphate / pH)
@@ -101,3 +102,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **DC Water — Lead Free DC Program (42,000+ lead, galvanized & brass lines)** (`dc_lead_free_dc`)
   - Initial 2023 estimate of $1.5B rose to $1.8B after adding ~9,000 brass lines and updated urban excavation/restoration bid costs.
   - Funding: DC Water revenue bonds, federal IIJA LSLR grants & DOEE DWSRF. [source](https://www.dcwater.com/lead)
+
+**DC Water — Bryant Street Water Pumping & Storage Facilities Modernization** (`dc_bryant_street_pumping_storage`)
+  - Progressive design-build contract ($146M, awarded May 2026) modernizing DC Water's core Bryant Street pumping and storage hub alongside DC Water's $350M–$500M 10-year Washington Aqueduct capital share.
+  - Funding: DC Water Capital Improvement Program revenue bonds & federal SRF financing. [source](https://www.dcwater.com/)

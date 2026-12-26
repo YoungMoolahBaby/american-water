@@ -247,7 +247,13 @@ value = 87
 from = "israel"
 why = "Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge."
 [metric.state]
-note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
+value = 3.6
+low = 2.5
+high = 5.0
+year = 2025
+conf = "medium"
+source = "https://www.ioes.ucla.edu/project/as-the-colorado-river-shrinks-states-fail-to-tap-one-of-their-most-promising-and-accessible-water-sources/"
+note = "UCLA IoES & NRDC (April 2025 Colorado River Basin analysis of EPA/state records): Colorado directly recycles ~3.6% of treated municipal wastewater statewide (prior-appropriation return-flow rules send most treated effluent downstream for senior water rights)."
 [metric.benchmarks.israel]
 value = 87
 low = 82

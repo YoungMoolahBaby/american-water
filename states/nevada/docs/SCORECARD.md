@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 6 behind, 3 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 7 behind, 2 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -27,7 +27,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 | Measure | Nevada | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
 | Treated water lost between the plant and the customer | no number | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 7.2% | **not measured** |
-| Treated wastewater that is used again | no number | 87% (2021) | 40% (2017) | n/a | n/a | 87% | **not measured** |
+| Treated wastewater that is used again | 85% (2025) | 87% (2021) | 40% (2017) | n/a | n/a | 87% | **behind** by 2% |
 | Water used at home, per person per day | 463 L (2015) | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 141 L | **behind** by 322 L |
 
 ## Running the system
@@ -86,7 +86,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Treated wastewater that is used again** (`wastewater_reuse`)
   - In arid states facing river or groundwater overdraft, Israel's 87% wastewater reuse (for agriculture and aquifer recharge) and Singapore's NEWater program are direct operational benchmarks.
   - Target: Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge.
-  - Nevada: No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed.
+  - Nevada: 85 (range 80 to 90), confidence medium. UCLA Institute of the Environment and Sustainability & NRDC (April 2025 Colorado River Basin analysis of EPA/state records): Nevada recycles ~85% of treated municipal wastewater statewide—leading the U.S. (with SNWA return-flow credits near 99% of indoor use in Las Vegas). [source](https://www.ioes.ucla.edu/project/as-the-colorado-river-shrinks-states-fail-to-tap-one-of-their-most-promising-and-accessible-water-sources/)
   - Israel: 87 (range 82 to 90), confidence medium. Mostly reused for agriculture and recharge. [source](https://www.oecd.org/en/publications/ipac-policies-in-practice_22632907-en/israel-s-sustainable-water-management-plans_d81db5f5-en.html)
   - Singapore: 40 (range 23 to 40), confidence medium. A different measure: NEWater capacity as a share of total demand (up to 40%). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Brochure/PDF/corporatebrochure2017.pdf)
 

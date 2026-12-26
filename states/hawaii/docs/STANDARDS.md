@@ -74,19 +74,19 @@ Largest public water system on Hawaiʻi Island (39.5k residents). Clean across p
 
 PWSID `HI0000331` · ~631,389 people · Groundwater (Oʻahu volcanic basalt aquifers, shafts & artesian wells). [Water quality report](https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip)
 
-Hawaii's largest utility (631k Oʻahu residents). EPA SDWIS records 0.0 ppb 90th-percentile tap lead (2018) and 0 health violations since 2020, and EPA UCMR 5 through Dec 2025 passed all 2024 EPA PFAS limits — detecting 3.0 ppt PFHxS (below EPA's 10 ppt MCL, though above Denmark's 2 ppt sum-of-4-PFAS cap). BWS shut down its Halawa Shaft (~20% of urban Honolulu supply) after the Nov 2021 Red Hill Navy fuel spill.
+Hawaii's largest utility (631k Oʻahu residents). Honolulu BWS Water Quality Reports & EPA SDWIS record 0.0 ppb (ND) 90th-percentile tap lead and 0 health violations since 2020, and EPA UCMR 5 through Dec 2025 passed all 2024 EPA PFAS limits — detecting 3.0 ppt PFHxS (below EPA's 10 ppt MCL, though above Denmark's 2 ppt sum-of-4-PFAS cap). BWS shut down its Halawa Shaft (~20% of urban Honolulu supply) after the Nov 2021 Red Hill Navy fuel spill.
 
 **Summary:** 0 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
-| Lead | 0 ppb, 90th percentile (EPA SDWIS LCR, period ending 2018-12-31) | 15 ppb | 0 ppb | passes both |
+| Lead | 0 ppb, 90th percentile (Honolulu BWS 2024 Water Quality Report & EPA SDWIS LCR) | 15 ppb | 0 ppb | passes both |
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | 3 ppt, EPA UCMR 5 peak entry-point sample (through Dec 2025) | 10 ppt | 10 ppt | passes both |
 
 ### City notes
-- **Lead**: 0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS; Hawaii projects 0 lead service lines statewide.
+- **Lead**: Non-detect (0.0 ppb) 90th-percentile tap lead with 0 sites above EPA's 15 ppb Action Level; Hawaii reported 419 lead/GRR service lines statewide in EPA's Sept 2025 inventory.
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Dec 2025.
 - **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits through Dec 2025.
 - **PFHxS (PFAS)**: 3.0 ppt PFHxS detected in EPA UCMR 5 — passes EPA's 10 ppt MCL and MCLG, though above Denmark's 2 ppt sum-of-4-PFAS legal cap.

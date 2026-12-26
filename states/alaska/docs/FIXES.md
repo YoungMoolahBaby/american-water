@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Alaska capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Alaska projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Alaska projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Fairbanks (Golden Heart) | Moose Creek / Eielson AFB — North Pole PFAS Municipal Water Pipeline (Fairbanks Borough) | $41.4M | $529/person | 2022 | operating | U.S. Air Force Civil Engineer Center (AFCEC) / USACE federal remediation funding |
+| Anchorage (AWWU) | AWWU — Drinking Water Programmatic Financing (475 Loop, Eklutna Disinfection & Girdwood Well) | $29.4M–$46.3M | $133–209/person | 2027 | planned | Alaska Drinking Water Fund (ADEC SRF) Programmatic Financing loans ($29.35M Bowl Pro Fi + $16.99M Girdwood well) |
 
 ## City gap-to-fix plans
 
@@ -36,8 +37,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Anchorage (AWWU) (221,351 people)
 
 - **Open health/legal gaps (3):** Lead, PFOA (PFAS), PFHxS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** AWWU — Drinking Water Programmatic Financing (475 Loop, Eklutna Disinfection & Girdwood Well) ($29.4M–$46.3M, 2027)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** PFOA (PFAS), PFHxS (PFAS)
+- **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### College / West Fairbanks (27,000 people)
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Moose Creek / Eielson AFB — North Pole PFAS Municipal Water Pipeline (Fairbanks Borough)** (`moose_creek_pfas_pipeline`)
   - 18-mile municipal water transmission and distribution pipeline connecting Moose Creek properties in the Fairbanks North Star Borough to City of North Pole water after AFFF PFAS plumes contaminated private wells near Eielson AFB.
   - Funding: U.S. Air Force Civil Engineer Center (AFCEC) / USACE federal remediation funding. [source](https://dec.alaska.gov/spar/csp/pfas/)
+
+**AWWU — Drinking Water Programmatic Financing (475 Loop, Eklutna Disinfection & Girdwood Well)** (`anchorage_awwu_profi_distribution`)
+  - ADEC Alaska Drinking Water Fund priority-list loans funding Anchorage Bowl 475 hydraulic-grade transmission loop conversions, Eklutna Water Treatment Facility disinfection upgrades, and Girdwood New Townsite Well replacement.
+  - Funding: Alaska Drinking Water Fund (ADEC SRF) Programmatic Financing loans ($29.35M Bowl Pro Fi + $16.99M Girdwood well). [source](https://dec.alaska.gov/water/technical-assistance-and-financing/state-revolving-fund/)

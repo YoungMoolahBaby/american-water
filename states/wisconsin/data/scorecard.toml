@@ -201,7 +201,8 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-note = "No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total."
+source = "https://psc.wi.gov/Pages/ForUtilities/Water/WaterLossControl.aspx"
+note = "Wisconsin PSC requires annual Schedule W-15 water loss audits from every regulated water utility (setting 15% total water-loss / 30% NRW caps for Class AB/C systems), but publishes utility-by-utility filings rather than one official statewide average percentage; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 6
 low = 6

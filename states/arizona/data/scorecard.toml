@@ -247,8 +247,13 @@ value = 87
 from = "israel"
 why = "Arid-climate benchmark: Israel reuses ~87% of treated wastewater for irrigation and recharge."
 [metric.state]
-note = "No single official statewide percentage of all treated wastewater reused is published yet; Greater Phoenix reuses >89% of municipal effluent, and reclaimed water supplies ~5% of Arizona's total water portfolio (~12% in Greater Phoenix)."
-source = "https://www.azwater.gov/"
+value = 52.0
+low = 48.0
+high = 60.0
+year = 2025
+conf = "medium"
+source = "https://www.ioes.ucla.edu/project/as-the-colorado-river-shrinks-states-fail-to-tap-one-of-their-most-promising-and-accessible-water-sources/"
+note = "UCLA IoES & NRDC (April 2025 Colorado River Basin analysis of EPA/state records): Arizona recycles ~52% of treated municipal wastewater statewide (with Greater Phoenix reusing >89% of municipal effluent and 93% of Arizona's 100 largest WWTPs distributing reclaimed water)."
 [metric.benchmarks.israel]
 value = 87
 low = 82

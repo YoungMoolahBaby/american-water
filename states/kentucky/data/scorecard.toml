@@ -201,7 +201,13 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-note = "No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total."
+value = 24.0
+low = 15.0
+high = 35.0
+year = 2024
+conf = "low"
+source = "https://infrastructurereportcard.org/state-item/kentucky/"
+note = "ASCE Kentucky Infrastructure Report Card and engineering reviews of KY PSC regulated utilities estimate ~24% average water loss (marked low confidence because PSC does not publish one statewide weighted total; 807 KAR 5:066 caps ratemaking loss at 15%, while distressed Appalachian districts lose 30–50%+)."
 [metric.benchmarks.israel]
 value = 6
 low = 6

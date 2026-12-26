@@ -194,7 +194,13 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-note = "No uniform federal dataset tracks this statewide figure across U.S. jurisdictions; left blank rather than guessed."
+value = 32.8
+low = 27.6
+high = 35.0
+year = 2025
+conf = "high"
+source = "https://www.dcwater.com/fy-2025-acfr"
+note = "A different measure: DC Water FY 2025 ACFR Exhibit 18 shows 36,758 MG treated water pumped vs. 24,691 MG billed (67.17% billed, 32.83% unbilled/non-revenue water including unbilled authorized use plus real and apparent losses; up from 27.6% in FY 2016)."
 [metric.benchmarks.israel]
 value = 6
 low = 6

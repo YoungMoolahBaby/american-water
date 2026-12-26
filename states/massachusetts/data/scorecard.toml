@@ -201,7 +201,8 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-note = "No uniform federal dataset tracks utility water loss nationwide; state-audited AWWA M36 figures have not yet been published or compiled into a single statewide total."
+source = "https://www.mass.gov/guides/water-management-act-permitting-and-conservation"
+note = "MassDEP enforces a <=10% Unaccounted-for Water (UAW) conservation standard under the Water Management Act (flagging 3-year averages >15%), but does not publish one single statewide weighted percentage; left blank rather than guessed."
 [metric.benchmarks.israel]
 value = 6
 low = 6
