@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Tennessee capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Tennessee projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Tennessee projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Nashville | Nashville Metro Water Services — Omohundro WTP Power Resilience & Cumberland Mains | $39.5M–$77.9M | $50–99/person | 2027 | under_construction | Nashville Metro Water Services revenue bonds & Tennessee DWSRF |
+| Knoxville | Knoxville Utilities Board (KUB) — Mark B. Whitaker WTP Redundancy & Expansion | $70M | $275/person | 2026 | under_construction | KUB municipal water revenue bonds & Tennessee DWSRF |
 
 ## City gap-to-fix plans
 
@@ -50,7 +51,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Knoxville (254,671 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Knoxville Utilities Board (KUB) — Mark B. Whitaker WTP Redundancy & Expansion ($70M, 2026)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Nashville Metro Water Services — Omohundro WTP Power Resilience & Cumberland Mains** (`nashville_omohundro_resilience`)
   - $39.5M–$45.0M substation and backup power campus at the historic Omohundro WTP plus $32.9M Cumberland transmission redundancy protecting Metro Nashville's Cumberland River supply.
   - Funding: Nashville Metro Water Services revenue bonds & Tennessee DWSRF. [source](https://www.nashville.gov/departments/water)
+
+**Knoxville Utilities Board (KUB) — Mark B. Whitaker WTP Redundancy & Expansion** (`kub_whitaker_wtp_expansion`)
+  - ~$70M treatment redundancy and capacity upgrade at Knoxville's sole drinking water treatment plant safeguarding against single-plant outage risk.
+  - Funding: KUB municipal water revenue bonds & Tennessee DWSRF. [source](https://www.kub.org/)

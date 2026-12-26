@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Texas capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Texas projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 3 real Texas projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,8 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | San Antonio (SAWS) | SAWS — Vista Ridge 142-Mile Regional Water Supply Pipeline | $900M | $340/person | 2020 | operating | Public-private partnership (~$900M construction capex; ~$3B 30-year water purchase contract) backed by SAWS rates |
+| Houston | Houston & 4 Regional Water Authorities — Northeast Water Purification Plant (NEWPP) +320 MGD | $1,700M–$1,800M | $572–606/person | 2025 | operating | Houston Water & North/West/Central Harris County + North Fort Bend Regional Water Authorities (TWDB SWIFT loans & bonds) |
+| Dallas | Dallas Water Utilities & Tarrant Regional Water District — 150-Mile Integrated Pipeline (IPL) | $2,300M | $1,696/person | 2027 | under_construction | Joint DWU & TRWD revenue bonds and Texas Water Development Board SWIFT financing |
 
 ## City gap-to-fix plans
 
@@ -43,7 +45,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Dallas (1,356,479 people)
 
 - **Open health/legal gaps (3):** Lead, PFOA (PFAS), PFOS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Dallas Water Utilities & Tarrant Regional Water District — 150-Mile Integrated Pipeline (IPL) ($2,300M, 2027)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead, PFOA (PFAS), PFOS (PFAS)
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -57,7 +61,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Houston (2,970,543 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Houston & 4 Regional Water Authorities — Northeast Water Purification Plant (NEWPP) +320 MGD ($1,700M–$1,800M, 2025)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +121,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **SAWS — Vista Ridge 142-Mile Regional Water Supply Pipeline** (`saws_vista_ridge_pipeline`)
   - Operating 142-mile pipeline delivering up to 50,000 acre-feet/year from the Carrizo-Wilcox Aquifer to diversify San Antonio away from single-aquifer Edwards Aquifer drought curtailments.
   - Funding: Public-private partnership (~$900M construction capex; ~$3B 30-year water purchase contract) backed by SAWS rates. [source](https://www.saws.org/)
+
+**Houston & 4 Regional Water Authorities — Northeast Water Purification Plant (NEWPP) +320 MGD** (`houston_newpp_320mgd_expansion`)
+  - $1.7B–$1.8B progressive design-build expansion adding 320 MGD of Lake Houston surface-water capacity across five regional authorities to curb Gulf Coast groundwater subsidence.
+  - Funding: Houston Water & North/West/Central Harris County + North Fort Bend Regional Water Authorities (TWDB SWIFT loans & bonds). [source](https://www.greaterhoustonwater.com/)
+
+**Dallas Water Utilities & Tarrant Regional Water District — 150-Mile Integrated Pipeline (IPL)** (`dfw_integrated_pipeline_trwd_dwu`)
+  - $2.3B 150-mile, 350-MGD shared East Texas reservoir pipeline co-built by Dallas and Fort Worth/Tarrant County—saving an estimated $500M vs. building two separate parallel pipelines.
+  - Funding: Joint DWU & TRWD revenue bonds and Texas Water Development Board SWIFT financing. [source](https://www.trwd.com/)

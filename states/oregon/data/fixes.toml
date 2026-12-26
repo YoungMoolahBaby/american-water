@@ -149,3 +149,16 @@ status = "under_construction"
 funding = "EPA WIFIA federal loan, Oregon Safe Drinking Water Revolving Loan Fund & Portland water revenue bonds"
 source = "https://www.portland.gov/water"
 note = "135-MGD filtration plant mandated under EPA's LT2ESWTR Cryptosporidium rule serving nearly 1 million Portland metro residents, protecting against wildfire ash, turbidity, and pathogen spikes."
+
+[[project]]
+id = "salem_geren_island_ozone"
+city = "salem"
+name = "City of Salem — Frank Mauldin Ozone Treatment Facility at Geren Island"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 48.0
+cost_million_high = 80.0
+target_year = 2022
+status = "operating"
+funding = "State of Oregon ($20M grant), Oregon SDWRLF & Salem utility revenue bonds"
+source = "https://www.cityofsalem.net/"
+note = "$48M permanent ozone facility (within >$80M total Geren Island filtration/source upgrades) built after the 2018 Detroit Lake cyanotoxin advisory to destroy microcystin and algal toxins."

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Iowa capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Iowa projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Iowa projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Des Moines | Des Moines / Central Iowa Water Works — Nitrate Removal Facility Expansion | $25M | $102/person | 2028 | design | State of Iowa infrastructure grant ($25M) & Central Iowa Water Works regional utility capital |
+| Des Moines | Central Iowa Water Works / DMWW — Saylorville WTP 10->20 MGD UF/RO Expansion | $159M | $646/person | 2029 | design | Central Iowa Water Works 12-member regional capital pool & Iowa SRF financing |
 
 ## City gap-to-fix plans
 
@@ -50,7 +51,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Des Moines (246,055 people)
 
 - **Open health/legal gaps (0):** none
-- **Current/planned projects:** Des Moines / Central Iowa Water Works — Nitrate Removal Facility Expansion ($25M, 2028)
+- **Current/planned projects:** Des Moines / Central Iowa Water Works — Nitrate Removal Facility Expansion ($25M, 2028); Central Iowa Water Works / DMWW — Saylorville WTP 10->20 MGD UF/RO Expansion ($159M, 2029)
 - **Closed by those projects:** none
 - **Still open after those projects:** none
 
@@ -113,3 +114,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Des Moines / Central Iowa Water Works — Nitrate Removal Facility Expansion** (`des_moines_nitrate_expansion`)
   - $25M capital upgrade doubling capacity of Des Moines's ion-exchange Nitrate Removal Facility (which costs $10k–$16k/day to run during Raccoon and Des Moines River agricultural nitrate spikes).
   - Funding: State of Iowa infrastructure grant ($25M) & Central Iowa Water Works regional utility capital. [source](https://www.ciww.gov/)
+
+**Central Iowa Water Works / DMWW — Saylorville WTP 10->20 MGD UF/RO Expansion** (`ciww_saylorville_uf_ro_expansion`)
+  - $159M ultrafiltration and reverse-osmosis expansion doubling Saylorville WTP from 10 to 20 MGD to provide drought- and nitrate-resilient drinking water across the 12-member Central Iowa regional authority.
+  - Funding: Central Iowa Water Works 12-member regional capital pool & Iowa SRF financing. [source](https://www.ciww.gov/)

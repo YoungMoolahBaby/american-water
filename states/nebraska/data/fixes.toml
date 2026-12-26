@@ -149,3 +149,29 @@ status = "design"
 funding = "City of Lincoln water revenue bonds, $36M federal ARPA grant (98th St transmission phase) & NE DWSRF"
 source = "https://www.lincoln.ne.gov/"
 note = "Generational drought-resiliency program building a secondary Missouri River supply to supplement Lincoln's single-point Platte River wellfield near Ashland."
+
+[[project]]
+id = "omaha_mud_lslr_program"
+city = "omaha"
+name = "Omaha Metropolitan Utilities District (M.U.D.) — Detect. Correct. Protect. LSLR Program"
+fixes = ["lead_line_replacement"]
+cost_million_low = 160.0
+cost_million_high = 160.0
+target_year = 2035
+status = "under_construction"
+funding = "Nebraska Drinking Water SRF / BIL LSLR allotments ($60M state priority request block) & M.U.D. capital"
+source = "https://www.mudomaha.com/"
+note = "$160M full lead and galvanized service line replacement program addressing Omaha's 12.3 ppb 90th-percentile tap lead before 2035."
+
+[[project]]
+id = "hastings_nitrate_asr_project"
+city = "hastings_ne"
+name = "Hastings Utilities — Aquifer Storage & Restoration (ASR) Nitrate/Uranium Project"
+fixes = ["anion_ion_exchange", "source_protection"]
+cost_million_low = 46.0
+cost_million_high = 46.0
+target_year = 2025
+status = "operating"
+funding = "Nebraska DWSRF, NDEE grants & Hastings Utilities revenue bonds"
+source = "https://www.hastingsutilities.com/"
+note = "$46M Aquifer Storage and Restoration plant tackling agricultural nitrate and mobilized uranium—saving ~$30M vs. a $76M+ conventional treatment plant."

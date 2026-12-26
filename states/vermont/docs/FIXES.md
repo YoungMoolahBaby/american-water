@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Vermont capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Vermont projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Vermont projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Bennington | Bennington — Saint-Gobain PFOA Municipal Water Main Extensions (West & East) | $40M–$45M | $3,019–3,396/person | 2022 | operating | Polluter-pays consent orders with Saint-Gobain Performance Plastics + $4.7M State of Vermont contribution |
+| Burlington | City of Burlington — Drinking Water Plant & Distribution Modernization Bond | $20M | $476/person | 2029 | planned | Burlington municipal drinking-water bond ($20M within $225M water/wastewater bond package) & VT DWSRF |
 
 ## City gap-to-fix plans
 
@@ -50,7 +51,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Burlington (42,000 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** City of Burlington — Drinking Water Plant & Distribution Modernization Bond ($20M, 2029)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -109,3 +112,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Bennington — Saint-Gobain PFOA Municipal Water Main Extensions (West & East)** (`bennington_saint_gobain_pfoa_lines`)
   - Two-phase municipal water main expansion ($20M 2017 west-side + $20M–$25M 2019 east-side) connecting ~470 homes and businesses with PFOA-contaminated private wells to municipal water.
   - Funding: Polluter-pays consent orders with Saint-Gobain Performance Plastics + $4.7M State of Vermont contribution. [source](https://dec.vermont.gov/)
+
+**City of Burlington — Drinking Water Plant & Distribution Modernization Bond** (`burlington_drinking_water_bond`)
+  - $20M dedicated drinking-water bond modernizing Lake Champlain treatment and aging distribution mains alongside $152M+ wastewater plant/CSO upgrades.
+  - Funding: Burlington municipal drinking-water bond ($20M within $225M water/wastewater bond package) & VT DWSRF. [source](https://www.burlingtonvt.gov/DPW/Water)

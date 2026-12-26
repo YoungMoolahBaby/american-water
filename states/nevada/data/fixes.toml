@@ -149,3 +149,16 @@ status = "design"
 funding = "Southern Nevada Water Authority municipal revenue bonds & federal drought-resilience appropriations"
 source = "https://www.snwa.com/"
 note = "30–40 mile 375-MGD large-diameter backup transmission pipeline backing up the single South Valley Lateral serving ~40% of Las Vegas/Henderson (following SNWA's $532.3M Lake Mead Intake 3 tunnel)."
+
+[[project]]
+id = "reno_tmwa_onewater_apwf"
+city = "reno_tmwa"
+name = "OneWater Nevada / TMWA — American Flat Advanced Purified Water Facility (APWF)"
+fixes = ["centralized_ro", "gac_filtration", "source_protection"]
+cost_million_low = 200.0
+cost_million_high = 250.0
+target_year = 2028
+status = "under_construction"
+funding = "$128M EPA BIL SRF package ($55M DWSRF + $70M CWSRF + $3M CDS), $30M USBR WaterSMART & TMWA/Reno capital"
+source = "https://tmwa.com/"
+note = "Nevada's flagship potable aquifer-recharge facility using ozone, biologically active carbon, and UV to deliver Category A+ purified water across the Truckee Meadows region."

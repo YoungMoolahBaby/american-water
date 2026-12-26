@@ -149,3 +149,29 @@ status = "operating"
 funding = "Public-private partnership (~$900M construction capex; ~$3B 30-year water purchase contract) backed by SAWS rates"
 source = "https://www.saws.org/"
 note = "Operating 142-mile pipeline delivering up to 50,000 acre-feet/year from the Carrizo-Wilcox Aquifer to diversify San Antonio away from single-aquifer Edwards Aquifer drought curtailments."
+
+[[project]]
+id = "houston_newpp_320mgd_expansion"
+city = "houston"
+name = "Houston & 4 Regional Water Authorities — Northeast Water Purification Plant (NEWPP) +320 MGD"
+fixes = ["source_protection", "gac_filtration"]
+cost_million_low = 1700.0
+cost_million_high = 1800.0
+target_year = 2025
+status = "operating"
+funding = "Houston Water & North/West/Central Harris County + North Fort Bend Regional Water Authorities (TWDB SWIFT loans & bonds)"
+source = "https://www.greaterhoustonwater.com/"
+note = "$1.7B–$1.8B progressive design-build expansion adding 320 MGD of Lake Houston surface-water capacity across five regional authorities to curb Gulf Coast groundwater subsidence."
+
+[[project]]
+id = "dfw_integrated_pipeline_trwd_dwu"
+city = "dallas"
+name = "Dallas Water Utilities & Tarrant Regional Water District — 150-Mile Integrated Pipeline (IPL)"
+fixes = ["source_protection"]
+cost_million_low = 2300.0
+cost_million_high = 2300.0
+target_year = 2027
+status = "under_construction"
+funding = "Joint DWU & TRWD revenue bonds and Texas Water Development Board SWIFT financing"
+source = "https://www.trwd.com/"
+note = "$2.3B 150-mile, 350-MGD shared East Texas reservoir pipeline co-built by Dallas and Fort Worth/Tarrant County—saving an estimated $500M vs. building two separate parallel pipelines."

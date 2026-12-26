@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Idaho capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Idaho projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Idaho projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Boise (Veolia Water Idaho) | Boise — Water Treatment & Renewal Modernization Program (EPA WIFIA) | $272M | $1,027/person | 2030 | under_construction | EPA WIFIA federal loan ($272M) & City of Boise utility bonds |
+| Nampa | City of Nampa — Water Renewal Facility Tertiary & Recycled Water Upgrade | $182M | $1,816/person | 2026 | under_construction | Idaho DEQ State Revolving Fund loan ($165M) & Nampa utility capital |
 
 ## City gap-to-fix plans
 
@@ -64,7 +65,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Nampa (100,200 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** City of Nampa — Water Renewal Facility Tertiary & Recycled Water Upgrade ($182M, 2026)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -113,3 +116,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Boise — Water Treatment & Renewal Modernization Program (EPA WIFIA)** (`boise_wifia_treatment_modernization`)
   - $272M EPA WIFIA financing modernizing Boise-area water renewal and treatment infrastructure alongside Idaho DEQ emerging-contaminant monitoring.
   - Funding: EPA WIFIA federal loan ($272M) & City of Boise utility bonds. [source](https://www.epa.gov/wifia)
+
+**City of Nampa — Water Renewal Facility Tertiary & Recycled Water Upgrade** (`nampa_water_renewal_tertiary`)
+  - $182M tertiary treatment and recycled-water upgrade supporting Treasure Valley irrigation offsets and aquifer protection alongside Idaho's $27.5M BIL EC-SDC PFAS grant pool.
+  - Funding: Idaho DEQ State Revolving Fund loan ($165M) & Nampa utility capital. [source](https://www.cityofnampa.us/)

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Utah capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Utah projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Utah projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Salt Lake City | Salt Lake City — City Creek 16-MGD Water Treatment Plant Seismic Rebuild | $140M | $365/person | 2027 | under_construction | Salt Lake City Public Utilities revenue bonds + $36.7M FEMA BRIC resilience grant |
+| St. George | Washington County Water Conservancy District (WCWCD) — Regional Reuse Purification System | $1,000M–$1,300M | $9,502–12,353/person | 2040 | under_construction | USBR WaterSMART / BIL grants ($20.5M 2024 award), Utah DWRe loans & WCWCD impact fees/bonds |
 
 ## City gap-to-fix plans
 
@@ -59,7 +60,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### St. George (105,240 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Washington County Water Conservancy District (WCWCD) — Regional Reuse Purification System ($1,000M–$1,300M, 2040)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Salt Lake City — City Creek 16-MGD Water Treatment Plant Seismic Rebuild** (`slc_city_creek_wtp_rebuild`)
   - $140M seismic and treatment overhaul replacing the 1953 City Creek WTP (parallel to the regional Little Cottonwood WTP $290M–$850M multi-phase rebuild serving 500k Salt Lake Valley residents).
   - Funding: Salt Lake City Public Utilities revenue bonds + $36.7M FEMA BRIC resilience grant. [source](https://www.slc.gov/utilities/)
+
+**Washington County Water Conservancy District (WCWCD) — Regional Reuse Purification System** (`wcwcd_st_george_regional_reuse`)
+  - $1.0B–$1.3B multi-decade advanced water purification, 60+ miles of regional reuse pipelines, and Chief Toquer/Graveyard reservoirs delivering 20,000–24,000+ AF/yr of drought-proof supply.
+  - Funding: USBR WaterSMART / BIL grants ($20.5M 2024 award), Utah DWRe loans & WCWCD impact fees/bonds. [source](https://www.wcwcd.gov/)

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Mississippi capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Mississippi projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Mississippi projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Jackson (JXN Water) | JXN Water — Jackson Emergency Drinking Water Recovery & System Rebuild | $600M–$900M | $3,163–4,745/person | 2030 | under_construction | Congressional disaster appropriation ($600M via EPA) + ~$300M MSDH Drinking Water SRF approvals |
+| Hattiesburg | City of Hattiesburg — ARPA & Mississippi MCWI Water/Sewer Infrastructure Program | $25.6M–$31M | $589–713/person | 2027 | under_construction | $12.8M federal ARPA direct allocation + 1:1 Mississippi MCWI matching grants & MDEQ SRF |
 
 ## City gap-to-fix plans
 
@@ -43,7 +44,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Hattiesburg (43,449 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** City of Hattiesburg — ARPA & Mississippi MCWI Water/Sewer Infrastructure Program ($25.6M–$31M, 2027)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -113,3 +116,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **JXN Water — Jackson Emergency Drinking Water Recovery & System Rebuild** (`jxn_water_federal_rebuild`)
   - Court-supervised federal rescue rebuilding the O.B. Curtis and J.H. Fewell treatment plants, pressure/valve network, and distribution mains (toward a $1B–$2B full system rebuild estimate).
   - Funding: Congressional disaster appropriation ($600M via EPA) + ~$300M MSDH Drinking Water SRF approvals. [source](https://jxnwater.com/)
+
+**City of Hattiesburg — ARPA & Mississippi MCWI Water/Sewer Infrastructure Program** (`hattiesburg_mcwi_water_rehab`)
+  - Multi-phase $25.6M+ utility modernization leveraging Mississippi's 1:1 MCWI matching grant pool alongside Gulfport's $14M–$19.5M ARPA water/sewer upgrades.
+  - Funding: $12.8M federal ARPA direct allocation + 1:1 Mississippi MCWI matching grants & MDEQ SRF. [source](https://www.hattiesburgms.com/)

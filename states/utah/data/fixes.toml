@@ -149,3 +149,16 @@ status = "under_construction"
 funding = "Salt Lake City Public Utilities revenue bonds + $36.7M FEMA BRIC resilience grant"
 source = "https://www.slc.gov/utilities/"
 note = "$140M seismic and treatment overhaul replacing the 1953 City Creek WTP (parallel to the regional Little Cottonwood WTP $290M–$850M multi-phase rebuild serving 500k Salt Lake Valley residents)."
+
+[[project]]
+id = "wcwcd_st_george_regional_reuse"
+city = "st_george"
+name = "Washington County Water Conservancy District (WCWCD) — Regional Reuse Purification System"
+fixes = ["centralized_ro", "source_protection"]
+cost_million_low = 1000.0
+cost_million_high = 1300.0
+target_year = 2040
+status = "under_construction"
+funding = "USBR WaterSMART / BIL grants ($20.5M 2024 award), Utah DWRe loans & WCWCD impact fees/bonds"
+source = "https://www.wcwcd.gov/"
+note = "$1.0B–$1.3B multi-decade advanced water purification, 60+ miles of regional reuse pipelines, and Chief Toquer/Graveyard reservoirs delivering 20,000–24,000+ AF/yr of drought-proof supply."

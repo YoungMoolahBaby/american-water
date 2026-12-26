@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Wisconsin capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Wisconsin projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 3 real Wisconsin projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,8 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Milwaukee | Milwaukee Water Works — Citywide Lead Service Line Replacement Program | $630M–$650M | $1,006–1,038/person | 2037 | under_construction | WI DNR Safe Drinking Water Loan Program (IIJA LSL principal forgiveness), ARPA & municipal water bonds |
+| Eau Claire | City of Eau Claire — 20,000-Sq-Ft PFAS Removal & Filtration Facility | $20M | $283/person | 2027 | under_construction | 3M/DuPont PFAS settlements, federal congressional earmarks & WI Safe Drinking Water Loan Program |
+| Madison | Madison Water Utility — Well 15 PFAS & VOC Filtration Treatment | $5.9M | $22/person | 2026 | under_construction | Madison Water Utility capital rates, WI Safe Drinking Water Loan Program & PFAS settlements |
 
 ## City gap-to-fix plans
 
@@ -36,8 +38,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Eau Claire (70,587 people)
 
 - **Open health/legal gaps (2):** Lead, PFHxS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** City of Eau Claire — 20,000-Sq-Ft PFAS Removal & Filtration Facility ($20M, 2027)
+- **Closed by those projects:** PFHxS (PFAS)
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Green Bay (107,369 people)
@@ -57,7 +61,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Madison (272,000 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Madison Water Utility — Well 15 PFAS & VOC Filtration Treatment ($5.9M, 2026)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +121,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Milwaukee Water Works — Citywide Lead Service Line Replacement Program** (`milwaukee_lslr_program`)
   - Accelerated full-replacement program targeting ~65,000 remaining lead service lines across Milwaukee on a 2037 completion schedule.
   - Funding: WI DNR Safe Drinking Water Loan Program (IIJA LSL principal forgiveness), ARPA & municipal water bonds. [source](https://city.milwaukee.gov/water)
+
+**City of Eau Claire — 20,000-Sq-Ft PFAS Removal & Filtration Facility** (`eau_claire_pfas_filtration_facility`)
+  - $20M dedicated municipal PFAS filtration plant treating Chippewa Valley groundwater wells to meet EPA's 4.0 ppt PFAS MCLs.
+  - Funding: 3M/DuPont PFAS settlements, federal congressional earmarks & WI Safe Drinking Water Loan Program. [source](https://www.eauclairewi.gov/)
+
+**Madison Water Utility — Well 15 PFAS & VOC Filtration Treatment** (`madison_well_15_pfas_treatment`)
+  - $5.9M dedicated GAC treatment retrofit returning East Side Well 15 to service after airport/industrial PFAS and VOC detections.
+  - Funding: Madison Water Utility capital rates, WI Safe Drinking Water Loan Program & PFAS settlements. [source](https://www.cityofmadison.com/water)

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Colorado capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Colorado projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 3 real Colorado projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,8 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Denver | Denver Water — Citywide Lead Reduction Program | $685M–$700M | $532–544/person | 2035 | under_construction | Denver Water rates/bonds + $76M federal Bipartisan Infrastructure Law (CO DWSRF) acceleration |
+| Denver | Denver Water — Northwater 75-MGD Treatment Plant & North System Renewal | $600M | $466/person | 2024 | operating | Denver Water municipal revenue bonds & capital rates |
+| Colorado Springs | Colorado Springs Utilities — Southern Delivery System (SDS) Phase 1 | $825M | $1,778/person | 2016 | operating | Colorado Springs Utilities revenue bonds & regional partner shares (Fountain, Security, Pueblo West) |
 
 ## City gap-to-fix plans
 
@@ -43,14 +45,16 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Colorado Springs (464,111 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Colorado Springs Utilities — Southern Delivery System (SDS) Phase 1 ($825M, 2016)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Denver (1,287,000 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Current/planned projects:** Denver Water — Citywide Lead Reduction Program ($685M–$700M, 2035)
+- **Current/planned projects:** Denver Water — Citywide Lead Reduction Program ($685M–$700M, 2035); Denver Water — Northwater 75-MGD Treatment Plant & North System Renewal ($600M, 2024)
 - **Closed by those projects:** Lead
 - **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
@@ -115,3 +119,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Denver Water — Citywide Lead Reduction Program** (`denver_lead_reduction`)
   - EPA variance-backed program pairing pH corrosion control, free NSF-53 pitcher filters, and full replacement of customer-owned lead lines at no direct charge to homeowners.
   - Funding: Denver Water rates/bonds + $76M federal Bipartisan Infrastructure Law (CO DWSRF) acceleration. [source](https://www.denverwater.org/your-water/water-quality/lead)
+
+**Denver Water — Northwater 75-MGD Treatment Plant & North System Renewal** (`denver_northwater_wtp`)
+  - $600M North System Renewal ($520M 75-MGD Northwater WTP + Moffat upgrades and $80M 8.5-mile raw-water pipeline) modernizing Front Range surface-water treatment.
+  - Funding: Denver Water municipal revenue bonds & capital rates. [source](https://www.denverwater.org/)
+
+**Colorado Springs Utilities — Southern Delivery System (SDS) Phase 1** (`colorado_springs_sds_phase1`)
+  - $825M regional 50-mile raw-water pipeline, three pump stations, and 50-MGD treatment plant delivering Pueblo Reservoir supply to Colorado Springs and regional partners.
+  - Funding: Colorado Springs Utilities revenue bonds & regional partner shares (Fountain, Security, Pueblo West). [source](https://www.csu.org/)

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Georgia capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Georgia projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 3 real Georgia projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,8 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Atlanta | Atlanta DWM — Bellwood Quarry Raw Water Tunnel & Hemphill Supply Program | $320M | $294/person | 2021 | operating | Atlanta Department of Watershed Management municipal water revenue bonds & GEFA loans |
+| Columbus, GA | Columbus Water Works — North Columbus & Fort Benning PFAS GAC Treatment Upgrades | $100M–$200M | $437–873/person | 2029 | design | Columbus Water Works revenue bonds, GEFA SRF & PFAS manufacturer settlements |
+| Savannah | City of Savannah — Industrial & Domestic (I&D) Water Treatment Plant Expansion | $146M | $864/person | 2028 | under_construction | State of Georgia $146M regional coastal water allocation & Savannah utility bonds |
 
 ## City gap-to-fix plans
 
@@ -52,8 +54,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Columbus, GA (229,000 people)
 
 - **Open health/legal gaps (3):** Lead, PFOA (PFAS), PFOS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** Columbus Water Works — North Columbus & Fort Benning PFAS GAC Treatment Upgrades ($100M–$200M, 2029)
+- **Closed by those projects:** PFOA (PFAS), PFOS (PFAS)
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Gwinnett County (Metro Atlanta) (975,000 people)
@@ -64,7 +68,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Savannah (168,958 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** City of Savannah — Industrial & Domestic (I&D) Water Treatment Plant Expansion ($146M, 2028)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -113,3 +119,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Atlanta DWM — Bellwood Quarry Raw Water Tunnel & Hemphill Supply Program** (`atlanta_water_supply_program`)
   - $320M five-mile raw water conveyance tunnel linking the Chattahoochee River, Hemphill WTP, and a 2.4-billion-gallon quarry reservoir — expanding emergency reserve from 3 days to >30 days (inside Atlanta's $2B 20-year water/sewer modernization plan).
   - Funding: Atlanta Department of Watershed Management municipal water revenue bonds & GEFA loans. [source](https://www.atlantawatershed.org/)
+
+**Columbus Water Works — North Columbus & Fort Benning PFAS GAC Treatment Upgrades** (`columbus_pfas_gac_upgrades`)
+  - Multi-phase GAC treatment upgrades estimated at $100M for the North Columbus Water Resources Facility and $100M for the Fort Benning WTP to meet EPA's 2029 4.0 ppt PFAS MCLs.
+  - Funding: Columbus Water Works revenue bonds, GEFA SRF & PFAS manufacturer settlements. [source](https://www.cwwga.org/)
+
+**City of Savannah — Industrial & Domestic (I&D) Water Treatment Plant Expansion** (`savannah_id_wtp_expansion`)
+  - $146M state-backed expansion of Savannah's surface-water I&D treatment plant and transmission mains to ease pumping stress on the saltwater-threatened Upper Floridan Aquifer.
+  - Funding: State of Georgia $146M regional coastal water allocation & Savannah utility bonds. [source](https://www.savannahga.gov/)

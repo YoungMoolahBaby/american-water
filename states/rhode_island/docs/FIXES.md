@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Rhode Island capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Rhode Island projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Rhode Island projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Providence (Providence Water) | Providence Water — Accelerated Lead Service Line Replacement Phase | $26.3M | $79/person | 2028 | under_construction | RI Infrastructure Bank DWSRF ($26.3M package including $12.8M IIJA principal forgiveness) & ratepayer program |
+| Newport | City of Newport — Citywide Lead Service Line Replacement Program (~10,000 Lines) | $105M | $2,491/person | 2034 | planned | Rhode Island Infrastructure Bank DWSRF / BIL LSLR grants & Newport Water capital rates |
 
 ## City gap-to-fix plans
 
@@ -43,7 +44,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Newport (42,155 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** City of Newport — Citywide Lead Service Line Replacement Program (~10,000 Lines) ($105M, 2034)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Providence Water — Accelerated Lead Service Line Replacement Phase** (`providence_water_lslr`)
   - Active DWSRF-funded phase replacing full public and private lead service lines across Providence and wholesale communities at zero direct cost to eligible homeowners.
   - Funding: RI Infrastructure Bank DWSRF ($26.3M package including $12.8M IIJA principal forgiveness) & ratepayer program. [source](https://www.provwater.com/water-quality/lead)
+
+**City of Newport — Citywide Lead Service Line Replacement Program (~10,000 Lines)** (`newport_citywide_lslr`)
+  - City-estimated $105M 10-year program to remove roughly 10,000 public and customer-side lead service lines across Aquidneck Island under EPA's LCRI full-replacement mandate.
+  - Funding: Rhode Island Infrastructure Bank DWSRF / BIL LSLR grants & Newport Water capital rates. [source](https://www.riib.org/)

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Indiana capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Indiana projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Indiana projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Indianapolis (Citizens Water) | Citizens Energy Group — Citywide Lead Service Line Replacement Program | $490M–$500M | $557–568/person | 2037 | under_construction | Indiana Finance Authority DWSRF / IIJA Lead allotments, municipal bonds & utility rates |
+| Evansville | Evansville Water & Sewer Utility — Groundwater Blending WTP & South Plant Renewal | $250M–$300M | $1,370–1,644/person | 2029 | design | Indiana Drinking Water SRF loan (DW 22 04 82 04) & Evansville municipal water bonds |
 
 ## City gap-to-fix plans
 
@@ -36,7 +37,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Evansville (182,444 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Evansville Water & Sewer Utility — Groundwater Blending WTP & South Plant Renewal ($250M–$300M, 2029)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Citizens Energy Group — Citywide Lead Service Line Replacement Program** (`indianapolis_citizens_lslr`)
   - Multi-year replacement program targeting an estimated 55,000–75,000 remaining lead and galvanized service lines across Indianapolis and Marion County.
   - Funding: Indiana Finance Authority DWSRF / IIJA Lead allotments, municipal bonds & utility rates. [source](https://www.citizensenergygroup.com/)
+
+**Evansville Water & Sewer Utility — Groundwater Blending WTP & South Plant Renewal** (`evansville_groundwater_south_wtp`)
+  - Sept 2025 revised strategy pairing a new groundwater treatment plant with South WTP rehabilitation to blend groundwater and Ohio River supply—cutting ~$100M in capex vs. a $350M–$400M solo river plant.
+  - Funding: Indiana Drinking Water SRF loan (DW 22 04 82 04) & Evansville municipal water bonds. [source](https://www.ewsu.com/)

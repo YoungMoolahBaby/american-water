@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Maine capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Maine projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 3 real Maine projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,8 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Portland, ME | Portland Water District — Sebago Lake Ozone & UV Disinfection Facility (Standish) | $12M | $89/person | 2014 | operating | Portland Water District capital bonds & Efficiency Maine energy grant |
+| Biddeford & Saco (Maine Water Co.) | Maine Water — Biddeford-Saco Saco River Drinking Water Resource Center | $60M | $1,411/person | 2022 | operating | Maine Water utility capital & Maine PUC rate-base recovery |
+| Sanford | Sanford Water District — Dual PFAS Wellhead Treatment Facilities | $25M | $1,745/person | 2027 | under_construction | Maine DWSRF / BIL Emerging Contaminants grants (~$10M) & Sanford Water District bonds |
 
 ## City gap-to-fix plans
 
@@ -43,7 +45,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Biddeford & Saco (Maine Water Co.) (42,508 people)
 
 - **Open health/legal gaps (0):** none
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Maine Water — Biddeford-Saco Saco River Drinking Water Resource Center ($60M, 2022)
+- **Closed by those projects:** none
+- **Still open after those projects:** none
 
 ### Portland, ME (135,068 people)
 
@@ -57,8 +61,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Sanford (14,328 people)
 
 - **Open health/legal gaps (3):** Lead, PFOA (PFAS), PFOS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** Sanford Water District — Dual PFAS Wellhead Treatment Facilities ($25M, 2027)
+- **Closed by those projects:** PFOA (PFAS), PFOS (PFAS)
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Waterville (Kennebec Water District) (22,060 people)
@@ -113,3 +119,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Portland Water District — Sebago Lake Ozone & UV Disinfection Facility (Standish)** (`pwd_sebago_ozone_uv`)
   - $12M ozone modernization and UV pathogen barrier at Standish WTP; rigorous Sebago Lake watershed protection maintains an EPA filtration waiver that avoided $20M–$50M in conventional filtration capex.
   - Funding: Portland Water District capital bonds & Efficiency Maine energy grant. [source](https://www.pwd.org/)
+
+**Maine Water — Biddeford-Saco Saco River Drinking Water Resource Center** (`biddeford_saco_new_wtp`)
+  - $60M modern Saco River treatment facility replacing a flood-vulnerable 138-year-old plant serving Biddeford, Saco, Old Orchard Beach, and Scarborough.
+  - Funding: Maine Water utility capital & Maine PUC rate-base recovery. [source](https://www.mainewater.com/)
+
+**Sanford Water District — Dual PFAS Wellhead Treatment Facilities** (`sanford_water_pfas_facilities`)
+  - $25M capital buildout (two PFAS filtration facilities) addressing severe groundwater PFAS plumes in southern Maine.
+  - Funding: Maine DWSRF / BIL Emerging Contaminants grants (~$10M) & Sanford Water District bonds. [source](https://www.sanfordwater.org/)

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Nebraska capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Nebraska projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 3 real Nebraska projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,8 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Lincoln | Lincoln Water System — Water 2.0 Missouri River Second Water Source | $1,300M–$1,400M | $4,392–4,730/person | 2035 | design | City of Lincoln water revenue bonds, $36M federal ARPA grant (98th St transmission phase) & NE DWSRF |
+| Omaha (M.U.D.) | Omaha Metropolitan Utilities District (M.U.D.) — Detect. Correct. Protect. LSLR Program | $160M | $242/person | 2035 | under_construction | Nebraska Drinking Water SRF / BIL LSLR allotments ($60M state priority request block) & M.U.D. capital |
+| Hastings, NE | Hastings Utilities — Aquifer Storage & Restoration (ASR) Nitrate/Uranium Project | $46M | $1,845/person | 2025 | operating | Nebraska DWSRF, NDEE grants & Hastings Utilities revenue bonds |
 
 ## City gap-to-fix plans
 
@@ -43,8 +45,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Hastings, NE (24,927 people)
 
 - **Open health/legal gaps (3):** Lead, PFOS (PFAS), Nitrate (as N)
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant; Watershed, recharge & source protection
+- **Current/planned projects:** Hastings Utilities — Aquifer Storage & Restoration (ASR) Nitrate/Uranium Project ($46M, 2025)
+- **Closed by those projects:** PFOS (PFAS), Nitrate (as N)
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Lincoln (296,000 people)
@@ -66,7 +70,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Omaha (M.U.D.) (660,000 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Omaha Metropolitan Utilities District (M.U.D.) — Detect. Correct. Protect. LSLR Program ($160M, 2035)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +121,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Lincoln Water System — Water 2.0 Missouri River Second Water Source** (`lincoln_water_2_0_second_source`)
   - Generational drought-resiliency program building a secondary Missouri River supply to supplement Lincoln's single-point Platte River wellfield near Ashland.
   - Funding: City of Lincoln water revenue bonds, $36M federal ARPA grant (98th St transmission phase) & NE DWSRF. [source](https://www.lincoln.ne.gov/)
+
+**Omaha Metropolitan Utilities District (M.U.D.) — Detect. Correct. Protect. LSLR Program** (`omaha_mud_lslr_program`)
+  - $160M full lead and galvanized service line replacement program addressing Omaha's 12.3 ppb 90th-percentile tap lead before 2035.
+  - Funding: Nebraska Drinking Water SRF / BIL LSLR allotments ($60M state priority request block) & M.U.D. capital. [source](https://www.mudomaha.com/)
+
+**Hastings Utilities — Aquifer Storage & Restoration (ASR) Nitrate/Uranium Project** (`hastings_nitrate_asr_project`)
+  - $46M Aquifer Storage and Restoration plant tackling agricultural nitrate and mobilized uranium—saving ~$30M vs. a $76M+ conventional treatment plant.
+  - Funding: Nebraska DWSRF, NDEE grants & Hastings Utilities revenue bonds. [source](https://www.hastingsutilities.com/)

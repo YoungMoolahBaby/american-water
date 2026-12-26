@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real New York capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real New York projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real New York projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Suffolk County (Long Island) | Suffolk County Water Authority — PFAS (GAC) & 1,4-Dioxane (AOP) Wellhead Program | $177M–$290M | $161–264/person | 2029 | under_construction | NY WIIA & federal grants ($116M+ awarded since 2019), 3M PFAS settlement ($170M through 2033) & SCWA bonds |
+| New York City | NYC DEP — Delaware Aqueduct Bypass Tunnel & Kensico-Eastview Connection | $1,900M–$2,650M | $230–320/person | 2035 | under_construction | NYC Municipal Water Finance Authority revenue bonds & NY EFC SRF financing |
 
 ## City gap-to-fix plans
 
@@ -50,7 +51,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### New York City (8,271,000 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** NYC DEP — Delaware Aqueduct Bypass Tunnel & Kensico-Eastview Connection ($1,900M–$2,650M, 2035)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Suffolk County Water Authority — PFAS (GAC) & 1,4-Dioxane (AOP) Wellhead Program** (`scwa_pfas_aop_program`)
   - Multi-dozen wellhead GAC and Advanced Oxidation Process (AOP) treatment installations across Long Island's sole-source aquifers to meet NYSDOH's 10 ppt PFAS and 1 ppb 1,4-dioxane MCLs.
   - Funding: NY WIIA & federal grants ($116M+ awarded since 2019), 3M PFAS settlement ($170M through 2033) & SCWA bonds. [source](https://www.scwa.com/)
+
+**NYC DEP — Delaware Aqueduct Bypass Tunnel & Kensico-Eastview Connection** (`nyc_delaware_aqueduct_bypass`)
+  - Multi-billion Catskill/Delaware redundancy backbone pairing the ~$2.0B Delaware Aqueduct leak-bypass repair with the $1.9B–$2.65B Kensico-Eastview Connection Tunnel serving 9.5M+ metro residents.
+  - Funding: NYC Municipal Water Finance Authority revenue bonds & NY EFC SRF financing. [source](https://www.nyc.gov/site/dep/index.page)

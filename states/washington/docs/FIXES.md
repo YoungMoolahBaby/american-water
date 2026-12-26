@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Washington capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Washington projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 3 real Washington projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,8 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Vancouver, WA | City of Vancouver — System-Wide PFAS GAC Wellhead Treatment Program | $210M–$235M | $563–630/person | 2029 | under_construction | WA DOH DWSRF forgivable & low-interest loans ($25M Water Station 4; $12.6M Water Station 14) + city water bonds |
+| Tacoma | USACE & Tacoma Water — Howard Hanson Dam Fish Passage & Green River Water Supply | $855M | $1,916/person | 2030 | under_construction | Federal IIJA / USACE civil-works appropriations & Tacoma Public Utilities / regional water partners |
+| Spokane | Spokane County / WA Ecology — West Plains Airport-Plume PFAS POET Treatment Program | $7.5M–$8.1M | $22–23/person | 2027 | under_construction | Washington State PFAS funding ($7.5M POET grant) & WA Dept. of Ecology toxics grants ($595k) |
 
 ## City gap-to-fix plans
 
@@ -50,14 +52,18 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Spokane (346,138 people)
 
 - **Open health/legal gaps (2):** Lead, PFOS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Spokane County / WA Ecology — West Plains Airport-Plume PFAS POET Treatment Program ($7.5M–$8.1M, 2027)
+- **Closed by those projects:** Lead, PFOS (PFAS)
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Tacoma (446,245 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** USACE & Tacoma Water — Howard Hanson Dam Fish Passage & Green River Water Supply ($855M, 2030)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +121,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **City of Vancouver — System-Wide PFAS GAC Wellhead Treatment Program** (`vancouver_wa_pfas_gac_program`)
   - Multi-station GAC filtration rollout across Vancouver's groundwater water stations to comply with EPA's 2029 4 ppt federal PFOA/PFOS MCL.
   - Funding: WA DOH DWSRF forgivable & low-interest loans ($25M Water Station 4; $12.6M Water Station 14) + city water bonds. [source](https://www.cityofvancouver.us/)
+
+**USACE & Tacoma Water — Howard Hanson Dam Fish Passage & Green River Water Supply** (`tacoma_howard_hanson_green_river`)
+  - $855M joint USACE and Tacoma Water modernization safeguarding Green River regional drinking-water storage and salmon passage.
+  - Funding: Federal IIJA / USACE civil-works appropriations & Tacoma Public Utilities / regional water partners. [source](https://www.mytpu.org/)
+
+**Spokane County / WA Ecology — West Plains Airport-Plume PFAS POET Treatment Program** (`spokane_west_plains_pfas_poet`)
+  - $7.5M+ point-of-entry carbon filtration and safe-water mitigation program serving West Plains private-well owners impacted by Spokane International Airport AFFF PFAS plumes.
+  - Funding: Washington State PFAS funding ($7.5M POET grant) & WA Dept. of Ecology toxics grants ($595k). [source](https://ecology.wa.gov/)

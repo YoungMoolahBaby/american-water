@@ -149,3 +149,29 @@ status = "under_construction"
 funding = "WI DNR Safe Drinking Water Loan Program (IIJA LSL principal forgiveness), ARPA & municipal water bonds"
 source = "https://city.milwaukee.gov/water"
 note = "Accelerated full-replacement program targeting ~65,000 remaining lead service lines across Milwaukee on a 2037 completion schedule."
+
+[[project]]
+id = "eau_claire_pfas_filtration_facility"
+city = "eau_claire"
+name = "City of Eau Claire — 20,000-Sq-Ft PFAS Removal & Filtration Facility"
+fixes = ["gac_filtration", "anion_ion_exchange"]
+cost_million_low = 20.0
+cost_million_high = 20.0
+target_year = 2027
+status = "under_construction"
+funding = "3M/DuPont PFAS settlements, federal congressional earmarks & WI Safe Drinking Water Loan Program"
+source = "https://www.eauclairewi.gov/"
+note = "$20M dedicated municipal PFAS filtration plant treating Chippewa Valley groundwater wells to meet EPA's 4.0 ppt PFAS MCLs."
+
+[[project]]
+id = "madison_well_15_pfas_treatment"
+city = "madison"
+name = "Madison Water Utility — Well 15 PFAS & VOC Filtration Treatment"
+fixes = ["gac_filtration"]
+cost_million_low = 5.9
+cost_million_high = 5.9
+target_year = 2026
+status = "under_construction"
+funding = "Madison Water Utility capital rates, WI Safe Drinking Water Loan Program & PFAS settlements"
+source = "https://www.cityofmadison.com/water"
+note = "$5.9M dedicated GAC treatment retrofit returning East Side Well 15 to service after airport/industrial PFAS and VOC detections."

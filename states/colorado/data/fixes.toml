@@ -149,3 +149,29 @@ status = "under_construction"
 funding = "Denver Water rates/bonds + $76M federal Bipartisan Infrastructure Law (CO DWSRF) acceleration"
 source = "https://www.denverwater.org/your-water/water-quality/lead"
 note = "EPA variance-backed program pairing pH corrosion control, free NSF-53 pitcher filters, and full replacement of customer-owned lead lines at no direct charge to homeowners."
+
+[[project]]
+id = "denver_northwater_wtp"
+city = "denver"
+name = "Denver Water — Northwater 75-MGD Treatment Plant & North System Renewal"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 600.0
+cost_million_high = 600.0
+target_year = 2024
+status = "operating"
+funding = "Denver Water municipal revenue bonds & capital rates"
+source = "https://www.denverwater.org/"
+note = "$600M North System Renewal ($520M 75-MGD Northwater WTP + Moffat upgrades and $80M 8.5-mile raw-water pipeline) modernizing Front Range surface-water treatment."
+
+[[project]]
+id = "colorado_springs_sds_phase1"
+city = "colorado_springs"
+name = "Colorado Springs Utilities — Southern Delivery System (SDS) Phase 1"
+fixes = ["source_protection"]
+cost_million_low = 825.0
+cost_million_high = 825.0
+target_year = 2016
+status = "operating"
+funding = "Colorado Springs Utilities revenue bonds & regional partner shares (Fountain, Security, Pueblo West)"
+source = "https://www.csu.org/"
+note = "$825M regional 50-mile raw-water pipeline, three pump stations, and 50-MGD treatment plant delivering Pueblo Reservoir supply to Colorado Springs and regional partners."

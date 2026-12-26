@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Nevada capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Nevada projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Nevada projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Las Vegas (LVVWD) | SNWA — Horizon Lateral Regional Transmission & Lake Mead Intake Resilience | $2,000M–$2,700M | $1,299–1,754/person | 2031 | design | Southern Nevada Water Authority municipal revenue bonds & federal drought-resilience appropriations |
+| Reno / Sparks (TMWA) | OneWater Nevada / TMWA — American Flat Advanced Purified Water Facility (APWF) | $200M–$250M | $452–566/person | 2028 | under_construction | $128M EPA BIL SRF package ($55M DWSRF + $70M CWSRF + $3M CDS), $30M USBR WaterSMART & TMWA/Reno capital |
 
 ## City gap-to-fix plans
 
@@ -66,7 +67,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Reno / Sparks (TMWA) (442,000 people)
 
 - **Open health/legal gaps (3):** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** OneWater Nevada / TMWA — American Flat Advanced Purified Water Facility (APWF) ($200M–$250M, 2028)
+- **Closed by those projects:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **SNWA — Horizon Lateral Regional Transmission & Lake Mead Intake Resilience** (`snwa_horizon_lateral`)
   - 30–40 mile 375-MGD large-diameter backup transmission pipeline backing up the single South Valley Lateral serving ~40% of Las Vegas/Henderson (following SNWA's $532.3M Lake Mead Intake 3 tunnel).
   - Funding: Southern Nevada Water Authority municipal revenue bonds & federal drought-resilience appropriations. [source](https://www.snwa.com/)
+
+**OneWater Nevada / TMWA — American Flat Advanced Purified Water Facility (APWF)** (`reno_tmwa_onewater_apwf`)
+  - Nevada's flagship potable aquifer-recharge facility using ozone, biologically active carbon, and UV to deliver Category A+ purified water across the Truckee Meadows region.
+  - Funding: $128M EPA BIL SRF package ($55M DWSRF + $70M CWSRF + $3M CDS), $30M USBR WaterSMART & TMWA/Reno capital. [source](https://tmwa.com/)

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real New Hampshire capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real New Hampshire projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real New Hampshire projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Portsmouth | Portsmouth — Pease Tradeport / Grafton Rd Dual Ion-Exchange & GAC PFAS Plant | $14.3M–$30M | $433–909/person | 2021 | operating | U.S. Air Force reimbursement ($14.3M treatment plant construction; up to $30M total Pease remediation) |
+| Manchester | Southern New Hampshire Regional Water Project (Phases 1 & 2B Interconnect) | $73M–$90M | $591–729/person | 2028 | under_construction | NH Drinking Water & Groundwater Trust Fund ($29.4M Phase 1 + SB 393 $6.5M + proposed Phase 2B state bonds) & partner utilities |
 
 ## City gap-to-fix plans
 
@@ -43,7 +44,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Manchester (123,500 people)
 
 - **Open health/legal gaps (1):** PFOA (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Southern New Hampshire Regional Water Project (Phases 1 & 2B Interconnect) ($73M–$90M, 2028)
+- **Closed by those projects:** PFOA (PFAS)
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Portsmouth — Pease Tradeport / Grafton Rd Dual Ion-Exchange & GAC PFAS Plant** (`portsmouth_pease_pfas`)
   - Operating dual-train anion-exchange resin + GAC PFAS treatment plant built for the former Pease AFB wellfield, cutting legacy AFFF PFAS levels to non-detect.
   - Funding: U.S. Air Force reimbursement ($14.3M treatment plant construction; up to $30M total Pease remediation). [source](https://www.cityofportsmouth.com/publicworks/water)
+
+**Southern New Hampshire Regional Water Project (Phases 1 & 2B Interconnect)** (`snhrwp_manchester_interconnect`)
+  - $40M Phase 1 plus $33M–$50M Phase 2B regional pipeline expanding Manchester Water Works wholesale deliveries (1.0 -> 3.13 MGD) to PFAS/MtBE-impacted southern NH towns.
+  - Funding: NH Drinking Water & Groundwater Trust Fund ($29.4M Phase 1 + SB 393 $6.5M + proposed Phase 2B state bonds) & partner utilities. [source](https://www.des.nh.gov/)

@@ -149,3 +149,16 @@ status = "design"
 funding = "State of Iowa infrastructure grant ($25M) & Central Iowa Water Works regional utility capital"
 source = "https://www.ciww.gov/"
 note = "$25M capital upgrade doubling capacity of Des Moines's ion-exchange Nitrate Removal Facility (which costs $10k–$16k/day to run during Raccoon and Des Moines River agricultural nitrate spikes)."
+
+[[project]]
+id = "ciww_saylorville_uf_ro_expansion"
+city = "des_moines"
+name = "Central Iowa Water Works / DMWW — Saylorville WTP 10->20 MGD UF/RO Expansion"
+fixes = ["centralized_ro", "anion_ion_exchange"]
+cost_million_low = 159.0
+cost_million_high = 159.0
+target_year = 2029
+status = "design"
+funding = "Central Iowa Water Works 12-member regional capital pool & Iowa SRF financing"
+source = "https://www.ciww.gov/"
+note = "$159M ultrafiltration and reverse-osmosis expansion doubling Saylorville WTP from 10 to 20 MGD to provide drought- and nitrate-resilient drinking water across the 12-member Central Iowa regional authority."

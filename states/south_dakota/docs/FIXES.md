@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real South Dakota capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real South Dakota projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real South Dakota projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Sioux Falls | Lewis & Clark Regional Water System — Missouri River WTP Expansion (Phases 2 & 3) | $152M | $702/person | 2030 | under_construction | U.S. Bureau of Reclamation IIJA appropriations, South Dakota DANR grants & member-city cost shares (incl. Sioux Falls) |
+| Rapid City | Rapid City — Water Reclamation Facility Phase 2 & Western Dakota Regional Pipeline Study | $205M–$220M | $2,847–3,055/person | 2028 | under_construction | South Dakota DANR SRF loans & grants ($205M–$207.3M Rapid City WRF) + $13M ARPA/SWRMS WDRWS feasibility grants |
 
 ## City gap-to-fix plans
 
@@ -50,7 +51,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Rapid City (72,009 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Rapid City — Water Reclamation Facility Phase 2 & Western Dakota Regional Pipeline Study ($205M–$220M, 2028)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Lewis & Clark Regional Water System — Missouri River WTP Expansion (Phases 2 & 3)** (`lewis_clark_regional_wtp_phases`)
   - Tri-state regional pipeline and Missouri River alluvial WTP expansion ($66.6M Phase 2 + $85.4M Phase 3 base bid) delivering drought-proof wholesale water to Sioux Falls and 19 member utilities.
   - Funding: U.S. Bureau of Reclamation IIJA appropriations, South Dakota DANR grants & member-city cost shares (incl. Sioux Falls). [source](https://www.lcrws.org/)
+
+**Rapid City — Water Reclamation Facility Phase 2 & Western Dakota Regional Pipeline Study** (`rapid_city_wrf_and_wdrws_study`)
+  - $205M–$207.3M Rapid City Water Reclamation Facility upgrade paired with $13M+ feasibility studies for the proposed $4B–$4.5B Western Dakota Regional Water System Missouri River pipeline.
+  - Funding: South Dakota DANR SRF loans & grants ($205M–$207.3M Rapid City WRF) + $13M ARPA/SWRMS WDRWS feasibility grants. [source](https://wdrws.org/)

@@ -149,3 +149,29 @@ status = "operating"
 funding = "Atlanta Department of Watershed Management municipal water revenue bonds & GEFA loans"
 source = "https://www.atlantawatershed.org/"
 note = "$320M five-mile raw water conveyance tunnel linking the Chattahoochee River, Hemphill WTP, and a 2.4-billion-gallon quarry reservoir — expanding emergency reserve from 3 days to >30 days (inside Atlanta's $2B 20-year water/sewer modernization plan)."
+
+[[project]]
+id = "columbus_pfas_gac_upgrades"
+city = "columbus_ga"
+name = "Columbus Water Works — North Columbus & Fort Benning PFAS GAC Treatment Upgrades"
+fixes = ["gac_filtration"]
+cost_million_low = 100.0
+cost_million_high = 200.0
+target_year = 2029
+status = "design"
+funding = "Columbus Water Works revenue bonds, GEFA SRF & PFAS manufacturer settlements"
+source = "https://www.cwwga.org/"
+note = "Multi-phase GAC treatment upgrades estimated at $100M for the North Columbus Water Resources Facility and $100M for the Fort Benning WTP to meet EPA's 2029 4.0 ppt PFAS MCLs."
+
+[[project]]
+id = "savannah_id_wtp_expansion"
+city = "savannah"
+name = "City of Savannah — Industrial & Domestic (I&D) Water Treatment Plant Expansion"
+fixes = ["source_protection", "gac_filtration"]
+cost_million_low = 146.0
+cost_million_high = 146.0
+target_year = 2028
+status = "under_construction"
+funding = "State of Georgia $146M regional coastal water allocation & Savannah utility bonds"
+source = "https://www.savannahga.gov/"
+note = "$146M state-backed expansion of Savannah's surface-water I&D treatment plant and transmission mains to ease pumping stress on the saltwater-threatened Upper Floridan Aquifer."

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real New Mexico capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real New Mexico projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real New Mexico projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Albuquerque | ABCWUA — West Side / Bosque Water Reclamation & Aquifer Resilience Program | $300M | $535/person | 2032 | design | ABCWUA water revenue bonds, federal WaterSMART/EPA appropriations & NM Water Trust Board |
+| Alamogordo | City of Alamogordo — Snake Tank Brackish Groundwater Desalination Facility | $54M | $1,530/person | 2028 | design | New Mexico Water Trust Board, Strategic Water Supply brackish grants & Alamogordo municipal bonds |
 
 ## City gap-to-fix plans
 
@@ -36,8 +37,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Alamogordo (35,301 people)
 
 - **Open health/legal gaps (2):** Lead, PFOA (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** City of Alamogordo — Snake Tank Brackish Groundwater Desalination Facility ($54M, 2028)
+- **Closed by those projects:** PFOA (PFAS)
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Albuquerque (560,326 people)
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **ABCWUA — West Side / Bosque Water Reclamation & Aquifer Resilience Program** (`albuquerque_westside_reclamation`)
   - Multi-phase water reclamation and aquifer storage/recovery buildout strengthening central New Mexico's long-term Rio Grande and groundwater supply resilience.
   - Funding: ABCWUA water revenue bonds, federal WaterSMART/EPA appropriations & NM Water Trust Board. [source](https://www.abcwua.org/)
+
+**City of Alamogordo — Snake Tank Brackish Groundwater Desalination Facility** (`alamogordo_brackish_desalination`)
+  - $54M municipal brackish RO plant leveraging the Snake Tank wellfield (alongside $12.6M BIL upgrades at Alamogordo's federal BGNDRF) for drought-proof Tularosa Basin supply.
+  - Funding: New Mexico Water Trust Board, Strategic Water Supply brackish grants & Alamogordo municipal bonds. [source](https://www.env.nm.gov/)

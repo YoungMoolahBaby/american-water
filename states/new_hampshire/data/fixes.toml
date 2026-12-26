@@ -149,3 +149,16 @@ status = "operating"
 funding = "U.S. Air Force reimbursement ($14.3M treatment plant construction; up to $30M total Pease remediation)"
 source = "https://www.cityofportsmouth.com/publicworks/water"
 note = "Operating dual-train anion-exchange resin + GAC PFAS treatment plant built for the former Pease AFB wellfield, cutting legacy AFFF PFAS levels to non-detect."
+
+[[project]]
+id = "snhrwp_manchester_interconnect"
+city = "manchester"
+name = "Southern New Hampshire Regional Water Project (Phases 1 & 2B Interconnect)"
+fixes = ["source_protection", "gac_filtration"]
+cost_million_low = 73.0
+cost_million_high = 90.0
+target_year = 2028
+status = "under_construction"
+funding = "NH Drinking Water & Groundwater Trust Fund ($29.4M Phase 1 + SB 393 $6.5M + proposed Phase 2B state bonds) & partner utilities"
+source = "https://www.des.nh.gov/"
+note = "$40M Phase 1 plus $33M–$50M Phase 2B regional pipeline expanding Manchester Water Works wholesale deliveries (1.0 -> 3.13 MGD) to PFAS/MtBE-impacted southern NH towns."

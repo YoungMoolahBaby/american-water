@@ -149,3 +149,29 @@ status = "operating"
 funding = "Portland Water District capital bonds & Efficiency Maine energy grant"
 source = "https://www.pwd.org/"
 note = "$12M ozone modernization and UV pathogen barrier at Standish WTP; rigorous Sebago Lake watershed protection maintains an EPA filtration waiver that avoided $20M–$50M in conventional filtration capex."
+
+[[project]]
+id = "biddeford_saco_new_wtp"
+city = "biddeford_saco"
+name = "Maine Water — Biddeford-Saco Saco River Drinking Water Resource Center"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 60.0
+cost_million_high = 60.0
+target_year = 2022
+status = "operating"
+funding = "Maine Water utility capital & Maine PUC rate-base recovery"
+source = "https://www.mainewater.com/"
+note = "$60M modern Saco River treatment facility replacing a flood-vulnerable 138-year-old plant serving Biddeford, Saco, Old Orchard Beach, and Scarborough."
+
+[[project]]
+id = "sanford_water_pfas_facilities"
+city = "sanford"
+name = "Sanford Water District — Dual PFAS Wellhead Treatment Facilities"
+fixes = ["gac_filtration", "anion_ion_exchange"]
+cost_million_low = 25.0
+cost_million_high = 25.0
+target_year = 2027
+status = "under_construction"
+funding = "Maine DWSRF / BIL Emerging Contaminants grants (~$10M) & Sanford Water District bonds"
+source = "https://www.sanfordwater.org/"
+note = "$25M capital buildout (two PFAS filtration facilities) addressing severe groundwater PFAS plumes in southern Maine."

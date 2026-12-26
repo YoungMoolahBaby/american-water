@@ -149,3 +149,29 @@ status = "under_construction"
 funding = "North Dakota State Water Commission cost-share grants (75% state / 25% local municipal partners incl. Fargo)"
 source = "https://www.garrisondiversion.org/"
 note = "167-mile Missouri River emergency/drought supply pipeline protecting Fargo and eastern North Dakota from severe Red River basin drought (paired with Fargo's 45-MGD membrane WTP expansion)."
+
+[[project]]
+id = "grand_forks_regional_wtp"
+city = "grand_forks"
+name = "City of Grand Forks — Regional Hybrid Water Treatment Plant"
+fixes = ["centralized_ro", "gac_filtration"]
+cost_million_low = 150.0
+cost_million_high = 150.0
+target_year = 2023
+status = "operating"
+funding = "North Dakota State Water Commission cost-share grants, ND SRF & Grand Forks sales-tax/utility bonds"
+source = "https://www.dwr.nd.gov/"
+note = "$150M hybrid lime-softening and membrane WTP (ribbon-cutting Oct 2023) serving Grand Forks and regional East Grand Forks / Agassiz rural partners."
+
+[[project]]
+id = "minot_naws_missouri_pipeline"
+city = "minot"
+name = "Northwest Area Water Supply (NAWS) — Missouri River Regional Pipeline & Minot WTP"
+fixes = ["source_protection"]
+cost_million_low = 250.0
+cost_million_high = 440.0
+target_year = 2028
+status = "under_construction"
+funding = "North Dakota Resources Trust Fund / State Water Commission (65%) & City of Minot sales tax (35%, capped at $142M)"
+source = "https://www.minotnd.gov/"
+note = "Multi-phase regional Missouri River transmission pipeline, biota WTP, and Minot WTP Phase III expansion delivering drought-proof drinking water across northwestern North Dakota."

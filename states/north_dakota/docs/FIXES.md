@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real North Dakota capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real North Dakota projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 3 real North Dakota projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,8 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Fargo | Red River Valley Water Supply Project (RRVWSP) — Missouri River Drought Pipeline | $1,160M–$1,240M | $9,606–10,268/person | 2033 | under_construction | North Dakota State Water Commission cost-share grants (75% state / 25% local municipal partners incl. Fargo) |
+| Grand Forks | City of Grand Forks — Regional Hybrid Water Treatment Plant | $150M | $2,616/person | 2023 | operating | North Dakota State Water Commission cost-share grants, ND SRF & Grand Forks sales-tax/utility bonds |
+| Minot | Northwest Area Water Supply (NAWS) — Missouri River Regional Pipeline & Minot WTP | $250M–$440M | $5,129–9,027/person | 2028 | under_construction | North Dakota Resources Trust Fund / State Water Commission (65%) & City of Minot sales tax (35%, capped at $142M) |
 
 ## City gap-to-fix plans
 
@@ -52,14 +54,18 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Grand Forks (57,339 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** City of Grand Forks — Regional Hybrid Water Treatment Plant ($150M, 2023)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Minot (48,743 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Northwest Area Water Supply (NAWS) — Missouri River Regional Pipeline & Minot WTP ($250M–$440M, 2028)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -113,3 +119,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Red River Valley Water Supply Project (RRVWSP) — Missouri River Drought Pipeline** (`rrvwsp_fargo_drought_supply`)
   - 167-mile Missouri River emergency/drought supply pipeline protecting Fargo and eastern North Dakota from severe Red River basin drought (paired with Fargo's 45-MGD membrane WTP expansion).
   - Funding: North Dakota State Water Commission cost-share grants (75% state / 25% local municipal partners incl. Fargo). [source](https://www.garrisondiversion.org/)
+
+**City of Grand Forks — Regional Hybrid Water Treatment Plant** (`grand_forks_regional_wtp`)
+  - $150M hybrid lime-softening and membrane WTP (ribbon-cutting Oct 2023) serving Grand Forks and regional East Grand Forks / Agassiz rural partners.
+  - Funding: North Dakota State Water Commission cost-share grants, ND SRF & Grand Forks sales-tax/utility bonds. [source](https://www.dwr.nd.gov/)
+
+**Northwest Area Water Supply (NAWS) — Missouri River Regional Pipeline & Minot WTP** (`minot_naws_missouri_pipeline`)
+  - Multi-phase regional Missouri River transmission pipeline, biota WTP, and Minot WTP Phase III expansion delivering drought-proof drinking water across northwestern North Dakota.
+  - Funding: North Dakota Resources Trust Fund / State Water Commission (65%) & City of Minot sales tax (35%, capped at $142M). [source](https://www.minotnd.gov/)

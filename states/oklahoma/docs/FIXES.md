@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Oklahoma capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Oklahoma projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Oklahoma projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Oklahoma City | Oklahoma City — Second Atoka 100-Mile Raw Water Pipeline & Draper WTP Resilience | $700M–$800M | $1,087–1,242/person | 2028 | under_construction | Oklahoma City Water Utilities Trust (OCWUT) revenue bonds & Oklahoma Water Resources Board SRF loans |
+| Broken Arrow | Broken Arrow Municipal Authority — OWRB Water Storage, Mains & Regional Upgrades | $48M–$76M | $413–653/person | 2027 | under_construction | Oklahoma Water Resources Board (OWRB) SRF loans ($21.45M FY25 + $26.4M FY26 + $28.0M FY27) & utility rates |
 
 ## City gap-to-fix plans
 
@@ -36,7 +37,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Broken Arrow (116,330 people)
 
 - **Open health/legal gaps (2):** PFOS (PFAS), PFHxS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Broken Arrow Municipal Authority — OWRB Water Storage, Mains & Regional Upgrades ($48M–$76M, 2027)
+- **Closed by those projects:** PFOS (PFAS), PFHxS (PFAS)
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -111,3 +114,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Oklahoma City — Second Atoka 100-Mile Raw Water Pipeline & Draper WTP Resilience** (`okc_second_atoka_pipeline_draper`)
   - 100-mile, 72-inch parallel raw water transmission pipeline doubling supply reliability from Lake Atoka to the 150-MGD Lake Stanley Draper WTP (alongside $71M Draper clearwell/seismic upgrades).
   - Funding: Oklahoma City Water Utilities Trust (OCWUT) revenue bonds & Oklahoma Water Resources Board SRF loans. [source](https://www.okc.gov/departments/utilities)
+
+**Broken Arrow Municipal Authority — OWRB Water Storage, Mains & Regional Upgrades** (`broken_arrow_owrb_water_upgrades`)
+  - Multi-year OWRB-financed distribution, 2.5-MG elevated storage ($12.5M), and Verdigris-corridor modernization supporting Broken Arrow alongside regional PFAS compliance planning.
+  - Funding: Oklahoma Water Resources Board (OWRB) SRF loans ($21.45M FY25 + $26.4M FY26 + $28.0M FY27) & utility rates. [source](https://www.brokenarrowok.gov/)

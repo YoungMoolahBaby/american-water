@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Wyoming capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 1 real Wyoming projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Wyoming projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -28,6 +28,7 @@ Notice how per-person cost rises sharply as city size drops: small and mid-size 
 | City | Project | Total cost | Cost per resident | Target | Status | Funding |
 |---|---|---|---|---|---|---|
 | Cheyenne | Cheyenne BOPU — Lead Service Line Inventory & Replacement Program | $20M–$100M | $312–1,558/person | 2037 | planned | Wyoming DWSRF IIJA Lead Service Line allotments & Cheyenne BOPU water rates |
+| Gillette | City of Gillette — Gillette Regional Water Supply / Madison Aquifer Pipeline | $217.6M–$226M | $6,753–7,014/person | 2020 | operating | Wyoming Water Development Commission (WWDC) grants/loans & Campbell County specific-purpose excise tax |
 
 ## City gap-to-fix plans
 
@@ -52,7 +53,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Gillette (32,222 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** City of Gillette — Gillette Regional Water Supply / Madison Aquifer Pipeline ($217.6M–$226M, 2020)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -115,3 +118,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Cheyenne BOPU — Lead Service Line Inventory & Replacement Program** (`cheyenne_bopu_lslr`)
   - Multi-year lead and galvanized-requiring-replacement service line verification and replacement program across Cheyenne's older core distribution zones.
   - Funding: Wyoming DWSRF IIJA Lead Service Line allotments & Cheyenne BOPU water rates. [source](https://www.cheyennebopu.org/)
+
+**City of Gillette — Gillette Regional Water Supply / Madison Aquifer Pipeline** (`gillette_madison_regional_pipeline`)
+  - $217.6M–$226M regional Madison Aquifer wellfield, pump-station, and transmission pipeline delivering drought-proof drinking water to Gillette and surrounding Powder River Basin districts.
+  - Funding: Wyoming Water Development Commission (WWDC) grants/loans & Campbell County specific-purpose excise tax. [source](https://www.gillettewy.gov/)

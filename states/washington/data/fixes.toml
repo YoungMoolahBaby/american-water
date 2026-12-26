@@ -149,3 +149,29 @@ status = "under_construction"
 funding = "WA DOH DWSRF forgivable & low-interest loans ($25M Water Station 4; $12.6M Water Station 14) + city water bonds"
 source = "https://www.cityofvancouver.us/"
 note = "Multi-station GAC filtration rollout across Vancouver's groundwater water stations to comply with EPA's 2029 4 ppt federal PFOA/PFOS MCL."
+
+[[project]]
+id = "tacoma_howard_hanson_green_river"
+city = "tacoma"
+name = "USACE & Tacoma Water — Howard Hanson Dam Fish Passage & Green River Water Supply"
+fixes = ["source_protection"]
+cost_million_low = 855.0
+cost_million_high = 855.0
+target_year = 2030
+status = "under_construction"
+funding = "Federal IIJA / USACE civil-works appropriations & Tacoma Public Utilities / regional water partners"
+source = "https://www.mytpu.org/"
+note = "$855M joint USACE and Tacoma Water modernization safeguarding Green River regional drinking-water storage and salmon passage."
+
+[[project]]
+id = "spokane_west_plains_pfas_poet"
+city = "spokane"
+name = "Spokane County / WA Ecology — West Plains Airport-Plume PFAS POET Treatment Program"
+fixes = ["pou_nsf53_carbon", "pou_reverse_osmosis"]
+cost_million_low = 7.5
+cost_million_high = 8.1
+target_year = 2027
+status = "under_construction"
+funding = "Washington State PFAS funding ($7.5M POET grant) & WA Dept. of Ecology toxics grants ($595k)"
+source = "https://ecology.wa.gov/"
+note = "$7.5M+ point-of-entry carbon filtration and safe-water mitigation program serving West Plains private-well owners impacted by Spokane International Airport AFFF PFAS plumes."
