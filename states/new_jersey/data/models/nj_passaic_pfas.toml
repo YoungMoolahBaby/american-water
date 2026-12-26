@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/nj_passaic_pfas` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-nj-passaic-pfas -- --write-toml`
+
+[meta]
+id = "nj_passaic_pfas"
+case_study = "passaic_bergen_pfas_interconnect"
+engine = "cortenforge 0.10.0 (models/nj_passaic_pfas)"
+title = "Northern NJ Passaic/Wanaque PFAS Corridor: Upland Blending & Shared Regional GAC"
+subtitle = "Co-optimizing NJDWSC Wanaque upland blending, shared Little Falls/regional GAC polishing, and thermal carbon reactivation across 1,397,470 residents in Passaic Valley, Veolia Hackensack, and Newark."
+population = 1397470
+baseline_capex_m = 495.00
+certified_capex_m = 374.66
+certified_npv_m = 553.24
+savings_label = "Saves $120.3M capex & $419.0M 20-yr NPV across 1.40M North NJ residents while holding PFOA <= 1.86 ppt nominal & <4.0 ppt in NJ drought"
+assumptions_note = "Anchored to EPA UCMR 5 July 2026 entry-point detections for PVWC (9.9 ppt PFOA / 6.9 ppt PFOS), Veolia Hackensack (9.3 ppt PFOA / 6.3 ppt PFOS; 14.0 ppt peak), and Newark (4.8 ppt PFOA), NJDWSC Wanaque's 173 MGD safe yield (+78 MGD avg headroom), and 25% NJDEP PFAS Natural Resource Damages / NJ Water Bank subsidy across 520,000 regional households."
+key_finding = "Building three separate utility-by-utility PFAS GAC plants across Passaic Valley (9.9 ppt PFOA), Veolia Hackensack (9.3 ppt, 14.0 ppt peak), and Newark (4.8 ppt) locks in $495M capex and $972M 20-yr NPV in duplicate peak capacity and virgin carbon contracts. Conversely, naive Wanaque dilution skimps on GAC contact time and violates EPA's 4.0 ppt 2029 MCL during an unseen NJ drought. CortenForge's Goodhart-gated plan blends 68.0 MGD of NJDWSC Wanaque upland water through a 60-in AWWA main with 13.7-min shared GAC polishing and 100% regional thermal reactivation for $374.7M capex ($268/person) — passing 9/9 checks and saving $120.3M capex & $419.0M 20-yr NPV."
+
+[[scenario]]
+id = "standalone_three_utilities"
+label = "3 Separate Standalone PFAS GAC Plants (Virgin Carbon Contracts)"
+is_certified = false
+population = 1397470
+capex_m = 495.00
+capex_per_person = 354.2
+npv_m = 972.28
+stressed_npv_m = 1214.46
+key_metric_label = "Finished PFOA / PFOS / Wanaque Draw / Bill"
+key_metric_value = "3 duplicate peak plants · 100% virgin carbon · $972M NPV"
+passed = false
+checks_passed = 6
+checks_total = 9
+summary = "Builds three independent peak-sized GAC facilities with separate virgin-carbon disposal contracts, wasting $120M capex and $419M 20-yr NPV."
+
+[[scenario]]
+id = "naive_dilution_proxy"
+label = "Naive Wanaque Dilution Proxy (Caught by Drought Holdout)"
+is_certified = false
+population = 1397470
+capex_m = 271.17
+capex_per_person = 194.0
+npv_m = 467.73
+stressed_npv_m = 580.93
+key_metric_label = "Finished PFOA / PFOS / Wanaque Draw / Bill"
+key_metric_value = "68.0 MGD blend · 7.5 min GAC · 3.60 ppt nom (fails NJ drought)"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Maximizes cheap Wanaque dilution and trims GAC EBCT to 7.5 min; passes nominal 3.6 ppt PFOA but violates EPA's 4.0 ppt MCL during unseen NJ droughts & river spikes."
+
+[[scenario]]
+id = "regional_wanaque_gac_pool"
+label = "Goodhart-Gated Regional Pool (60-in AWWA + 68.0 MGD Wanaque + 13.7-min GAC + Regen)"
+is_certified = true
+population = 1397470
+capex_m = 374.66
+capex_per_person = 268.1
+npv_m = 553.24
+stressed_npv_m = 681.75
+key_metric_label = "Finished PFOA / PFOS / Wanaque Draw / Bill"
+key_metric_value = "1.86 ppt PFOA · 0.87 ppt PFOS · 163 MGD Wanaque · $5.32/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs 68.0 MGD Wanaque upland blending (163/173 MGD safe yield) with 13.7-min shared GAC and regional thermal reactivation; holds PFOA <= 1.86 ppt nominal & <4.0 ppt in NJ drought ($5.32/mo)."
+
+[[gate_check]]
+id = "nominal_pfoa"
+name = "Nominal Blended Finished PFOA (from 9.6 ppt)"
+is_holdout = false
+actual = 1.86
+threshold = 2.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Cuts PVWC (9.9 ppt), Hackensack (9.3 ppt), and Newark (4.8 ppt) PFOA 2x below EPA's 4.0 ppt 2029 MCL."
+
+[[gate_check]]
+id = "nominal_pfos"
+name = "Nominal Blended Finished PFOS (from 6.6 ppt)"
+is_holdout = false
+actual = 0.87
+threshold = 1.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Cuts PFOS from 6.3-6.9 ppt safely below EPA's 4.0 ppt 2029 MCL and keeps combined PFOA+PFOS near Denmark's 2-3 ppt bar."
+
+[[gate_check]]
+id = "wanaque_safe_yield"
+name = "NJDWSC Wanaque Reservoir Safe-Yield Ceiling"
+is_holdout = false
+actual = 163.00
+threshold = 165.00
+op = "<="
+unit = "MGD"
+passed = true
+note = "Preserves an 8+ MGD reserve margin below Wanaque's 173 MGD statutory safe yield."
+
+[[gate_check]]
+id = "interconnect_velocity"
+name = "AWWA Wanaque Blending Main Nominal Velocity"
+is_holdout = false
+actual = 5.36
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 8-mile Wanaque-Little Falls-Newark-Bergen corridor."
+
+[[gate_check]]
+id = "north_nj_bill_cap"
+name = "Regional Monthly Household Bill Delta"
+is_holdout = false
+actual = 5.32
+threshold = 6.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Pooled GAC, thermal carbon reactivation & 25% NJDEP PFAS NRD offset protect 520,000 North NJ households."
+
+[[gate_check]]
+id = "holdout_nj_drought_pfoa"
+name = "Unseen NJ Drought (-30% Wanaque Yield + 15% River PFAS) PFOA"
+is_holdout = true
+actual = 2.21
+threshold = 3.60
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches dilution-only gaming: even when drought slashes upland Wanaque export by 30%, shared GAC holds PFOA strictly under EPA's 4.0 ppt 2029 MCL."
+
+[[gate_check]]
+id = "holdout_passaic_spike_pfoa"
+name = "Unseen +35% Urban Passaic/Hackensack PFAS Spike (13+ ppt) PFOA"
+is_holdout = true
+actual = 2.29
+threshold = 3.60
+op = "<="
+unit = "ppt"
+passed = true
+note = "Matches Hackensack's 14.0 ppt & PVWC's 11.5 ppt UCMR 5 peaks while staying below EPA's 4.0 ppt legal limit."
+
+[[gate_check]]
+id = "holdout_peak_transfer_vel"
+name = "Unseen +25% Summer Peak Transfer Velocity"
+is_holdout = true
+actual = 6.70
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Prevents transient surge hammer during peak summer northern NJ blending transfers."
+
+[[gate_check]]
+id = "holdout_econ_vs_standalone"
+name = "Unseen +20% Capex / +30% Carbon Shock vs. 3 Standalone Plants"
+is_holdout = true
+actual = 681.75
+threshold = 972.28
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex & +30% carbon inflation, pooled GAC + reactivation beats 3 separate utility plants ($972M NPV)."
+

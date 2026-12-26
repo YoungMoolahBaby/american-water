@@ -1,0 +1,9 @@
+[package]
+name = "american-water-nj-trenton-mercer"
+version = "0.1.0"
+edition = "2021"
+description = "Goodhart-gated CortenForge co-design model for Trenton Water Works & Mercer County 5-municipality regionalization."
+publish = false
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }

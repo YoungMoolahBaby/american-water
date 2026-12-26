@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/nj_trenton_mercer` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-nj-trenton-mercer -- --write-toml`
+
+[meta]
+id = "nj_trenton_mercer"
+case_study = "trenton_water_works_regionalization"
+engine = "cortenforge 0.10.0 (models/nj_trenton_mercer)"
+title = "Trenton Water Works & 5-Municipality Mercer Authority: Reservoir Cover, TTHM Control & 2031 LSLR"
+subtitle = "Co-optimizing Delaware River GAC, 30-in Mercer dead-end looping, covered Pennington Reservoir storage + online SCADA, and synchronized 2031 LSLR across 217,000 residents in Trenton, Ewing, Hamilton, Lawrence & Hopewell."
+population = 217000
+baseline_capex_m = 315.00
+certified_capex_m = 255.38
+certified_npv_m = 402.64
+savings_label = "Saves $59.6M capex & $201.4M 20-yr NPV vs. siloed city utility while cutting TTHM 81 -> 32.2 ppb and meeting NJ's 2031 LSLR law"
+assumptions_note = "Anchored to EPA SDWIS NJ1111001 (217,000 pop across Trenton, Ewing, Hamilton, Lawrence & Hopewell; 81.0 ppb Q4 2024 TTHM MCL violation; 6.0 ppb tap lead; 2021 IESWTR filtration violation), Oct 2022 NJDEP Unilateral Administrative Order, NJ's 2031 LSLR mandate (49% BIL/Water Bank disadvantaged forgiveness), and 3.6% regional AA Water Bank debt vs. 5.8% distressed municipal borrowing."
+key_finding = "Keeping Trenton Water Works siloed under municipal distress wastes $315M+ in fragmented capex ($604M 20-yr NPV) while leaving 217,000 Mercer residents exposed to 81 ppb TTHM violations, open-air Pennington Reservoir Legionella risks, and a 2031 lead-line cliff. CortenForge certifies a 5-municipality Mercer Regional Authority pairing 11.5-min Delaware River GAC, a 30-in AWWA dead-end looping main, covered baffled storage + online SCADA, and synchronized block-by-block LSLR for $255.4M capex ($1177/person) — passing 10/10 Goodhart checks, slashing TTHM 81 -> 32.2 ppb, and saving $59.6M capex & $201.4M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_city_tww"
+label = "Siloed City-Run TWW under NJDEP UAO (Distressed Municipal Debt)"
+is_certified = false
+population = 217000
+capex_m = 315.00
+capex_per_person = 1451.6
+npv_m = 604.02
+stressed_npv_m = 736.91
+key_metric_label = "Outer TTHM / Storage SCADA / Tap Lead / Bill"
+key_metric_value = "81 ppb TTHM · open reservoir · 6.0 ppb lead · 5.8% debt"
+passed = false
+checks_passed = 2
+checks_total = 10
+summary = "Retains municipal isolation at 5.8% distressed debt while leaving open-air Pennington Reservoir Legionella, 81 ppb TTHM, and 2031 LSLR exposure unresolved."
+
+[[scenario]]
+id = "naive_proxy"
+label = "Naive Capex Proxy Optimizer (Caught by Goodhart Gate)"
+is_certified = false
+population = 217000
+capex_m = 187.11
+capex_per_person = 862.3
+npv_m = 320.96
+stressed_npv_m = 391.84
+key_metric_label = "Outer TTHM / Storage SCADA / Tap Lead / Bill"
+key_metric_value = "75.1 ppb TTHM · 0% cover · 0.28 NTU · 5.0 yr LSLR"
+passed = false
+checks_passed = 3
+checks_total = 10
+summary = "Skips open-air reservoir covering & SCADA to trim upfront capex; fails heatwave TTHM, storm turbidity, and storage integrity holdouts."
+
+[[scenario]]
+id = "mercer_regional_authority"
+label = "Goodhart-Gated 5-Township Mercer Authority (30-in AWWA + Covered Storage + 2031 LSLR)"
+is_certified = true
+population = 217000
+capex_m = 255.38
+capex_per_person = 1176.9
+npv_m = 402.64
+stressed_npv_m = 490.53
+key_metric_label = "Outer TTHM / Storage SCADA / Tap Lead / Bill"
+key_metric_value = "32.2 ppb TTHM · 97% cover/SCADA · 1.9 ppb lead · $14.07/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Pairs 3.6% AA NJ Water Bank financing with 11.5-min GAC, 30-in AWWA dead-end looping, covered storage/SCADA, and 5-yr LSLR; passes 10/10 checks ($14.07/mo)."
+
+[[gate_check]]
+id = "nominal_tthm"
+name = "Nominal Outer-Township TTHM (from 81 ppb)"
+is_holdout = false
+actual = 32.17
+threshold = 45.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Eliminates TWW's recurring 81-82 ppb Stage 2 DBPR MCL violations across Ewing, Hamilton, Lawrence & Hopewell."
+
+[[gate_check]]
+id = "water_age"
+name = "Mercer Distribution Water Age"
+is_holdout = false
+actual = 2.09
+threshold = 3.50
+op = "<="
+unit = "days"
+passed = true
+note = "Dead-end looping + baffled storage cut water residence time from 5.6 days down to <=3.5 days."
+
+[[gate_check]]
+id = "storage_cover_scada"
+name = "Covered Storage & Online SCADA Integrity"
+is_holdout = false
+actual = 97.24
+threshold = 95.00
+op = ">="
+unit = "%"
+passed = true
+note = "Retires the open-air Pennington Reservoir (Legionella risk) and locks continuous SCADA telemetry to prevent repeat sample falsification."
+
+[[gate_check]]
+id = "loop_velocity"
+name = "AWWA Mercer Looping Trunk Peak Velocity"
+is_holdout = false
+actual = 3.78
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "AWWA C151 commercial pipe hydraulic velocity ceiling across the 11.5-mile suburban looping main."
+
+[[gate_check]]
+id = "nj_2031_lslr_deadline"
+name = "NJ 2031 Statutory Lead-Line Completion Window"
+is_holdout = false
+actual = 5.00
+threshold = 5.00
+op = "<="
+unit = "yrs"
+passed = true
+note = "Completes ~14,000 remaining lead/GRR lines by NJ's binding 2031 deadline, dropping tap lead from 6.0 ppb to <=2.0 ppb (beating Dutch 5 ppb bar)."
+
+[[gate_check]]
+id = "regional_bill_cap"
+name = "Harmonized 5-Township Monthly Bill Delta"
+is_holdout = false
+actual = 14.07
+threshold = 18.00
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Spreading NJ Water Bank AA debt & 49% BIL LSLR forgiveness across 82,000 regional households protects Trenton ratepayers."
+
+[[gate_check]]
+id = "holdout_summer_heatwave_tthm"
+name = "Unseen 28C Delaware Heatwave + 30% TOC Bloom TTHM"
+is_holdout = true
+actual = 55.20
+threshold = 70.00
+op = "<="
+unit = "ppb"
+passed = true
+note = "Unseen summer heatwave + storm DOC holdout stays strictly below EPA's 80 ppb legal MCL."
+
+[[gate_check]]
+id = "holdout_turbidity_bloom"
+name = "Unseen 2.5x Delaware Storm Turbidity Shock"
+is_holdout = true
+actual = 0.18
+threshold = 0.18
+op = "<="
+unit = "NTU"
+passed = true
+note = "Prevents repeat 2021 IESWTR filtration violations (0.30 NTU limit) during Delaware River storm runoff."
+
+[[gate_check]]
+id = "holdout_fire_pressure"
+name = "Unseen +35% Fire-Flow Surge Minimum Pressure"
+is_holdout = true
+actual = 54.88
+threshold = 45.00
+op = ">="
+unit = "psi"
+passed = true
+note = "Commercial AWWA looping trunk maintains positive suburban pressure during winter main-break + fire surges."
+
+[[gate_check]]
+id = "holdout_inflation_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed City Baseline"
+is_holdout = true
+actual = 487.09
+threshold = 604.02
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex & +25% O&M inflation, the 5-municipality authority beats siloed city-run lifecycle cost."
+

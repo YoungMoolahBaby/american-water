@@ -13,7 +13,7 @@ jurisdiction = "new_jersey"
 name = "New Jersey Department of Environmental Protection (NJDEP)"
 role = "regulator"
 owns = "Holds Safe Drinking Water Act primacy for 555 community systems; enforces stricter state MCLs (Arsenic 5 ppb, PFNA 13 ppt, PFOA 14 ppt, PFOS 13 ppt), the 2021 Lead Service Line Replacement Law (2031 deadline), Unilateral Administrative Orders (Trenton Water Works), and co-manages the NJ Water Bank."
-cannot_do = "Cannot directly set water utility rates or take permanent ownership of chronically failing municipal water systems without legislative/local action, and does not enforce SDWA MCLs on ~967,853 private domestic well residents (outside real-estate transfer tests)."
+cannot_do = "Cannot directly set water utility rates or take permanent ownership of chronically failing municipal water systems without legislative/local action, and does not enforce SDWA MCLs on ~966,024 private domestic well residents (outside real-estate transfer tests)."
 source = "https://www.nj.gov/dep/watersupply/"
 
 [[body]]
@@ -49,7 +49,7 @@ jurisdiction = "new_jersey"
 name = "555 Community Utilities (Investor-Owned Utilities, MUAs, & Municipal Boards)"
 role = "operator"
 owns = "Operate surface-water plants and dense urban/suburban distribution networks — ranging from NJ American Water (investing >$780M/yr statewide) and Newark (which replaced ~23,000 lead lines) to troubled municipal systems like Trenton Water Works."
-cannot_do = "156 of 265 UCMR 5 tested utilities (serving 6.81M people) now face a massive capital cliff to drop PFOA/PFOS below 4 ppt by 2029 while simultaneously removing 205,771 lead/GRR lines by 2031."
+cannot_do = "156 of 265 UCMR 5 tested utilities (serving 6.81M people) now face a massive capital cliff to drop PFOA/PFOS below 4 ppt by 2029 while simultaneously removing 206,711 lead/GRR lines by 2031."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=NJ&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
@@ -174,7 +174,7 @@ period_note = "Federal BIL/IIJA SFY 2022–2027"
 total_million_low = 245.0
 total_million_high = 500.0
 eligible_fixes = ["lead_line_replacement"]
-bottleneck = "Roughly $500M total BIL LSLR allotment through SFY 2027 (with 49% / ~$245M reserved as grant-like principal forgiveness for disadvantaged communities) — finite federal aid that covers only a fraction of NJ's 205,771 remaining lead/GRR lines ($2B–$3B+)."
+bottleneck = "Roughly $500M total BIL LSLR allotment through SFY 2027 (with 49% / ~$245M reserved as grant-like principal forgiveness for disadvantaged communities) — finite federal aid that covers only a fraction of NJ's 206,711 remaining lead/GRR lines ($2B–$3B+)."
 source = "https://www.nj.gov/dep/watersupply/dws-lead.html"
 
 [[funding_stream]]
@@ -205,13 +205,13 @@ source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-
 
 [[seam]]
 id = "nj_2031_lead_mandate"
-title = "205,771 projected lead/GRR lines under NJ's 2031 deadline (6 years ahead of EPA)"
+title = "206,711 projected lead/GRR lines under NJ's 2031 deadline (6 years ahead of EPA)"
 bodies = ["nj_dep", "nj_ibank", "nj_bpu", "local_utilities"]
 metrics = ["lead_lines", "funding_need"]
 standards = ["lead"]
 fixes = ["lead_line_replacement", "corrosion_control", "pou_nsf53_carbon"]
 cities = ["newark", "hackensack_veolia", "trenton"]
-what_drops = "Newark proved block-by-block removal works (~23,000 lead lines replaced, cutting 90th-pct lead to 4.0 ppb), yet 205,771 projected lead/GRR lines remain statewide (21.6 per 1,000 residents) and major systems like Veolia Hackensack (5.8 ppb; was 11.0 ppb) and Trenton Water Works (6.0 ppb) still exceed the Dutch 5 ppb legal bar."
+what_drops = "Newark proved block-by-block removal works (~23,000 lead lines replaced, cutting 90th-pct lead to 4.0 ppb), yet 206,711 projected lead/GRR lines remain statewide (21.6 per 1,000 residents) and major systems like Veolia Hackensack (5.8 ppb; was 11.0 ppb) and Trenton Water Works (6.0 ppb) still exceed the Dutch 5 ppb legal bar."
 state_lever = "Replicate Newark's mandatory full public+private block-by-block ordinance statewide with NJ Water Bank principal forgiveness so disadvantaged cities meet New Jersey's 2031 statutory deadline."
 benchmark_contrast = "The Netherlands enforces a 5 ppb legal lead limit with nearly zero remaining lead service lines."
 source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
@@ -231,13 +231,13 @@ source = "https://data.epa.gov/efservice/VIOLATION/PWSID/NJ1111001/IS_HEALTH_BAS
 
 [[seam]]
 id = "road_salt_and_private_wells"
-title = "Winter road-salt sodium spikes (99 ppm in Raritan) and 967,853 private-well residents"
+title = "Winter road-salt sodium spikes (99 ppm in Raritan) and 966,024 private-well residents"
 bodies = ["nj_dep", "local_utilities"]
 metrics = ["private_well_people"]
 standards = ["sodium", "arsenic", "nitrate", "manganese"]
 fixes = ["centralized_ro", "pou_reverse_osmosis", "source_protection"]
 cities = ["raritan_njaw"]
-what_drops = "NJAW Raritan's 2025 CCR recorded sodium up to 99 ppm — nearly double NJDEP's 50 ppm secondary limit and 5x EPA's 20 ppm low-sodium advisory — driven by urban road-salt runoff, while 967,853 residents (10.1% of NJ) drink from private wells (where NJ's Private Well Testing Act only triggers at home sale/lease, leaving owner-occupied wells untested for decades against NJ's 5 ppb arsenic geology)."
+what_drops = "NJAW Raritan's 2025 CCR recorded sodium up to 99 ppm — nearly double NJDEP's 50 ppm secondary limit and 5x EPA's 20 ppm low-sodium advisory — driven by urban road-salt runoff, while 966,024 residents (10.1% of NJ) drink from private wells (where NJ's Private Well Testing Act only triggers at home sale/lease, leaving owner-occupied wells untested for decades against NJ's 5 ppb arsenic geology)."
 state_lever = "Require watershed salt-reduction plans across NJDOT/county highways feeding Raritan and Passaic intakes, and expand periodic NJDEP Private Well Testing Act outreach & arsenic/PFAS filter rebates."
 benchmark_contrast = "Denmark maps and protects 100% of drinking-water catchments and delivers low-sodium groundwater without road-salt contamination."
 source = "https://www.amwater.com/ccr/raritan.pdf"

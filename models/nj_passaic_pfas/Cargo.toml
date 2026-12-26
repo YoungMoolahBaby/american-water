@@ -1,0 +1,9 @@
+[package]
+name = "american-water-nj-passaic-pfas"
+version = "0.1.0"
+edition = "2021"
+description = "Goodhart-gated CortenForge co-design model for Northern NJ Passaic/Wanaque PFAS blending & shared GAC polishing."
+publish = false
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }
