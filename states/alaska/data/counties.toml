@@ -37,6 +37,7 @@ max_lead_ppb = 4.22
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+tier1_acute_cws = 1
 
 [[county]]
 fips = "02016"
@@ -63,6 +64,7 @@ max_lead_ppb = 13
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 3
 
 [[county]]
 fips = "02020"
@@ -93,6 +95,8 @@ max_pfas_ppt = 11.2
 max_pfas_name = "PFHxS"
 pfas_exceed_cws = 1
 pfas_tested_cws = 5
+lsl_notice_cws = 9
+tier1_acute_cws = 1
 
 [[county]]
 fips = "02050"
@@ -121,6 +125,7 @@ max_lead_ppb = 10.2
 lead_over_5ppb_cws = 13
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+tier1_acute_cws = 2
 
 [[county]]
 fips = "02060"
@@ -173,6 +178,8 @@ pfas_tested_cws = 2
 unreg_pfas_cws = 1
 max_unreg_pfas_ppt = 37.1
 max_unreg_pfas_name = "PFBA"
+lsl_notice_cws = 3
+tier1_acute_cws = 1
 
 [[county]]
 fips = "02066"
@@ -251,6 +258,7 @@ max_lead_ppb = 11
 lead_over_5ppb_cws = 4
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 1
 
 [[county]]
 fips = "02090"
@@ -284,6 +292,8 @@ pfas_tested_cws = 6
 unreg_pfas_cws = 4
 max_unreg_pfas_ppt = 4.3
 max_unreg_pfas_name = "PFHxA"
+lsl_notice_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "02100"
@@ -309,6 +319,7 @@ max_lead_ppb = 0.61
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+tier1_acute_cws = 1
 
 [[county]]
 fips = "02105"
@@ -354,6 +365,7 @@ max_lead_ppb = 1.2
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 1
 
 [[county]]
 fips = "02122"
@@ -384,6 +396,8 @@ lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
 max_lithium_ppb = 9
+formal_enf_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "02130"
@@ -413,6 +427,8 @@ max_lead_ppb = 9
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+formal_enf_cws = 1
+tier1_acute_cws = 2
 
 [[county]]
 fips = "02150"
@@ -465,6 +481,7 @@ max_lead_ppb = 4.9
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+tier1_acute_cws = 2
 
 [[county]]
 fips = "02164"
@@ -492,6 +509,7 @@ max_lead_ppb = 3.41
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+tier1_acute_cws = 1
 
 [[county]]
 fips = "02170"
@@ -521,6 +539,8 @@ max_pfas_ppt = 4.2
 max_pfas_name = "PFHxS"
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+lsl_notice_cws = 7
+tier1_acute_cws = 2
 
 [[county]]
 fips = "02180"
@@ -549,6 +569,7 @@ max_lead_ppb = 9
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+tier1_acute_cws = 4
 
 [[county]]
 fips = "02185"
@@ -607,6 +628,7 @@ max_lead_ppb = 45
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+tier1_acute_cws = 3
 
 [[county]]
 fips = "02195"
@@ -722,6 +744,8 @@ max_lead_ppb = 10
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "02275"
@@ -799,6 +823,7 @@ max_lead_ppb = 9
 lead_over_5ppb_cws = 3
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+tier1_acute_cws = 3
 
 [[utility]]
 pwsid = "AK2260244"
@@ -827,6 +852,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 4.22
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "AK2262199"
@@ -909,6 +935,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0.7
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2260595"
@@ -923,6 +950,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 13
 lead_year = 2024
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2260074"
@@ -951,6 +979,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 3.7
 lead_year = 2023
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2260278"
@@ -977,6 +1006,7 @@ lead_year = 2024
 pfas_peak_ppt = 11.2
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = true
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2211423"
@@ -1017,6 +1047,7 @@ serious_violator = false
 lead_90th_ppb = 2.82
 lead_year = 2024
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2211075"
@@ -1119,6 +1150,7 @@ serious_violator = false
 lead_90th_ppb = 3
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2211619"
@@ -1174,6 +1206,7 @@ serious_violator = false
 lead_90th_ppb = 0.48
 lead_year = 2024
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2210485"
@@ -1347,6 +1380,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 5
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2210697"
@@ -1429,6 +1463,7 @@ serious_violator = false
 lead_90th_ppb = 1.63
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2211130"
@@ -1468,6 +1503,7 @@ serious_violator = false
 lead_90th_ppb = 0.9
 lead_year = 2024
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2217576"
@@ -1549,6 +1585,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AK2215524"
@@ -1849,6 +1887,7 @@ serious_violator = false
 lead_90th_ppb = 0.73
 lead_year = 2024
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2211708"
@@ -2252,6 +2291,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 2.7
 lead_year = 2026
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AK2272756"
@@ -2306,6 +2346,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 7.9
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "AK2271253"
@@ -2388,6 +2429,7 @@ serious_violator = false
 lead_90th_ppb = 4.7
 lead_year = 2024
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2293205"
@@ -2404,6 +2446,7 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 37.1
 unreg_pfas_peak_name = "PFBA"
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2291229"
@@ -2458,6 +2501,8 @@ vio_causes = ["HAA5", "SWTR"]
 lead_90th_ppb = 2.3
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AK2291952"
@@ -2686,6 +2731,7 @@ vio_causes = ["GW Rule"]
 lead_90th_ppb = 0.37
 lead_year = 2026
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2261282"
@@ -2815,6 +2861,7 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 3.7
 unreg_pfas_peak_name = "PFHxA"
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2310900"
@@ -3083,6 +3130,7 @@ vio_causes = ["Coliform", "LCR"]
 lead_90th_ppb = 1.5
 lead_year = 2024
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AK2310934"
@@ -3167,6 +3215,7 @@ vio_causes = ["SWTR", "LCR"]
 lead_90th_ppb = 0.61
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 4
 
 [[utility]]
 pwsid = "AK2110562"
@@ -3193,6 +3242,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2110318"
@@ -3314,6 +3364,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 1.4
 lead_year = 2026
 pfas_exceeds_epa = false
+tier1_acute_3yr = 3
 
 [[utility]]
 pwsid = "AK2241648"
@@ -3395,6 +3446,8 @@ vio_causes = ["Arsenic"]
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AK2247953"
@@ -3688,6 +3741,7 @@ vio_causes = ["HAA5", "SWTR", "TTHM"]
 lead_90th_ppb = 1.85
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 3
 
 [[utility]]
 pwsid = "AK2120436"
@@ -3747,6 +3801,9 @@ vio_causes = ["Coliform"]
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 3
 
 [[utility]]
 pwsid = "AK2121479"
@@ -3936,6 +3993,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 0
 lead_year = 2027
 pfas_exceeds_epa = false
+tier1_acute_3yr = 4
 
 [[utility]]
 pwsid = "AK2272004"
@@ -3992,6 +4050,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 0
 lead_year = 2023
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AK2270168"
@@ -4078,6 +4137,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 3
 
 [[utility]]
 pwsid = "AK2261096"
@@ -4249,6 +4309,7 @@ serious_violator = false
 lead_90th_ppb = 1.6
 lead_year = 2023
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2224167"
@@ -4504,6 +4565,8 @@ vio_causes = ["GW Rule"]
 lead_90th_ppb = 1.1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "AK2224117"
@@ -4624,6 +4687,7 @@ serious_violator = false
 lead_90th_ppb = 4.1
 lead_year = 2024
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2224329"
@@ -4690,6 +4754,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2026
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2220515"
@@ -4889,6 +4954,8 @@ vio_causes = ["Coliform"]
 lead_90th_ppb = 0.7
 lead_year = 2026
 pfas_exceeds_epa = false
+lsl_notice = true
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AK2220159"
@@ -5015,6 +5082,7 @@ serious_violator = false
 lead_90th_ppb = 4.6
 lead_year = 2024
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2227547"
@@ -5041,6 +5109,7 @@ serious_violator = false
 lead_90th_ppb = 13
 lead_year = 2024
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AK2227220"
@@ -5238,6 +5307,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 1.4
 lead_year = 2026
 pfas_exceeds_epa = false
+tier1_acute_3yr = 4
 
 [[utility]]
 pwsid = "AK2340751"
@@ -5344,6 +5414,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 9
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "AK2340167"
@@ -5372,6 +5443,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 4.2
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 3
 
 [[utility]]
 pwsid = "AK2340507"
@@ -5430,6 +5502,7 @@ vio_causes = ["Arsenic", "Nitrate"]
 lead_90th_ppb = 6
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "AK2320078"
@@ -5580,6 +5653,7 @@ vio_causes = ["SWTR", "LCR", "TTHM"]
 lead_90th_ppb = 1.7
 lead_year = 2023
 pfas_exceeds_epa = false
+tier1_acute_3yr = 7
 
 [[utility]]
 pwsid = "AK2340109"
@@ -5610,6 +5684,7 @@ vio_causes = ["SWTR", "HAA5"]
 lead_90th_ppb = 2.2
 lead_year = 2026
 pfas_exceeds_epa = false
+tier1_acute_3yr = 14
 
 [[utility]]
 pwsid = "AK2340159"
@@ -5650,6 +5725,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 0
 lead_year = 2024
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AK2340361"
@@ -5878,6 +5954,8 @@ serious_violator = false
 lead_90th_ppb = 6.3
 lead_year = 2026
 pfas_exceeds_epa = false
+lsl_notice = true
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AK2370879"
@@ -6046,6 +6124,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 1.6
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 5
 
 [[utility]]
 pwsid = "AK2360785"
@@ -6101,6 +6180,7 @@ vio_causes = ["SWTR", "LCR"]
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "AK2300159"
@@ -6141,6 +6221,7 @@ serious_violator = false
 lead_90th_ppb = 1.2
 lead_year = 2026
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "AK2300222"

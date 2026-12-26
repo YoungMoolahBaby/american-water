@@ -110,6 +110,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 1
 max_lithium_ppb = 52
 lithium_over_10ppb_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "46011"
@@ -165,6 +166,7 @@ max_unreg_pfas_ppt = 8.1
 max_unreg_pfas_name = "PFBA"
 max_lithium_ppb = 137
 lithium_over_10ppb_cws = 2
+tier1_acute_cws = 1
 
 [[county]]
 fips = "46015"
@@ -408,6 +410,8 @@ max_lead_ppb = 7
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+formal_enf_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "46035"
@@ -1298,6 +1302,7 @@ pfas_exceed_cws = 1
 pfas_tested_cws = 5
 max_lithium_ppb = 238
 lithium_over_10ppb_cws = 4
+tier1_acute_cws = 1
 
 [[county]]
 fips = "46105"
@@ -1412,6 +1417,7 @@ max_lead_ppb = 10
 lead_over_5ppb_cws = 4
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+tier1_acute_cws = 1
 
 [[county]]
 fips = "46117"
@@ -1819,6 +1825,7 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 1
 lead_year = 2024
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "SD4600337"
@@ -2068,6 +2075,7 @@ unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 8.1
 unreg_pfas_peak_name = "PFBA"
 lithium_peak_ppb = 100
+tier1_acute_3yr = 6
 
 [[utility]]
 pwsid = "SD4600882"
@@ -3042,6 +3050,9 @@ vio_causes = ["Coliform", "LCR"]
 lead_90th_ppb = 3
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "SD4600329"
@@ -6885,6 +6896,7 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2023
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "SD4602356"
@@ -7333,6 +7345,7 @@ vio_causes = ["Coliform"]
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "SD4600065"

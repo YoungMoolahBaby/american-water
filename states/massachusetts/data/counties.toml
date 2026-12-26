@@ -45,6 +45,7 @@ pfas_tested_cws = 20
 unreg_pfas_cws = 8
 max_unreg_pfas_ppt = 59.4
 max_unreg_pfas_name = "PFPeA"
+formal_enf_cws = 11
 
 [[county]]
 fips = "25003"
@@ -76,6 +77,7 @@ pfas_exceed_cws = 1
 pfas_tested_cws = 8
 max_lithium_ppb = 10.2
 lithium_over_10ppb_cws = 1
+formal_enf_cws = 4
 
 [[county]]
 fips = "25005"
@@ -109,6 +111,7 @@ pfas_tested_cws = 18
 unreg_pfas_cws = 11
 max_unreg_pfas_ppt = 58.8
 max_unreg_pfas_name = "PFHxA"
+formal_enf_cws = 13
 
 [[county]]
 fips = "25007"
@@ -136,6 +139,7 @@ pfas_tested_cws = 3
 unreg_pfas_cws = 1
 max_unreg_pfas_ppt = 4
 max_unreg_pfas_name = "PFHxA"
+formal_enf_cws = 2
 
 [[county]]
 fips = "25009"
@@ -171,6 +175,7 @@ max_unreg_pfas_ppt = 20.6
 max_unreg_pfas_name = "PFHxA"
 max_lithium_ppb = 16.9
 lithium_over_10ppb_cws = 2
+formal_enf_cws = 15
 
 [[county]]
 fips = "25011"
@@ -203,6 +208,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 5
 max_lithium_ppb = 22.9
 lithium_over_10ppb_cws = 1
+formal_enf_cws = 3
 
 [[county]]
 fips = "25013"
@@ -236,6 +242,7 @@ max_unreg_pfas_ppt = 5.5
 max_unreg_pfas_name = "PFBA"
 max_lithium_ppb = 10.7
 lithium_over_10ppb_cws = 1
+formal_enf_cws = 10
 
 [[county]]
 fips = "25015"
@@ -271,6 +278,7 @@ max_unreg_pfas_ppt = 60.8
 max_unreg_pfas_name = "PFHxA"
 max_lithium_ppb = 11.4
 lithium_over_10ppb_cws = 1
+formal_enf_cws = 6
 
 [[county]]
 fips = "25017"
@@ -306,6 +314,8 @@ max_unreg_pfas_ppt = 20.6
 max_unreg_pfas_name = "PFBA"
 max_lithium_ppb = 74
 lithium_over_10ppb_cws = 2
+formal_enf_cws = 42
+tier1_acute_cws = 1
 
 [[county]]
 fips = "25019"
@@ -327,6 +337,7 @@ max_lead_ppb = 2
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+formal_enf_cws = 2
 
 [[county]]
 fips = "25021"
@@ -360,6 +371,8 @@ pfas_tested_cws = 27
 unreg_pfas_cws = 20
 max_unreg_pfas_ppt = 17.6
 max_unreg_pfas_name = "PFBS"
+formal_enf_cws = 18
+tier1_acute_cws = 1
 
 [[county]]
 fips = "25023"
@@ -394,6 +407,8 @@ max_unreg_pfas_ppt = 46.6
 max_unreg_pfas_name = "PFPeA"
 max_lithium_ppb = 19.3
 lithium_over_10ppb_cws = 1
+formal_enf_cws = 24
+tier1_acute_cws = 2
 
 [[county]]
 fips = "25025"
@@ -420,6 +435,7 @@ pfas_tested_cws = 4
 unreg_pfas_cws = 1
 max_unreg_pfas_ppt = 6.2
 max_unreg_pfas_name = "6:2 FTS"
+formal_enf_cws = 2
 
 [[county]]
 fips = "25027"
@@ -454,6 +470,7 @@ max_unreg_pfas_ppt = 16.2
 max_unreg_pfas_name = "PFBA"
 max_lithium_ppb = 11.1
 lithium_over_10ppb_cws = 1
+formal_enf_cws = 32
 
 [[utility]]
 pwsid = "MA4096000"
@@ -512,6 +529,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 7.5
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4126000"
@@ -571,6 +590,8 @@ serious_violator = false
 lead_90th_ppb = 3.4
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4020004"
@@ -588,6 +609,8 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 29.8
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4055000"
@@ -615,6 +638,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4036000"
@@ -659,6 +684,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4036001"
@@ -700,6 +727,8 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 1.5
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4020000"
@@ -756,6 +785,8 @@ serious_violator = false
 lead_90th_ppb = 3
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4036015"
@@ -770,6 +801,8 @@ serious_violator = false
 lead_90th_ppb = 5
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4172033"
@@ -794,6 +827,8 @@ serious_violator = false
 lead_90th_ppb = 1.85
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4318040"
@@ -833,6 +868,8 @@ serious_violator = false
 lead_90th_ppb = 9.3
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4172035"
@@ -846,6 +883,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4300040"
@@ -898,6 +937,8 @@ lead_year = 2025
 pfas_peak_ppt = 5.9
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1152000"
@@ -1026,6 +1067,8 @@ serious_violator = false
 lead_90th_ppb = 1.66
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1090000"
@@ -1280,6 +1323,8 @@ serious_violator = false
 lead_90th_ppb = 0.36
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1132008"
@@ -1331,6 +1376,8 @@ serious_violator = false
 lead_90th_ppb = 0.55
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1249008"
@@ -1406,6 +1453,8 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4201000"
@@ -1435,6 +1484,8 @@ serious_violator = false
 lead_90th_ppb = 12
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4293000"
@@ -1485,6 +1536,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 14
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4088000"
@@ -1522,6 +1575,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 20.7
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4167000"
@@ -1558,6 +1613,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 4
 unreg_pfas_peak_ppt = 4.9
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4273000"
@@ -1588,6 +1645,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 4
 unreg_pfas_peak_ppt = 10.9
 unreg_pfas_peak_name = "PFBA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4094000"
@@ -1634,6 +1693,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 58.8
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4003000"
@@ -1668,6 +1729,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 3.5
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4245002"
@@ -1723,6 +1786,8 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4334090"
@@ -1749,6 +1814,8 @@ serious_violator = false
 lead_90th_ppb = 0.75
 lead_year = 2022
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4334092"
@@ -1761,6 +1828,8 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4334088"
@@ -1787,6 +1856,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4003002"
@@ -1824,6 +1895,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4221000"
@@ -1878,6 +1951,8 @@ serious_violator = false
 lead_90th_ppb = 2.33
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4109000"
@@ -1890,6 +1965,8 @@ serious_violator = false
 lead_90th_ppb = 1.2
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4296018"
@@ -1948,6 +2025,8 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 1.7
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3149000"
@@ -2070,6 +2149,8 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 4
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3210000"
@@ -2100,6 +2181,8 @@ lead_year = 2026
 pfas_peak_ppt = 5.2
 pfas_peak_name = "PFOS"
 pfas_exceeds_epa = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3262000"
@@ -2146,6 +2229,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 3.4
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3007000"
@@ -2158,6 +2243,8 @@ serious_violator = false
 lead_90th_ppb = 1.2
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3291000"
@@ -2189,6 +2276,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 20.6
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3252000"
@@ -2219,6 +2308,8 @@ unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 8
 unreg_pfas_peak_name = "PFBA"
 lithium_peak_ppb = 9
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3105000"
@@ -2232,6 +2323,8 @@ vio_causes = ["HAA5"]
 lead_90th_ppb = 6
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3164000"
@@ -2252,6 +2345,8 @@ unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 5.1
 unreg_pfas_peak_name = "PFBA"
 lithium_peak_ppb = 16.9
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3119000"
@@ -2289,6 +2384,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 4
 unreg_pfas_peak_ppt = 11.4
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3180000"
@@ -2338,6 +2435,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 14.1
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3298000"
@@ -2355,6 +2454,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 4
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3166000"
@@ -2471,6 +2572,8 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3038020"
@@ -2486,6 +2589,8 @@ vio_causes = ["Coliform", "LCR"]
 lead_90th_ppb = 1.55
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 12
+formal_enf_types = ["EPA Admin Order", "State Admin Order"]
 
 [[utility]]
 pwsid = "MA3038001"
@@ -2498,6 +2603,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 5
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3038028"
@@ -2713,6 +2820,8 @@ serious_violator = false
 lead_90th_ppb = 5.1
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1074005"
@@ -2806,6 +2915,8 @@ vio_causes = ["HAA5"]
 lead_90th_ppb = 6.2
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1053030"
@@ -2820,6 +2931,8 @@ serious_violator = false
 lead_90th_ppb = 1.32
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1268011"
@@ -2875,6 +2988,8 @@ serious_violator = false
 lead_90th_ppb = 1.5
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1329000"
@@ -2893,6 +3008,8 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 5.5
 unreg_pfas_peak_name = "PFBA"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1137000"
@@ -2933,6 +3050,8 @@ serious_violator = false
 lead_90th_ppb = 1.5
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1085000"
@@ -2962,6 +3081,8 @@ vio_causes = ["DBP/TOC"]
 lead_90th_ppb = 1.5
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1339000"
@@ -2976,6 +3097,8 @@ serious_violator = false
 lead_90th_ppb = 5.63
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1279000"
@@ -3004,6 +3127,8 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 4.9
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1191000"
@@ -3080,6 +3205,8 @@ vio_causes = ["HAA5", "SWTR", "TTHM"]
 lead_90th_ppb = 4.7
 lead_year = 2020
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1329009"
@@ -3107,6 +3234,8 @@ vio_causes = ["HAA5", "TTHM"]
 lead_90th_ppb = 7.54
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1043001"
@@ -3159,6 +3288,8 @@ serious_violator = false
 lead_90th_ppb = 3.1
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1112000"
@@ -3172,6 +3303,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1043002"
@@ -3251,6 +3384,8 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 8
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1214000"
@@ -3291,6 +3426,8 @@ serious_violator = false
 lead_90th_ppb = 4
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1309000"
@@ -3388,6 +3525,8 @@ serious_violator = false
 lead_90th_ppb = 1.9
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1340000"
@@ -3412,6 +3551,8 @@ serious_violator = false
 lead_90th_ppb = 4.5
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1349000"
@@ -3448,6 +3589,8 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1111003"
@@ -3501,6 +3644,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1111000"
@@ -3625,6 +3770,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 4
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3049000"
@@ -3658,6 +3805,8 @@ serious_violator = false
 lead_90th_ppb = 1.28
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3274000"
@@ -3673,6 +3822,8 @@ serious_violator = false
 lead_90th_ppb = 3.92
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3100000"
@@ -3701,6 +3852,8 @@ serious_violator = false
 lead_90th_ppb = 9.74
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3308000"
@@ -3715,6 +3868,8 @@ serious_violator = false
 lead_90th_ppb = 1.92
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3176000"
@@ -3731,6 +3886,8 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 8.35
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "MA3093000"
@@ -3759,6 +3916,8 @@ serious_violator = false
 lead_90th_ppb = 2.79
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3031000"
@@ -3776,6 +3935,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 4
 unreg_pfas_peak_ppt = 8
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2170000"
@@ -3856,6 +4017,8 @@ serious_violator = false
 lead_90th_ppb = 1.79
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3295000"
@@ -3875,6 +4038,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 4
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3178000"
@@ -3908,6 +4073,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 4.2
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3026000"
@@ -3922,6 +4089,8 @@ serious_violator = false
 lead_90th_ppb = 1.5
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3305000"
@@ -3941,6 +4110,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 5.6
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3246000"
@@ -3955,6 +4126,8 @@ serious_violator = false
 lead_90th_ppb = 8.39
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3048000"
@@ -3972,6 +4145,8 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 11
 unreg_pfas_peak_name = "PFBA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3079000"
@@ -4054,6 +4229,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 20.6
 unreg_pfas_peak_name = "PFBA"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2141000"
@@ -4069,6 +4246,8 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 6
 unreg_pfas_peak_name = "PFBA"
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3330000"
@@ -4102,6 +4281,8 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 3.2
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3067000"
@@ -4119,6 +4300,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 9.4
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3288000"
@@ -4136,6 +4319,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 6
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3213000"
@@ -4171,6 +4356,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 3.9
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3023000"
@@ -4203,6 +4390,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 4
 unreg_pfas_peak_ppt = 10
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2139000"
@@ -4269,6 +4458,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 4
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3079001"
@@ -4288,6 +4479,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 4.7
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2158000"
@@ -4300,6 +4493,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2232000"
@@ -4314,6 +4509,8 @@ lead_year = 2025
 pfas_peak_ppt = 11.4
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2019000"
@@ -4331,6 +4528,8 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 19.9
 unreg_pfas_peak_name = "PFBA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3056002"
@@ -4344,6 +4543,8 @@ lead_90th_ppb = 3.5
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 30.8
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2299000"
@@ -4361,6 +4562,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 4.1
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2019001"
@@ -4391,6 +4594,8 @@ lead_year = 2026
 pfas_peak_ppt = 6.4
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2115000"
@@ -4444,6 +4649,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 4
 unreg_pfas_peak_ppt = 7.1
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2270001"
@@ -4503,6 +4710,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2115001"
@@ -4540,6 +4749,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2037007"
@@ -4603,6 +4814,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2286016"
@@ -4615,6 +4828,8 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2286000"
@@ -4654,6 +4869,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3301002"
@@ -4679,6 +4896,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2286033"
@@ -4692,6 +4911,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "MA2286026"
@@ -4741,6 +4963,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2037038"
@@ -4754,6 +4978,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2139006"
@@ -4919,6 +5145,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2115012"
@@ -4982,6 +5210,8 @@ serious_violator = false
 lead_90th_ppb = 45
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3051022"
@@ -5040,6 +5270,8 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "MA4197001"
@@ -5052,6 +5284,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4040002"
@@ -5106,6 +5340,8 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 3.1
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4244001"
@@ -5117,6 +5353,8 @@ buyers_count = 2
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "MA3073000"
@@ -5153,6 +5391,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 5
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4244000"
@@ -5240,6 +5480,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 4
 unreg_pfas_peak_ppt = 5.3
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4285000"
@@ -5260,6 +5502,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 5.5
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3189000"
@@ -5291,6 +5535,8 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 4
 unreg_pfas_peak_ppt = 16
 unreg_pfas_peak_name = "PFBA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4050000"
@@ -5310,6 +5556,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 3.4
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4099000"
@@ -5348,6 +5596,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 7.2
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2025000"
@@ -5366,6 +5616,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 4.1
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2177000"
@@ -5438,6 +5690,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 10
 unreg_pfas_peak_name = "PFBA"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2187000"
@@ -5476,6 +5730,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 17.6
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2208000"
@@ -5496,6 +5752,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 5.4
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4065000"
@@ -5516,6 +5774,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 7.3
 unreg_pfas_peak_name = "PFBA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4018000"
@@ -5544,6 +5804,8 @@ serious_violator = false
 lead_90th_ppb = 4.3
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4336007"
@@ -5585,6 +5847,8 @@ serious_violator = false
 lead_90th_ppb = 5
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4350001"
@@ -5598,6 +5862,9 @@ vio_causes = ["Coliform"]
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "MA3078002"
@@ -5624,6 +5891,8 @@ serious_violator = false
 lead_90th_ppb = 1.6
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4350003"
@@ -5675,6 +5944,8 @@ serious_violator = false
 lead_90th_ppb = 6
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4044000"
@@ -5690,6 +5961,8 @@ serious_violator = false
 lead_90th_ppb = 4
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4239000"
@@ -5746,6 +6019,8 @@ unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 14.7
 unreg_pfas_peak_name = "PFPeA"
 lithium_peak_ppb = 19.3
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "MA4001000"
@@ -5764,6 +6039,9 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 32
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "MA4173001"
@@ -5795,6 +6073,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 4
 unreg_pfas_peak_ppt = 8
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4310000"
@@ -5828,6 +6108,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 3
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "MA4231000"
@@ -5899,6 +6181,8 @@ unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 11.6
 unreg_pfas_peak_name = "PFPeA"
 lithium_peak_ppb = 9.6
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4338000"
@@ -5929,6 +6213,8 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4083000"
@@ -5946,6 +6232,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 3.9
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4219000"
@@ -5963,6 +6251,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 10
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4123000"
@@ -5994,6 +6284,8 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 4.9
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4322000"
@@ -6011,6 +6303,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 4
 unreg_pfas_peak_ppt = 17
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4173000"
@@ -6045,6 +6339,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 6.7
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "MA4169000"
@@ -6085,6 +6381,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4239060"
@@ -6097,6 +6395,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4239045"
@@ -6109,6 +6409,8 @@ serious_violator = false
 lead_90th_ppb = 2.8
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4052001"
@@ -6121,6 +6423,8 @@ serious_violator = false
 lead_90th_ppb = 2.45
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4052026"
@@ -6133,6 +6437,8 @@ serious_violator = false
 lead_90th_ppb = 6
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4131005"
@@ -6148,6 +6454,8 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 1.35
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4146006"
@@ -6188,6 +6496,8 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4239010"
@@ -6212,6 +6522,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4182018"
@@ -6225,6 +6537,9 @@ vio_causes = ["Coliform"]
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "MA4052054"
@@ -6273,6 +6588,8 @@ serious_violator = false
 lead_90th_ppb = 18
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4182015"
@@ -6309,6 +6626,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA4240008"
@@ -6335,6 +6654,8 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA6000000"
@@ -6379,6 +6700,8 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 6.2
 unreg_pfas_peak_name = "6:2 FTS"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA3057000"
@@ -6407,6 +6730,8 @@ serious_violator = false
 lead_90th_ppb = 8.3
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2348000"
@@ -6473,6 +6798,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 4.8
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2185000"
@@ -6511,6 +6838,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 3.4
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2103000"
@@ -6574,6 +6903,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 4.8
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2064000"
@@ -6687,6 +7018,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 3.6
 unreg_pfas_peak_name = "PFHxA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2277000"
@@ -6821,6 +7154,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 2
 unreg_pfas_peak_ppt = 7.4
 unreg_pfas_peak_name = "PFPeA"
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2282000"
@@ -6837,6 +7172,8 @@ lead_year = 2026
 pfas_peak_ppt = 5.2
 pfas_peak_name = "PFOS"
 pfas_exceeds_epa = true
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2294000"
@@ -6900,6 +7237,8 @@ serious_violator = false
 lead_90th_ppb = 16.9
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2343000"
@@ -6926,6 +7265,8 @@ serious_violator = false
 lead_90th_ppb = 1.2
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2287000"
@@ -6938,6 +7279,8 @@ serious_violator = false
 lead_90th_ppb = 1.4
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2303000"
@@ -6950,6 +7293,8 @@ serious_violator = false
 lead_90th_ppb = 11
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2077000"
@@ -7044,6 +7389,8 @@ serious_violator = false
 lead_90th_ppb = 1.3
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2039000"
@@ -7061,6 +7408,8 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 3.6
 unreg_pfas_peak_name = "PFBS"
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2110001"
@@ -7073,6 +7422,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2323000"
@@ -7115,6 +7466,8 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2026
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2021000"
@@ -7128,6 +7481,8 @@ serious_violator = false
 lead_90th_ppb = 1.5
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 5
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1311000"
@@ -7155,6 +7510,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2084000"
@@ -7209,6 +7566,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1124001"
@@ -7299,6 +7658,8 @@ vio_causes = ["DBP/TOC"]
 lead_90th_ppb = 0
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 7
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2287020"
@@ -7450,6 +7811,8 @@ serious_violator = false
 lead_90th_ppb = 1.5
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2034031"
@@ -7463,6 +7826,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2028022"
@@ -7604,6 +7969,8 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0.6
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1124000"
@@ -7617,6 +7984,8 @@ serious_violator = false
 lead_90th_ppb = 16.4
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2028018"
@@ -7642,6 +8011,8 @@ serious_violator = false
 lead_90th_ppb = 0.55
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2054050"
@@ -7668,6 +8039,8 @@ serious_violator = false
 lead_90th_ppb = 1.6
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2110006"
@@ -7731,6 +8104,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA1015006"
@@ -7744,6 +8119,8 @@ serious_violator = false
 lead_90th_ppb = 1.05
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2323002"
@@ -7780,6 +8157,8 @@ serious_violator = false
 lead_90th_ppb = 8.6
 lead_year = 2027
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2034028"
@@ -7805,6 +8184,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2226008"
@@ -7829,6 +8210,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2140011"
@@ -7867,6 +8250,8 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2027
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2140010"
@@ -7879,6 +8264,8 @@ serious_violator = false
 lead_90th_ppb = 2.3
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2226009"
@@ -7918,6 +8305,8 @@ serious_violator = false
 lead_90th_ppb = 1.6
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "MA2054005"

@@ -79,6 +79,7 @@ max_unreg_pfas_ppt = 21.4
 max_unreg_pfas_name = "PFBA"
 max_lithium_ppb = 19.6
 lithium_over_10ppb_cws = 2
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42005"
@@ -169,6 +170,7 @@ max_lead_ppb = 23.67
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 3
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42011"
@@ -203,6 +205,7 @@ max_unreg_pfas_ppt = 92
 max_unreg_pfas_name = "PFHxA"
 max_lithium_ppb = 42.5
 lithium_over_10ppb_cws = 5
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42013"
@@ -254,6 +257,8 @@ max_lead_ppb = 15.8
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+formal_enf_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42017"
@@ -289,6 +294,7 @@ max_unreg_pfas_ppt = 28.5
 max_unreg_pfas_name = "PFPeA"
 max_lithium_ppb = 80.4
 lithium_over_10ppb_cws = 9
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42019"
@@ -323,6 +329,7 @@ max_unreg_pfas_ppt = 17.1
 max_unreg_pfas_name = "PFBS"
 max_lithium_ppb = 29.8
 lithium_over_10ppb_cws = 2
+formal_enf_cws = 1
 
 [[county]]
 fips = "42021"
@@ -441,6 +448,7 @@ pfas_tested_cws = 8
 unreg_pfas_cws = 1
 max_unreg_pfas_ppt = 3.9
 max_unreg_pfas_name = "PFPeA"
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42029"
@@ -560,6 +568,7 @@ max_lead_ppb = 1.8
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42037"
@@ -623,6 +632,7 @@ max_pfas_name = "PFOS"
 pfas_exceed_cws = 1
 pfas_tested_cws = 3
 max_lithium_ppb = 9.6
+formal_enf_cws = 3
 
 [[county]]
 fips = "42041"
@@ -685,6 +695,7 @@ max_unreg_pfas_ppt = 6.9
 max_unreg_pfas_name = "PFPeA"
 max_lithium_ppb = 42.4
 lithium_over_10ppb_cws = 3
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42045"
@@ -741,6 +752,7 @@ max_lead_ppb = 17.16
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+formal_enf_cws = 1
 
 [[county]]
 fips = "42049"
@@ -769,6 +781,7 @@ max_lead_ppb = 44.5
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 12
+formal_enf_cws = 1
 
 [[county]]
 fips = "42051"
@@ -799,6 +812,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 11
 max_lithium_ppb = 15.7
 lithium_over_10ppb_cws = 4
+tier1_acute_cws = 2
 
 [[county]]
 fips = "42053"
@@ -855,6 +869,7 @@ max_unreg_pfas_ppt = 9.7
 max_unreg_pfas_name = "6:2 FTS"
 max_lithium_ppb = 19
 lithium_over_10ppb_cws = 1
+tier1_acute_cws = 3
 
 [[county]]
 fips = "42057"
@@ -904,6 +919,8 @@ max_lead_ppb = 1.8
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+formal_enf_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42061"
@@ -992,6 +1009,7 @@ max_unreg_pfas_ppt = 11
 max_unreg_pfas_name = "PFBA"
 max_lithium_ppb = 19.1
 lithium_over_10ppb_cws = 2
+formal_enf_cws = 2
 
 [[county]]
 fips = "42067"
@@ -1014,6 +1032,7 @@ max_lead_ppb = 20
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42069"
@@ -1045,6 +1064,7 @@ max_unreg_pfas_ppt = 4.2
 max_unreg_pfas_name = "PFPeA"
 max_lithium_ppb = 324
 lithium_over_10ppb_cws = 1
+formal_enf_cws = 1
 
 [[county]]
 fips = "42071"
@@ -1079,6 +1099,7 @@ max_unreg_pfas_ppt = 28.8
 max_unreg_pfas_name = "PFHxA"
 max_lithium_ppb = 26.6
 lithium_over_10ppb_cws = 7
+tier1_acute_cws = 2
 
 [[county]]
 fips = "42073"
@@ -1200,6 +1221,7 @@ max_unreg_pfas_ppt = 12.6
 max_unreg_pfas_name = "PFBA"
 max_lithium_ppb = 38.2
 lithium_over_10ppb_cws = 2
+formal_enf_cws = 1
 
 [[county]]
 fips = "42081"
@@ -1235,6 +1257,8 @@ max_unreg_pfas_ppt = 4.2
 max_unreg_pfas_name = "PFPeA"
 max_lithium_ppb = 45.6
 lithium_over_10ppb_cws = 1
+formal_enf_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42083"
@@ -1447,6 +1471,7 @@ max_unreg_pfas_ppt = 3.2
 max_unreg_pfas_name = "PFPeA"
 max_lithium_ppb = 12.9
 lithium_over_10ppb_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42097"
@@ -1556,6 +1581,7 @@ max_unreg_pfas_ppt = 4.4
 max_unreg_pfas_name = "PFPeA"
 max_lithium_ppb = 77.3
 lithium_over_10ppb_cws = 3
+formal_enf_cws = 2
 
 [[county]]
 fips = "42105"
@@ -1616,6 +1642,7 @@ max_unreg_pfas_ppt = 7.4
 max_unreg_pfas_name = "PFBA"
 max_lithium_ppb = 191
 lithium_over_10ppb_cws = 2
+formal_enf_cws = 1
 
 [[county]]
 fips = "42109"
@@ -1641,6 +1668,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 14.3
 lithium_over_10ppb_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42111"
@@ -1810,6 +1838,7 @@ max_unreg_pfas_ppt = 3
 max_unreg_pfas_name = "PFBS"
 max_lithium_ppb = 44.6
 lithium_over_10ppb_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "42123"
@@ -1837,6 +1866,7 @@ max_lead_ppb = 23.7
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+formal_enf_cws = 1
 
 [[county]]
 fips = "42125"
@@ -1959,6 +1989,7 @@ max_unreg_pfas_ppt = 5.5
 max_unreg_pfas_name = "PFPeA"
 max_lithium_ppb = 153
 lithium_over_10ppb_cws = 2
+formal_enf_cws = 2
 
 [[county]]
 fips = "42133"
@@ -1993,6 +2024,7 @@ max_unreg_pfas_ppt = 43
 max_unreg_pfas_name = "PFBS"
 max_lithium_ppb = 58.8
 lithium_over_10ppb_cws = 3
+tier1_acute_cws = 2
 
 [[utility]]
 pwsid = "PA7010019"
@@ -2536,6 +2568,7 @@ vio_causes = ["Coliform"]
 lead_90th_ppb = 3.7
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA5020034"
@@ -3719,6 +3752,7 @@ mcl_peaks = ["Nitrate 11.4 mg/L"]
 serious_violator = false
 vio_causes = ["Nitrate", "GW Rule"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "PA4050036"
@@ -4489,6 +4523,7 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA3060129"
@@ -5221,6 +5256,9 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["SWTR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA2080009"
@@ -5356,6 +5394,7 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 5
 unreg_pfas_peak_ppt = 19
 unreg_pfas_peak_name = "PFPeA"
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "PA1090043"
@@ -6443,6 +6482,8 @@ health_vio_3yr = 2
 serious_violator = false
 vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA5100045"
@@ -7702,6 +7743,7 @@ health_vio_3yr = 2
 serious_violator = false
 vio_causes = ["SWTR"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "PA4140119"
@@ -9223,6 +9265,7 @@ health_vio_3yr = 2
 serious_violator = false
 vio_causes = ["SWTR"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "PA4180055"
@@ -9765,6 +9808,8 @@ health_vio_3yr = 3
 serious_violator = false
 vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA6200079"
@@ -9833,6 +9878,8 @@ mcl_peaks = ["Arsenic 14 ppb"]
 serious_violator = false
 vio_causes = ["Arsenic"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA6200065"
@@ -9963,6 +10010,8 @@ health_vio_3yr = 2
 serious_violator = false
 vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA6200033"
@@ -10543,6 +10592,7 @@ mcl_peaks = ["Nitrate 11.3 mg/L"]
 serious_violator = false
 vio_causes = ["Nitrate"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA7220029"
@@ -10810,6 +10860,8 @@ vio_causes = ["GW Rule", "SWTR"]
 lead_90th_ppb = 17.16
 lead_year = 2024
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Civil Case"]
 
 [[utility]]
 pwsid = "PA6240008"
@@ -11135,6 +11187,8 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA6250089"
@@ -11535,6 +11589,7 @@ open_vio = 5
 serious_violator = false
 vio_causes = ["GW Rule", "SWTR"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "PA5260014"
@@ -11557,6 +11612,7 @@ health_vio_3yr = 2
 serious_violator = false
 vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA5260043"
@@ -11717,6 +11773,7 @@ source_type = "SW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA7280040"
@@ -11815,6 +11872,7 @@ mcl_peaks = ["Nitrate 11.7 mg/L"]
 serious_violator = false
 vio_causes = ["Nitrate"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 3
 
 [[utility]]
 pwsid = "PA7280033"
@@ -11909,6 +11967,7 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA7280015"
@@ -12011,6 +12070,9 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 1.8
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 3
 
 [[utility]]
 pwsid = "PA5300015"
@@ -12569,6 +12631,8 @@ sig_def_areas = ["Distrib"]
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA6330008"
@@ -12580,6 +12644,8 @@ sig_def_areas = ["Distrib"]
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA6330020"
@@ -12718,6 +12784,7 @@ health_vio_3yr = 5
 serious_violator = false
 vio_causes = ["GW Rule", "Coliform"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA4340006"
@@ -12906,6 +12973,8 @@ health_vio_3yr = 2
 serious_violator = false
 vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 8
+formal_enf_types = ["State Admin Order", "State Civil Case"]
 
 [[utility]]
 pwsid = "PA2350019"
@@ -13158,6 +13227,7 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 7.6
 unreg_pfas_peak_name = "PFBS"
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA7360124"
@@ -14012,6 +14082,7 @@ mcl_peaks = ["Nitrate 14.4 mg/L"]
 serious_violator = false
 vio_causes = ["GW Rule", "Nitrate"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA7360061"
@@ -16050,6 +16121,8 @@ health_vio_3yr = 3
 serious_violator = false
 vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA2400142"
@@ -16368,6 +16441,9 @@ vio_causes = ["SWTR", "GW Rule", "Coliform"]
 lead_90th_ppb = 40
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
+tier1_acute_3yr = 12
 
 [[utility]]
 pwsid = "PA4410164"
@@ -18582,6 +18658,7 @@ health_vio_3yr = 2
 serious_violator = false
 vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA3480066"
@@ -19738,6 +19815,8 @@ sig_def_areas = ["Distrib"]
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Criminal Case"]
 
 [[utility]]
 pwsid = "PA2520100"
@@ -19790,6 +19869,8 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA2521031"
@@ -20111,6 +20192,8 @@ lead_90th_ppb = 2.09
 lead_year = 2026
 pfas_exceeds_epa = false
 lithium_peak_ppb = 191
+formal_enf_3yr = 1
+formal_enf_types = ["State Criminal Case"]
 
 [[utility]]
 pwsid = "PA3540045"
@@ -20538,6 +20621,7 @@ source_type = "SW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA4550028"
@@ -21660,6 +21744,7 @@ mcl_peaks = ["TTHM 164 ppb"]
 serious_violator = false
 vio_causes = ["TTHM", "Coliform", "DBP/TOC"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "PA6610044"
@@ -21999,6 +22084,8 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["GW Rule", "Coliform"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA6620371"
@@ -22906,6 +22993,8 @@ health_vio_3yr = 15
 serious_violator = false
 vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA2660031"
@@ -23128,6 +23217,8 @@ open_vio = 3
 serious_violator = false
 vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 4
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "PA7670100"
@@ -23618,6 +23709,7 @@ mcl_peaks = ["Nitrate 11.2 mg/L"]
 serious_violator = false
 vio_causes = ["Nitrate"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "PA7670136"
@@ -23652,6 +23744,7 @@ mcl_peaks = ["Nitrate 11.7 mg/L"]
 serious_violator = false
 vio_causes = ["Nitrate"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "PA7670027"

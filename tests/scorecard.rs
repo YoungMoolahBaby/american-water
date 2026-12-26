@@ -2438,8 +2438,17 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     );
     let app_js = std::fs::read_to_string(repo_root().join("site/app.js")).unwrap();
     assert!(
-        app_js.contains("function downloadCsv(") && app_js.contains("data-print-brief"),
-        "site/app.js missing RFC-4180 downloadCsv or print briefing handler"
+        app_js.contains("function downloadCsv(")
+            && app_js.contains("data-print-brief")
+            && app_js.contains("eval_county_screening_v3"),
+        "site/app.js missing RFC-4180 downloadCsv, print briefing handler, or v3 WASM hook"
+    );
+    let idx_json = std::fs::read_to_string(repo_root().join("site/counties_index.json")).unwrap();
+    assert!(
+        idx_json.contains("\"total_lsl_notice_cws\":12304")
+            && idx_json.contains("\"total_formal_enf_cws\":4009")
+            && idx_json.contains("\"total_tier1_acute_cws\":1296"),
+        "site/counties_index.json missing verified LSL notice, formal enforcement, or Tier-1 acute totals"
     );
 
     // Spot-check state-published water_loss (CA, PR) & wastewater_reuse (FL, CA) audits

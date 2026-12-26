@@ -653,7 +653,7 @@ const VIO_MICRO: u32 = 1 << 4; // SWTR / Coliform / GW Rule -> 4-Log UV/Disinfec
 const VIO_LCR: u32 = 1 << 5; // Active LCR/LCRR compliance deficiency
 
 #[allow(clippy::too_many_arguments)]
-pub fn eval_county_screening_v2_json(
+pub fn eval_county_screening_v3_json(
     cws_pop: f64,
     cws_count: f64,
     small_cws_count: f64,
@@ -664,6 +664,14 @@ pub fn eval_county_screening_v2_json(
     home_use_lpd: f64,
     median_income_usd: f64,
     vio_mask: u32,
+    untreated_gw_cws: f64,
+    sig_def_cws: f64,
+    wholesale_hubs: f64,
+    wholesale_buyers: f64,
+    lsl_notice_cws: f64,
+    open_or_enf_cws: f64,
+    max_unreg_pfas_ppt: f64,
+    max_lithium_ppb: f64,
     consolidate_pct: f64,
     gac_ebct_min: f64,
     lslr_years: f64,
@@ -678,8 +686,16 @@ pub fn eval_county_screening_v2_json(
     let n_cws = cws_count.max(1.0);
     let n_small = small_cws_count.clamp(0.0, n_cws);
     let n_vio = health_vio_cws.clamp(0.0, n_cws);
+    let n_untreated = untreated_gw_cws.clamp(0.0, n_cws);
+    let n_sigdef = sig_def_cws.clamp(0.0, n_cws);
+    let n_hubs = wholesale_hubs.clamp(0.0, n_cws);
+    let n_buyers = wholesale_buyers.clamp(0.0, n_cws);
+    let n_lsl = lsl_notice_cws.clamp(0.0, n_cws);
+    let n_open_enf = open_or_enf_cws.clamp(0.0, n_cws);
     let raw_lead = max_lead_ppb.max(0.0);
     let raw_pfas = max_pfas_ppt.max(0.0);
+    let raw_unreg_pfas = max_unreg_pfas_ppt.max(0.0);
+    let raw_lithium = max_lithium_ppb.max(0.0);
 
     let consol = (consolidate_pct / 100.0).clamp(0.0, 1.0);
     let ebct = gac_ebct_min.clamp(0.0, 22.0);
@@ -703,11 +719,22 @@ pub fn eval_county_screening_v2_json(
     let has_rad = (vio_mask & VIO_RAD) != 0;
     let has_micro = (vio_mask & VIO_MICRO) != 0;
     let has_lcr = (vio_mask & VIO_LCR) != 0;
+    let has_short_pfas = raw_unreg_pfas >= 10.0;
+    let has_lithium = raw_lithium >= 10.0;
+    let needs_lslr = raw_lead > 5.0 || has_lcr || n_lsl > 0.0;
+    let sanitary_active = n_untreated > 0.0 || n_sigdef > 0.0;
 
-    // Build honest matched treatment train label (zero misapplied technologies)
+    // Build honest matched treatment train label (zero misapplied technologies:
+    // GAC+IX for regulated PFAS, Short-Chain IX for PFBA/PFBS, RO/Cation-IX for Lithium!)
     let mut train_parts: Vec<&'static str> = Vec::new();
     if raw_pfas > 0.1 {
         train_parts.push("GAC+IX (PFAS)");
+    }
+    if has_short_pfas {
+        train_parts.push("Short-Chain IX (Unreg PFAS)");
+    }
+    if has_lithium {
+        train_parts.push("RO/Cation-IX (Lithium)");
     }
     if has_arsenic {
         train_parts.push("Ferric GFO (Arsenic)");
@@ -721,11 +748,14 @@ pub fn eval_county_screening_v2_json(
     if has_rad {
         train_parts.push("Hybrid RO/HMO (Rad)");
     }
-    if has_micro {
+    if has_micro || n_untreated > 0.0 {
         train_parts.push("4-Log UV/Disinf (SWTR/GW)");
     }
-    if raw_lead > 5.0 || has_lcr {
+    if needs_lslr {
         train_parts.push("Block LSLR+OCCT (Lead)");
+    }
+    if n_sigdef > 0.0 {
+        train_parts.push("Survey Rehab");
     }
     if well_pop >= 500.0 {
         train_parts.push("Well Test+POU");
@@ -749,7 +779,7 @@ pub fn eval_county_screening_v2_json(
         0.0
     };
 
-    // 2. Lead service line & OCCT screening reduction
+    // 2. Lead service line & OCCT screening reduction (triggered by tap lead >5 ppb OR formal PBSL LSL notices!)
     let lead_active = raw_lead > 0.1;
     let pace_factor = (lslr_yr / 10.0).clamp(0.5, 2.0);
     let finished_lead = if lead_active {
@@ -758,17 +788,25 @@ pub fn eval_county_screening_v2_json(
         0.0
     };
 
-    // 3. Small-system & health-violation circuit-rider / joint-powers readiness
-    let readiness_pct = if n_small < 1.0 && n_vio < 1.0 {
+    // 3. Small-system, health-violation & formal-enforcement circuit-rider readiness
+    //    Active formal enforcement orders / open violations / Tier-1 acute notices tighten the floor to 90%.
+    let readiness_req = if n_open_enf > 0.0 { 90.0 } else { 85.0 };
+    let readiness_pct = if n_small < 1.0 && n_vio < 1.0 && n_open_enf < 1.0 {
         100.0
     } else {
         (25.0 + 75.0 * consol).clamp(0.0, 100.0)
     };
 
+    // Existing wholesale interconnect credit: counties with active regional hubs & buyers
+    // tie in neighboring small systems up to 18% cheaper than greenfield consolidation.
+    let hub_tie_in_credit = 1.0
+        - 0.18 * ((n_hubs + 0.35 * n_buyers) / n_cws).sqrt().clamp(0.0, 1.0);
+    let independent_source_frac = (1.0 - 0.65 * (n_buyers / n_cws)).clamp(0.35, 1.0);
+
     // 4. Contaminant-specific SDWIS violation remediation readiness & capex
     //    (each chemistry uses its real engineering unit cost, scaled to violating-system flow share)
     let vio_flow_mgd = if n_vio > 0.0 {
-        (county_mgd * (n_vio / n_cws).clamp(0.08, 0.75)).max(0.15)
+        (county_mgd * (n_vio / n_cws).clamp(0.08, 0.75) * independent_source_frac).max(0.15)
     } else {
         0.0
     };
@@ -799,9 +837,28 @@ pub fn eval_county_screening_v2_json(
         0.0
     };
 
+    // 4b. Emerging UCMR 5 Lithium (RO/Cation-IX — GAC cannot remove Li+) & Short-Chain PFAS (Anion-IX polishing)
+    let emerg_active = has_lithium || has_short_pfas;
+    let emerg_flow_mgd = (county_mgd * 0.25 * independent_source_frac).max(0.15);
+    let emerg_siloed_m = (if has_lithium {
+        1.1 * n_cws.min(5.0) + 2.2 * emerg_flow_mgd // RO/Cation-IX sidestream for Li >= 10 ppb HRL
+    } else {
+        0.0
+    }) + (if has_short_pfas {
+        0.85 * n_cws.min(6.0) + 1.6 * emerg_flow_mgd // Short-chain anion-IX polishing (PFBA/PFBS)
+    } else {
+        0.0
+    });
+
+    // 4c. Untreated GW 4-Log Disinfection & Sanitary Survey Significant Deficiency Rehab
+    let sanitary_siloed_m =
+        n_untreated.min(20.0) * 0.55 + n_sigdef.min(25.0) * 0.48;
+
     // Regional pooling / joint-powers scale discount (0.72 power law -> up to ~28% savings)
     let scale_discount = 1.0 - 0.28 * consol * (n_small / n_cws).clamp(0.25, 1.0);
     let chem_capex_m = chem_siloed_m * scale_discount * (0.45 + 0.55 * consol);
+    let emerg_capex_m = emerg_siloed_m * scale_discount * (0.45 + 0.55 * consol);
+    let sanitary_capex_m = sanitary_siloed_m * scale_discount * hub_tie_in_credit;
 
     // SDWIS contaminant remediation compliance score: requires >=80% circuit-rider/pooling
     // AND adequate GAC contact (>=10 min) if DBP/TOC precursors are present
@@ -814,6 +871,26 @@ pub fn eval_county_screening_v2_json(
             1.0
         };
         ((30.0 + 70.0 * consol) * dbp_factor).clamp(0.0, 100.0)
+    };
+
+    // Emerging UCMR 5 barrier score: requires >=80% pooled RO/IX readiness for Lithium (>=10 ppb)
+    // and >=12 min GAC+IX EBCT when short-chain PFAS (>=10 ppt PFBA/PFBS) is present
+    let emerg_readiness_pct = if !emerg_active {
+        100.0
+    } else {
+        let sc_factor = if has_short_pfas {
+            (ebct / 12.0).clamp(0.25, 1.0)
+        } else {
+            1.0
+        };
+        ((28.0 + 72.0 * consol) * sc_factor).clamp(0.0, 100.0)
+    };
+
+    // Untreated GW & Sanitary Survey barrier score
+    let sanitary_readiness_pct = if !sanitary_active {
+        100.0
+    } else {
+        (25.0 + 75.0 * consol).clamp(0.0, 100.0)
     };
 
     // 5. Private-well voluntary testing & POU voucher economics (USGS 2015 self-supplied headcount)
@@ -831,36 +908,57 @@ pub fn eval_county_screening_v2_json(
     };
     let well_readiness_pct = if wells_active { well_cov * 100.0 } else { 100.0 };
 
-    // 6. First-principles scale economics across PFAS + Lead + SDWIS Chemistry + Private Wells
+    // 6. First-principles scale economics across PFAS + Emerging UCMR5 + Lead/LSL + SDWIS Chem + Sanitary + Wells
     let pfas_siloed_m = if pfas_active {
-        (1.8 * n_cws.min(8.0) + 3.6 * county_mgd) * (0.55 + 0.045 * ebct.max(10.0))
+        (1.8 * n_cws.min(8.0) + 3.6 * county_mgd * independent_source_frac)
+            * (0.55 + 0.045 * ebct.max(10.0))
     } else {
         0.0
     };
-    let lead_siloed_m = if raw_lead > 5.0 || has_lcr {
-        let lsl_frac = if raw_lead > 5.0 { 0.065 } else { 0.025 };
+    let lead_siloed_m = if needs_lslr {
+        let lsl_frac = if raw_lead > 5.0 {
+            0.065
+        } else if n_lsl > 0.0 {
+            (0.02 + 0.045 * (n_lsl / n_cws)).clamp(0.02, 0.065)
+        } else {
+            0.025
+        };
         (households * lsl_frac * 0.011).max(0.8)
     } else {
         0.0
     };
     let small_sys_siloed_m = n_small * 1.35 + n_vio * 0.85;
-    let siloed_capex_m =
-        (pfas_siloed_m + lead_siloed_m + chem_siloed_m + well_siloed_m + small_sys_siloed_m)
-            .max(1.2);
+    let siloed_capex_m = (pfas_siloed_m
+        + emerg_siloed_m
+        + lead_siloed_m
+        + chem_siloed_m
+        + sanitary_siloed_m
+        + well_siloed_m
+        + small_sys_siloed_m)
+        .max(1.2);
 
     let pfas_capex_m = if pfas_active && ebct > 0.5 {
-        (1.5 * n_cws.min(8.0) + 3.4 * county_mgd) * (0.45 + 0.048 * ebct) * scale_discount
+        (1.5 * n_cws.min(8.0) + 3.4 * county_mgd * independent_source_frac)
+            * (0.45 + 0.048 * ebct)
+            * scale_discount
     } else {
         0.0
     };
-    let lead_capex_m = if raw_lead > 5.0 || has_lcr {
+    let lead_capex_m = if needs_lslr {
         lead_siloed_m * (1.0 + 0.14 * (10.0 / lslr_yr - 1.0).max(0.0)) * (1.0 - 0.14 * consol)
     } else {
         0.0
     };
     let consol_capex_m =
-        (n_small * 0.85 + n_vio * 0.65) * consol + n_small * 0.25 * (1.0 - consol);
-    let capex_m = pfas_capex_m + lead_capex_m + chem_capex_m + well_capex_m + consol_capex_m;
+        ((n_small * 0.85 + n_vio * 0.65) * consol * hub_tie_in_credit)
+            + n_small * 0.25 * (1.0 - consol);
+    let capex_m = pfas_capex_m
+        + emerg_capex_m
+        + lead_capex_m
+        + chem_capex_m
+        + sanitary_capex_m
+        + well_capex_m
+        + consol_capex_m;
     let saved_capex_m = (siloed_capex_m - capex_m).max(0.0);
 
     let chem_om_m = if chem_units > 0 {
@@ -868,9 +966,17 @@ pub fn eval_county_screening_v2_json(
     } else {
         0.0
     };
-    let annual_om_m = (0.18 * county_mgd
+    let emerg_om_m = if emerg_active {
+        0.08 * emerg_flow_mgd
+            * (if has_lithium { 1.2 } else { 0.0 } + if has_short_pfas { 0.8 } else { 0.0 })
+            * (1.0 - 0.20 * consol)
+    } else {
+        0.0
+    };
+    let annual_om_m = (0.18 * county_mgd * independent_source_frac
         + 0.06 * ebct * if pfas_active || has_dbp { 1.0 } else { 0.0 }
         + chem_om_m
+        + emerg_om_m
         + 0.05 * n_small * (1.0 - 0.35 * consol))
         .max(0.08);
     let pv = (1.0 - 1.04_f64.powi(-20)) / 0.04;
@@ -922,8 +1028,23 @@ pub fn eval_county_screening_v2_json(
             note: "Tests GAC+IX contact margin against an unseen +50% groundwater plume spike.",
         },
         CheckRow {
+            id: "county_emerg_ucmr5",
+            name: "Emerging UCMR 5 Lithium (>=10 ppb) & Short-Chain PFAS Barrier",
+            is_holdout: false,
+            actual: emerg_readiness_pct,
+            threshold: 80.0,
+            op: ">=",
+            unit: "%",
+            passed: !emerg_active || emerg_readiness_pct >= 80.0,
+            note: if emerg_active {
+                "Uses RO/Cation-IX for Lithium (GAC cannot remove Li+) and >=12 min IX polishing for short-chain PFAS (PFBA/PFBS)."
+            } else {
+                "No UCMR 5 Lithium >= 10 ppb HRL or short-chain PFAS >= 10 ppt detections in this county."
+            },
+        },
+        CheckRow {
             id: "county_lead_nl",
-            name: "Post-LSLR 90th-Percentile Lead (Dutch 5.0 ppb Bar)",
+            name: "Post-LSLR 90th-Percentile Lead & PBSL Pipe Removal (Dutch 5.0 ppb)",
             is_holdout: false,
             actual: finished_lead,
             threshold: 5.0,
@@ -932,6 +1053,8 @@ pub fn eval_county_screening_v2_json(
             passed: !lead_active || finished_lead <= 5.0,
             note: if raw_lead > 5.0 {
                 "Accelerated block LSLR & corrosion control across county utilities."
+            } else if n_lsl > 0.0 {
+                "Tap lead <= 5 ppb via OCCT, but EPA SDWIS PBSL notices confirm known/potential lead pipes requiring block LSLR."
             } else {
                 "County peak SDWIS LCR lead is already <= 5.0 ppb."
             },
@@ -952,6 +1075,21 @@ pub fn eval_county_screening_v2_json(
             },
         },
         CheckRow {
+            id: "county_sanitary_barrier",
+            name: "Untreated GW Disinfection & Sanitary Survey Rehab",
+            is_holdout: false,
+            actual: sanitary_readiness_pct,
+            threshold: 80.0,
+            op: ">=",
+            unit: "%",
+            passed: !sanitary_active || sanitary_readiness_pct >= 80.0,
+            note: if sanitary_active {
+                "Adds 4-log disinfection for explicit untreated-GW CWS and closes EPA/state sanitary survey significant deficiencies."
+            } else {
+                "No explicit untreated-GW CWS or recent sanitary survey significant deficiencies flagged."
+            },
+        },
+        CheckRow {
             id: "county_private_well_coverage",
             name: "Unregulated Private-Well Testing & POU Coverage (USGS 2015)",
             is_holdout: false,
@@ -968,14 +1106,18 @@ pub fn eval_county_screening_v2_json(
         },
         CheckRow {
             id: "county_small_sys_readiness",
-            name: "Small-System & Violation Circuit-Rider Readiness",
+            name: "Small-System & Enforcement Circuit-Rider Readiness",
             is_holdout: false,
             actual: readiness_pct,
-            threshold: 85.0,
+            threshold: readiness_req,
             op: ">=",
             unit: "%",
-            passed: readiness_pct >= 85.0,
-            note: "Covers small systems (<=3,300 pop) and 3-yr SDWIS health violators with shared operators.",
+            passed: readiness_pct >= readiness_req,
+            note: if n_open_enf > 0.0 {
+                "Tightened >=90% floor due to open violations, formal EPA/state enforcement orders, or Tier-1 acute notices."
+            } else {
+                "Covers small systems (<=3,300 pop) and 3-yr SDWIS health violators with shared operators."
+            },
         },
         CheckRow {
             id: "county_bill_affordability",
@@ -1004,21 +1146,23 @@ pub fn eval_county_screening_v2_json(
     let total_checks = checks.len();
     let passed = passed_count == total_checks;
 
-    let mut out = String::with_capacity(2800);
+    let mut out = String::with_capacity(3200);
     let _ = write!(
         out,
-        "{{\"model\":\"county_screening\",\"passed\":{},\"passed_count\":{},\"total_checks\":{},\"kpis\":[{{\"label\":\"Matched Treatment Train\",\"value\":{},\"sub\":\"Demand {:.1} MGD ({:.0} gpcd USGS-anchored) · Private wells ${:.1}M\"}},{{\"label\":\"Screening Capex\",\"value\":\"${:.1}M\",\"sub\":\"Saves ${:.1}M vs. ${:.1}M siloed fixes (Chem ${:.1}M)\"}},{{\"label\":\"20-Yr Lifecycle NPV\",\"value\":\"${:.1}M\",\"sub\":\"Stressed ${:.1}M vs. ${:.1}M siloed NPV\"}},{{\"label\":\"Est. Household Bill\",\"value\":\"${:.2}/mo\",\"sub\":\"Cap <= ${:.2}/mo · At {:.0}% SRF grant ({:.0} hh)\"}},{{\"label\":\"Screening Gate\",\"value\":\"{}/{} {}\",\"sub\":\"Contaminant-specific, private-well & MHI affordability model\"}}],\"bars\":[{{\"label\":\"Finished PFAS (ppt)\",\"now\":{:.2},\"val\":{:.2},\"bar\":2.0,\"bar_lbl\":\"<= 2.0\"}},{{\"label\":\"Peak Tap Lead (ppb)\",\"now\":{:.2},\"val\":{:.2},\"bar\":5.0,\"bar_lbl\":\"<= 5.0\"}},{{\"label\":\"SDWIS Remediation (%)\",\"now\":100.0,\"val\":{:.1},\"bar\":80.0,\"bar_lbl\":\">= 80%\"}},{{\"label\":\"Household Bill ($/mo)\",\"now\":{:.2},\"val\":{:.2},\"bar\":{:.2},\"bar_lbl\":\"<= ${:.0}\"}}],",
+        "{{\"model\":\"county_screening\",\"passed\":{},\"passed_count\":{},\"total_checks\":{},\"kpis\":[{{\"label\":\"Matched Treatment Train\",\"value\":{},\"sub\":\"Demand {:.1} MGD ({:.0} gpcd USGS) · Hubs {:.0} · Private wells ${:.1}M\"}},{{\"label\":\"Screening Capex\",\"value\":\"${:.1}M\",\"sub\":\"Saves ${:.1}M vs. ${:.1}M siloed (Chem+Emerg ${:.1}M · Survey ${:.1}M)\"}},{{\"label\":\"20-Yr Lifecycle NPV\",\"value\":\"${:.1}M\",\"sub\":\"Stressed ${:.1}M vs. ${:.1}M siloed NPV\"}},{{\"label\":\"Est. Household Bill\",\"value\":\"${:.2}/mo\",\"sub\":\"Cap <= ${:.2}/mo · At {:.0}% SRF grant ({:.0} hh)\"}},{{\"label\":\"Screening Gate\",\"value\":\"{}/{} {}\",\"sub\":\"Full 10-check federal bedrock (SDWIS, LSL, UCMR 5, USGS, MHI)\"}}],\"bars\":[{{\"label\":\"Finished PFAS (ppt)\",\"now\":{:.2},\"val\":{:.2},\"bar\":2.0,\"bar_lbl\":\"<= 2.0\"}},{{\"label\":\"Peak Tap Lead (ppb)\",\"now\":{:.2},\"val\":{:.2},\"bar\":5.0,\"bar_lbl\":\"<= 5.0\"}},{{\"label\":\"SDWIS Remediation (%)\",\"now\":100.0,\"val\":{:.1},\"bar\":80.0,\"bar_lbl\":\">= 80%\"}},{{\"label\":\"Household Bill ($/mo)\",\"now\":{:.2},\"val\":{:.2},\"bar\":{:.2},\"bar_lbl\":\"<= ${:.0}\"}}],",
         passed,
         passed_count,
         total_checks,
         json_esc(&train_label),
         num_or_zero(county_mgd),
         gpcd,
+        n_hubs,
         num_or_zero(well_capex_m),
         num_or_zero(capex_m),
         num_or_zero(saved_capex_m),
         num_or_zero(siloed_capex_m),
-        num_or_zero(chem_capex_m),
+        num_or_zero(chem_capex_m + emerg_capex_m),
+        num_or_zero(sanitary_capex_m),
         num_or_zero(npv_m),
         num_or_zero(stressed_npv_m),
         num_or_zero(siloed_npv_m),
@@ -1042,6 +1186,51 @@ pub fn eval_county_screening_v2_json(
     append_checks(&mut out, &checks);
     out.push('}');
     out
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn eval_county_screening_v2_json(
+    cws_pop: f64,
+    cws_count: f64,
+    small_cws_count: f64,
+    health_vio_cws: f64,
+    max_lead_ppb: f64,
+    max_pfas_ppt: f64,
+    private_well_pop: f64,
+    home_use_lpd: f64,
+    median_income_usd: f64,
+    vio_mask: u32,
+    consolidate_pct: f64,
+    gac_ebct_min: f64,
+    lslr_years: f64,
+    well_voucher_pct: f64,
+    fed_grant_pct: f64,
+) -> String {
+    eval_county_screening_v3_json(
+        cws_pop,
+        cws_count,
+        small_cws_count,
+        health_vio_cws,
+        max_lead_ppb,
+        max_pfas_ppt,
+        private_well_pop,
+        home_use_lpd,
+        median_income_usd,
+        vio_mask,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        consolidate_pct,
+        gac_ebct_min,
+        lslr_years,
+        well_voucher_pct,
+        fed_grant_pct,
+    )
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1134,6 +1323,60 @@ pub extern "C" fn eval_county_screening_v2(
         home_use_lpd,
         median_income_usd,
         vio_mask,
+        consolidate_pct,
+        gac_ebct_min,
+        lslr_years,
+        well_voucher_pct,
+        fed_grant_pct,
+    ))
+}
+
+#[allow(clippy::too_many_arguments)]
+#[unsafe(no_mangle)]
+pub extern "C" fn eval_county_screening_v3(
+    cws_pop: f64,
+    cws_count: f64,
+    small_cws_count: f64,
+    health_vio_cws: f64,
+    max_lead_ppb: f64,
+    max_pfas_ppt: f64,
+    private_well_pop: f64,
+    home_use_lpd: f64,
+    median_income_usd: f64,
+    vio_mask: u32,
+    untreated_gw_cws: f64,
+    sig_def_cws: f64,
+    wholesale_hubs: f64,
+    wholesale_buyers: f64,
+    lsl_notice_cws: f64,
+    open_or_enf_cws: f64,
+    max_unreg_pfas_ppt: f64,
+    max_lithium_ppb: f64,
+    consolidate_pct: f64,
+    gac_ebct_min: f64,
+    lslr_years: f64,
+    well_voucher_pct: f64,
+    fed_grant_pct: f64,
+) -> usize {
+    store_json(eval_county_screening_v3_json(
+        cws_pop,
+        cws_count,
+        small_cws_count,
+        health_vio_cws,
+        max_lead_ppb,
+        max_pfas_ppt,
+        private_well_pop,
+        home_use_lpd,
+        median_income_usd,
+        vio_mask,
+        untreated_gw_cws,
+        sig_def_cws,
+        wholesale_hubs,
+        wholesale_buyers,
+        lsl_notice_cws,
+        open_or_enf_cws,
+        max_unreg_pfas_ppt,
+        max_lithium_ppb,
         consolidate_pct,
         gac_ebct_min,
         lslr_years,
@@ -1276,6 +1519,7 @@ mod tests {
             "eval_corridor",
             "eval_county_screening",
             "eval_county_screening_v2",
+            "eval_county_screening_v3",
         ] {
             assert!(
                 exp.windows(sym.len()).any(|w| w == sym.as_bytes()),
@@ -1293,11 +1537,40 @@ mod tests {
             85.0, 16.0, 10.0, 80.0, 55.0,
         );
         assert!(ok.contains("\"passed\":true"), "{ok}");
-        assert!(ok.contains("\"passed_count\":8"), "{ok}");
+        assert!(ok.contains("\"passed_count\":10"), "{ok}");
         assert!(ok.contains("Ferric GFO (Arsenic)"), "{ok}");
         assert!(ok.contains("Anion-IX (Nitrate)"), "{ok}");
         assert!(ok.contains("Enh. Coag/GAC (DBP)"), "{ok}");
         assert!(ok.contains("Well Test+POU"), "{ok}");
+
+        // v3: UCMR 5 Lithium (RO/Cation-IX) + Short-Chain PFBA + PBSL LSL notices + Untreated GW + Formal Enf
+        let ok_v3 = eval_county_screening_v3_json(
+            260_000.0, 35.0, 22.0, 4.0, 2.5, 12.0, 35_000.0, 210.0, 92_000.0, VIO_ARSENIC,
+            4.0, 6.0, 3.0, 8.0, 12.0, 2.0, 1_700.0, 45.0,
+            90.0, 15.0, 10.0, 80.0, 55.0,
+        );
+        assert!(ok_v3.contains("\"passed\":true"), "{ok_v3}");
+        assert!(ok_v3.contains("\"passed_count\":10"), "{ok_v3}");
+        assert!(ok_v3.contains("RO/Cation-IX (Lithium)"), "{ok_v3}");
+        assert!(ok_v3.contains("Short-Chain IX (Unreg PFAS)"), "{ok_v3}");
+        assert!(ok_v3.contains("Block LSLR+OCCT (Lead)"), "{ok_v3}");
+        assert!(ok_v3.contains("Survey Rehab"), "{ok_v3}");
+
+        // Under-contacting short-chain PFAS (6 min EBCT) must fail county_emerg_ucmr5
+        let bad_sc = eval_county_screening_v3_json(
+            260_000.0, 35.0, 22.0, 0.0, 1.0, 0.0, 0.0, 210.0, 92_000.0, 0,
+            0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 400.0, 0.0,
+            90.0, 6.0, 10.0, 80.0, 55.0,
+        );
+        assert!(bad_sc.contains("\"passed\":false"), "{bad_sc}");
+
+        // Formal enforcement active -> 85% consolidation fails tightened 90% circuit-rider floor
+        let bad_enf = eval_county_screening_v3_json(
+            120_000.0, 20.0, 15.0, 5.0, 2.0, 0.0, 0.0, 200.0, 75_000.0, 0,
+            0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0,
+            80.0, 15.0, 10.0, 80.0, 55.0,
+        );
+        assert!(bad_enf.contains("\"passed\":false"), "{bad_enf}");
 
         // Under-funding private-well vouchers (20%) must fail county_private_well_coverage
         let bad_wells = eval_county_screening_v2_json(

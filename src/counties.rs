@@ -99,6 +99,12 @@ pub struct CountyRecord {
     pub max_lithium_ppb: Option<f64>,
     #[serde(default)]
     pub lithium_over_10ppb_cws: u32,
+    #[serde(default)]
+    pub lsl_notice_cws: u32,
+    #[serde(default)]
+    pub formal_enf_cws: u32,
+    #[serde(default)]
+    pub tier1_acute_cws: u32,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -140,6 +146,14 @@ pub struct UtilityRecord {
     pub unreg_pfas_peak_name: Option<String>,
     #[serde(default)]
     pub lithium_peak_ppb: Option<f64>,
+    #[serde(default)]
+    pub lsl_notice: bool,
+    #[serde(default)]
+    pub formal_enf_3yr: u32,
+    #[serde(default)]
+    pub formal_enf_types: Vec<String>,
+    #[serde(default)]
+    pub tier1_acute_3yr: u32,
 }
 
 impl CountyDataset {
@@ -202,6 +216,24 @@ impl CountyDataset {
                 problems.push(format!(
                     "county.{}: serious_vio_cws ({}) > cws_count ({})",
                     c.name, c.serious_vio_cws, c.cws_count
+                ));
+            }
+            if c.lsl_notice_cws > c.cws_count {
+                problems.push(format!(
+                    "county.{}: lsl_notice_cws ({}) > cws_count ({})",
+                    c.name, c.lsl_notice_cws, c.cws_count
+                ));
+            }
+            if c.formal_enf_cws > c.cws_count {
+                problems.push(format!(
+                    "county.{}: formal_enf_cws ({}) > cws_count ({})",
+                    c.name, c.formal_enf_cws, c.cws_count
+                ));
+            }
+            if c.tier1_acute_cws > c.cws_count {
+                problems.push(format!(
+                    "county.{}: tier1_acute_cws ({}) > cws_count ({})",
+                    c.name, c.tier1_acute_cws, c.cws_count
                 ));
             }
             if let Some(v) = c.home_use_lpd {
@@ -272,7 +304,7 @@ impl CountyDataset {
             }
             let _ = write!(
                 out,
-                "{{\"fips\":{},\"name\":{},\"pop\":{},\"mhi\":{},\"pov\":{},\"dac\":{},\"wells\":{},\"home_l\":{},\"cws\":{},\"small_cws\":{},\"cws_pop\":{},\"gw\":{},\"sw\":{},\"wb\":{},\"wh\":{},\"ut\":{},\"sd\":{},\"da\":{},\"vio_cws\":{},\"ovio_cws\":{},\"sv_cws\":{},\"vio_tot\":{},\"vio_causes\":{},\"mcl_peaks\":{},\"lead\":{},\"lead_gt5\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{},\"pfas_test\":{},\"up_cws\":{},\"up_ppt\":{},\"up_name\":{},\"li\":{},\"li10\":{}}}",
+                "{{\"fips\":{},\"name\":{},\"pop\":{},\"mhi\":{},\"pov\":{},\"dac\":{},\"wells\":{},\"home_l\":{},\"cws\":{},\"small_cws\":{},\"cws_pop\":{},\"gw\":{},\"sw\":{},\"wb\":{},\"wh\":{},\"ut\":{},\"sd\":{},\"da\":{},\"vio_cws\":{},\"ovio_cws\":{},\"sv_cws\":{},\"vio_tot\":{},\"vio_causes\":{},\"mcl_peaks\":{},\"lead\":{},\"lead_gt5\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{},\"pfas_test\":{},\"up_cws\":{},\"up_ppt\":{},\"up_name\":{},\"li\":{},\"li10\":{},\"lsl\":{},\"enf\":{},\"t1\":{}}}",
                 json_str(&c.fips),
                 json_str(&c.name),
                 c.population,
@@ -308,6 +340,9 @@ impl CountyDataset {
                 opt_str(c.max_unreg_pfas_name.as_deref()),
                 opt_f64(c.max_lithium_ppb, 1),
                 c.lithium_over_10ppb_cws,
+                c.lsl_notice_cws,
+                c.formal_enf_cws,
+                c.tier1_acute_cws,
             );
         }
         out.push_str("],\"utilities\":[");
@@ -317,7 +352,7 @@ impl CountyDataset {
             }
             let _ = write!(
                 out,
-                "{{\"pwsid\":{},\"name\":{},\"fips\":{},\"pop\":{},\"src\":{},\"seller_id\":{},\"seller\":{},\"buyers\":{},\"ut\":{},\"sd\":{},\"vio\":{},\"ovio\":{},\"sv\":{},\"vio_causes\":{},\"mp\":{},\"lead\":{},\"lead_yr\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{},\"up_n\":{},\"up_ppt\":{},\"up_nm\":{},\"li\":{}}}",
+                "{{\"pwsid\":{},\"name\":{},\"fips\":{},\"pop\":{},\"src\":{},\"seller_id\":{},\"seller\":{},\"buyers\":{},\"ut\":{},\"sd\":{},\"vio\":{},\"ovio\":{},\"sv\":{},\"vio_causes\":{},\"mp\":{},\"lead\":{},\"lead_yr\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{},\"up_n\":{},\"up_ppt\":{},\"up_nm\":{},\"li\":{},\"lsl\":{},\"enf\":{},\"enft\":{},\"t1\":{}}}",
                 json_str(&u.pwsid),
                 json_str(&u.name),
                 json_str(&u.county_fips),
@@ -342,6 +377,10 @@ impl CountyDataset {
                 opt_f64(u.unreg_pfas_peak_ppt, 1),
                 opt_str(u.unreg_pfas_peak_name.as_deref()),
                 opt_f64(u.lithium_peak_ppb, 1),
+                u.lsl_notice,
+                u.formal_enf_3yr,
+                json_str_array(&u.formal_enf_types),
+                u.tier1_acute_3yr,
             );
         }
         out.push_str("]}");
@@ -368,6 +407,9 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
     let mut total_dac: u64 = 0;
     let mut total_li_over10: u64 = 0;
     let mut total_unreg_pfas_cws: u64 = 0;
+    let mut total_lsl_notice_cws: u64 = 0;
+    let mut total_formal_enf_cws: u64 = 0;
+    let mut total_tier1_acute_cws: u64 = 0;
 
     for &(st_id, st_short, is_overlay, ds) in packs {
         total_cws += ds.utility.len();
@@ -387,6 +429,9 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
             total_sig_def += u64::from(c.sig_def_cws);
             total_li_over10 += u64::from(c.lithium_over_10ppb_cws);
             total_unreg_pfas_cws += u64::from(c.unreg_pfas_cws);
+            total_lsl_notice_cws += u64::from(c.lsl_notice_cws);
+            total_formal_enf_cws += u64::from(c.formal_enf_cws);
+            total_tier1_acute_cws += u64::from(c.tier1_acute_cws);
             if c.dac_eligible && !is_overlay {
                 total_dac += 1;
             }
@@ -414,7 +459,7 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
     let mut out = String::with_capacity(rows.len() * 320 + 420);
     let _ = write!(
         out,
-        "{{\"total_counties\":{},\"total_tribal_regions\":{},\"total_cws\":{},\"total_vio_cws\":{},\"total_open_vio_cws\":{},\"total_pfas_ex\":{},\"total_lead_gt5\":{},\"total_wells\":{},\"total_buyers\":{},\"total_hubs\":{},\"total_untreated\":{},\"total_sig_def\":{},\"total_dac\":{},\"total_li_over10\":{},\"total_unreg_pfas_cws\":{},\"counties\":[",
+        "{{\"total_counties\":{},\"total_tribal_regions\":{},\"total_cws\":{},\"total_vio_cws\":{},\"total_open_vio_cws\":{},\"total_pfas_ex\":{},\"total_lead_gt5\":{},\"total_wells\":{},\"total_buyers\":{},\"total_hubs\":{},\"total_untreated\":{},\"total_sig_def\":{},\"total_dac\":{},\"total_li_over10\":{},\"total_unreg_pfas_cws\":{},\"total_lsl_notice_cws\":{},\"total_formal_enf_cws\":{},\"total_tier1_acute_cws\":{},\"counties\":[",
         total_counties,
         total_tribal_regions,
         total_cws,
@@ -430,6 +475,9 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
         total_dac,
         total_li_over10,
         total_unreg_pfas_cws,
+        total_lsl_notice_cws,
+        total_formal_enf_cws,
+        total_tier1_acute_cws,
     );
     for (i, &(st_id, st_short, is_overlay, c, _)) in rows.iter().enumerate() {
         if i > 0 {
@@ -437,7 +485,7 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
         }
         let _ = write!(
             out,
-            "{{\"fips\":{},\"name\":{},\"st\":{},\"sh\":{},\"ov\":{},\"pop\":{},\"mhi\":{},\"pov\":{},\"dac\":{},\"w\":{},\"hl\":{},\"cws\":{},\"sm\":{},\"wb\":{},\"wh\":{},\"ut\":{},\"sd\":{},\"da\":{},\"vio\":{},\"ovio\":{},\"vc\":{},\"mp\":{},\"lead\":{},\"l5\":{},\"pfas\":{},\"pn\":{},\"pex\":{},\"up\":{},\"up_ppt\":{},\"up_nm\":{},\"li\":{},\"li10\":{}}}",
+            "{{\"fips\":{},\"name\":{},\"st\":{},\"sh\":{},\"ov\":{},\"pop\":{},\"mhi\":{},\"pov\":{},\"dac\":{},\"w\":{},\"hl\":{},\"cws\":{},\"sm\":{},\"wb\":{},\"wh\":{},\"ut\":{},\"sd\":{},\"da\":{},\"vio\":{},\"ovio\":{},\"vc\":{},\"mp\":{},\"lead\":{},\"l5\":{},\"pfas\":{},\"pn\":{},\"pex\":{},\"up\":{},\"up_ppt\":{},\"up_nm\":{},\"li\":{},\"li10\":{},\"lsl\":{},\"enf\":{},\"t1\":{}}}",
             json_str(&c.fips),
             json_str(&c.name),
             json_str(st_id),
@@ -470,6 +518,9 @@ pub fn build_national_index_json(packs: &[(&str, &str, bool, &CountyDataset)]) -
             opt_str(c.max_unreg_pfas_name.as_deref()),
             opt_f64(c.max_lithium_ppb, 1),
             c.lithium_over_10ppb_cws,
+            c.lsl_notice_cws,
+            c.formal_enf_cws,
+            c.tier1_acute_cws,
         );
     }
     out.push_str("]}");

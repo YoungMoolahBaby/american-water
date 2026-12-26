@@ -112,6 +112,7 @@ max_unreg_pfas_ppt = 180
 max_unreg_pfas_name = "6:2 FTS"
 max_lithium_ppb = 23
 lithium_over_10ppb_cws = 1
+tier1_acute_cws = 8
 
 [[utility]]
 pwsid = "DE0000571"
@@ -1811,6 +1812,7 @@ vio_causes = ["Nitrate"]
 lead_90th_ppb = 0.46
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 3
 
 [[utility]]
 pwsid = "DE00A0522"
@@ -1927,6 +1929,7 @@ vio_causes = ["Coliform"]
 lead_90th_ppb = 3.4
 lead_year = 2026
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "DE0000220"
@@ -2055,6 +2058,7 @@ vio_causes = ["Coliform"]
 lead_90th_ppb = 8.2
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "DE0001646"
@@ -2119,6 +2123,7 @@ vio_causes = ["Nitrate"]
 lead_90th_ppb = 0
 lead_year = 2024
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "DE0000227"
@@ -2530,6 +2535,7 @@ serious_violator = false
 lead_90th_ppb = 5.8
 lead_year = 2026
 pfas_exceeds_epa = false
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "DE0000112"
@@ -2628,6 +2634,7 @@ vio_causes = ["Nitrate"]
 lead_90th_ppb = 6.9
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "DE0000260"
@@ -2642,6 +2649,7 @@ vio_causes = ["Nitrate"]
 lead_90th_ppb = 3.7
 lead_year = 2023
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "DE0000615"
@@ -2769,4 +2777,5 @@ vio_causes = ["Nitrate"]
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 

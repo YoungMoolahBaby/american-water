@@ -41,6 +41,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 1
 max_lithium_ppb = 24.5
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 8
 
 [[county]]
 fips = "05003"
@@ -68,6 +69,9 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 27.1
 lithium_over_10ppb_cws = 2
+lsl_notice_cws = 7
+formal_enf_cws = 2
+tier1_acute_cws = 1
 
 [[county]]
 fips = "05005"
@@ -97,6 +101,8 @@ pfas_tested_cws = 4
 unreg_pfas_cws = 1
 max_unreg_pfas_ppt = 5.6
 max_unreg_pfas_name = "PFBA"
+lsl_notice_cws = 8
+formal_enf_cws = 4
 
 [[county]]
 fips = "05007"
@@ -128,6 +134,8 @@ max_unreg_pfas_ppt = 7
 max_unreg_pfas_name = "PFBS"
 max_lithium_ppb = 10
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 14
+formal_enf_cws = 1
 
 [[county]]
 fips = "05009"
@@ -152,6 +160,8 @@ max_lead_ppb = 26
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 6
+formal_enf_cws = 1
 
 [[county]]
 fips = "05011"
@@ -178,6 +188,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 11
 lithium_over_10ppb_cws = 2
+lsl_notice_cws = 4
 
 [[county]]
 fips = "05013"
@@ -200,6 +211,7 @@ health_vio_total = 0
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 3
 
 [[county]]
 fips = "05015"
@@ -224,6 +236,8 @@ max_lead_ppb = 73
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+lsl_notice_cws = 10
+formal_enf_cws = 2
 
 [[county]]
 fips = "05017"
@@ -250,6 +264,8 @@ top_vio_causes = ["TTHM", "DBP/TOC", "LCR"]
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 5
+formal_enf_cws = 5
 
 [[county]]
 fips = "05019"
@@ -274,6 +290,7 @@ max_lead_ppb = 11.2
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 5
 
 [[county]]
 fips = "05021"
@@ -299,6 +316,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 3
 max_lithium_ppb = 73.6
 lithium_over_10ppb_cws = 3
+lsl_notice_cws = 11
 
 [[county]]
 fips = "05023"
@@ -326,6 +344,9 @@ pfas_tested_cws = 5
 unreg_pfas_cws = 1
 max_unreg_pfas_ppt = 7.8
 max_unreg_pfas_name = "PFBA"
+lsl_notice_cws = 6
+formal_enf_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "05025"
@@ -353,6 +374,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 1
 max_lithium_ppb = 25
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 3
 
 [[county]]
 fips = "05027"
@@ -382,6 +404,8 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 1
 max_lithium_ppb = 16.8
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 8
+formal_enf_cws = 2
 
 [[county]]
 fips = "05029"
@@ -407,6 +431,7 @@ max_lead_ppb = 1
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 1
 
 [[county]]
 fips = "05031"
@@ -432,6 +457,7 @@ max_lead_ppb = 6
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 7
 
 [[county]]
 fips = "05033"
@@ -457,6 +483,7 @@ max_lead_ppb = 3
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+lsl_notice_cws = 8
 
 [[county]]
 fips = "05035"
@@ -485,6 +512,8 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 17.8
 lithium_over_10ppb_cws = 2
+lsl_notice_cws = 6
+formal_enf_cws = 4
 
 [[county]]
 fips = "05037"
@@ -509,6 +538,8 @@ max_lead_ppb = 1
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 4
+formal_enf_cws = 1
 
 [[county]]
 fips = "05039"
@@ -537,6 +568,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 1
 max_lithium_ppb = 15
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 2
 
 [[county]]
 fips = "05041"
@@ -564,6 +596,9 @@ max_lead_ppb = 17.6
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+lsl_notice_cws = 7
+formal_enf_cws = 5
+tier1_acute_cws = 2
 
 [[county]]
 fips = "05043"
@@ -589,6 +624,8 @@ max_lead_ppb = 1
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 7
+formal_enf_cws = 3
 
 [[county]]
 fips = "05045"
@@ -613,6 +650,8 @@ max_lead_ppb = 5
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 7
+lsl_notice_cws = 5
+formal_enf_cws = 2
 
 [[county]]
 fips = "05047"
@@ -638,6 +677,7 @@ max_lead_ppb = 370
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 5
 
 [[county]]
 fips = "05049"
@@ -664,6 +704,8 @@ max_lead_ppb = 3
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 4
+formal_enf_cws = 1
 
 [[county]]
 fips = "05051"
@@ -687,6 +729,7 @@ max_lead_ppb = 4
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 3
+lsl_notice_cws = 4
 
 [[county]]
 fips = "05053"
@@ -711,6 +754,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 4
 max_lithium_ppb = 32.7
 lithium_over_10ppb_cws = 4
+lsl_notice_cws = 9
 
 [[county]]
 fips = "05055"
@@ -735,6 +779,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 33.7
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 3
 
 [[county]]
 fips = "05057"
@@ -763,6 +808,8 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 42.2
 lithium_over_10ppb_cws = 2
+lsl_notice_cws = 4
+formal_enf_cws = 3
 
 [[county]]
 fips = "05059"
@@ -789,6 +836,7 @@ pfas_tested_cws = 4
 unreg_pfas_cws = 1
 max_unreg_pfas_ppt = 6.7
 max_unreg_pfas_name = "PFBA"
+lsl_notice_cws = 4
 
 [[county]]
 fips = "05061"
@@ -815,6 +863,8 @@ pfas_tested_cws = 2
 unreg_pfas_cws = 1
 max_unreg_pfas_ppt = 5.4
 max_unreg_pfas_name = "PFBA"
+lsl_notice_cws = 3
+formal_enf_cws = 1
 
 [[county]]
 fips = "05063"
@@ -840,6 +890,7 @@ max_lead_ppb = 1
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+lsl_notice_cws = 9
 
 [[county]]
 fips = "05065"
@@ -863,6 +914,7 @@ max_lead_ppb = 1
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 5
 
 [[county]]
 fips = "05067"
@@ -891,6 +943,9 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 11
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 5
+formal_enf_cws = 3
+tier1_acute_cws = 1
 
 [[county]]
 fips = "05069"
@@ -917,6 +972,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 3
 max_lithium_ppb = 28.7
 lithium_over_10ppb_cws = 3
+lsl_notice_cws = 7
 
 [[county]]
 fips = "05071"
@@ -943,6 +999,7 @@ max_lead_ppb = 2
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+lsl_notice_cws = 9
 
 [[county]]
 fips = "05073"
@@ -968,6 +1025,8 @@ top_vio_causes = ["TTHM"]
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 3
+formal_enf_cws = 1
 
 [[county]]
 fips = "05075"
@@ -994,6 +1053,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 17.3
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 9
 
 [[county]]
 fips = "05077"
@@ -1022,6 +1082,8 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 28.5
 lithium_over_10ppb_cws = 2
+lsl_notice_cws = 3
+formal_enf_cws = 2
 
 [[county]]
 fips = "05079"
@@ -1046,6 +1108,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 15
 lithium_over_10ppb_cws = 2
+lsl_notice_cws = 4
 
 [[county]]
 fips = "05081"
@@ -1071,6 +1134,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 22
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 6
 
 [[county]]
 fips = "05083"
@@ -1096,6 +1160,8 @@ max_lead_ppb = 1
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 5
+lsl_notice_cws = 10
+formal_enf_cws = 5
 
 [[county]]
 fips = "05085"
@@ -1122,6 +1188,8 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 4
 max_lithium_ppb = 18.9
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 8
+formal_enf_cws = 2
 
 [[county]]
 fips = "05087"
@@ -1146,6 +1214,7 @@ top_vio_causes = ["HAA5"]
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 1
 
 [[county]]
 fips = "05089"
@@ -1173,6 +1242,9 @@ pfas_tested_cws = 1
 unreg_pfas_cws = 1
 max_unreg_pfas_ppt = 9.7
 max_unreg_pfas_name = "PFBA"
+lsl_notice_cws = 6
+formal_enf_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "05091"
@@ -1201,6 +1273,8 @@ max_lead_ppb = 110
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 2
+formal_enf_cws = 2
 
 [[county]]
 fips = "05093"
@@ -1231,6 +1305,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 4
 max_lithium_ppb = 47.4
 lithium_over_10ppb_cws = 4
+lsl_notice_cws = 17
 
 [[county]]
 fips = "05095"
@@ -1259,6 +1334,8 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 1
 max_lithium_ppb = 20
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 5
+formal_enf_cws = 3
 
 [[county]]
 fips = "05097"
@@ -1285,6 +1362,8 @@ max_lead_ppb = 40
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 2
+formal_enf_cws = 4
 
 [[county]]
 fips = "05099"
@@ -1308,6 +1387,9 @@ max_lead_ppb = 1
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 3
+formal_enf_cws = 2
+tier1_acute_cws = 1
 
 [[county]]
 fips = "05101"
@@ -1334,6 +1416,8 @@ max_lead_ppb = 23
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 6
+formal_enf_cws = 3
 
 [[county]]
 fips = "05103"
@@ -1359,6 +1443,8 @@ max_lead_ppb = 18
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 7
+formal_enf_cws = 2
 
 [[county]]
 fips = "05105"
@@ -1384,6 +1470,8 @@ max_lead_ppb = 15
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 2
+formal_enf_cws = 1
 
 [[county]]
 fips = "05107"
@@ -1414,6 +1502,8 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 4
 max_lithium_ppb = 41
 lithium_over_10ppb_cws = 4
+lsl_notice_cws = 6
+formal_enf_cws = 3
 
 [[county]]
 fips = "05109"
@@ -1439,6 +1529,8 @@ max_lead_ppb = 27
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 2
+formal_enf_cws = 3
 
 [[county]]
 fips = "05111"
@@ -1470,6 +1562,7 @@ max_unreg_pfas_ppt = 5.2
 max_unreg_pfas_name = "PFBA"
 max_lithium_ppb = 12.1
 lithium_over_10ppb_cws = 2
+lsl_notice_cws = 8
 
 [[county]]
 fips = "05113"
@@ -1494,6 +1587,8 @@ max_lead_ppb = 3
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+lsl_notice_cws = 4
+formal_enf_cws = 1
 
 [[county]]
 fips = "05115"
@@ -1519,6 +1614,7 @@ max_lead_ppb = 7
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 5
+lsl_notice_cws = 6
 
 [[county]]
 fips = "05117"
@@ -1543,6 +1639,8 @@ top_vio_causes = ["DBP/TOC", "LCR"]
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 5
+formal_enf_cws = 1
 
 [[county]]
 fips = "05119"
@@ -1568,6 +1666,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 6
 max_lithium_ppb = 32.7
 lithium_over_10ppb_cws = 2
+lsl_notice_cws = 8
 
 [[county]]
 fips = "05121"
@@ -1591,6 +1690,7 @@ max_lead_ppb = 1
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 4
 
 [[county]]
 fips = "05123"
@@ -1618,6 +1718,8 @@ lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
 max_lithium_ppb = 9.2
+lsl_notice_cws = 6
+formal_enf_cws = 1
 
 [[county]]
 fips = "05125"
@@ -1643,6 +1745,7 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 6
 max_lithium_ppb = 25
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 7
 
 [[county]]
 fips = "05127"
@@ -1666,6 +1769,7 @@ max_lead_ppb = 3
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+lsl_notice_cws = 2
 
 [[county]]
 fips = "05129"
@@ -1689,6 +1793,7 @@ health_vio_total = 0
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 2
 
 [[county]]
 fips = "05131"
@@ -1713,6 +1818,8 @@ max_lead_ppb = 15
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 5
+lsl_notice_cws = 9
+formal_enf_cws = 5
 
 [[county]]
 fips = "05133"
@@ -1737,6 +1844,7 @@ max_lead_ppb = 1
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 4
 
 [[county]]
 fips = "05135"
@@ -1758,6 +1866,7 @@ health_vio_total = 0
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 0
+lsl_notice_cws = 4
 
 [[county]]
 fips = "05137"
@@ -1783,6 +1892,7 @@ max_lead_ppb = 1
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 3
 
 [[county]]
 fips = "05139"
@@ -1811,6 +1921,8 @@ pfas_exceed_cws = 0
 pfas_tested_cws = 2
 max_lithium_ppb = 11.2
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 17
+formal_enf_cws = 2
 
 [[county]]
 fips = "05141"
@@ -1834,6 +1946,7 @@ max_lead_ppb = 4
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 2
 
 [[county]]
 fips = "05143"
@@ -1858,6 +1971,9 @@ max_lead_ppb = 2
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 9
+lsl_notice_cws = 9
+formal_enf_cws = 2
+tier1_acute_cws = 1
 
 [[county]]
 fips = "05145"
@@ -1888,6 +2004,7 @@ max_unreg_pfas_ppt = 12
 max_unreg_pfas_name = "PFBA"
 max_lithium_ppb = 16
 lithium_over_10ppb_cws = 1
+lsl_notice_cws = 9
 
 [[county]]
 fips = "05147"
@@ -1913,6 +2030,9 @@ top_vio_causes = ["LCR", "Coliform"]
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+lsl_notice_cws = 2
+formal_enf_cws = 1
+tier1_acute_cws = 1
 
 [[county]]
 fips = "05149"
@@ -1943,6 +2063,9 @@ pfas_tested_cws = 1
 unreg_pfas_cws = 1
 max_unreg_pfas_ppt = 5.9
 max_unreg_pfas_name = "PFBA"
+lsl_notice_cws = 4
+formal_enf_cws = 3
+tier1_acute_cws = 1
 
 [[utility]]
 pwsid = "AR0000013"
@@ -1956,6 +2079,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 24.5
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000008"
@@ -1967,6 +2091,7 @@ buyers_count = 2
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000009"
@@ -1977,6 +2102,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000007"
@@ -1989,6 +2115,7 @@ seller_name = "DEWITT WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000010"
@@ -2001,6 +2128,7 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["GW Rule"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000006"
@@ -2011,6 +2139,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000005"
@@ -2023,6 +2152,7 @@ seller_name = "TOAD SUCK PUBLIC FACILITY BD"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000012"
@@ -2035,6 +2165,7 @@ seller_name = "DEWITT WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000017"
@@ -2049,6 +2180,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 23.5
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000015"
@@ -2062,6 +2194,7 @@ lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 27.1
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000022"
@@ -2088,6 +2221,7 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000878"
@@ -2110,6 +2244,9 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000014"
@@ -2120,6 +2257,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000021"
@@ -2131,6 +2269,10 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AR0000019"
@@ -2141,6 +2283,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000025"
@@ -2154,6 +2297,7 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000033"
@@ -2168,6 +2312,7 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000027"
@@ -2186,6 +2331,7 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 5.6
 unreg_pfas_peak_name = "PFBA"
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000034"
@@ -2218,6 +2364,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000035"
@@ -2228,6 +2375,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000036"
@@ -2251,6 +2399,8 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["EPA Admin Order"]
 
 [[utility]]
 pwsid = "AR0000024"
@@ -2263,6 +2413,9 @@ open_vio = 2
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000350"
@@ -2273,6 +2426,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000793"
@@ -2285,6 +2439,9 @@ mcl_peaks = ["Radium 5.54 pCi/L"]
 serious_violator = false
 vio_causes = ["Radium"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000890"
@@ -2297,6 +2454,8 @@ open_vio = 6
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000755"
@@ -2362,6 +2521,7 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 6.2
 unreg_pfas_peak_name = "6:2 FTS"
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000039"
@@ -2376,6 +2536,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000044"
@@ -2390,6 +2551,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000056"
@@ -2408,6 +2570,7 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 3
 unreg_pfas_peak_ppt = 7
 unreg_pfas_peak_name = "PFBS"
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000053"
@@ -2422,6 +2585,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000048"
@@ -2436,6 +2600,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000037"
@@ -2450,6 +2615,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000043"
@@ -2478,6 +2644,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000885"
@@ -2505,6 +2672,7 @@ health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
 lithium_peak_ppb = 10
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000693"
@@ -2543,6 +2711,7 @@ seller_name = "BENTON-WASHINGTON REGIONAL PWA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000047"
@@ -2555,6 +2724,7 @@ seller_name = "BENTON-WASHINGTON REGIONAL PWA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000899"
@@ -2589,6 +2759,7 @@ seller_name = "BENTONVILLE WATER UTILITIES"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000747"
@@ -2601,6 +2772,7 @@ open_vio = 22
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000753"
@@ -2613,6 +2785,7 @@ seller_name = "BENTONVILLE WATER UTILITIES"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000038"
@@ -2647,6 +2820,8 @@ buyers_count = 2
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000062"
@@ -2662,6 +2837,7 @@ serious_violator = false
 lead_90th_ppb = 5
 lead_year = 2024
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000060"
@@ -2672,6 +2848,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000061"
@@ -2684,6 +2861,7 @@ seller_name = "OZARK MTN REGIONAL PWA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000064"
@@ -2710,6 +2888,7 @@ serious_violator = false
 lead_90th_ppb = 26
 lead_year = 2019
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000058"
@@ -2735,6 +2914,9 @@ health_vio_3yr = 14
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000059"
@@ -2745,6 +2927,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000066"
@@ -2759,6 +2942,7 @@ lead_90th_ppb = 3
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 10.8
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000870"
@@ -2782,6 +2966,7 @@ health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
 lithium_peak_ppb = 11
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000067"
@@ -2792,6 +2977,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000852"
@@ -2814,6 +3000,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000927"
@@ -2836,6 +3023,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000919"
@@ -2857,6 +3045,7 @@ buyers_count = 2
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000072"
@@ -2867,6 +3056,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000102"
@@ -2903,6 +3093,7 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000077"
@@ -2917,6 +3108,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000075"
@@ -2931,6 +3123,7 @@ serious_violator = false
 lead_90th_ppb = 7
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000078"
@@ -2953,6 +3146,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000799"
@@ -2974,6 +3168,7 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000677"
@@ -2985,6 +3180,7 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "ART001101"
@@ -3000,6 +3196,8 @@ vio_causes = ["DBP/TOC"]
 lead_90th_ppb = 3
 lead_year = 2019
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["EPA Admin Order", "State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000857"
@@ -3031,6 +3229,9 @@ health_vio_3yr = 3
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0001091"
@@ -3052,6 +3253,7 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000824"
@@ -3062,6 +3264,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000808"
@@ -3084,6 +3287,7 @@ serious_violator = false
 lead_90th_ppb = 73
 lead_year = 2023
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000675"
@@ -3107,6 +3311,8 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000083"
@@ -3118,6 +3324,9 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000081"
@@ -3129,6 +3338,7 @@ buyers_count = 3
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000080"
@@ -3143,6 +3353,9 @@ mcl_peaks = ["TTHM 118 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["EPA Admin Order", "State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000781"
@@ -3156,6 +3369,8 @@ health_vio_3yr = 5
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000661"
@@ -3170,6 +3385,9 @@ mcl_peaks = ["TTHM 95 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000663"
@@ -3182,6 +3400,7 @@ seller_name = "LAKE VILLAGE WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000085"
@@ -3208,6 +3427,7 @@ serious_violator = false
 lead_90th_ppb = 11.2
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000741"
@@ -3257,6 +3477,7 @@ seller_name = "ARKADELPHIA WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000089"
@@ -3267,6 +3488,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000804"
@@ -3279,6 +3501,7 @@ seller_name = "GURDON WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000088"
@@ -3290,6 +3513,7 @@ buyers_count = 2
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000722"
@@ -3304,6 +3528,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 73.6
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000090"
@@ -3319,6 +3544,7 @@ lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 67
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000096"
@@ -3334,6 +3560,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 52.4
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000483"
@@ -3344,6 +3571,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000836"
@@ -3356,6 +3584,7 @@ seller_name = "LAKE CITY WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000093"
@@ -3366,6 +3595,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000097"
@@ -3386,6 +3616,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000099"
@@ -3396,6 +3627,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000092"
@@ -3406,6 +3638,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000094"
@@ -3428,6 +3661,7 @@ seller_name = "CLAY CO REG WATER DISTRICT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000095"
@@ -3440,6 +3674,7 @@ seller_name = "CLAY CO REG WATER DISTRICT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000101"
@@ -3454,6 +3689,10 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AR0000104"
@@ -3481,6 +3720,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000579"
@@ -3495,6 +3735,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000735"
@@ -3513,6 +3754,7 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 7.8
 unreg_pfas_peak_name = "PFBA"
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000105"
@@ -3525,6 +3767,7 @@ seller_name = "COMMUNITY WATER SYSTEM"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000686"
@@ -3537,6 +3780,7 @@ seller_name = "HEBER SPRINGS WATER SYSTEM"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000107"
@@ -3550,6 +3794,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 25
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000069"
@@ -3562,6 +3807,7 @@ seller_name = "RISON WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000682"
@@ -3585,6 +3831,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000108"
@@ -3653,6 +3900,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000116"
@@ -3665,6 +3913,7 @@ seller_name = "MAGNOLIA WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000111"
@@ -3675,6 +3924,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000705"
@@ -3685,6 +3935,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000114"
@@ -3696,6 +3947,9 @@ health_vio_3yr = 8
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000639"
@@ -3708,6 +3962,8 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000110"
@@ -3718,6 +3974,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000115"
@@ -3728,6 +3985,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000713"
@@ -3740,6 +3998,7 @@ seller_name = "MAGNOLIA WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000119"
@@ -3779,6 +4038,7 @@ seller_name = "CONWAY CO REGIONAL WATER DIST"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000131"
@@ -3791,6 +4051,7 @@ serious_violator = false
 lead_90th_ppb = 6
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000126"
@@ -3803,6 +4064,7 @@ seller_name = "JONESBORO WATER SYSTEM"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000122"
@@ -3814,6 +4076,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000129"
@@ -3824,6 +4087,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000127"
@@ -3834,6 +4098,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000128"
@@ -3844,6 +4109,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000130"
@@ -3856,6 +4122,7 @@ seller_name = "JONESBORO WATER SYSTEM"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000123"
@@ -3882,6 +4149,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000138"
@@ -3896,6 +4164,7 @@ serious_violator = false
 lead_90th_ppb = 3
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000145"
@@ -3911,6 +4180,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000144"
@@ -3924,6 +4194,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000147"
@@ -3948,6 +4219,7 @@ seller_name = "FORT SMITH WATER UTILITIES"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000140"
@@ -3960,6 +4232,7 @@ seller_name = "ALMA WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000136"
@@ -3997,6 +4270,7 @@ seller_name = "CHESTER WATER WORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000143"
@@ -4024,6 +4298,7 @@ seller_name = "ALMA WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000647"
@@ -4063,6 +4338,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 17.8
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000152"
@@ -4079,6 +4355,9 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 12.8
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000149"
@@ -4089,6 +4368,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000153"
@@ -4109,6 +4389,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000148"
@@ -4135,6 +4416,9 @@ open_vio = 2
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000151"
@@ -4145,6 +4429,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000726"
@@ -4159,6 +4444,8 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["DBP/TOC", "LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["EPA Admin Order", "State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000155"
@@ -4194,6 +4481,8 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["DBP/TOC", "LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["EPA Admin Order", "State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000163"
@@ -4206,6 +4495,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000160"
@@ -4217,6 +4507,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000158"
@@ -4237,6 +4528,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000662"
@@ -4250,6 +4542,9 @@ health_vio_3yr = 4
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000164"
@@ -4264,6 +4559,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 15
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000166"
@@ -4276,6 +4572,7 @@ seller_name = "RIVER VALLEY WATER ASSN"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000635"
@@ -4338,6 +4635,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000649"
@@ -4352,6 +4650,9 @@ health_vio_3yr = 2
 serious_violator = false
 vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000168"
@@ -4362,6 +4663,9 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000167"
@@ -4374,6 +4678,9 @@ mcl_peaks = ["TTHM 88 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000700"
@@ -4386,6 +4693,7 @@ seller_name = "MC GEHEE WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000169"
@@ -4396,6 +4704,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000173"
@@ -4410,6 +4719,9 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["Coliform", "LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AR0000174"
@@ -4422,6 +4734,7 @@ seller_name = "PENDLETON-PEA RIDGE WATER ASSN"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000172"
@@ -4436,6 +4749,9 @@ vio_causes = ["DBP/TOC", "Coliform", "LCR"]
 lead_90th_ppb = 17.6
 lead_year = 2023
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AR0000184"
@@ -4449,6 +4765,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000182"
@@ -4461,6 +4778,7 @@ seller_name = "MONTICELLO WATER DEPARTMENT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000684"
@@ -4473,6 +4791,7 @@ seller_name = "MONTICELLO WATER DEPARTMENT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000179"
@@ -4485,6 +4804,7 @@ seller_name = "MONTICELLO WATER DEPARTMENT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000701"
@@ -4498,6 +4818,9 @@ health_vio_3yr = 2
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000183"
@@ -4510,6 +4833,7 @@ seller_name = "MONTICELLO WATER DEPARTMENT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000188"
@@ -4522,6 +4846,8 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["EPA Admin Order"]
 
 [[utility]]
 pwsid = "AR0000785"
@@ -4534,6 +4860,7 @@ seller_name = "MONTICELLO WATER DEPARTMENT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000187"
@@ -4546,6 +4873,8 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000186"
@@ -4609,6 +4938,7 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000193"
@@ -4623,6 +4953,7 @@ serious_violator = false
 lead_90th_ppb = 5
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000196"
@@ -4639,6 +4970,9 @@ vio_causes = ["TTHM", "HAA5"]
 lead_90th_ppb = 5
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000844"
@@ -4653,6 +4987,9 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000192"
@@ -4665,6 +5002,7 @@ seller_name = "COMMUNITY WATER SYSTEM"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000201"
@@ -4678,6 +5016,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000200"
@@ -4692,6 +5031,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000202"
@@ -4706,6 +5046,7 @@ serious_violator = false
 lead_90th_ppb = 370
 lead_year = 2016
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000197"
@@ -4731,6 +5072,7 @@ seller_name = "ALTUS WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000653"
@@ -4745,6 +5087,7 @@ mcl_peaks = ["TTHM 82 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000521"
@@ -4757,6 +5100,7 @@ serious_violator = false
 lead_90th_ppb = 3
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000814"
@@ -4779,6 +5123,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000206"
@@ -4789,6 +5134,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000204"
@@ -4799,6 +5145,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000527"
@@ -4834,6 +5181,8 @@ open_vio = 32
 serious_violator = false
 vio_causes = ["DBP/TOC", "LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000209"
@@ -4847,6 +5196,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000208"
@@ -4861,6 +5211,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000867"
@@ -4886,6 +5237,7 @@ seller_name = "HOT SPRINGS UTILITIES"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000176"
@@ -4898,6 +5250,7 @@ seller_name = "HOT SPRINGS UTILITIES"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000786"
@@ -4923,6 +5276,7 @@ lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 32.7
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000215"
@@ -4935,6 +5289,7 @@ serious_violator = false
 lead_90th_ppb = 7
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000219"
@@ -4948,6 +5303,7 @@ lead_90th_ppb = 7
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 17.9
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000213"
@@ -4963,6 +5319,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 27.3
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000214"
@@ -4974,6 +5331,7 @@ health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
 lithium_peak_ppb = 20
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000220"
@@ -4986,6 +5344,7 @@ seller_name = "MALVERN WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000216"
@@ -4996,6 +5355,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000217"
@@ -5008,6 +5368,7 @@ seller_name = "MALVERN WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000218"
@@ -5020,6 +5381,7 @@ serious_violator = false
 lead_90th_ppb = 100
 lead_year = 2019
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000222"
@@ -5033,6 +5395,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 33.7
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000704"
@@ -5055,6 +5418,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000224"
@@ -5067,6 +5431,7 @@ seller_name = "CLAY CO REG WATER DISTRICT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000230"
@@ -5081,6 +5446,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 42.2
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000889"
@@ -5095,6 +5461,8 @@ mcl_peaks = ["HAA5 72 ppb"]
 serious_violator = false
 vio_causes = ["HAA5"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000887"
@@ -5108,6 +5476,8 @@ health_vio_3yr = 5
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0001078"
@@ -5132,6 +5502,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000227"
@@ -5152,6 +5523,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000231"
@@ -5163,6 +5535,8 @@ health_vio_3yr = 4
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000234"
@@ -5173,6 +5547,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000232"
@@ -5197,6 +5572,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000821"
@@ -5210,6 +5586,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000495"
@@ -5225,6 +5602,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000236"
@@ -5242,6 +5620,7 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 6.7
 unreg_pfas_peak_name = "PFBA"
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000241"
@@ -5268,6 +5647,8 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000244"
@@ -5284,6 +5665,7 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 5.4
 unreg_pfas_peak_name = "PFBA"
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000242"
@@ -5294,6 +5676,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000243"
@@ -5305,6 +5688,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0001075"
@@ -5352,6 +5736,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000254"
@@ -5364,6 +5749,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000252"
@@ -5392,6 +5778,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000526"
@@ -5402,6 +5789,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000759"
@@ -5424,6 +5812,7 @@ seller_name = "NEWARK WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000249"
@@ -5436,6 +5825,7 @@ seller_name = "BATESVILLE WATER UTILITIES"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000248"
@@ -5447,6 +5837,7 @@ buyers_count = 2
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000246"
@@ -5459,6 +5850,7 @@ seller_name = "NEWARK WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000247"
@@ -5469,6 +5861,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000256"
@@ -5481,6 +5874,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000255"
@@ -5501,6 +5895,7 @@ source_type = "SW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000259"
@@ -5511,6 +5906,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000258"
@@ -5543,6 +5939,7 @@ seller_name = "PLEASANT GROVE"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000257"
@@ -5553,6 +5950,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000264"
@@ -5566,6 +5964,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000266"
@@ -5578,6 +5977,7 @@ health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
 lithium_peak_ppb = 11
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000223"
@@ -5604,6 +6004,7 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000265"
@@ -5615,6 +6016,9 @@ health_vio_3yr = 4
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000267"
@@ -5629,6 +6033,7 @@ serious_violator = false
 lead_90th_ppb = 36
 lead_year = 2022
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000767"
@@ -5642,6 +6047,9 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["Coliform"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AR0000263"
@@ -5656,6 +6064,8 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["EPA Admin Order"]
 
 [[utility]]
 pwsid = "AR0000261"
@@ -5696,6 +6106,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 28.7
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000284"
@@ -5709,6 +6120,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 27.9
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000273"
@@ -5724,6 +6136,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 16
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000279"
@@ -5734,6 +6147,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000276"
@@ -5766,6 +6180,7 @@ seller_name = "LIBERTY UTILITIES"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000271"
@@ -5776,6 +6191,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000667"
@@ -5796,6 +6212,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000289"
@@ -5809,6 +6226,7 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000617"
@@ -5823,6 +6241,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000772"
@@ -5839,6 +6258,7 @@ vio_causes = ["HAA5"]
 lead_90th_ppb = 1
 lead_year = 2022
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000606"
@@ -5851,6 +6271,7 @@ seller_name = "OZARK WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000287"
@@ -5863,6 +6284,7 @@ seller_name = "CLARKSVILLE CONNECTED UTILITIES"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000288"
@@ -5875,6 +6297,7 @@ seller_name = "CLARKSVILLE CONNECTED UTILITIES"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000292"
@@ -5887,6 +6310,7 @@ seller_name = "CLARKSVILLE CONNECTED UTILITIES"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000290"
@@ -5914,6 +6338,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000293"
@@ -5926,6 +6351,7 @@ seller_name = "HARTMAN WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000297"
@@ -5936,6 +6362,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000296"
@@ -5946,6 +6373,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000858"
@@ -5977,6 +6405,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000298"
@@ -5991,6 +6420,8 @@ mcl_peaks = ["TTHM 89 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000688"
@@ -6007,6 +6438,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 17.3
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000309"
@@ -6021,6 +6453,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000301"
@@ -6033,6 +6466,7 @@ seller_name = "NEAPWA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000302"
@@ -6043,6 +6477,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000307"
@@ -6053,6 +6488,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000300"
@@ -6063,6 +6499,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000299"
@@ -6095,6 +6532,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000304"
@@ -6105,6 +6543,7 @@ source_type = "SW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000303"
@@ -6117,6 +6556,7 @@ seller_name = "LAWRENCE CO REG WATER DIST"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000313"
@@ -6133,6 +6573,9 @@ serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
 lithium_peak_ppb = 28.5
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000310"
@@ -6147,6 +6590,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 26
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000796"
@@ -6171,6 +6615,9 @@ mcl_peaks = ["TTHM 89 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000319"
@@ -6184,6 +6631,7 @@ lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 15
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000315"
@@ -6207,6 +6655,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000316"
@@ -6217,6 +6666,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000317"
@@ -6227,6 +6677,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000787"
@@ -6240,6 +6691,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000320"
@@ -6253,6 +6705,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 22
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000323"
@@ -6265,6 +6718,7 @@ seller_name = "LITTLE RIVER CO RDA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000409"
@@ -6285,6 +6739,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000321"
@@ -6295,6 +6750,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000642"
@@ -6307,6 +6763,7 @@ seller_name = "LITTLE RIVER CO RDA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000467"
@@ -6334,6 +6791,7 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000328"
@@ -6349,6 +6807,7 @@ vio_causes = ["HAA5", "TTHM"]
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000773"
@@ -6363,6 +6822,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000674"
@@ -6377,6 +6837,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000326"
@@ -6390,6 +6851,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000809"
@@ -6404,6 +6866,8 @@ mcl_peaks = ["HAA5 68 ppb"]
 serious_violator = false
 vio_causes = ["HAA5"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000851"
@@ -6429,6 +6893,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000845"
@@ -6443,6 +6908,8 @@ mcl_peaks = ["HAA5 63 ppb", "TTHM 84 ppb"]
 serious_violator = false
 vio_causes = ["HAA5", "TTHM"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000329"
@@ -6458,6 +6925,9 @@ mcl_peaks = ["HAA5 82 ppb", "TTHM 86 ppb"]
 serious_violator = false
 vio_causes = ["HAA5", "TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000327"
@@ -6511,6 +6981,9 @@ mcl_peaks = ["TTHM 90 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000638"
@@ -6525,6 +6998,7 @@ mcl_peaks = ["TTHM 83 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000709"
@@ -6537,6 +7011,7 @@ seller_name = "SCRANTON WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000336"
@@ -6560,6 +7035,8 @@ mcl_peaks = ["TTHM 87 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000734"
@@ -6575,6 +7052,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 18.9
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000345"
@@ -6590,6 +7068,9 @@ vio_causes = ["DBP/TOC"]
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000343"
@@ -6603,6 +7084,9 @@ vio_causes = ["DBP/TOC"]
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000449"
@@ -6615,6 +7099,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000346"
@@ -6629,6 +7114,7 @@ serious_violator = false
 lead_90th_ppb = 4
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000645"
@@ -6641,6 +7127,7 @@ seller_name = "LONOKE WHITE PUBLIC WATER AUTHORITY"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000341"
@@ -6661,6 +7148,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000337"
@@ -6671,6 +7159,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000340"
@@ -6709,6 +7198,7 @@ mcl_peaks = ["HAA5 63 ppb"]
 serious_violator = false
 vio_causes = ["HAA5"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000351"
@@ -6726,6 +7216,7 @@ pfas_exceeds_epa = false
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 9.7
 unreg_pfas_peak_name = "PFBA"
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000065"
@@ -6752,6 +7243,7 @@ seller_name = "MARION COUNTY REG WATER DIST"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000356"
@@ -6764,6 +7256,7 @@ seller_name = "MARION COUNTY REG WATER DIST"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000678"
@@ -6776,6 +7269,7 @@ seller_name = "OZARK MTN REGIONAL PWA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000355"
@@ -6798,6 +7292,10 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AR0001178"
@@ -6822,6 +7320,7 @@ seller_name = "OZARK MTN REGIONAL PWA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000770"
@@ -6846,6 +7345,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000358"
@@ -6859,6 +7359,9 @@ open_vio = 13
 serious_violator = false
 vio_causes = ["DBP/TOC", "LCR"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0001141"
@@ -6881,6 +7384,8 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000886"
@@ -6907,6 +7412,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 47.4
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000375"
@@ -6936,6 +7442,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 19.8
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000374"
@@ -6948,6 +7455,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2016
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000671"
@@ -6963,6 +7471,7 @@ lead_90th_ppb = 1
 lead_year = 2022
 pfas_exceeds_epa = false
 lithium_peak_ppb = 14
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000362"
@@ -6973,6 +7482,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000585"
@@ -6983,6 +7493,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000370"
@@ -6993,6 +7504,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000367"
@@ -7004,6 +7516,7 @@ sig_def_areas = ["Source"]
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000673"
@@ -7016,6 +7529,7 @@ seller_name = "BLYTHEVILLE WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000361"
@@ -7037,6 +7551,7 @@ health_vio_3yr = 1
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000366"
@@ -7047,6 +7562,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000371"
@@ -7057,6 +7573,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000372"
@@ -7079,6 +7596,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000376"
@@ -7090,6 +7608,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000383"
@@ -7100,6 +7619,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000377"
@@ -7126,6 +7646,7 @@ seller_name = "DYESS WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000380"
@@ -7138,6 +7659,7 @@ seller_name = "OSCEOLA WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000384"
@@ -7152,6 +7674,7 @@ lead_90th_ppb = 4
 lead_year = 2022
 pfas_exceeds_epa = false
 lithium_peak_ppb = 20
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000388"
@@ -7162,6 +7685,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000385"
@@ -7174,6 +7698,9 @@ open_vio = 29
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000715"
@@ -7188,6 +7715,9 @@ serious_violator = false
 lead_90th_ppb = 24
 lead_year = 2022
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["EPA Admin Order"]
 
 [[utility]]
 pwsid = "AR0000654"
@@ -7200,6 +7730,8 @@ seller_name = "BRINKLEY WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["EPA Admin Order"]
 
 [[utility]]
 pwsid = "AR0000389"
@@ -7210,6 +7742,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000392"
@@ -7225,6 +7758,8 @@ mcl_peaks = ["HAA5 94 ppb", "TTHM 94 ppb"]
 serious_violator = false
 vio_causes = ["TTHM", "HAA5", "LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000391"
@@ -7239,6 +7774,9 @@ mcl_peaks = ["HAA5 62 ppb"]
 serious_violator = false
 vio_causes = ["HAA5"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000616"
@@ -7255,6 +7793,9 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 40
 lead_year = 2022
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000951"
@@ -7268,6 +7809,8 @@ mcl_peaks = ["TTHM 93 ppb", "HAA5 69 ppb"]
 serious_violator = false
 vio_causes = ["TTHM", "HAA5"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000394"
@@ -7281,6 +7824,10 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AR0000395"
@@ -7291,6 +7838,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000650"
@@ -7301,6 +7849,9 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000628"
@@ -7316,6 +7867,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000706"
@@ -7338,6 +7890,8 @@ seller_name = "OZARK MTN REGIONAL PWA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000669"
@@ -7365,6 +7919,8 @@ health_vio_3yr = 3
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000670"
@@ -7378,6 +7934,9 @@ health_vio_3yr = 3
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000400"
@@ -7418,6 +7977,7 @@ seller_name = "OZARK MTN REGIONAL PWA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000397"
@@ -7432,6 +7992,7 @@ serious_violator = false
 lead_90th_ppb = 23
 lead_year = 2016
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000819"
@@ -7454,6 +8015,7 @@ seller_name = "OZARK MTN REGIONAL PWA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000718"
@@ -7464,6 +8026,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000998"
@@ -7488,6 +8051,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000401"
@@ -7500,6 +8064,7 @@ serious_violator = false
 lead_90th_ppb = 18
 lead_year = 2016
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000402"
@@ -7514,6 +8079,9 @@ mcl_peaks = ["TTHM 114 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000765"
@@ -7542,6 +8110,7 @@ mcl_peaks = ["TTHM 88 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000405"
@@ -7564,6 +8133,7 @@ seller_name = "CAMDEN WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000737"
@@ -7578,6 +8148,8 @@ mcl_peaks = ["TTHM 85 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000403"
@@ -7588,6 +8160,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000406"
@@ -7599,6 +8172,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000798"
@@ -7630,6 +8204,9 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 1
 lead_year = 2019
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000414"
@@ -7654,6 +8231,7 @@ seller_name = "CONWAY CO REGIONAL WATER DIST"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000411"
@@ -7679,6 +8257,9 @@ lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 41
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000415"
@@ -7692,6 +8273,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 34
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000419"
@@ -7708,6 +8290,8 @@ lead_90th_ppb = 9
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 36
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000637"
@@ -7720,6 +8304,7 @@ seller_name = "MARVELL WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000418"
@@ -7730,6 +8315,9 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000421"
@@ -7742,6 +8330,7 @@ health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
 lithium_peak_ppb = 32.9
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000420"
@@ -7752,6 +8341,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000274"
@@ -7777,6 +8367,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000826"
@@ -7800,6 +8391,9 @@ buyers_count = 3
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000423"
@@ -7814,6 +8408,8 @@ open_vio = 29
 serious_violator = false
 vio_causes = ["DBP/TOC", "LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000978"
@@ -7838,6 +8434,8 @@ open_vio = 29
 serious_violator = false
 vio_causes = ["DBP/TOC", "LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000818"
@@ -7865,6 +8463,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000435"
@@ -7877,6 +8476,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000459"
@@ -7891,6 +8491,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 12.1
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000180"
@@ -7907,6 +8508,7 @@ unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 5.2
 unreg_pfas_peak_name = "PFBA"
 lithium_peak_ppb = 11
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000431"
@@ -7917,6 +8519,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000430"
@@ -7928,6 +8531,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000432"
@@ -7938,6 +8542,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000162"
@@ -7958,6 +8563,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000426"
@@ -8033,6 +8639,7 @@ seller_name = "GILLHAM REGIONAL WATER DIST"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000811"
@@ -8045,6 +8652,7 @@ seller_name = "MENA WATER DEPARTMENT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000812"
@@ -8069,6 +8677,8 @@ seller_name = "GILLHAM REGIONAL WATER DIST"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000436"
@@ -8081,6 +8691,7 @@ seller_name = "GILLHAM REGIONAL WATER DIST"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000437"
@@ -8093,6 +8704,7 @@ seller_name = "GILLHAM REGIONAL WATER DIST"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000658"
@@ -8119,6 +8731,7 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000782"
@@ -8147,6 +8760,7 @@ serious_violator = false
 lead_90th_ppb = 4
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000445"
@@ -8161,6 +8775,7 @@ serious_violator = false
 lead_90th_ppb = 3
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000727"
@@ -8175,6 +8790,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000444"
@@ -8187,6 +8803,7 @@ seller_name = "TRI-COUNTY WATER DISTBR DIST"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000443"
@@ -8199,6 +8816,7 @@ seller_name = "CITY CORPORATION"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000594"
@@ -8212,6 +8830,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000452"
@@ -8222,6 +8841,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000450"
@@ -8244,6 +8864,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000448"
@@ -8254,6 +8875,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000451"
@@ -8268,6 +8890,9 @@ open_vio = 4
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000465"
@@ -8281,6 +8906,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000466"
@@ -8296,6 +8922,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000338"
@@ -8311,6 +8938,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 20.5
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000738"
@@ -8325,6 +8953,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 32.7
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000725"
@@ -8339,6 +8968,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000690"
@@ -8353,6 +8983,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000413"
@@ -8376,6 +9007,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000410"
@@ -8410,6 +9042,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000474"
@@ -8422,6 +9055,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000475"
@@ -8452,6 +9086,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000473"
@@ -8464,6 +9099,7 @@ seller_name = "CLAY CO REG WATER DISTRICT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000477"
@@ -8474,6 +9110,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0001070"
@@ -8499,6 +9136,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 9.2
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000011"
@@ -8521,6 +9159,7 @@ seller_name = "FORREST CITY WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000532"
@@ -8533,6 +9172,7 @@ seller_name = "FORREST CITY WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000537"
@@ -8557,6 +9197,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000531"
@@ -8567,6 +9208,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000535"
@@ -8579,6 +9221,9 @@ seller_name = "BRINKLEY WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000538"
@@ -8604,6 +9249,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000492"
@@ -8619,6 +9265,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000486"
@@ -8633,6 +9280,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000646"
@@ -8646,6 +9294,7 @@ lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 25
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000800"
@@ -8674,6 +9323,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000491"
@@ -8686,6 +9336,7 @@ seller_name = "CENTRAL ARKANSAS WATER"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000883"
@@ -8712,6 +9363,7 @@ seller_name = "BENTON WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000485"
@@ -8735,6 +9387,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000498"
@@ -8747,6 +9400,7 @@ serious_violator = false
 lead_90th_ppb = 3
 lead_year = 2016
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000501"
@@ -8759,6 +9413,7 @@ seller_name = "OZARK MTN REGIONAL PWA"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000681"
@@ -8796,6 +9451,7 @@ seller_name = "WEST STONE COUNTY WATER ASSN"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000758"
@@ -8821,6 +9477,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000504"
@@ -8833,6 +9490,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000512"
@@ -8848,6 +9506,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000510"
@@ -8862,6 +9521,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000509"
@@ -8874,6 +9534,9 @@ seller_name = "JAMES FORK REGIONAL WATER DISTRICT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000503"
@@ -8900,6 +9563,9 @@ serious_violator = false
 lead_90th_ppb = 15
 lead_year = 2019
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000508"
@@ -8912,6 +9578,7 @@ seller_name = "JAMES FORK REGIONAL WATER DISTRICT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000506"
@@ -8924,6 +9591,7 @@ seller_name = "JAMES FORK REGIONAL WATER DISTRICT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000979"
@@ -8936,6 +9604,8 @@ seller_name = "JAMES FORK REGIONAL WATER DISTRICT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000514"
@@ -8949,6 +9619,8 @@ health_vio_3yr = 2
 serious_violator = false
 vio_causes = ["DBP/TOC"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000511"
@@ -8961,6 +9633,9 @@ seller_name = "JAMES FORK REGIONAL WATER DISTRICT"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0001077"
@@ -8986,6 +9661,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000518"
@@ -8996,6 +9672,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000517"
@@ -9006,6 +9683,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000516"
@@ -9018,6 +9696,7 @@ seller_name = "GILLHAM REGIONAL WATER DIST"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000519"
@@ -9052,6 +9731,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000525"
@@ -9082,6 +9762,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000685"
@@ -9092,6 +9773,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000529"
@@ -9102,6 +9784,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000542"
@@ -9115,6 +9798,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000720"
@@ -9128,6 +9812,7 @@ buyers_count = 1
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000835"
@@ -9140,6 +9825,7 @@ seller_name = "MOUNTAIN VIEW WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000046"
@@ -9182,6 +9868,8 @@ lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
 lithium_peak_ppb = 11.2
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000555"
@@ -9192,6 +9880,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000560"
@@ -9202,6 +9891,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000562"
@@ -9212,6 +9902,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000544"
@@ -9222,6 +9913,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000559"
@@ -9234,6 +9926,7 @@ seller_name = "EL DORADO WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000683"
@@ -9244,6 +9937,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000556"
@@ -9254,6 +9948,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000554"
@@ -9264,6 +9959,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000548"
@@ -9274,6 +9970,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000001"
@@ -9284,6 +9981,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000557"
@@ -9320,6 +10018,7 @@ seller_name = "EL DORADO WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000552"
@@ -9330,6 +10029,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000103"
@@ -9340,6 +10040,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000640"
@@ -9387,6 +10088,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000002"
@@ -9399,6 +10101,7 @@ serious_violator = false
 lead_90th_ppb = 3
 lead_year = 2019
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000558"
@@ -9411,6 +10114,7 @@ seller_name = "EL DORADO WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000546"
@@ -9425,6 +10129,9 @@ mcl_peaks = ["TTHM 92 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000545"
@@ -9448,6 +10155,7 @@ serious_violator = false
 lead_90th_ppb = 4
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000190"
@@ -9460,6 +10168,7 @@ seller_name = "COMMUNITY WATER SYSTEM"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000569"
@@ -9504,6 +10213,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000349"
@@ -9519,6 +10229,7 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000573"
@@ -9533,6 +10244,9 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
 [[utility]]
 pwsid = "AR0000566"
@@ -9547,6 +10261,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000572"
@@ -9561,6 +10276,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000668"
@@ -9575,6 +10291,7 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000567"
@@ -9590,6 +10307,10 @@ vio_causes = ["Coliform"]
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AR0000577"
@@ -9602,6 +10323,7 @@ seller_name = "FAYETTEVILLE WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000332"
@@ -9614,6 +10336,7 @@ seller_name = "FORT SMITH WATER UTILITIES"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000871"
@@ -9638,6 +10361,7 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000185"
@@ -9650,6 +10374,7 @@ seller_name = "SEARCY WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000592"
@@ -9668,6 +10393,7 @@ unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 12
 unreg_pfas_peak_name = "PFBA"
 lithium_peak_ppb = 16
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000583"
@@ -9706,6 +10432,7 @@ seller_name = "SEARCY WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000582"
@@ -9718,6 +10445,7 @@ seller_name = "SEARCY WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000580"
@@ -9728,6 +10456,7 @@ source_type = "SW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000774"
@@ -9763,6 +10492,7 @@ seller_name = "SEARCY WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000587"
@@ -9773,6 +10503,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000589"
@@ -9785,6 +10516,7 @@ seller_name = "SE WHITE COUNTY WATER ASSOC"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000591"
@@ -9820,6 +10552,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000599"
@@ -9830,6 +10563,7 @@ source_type = "GW"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000596"
@@ -9842,6 +10576,9 @@ open_vio = 1
 serious_violator = false
 vio_causes = ["Coliform", "LCR"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 3
+formal_enf_types = ["EPA Admin Order", "State Admin Order", "State Penalty Order"]
+tier1_acute_3yr = 1
 
 [[utility]]
 pwsid = "AR0000598"
@@ -9886,6 +10623,7 @@ pfas_exceeds_epa = true
 unreg_pfas_count = 1
 unreg_pfas_peak_ppt = 5.9
 unreg_pfas_peak_name = "PFBA"
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000846"
@@ -9900,6 +10638,8 @@ mcl_peaks = ["TTHM 141 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000603"
@@ -9913,6 +10653,7 @@ mcl_peaks = ["TTHM 91 ppb"]
 serious_violator = false
 vio_causes = ["SWTR", "TTHM"]
 pfas_exceeds_epa = false
+tier1_acute_3yr = 2
 
 [[utility]]
 pwsid = "AR0000602"
@@ -9925,6 +10666,7 @@ seller_name = "DANVILLE WATERWORKS"
 health_vio_3yr = 0
 serious_violator = false
 pfas_exceeds_epa = false
+lsl_notice = true
 
 [[utility]]
 pwsid = "AR0000604"
@@ -9938,6 +10680,9 @@ mcl_peaks = ["TTHM 87 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 2
+formal_enf_types = ["State Admin Order", "State Penalty Order"]
 
 [[utility]]
 pwsid = "AR0000600"
@@ -9952,4 +10697,7 @@ mcl_peaks = ["TTHM 84 ppb"]
 serious_violator = false
 vio_causes = ["TTHM"]
 pfas_exceeds_epa = false
+lsl_notice = true
+formal_enf_3yr = 1
+formal_enf_types = ["State Admin Order"]
 
