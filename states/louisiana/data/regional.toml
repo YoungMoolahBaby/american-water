@@ -1,0 +1,69 @@
+# Louisiana (#2 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         core regional river/lake hubs with scale economics and spare/recoverable capacity.
+# [[case_study]]  real Louisiana regionalization & consolidation corridors under Act 497,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "swbno_carrollton"
+city = "new_orleans"
+name = "SWBNO — Carrollton Water Treatment Plant (East Bank Mississippi River)"
+source_water = "Mississippi River (surface water)"
+communities_served = 1
+avg_demand_mgd = 144.0
+peak_demand_mgd = 180.0
+design_capacity_mgd = 232.0
+max_capacity_mgd = 300.0
+anchor_project = "new_orleans_lslr_program"
+source = "https://www.swbno.org"
+note = "Historically rated up to 300 MGD, Carrollton produces ~144 MGD average daily flow for East Bank New Orleans—yet 71.7%–75.1% is lost as non-revenue water before reaching customers. Fixing distribution leaks and DMA pressure zones would unlock >80 MGD of 'phantom capacity' while cutting pumping energy, chemical costs, and turbidity/boil-water risk."
+
+[[hub]]
+id = "shreveport_amiss"
+city = "shreveport"
+name = "City of Shreveport — T.L. Amiss Water Purification Plant"
+source_water = "Cross Lake (surface water, supplemented by Twelve Mile Bayou)"
+communities_served = 3
+avg_demand_mgd = 40.0
+peak_demand_mgd = 68.0
+design_capacity_mgd = 77.0
+max_capacity_mgd = 77.0
+anchor_project = "shreveport_amiss_ozone"
+source = "https://www.shreveportla.gov/"
+note = "Northwest Louisiana's primary surface-water plant (~40 MGD average, 60–77 MGD summer peak). Despite a $36.5M ozone disinfection upgrade, EPA SDWIS recorded 140–157 ppb TTHM MCL violations across four consecutive quarters into Jan 2026 alongside turbidity failures—highlighting the need for coupled organic-carbon removal, distribution water-age control, and regional Caddo/Bossier resilience."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "greater_new_orleans_eastbank"
+title = "Greater New Orleans East Bank (SWBNO & East Jefferson): Isolated Parish Systems vs. Interconnected Resilience"
+corridor = "Orleans & Jefferson Parishes (Lower Mississippi River)"
+cities = ["new_orleans", "east_jefferson"]
+standalone_projects = ["new_orleans_lslr_program"]
+study_year = 2025
+standalone_label = "Maintain siloed parish plants & power grids (SWBNO $848M–$1B LSLR + 72%+ NRW loss)"
+standalone_estimate_million_low = 848.0
+standalone_estimate_million_high = 1000.0
+regional_label = "High-capacity Orleans–Jefferson emergency interconnect, DMA leak recovery & shared saltwater-wedge backup"
+outcome = "Siloed parish governance persists despite adjacent East Bank Mississippi River intakes"
+why_outcome = "East Jefferson Parish (275k residents) maintains zero health violations and 2.65 ppb tap lead right across the parish line from SWBNO (335k residents, 71.7%–75.1% NRW loss, 2025 turbidity violation, and 4.1–4.2 ppt PFOA/PFOS). Both parishes faced the same 2023 Mississippi River saltwater wedge—yet remain institutionally separated on treatment, power reliability, and lead-line financing."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize SWBNO DMA leak-reduction pacing, dedicated Carrollton power reliability, and a bidirectional Orleans–Jefferson interconnect under low-river saltwater-wedge and Category-4 power-loss holdouts."
+source = "https://www.swbno.org"
+
+[[case_study]]
+id = "parish_water_sector_consolidation"
+title = "Louisiana Act 497 Consolidation: Fragmented Parish Districts vs. Regional Surface Hubs"
+corridor = "Northwest & Florida Parishes (Caddo & Tangipahoa)"
+cities = ["shreveport", "tangipahoa_parish"]
+standalone_projects = ["shreveport_amiss_ozone"]
+study_year = 2025
+standalone_label = "Keep 949 independent Louisiana community systems funding separate compliance retrofits"
+standalone_estimate_million_low = 36.5
+standalone_estimate_million_high = 36.5
+regional_label = "Act 497 Water Sector Program consolidation into regional parish authorities with shared compliance engineering"
+outcome = "Act 497 grants prioritize consolidation, but 949 CWS remain fragmented with acute DBP & GWR violations"
+why_outcome = "Louisiana's 949 community water systems span hundreds of tiny rural waterworks alongside strained parish districts like Tangipahoa (5 health violations in 2024–2026) and Shreveport (21 health violations since 2020, peaking at 157 ppb TTHM in Oct 2025). Consolidation incentives in the Water Sector Program only work when paired with hydraulic water-age controls so long rural pipes do not worsen disinfection byproducts."
+cortenforge_hook = "Candidate L4 CortenForge model: simulate rural consolidation main sizing, booster chloramination, and tank-turnover mixing so connecting smaller parish systems to Shreveport or Baton Rouge hubs reduces TTHMs below 80 ppb instead of raising distribution water age."
+source = "https://watersector.la.gov/"

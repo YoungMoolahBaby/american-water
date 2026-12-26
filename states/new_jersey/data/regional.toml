@@ -1,0 +1,55 @@
+# New Jersey (#3 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         core northern NJ regional surface-water supply & treatment hubs.
+# [[case_study]]  real New Jersey regionalization & PFAS/lead consolidation corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "njdwsc_wanaque_newark"
+city = "newark"
+name = "Newark Pequannock & NJDWSC Wanaque Regional Supply System"
+source_water = "Pequannock Watershed & Wanaque Reservoir (upland surface water)"
+communities_served = 15
+avg_demand_mgd = 95.0
+peak_demand_mgd = 135.0
+design_capacity_mgd = 173.0
+max_capacity_mgd = 200.0
+anchor_project = "newark_lslr_completed"
+source = "https://www.njdwsc.com/"
+note = "NJDWSC's Wanaque Reservoir system provides a 173 MGD safe yield supplying Newark, Passaic Valley Water Commission (PVWC), and northern NJ wholesale partners—forming the cleanest upland surface-water backbone in the state alongside Newark's Pequannock watershed and its benchmark 23,000-line lead replacement ($120M–$195M)."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "trenton_water_works_regionalization"
+title = "Trenton Water Works (TWW): Municipal Isolation vs. Multi-Township Mercer County Regional Authority"
+corridor = "Mercer County (Trenton, Ewing, Hamilton, Hopewell & Lawrence)"
+cities = ["trenton"]
+standalone_projects = ["trenton_lslr_program"]
+study_year = 2025
+standalone_label = "Retain Trenton city-run utility under NJDEP Administrative Order ($70M–$175M LSLR + plant backlog)"
+standalone_estimate_million_low = 70.0
+standalone_estimate_million_high = 175.0
+regional_label = "Five-municipality regional public water authority pooling Mercer County capital & governance"
+outcome = "Active NJDEP vs. City of Trenton governance standoff over regional authority formation"
+why_outcome = "Trenton Water Works (~30 MGD Delaware River plant serving 217k people—more than half outside Trenton in four suburban townships) has operated under a 2022 NJDEP Unilateral Administrative Order with 81–82 ppb TTHM MCL violations, 6.0 ppb tap lead, and a late-2024 sample-falsification fine. Surrounding townships demand regional board representation before backing capital bonds, while city leaders resist losing municipal asset control."
+cortenforge_hook = "Candidate L4 CortenForge model: evaluate dead-end distribution looping, storage-tank mixing, and regional rate-harmonization scenarios for a 5-municipality Mercer County authority under summer TTHM formation and 2031 NJ lead-line deadline constraints."
+source = "https://www.nj.gov/dep/"
+
+[[case_study]]
+id = "passaic_bergen_pfas_interconnect"
+title = "Northern NJ Passaic/Hackensack PFAS Corridor: Per-Utility GAC vs. Wanaque Blending & Shared Treatment"
+corridor = "Passaic, Essex & Bergen Counties"
+cities = ["newark", "passaic_valley", "hackensack_veolia"]
+standalone_projects = ["newark_lslr_completed"]
+study_year = 2026
+standalone_label = "Separate utility-by-utility PFAS GAC retrofits across Passaic River & local intakes"
+standalone_estimate_million_low = 120.0
+standalone_estimate_million_high = 195.0
+regional_label = "Coordinated Wanaque upland blending + shared Little Falls (120 MGD) PFAS polishing"
+outcome = "Utilities preparing separate compliance plans ahead of EPA's 2029 4 ppt PFOA/PFOS MCLs"
+why_outcome = "PVWC's urban Passaic River supply hits 9.9 ppt average (11.5 ppt peak) PFOA and 6.9 ppt PFOS—nearly 3x EPA's 4.0 ppt 2029 federal MCL—while already purchasing ~35 MGD wholesale from NJDWSC's Wanaque system alongside 42 MGD from its 120-MGD Little Falls plant. Newark also exceeds EPA's 4.0 ppt PFOA cap (4.8 ppt avg). Pooling GAC sizing and seasonal Wanaque blending can cut duplicate peak-capacity capital across bordering northern NJ networks."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize seasonal Wanaque/Passaic River blending ratios and shared GAC contactor capacity across PVWC and Newark under drought-yield reduction and 4.0 ppt PFOA/PFOS (2.0 ppt Danish stretch) Goodhart holdouts."
+source = "https://www.pvwc.com/"

@@ -892,7 +892,7 @@ pub(super) fn render_fixes_section(
     out.push_str("<section id=\"view-fixes\" class=\"view-panel\" data-view=\"fixes\" hidden>\n");
 
     if let Some(reg) = regional {
-        out.push_str(&render_regional_block(reg, cities, fixes));
+        out.push_str(&render_regional_block(reg, cities, fixes, profile));
     }
     if let Some(em) = east_metro_model {
         out.push_str(&render_east_metro_model_block(em));

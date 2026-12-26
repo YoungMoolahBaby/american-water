@@ -8,6 +8,7 @@
 #![forbid(unsafe_code)]
 
 use crate::fixes::{format_millions, format_range, Fixes, Project};
+use crate::profile::Profile;
 use crate::standards::{concentration, CityReport};
 use crate::{escape_cell, is_single_line_non_empty, is_valid_id, is_valid_url, number};
 use serde::Deserialize;
@@ -793,7 +794,7 @@ fn check_opt_range(problems: &mut Vec<String>, label: &str, field: &str, lo: Opt
     }
 }
 
-/// Write `docs/REGIONAL.md`: core hubs, standalone vs. regionalization economics, and CortenForge model results.
+/// Write `docs/REGIONAL.md` for Minnesota (backward-compatible wrapper).
 pub fn regional_report(
     regional: &Regional,
     cities: &[CityReport],
@@ -803,6 +804,30 @@ pub fn regional_report(
     northeast_metro: Option<&NortheastMetroModel>,
     joint_powers: Option<&JointPowersModel>,
 ) -> String {
+    regional_report_for(
+        regional,
+        cities,
+        fixes,
+        model,
+        east_metro,
+        northeast_metro,
+        joint_powers,
+        &Profile::minnesota_default(),
+    )
+}
+
+/// Write `docs/REGIONAL.md` for any state: core hubs, standalone vs. regionalization economics, and CortenForge model results.
+#[allow(clippy::too_many_arguments)]
+pub fn regional_report_for(
+    regional: &Regional,
+    cities: &[CityReport],
+    fixes: &Fixes,
+    model: Option<&InterconnectModel>,
+    east_metro: Option<&EastMetroModel>,
+    northeast_metro: Option<&NortheastMetroModel>,
+    joint_powers: Option<&JointPowersModel>,
+    profile: &Profile,
+) -> String {
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
     let proj_map: HashMap<&str, &Project> = fixes.project.iter().map(|p| (p.id.as_str(), p)).collect();
     let rollup = regional.scale_rollup(cities, fixes);
@@ -811,24 +836,50 @@ pub fn regional_report(
     let (em_lo, em_hi) = rollup.east_metro_3m_per_resident();
 
     let mut out = String::new();
-    out.push_str("# Twin Cities & East Metro: regionalization vs. standalone plants\n\n");
-    out.push_str("Written by `cargo run -- report` from `data/regional.toml`, `data/fixes.toml` and `data/cities/*.toml`. Do not edit by hand.\n\n");
-    out.push_str("Twin Cities core river utilities (St. Paul Regional Water Services and Minneapolis Water Works) deliver large-scale plant economics while surrounding groundwater suburbs spend billions building isolated single-hazard plants. This page compiles real Minnesota regionalization vs. standalone engineering studies and sets up the physical modeling questions for CortenForge.\n\n");
+    if profile.id == "minnesota" {
+        out.push_str("# Twin Cities & East Metro: regionalization vs. standalone plants\n\n");
+        out.push_str("Written by `cargo run -- report` from `data/regional.toml`, `data/fixes.toml` and `data/cities/*.toml`. Do not edit by hand.\n\n");
+        out.push_str("Twin Cities core river utilities (St. Paul Regional Water Services and Minneapolis Water Works) deliver large-scale plant economics while surrounding groundwater suburbs spend billions building isolated single-hazard plants. This page compiles real Minnesota regionalization vs. standalone engineering studies and sets up the physical modeling questions for CortenForge.\n\n");
 
-    let _ = writeln!(
-        out,
-        "**Scale reality check:** Core river hubs average **${}/person** ({} across ~{} residents) vs. **${}/person** across {} tracked standalone suburban treatment projects ({} across ~{} residents). In the East Metro 3M plume alone, tracked standalone bids now total **{}** (**${}/person** across ~{} residents) — roughly double the 2021 conceptual estimate.\n",
-        format_range(hub_lo, hub_hi),
-        format_millions(rollup.hub_capex_low, rollup.hub_capex_high),
-        number(rollup.hub_pop as f64),
-        format_range(sub_lo, sub_hi),
-        rollup.suburb_project_count,
-        format_millions(rollup.suburb_capex_low, rollup.suburb_capex_high),
-        number(rollup.suburb_pop as f64),
-        format_millions(rollup.east_metro_3m_capex_low, rollup.east_metro_3m_capex_high),
-        format_range(em_lo, em_hi),
-        number(rollup.east_metro_3m_pop as f64),
-    );
+        let _ = writeln!(
+            out,
+            "**Scale reality check:** Core river hubs average **${}/person** ({} across ~{} residents) vs. **${}/person** across {} tracked standalone suburban treatment projects ({} across ~{} residents). In the East Metro 3M plume alone, tracked standalone bids now total **{}** (**${}/person** across ~{} residents) — roughly double the 2021 conceptual estimate.\n",
+            format_range(hub_lo, hub_hi),
+            format_millions(rollup.hub_capex_low, rollup.hub_capex_high),
+            number(rollup.hub_pop as f64),
+            format_range(sub_lo, sub_hi),
+            rollup.suburb_project_count,
+            format_millions(rollup.suburb_capex_low, rollup.suburb_capex_high),
+            number(rollup.suburb_pop as f64),
+            format_millions(rollup.east_metro_3m_capex_low, rollup.east_metro_3m_capex_high),
+            format_range(em_lo, em_hi),
+            number(rollup.east_metro_3m_pop as f64),
+        );
+    } else {
+        let total_headroom: f64 = regional.hub.iter().map(|h| h.avg_headroom_mgd()).sum();
+        let _ = writeln!(
+            out,
+            "# {}: regionalization vs. standalone plants\n",
+            profile.name
+        );
+        out.push_str("Written by `cargo run -- report` from `data/regional.toml`, `data/fixes.toml` and `data/cities/*.toml`. Do not edit by hand.\n\n");
+        let _ = writeln!(
+            out,
+            "Core regional drinking-water hubs in {} paired with real corridor consolidation and standalone-vs.-regional case studies—framing candidate L4 Goodhart-gated physical models in CortenForge.\n",
+            profile.name
+        );
+        let _ = writeln!(
+            out,
+            "**Regional snapshot:** {} core regional hub(s) covering ~{} hub residents with **+{} MGD** combined average-day firm headroom ({} anchor capital, **${}/person**), paired with **{}** priority regionalization corridor case studies ({} tracked corridor project capital).\n",
+            regional.hub.len(),
+            number(rollup.hub_pop as f64),
+            concentration(total_headroom),
+            format_millions(rollup.hub_capex_low, rollup.hub_capex_high),
+            format_range(hub_lo, hub_hi),
+            regional.case_study.len(),
+            format_millions(rollup.suburb_capex_low, rollup.suburb_capex_high),
+        );
+    }
 
     out.push_str("## Core regional surface-water hubs\n\n");
     out.push_str("| Hub | Communities | Avg / peak demand | Firm / max capacity | Avg headroom | Anchor plant cost |\n");

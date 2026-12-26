@@ -1905,6 +1905,28 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         "expected verified capital projects summary in site/index.html"
     );
 
+    // Verify Top-3 Priority Triage states (#1 WV, #2 LA, #3 NJ) have validated L3.5 regional.toml packs
+    for st in ["west_virginia", "louisiana", "new_jersey"] {
+        let child = ws.children.iter().find(|c| c.profile.id == st).unwrap();
+        let reg = child
+            .extra
+            .as_ref()
+            .and_then(|ex| ex.regional.as_ref())
+            .unwrap_or_else(|| panic!("{st}: expected L3.5 data/regional.toml"));
+        assert!(!reg.hub.is_empty(), "{st}: regional.toml needs >=1 hub");
+        assert!(!reg.case_study.is_empty(), "{st}: regional.toml needs >=1 case_study");
+        let html = std::fs::read_to_string(repo_root().join("site").join(st).join("index.html"))
+            .unwrap();
+        assert!(
+            html.contains("Regionalization vs. Standalone Plants (L3.5)"),
+            "{st}: site/{st}/index.html missing state-aware L3.5 regionalization section"
+        );
+        assert!(
+            !html.contains("East Metro Regionalization"),
+            "{st}: site/{st}/index.html leaked Minnesota East Metro heading"
+        );
+    }
+
     // Introduce intentional drift between federal_triage and a federal-sourced scorecard metric
     let child = ws.children.iter_mut().find(|c| c.profile.id == "nebraska").unwrap();
     let pfas = child.card.metric.iter_mut().find(|m| m.id == "pfas").unwrap();

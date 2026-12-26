@@ -10,7 +10,7 @@ use crate::fixes::{fixes_report_for, Fixes};
 use crate::governance::{governance_report_for, Governance};
 use crate::profile::{Profile, PyramidTier};
 use crate::regional::{
-    regional_report, EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel,
+    regional_report_for, EastMetroModel, InterconnectModel, JointPowersModel, NortheastMetroModel,
     Regional,
 };
 use crate::site::{
@@ -391,7 +391,7 @@ impl StatePack {
                 if let Some(reg) = &ex.regional {
                     ok &= check_doc_sync(
                         &docs.join("REGIONAL.md"),
-                        &regional_report(
+                        &regional_report_for(
                             reg,
                             &ex.cities,
                             fx,
@@ -399,6 +399,7 @@ impl StatePack {
                             ex.east_metro_model.as_ref(),
                             ex.northeast_metro_model.as_ref(),
                             ex.joint_powers_model.as_ref(),
+                            &self.profile,
                         ),
                         fail_on_drift,
                     );
@@ -466,7 +467,7 @@ impl StatePack {
                 if let Some(reg) = &ex.regional {
                     write_page(
                         "REGIONAL.md",
-                        regional_report(
+                        regional_report_for(
                             reg,
                             &ex.cities,
                             fx,
@@ -474,6 +475,7 @@ impl StatePack {
                             ex.east_metro_model.as_ref(),
                             ex.northeast_metro_model.as_ref(),
                             ex.joint_powers_model.as_ref(),
+                            &self.profile,
                         ),
                     )?;
                 }

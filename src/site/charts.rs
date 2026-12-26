@@ -249,7 +249,12 @@ pub(super) fn render_st_paul_upgrade_block(model: &StPaulUpgradeModel) -> String
 }
 
 
-pub(super) fn render_regional_block(regional: &Regional, cities: &[CityReport], fixes: &Fixes) -> String {
+pub(super) fn render_regional_block(
+    regional: &Regional,
+    cities: &[CityReport],
+    fixes: &Fixes,
+    profile: &crate::profile::Profile,
+) -> String {
     let city_map: HashMap<&str, &CityReport> = cities.iter().map(|c| (c.id.as_str(), c)).collect();
     let proj_map: HashMap<&str, &crate::fixes::Project> =
         fixes.project.iter().map(|p| (p.id.as_str(), p)).collect();
@@ -260,11 +265,12 @@ pub(super) fn render_regional_block(regional: &Regional, cities: &[CityReport], 
     let total_headroom: f64 = regional.hub.iter().map(|h| h.avg_headroom_mgd()).sum();
 
     let mut out = String::new();
-    out.push_str("<div class=\"section-head\"><h2 class=\"section-h2\">East Metro Regionalization vs. Standalone Plants</h2><p class=\"card-desc\">Real Minnesota feasibility studies and live project totals comparing St. Paul / Minneapolis core river hubs against isolated suburban groundwater plants — framing the physical modeling questions for CortenForge.</p></div>\n");
+    if profile.id == "minnesota" {
+        out.push_str("<div class=\"section-head\"><h2 class=\"section-h2\">East Metro Regionalization vs. Standalone Plants</h2><p class=\"card-desc\">Real Minnesota feasibility studies and live project totals comparing St. Paul / Minneapolis core river hubs against isolated suburban groundwater plants — framing the physical modeling questions for CortenForge.</p></div>\n");
 
-    let _ = write!(
-        out,
-        r#"<div class="reg-kpi-grid">
+        let _ = write!(
+            out,
+            r#"<div class="reg-kpi-grid">
   <article class="kpi-card">
     <div class="kpi-label">Core river hubs (St. Paul + Minneapolis)</div>
     <div class="kpi-big mono txt-pass">${}/person</div>
@@ -282,24 +288,65 @@ pub(super) fn render_regional_block(regional: &Regional, cities: &[CityReport], 
   </article>
 </div>
 "#,
-        esc(&format_range(hub_lo, hub_hi)),
-        esc(&format_millions(rollup.hub_capex_low, rollup.hub_capex_high)),
-        esc(&number(rollup.hub_pop as f64)),
-        esc(&concentration(total_headroom)),
-        rollup.suburb_project_count,
-        esc(&format_range(sub_lo, sub_hi)),
-        esc(&format_millions(rollup.suburb_capex_low, rollup.suburb_capex_high)),
-        esc(&number(rollup.suburb_pop as f64)),
-        esc(&format_millions(
-            rollup.east_metro_3m_capex_low,
-            rollup.east_metro_3m_capex_high
-        )),
-        esc(&format_range(em_lo, em_hi)),
-        esc(&number(rollup.east_metro_3m_pop as f64)),
-    );
-
-    // Core Regional Hubs Table
-    out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Core Regional Surface-Water Hubs</h3><p class=\"card-desc\">Existing Mississippi River treatment capacity sitting directly beside suburban groundwater utilities.</p></div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Hub</th><th class=\"num\">Communities</th><th class=\"num\">Avg / Peak Demand</th><th class=\"num\">Firm / Max Capacity</th><th class=\"num\">Avg Headroom</th><th class=\"num\">Anchor Plant</th></tr></thead><tbody>\n");
+            esc(&format_range(hub_lo, hub_hi)),
+            esc(&format_millions(rollup.hub_capex_low, rollup.hub_capex_high)),
+            esc(&number(rollup.hub_pop as f64)),
+            esc(&concentration(total_headroom)),
+            rollup.suburb_project_count,
+            esc(&format_range(sub_lo, sub_hi)),
+            esc(&format_millions(rollup.suburb_capex_low, rollup.suburb_capex_high)),
+            esc(&number(rollup.suburb_pop as f64)),
+            esc(&format_millions(
+                rollup.east_metro_3m_capex_low,
+                rollup.east_metro_3m_capex_high
+            )),
+            esc(&format_range(em_lo, em_hi)),
+            esc(&number(rollup.east_metro_3m_pop as f64)),
+        );
+        out.push_str("<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Core Regional Surface-Water Hubs</h3><p class=\"card-desc\">Existing Mississippi River treatment capacity sitting directly beside suburban groundwater utilities.</p></div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Hub</th><th class=\"num\">Communities</th><th class=\"num\">Avg / Peak Demand</th><th class=\"num\">Firm / Max Capacity</th><th class=\"num\">Avg Headroom</th><th class=\"num\">Anchor Plant</th></tr></thead><tbody>\n");
+    } else {
+        let _ = writeln!(
+            out,
+            "<div class=\"section-head\"><h2 class=\"section-h2\">{} Regionalization vs. Standalone Plants (L3.5)</h2><p class=\"card-desc\">Core regional surface-water hubs and real consolidation corridors in {} — bridging L3 tap checks to candidate Goodhart-gated L4 models in CortenForge.</p></div>",
+            esc(&profile.name),
+            esc(&profile.name),
+        );
+        let _ = write!(
+            out,
+            r#"<div class="reg-kpi-grid">
+  <article class="kpi-card">
+    <div class="kpi-label">Core regional hubs ({})</div>
+    <div class="kpi-big mono txt-pass">+{} MGD</div>
+    <div class="kpi-foot">Combined average-day firm headroom across ~{} hub residents ({} anchor capital)</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">Tracked corridor projects ({})</div>
+    <div class="kpi-big mono txt-warn">{}</div>
+    <div class="kpi-foot">${}/person across ~{} residents inside mapped standalone/consolidation corridors</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">Priority L4 modeling corridors</div>
+    <div class="kpi-big mono">{}</div>
+    <div class="kpi-foot">Verified engineering case studies ready for Goodhart-gated CortenForge optimization</div>
+  </article>
+</div>
+"#,
+            regional.hub.len(),
+            esc(&concentration(total_headroom)),
+            esc(&number(rollup.hub_pop as f64)),
+            esc(&format_millions(rollup.hub_capex_low, rollup.hub_capex_high)),
+            rollup.suburb_project_count,
+            esc(&format_millions(rollup.suburb_capex_low, rollup.suburb_capex_high)),
+            esc(&format_range(sub_lo, sub_hi)),
+            esc(&number(rollup.suburb_pop as f64)),
+            regional.case_study.len(),
+        );
+        let _ = writeln!(
+            out,
+            "<div class=\"card\">\n<div class=\"card-head\"><div><h3 class=\"card-title\">Core Regional Surface-Water Hubs ({})</h3><p class=\"card-desc\">Major treatment hubs anchoring regional supply and consolidation corridors.</p></div></div>\n<div class=\"table-wrap\"><table class=\"data-table\"><thead><tr><th>Hub</th><th class=\"num\">Communities</th><th class=\"num\">Avg / Peak Demand</th><th class=\"num\">Firm / Max Capacity</th><th class=\"num\">Avg Headroom</th><th class=\"num\">Anchor Plant</th></tr></thead><tbody>",
+            esc(&profile.name),
+        );
+    }
     for h in &regional.hub {
         let anchor_html = proj_map
             .get(h.anchor_project.as_str())

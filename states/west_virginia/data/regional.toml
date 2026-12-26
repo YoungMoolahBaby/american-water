@@ -1,0 +1,55 @@
+# West Virginia (#1 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         core regional surface-water hubs with scale economics and regional reach.
+# [[case_study]]  real West Virginia regionalization vs. standalone engineering corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "wvaw_kanawha_valley"
+city = "charleston"
+name = "WV American Water — Kanawha Valley Elk River Treatment Plant"
+source_water = "Elk River (surface water)"
+communities_served = 15
+avg_demand_mgd = 28.0
+peak_demand_mgd = 38.0
+design_capacity_mgd = 50.0
+max_capacity_mgd = 50.0
+anchor_project = "wvaw_kanawha_source_pfas"
+source = "https://www.amwater.com/wvaw/"
+note = "West Virginia's largest drinking-water hub (50 MGD Elk River plant serving ~209,000 residents across Charleston and Kanawha Valley communities, including the Sept 2025 absorption of distressed Armstrong PSD and Montgomery Heights). Single-intake Elk River vulnerability (exposed in the 2014 MCHM spill) makes secondary Kanawha River backup capacity and regional interconnect hardening the central L4 engineering priority."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "kanawha_distressed_psd_consolidation"
+title = "Kanawha & Southern WV Distressed PSDs: Standalone Micro-Plants vs. Regional Backbone Integration"
+corridor = "Kanawha Valley & Southern Coalfield Corridor"
+cities = ["charleston", "huntington"]
+standalone_projects = ["wvaw_kanawha_source_pfas"]
+study_year = 2025
+standalone_label = "Patch isolated small Public Service Districts (PSDs) with standalone grants & emergency repairs"
+standalone_estimate_million_low = 221.0
+standalone_estimate_million_high = 260.0
+regional_label = "Consolidate distressed PSDs onto upgraded Kanawha/Huntington river hubs with backup intakes"
+outcome = "Incremental PSC-supervised receiverships and acquisitions (e.g., Armstrong PSD & Montgomery Heights in Sept 2025)"
+why_outcome = "West Virginia has 440+ community water systems—many small mountain PSDs losing 30%–50% of treated water through steep, aging mains without the rate base to fund certified operators or capital reserves. Piecemeal acquisitions fix individual failures after collapse rather than co-designing regional pressure zones and secondary source redundancy."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize secondary Kanawha River raw-water backup intake + high-head booster corridors to distressed neighboring PSDs against standalone micro-plant rehabilitation under steep-terrain surge and winter main-break holdouts."
+source = "https://www.amwater.com/wvaw/"
+
+[[case_study]]
+id = "ohio_river_pfas_corridor"
+title = "Mid-Ohio Valley PFAS Corridor (Parkersburg & Wheeling): Individual Wellhead GAC vs. Regional Pooling"
+corridor = "Mid-Ohio Valley (Wood & Ohio Counties)"
+cities = ["parkersburg", "wheeling"]
+standalone_projects = ["parkersburg_pfas_gac"]
+study_year = 2026
+standalone_label = "Parkersburg standalone post-filter GAC plant ($16.8M–$21.0M) + separate rural PSD PFAS retrofits"
+standalone_estimate_million_low = 16.8
+standalone_estimate_million_high = 21.0
+regional_label = "Shared Mid-Ohio Valley PFAS GAC treatment, media regeneration & bulk interconnection"
+outcome = "Parkersburg moving ahead with standalone GAC design on WVDEP DWSRF priority list ahead of 2029 EPA MCL"
+why_outcome = "Parkersburg's alluvial wellfield sits directly downstream of the legacy Washington Works C8/PFOA fluoropolymer corridor (29.1 ppt average, 46.5 ppt peak PFOA in EPA UCMR 5). While Parkersburg has the 34k-resident base to finance a $16.8M–$21.0M GAC plant with Emerging Contaminants grants, smaller neighboring Wood County PSDs face punishing per-household O&M costs for standalone carbon changeouts."
+cortenforge_hook = "Candidate L4 CortenForge model: compare standalone wellhead GAC contactors vs. regional bulk export and pooled carbon reactivation across Ohio River alluvial plumes under +30% influent PFOA spike and empty-bed contact time (EBCT) holdouts."
+source = "https://dep.wv.gov/WWE/Programs/SRF/Pages/default.aspx"
