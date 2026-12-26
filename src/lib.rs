@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 pub mod blueprint;
+pub mod counties;
 pub mod fixes;
 pub mod governance;
 pub mod profile;

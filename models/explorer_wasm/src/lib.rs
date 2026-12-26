@@ -640,6 +640,249 @@ pub extern "C" fn eval_corridor(idx: u32, p0: f64, p1: f64, p2: f64, p3: f64, p4
     ))
 }
 
+// =========================================================================
+// 7. Screening-Level All-County Treatment & Consolidation Physics
+// =========================================================================
+
+#[allow(clippy::too_many_arguments)]
+pub fn eval_county_screening_json(
+    cws_pop: f64,
+    cws_count: f64,
+    small_cws_count: f64,
+    health_vio_cws: f64,
+    max_lead_ppb: f64,
+    max_pfas_ppt: f64,
+    consolidate_pct: f64,
+    gac_ebct_min: f64,
+    lslr_years: f64,
+    fed_grant_pct: f64,
+) -> String {
+    let pop = cws_pop.max(500.0);
+    let households = (pop / 2.45).max(200.0);
+    let n_cws = cws_count.max(1.0);
+    let n_small = small_cws_count.clamp(0.0, n_cws);
+    let n_vio = health_vio_cws.clamp(0.0, n_cws);
+    let raw_lead = max_lead_ppb.max(0.0);
+    let raw_pfas = max_pfas_ppt.max(0.0);
+
+    let consol = (consolidate_pct / 100.0).clamp(0.0, 1.0);
+    let ebct = gac_ebct_min.clamp(0.0, 22.0);
+    let lslr_yr = lslr_years.clamp(5.0, 20.0);
+    let grant = (fed_grant_pct / 100.0).clamp(0.0, 0.95);
+
+    // Average county public-supply demand (~110 gpcd incl. commercial/fire)
+    let county_mgd = (pop * 110.0 / 1_000_000.0).max(0.15);
+
+    // 1. PFAS kinetics (EPA/AWWA first-order GAC+IX breakthrough model)
+    let pfas_active = raw_pfas > 0.1;
+    let finished_pfas = if pfas_active {
+        raw_pfas * (-0.165 * ebct).exp()
+    } else {
+        0.0
+    };
+    let surge_pfas = if pfas_active {
+        (raw_pfas * 1.50) * (-0.165 * ebct).exp()
+    } else {
+        0.0
+    };
+
+    // 2. Lead service line & OCCT screening reduction
+    let lead_active = raw_lead > 0.1;
+    let pace_factor = (lslr_yr / 10.0).clamp(0.5, 2.0);
+    let finished_lead = if lead_active {
+        (raw_lead * (0.16 + 0.16 * pace_factor - 0.08 * consol)).clamp(0.5, raw_lead)
+    } else {
+        0.0
+    };
+
+    // 3. Small-system & health-violation circuit-rider / joint-powers readiness
+    let readiness_pct = if n_small < 1.0 && n_vio < 1.0 {
+        100.0
+    } else {
+        (25.0 + 75.0 * consol).clamp(0.0, 100.0)
+    };
+
+    // 4. First-principles scale economics (0.72 power law on consolidated small systems vs. siloed)
+    let pfas_siloed_m = if pfas_active {
+        (1.8 * n_cws.min(8.0) + 3.6 * county_mgd) * (0.55 + 0.045 * ebct.max(10.0))
+    } else {
+        0.0
+    };
+    let lead_siloed_m = if raw_lead > 5.0 {
+        (households * 0.065 * 0.011).max(0.8)
+    } else {
+        0.0
+    };
+    let small_sys_siloed_m = n_small * 1.35 + n_vio * 1.10;
+    let siloed_capex_m = (pfas_siloed_m + lead_siloed_m + small_sys_siloed_m).max(1.2);
+
+    // Regional pooling / joint-powers scale discount (max ~28% savings when fully consolidated)
+    let scale_discount = 1.0 - 0.28 * consol * (n_small / n_cws).clamp(0.25, 1.0);
+    let pfas_capex_m = if pfas_active && ebct > 0.5 {
+        (1.5 * n_cws.min(8.0) + 3.4 * county_mgd) * (0.45 + 0.048 * ebct) * scale_discount
+    } else {
+        0.0
+    };
+    let lead_capex_m = if raw_lead > 5.0 {
+        lead_siloed_m * (1.0 + 0.14 * (10.0 / lslr_yr - 1.0).max(0.0)) * (1.0 - 0.14 * consol)
+    } else {
+        0.0
+    };
+    let consol_capex_m = (n_small * 0.85 + n_vio * 0.90) * consol + n_small * 0.25 * (1.0 - consol);
+    let capex_m = pfas_capex_m + lead_capex_m + consol_capex_m;
+    let saved_capex_m = (siloed_capex_m - capex_m).max(0.0);
+
+    let annual_om_m = (0.18 * county_mgd + 0.06 * ebct * if pfas_active { 1.0 } else { 0.0 } + 0.05 * n_small * (1.0 - 0.35 * consol)).max(0.08);
+    let pv = (1.0 - 1.04_f64.powi(-20)) / 0.04;
+    let npv_m = capex_m + annual_om_m * pv;
+    let stressed_npv_m = capex_m * 1.20 + annual_om_m * 1.25 * pv;
+    let siloed_npv_m = siloed_capex_m + (annual_om_m * 1.22) * pv;
+
+    let net_local_capex_m = capex_m * (1.0 - grant);
+    let annual_ratepayer_m = net_local_capex_m / pv + annual_om_m;
+    let monthly_bill_usd = (annual_ratepayer_m * 1_000_000.0) / (households * 12.0);
+    let bill_cap = 18.0;
+
+    let checks = [
+        CheckRow {
+            id: "county_pfas_dk",
+            name: "Finished Peak PFAS (Denmark 2.0 ppt Health Bar)",
+            is_holdout: false,
+            actual: finished_pfas,
+            threshold: 2.0,
+            op: "<=",
+            unit: "ppt",
+            passed: !pfas_active || finished_pfas <= 2.0,
+            note: if pfas_active {
+                "First-order GAC+IX kinetics on county UCMR 5 peak detection."
+            } else {
+                "No UCMR 5 regulated PFAS detections recorded in this county."
+            },
+        },
+        CheckRow {
+            id: "county_pfas_surge_holdout",
+            name: "Unseen +50% PFAS Plume Surge Holdout (EPA 4.0 ppt MCL)",
+            is_holdout: true,
+            actual: surge_pfas,
+            threshold: 4.0,
+            op: "<=",
+            unit: "ppt",
+            passed: !pfas_active || surge_pfas <= 4.0,
+            note: "Tests GAC+IX contact margin against an unseen +50% groundwater plume spike.",
+        },
+        CheckRow {
+            id: "county_lead_nl",
+            name: "Post-LSLR 90th-Percentile Lead (Dutch 5.0 ppb Bar)",
+            is_holdout: false,
+            actual: finished_lead,
+            threshold: 5.0,
+            op: "<=",
+            unit: "ppb",
+            passed: !lead_active || finished_lead <= 5.0,
+            note: if raw_lead > 5.0 {
+                "Accelerated block LSLR & corrosion control across county utilities."
+            } else {
+                "County peak SDWIS LCR lead is already <= 5.0 ppb."
+            },
+        },
+        CheckRow {
+            id: "county_small_sys_readiness",
+            name: "Small-System & Violation Circuit-Rider Readiness",
+            is_holdout: false,
+            actual: readiness_pct,
+            threshold: 85.0,
+            op: ">=",
+            unit: "%",
+            passed: readiness_pct >= 85.0,
+            note: "Covers small systems (<=3,300 pop) and 3-yr SDWIS health violators with shared operators.",
+        },
+        CheckRow {
+            id: "county_bill_affordability",
+            name: "Household Monthly Bill Affordability Cap",
+            is_holdout: false,
+            actual: monthly_bill_usd,
+            threshold: bill_cap,
+            op: "<=",
+            unit: "$/mo",
+            passed: monthly_bill_usd <= bill_cap,
+            note: "Rural small-system counties require SRF grants or regional pooling to stay <= $18/mo.",
+        },
+        CheckRow {
+            id: "county_econ_holdout",
+            name: "Unseen +20% Capex / +25% O&M vs. Siloed Wellheads",
+            is_holdout: true,
+            actual: stressed_npv_m,
+            threshold: siloed_npv_m,
+            op: "<=",
+            unit: "$M",
+            passed: stressed_npv_m <= siloed_npv_m,
+            note: "Verifies pooled county approach beats siloed standalone small-system fixes even under inflation.",
+        },
+    ];
+    let passed_count = checks.iter().filter(|c| c.passed).count();
+    let total_checks = checks.len();
+    let passed = passed_count == total_checks;
+
+    let mut out = String::with_capacity(2048);
+    let _ = write!(
+        out,
+        "{{\"model\":\"county_screening\",\"passed\":{},\"passed_count\":{},\"total_checks\":{},\"kpis\":[{{\"label\":\"Screening Capex\",\"value\":\"${:.1}M\",\"sub\":\"Saves ${:.1}M vs. ${:.1}M siloed small-system fixes\"}},{{\"label\":\"20-Yr Lifecycle NPV\",\"value\":\"${:.1}M\",\"sub\":\"Stressed ${:.1}M vs. ${:.1}M siloed NPV\"}},{{\"label\":\"Est. Household Bill\",\"value\":\"${:.2}/mo\",\"sub\":\"At {:.0}% SRF grant share ({:.0} households)\"}},{{\"label\":\"Screening Gate\",\"value\":\"{}/{} {}\",\"sub\":\"Screening-level parametric model (EPA SDWIS/UCMR 5)\"}}],\"bars\":[{{\"label\":\"Finished PFAS (ppt)\",\"now\":{:.2},\"val\":{:.2},\"bar\":2.0,\"bar_lbl\":\"<= 2.0\"}},{{\"label\":\"Peak Tap Lead (ppb)\",\"now\":{:.2},\"val\":{:.2},\"bar\":5.0,\"bar_lbl\":\"<= 5.0\"}},{{\"label\":\"Small-Sys Readiness (%)\",\"now\":100.0,\"val\":{:.1},\"bar\":85.0,\"bar_lbl\":\">= 85%\"}},{{\"label\":\"Household Bill ($/mo)\",\"now\":{:.2},\"val\":{:.2},\"bar\":18.0,\"bar_lbl\":\"<= $18\"}}],",
+        passed,
+        passed_count,
+        total_checks,
+        num_or_zero(capex_m),
+        num_or_zero(saved_capex_m),
+        num_or_zero(siloed_capex_m),
+        num_or_zero(npv_m),
+        num_or_zero(stressed_npv_m),
+        num_or_zero(siloed_npv_m),
+        num_or_zero(monthly_bill_usd),
+        fed_grant_pct.clamp(0.0, 95.0),
+        households,
+        passed_count,
+        total_checks,
+        if passed { "PASS" } else { "FAIL" },
+        num_or_zero(raw_pfas.max(2.0)),
+        num_or_zero(finished_pfas),
+        num_or_zero(raw_lead.max(5.0)),
+        num_or_zero(finished_lead),
+        num_or_zero(readiness_pct),
+        num_or_zero(monthly_bill_usd.max(18.0)),
+        num_or_zero(monthly_bill_usd),
+    );
+    append_checks(&mut out, &checks);
+    out.push('}');
+    out
+}
+
+#[allow(clippy::too_many_arguments)]
+#[unsafe(no_mangle)]
+pub extern "C" fn eval_county_screening(
+    cws_pop: f64,
+    cws_count: f64,
+    small_cws_count: f64,
+    health_vio_cws: f64,
+    max_lead_ppb: f64,
+    max_pfas_ppt: f64,
+    consolidate_pct: f64,
+    gac_ebct_min: f64,
+    lslr_years: f64,
+    fed_grant_pct: f64,
+) -> usize {
+    store_json(eval_county_screening_json(
+        cws_pop,
+        cws_count,
+        small_cws_count,
+        health_vio_cws,
+        max_lead_ppb,
+        max_pfas_ppt,
+        consolidate_pct,
+        gac_ebct_min,
+        lslr_years,
+        fed_grant_pct,
+    ))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -772,6 +1015,7 @@ mod tests {
             "corridor_count",
             "corridor_meta",
             "eval_corridor",
+            "eval_county_screening",
         ] {
             assert!(
                 exp.windows(sym.len()).any(|w| w == sym.as_bytes()),

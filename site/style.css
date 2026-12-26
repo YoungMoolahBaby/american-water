@@ -1383,6 +1383,51 @@ code {
   font-weight: 700;
 }
 
+/* All-County & Active Utility Explorer */
+.cty-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 460px) 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.cty-table-scroll {
+  max-height: 760px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.cty-table-scroll thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-alt);
+  z-index: 2;
+}
+.cty-row { cursor: pointer; }
+.cty-row:hover { background: var(--surface-alt); }
+.cty-row.active { background: var(--accent-soft); }
+.cty-detail-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.cty-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 1rem;
+}
+.cty-utils-scroll {
+  max-height: 440px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.cty-utils-scroll thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-alt);
+  z-index: 2;
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);
@@ -1395,13 +1440,13 @@ code {
 /* Responsive */
 @media (max-width: 960px) {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reg-kpi-grid, .plan-grid, .fix-grid, .seam-grid, .quarantine-grid, .nt-alloc-layout { grid-template-columns: 1fr; }
+  .reg-kpi-grid, .plan-grid, .fix-grid, .seam-grid, .quarantine-grid, .nt-alloc-layout, .cty-layout { grid-template-columns: 1fr; }
   .nt-cmp-selectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bar-summary { grid-template-columns: 1fr; gap: 0.35rem; }
   .bar-val { text-align: left; }
 }
 @media (max-width: 600px) {
-  .kpi-grid, .nt-cmp-selectors { grid-template-columns: 1fr; }
+  .kpi-grid, .nt-cmp-selectors, .cty-sliders-grid { grid-template-columns: 1fr; }
   .search-input { min-width: 100%; }
 }
 @media print {

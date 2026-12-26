@@ -1322,6 +1322,11 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(dir_html.contains("vision-banner"), "American Water root should spotlight Minnesota's L4 Flagship Blueprint");
     assert!(mn_html.contains("vision-banner"), "Minnesota L4 page should display the national vision banner");
     assert!(mn_html.contains("data-wasm-src=\"../explorer.wasm\""), "Minnesota L4 sandbox must point to root ../explorer.wasm");
+    assert!(mn_html.contains("id=\"view-counties\""), "Minnesota page must render All-87-County & Utility Explorer tab");
+    assert!(mn_html.contains("data-counties-src=\"counties.json\""), "Minnesota county explorer must reference lazy-loaded counties.json");
+    let mn_cty_json = std::fs::read_to_string(repo_root().join("site").join("minnesota").join("counties.json")).expect("read site/minnesota/counties.json");
+    assert!(mn_cty_json.contains("\"fips\":\"27123\""), "Minnesota counties.json must include Ramsey County (27123)");
+    assert!(mn_cty_json.contains("\"pwsid\":\"MN1620026\""), "Minnesota counties.json must include St. Paul Regional Water Services");
     assert!(ne_html.contains("data-wasm-src=\"../explorer.wasm\""), "Child L4 state pages must point to root ../explorer.wasm");
     assert!(ne_html.contains("data-sb-model="), "Child L4 state pages must render live WASM model tabs");
     assert!(trb_html.contains("data-wasm-src=\"../explorer.wasm\""), "Tribal Nations overlay must expose live WASM sandbox");

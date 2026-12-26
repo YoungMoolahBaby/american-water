@@ -617,6 +617,7 @@
       const { instance } = await WebAssembly.instantiate(bytes, {});
       wasmExports = instance.exports;
       registerDynamicCorridorSpecs();
+      window.dispatchEvent(new Event("aw-wasm-ready"));
       if (pill) {
         pill.className = "pill pill-pass mono";
         pill.textContent = "Rust WASM Active · Zero Drift";
@@ -1227,6 +1228,212 @@
       renderAllocator();
       setMatchup(["minnesota", "wisconsin", "michigan", "new_jersey"]);
     }
+  }
+
+  // All-County & Active Utility Explorer (#view-counties)
+  const ctySection = document.getElementById("view-counties");
+  if (ctySection) {
+    let ctyLoaded = false;
+    let ctyData = null;
+    let ctyFilter = "all";
+    let ctySort = "risk";
+    let activeFips = "";
+    const ctySearchEl = document.getElementById("cty-search");
+    const sConsol = document.getElementById("cty-s-consol");
+    const sEbct = document.getElementById("cty-s-ebct");
+    const sLslr = document.getElementById("cty-s-lslr");
+    const sGrant = document.getElementById("cty-s-grant");
+
+    function ctyRiskScore(c) {
+      return (c.pfas_ex * 50) + (c.vio_cws * 18) + (c.lead_gt5 * 14) + ((c.pfas || 0) * 1.2) + ((c.lead || 0) * 1.0) + (c.small_cws * 0.4);
+    }
+
+    function runCountyWasm() {
+      if (!ctyData || !activeFips) return;
+      const c = ctyData.counties.find((x) => x.fips === activeFips);
+      if (!c) return;
+      const consol = parseFloat(sConsol.value || "85");
+      const ebct = parseFloat(sEbct.value || "15");
+      const lslr = parseFloat(sLslr.value || "10");
+      const grant = parseFloat(sGrant.value || "55");
+      const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT("cty-v-consol", consol.toFixed(0) + "%");
+      setT("cty-v-ebct", ebct.toFixed(1) + " min");
+      setT("cty-v-lslr", lslr.toFixed(0) + " yr");
+      setT("cty-v-grant", grant.toFixed(0) + "%");
+
+      if (!wasmExports || typeof wasmExports.eval_county_screening !== "function") return;
+      const len = wasmExports.eval_county_screening(
+        c.cws_pop || c.pop,
+        c.cws || 1,
+        c.small_cws || 0,
+        c.vio_cws || 0,
+        c.lead || 0,
+        c.pfas || 0,
+        consol,
+        ebct,
+        lslr,
+        grant
+      );
+      const data = readWasmJson(len);
+      const verdict = document.getElementById("cty-wasm-verdict");
+      if (verdict) {
+        verdict.className = "pill mono " + (data.passed ? "pill-pass" : "pill-fail");
+        verdict.textContent = (data.passed ? "PASS " : "FAIL ") + data.passed_count + "/" + data.total_checks;
+      }
+      const kpisEl = document.getElementById("cty-wasm-kpis");
+      if (kpisEl) {
+        kpisEl.innerHTML = data.kpis.map((k) =>
+          '<div class="sb-kpi"><div class="sb-kpi-lbl">' + escHtml(k.label) + '</div><div class="sb-kpi-val mono">' + escHtml(k.value) + '</div><div class="sb-kpi-sub">' + escHtml(k.sub) + '</div></div>'
+        ).join("");
+      }
+      const tbody = document.getElementById("cty-wasm-checks");
+      if (tbody) {
+        tbody.innerHTML = data.checks.map((ck) => {
+          const kind = ck.holdout ? '<span class="pill pill-warn mono">HOLDOUT</span>' : '<span class="pill pill-group mono">CODE</span>';
+          const res = ck.passed ? '<span class="pill pill-pass mono">PASS</span>' : '<span class="pill pill-fail mono">FAIL</span>';
+          return '<tr class="' + (ck.passed ? "" : "sb-row-fail") + '"><td>' + kind + '</td><td><strong>' + escHtml(ck.name) + '</strong><div class="small muted">' + escHtml(ck.note) + '</div></td><td class="num mono">' + ck.actual.toFixed(2) + ' ' + escHtml(ck.unit) + '</td><td class="num mono">' + escHtml(ck.op) + ' ' + ck.threshold.toFixed(2) + ' ' + escHtml(ck.unit) + '</td><td>' + res + '</td></tr>';
+        }).join("");
+      }
+    }
+
+    function selectCounty(fips) {
+      if (!ctyData) return;
+      const c = ctyData.counties.find((x) => x.fips === fips);
+      if (!c) return;
+      activeFips = fips;
+      document.querySelectorAll("[data-cty-row]").forEach((tr) => {
+        tr.classList.toggle("active", tr.dataset.ctyRow === fips);
+      });
+      const nameEl = document.getElementById("cty-sel-name");
+      const metaEl = document.getElementById("cty-sel-meta");
+      const kpisEl = document.getElementById("cty-sel-kpis");
+      const uTitle = document.getElementById("cty-utils-title");
+      const uBody = document.getElementById("cty-utils-tbody");
+      if (nameEl) nameEl.textContent = c.name + " (FIPS " + c.fips + ")";
+      if (metaEl) metaEl.textContent = "Census 2024 pop " + c.pop.toLocaleString() + " · " + c.cws + " active CWS (" + c.small_cws + " small <=3,300 pop; " + c.gw + " groundwater, " + c.sw + " surface water) serving " + c.cws_pop.toLocaleString() + " residents";
+      if (kpisEl) {
+        kpisEl.innerHTML = [
+          { label: "Active Public Systems", value: c.cws + " CWS", sub: c.small_cws + " small (<=3,300 pop) · " + c.gw + " GW / " + c.sw + " SW" },
+          { label: "3-Yr SDWIS Health Vio", value: c.vio_cws + " CWS", sub: c.vio_tot + " total health violations (" + c.sv_cws + " high-priority)" },
+          { label: "Peak LCR Lead 90th", value: c.lead !== null ? c.lead.toFixed(1) + " ppb" : "—", sub: c.lead_gt5 + " system(s) over Dutch 5.0 ppb bar" },
+          { label: "Peak UCMR 5 PFAS", value: c.pfas !== null ? c.pfas.toFixed(1) + " ppt" : "Non-detect / Untested", sub: c.pfas_name ? c.pfas_name + " (" + c.pfas_ex + " of " + c.pfas_test + " tested > EPA MCL)" : c.pfas_test + " utilities tested in UCMR 5" },
+        ].map((k) =>
+          '<div class="sb-kpi"><div class="sb-kpi-lbl">' + escHtml(k.label) + '</div><div class="sb-kpi-val mono">' + escHtml(k.value) + '</div><div class="sb-kpi-sub">' + escHtml(k.sub) + '</div></div>'
+        ).join("");
+      }
+      const utils = ctyData.utilities.filter((u) => u.fips === fips);
+      if (uTitle) uTitle.textContent = "All " + utils.length + " Active Public Water Systems in " + c.name;
+      if (uBody) {
+        const q = (ctySearchEl ? ctySearchEl.value : "").trim().toLowerCase();
+        uBody.innerHTML = utils.map((u) => {
+          const hit = q && (u.name.toLowerCase().includes(q) || u.pwsid.toLowerCase().includes(q));
+          const vioBadge = u.vio > 0 ? '<span class="pill pill-fail mono">' + u.vio + (u.sv ? ' · SV' : '') + '</span>' : '<span class="muted mono">0</span>';
+          const leadCls = u.lead !== null && u.lead > 10 ? "txt-fail" : u.lead !== null && u.lead > 5 ? "txt-warn" : "";
+          const leadTxt = u.lead !== null ? '<span class="' + leadCls + '"><strong>' + u.lead.toFixed(1) + ' ppb</strong></span>' + (u.lead_yr ? ' <span class="small muted">(' + u.lead_yr + ')</span>' : '') : '<span class="muted">—</span>';
+          const pfasTxt = u.pfas !== null ? '<span class="' + (u.pfas_ex ? 'pill pill-fail mono' : 'mono') + '">' + u.pfas.toFixed(1) + ' ppt ' + escHtml(u.pfas_name || '') + '</span>' : '<span class="muted">—</span>';
+          return '<tr class="' + (hit ? 'flash' : '') + '"><td><strong>' + escHtml(u.name) + '</strong><div class="small muted mono">' + escHtml(u.pwsid) + '</div></td><td class="num mono">' + u.pop.toLocaleString() + '</td><td class="mono small">' + escHtml(u.src) + '</td><td class="num">' + vioBadge + '</td><td class="num mono">' + leadTxt + '</td><td class="num">' + pfasTxt + '</td></tr>';
+        }).join("");
+      }
+      runCountyWasm();
+    }
+
+    function renderCountyList() {
+      if (!ctyData) return;
+      const q = (ctySearchEl ? ctySearchEl.value : "").trim().toLowerCase();
+      let matchFipsByUtil = null;
+      if (q) {
+        matchFipsByUtil = new Set();
+        ctyData.utilities.forEach((u) => {
+          if (u.name.toLowerCase().includes(q) || u.pwsid.toLowerCase().includes(q)) matchFipsByUtil.add(u.fips);
+        });
+      }
+      const list = ctyData.counties.filter((c) => {
+        if (ctyFilter === "pfas" && c.pfas_ex <= 0) return false;
+        if (ctyFilter === "lead" && c.lead_gt5 <= 0) return false;
+        if (ctyFilter === "vio" && c.vio_cws <= 0) return false;
+        if (ctyFilter === "frag" && c.small_cws < 10) return false;
+        if (q) {
+          const hitCo = c.name.toLowerCase().includes(q) || c.fips.includes(q);
+          if (!hitCo && (!matchFipsByUtil || !matchFipsByUtil.has(c.fips))) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        if (ctySort === "pfas") return (b.pfas || -1) - (a.pfas || -1) || b.pop - a.pop;
+        if (ctySort === "lead") return (b.lead || -1) - (a.lead || -1) || b.pop - a.pop;
+        if (ctySort === "small") return b.small_cws - a.small_cws || b.pop - a.pop;
+        if (ctySort === "pop") return b.pop - a.pop;
+        return ctyRiskScore(b) - ctyRiskScore(a) || b.pop - a.pop;
+      });
+
+      const tbody = document.getElementById("cty-list-tbody");
+      if (tbody) {
+        tbody.innerHTML = list.map((c) => {
+          const leadStr = c.lead !== null ? '<span class="' + (c.lead > 10 ? 'txt-fail' : c.lead > 5 ? 'txt-warn' : '') + '">' + c.lead.toFixed(1) + '</span>' : '<span class="muted">—</span>';
+          const pfasStr = c.pfas !== null ? '<span class="' + (c.pfas_ex > 0 ? 'txt-fail' : '') + '">' + c.pfas.toFixed(1) + '</span>' : '<span class="muted">—</span>';
+          const vioStr = c.vio_cws > 0 ? '<span class="txt-warn"><strong>' + c.vio_cws + '</strong></span>' : '<span class="muted">0</span>';
+          return '<tr class="cty-row' + (c.fips === activeFips ? ' active' : '') + '" data-cty-row="' + c.fips + '"><td><strong>' + escHtml(c.name.replace(/ County$/, '')) + '</strong></td><td class="num mono small">' + (c.pop >= 1000 ? Math.round(c.pop / 1000) + 'k' : c.pop) + '</td><td class="num mono small">' + c.cws + '</td><td class="num mono small">' + vioStr + '</td><td class="num mono small">' + leadStr + '</td><td class="num mono small">' + pfasStr + '</td></tr>';
+        }).join("");
+        tbody.querySelectorAll("[data-cty-row]").forEach((tr) => {
+          tr.addEventListener("click", () => selectCounty(tr.dataset.ctyRow));
+        });
+      }
+      if (list.length > 0 && !list.some((x) => x.fips === activeFips)) {
+        selectCounty(list[0].fips);
+      } else if (activeFips) {
+        selectCounty(activeFips);
+      }
+    }
+
+    async function loadCountiesOnce() {
+      if (ctyLoaded) { runCountyWasm(); return; }
+      ctyLoaded = true;
+      const fb = document.getElementById("cty-fallback");
+      const ws = document.getElementById("cty-workspace");
+      try {
+        const src = ctySection.dataset.countiesSrc || "counties.json";
+        const resp = await fetch(src);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        ctyData = await resp.json();
+        if (fb) fb.hidden = true;
+        if (ws) ws.hidden = false;
+        renderCountyList();
+      } catch (err) {
+        if (fb) fb.hidden = false;
+        if (ws) ws.hidden = true;
+        const msg = document.getElementById("cty-fallback-msg");
+        if (msg) msg.textContent = "Could not load counties.json (" + err.message + "). View via GitHub Pages or a local HTTP server in site/.";
+      }
+    }
+
+    document.querySelectorAll("[data-cty-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ctyFilter = btn.dataset.ctyFilter;
+        document.querySelectorAll("[data-cty-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCountyList();
+      });
+    });
+    document.querySelectorAll("[data-cty-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ctySort = btn.dataset.ctySort;
+        document.querySelectorAll("[data-cty-sort]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCountyList();
+      });
+    });
+    if (ctySearchEl) ctySearchEl.addEventListener("input", renderCountyList);
+    [sConsol, sEbct, sLslr, sGrant].forEach((el) => {
+      if (el) el.addEventListener("input", runCountyWasm);
+    });
+    document.querySelectorAll('[data-nav="counties"]').forEach((btn) => {
+      btn.addEventListener("click", loadCountiesOnce);
+    });
+    if ((location.hash || "").startsWith("#counties")) {
+      loadCountiesOnce();
+    }
+    window.addEventListener("hashchange", () => {
+      if ((location.hash || "").startsWith("#counties")) loadCountiesOnce();
+    });
+    window.addEventListener("aw-wasm-ready", runCountyWasm);
   }
 
   if (document.getElementById("view-sandbox")) {

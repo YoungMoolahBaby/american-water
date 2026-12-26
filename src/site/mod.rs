@@ -27,6 +27,7 @@ pub fn site_js() -> &'static str {
 }
 
 use crate::blueprint::{compute_rollup, Blueprint};
+use crate::counties::CountyDataset;
 use crate::fixes::Fixes;
 use crate::governance::{FundingMechanism, Governance};
 use crate::profile::{JurisdictionKind, Profile, PyramidTier};
@@ -39,8 +40,9 @@ use crate::standards::{
 use crate::{number, with_unit, Conf, Metric, Reading, Scorecard, Status};
 use std::fmt::Write as _;
 use views::{
-    render_blueprint_section, render_fixes_section, render_governance_section,
-    render_sandbox_section, render_scorecard_section, render_tap_section,
+    render_blueprint_section, render_counties_section, render_fixes_section,
+    render_governance_section, render_sandbox_section, render_scorecard_section,
+    render_tap_section,
 };
 
 const SITE_CSS: &str = include_str!("assets/style.css");
@@ -606,6 +608,7 @@ pub fn build_site_with_context(
         st_paul_upgrade_model,
         &[],
         blueprint,
+        None,
         profile,
         states,
         tier,
@@ -630,6 +633,7 @@ pub fn build_site_full(
     st_paul_upgrade_model: Option<&StPaulUpgradeModel>,
     state_models: &[StateModel],
     blueprint: Option<&Blueprint>,
+    counties: Option<&CountyDataset>,
     profile: &Profile,
     states: &[SiteStateLink],
     tier: PyramidTier,
@@ -694,8 +698,6 @@ pub fn build_site_full(
       <div class="container nav-inner" role="tablist">
         <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-nav="scorecard">Scorecard <span class="tab-count mono">{}</span></button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">{} {city_word}</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">{}</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">{} {seam_word}</span></button>
 "#,
         esc(&profile.name),
         tier.level(),
@@ -708,6 +710,20 @@ pub fn build_site_full(
         governance.seam.len(),
         scorecard.metric.len(),
         cities.len(),
+    );
+    if let Some(cty) = counties {
+        let _ = writeln!(
+            html,
+            "        <button type=\"button\" class=\"nav-tab\" role=\"tab\" aria-selected=\"false\" data-nav=\"counties\">All Counties <span class=\"tab-count mono\">{} &middot; {} CWS</span></button>",
+            cty.county.len(),
+            cty.utility.len(),
+        );
+    }
+    let _ = write!(
+        html,
+        r#"        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">{}</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">{} {seam_word}</span></button>
+"#,
         fixes.fix.len(),
         governance.seam.len(),
     );
@@ -768,6 +784,9 @@ pub fn build_site_full(
 
     html.push_str(&render_scorecard_section(scorecard, fixes, cities, governance, profile));
     html.push_str(&render_tap_section(standards, cities, fixes, st_paul_upgrade_model, profile));
+    if let Some(cty) = counties {
+        html.push_str(&render_counties_section(cty, asset_prefix, profile));
+    }
     html.push_str(&render_fixes_section(
         fixes,
         standards,

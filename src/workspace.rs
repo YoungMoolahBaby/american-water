@@ -6,6 +6,7 @@
 #![forbid(unsafe_code)]
 
 use crate::blueprint::{blueprint_report_for, compute_rollup, Blueprint};
+use crate::counties::CountyDataset;
 use crate::fixes::{fixes_report_for, Fixes};
 use crate::governance::{governance_report_for, Governance};
 use crate::profile::{Profile, PyramidTier};
@@ -39,6 +40,7 @@ pub struct ExtraData {
     pub st_paul_upgrade_model: Option<StPaulUpgradeModel>,
     pub state_models: Vec<StateModel>,
     pub blueprint: Option<Blueprint>,
+    pub counties: Option<CountyDataset>,
 }
 
 /// One complete jurisdiction pack (Minnesota at root, or any child under `states/<id>/`).
@@ -129,6 +131,7 @@ fn load_extra(root: &Path) -> Result<Option<ExtraData>, String> {
         )?,
         state_models: load_state_models(&data.join("models"))?,
         blueprint: load_optional_toml(&data.join("blueprint.toml"), Blueprint::parse)?,
+        counties: load_optional_toml(&data.join("counties.toml"), CountyDataset::parse)?,
     }))
 }
 
@@ -285,6 +288,9 @@ impl StatePack {
             }
             if let Some(sp) = &ex.st_paul_upgrade_model {
                 problems.extend(sp.check(&ex.cities));
+            }
+            if let Some(cty) = &ex.counties {
+                problems.extend(cty.check(&self.profile.id));
             }
             if let Some(fx) = &ex.fixes {
                 problems.extend(fx.check(&ex.standards, &ex.cities));
@@ -863,6 +869,7 @@ impl StatePack {
             ex.st_paul_upgrade_model.as_ref(),
             &ex.state_models,
             ex.blueprint.as_ref(),
+            ex.counties.as_ref(),
             &self.profile,
             states,
             tier,
@@ -892,6 +899,12 @@ impl StatePack {
         std::fs::write(&index_path, &bundle.index_html)
             .map_err(|e| format!("cannot write {}: {e}", index_path.display()))?;
         println!("wrote {}", index_path.display());
+        if let Some(cty) = self.extra.as_ref().and_then(|ex| ex.counties.as_ref()) {
+            let cty_path = site_dir.join("counties.json");
+            std::fs::write(&cty_path, cty.to_json())
+                .map_err(|e| format!("cannot write {}: {e}", cty_path.display()))?;
+            println!("wrote {}", cty_path.display());
+        }
         if !shared_assets {
             for (name, content) in [("style.css", &bundle.style_css), ("app.js", &bundle.app_js)] {
                 let path = site_dir.join(name);
@@ -947,6 +960,24 @@ impl StatePack {
                 }
                 Err(e) => {
                     eprintln!("cannot read {}: {e}", p.display());
+                    ok = false;
+                }
+            }
+        }
+        if let Some(cty) = self.extra.as_ref().and_then(|ex| ex.counties.as_ref()) {
+            let cty_path = site_dir.join("counties.json");
+            let expected = cty.to_json();
+            match report_is_current(&cty_path, &expected) {
+                Ok(true) => {}
+                Ok(false) => {
+                    eprintln!(
+                        "problem: {} is out of date; run `cargo run -- site`",
+                        cty_path.display()
+                    );
+                    ok = false;
+                }
+                Err(e) => {
+                    eprintln!("cannot read {}: {e}", cty_path.display());
                     ok = false;
                 }
             }

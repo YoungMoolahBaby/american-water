@@ -1,0 +1,292 @@
+//! County & all-community-water-system (CWS) granularity layer.
+//!
+//! Stores verified bulk primary federal records (EPA ECHO/SDWIS active CWS,
+//! 3-year health violations, LCR 90th-percentile lead, EPA UCMR 5 PFAS,
+//! U.S. Census county population, and USGS county private-well / domestic use)
+//! in `data/counties.toml`, validates them under `cargo run -- check`, and emits
+//! compact lazy-loaded JSON (`site/data/counties/<state_id>.json`) for the
+//! interactive County & Utility Explorer.
+
+#![forbid(unsafe_code)]
+
+use crate::is_valid_url;
+use serde::Deserialize;
+use std::collections::HashSet;
+use std::fmt::Write as _;
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CountyDataset {
+    pub meta: CountyMeta,
+    #[serde(default)]
+    pub county: Vec<CountyRecord>,
+    #[serde(default)]
+    pub utility: Vec<UtilityRecord>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CountyMeta {
+    pub state_id: String,
+    pub state_name: String,
+    pub sdwis_release: String,
+    pub ucmr5_release: String,
+    pub census_year: u16,
+    pub usgs_year: Option<u16>,
+    pub source_sdwis: String,
+    pub source_ucmr5: String,
+    pub source_census: String,
+    pub source_usgs: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CountyRecord {
+    pub fips: String,
+    pub name: String,
+    pub population: u64,
+    pub private_well_pop: Option<u64>,
+    pub home_use_lpd: Option<f64>,
+    pub cws_count: u32,
+    pub small_cws_count: u32,
+    pub cws_pop_served: u64,
+    pub gw_cws_count: u32,
+    pub sw_cws_count: u32,
+    pub health_vio_cws: u32,
+    pub serious_vio_cws: u32,
+    pub health_vio_total: u32,
+    pub max_lead_ppb: Option<f64>,
+    pub lead_over_5ppb_cws: u32,
+    pub max_pfas_ppt: Option<f64>,
+    pub max_pfas_name: Option<String>,
+    pub pfas_exceed_cws: u32,
+    pub pfas_tested_cws: u32,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct UtilityRecord {
+    pub pwsid: String,
+    pub name: String,
+    pub county_fips: String,
+    pub population: u64,
+    pub source_type: String,
+    pub health_vio_3yr: u32,
+    pub serious_violator: bool,
+    pub lead_90th_ppb: Option<f64>,
+    pub lead_year: Option<u16>,
+    pub pfas_peak_ppt: Option<f64>,
+    pub pfas_peak_name: Option<String>,
+    pub pfas_exceeds_epa: bool,
+}
+
+impl CountyDataset {
+    pub fn parse(text: &str) -> Result<Self, toml::de::Error> {
+        toml::from_str(text)
+    }
+
+    pub fn check(&self, expected_state_id: &str) -> Vec<String> {
+        let mut problems = Vec::new();
+        if self.meta.state_id != expected_state_id {
+            problems.push(format!(
+                "counties.meta.state_id '{}' does not match profile id '{}'",
+                self.meta.state_id, expected_state_id
+            ));
+        }
+        for (lbl, url) in [
+            ("source_sdwis", &self.meta.source_sdwis),
+            ("source_ucmr5", &self.meta.source_ucmr5),
+            ("source_census", &self.meta.source_census),
+        ] {
+            if !is_valid_url(url) {
+                problems.push(format!("counties.meta.{lbl}: invalid URL '{url}'"));
+            }
+        }
+        if let Some(u) = &self.meta.source_usgs {
+            if !is_valid_url(u) {
+                problems.push(format!("counties.meta.source_usgs: invalid URL '{u}'"));
+            }
+        }
+        if self.county.is_empty() {
+            problems.push("counties: no [[county]] entries".into());
+        }
+
+        let mut fips_set = HashSet::new();
+        for c in &self.county {
+            if c.fips.len() != 5 || !c.fips.chars().all(|ch| ch.is_ascii_digit()) {
+                problems.push(format!("county.{}: fips '{}' must be 5 digits", c.name, c.fips));
+            }
+            if !fips_set.insert(c.fips.as_str()) {
+                problems.push(format!("county.{}: duplicate fips '{}'", c.name, c.fips));
+            }
+            if c.small_cws_count > c.cws_count {
+                problems.push(format!(
+                    "county.{}: small_cws_count ({}) > cws_count ({})",
+                    c.name, c.small_cws_count, c.cws_count
+                ));
+            }
+            if c.health_vio_cws > c.cws_count {
+                problems.push(format!(
+                    "county.{}: health_vio_cws ({}) > cws_count ({})",
+                    c.name, c.health_vio_cws, c.cws_count
+                ));
+            }
+            if c.serious_vio_cws > c.cws_count {
+                problems.push(format!(
+                    "county.{}: serious_vio_cws ({}) > cws_count ({})",
+                    c.name, c.serious_vio_cws, c.cws_count
+                ));
+            }
+            if let Some(v) = c.home_use_lpd {
+                if !v.is_finite() || v <= 0.0 {
+                    problems.push(format!("county.{}: invalid home_use_lpd {v}", c.name));
+                }
+            }
+            if let Some(v) = c.max_lead_ppb {
+                if !v.is_finite() || v < 0.0 {
+                    problems.push(format!("county.{}: invalid max_lead_ppb {v}", c.name));
+                }
+            }
+            if let Some(v) = c.max_pfas_ppt {
+                if !v.is_finite() || v < 0.0 {
+                    problems.push(format!("county.{}: invalid max_pfas_ppt {v}", c.name));
+                }
+            }
+        }
+
+        let mut pwsids = HashSet::new();
+        for u in &self.utility {
+            if !pwsids.insert(u.pwsid.as_str()) {
+                problems.push(format!("utility.{}: duplicate pwsid", u.pwsid));
+            }
+            if !fips_set.contains(u.county_fips.as_str()) {
+                problems.push(format!(
+                    "utility.{}: county_fips '{}' not found in [[county]]",
+                    u.pwsid, u.county_fips
+                ));
+            }
+        }
+        problems
+    }
+
+    /// Emit compact UTF-8 JSON for lazy browser loading (`site/data/counties/<state_id>.json`).
+    pub fn to_json(&self) -> String {
+        let mut out = String::with_capacity(self.county.len() * 240 + self.utility.len() * 140);
+        let _ = write!(
+            out,
+            "{{\"meta\":{{\"state_id\":{},\"state_name\":{},\"sdwis_release\":{},\"ucmr5_release\":{},\"census_year\":{},\"usgs_year\":{},\"source_sdwis\":{},\"source_ucmr5\":{},\"source_census\":{},\"source_usgs\":{}}},\"counties\":[",
+            json_str(&self.meta.state_id),
+            json_str(&self.meta.state_name),
+            json_str(&self.meta.sdwis_release),
+            json_str(&self.meta.ucmr5_release),
+            self.meta.census_year,
+            opt_u16(self.meta.usgs_year),
+            json_str(&self.meta.source_sdwis),
+            json_str(&self.meta.source_ucmr5),
+            json_str(&self.meta.source_census),
+            opt_str(self.meta.source_usgs.as_deref()),
+        );
+        for (i, c) in self.county.iter().enumerate() {
+            if i > 0 {
+                out.push(',');
+            }
+            let _ = write!(
+                out,
+                "{{\"fips\":{},\"name\":{},\"pop\":{},\"wells\":{},\"home_l\":{},\"cws\":{},\"small_cws\":{},\"cws_pop\":{},\"gw\":{},\"sw\":{},\"vio_cws\":{},\"sv_cws\":{},\"vio_tot\":{},\"lead\":{},\"lead_gt5\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{},\"pfas_test\":{}}}",
+                json_str(&c.fips),
+                json_str(&c.name),
+                c.population,
+                opt_u64(c.private_well_pop),
+                opt_f64(c.home_use_lpd, 1),
+                c.cws_count,
+                c.small_cws_count,
+                c.cws_pop_served,
+                c.gw_cws_count,
+                c.sw_cws_count,
+                c.health_vio_cws,
+                c.serious_vio_cws,
+                c.health_vio_total,
+                opt_f64(c.max_lead_ppb, 2),
+                c.lead_over_5ppb_cws,
+                opt_f64(c.max_pfas_ppt, 2),
+                opt_str(c.max_pfas_name.as_deref()),
+                c.pfas_exceed_cws,
+                c.pfas_tested_cws,
+            );
+        }
+        out.push_str("],\"utilities\":[");
+        for (i, u) in self.utility.iter().enumerate() {
+            if i > 0 {
+                out.push(',');
+            }
+            let _ = write!(
+                out,
+                "{{\"pwsid\":{},\"name\":{},\"fips\":{},\"pop\":{},\"src\":{},\"vio\":{},\"sv\":{},\"lead\":{},\"lead_yr\":{},\"pfas\":{},\"pfas_name\":{},\"pfas_ex\":{}}}",
+                json_str(&u.pwsid),
+                json_str(&u.name),
+                json_str(&u.county_fips),
+                u.population,
+                json_str(&u.source_type),
+                u.health_vio_3yr,
+                u.serious_violator,
+                opt_f64(u.lead_90th_ppb, 2),
+                opt_u16(u.lead_year),
+                opt_f64(u.pfas_peak_ppt, 2),
+                opt_str(u.pfas_peak_name.as_deref()),
+                u.pfas_exceeds_epa,
+            );
+        }
+        out.push_str("]}");
+        out
+    }
+}
+
+fn json_str(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push('"');
+    for ch in s.chars() {
+        match ch {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            '<' => out.push_str("\\u003c"),
+            '>' => out.push_str("\\u003e"),
+            c if (c as u32) < 0x20 => {
+                let _ = write!(out, "\\u{:04x}", c as u32);
+            }
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
+fn opt_u16(v: Option<u16>) -> String {
+    match v {
+        Some(n) => n.to_string(),
+        None => "null".into(),
+    }
+}
+
+fn opt_u64(v: Option<u64>) -> String {
+    match v {
+        Some(n) => n.to_string(),
+        None => "null".into(),
+    }
+}
+
+fn opt_f64(v: Option<f64>, dec: usize) -> String {
+    match v {
+        Some(n) if n.is_finite() => format!("{n:.dec$}"),
+        _ => "null".into(),
+    }
+}
+
+fn opt_str(v: Option<&str>) -> String {
+    match v {
+        Some(s) => json_str(s),
+        None => "null".into(),
+    }
+}

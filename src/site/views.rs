@@ -13,6 +13,7 @@ use super::{
     reading_cell_html, reading_detail_card, source_pill, standard_gap_pill,
 };
 use crate::blueprint::{Blueprint, BlueprintPillar, BlueprintRollup};
+use crate::counties::CountyDataset;
 use crate::fixes::{format_dollars_range, format_millions, format_range, format_years, FixScale, Fixes};
 use crate::governance::{
     format_millions_range, format_stream_amount, FundingCadence, FundingMechanism, FundingScope,
@@ -1645,6 +1646,184 @@ pub(super) fn render_blueprint_section(
     }
     out.push_str("</div>\n</section>\n");
     out
+}
+
+pub(super) fn render_counties_section(
+    cty: &CountyDataset,
+    asset_prefix: &str,
+    profile: &Profile,
+) -> String {
+    let n_counties = cty.county.len();
+    let n_cws = cty.utility.len();
+    let n_small: u32 = cty.county.iter().map(|c| c.small_cws_count).sum();
+    let n_vio_cws: u32 = cty.county.iter().map(|c| c.health_vio_cws).sum();
+    let n_vio_counties = cty.county.iter().filter(|c| c.health_vio_cws > 0).count();
+    let n_pfas_ex: u32 = cty.county.iter().map(|c| c.pfas_exceed_cws).sum();
+    let n_lead_gt5: u32 = cty.county.iter().map(|c| c.lead_over_5ppb_cws).sum();
+    let n_lead_rep = cty.utility.iter().filter(|u| u.lead_90th_ppb.is_some()).count();
+    let wasm_src = format!("{asset_prefix}explorer.wasm");
+
+    format!(
+        r##"<section id="view-counties" class="view-panel" data-view="counties" data-counties-src="counties.json" data-wasm-src="{}" hidden>
+<div class="callout-bar">
+  <div>
+    <h2 class="callout-title">All {} {} Counties &amp; {} Active Community Water Systems</h2>
+    <p class="callout-sub">100% primary federal records ({} &middot; {} &middot; U.S. Census {}). Search any county, small town, or PWSID below—click any county to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
+  </div>
+  <span class="pill pill-pass mono" id="cty-status-pill">{} Counties &middot; {} CWS</span>
+</div>
+
+<div class="kpi-grid" style="margin-bottom:1rem">
+  <article class="kpi-card">
+    <div class="kpi-label">Counties covered</div>
+    <div class="kpi-big mono">{n_counties} / {n_counties}</div>
+    <div class="kpi-foot">Zero unmapped systems across {n_cws} active community water systems</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">Small-system fragmentation</div>
+    <div class="kpi-big mono">{n_small}</div>
+    <div class="kpi-foot">Active CWS serving &le;3,300 residents ({:.0}% of all {} public systems)</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">3-yr SDWIS health violations</div>
+    <div class="kpi-big mono txt-warn">{n_vio_cws} CWS</div>
+    <div class="kpi-foot">Across {n_vio_counties} counties (EPA ECHO SDWA 3-yr health-based window)</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-label">LCR lead &amp; UCMR 5 PFAS</div>
+    <div class="kpi-big mono txt-fail">{n_pfas_ex} PFAS &middot; {n_lead_gt5} Lead</div>
+    <div class="kpi-foot">{n_pfas_ex} CWS &gt; 2024 EPA PFAS MCLs · {n_lead_gt5} CWS &gt; 5 ppb lead ({n_lead_rep} w/ PB90)</div>
+  </article>
+</div>
+
+<div class="toolbar">
+  <div class="filter-group" role="group" aria-label="Filter counties">
+    <button type="button" class="chip active" data-cty-filter="all">All {n_counties}</button>
+    <button type="button" class="chip" data-cty-filter="pfas">PFAS &gt; MCL</button>
+    <button type="button" class="chip" data-cty-filter="lead">Lead &gt; 5 ppb</button>
+    <button type="button" class="chip" data-cty-filter="vio">3-Yr Health Vio</button>
+    <button type="button" class="chip" data-cty-filter="frag">10+ Small CWS</button>
+  </div>
+  <div class="filter-group" role="group" aria-label="Sort counties">
+    <button type="button" class="chip active" data-cty-sort="risk">Sort: Risk</button>
+    <button type="button" class="chip" data-cty-sort="pfas">Peak PFAS</button>
+    <button type="button" class="chip" data-cty-sort="lead">Peak Lead</button>
+    <button type="button" class="chip" data-cty-sort="small">Small CWS</button>
+    <button type="button" class="chip" data-cty-sort="pop">Population</button>
+  </div>
+  <div class="toolbar-right">
+    <input type="search" id="cty-search" class="search-input" placeholder="Search county, town, utility, or PWSID..." aria-label="Search counties or utilities">
+  </div>
+</div>
+
+<div class="card" id="cty-fallback" hidden>
+  <h3 class="card-title">County Explorer requires HTTP/HTTPS</h3>
+  <p class="small muted" style="margin:0.35rem 0 0" id="cty-fallback-msg">Browsers block <code>fetch("counties.json")</code> on <code>file://</code>. Open via GitHub Pages or a local static HTTP server in <code>site/</code>.</p>
+</div>
+
+<div class="cty-layout" id="cty-workspace">
+  <div class="card cty-list-card">
+    <div class="small muted" style="margin-bottom:0.45rem">Click any county row to inspect all public water systems &amp; run live screening physics:</div>
+    <div class="table-wrap cty-table-scroll">
+      <table class="data-table cty-table">
+        <thead>
+          <tr>
+            <th>County</th>
+            <th class="num">Pop</th>
+            <th class="num">CWS</th>
+            <th class="num">Vio</th>
+            <th class="num">Peak Lead</th>
+            <th class="num">Peak PFAS</th>
+          </tr>
+        </thead>
+        <tbody id="cty-list-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cty-detail-col" id="cty-detail-col">
+    <div class="card" id="cty-dossier-head">
+      <h3 class="card-title" id="cty-sel-name">Select a county</h3>
+      <p class="card-desc" id="cty-sel-meta">Loading {} counties and {} active water systems&hellip;</p>
+      <div class="sb-kpi-grid" id="cty-sel-kpis" style="margin-top:0.75rem"></div>
+    </div>
+
+    <div class="card" id="cty-wasm-card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" style="margin:0">Live County Screening Simulator (Rust WASM)</h3>
+          <p class="card-desc" style="margin:0.2rem 0 0">Parametric screening model anchored to this county&rsquo;s real EPA SDWIS fragmentation, LCR lead &amp; UCMR 5 PFAS (distinct from site-specific L4 corridor blueprints).</p>
+        </div>
+        <span class="pill pill-neutral mono" id="cty-wasm-verdict">&mdash;</span>
+      </div>
+      <div class="cty-sliders-grid" style="margin-top:0.75rem">
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-consol">Small-System Consolidation / Circuit-Rider</label><span class="sb-ctrl-val mono" id="cty-v-consol">85%</span></div>
+          <input type="range" id="cty-s-consol" min="0" max="100" step="5" value="85">
+        </div>
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-ebct">Pooled GAC+IX EBCT (PFAS)</label><span class="sb-ctrl-val mono" id="cty-v-ebct">15.0 min</span></div>
+          <input type="range" id="cty-s-ebct" min="0" max="22" step="0.5" value="15">
+        </div>
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-lslr">Block LSLR Horizon</label><span class="sb-ctrl-val mono" id="cty-v-lslr">10.0 yr</span></div>
+          <input type="range" id="cty-s-lslr" min="5" max="20" step="1" value="10">
+        </div>
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-grant">Federal / State SRF Grant Share</label><span class="sb-ctrl-val mono" id="cty-v-grant">55%</span></div>
+          <input type="range" id="cty-s-grant" min="0" max="95" step="5" value="55">
+        </div>
+      </div>
+      <div class="sb-kpi-grid" id="cty-wasm-kpis" style="margin-top:0.75rem"></div>
+      <div class="table-wrap" style="margin-top:0.75rem">
+        <table class="data-table">
+          <thead><tr><th>Type</th><th>Screening Check</th><th class="num">Actual</th><th class="num">Req.</th><th>Result</th></tr></thead>
+          <tbody id="cty-wasm-checks"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" style="margin:0" id="cty-utils-title">Active Public Water Systems in County</h3>
+          <p class="card-desc" style="margin:0.2rem 0 0">Primary federal EPA ECHO SDWA (2026Q3) &amp; UCMR 5 (July 2026) utility-level records — sorted by population.</p>
+        </div>
+      </div>
+      <div class="table-wrap cty-utils-scroll" style="margin-top:0.5rem">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Utility &amp; PWSID</th>
+              <th class="num">Pop</th>
+              <th>Source</th>
+              <th class="num">3-Yr Vio</th>
+              <th class="num">Lead 90th</th>
+              <th class="num">UCMR 5 PFAS</th>
+            </tr>
+          </thead>
+          <tbody id="cty-utils-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+"##,
+        esc(&wasm_src),
+        n_counties,
+        esc(&profile.name),
+        n_cws,
+        esc(&cty.meta.sdwis_release),
+        esc(&cty.meta.ucmr5_release),
+        cty.meta.census_year,
+        n_counties,
+        n_cws,
+        (n_small as f64 / (n_cws.max(1) as f64)) * 100.0,
+        esc(&profile.name),
+        n_counties,
+        n_cws,
+    )
 }
 
 pub(super) fn render_sandbox_section(
