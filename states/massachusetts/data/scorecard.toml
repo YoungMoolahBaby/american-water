@@ -201,8 +201,13 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
-source = "https://www.mass.gov/guides/water-management-act-permitting-and-conservation"
-note = "MassDEP enforces a <=10% Unaccounted-for Water (UAW) conservation standard under the Water Management Act (flagging 3-year averages >15%), but does not publish one single statewide weighted percentage; left blank rather than guessed."
+value = 13.8
+low = 12.0
+high = 14.5
+year = 2025
+conf = "high"
+source = "https://www.mass.gov/info-details/public-water-supply-tools-resources-performance-standards"
+note = "MassDEP DEP-Approved Performance Standards dataset (as of Sept 2026, CY2025): 13.8% population-weighted Unaccounted-for Water across 279 municipal suppliers serving 6.90M residents (12.0% median, 14.5% unweighted mean; 57% of utilities exceed MassDEP's <=10% standard; improved from 14.9% in 2023 and 14.4% in 2024)."
 [metric.benchmarks.israel]
 value = 6
 low = 6

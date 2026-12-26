@@ -1466,7 +1466,7 @@ mod tests {
     }
 
     #[test]
-    fn shipped_explorer_wasm_has_zero_host_imports_and_all_required_exports() {
+    fn shipped_explorer_wasm_has_zero_host_imports_and_exact_abi_exports() {
         let wasm_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../site/explorer.wasm");
         if !wasm_path.is_file() {
@@ -1475,28 +1475,69 @@ mod tests {
         let bytes = std::fs::read(&wasm_path).expect("read site/explorer.wasm");
         assert!(bytes.len() > 8 && &bytes[..8] == b"\0asm\x01\0\0\0", "invalid wasm header");
 
-        let mut pos = 8usize;
-        let mut has_imports = false;
-        let mut export_section: Option<&[u8]> = None;
-        while pos < bytes.len() {
-            let sec_id = bytes[pos];
-            pos += 1;
-            let mut size = 0usize;
+        fn read_u32_leb(b: &[u8], pos: &mut usize) -> u32 {
+            let mut res = 0u32;
             let mut shift = 0u32;
             loop {
-                let b = bytes[pos];
-                pos += 1;
-                size |= usize::from(b & 0x7f) << shift;
-                if b & 0x80 == 0 {
-                    break;
+                let byte = b[*pos];
+                *pos += 1;
+                res |= u32::from(byte & 0x7f) << shift;
+                if byte & 0x80 == 0 {
+                    return res;
                 }
                 shift += 7;
             }
+        }
+
+        let mut pos = 8usize;
+        let mut has_imports = false;
+        let mut func_types: Vec<(Vec<u8>, Vec<u8>)> = Vec::new();
+        let mut func_type_idxs: Vec<usize> = Vec::new();
+        let mut exports: std::collections::HashMap<String, (u8, usize)> =
+            std::collections::HashMap::new();
+
+        while pos < bytes.len() {
+            let sec_id = bytes[pos];
+            pos += 1;
+            let size = read_u32_leb(&bytes, &mut pos) as usize;
             let end = pos + size;
-            if sec_id == 2 {
-                has_imports = true;
-            } else if sec_id == 7 {
-                export_section = Some(&bytes[pos..end]);
+            let mut p = pos;
+            match sec_id {
+                1 => {
+                    let n = read_u32_leb(&bytes, &mut p);
+                    for _ in 0..n {
+                        assert_eq!(bytes[p], 0x60, "expected functype tag 0x60");
+                        p += 1;
+                        let np = read_u32_leb(&bytes, &mut p) as usize;
+                        let params = bytes[p..p + np].to_vec();
+                        p += np;
+                        let nr = read_u32_leb(&bytes, &mut p) as usize;
+                        let results = bytes[p..p + nr].to_vec();
+                        p += nr;
+                        func_types.push((params, results));
+                    }
+                }
+                2 => has_imports = true,
+                3 => {
+                    let n = read_u32_leb(&bytes, &mut p);
+                    for _ in 0..n {
+                        func_type_idxs.push(read_u32_leb(&bytes, &mut p) as usize);
+                    }
+                }
+                7 => {
+                    let n = read_u32_leb(&bytes, &mut p);
+                    for _ in 0..n {
+                        let name_len = read_u32_leb(&bytes, &mut p) as usize;
+                        let name = String::from_utf8(bytes[p..p + name_len].to_vec())
+                            .expect("utf8 export name");
+                        p += name_len;
+                        let kind = bytes[p];
+                        p += 1;
+                        let idx = read_u32_leb(&bytes, &mut p) as usize;
+                        exports.insert(name, (kind, idx));
+                    }
+                }
+                _ => {}
             }
             pos = end;
         }
@@ -1504,27 +1545,90 @@ mod tests {
             !has_imports,
             "site/explorer.wasm must have zero external host imports for standalone browser WebAssembly.instantiate(bytes, {{}})"
         );
-        let exp = export_section.expect("missing export section in site/explorer.wasm");
-        for sym in [
-            "memory",
-            "out_ptr",
-            "out_len",
-            "eval_st_paul",
-            "eval_interconnect",
-            "eval_east_metro",
-            "eval_northeast_metro",
-            "eval_joint_powers",
-            "corridor_count",
-            "corridor_meta",
-            "eval_corridor",
-            "eval_county_screening",
-            "eval_county_screening_v2",
-            "eval_county_screening_v3",
-        ] {
-            assert!(
-                exp.windows(sym.len()).any(|w| w == sym.as_bytes()),
-                "missing WASM export '{sym}' in site/explorer.wasm"
+        assert_eq!(exports.get("memory").map(|x| x.0), Some(2), "missing exported memory");
+
+        // Verify exact exported function ABI (param count + types: 0x7f=i32, 0x7c=f64)
+        let expected_sigs: &[(&str, usize)] = &[
+            ("out_ptr", 0),
+            ("out_len", 0),
+            ("eval_st_paul", 8),
+            ("eval_interconnect", 5),
+            ("eval_east_metro", 5),
+            ("eval_northeast_metro", 5),
+            ("eval_joint_powers", 4),
+            ("corridor_count", 0),
+            ("corridor_meta", 1),
+            ("eval_corridor", 6),
+            ("eval_county_screening", 10),
+            ("eval_county_screening_v2", 15),
+            ("eval_county_screening_v3", 23),
+        ];
+        for &(sym, expected_arity) in expected_sigs {
+            let &(kind, func_idx) = exports
+                .get(sym)
+                .unwrap_or_else(|| panic!("missing WASM export '{sym}'"));
+            assert_eq!(kind, 0, "export '{sym}' must be a function");
+            let type_idx = func_type_idxs[func_idx];
+            let (params, results) = &func_types[type_idx];
+            assert_eq!(
+                params.len(),
+                expected_arity,
+                "WASM export '{sym}' param count mismatch: got {}, expected {expected_arity}",
+                params.len()
             );
+            assert_eq!(results.as_slice(), &[0x7f], "WASM export '{sym}' must return i32");
+        }
+        // Verify eval_county_screening_v3 specifically has i32 for vio_mask at arg index 9
+        let v3_idx = func_type_idxs[exports["eval_county_screening_v3"].1];
+        assert_eq!(func_types[v3_idx].0[9], 0x7f, "vio_mask (arg 9) must be i32");
+        assert_eq!(func_types[v3_idx].0[0], 0x7c, "cws_pop (arg 0) must be f64");
+        assert_eq!(func_types[v3_idx].0[22], 0x7c, "fed_grant_pct (arg 22) must be f64");
+    }
+
+    #[test]
+    fn all_102_corridors_emit_clean_finite_json_at_defaults() {
+        let n = corridor_count();
+        assert_eq!(n, 102, "expected 102 consolidated non-MN corridors");
+        for i in 0..n {
+            let meta = american_water_corridor_engine::sandbox::corridor_meta_json(i);
+            assert!(meta.starts_with('{') && meta.ends_with('}'), "corridor {i} bad meta");
+            assert!(
+                !meta.contains(":NaN") && !meta.contains(":inf") && !meta.contains(":-inf"),
+                "corridor {i} non-finite meta"
+            );
+            // Extract default slider values from "val":<num> inside "sliders":[...]
+            let sliders_str = meta
+                .split("\"presets\":")
+                .next()
+                .unwrap_or(meta.as_str());
+            let mut defs = Vec::new();
+            let mut rest = sliders_str;
+            while let Some(pos) = rest.find("\"val\":") {
+                rest = &rest[pos + 6..];
+                let end = rest
+                    .find(|c: char| !c.is_ascii_digit() && c != '.' && c != '-')
+                    .unwrap_or(rest.len());
+                defs.push(rest[..end].parse::<f64>().expect("valid val f64"));
+            }
+            assert!(
+                (3..=5).contains(&defs.len()),
+                "corridor {i} expected 3..=5 slider defaults, got {}",
+                defs.len()
+            );
+            let out = american_water_corridor_engine::sandbox::eval_corridor_json(
+                i,
+                defs.first().copied().unwrap_or(0.0),
+                defs.get(1).copied().unwrap_or(0.0),
+                defs.get(2).copied().unwrap_or(0.0),
+                defs.get(3).copied().unwrap_or(0.0),
+                defs.get(4).copied().unwrap_or(0.0),
+            );
+            assert!(out.starts_with('{') && out.ends_with('}'), "corridor {i} bad eval JSON");
+            assert!(
+                !out.contains(":NaN") && !out.contains(":inf") && !out.contains(":-inf") && !out.contains(":Infinity"),
+                "corridor {i} emitted non-finite number: {out}"
+            );
+            assert!(out.contains("\"passed\":true"), "corridor {i} failed at certified defaults: {out}");
         }
     }
 

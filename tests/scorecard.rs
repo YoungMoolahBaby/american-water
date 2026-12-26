@@ -2463,6 +2463,12 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     let pr = ws.children.iter().find(|c| c.profile.id == "puerto_rico").unwrap();
     let pr_loss = pr.card.metric.iter().find(|m| m.id == "water_loss").unwrap();
     assert_eq!(pr_loss.state.value, Some(65.0));
+    let ind = ws.children.iter().find(|c| c.profile.id == "indiana").unwrap();
+    assert_eq!(ind.card.metric.iter().find(|m| m.id == "water_loss").unwrap().state.value, Some(20.9));
+    let ga = ws.children.iter().find(|c| c.profile.id == "georgia").unwrap();
+    assert_eq!(ga.card.metric.iter().find(|m| m.id == "water_loss").unwrap().state.value, Some(24.5));
+    let ma = ws.children.iter().find(|c| c.profile.id == "massachusetts").unwrap();
+    assert_eq!(ma.card.metric.iter().find(|m| m.id == "water_loss").unwrap().state.value, Some(13.8));
 
     // Introduce intentional drift between federal_triage and a federal-sourced scorecard metric
     let child = ws.children.iter_mut().find(|c| c.profile.id == "nebraska").unwrap();
@@ -2531,5 +2537,394 @@ source = "not-a-url"
             .iter()
             .any(|p| p.contains("violation[0]: source must be an http:// or https:// link")),
         "expected bad source URL error, got: {problems:?}"
+    );
+}
+
+// =========================================================================
+// Live JS / JSON / WASM Runtime Contract Gate (Zero External Dependencies)
+// =========================================================================
+
+fn validate_rfc8259_json(input: &str) -> Result<(), String> {
+    let b = input.as_bytes();
+    let mut i = 0usize;
+
+    fn skip_ws(b: &[u8], i: &mut usize) {
+        while *i < b.len() && matches!(b[*i], b' ' | b'\t' | b'\r' | b'\n') {
+            *i += 1;
+        }
+    }
+
+    fn parse_str(b: &[u8], i: &mut usize) -> Result<(), String> {
+        if *i >= b.len() || b[*i] != b'"' {
+            return Err(format!("expected '\"' at byte {}", *i));
+        }
+        *i += 1;
+        while *i < b.len() {
+            match b[*i] {
+                b'"' => {
+                    *i += 1;
+                    return Ok(());
+                }
+                b'\\' => {
+                    *i += 1;
+                    if *i >= b.len() {
+                        return Err("unterminated escape".into());
+                    }
+                    match b[*i] {
+                        b'"' | b'\\' | b'/' | b'b' | b'f' | b'n' | b'r' | b't' => *i += 1,
+                        b'u' => {
+                            *i += 1;
+                            if *i + 4 > b.len() || !b[*i..*i + 4].iter().all(|c| c.is_ascii_hexdigit()) {
+                                return Err(format!("invalid \\u escape at byte {}", *i));
+                            }
+                            *i += 4;
+                        }
+                        other => return Err(format!("bad escape \\{} at byte {}", other as char, *i)),
+                    }
+                }
+                c if c < 0x20 => return Err(format!("unescaped control char 0x{c:02x} at byte {}", *i)),
+                _ => *i += 1,
+            }
+        }
+        Err("unterminated string".into())
+    }
+
+    fn parse_val(b: &[u8], i: &mut usize, depth: usize) -> Result<(), String> {
+        if depth > 32 {
+            return Err("JSON nesting too deep".into());
+        }
+        skip_ws(b, i);
+        if *i >= b.len() {
+            return Err("unexpected EOF".into());
+        }
+        match b[*i] {
+            b'"' => parse_str(b, i),
+            b'{' => {
+                *i += 1;
+                skip_ws(b, i);
+                if *i < b.len() && b[*i] == b'}' {
+                    *i += 1;
+                    return Ok(());
+                }
+                loop {
+                    skip_ws(b, i);
+                    parse_str(b, i)?;
+                    skip_ws(b, i);
+                    if *i >= b.len() || b[*i] != b':' {
+                        return Err(format!("expected ':' at byte {}", *i));
+                    }
+                    *i += 1;
+                    parse_val(b, i, depth + 1)?;
+                    skip_ws(b, i);
+                    if *i < b.len() && b[*i] == b',' {
+                        *i += 1;
+                        continue;
+                    }
+                    if *i < b.len() && b[*i] == b'}' {
+                        *i += 1;
+                        return Ok(());
+                    }
+                    return Err(format!("expected ',' or '}}' at byte {}", *i));
+                }
+            }
+            b'[' => {
+                *i += 1;
+                skip_ws(b, i);
+                if *i < b.len() && b[*i] == b']' {
+                    *i += 1;
+                    return Ok(());
+                }
+                loop {
+                    parse_val(b, i, depth + 1)?;
+                    skip_ws(b, i);
+                    if *i < b.len() && b[*i] == b',' {
+                        *i += 1;
+                        continue;
+                    }
+                    if *i < b.len() && b[*i] == b']' {
+                        *i += 1;
+                        return Ok(());
+                    }
+                    return Err(format!("expected ',' or ']' at byte {}", *i));
+                }
+            }
+            b't' if b[*i..].starts_with(b"true") => {
+                *i += 4;
+                Ok(())
+            }
+            b'f' if b[*i..].starts_with(b"false") => {
+                *i += 5;
+                Ok(())
+            }
+            b'n' if b[*i..].starts_with(b"null") => {
+                *i += 4;
+                Ok(())
+            }
+            b'-' | b'0'..=b'9' => {
+                if b[*i] == b'-' {
+                    *i += 1;
+                }
+                if *i >= b.len() || !b[*i].is_ascii_digit() {
+                    return Err(format!("invalid number at byte {}", *i));
+                }
+                if b[*i] == b'0' {
+                    *i += 1;
+                } else {
+                    while *i < b.len() && b[*i].is_ascii_digit() {
+                        *i += 1;
+                    }
+                }
+                if *i < b.len() && b[*i] == b'.' {
+                    *i += 1;
+                    if *i >= b.len() || !b[*i].is_ascii_digit() {
+                        return Err(format!("invalid fraction at byte {}", *i));
+                    }
+                    while *i < b.len() && b[*i].is_ascii_digit() {
+                        *i += 1;
+                    }
+                }
+                if *i < b.len() && matches!(b[*i], b'e' | b'E') {
+                    *i += 1;
+                    if *i < b.len() && matches!(b[*i], b'+' | b'-') {
+                        *i += 1;
+                    }
+                    if *i >= b.len() || !b[*i].is_ascii_digit() {
+                        return Err(format!("invalid exponent at byte {}", *i));
+                    }
+                    while *i < b.len() && b[*i].is_ascii_digit() {
+                        *i += 1;
+                    }
+                }
+                Ok(())
+            }
+            other => Err(format!("unexpected byte '{}' at byte {}", other as char, *i)),
+        }
+    }
+
+    parse_val(b, &mut i, 0)?;
+    skip_ws(b, &mut i);
+    if i != b.len() {
+        return Err(format!("trailing bytes starting at byte {i}"));
+    }
+    Ok(())
+}
+
+fn parse_wasm_export_arities(bytes: &[u8]) -> std::collections::HashMap<String, usize> {
+    fn read_u32_leb(b: &[u8], pos: &mut usize) -> u32 {
+        let mut res = 0u32;
+        let mut shift = 0u32;
+        loop {
+            let byte = b[*pos];
+            *pos += 1;
+            res |= u32::from(byte & 0x7f) << shift;
+            if byte & 0x80 == 0 {
+                return res;
+            }
+            shift += 7;
+        }
+    }
+    let mut pos = 8usize;
+    let mut type_arities: Vec<usize> = Vec::new();
+    let mut func_type_idxs: Vec<usize> = Vec::new();
+    let mut out = std::collections::HashMap::new();
+    while pos < bytes.len() {
+        let sec_id = bytes[pos];
+        pos += 1;
+        let size = read_u32_leb(bytes, &mut pos) as usize;
+        let end = pos + size;
+        let mut p = pos;
+        match sec_id {
+            1 => {
+                let n = read_u32_leb(bytes, &mut p);
+                for _ in 0..n {
+                    p += 1; // 0x60
+                    let np = read_u32_leb(bytes, &mut p) as usize;
+                    p += np;
+                    let nr = read_u32_leb(bytes, &mut p) as usize;
+                    p += nr;
+                    type_arities.push(np);
+                }
+            }
+            3 => {
+                let n = read_u32_leb(bytes, &mut p);
+                for _ in 0..n {
+                    func_type_idxs.push(read_u32_leb(bytes, &mut p) as usize);
+                }
+            }
+            7 => {
+                let n = read_u32_leb(bytes, &mut p);
+                for _ in 0..n {
+                    let nl = read_u32_leb(bytes, &mut p) as usize;
+                    let name = String::from_utf8(bytes[p..p + nl].to_vec()).unwrap();
+                    p += nl;
+                    let kind = bytes[p];
+                    p += 1;
+                    let idx = read_u32_leb(bytes, &mut p) as usize;
+                    if kind == 0 {
+                        out.insert(name, type_arities[func_type_idxs[idx]]);
+                    }
+                }
+            }
+            _ => {}
+        }
+        pos = end;
+    }
+    out
+}
+
+#[test]
+fn runtime_contract_gate_validates_all_55_json_files_and_js_wasm_abi() {
+    // 1. Strict RFC-8259 validation of ALL 55 shipped JSON payloads
+    let root = repo_root();
+    let mut json_paths = vec![
+        root.join("site/counties_index.json"),
+        root.join("site/zips_index.json"),
+        root.join("site/minnesota/counties.json"),
+    ];
+    for entry in std::fs::read_dir(root.join("states")).unwrap() {
+        let st = entry.unwrap().file_name().to_string_lossy().to_string();
+        json_paths.push(root.join(format!("site/{st}/counties.json")));
+    }
+    assert_eq!(json_paths.len(), 55, "expected 55 generated JSON files");
+    for p in &json_paths {
+        let raw = std::fs::read_to_string(p)
+            .unwrap_or_else(|e| panic!("failed reading {}: {e}", p.display()));
+        validate_rfc8259_json(&raw)
+            .unwrap_or_else(|e| panic!("invalid JSON in {}: {e}", p.display()));
+    }
+
+    // 2. Lex site/app.js for balanced delimiters and zero unterminated strings/comments
+    let js = std::fs::read_to_string(root.join("site/app.js")).unwrap();
+    let jb = js.as_bytes();
+    let mut i = 0usize;
+    let mut stack: Vec<u8> = Vec::new();
+    let mut prev_non_ws: u8 = b';';
+    while i < jb.len() {
+        let c = jb[i];
+        if c == b'/' && i + 1 < jb.len() && jb[i + 1] == b'/' {
+            while i < jb.len() && jb[i] != b'\n' {
+                i += 1;
+            }
+            continue;
+        }
+        if c == b'/' && i + 1 < jb.len() && jb[i + 1] == b'*' {
+            i += 2;
+            while i + 1 < jb.len() && !(jb[i] == b'*' && jb[i + 1] == b'/') {
+                i += 1;
+            }
+            assert!(i + 1 < jb.len(), "unterminated /* block comment in site/app.js");
+            i += 2;
+            continue;
+        }
+        if c == b'\'' || c == b'"' || c == b'`' {
+            let q = c;
+            i += 1;
+            let mut closed = false;
+            while i < jb.len() {
+                if jb[i] == b'\\' {
+                    i += 2;
+                    continue;
+                }
+                if jb[i] == q {
+                    i += 1;
+                    closed = true;
+                    break;
+                }
+                i += 1;
+            }
+            assert!(closed, "unterminated string literal ({}) in site/app.js", q as char);
+            prev_non_ws = q;
+            continue;
+        }
+        // Regex literal heuristic after operator/delimiter
+        if c == b'/' && matches!(prev_non_ws, b'(' | b'=' | b',' | b':' | b'!' | b'?' | b'[' | b'{' | b';' | b'&' | b'|') {
+            i += 1;
+            let mut in_class = false;
+            let mut closed = false;
+            while i < jb.len() && jb[i] != b'\n' {
+                if jb[i] == b'\\' {
+                    i += 2;
+                    continue;
+                }
+                if jb[i] == b'[' {
+                    in_class = true;
+                } else if jb[i] == b']' {
+                    in_class = false;
+                } else if jb[i] == b'/' && !in_class {
+                    i += 1;
+                    closed = true;
+                    break;
+                }
+                i += 1;
+            }
+            assert!(closed, "unterminated regex literal in site/app.js near byte {i}");
+            prev_non_ws = b'/';
+            continue;
+        }
+        match c {
+            b'(' | b'{' | b'[' => stack.push(c),
+            b')' => assert_eq!(stack.pop(), Some(b'('), "unmatched ')' in site/app.js at byte {i}"),
+            b'}' => assert_eq!(stack.pop(), Some(b'{'), "unmatched '}}' in site/app.js at byte {i}"),
+            b']' => assert_eq!(stack.pop(), Some(b'['), "unmatched ']' in site/app.js at byte {i}"),
+            _ => {}
+        }
+        if !c.is_ascii_whitespace() {
+            prev_non_ws = c;
+        }
+        i += 1;
+    }
+    assert!(stack.is_empty(), "unclosed delimiters in site/app.js: {stack:?}");
+
+    // 3. Cross-check every WASM call site (`wasmExports.<fn>(...)` & `w.eval_<fn>(...)`) in site/app.js against site/explorer.wasm ABI!
+    let wasm_bytes = std::fs::read(root.join("site/explorer.wasm")).unwrap();
+    let wasm_arities = parse_wasm_export_arities(&wasm_bytes);
+    let mut call_checks = 0usize;
+    for prefix in ["wasmExports.", "w.eval_"] {
+        let mut search = 0usize;
+        while let Some(rel) = js[search..].find(prefix) {
+            let sym_start = if prefix == "w.eval_" {
+                search + rel + "w.".len()
+            } else {
+                search + rel + prefix.len()
+            };
+            let mut end = sym_start;
+            while end < jb.len() && (jb[end].is_ascii_alphanumeric() || jb[end] == b'_') {
+                end += 1;
+            }
+            let sym = &js[sym_start..end];
+            search = end;
+            if end < jb.len() && jb[end] == b'(' {
+                let mut p = end + 1;
+                let mut depth = 1usize;
+                let mut commas = 0usize;
+                let mut has_token = false;
+                while p < jb.len() && depth > 0 {
+                    match jb[p] {
+                        b'(' | b'[' | b'{' => {
+                            depth += 1;
+                            has_token = true;
+                        }
+                        b')' | b']' | b'}' => depth -= 1,
+                        b',' if depth == 1 => commas += 1,
+                        c if !c.is_ascii_whitespace() => has_token = true,
+                        _ => {}
+                    }
+                    p += 1;
+                }
+                let js_args = if has_token { commas + 1 } else { 0 };
+                let &wasm_arity = wasm_arities
+                    .get(sym)
+                    .unwrap_or_else(|| panic!("site/app.js calls missing WASM export '{sym}'"));
+                assert_eq!(
+                    js_args, wasm_arity,
+                    "JS->WASM ABI mismatch on {sym}: app.js passes {js_args} args, explorer.wasm expects {wasm_arity}"
+                );
+                call_checks += 1;
+            }
+        }
+    }
+    assert!(
+        call_checks >= 12,
+        "expected >=12 WASM call sites verified in site/app.js, checked {call_checks}"
     );
 }

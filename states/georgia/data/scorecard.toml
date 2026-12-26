@@ -201,8 +201,13 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
+value = 24.5
+low = 20.0
+high = 24.5
+year = 2024
+conf = "high"
 source = "https://epd.georgia.gov/watershed-protection-branch/water-efficiency-and-water-loss-audits"
-note = "Georgia EPD requires annual QWLA-validated AWWA water loss audits from ~250 utilities serving >=3,300 residents (~80% of state supply) and posts per-utility spreadsheets, but does not publish one official statewide average percentage; left blank rather than guessed."
+note = "Georgia EPD 2025 Validated Water Loss Audit compilation (CY2024 QWLA-certified AWWA audits across 243 clean utilities serving 10.67M residents; 2 kgal-vs-MG clerical outliers scrubbed): 24.5% volume-weighted Non-Revenue Water (98.2B gal of 401.1B gal supplied; 22.2% total water losses; 20.0% physical real losses), up slightly from 23.5% NRW / 19.3% real losses in CY2023."
 [metric.benchmarks.israel]
 value = 6
 low = 6

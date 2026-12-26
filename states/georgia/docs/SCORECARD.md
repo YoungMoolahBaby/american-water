@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 6 behind, 3 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 7 behind, 2 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -26,7 +26,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | Georgia | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| Treated water lost between the plant and the customer | no number | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 6.5% | **not measured** |
+| Treated water lost between the plant and the customer | 24.5% (2024) | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 6.5% | **behind** by 18% |
 | Treated wastewater that is used again | no number | 87% (2021) | 40% (2017) | n/a | n/a | none yet | **not measured** |
 | Water used at home, per person per day | 288 L (2015) | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 97 L | **behind** by 191 L |
 
@@ -77,7 +77,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Treated water lost between the plant and the customer** (`water_loss`)
   - Real physical leaks plus meter error and unbilled consumption.
   - Target: Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes.
-  - Georgia: Georgia EPD requires annual QWLA-validated AWWA water loss audits from ~250 utilities serving >=3,300 residents (~80% of state supply) and posts per-utility spreadsheets, but does not publish one official statewide average percentage; left blank rather than guessed. [source](https://epd.georgia.gov/watershed-protection-branch/water-efficiency-and-water-loss-audits)
+  - Georgia: 24.5 (range 20 to 24.5), confidence high. Georgia EPD 2025 Validated Water Loss Audit compilation (CY2024 QWLA-certified AWWA audits across 243 clean utilities serving 10.67M residents; 2 kgal-vs-MG clerical outliers scrubbed): 24.5% volume-weighted Non-Revenue Water (98.2B gal of 401.1B gal supplied; 22.2% total water losses; 20.0% physical real losses), up slightly from 23.5% NRW / 19.3% real losses in CY2023. [source](https://epd.georgia.gov/watershed-protection-branch/water-efficiency-and-water-loss-audits)
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)

@@ -201,8 +201,13 @@ value = 6.5
 from = "netherlands"
 why = "Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes."
 [metric.state]
+value = 20.9
+low = 16.3
+high = 20.9
+year = 2023
+conf = "high"
 source = "https://www.in.gov/ifa/water-loss-audits/"
-note = "Indiana Finance Authority's 2024 Biennial Water Loss Report (CY2023 validated audits across 450 of 527 metered utilities) logged >46.8 billion gallons of non-revenue water ($62.9M lost revenue), but publishes total volume rather than a single statewide percentage; left blank rather than guessed."
+note = "Indiana Finance Authority 2024 Biennial Water Loss Report (CY2023 validated audits, Appendix B dataset revised July 2025): 20.9% volume-weighted Non-Revenue Water (47.0B gal of 225.3B gal supplied; 18.3% total water losses; 16.3% physical real losses) across 446 clean utilities serving 4.94M residents (4 clerical unit/negative outliers scrubbed, matching IFA's 46.8B gal / $62.9M fact sheet)."
 [metric.benchmarks.israel]
 value = 6
 low = 6

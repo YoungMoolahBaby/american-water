@@ -2,7 +2,7 @@
 
 Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand.
 
-**12 measures: 0 at level, 6 behind, 3 not measured, 3 with no target yet.**
+**12 measures: 0 at level, 7 behind, 2 not measured, 3 with no target yet.**
 
 "Not measured" means no statewide number could be found. "n/a" means the measure does not apply there or has not been looked up.
 
@@ -26,7 +26,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 
 | Measure | Massachusetts | Israel | Singapore | Netherlands | Denmark | Target | Status |
 |---|---|---|---|---|---|---|---|
-| Treated water lost between the plant and the customer | no number | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 6.5% | **not measured** |
+| Treated water lost between the plant and the customer | 13.8% (2025) | 6% (2021) | 7.2% (2025) | 6.5% (2024) | 6.9% (2025) | 6.5% | **behind** by 7.3% |
 | Treated wastewater that is used again | no number | 87% (2021) | 40% (2017) | n/a | n/a | none yet | **not measured** |
 | Water used at home, per person per day | 212 L (2015) | 152 L (2020) | 141 L (2025) | 123 L (2025) | 97 L (2025) | 97 L | **behind** by 115 L |
 
@@ -77,7 +77,7 @@ Written by `cargo run -- report` from `data/scorecard.toml`. Do not edit by hand
 **Treated water lost between the plant and the customer** (`water_loss`)
   - Real physical leaks plus meter error and unbilled consumption.
   - Target: Netherlands' 6.5% unbilled water benchmark across 121,565 km of cold-climate pipes.
-  - Massachusetts: MassDEP enforces a <=10% Unaccounted-for Water (UAW) conservation standard under the Water Management Act (flagging 3-year averages >15%), but does not publish one single statewide weighted percentage; left blank rather than guessed. [source](https://www.mass.gov/guides/water-management-act-permitting-and-conservation)
+  - Massachusetts: 13.8 (range 12 to 14.5), confidence high. MassDEP DEP-Approved Performance Standards dataset (as of Sept 2026, CY2025): 13.8% population-weighted Unaccounted-for Water across 279 municipal suppliers serving 6.90M residents (12.0% median, 14.5% unweighted mean; 57% of utilities exceed MassDEP's <=10% standard; improved from 14.9% in 2023 and 14.4% in 2024). [source](https://www.mass.gov/info-details/public-water-supply-tools-resources-performance-standards)
   - Israel: 6 (range 6 to 18), confidence medium. State Comptroller: 6% average in ordinary corporations, 18% in weaker ones. [source](https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf)
   - Singapore: 7.2 (range 7.1 to 7.2), confidence high. Distribution loss in the drinking water network (7.2% in 2025). [source](https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf)
   - Netherlands: 6.5 (range 6.5 to 6.7), confidence high. Unbilled/non-revenue water across 121,565 km of pipes (Vewin 2025). [source](https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf)
