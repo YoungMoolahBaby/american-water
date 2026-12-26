@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Mississippi capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Mississippi projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 1 real Mississippi projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -20,6 +20,14 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Watershed, recharge & source protection | source | Nitrate (as N) | $50–$300 per person over 10 yrs (est.) | 5–15 yrs | Cuts upstream pollution before treatment is needed, but takes years to decades to improve deep aquifers and requires multi-agency coordination. |
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
+
+## Real Mississippi project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Jackson's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Jackson (JXN Water) | JXN Water — Jackson Emergency Drinking Water Recovery & System Rebuild | $600M–$900M | $3,163–4,745/person | 2030 | under_construction | Congressional disaster appropriation ($600M via EPA) + ~$300M MSDH Drinking Water SRF approvals |
 
 ## City gap-to-fix plans
 
@@ -41,9 +49,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 ### Jackson (JXN Water) (189,673 people)
 
-- **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
+- **Open health/legal gaps (3):** Lead, Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Current/planned projects:** JXN Water — Jackson Emergency Drinking Water Recovery & System Rebuild ($600M–$900M, 2030)
+- **Closed by those projects:** Lead, Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5)
+- **Still open after those projects:** none
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Oxford (28,500 people)
@@ -99,3 +109,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**JXN Water — Jackson Emergency Drinking Water Recovery & System Rebuild** (`jxn_water_federal_rebuild`)
+  - Court-supervised federal rescue rebuilding the O.B. Curtis and J.H. Fewell treatment plants, pressure/valve network, and distribution mains (toward a $1B–$2B full system rebuild estimate).
+  - Funding: Congressional disaster appropriation ($600M via EPA) + ~$300M MSDH Drinking Water SRF approvals. [source](https://jxnwater.com/)

@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "st_louis_city_lslr"
+city = "st_louis_city"
+name = "St. Louis Water Division — Citywide Private Lead Service Line Replacement"
+fixes = ["lead_line_replacement"]
+cost_million_low = 500.0
+cost_million_high = 500.0
+target_year = 2037
+status = "planned"
+funding = "Missouri DNR DWSRF / IIJA Lead allotments, federal grants & city capital programs"
+source = "https://www.stlouis-mo.gov/government/departments/public-utilities/water/"
+note = "Estimated ~$500M citywide program to identify and replace tens of thousands of privately owned lead service lines across St. Louis under EPA's 10-year LCRI mandate."
+
+[[project]]
+id = "moam_st_louis_wifia_lslr"
+city = "st_louis_county_moam"
+name = "Missouri American Water — St. Louis Main & Lead Abatement Program (WIFIA)"
+fixes = ["lead_line_replacement", "source_protection"]
+cost_million_low = 84.0
+cost_million_high = 185.0
+target_year = 2028
+status = "under_construction"
+funding = "EPA WIFIA loan ($84M) + Missouri American Water annual LSLR capital ($85M–$100M/yr)"
+source = "https://www.amwater.com/moaw/"
+note = "Accelerated lead and galvanized pipe removal plus St. Louis County South Plant flood-resilient intake upgrades within Missouri American's multi-year capital cycle."

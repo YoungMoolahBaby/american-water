@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "greensboro_pfas_gac_plants"
+city = "greensboro"
+name = "Greensboro — Mitchell & Townsend Water Treatment Plant PFAS GAC Upgrades"
+fixes = ["gac_filtration"]
+cost_million_low = 338.0
+cost_million_high = 338.0
+target_year = 2029
+status = "under_construction"
+funding = "Greensboro municipal water bonds, NC DEQ DWSRF Emerging Contaminants funding & PFAS settlements"
+source = "https://www.greensboro-nc.gov/"
+note = "$338M combined GAC contactor buildout across Greensboro's two surface-water plants (including a $260M Mitchell WTP contract) to meet EPA's 4 ppt federal PFOA/PFOS MCL."
+
+[[project]]
+id = "fayetteville_pwc_pfas_gac"
+city = "fayetteville"
+name = "Fayetteville PWC — P.O. Hoffer & Glenville Lake GAC PFAS Facilities"
+fixes = ["gac_filtration"]
+cost_million_low = 155.1
+cost_million_high = 155.1
+target_year = 2029
+status = "under_construction"
+funding = "NC DEQ state/federal grants & low-interest DWSRF loans plus Fayetteville PWC revenue bonds"
+source = "https://www.faypwc.com/"
+note = "$155.1M deep-bed GAC filtration buildout across Fayetteville's two Cape Fear basin plants removing upstream industrial PFAS and GenX ahead of 2029 federal deadlines."

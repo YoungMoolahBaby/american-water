@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "richmond_wtp_modernization_lslr"
+city = "richmond"
+name = "City of Richmond — Water Treatment Plant Filter & Electrical Modernization"
+fixes = ["gac_filtration", "lead_line_replacement"]
+cost_million_low = 32.8
+cost_million_high = 32.8
+target_year = 2028
+status = "under_construction"
+funding = "Virginia Dept of Health (VDH) state/federal grant ($32.8M) + City of Richmond DPU local match & LSLR grants"
+source = "https://www.rva.gov/public-utilities"
+note = "Replaces filter media across >20 filters plus electrical and valve-actuator resilience upgrades at the Richmond WTP alongside DPU's residential lead service line replacement grant program."
+
+[[project]]
+id = "fairfax_water_10yr_cip"
+city = "fairfax_water"
+name = "Fairfax Water — 10-Year Capital Improvement Program (Corbalis & Griffith Systems)"
+fixes = ["source_protection", "corrosion_control"]
+cost_million_low = 1700.0
+cost_million_high = 1700.0
+target_year = 2035
+status = "under_construction"
+funding = "Fairfax Water municipal revenue bonds & wholesale/retail water rates"
+source = "https://www.fairfaxwater.org/"
+note = "$1.7B 10-year capital plan maintaining and upgrading Northern Virginia's Corbalis (Potomac) and Griffith (Occoquan) treatment plants and regional distribution network."

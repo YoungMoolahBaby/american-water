@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "louisville_crescent_hill_pfas_lead"
+city = "louisville"
+name = "Louisville Water — Crescent Hill PAC PFAS Upgrade & Customer Lead Removal"
+fixes = ["gac_filtration", "lead_line_replacement"]
+cost_million_low = 23.0
+cost_million_high = 73.0
+target_year = 2028
+status = "under_construction"
+funding = "Louisville Water capital program ($23M Crescent Hill PAC redesign + $50M multi-decade lead removal) & KY DWSRF"
+source = "https://www.louisvillewater.com/"
+note = "$23M powdered activated carbon expansion at Crescent Hill WTP removing Ohio River PFAS, paired with Louisville Water's ongoing Find-and-Fix private lead line removal."
+
+[[project]]
+id = "lexington_kyam_modernization"
+city = "lexington_ky_american"
+name = "Kentucky American Water — Central Kentucky Treatment & Pipeline Modernization"
+fixes = ["gac_filtration", "lead_line_replacement"]
+cost_million_low = 108.0
+cost_million_high = 108.0
+target_year = 2027
+status = "under_construction"
+funding = "Kentucky PSC-approved utility capital investment cycle"
+source = "https://www.amwater.com/kyaw/"
+note = "$108M capital modernization across Central Kentucky and Lexington upgrading treatment facilities, storage tanks, mains, and lead service line inventories."

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Utah capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Utah projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 1 real Utah projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -20,6 +20,14 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Watershed, recharge & source protection | source | Nitrate (as N) | $50–$300 per person over 10 yrs (est.) | 5–15 yrs | Cuts upstream pollution before treatment is needed, but takes years to decades to improve deep aquifers and requires multi-agency coordination. |
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
+
+## Real Utah project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Salt Lake City's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Salt Lake City | Salt Lake City — City Creek 16-MGD Water Treatment Plant Seismic Rebuild | $140M | $365/person | 2027 | under_construction | Salt Lake City Public Utilities revenue bonds + $36.7M FEMA BRIC resilience grant |
 
 ## City gap-to-fix plans
 
@@ -42,8 +50,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Salt Lake City (383,612 people)
 
 - **Open health/legal gaps (3):** Lead, PFOS (PFAS), PFHxS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** Salt Lake City — City Creek 16-MGD Water Treatment Plant Seismic Rebuild ($140M, 2027)
+- **Closed by those projects:** PFOS (PFAS), PFHxS (PFAS)
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### St. George (105,240 people)
@@ -101,3 +111,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Salt Lake City — City Creek 16-MGD Water Treatment Plant Seismic Rebuild** (`slc_city_creek_wtp_rebuild`)
+  - $140M seismic and treatment overhaul replacing the 1953 City Creek WTP (parallel to the regional Little Cottonwood WTP $290M–$850M multi-phase rebuild serving 500k Salt Lake Valley residents).
+  - Funding: Salt Lake City Public Utilities revenue bonds + $36.7M FEMA BRIC resilience grant. [source](https://www.slc.gov/utilities/)

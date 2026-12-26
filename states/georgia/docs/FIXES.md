@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Georgia capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Georgia projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 1 real Georgia projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,6 +21,14 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
 
+## Real Georgia project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Atlanta's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Atlanta | Atlanta DWM — Bellwood Quarry Raw Water Tunnel & Hemphill Supply Program | $320M | $294/person | 2021 | operating | Atlanta Department of Watershed Management municipal water revenue bonds & GEFA loans |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
@@ -28,7 +36,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Atlanta (1,089,893 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Atlanta DWM — Bellwood Quarry Raw Water Tunnel & Hemphill Supply Program ($320M, 2021)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -99,3 +109,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Atlanta DWM — Bellwood Quarry Raw Water Tunnel & Hemphill Supply Program** (`atlanta_water_supply_program`)
+  - $320M five-mile raw water conveyance tunnel linking the Chattahoochee River, Hemphill WTP, and a 2.4-billion-gallon quarry reservoir — expanding emergency reserve from 3 days to >30 days (inside Atlanta's $2B 20-year water/sewer modernization plan).
+  - Funding: Atlanta Department of Watershed Management municipal water revenue bonds & GEFA loans. [source](https://www.atlantawatershed.org/)

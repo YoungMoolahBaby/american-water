@@ -42,7 +42,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | PFOS (PFAS) | **FAILS LEGAL** | **FAILS LEGAL** | — | **FAILS LEGAL** | — |
 | PFHxS (PFAS) | **FAILS LEGAL** | ok | — | ok | — |
 | Arsenic | — | — | — | — | — |
-| Nitrate (as N) | — | — | — | — | — |
+| Nitrate (as N) | — | **FAILS LEGAL** | — | — | — |
 | Manganese | — | — | — | — | — |
 | Combined Radium (226 + 228) | — | — | — | — | — |
 | Gross Alpha Particle Activity | — | — | — | — | — |
@@ -65,7 +65,7 @@ Central Nebraska hub (51k residents) listed as an EPA Serious Violator after rec
 | PFHxS (PFAS) | 24.6 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2023) | 10 ppt | 10 ppt | **fails legal limit** |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
-- **2025-10-01** (Radionuclides Rule (Rule 340) · Combined Uranium): Two consecutive EPA SDWIS Combined Uranium MCL violations (code 02/4006) recorded in Q3 and Q4 2025 (EPA Serious Violator). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NE3107902/IS_HEALTH_BASED_IND/Y/JSON)
+- **2025-10-01** (Radionuclides Rule (Rule 340) · Combined Uranium): Two consecutive EPA SDWIS Combined Uranium MCL violations at 32 ug/L (vs. 30 ug/L federal MCL, code 02/4006) recorded in Jul and Oct 2025 (EPA Serious Violator). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NE3107902/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 0.00198 mg/L (1.98 ppb) 90th-percentile tap lead in EPA SDWIS; meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
@@ -79,7 +79,7 @@ PWSID `NE3100101` · ~24,927 people · Groundwater (High Plains / Ogallala aquif
 
 South-central Nebraska hub (25k residents) facing a triple tap challenge: EPA SDWIS records an Apr 2024 Nitrate-Nitrite MCL violation (code 01/1038/331) and 7.5 ppb 90th-percentile tap lead (June 2026, failing Netherlands' 5 ppb cap, up from 5.99 ppb in 2025), while EPA UCMR 5 detected 6.6 ppt PFOS (>4 ppt EPA MCL) and 6.0 ppt PFHxS.
 
-**Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
@@ -87,15 +87,17 @@ South-central Nebraska hub (25k residents) facing a triple tap challenge: EPA SD
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFOS (PFAS) | 6.6 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2023) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | 6 ppt, EPA UCMR 5 peak entry-point sample (through Oct 2023) | 10 ppt | 10 ppt | passes both |
+| Nitrate (as N) | 11 ppm, EPA SDWIS Nitrate-Nitrite MCL violation (Apr 2024 = 11.0 mg/L vs. 10.0 mg/L federal acute MCL) | 10 ppm | 10 ppm | **fails legal limit** |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
-- **2024-04-01** (Nitrate Rule (Rule 331) · Nitrate-Nitrite): EPA SDWIS Nitrate-Nitrite MCL violation (code 01/1038) recorded in April 2024. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NE3100101/IS_HEALTH_BASED_IND/Y/JSON)
+- **2024-04-01** (Nitrate Rule (Rule 331) · Nitrate-Nitrite): EPA SDWIS acute Nitrate-Nitrite MCL violation at 11.0 mg/L (code 01/1038 vs. 10.0 mg/L federal MCL) recorded in April 2024. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/NE3100101/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 0.0075 mg/L (7.5 ppb) 90th-percentile tap lead in EPA SDWIS (up from 5.99 ppb in 2025); meets EPA's 15 ppb Action Level but fails Netherlands' 5 ppb cap.
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits through Oct 2023.
 - **PFOS (PFAS)**: 6.6 ppt PFOS peak in EPA UCMR 5 — 1.65x EPA's 4 ppt MCL (effective 2029).
 - **PFHxS (PFAS)**: 6.0 ppt PFHxS peak in EPA UCMR 5 — combined PFOS+PFHxS reaches 12.6 ppt (6.3x Denmark's 2 ppt legal cap).
+- **Nitrate (as N)**: Exceeded EPA's 10.0 ppm acute federal Nitrate-Nitrite MCL in Apr 2024, reflecting intensive Platte/Ogallala agricultural nitrate loading.
 
 ## Lincoln (Lincoln Transportation and Utilities — Lincoln Water System, 2025)
 

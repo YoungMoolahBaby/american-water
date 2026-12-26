@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "charleston_hanahan_wtp_pfas"
+city = "charleston"
+name = "Charleston Water System — Hanahan WTP Modernization & PFAS Compliance Program"
+fixes = ["gac_filtration"]
+cost_million_low = 130.0
+cost_million_high = 172.0
+target_year = 2029
+status = "design"
+funding = "Charleston Water System revenue bonds, SC DWSRF & PFAS manufacturer settlements"
+source = "https://www.charlestonwater.com/"
+note = "$130M+ estimated capital buildout for EPA PFAS compliance following $40M–$42M in recent Hanahan WTP plate-settler and filtration modernizations."
+
+[[project]]
+id = "greenville_galvanized_pipe_program"
+city = "greenville"
+name = "Greenville Water — 10-Year Galvanized Pipe Replacement & Adkins Main Expansion"
+fixes = ["lead_line_replacement", "source_protection"]
+cost_million_low = 275.0
+cost_million_high = 365.0
+target_year = 2034
+status = "under_construction"
+funding = "Greenville Water capital improvement program ($495M 5-year CIP) & SC Rural Infrastructure Authority"
+source = "https://www.greenvillewater.com/"
+note = "$275M 10-year galvanized service/main replacement program plus $90M Adkins WTP transmission main expansion serving Upstate South Carolina."

@@ -43,3 +43,10 @@ standard = "pfhxs"
 unit = "ppt"
 year = 2025
 note = "Not detected in EPA UCMR 5 sampling (240 records through Sep 2025; all below 3.0 ppt MRL)."
+
+[[violation]]
+date = "2024-12-01"
+rule = "Stage 1 DBPR (Rule 210)"
+contaminant = "Chlorite"
+summary = "EPA SDWIS health-based Stage 1 DBPR Chlorite MCL violation at 1.33 mg/L (code 02/1009 vs. 1.0 mg/L federal MCL) recorded in Dec 2024, alongside a prior RTCR E. coli health violation."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/SC4010001/IS_HEALTH_BASED_IND/Y/JSON"

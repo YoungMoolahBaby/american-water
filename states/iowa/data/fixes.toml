@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "des_moines_nitrate_expansion"
+city = "des_moines"
+name = "Des Moines / Central Iowa Water Works — Nitrate Removal Facility Expansion"
+fixes = ["anion_ion_exchange", "source_protection"]
+cost_million_low = 25.0
+cost_million_high = 25.0
+target_year = 2028
+status = "design"
+funding = "State of Iowa infrastructure grant ($25M) & Central Iowa Water Works regional utility capital"
+source = "https://www.ciww.gov/"
+note = "$25M capital upgrade doubling capacity of Des Moines's ion-exchange Nitrate Removal Facility (which costs $10k–$16k/day to run during Raccoon and Des Moines River agricultural nitrate spikes)."

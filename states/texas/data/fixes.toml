@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "saws_vista_ridge_pipeline"
+city = "san_antonio"
+name = "SAWS — Vista Ridge 142-Mile Regional Water Supply Pipeline"
+fixes = ["source_protection"]
+cost_million_low = 900.0
+cost_million_high = 900.0
+target_year = 2020
+status = "operating"
+funding = "Public-private partnership (~$900M construction capex; ~$3B 30-year water purchase contract) backed by SAWS rates"
+source = "https://www.saws.org/"
+note = "Operating 142-mile pipeline delivering up to 50,000 acre-feet/year from the Carrizo-Wilcox Aquifer to diversify San Antonio away from single-aquifer Edwards Aquifer drought curtailments."

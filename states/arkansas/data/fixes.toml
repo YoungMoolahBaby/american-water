@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "caw_jack_wilson_wtp"
+city = "little_rock"
+name = "Central Arkansas Water — Jack H. Wilson Water Treatment Plant Overhaul"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 230.0
+cost_million_high = 230.0
+target_year = 2029
+status = "under_construction"
+funding = "Central Arkansas Water revenue bonds & Arkansas Natural Resources Commission DWSRF"
+source = "https://www.carkw.com/"
+note = "$230M comprehensive modernization of Central Arkansas Water's flagship Little Rock treatment plant protecting Lake Maumelle and Lake Winona supply."
+
+[[project]]
+id = "beaver_water_district_expansion"
+city = "fayetteville_ar"
+name = "Beaver Water District — Northwest Arkansas 80-MGD New Water Plant & Expansion"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 300.0
+cost_million_high = 540.0
+target_year = 2032
+status = "design"
+funding = "Wholesale utility revenue bonds (serving Fayetteville, Springdale, Rogers, Bentonville) & AR DWSRF"
+source = "https://www.bwdh2o.org/"
+note = "$300M new 80-MGD Lowell treatment facility within a $540M 10-year capital program expanding Northwest Arkansas regional capacity from 140 to 220 MGD."

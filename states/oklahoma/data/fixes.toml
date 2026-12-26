@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "okc_second_atoka_pipeline_draper"
+city = "oklahoma_city"
+name = "Oklahoma City — Second Atoka 100-Mile Raw Water Pipeline & Draper WTP Resilience"
+fixes = ["source_protection", "gac_filtration"]
+cost_million_low = 700.0
+cost_million_high = 800.0
+target_year = 2028
+status = "under_construction"
+funding = "Oklahoma City Water Utilities Trust (OCWUT) revenue bonds & Oklahoma Water Resources Board SRF loans"
+source = "https://www.okc.gov/departments/utilities"
+note = "100-mile, 72-inch parallel raw water transmission pipeline doubling supply reliability from Lake Atoka to the 150-MGD Lake Stanley Draper WTP (alongside $71M Draper clearwell/seismic upgrades)."

@@ -46,7 +46,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Manganese | — | — | — | — | — |
 | Combined Radium (226 + 228) | — | — | — | — | — |
 | Gross Alpha Particle Activity | — | — | — | — | — |
-| Total Trihalomethanes (TTHM) | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | — | — | **FAILS LEGAL** |
 | Haloacetic Acids (HAA5) | — | — | — | — | — |
 
 ## Fairfax County / Northern VA (Fairfax Water) (Fairfax County Water Authority (Fairfax Water), 2024)
@@ -139,7 +139,7 @@ PWSID `VA2770900` · ~182,700 people · Surface water (Carvins Cove, Spring Holl
 
 Serving 183k Roanoke Valley residents with 0.0 ppb tap lead (2022–2025), WVWA logged Virginia's highest major-hub PFAS detections in EPA UCMR 5: 8.9 ppt PFOA, 6.3 ppt PFOS (both above EPA's 4 ppt MCLs), and 6.0 ppt HFPO-DA (GenX).
 
-**Summary:** 2 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 3 legal failures, 0 pass legal but fail the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
@@ -147,12 +147,17 @@ Serving 183k Roanoke Valley residents with 0.0 ppb tap lead (2022–2025), WVWA 
 | PFOA (PFAS) | 8.9 ppt (range 0–8.9), EPA UCMR 5 July 2026 archive entry-point peak (Sep 2023; 1,140 records through Mar 2024; alongside 6.0 ppt HFPO-DA/GenX and 22.8 ug/L lithium) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFOS (PFAS) | 6.3 ppt (range 0–6.3), EPA UCMR 5 July 2026 archive entry-point peak (Mar 2024) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Total Trihalomethanes (TTHM) | 81 ppb, EPA SDWIS Stage 2 DBPR MCL violation (Jan 2020 LRAA = 81.0 ppb vs. 80 ppb federal MCL) | 80 ppb | group (down to 0) | **fails legal limit** |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2020-01-01** (Stage 2 DBPR (Rule 220) · Total Trihalomethanes (TTHM)): EPA SDWIS health-based Stage 2 DBPR TTHM MCL violation at 81.0 ppb LRAA (code 02/2950 vs. 80 ppb federal MCL) recorded in Jan 2020. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/VA2770900/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: Meets EPA's 0 ppb health goal at the 90th percentile; note EPA SDWIS logged one Jan 2020 TTHM MCL violation (81 ppb, code 2950).
 - **PFOA (PFAS)**: More than 2x EPA's 4.0 ppt federal PFOA MCL (effective 2029) and triggered upstream industrial PFAS tracing.
 - **PFOS (PFAS)**: Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029), driving a 15.2 ppt combined PFOA+PFOS peak (7.6x Denmark's 2 ppt cap).
 - **PFHxS (PFAS)**: Not detected in EPA UCMR 5 sampling (1,140 records through Mar 2024; all below 3.0 ppt MRL).
+- **Total Trihalomethanes (TTHM)**: Exceeded EPA's 80 ppb federal TTHM legal limit in Q1 2020.
 
 ## Standards notes and sources
 

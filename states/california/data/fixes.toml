@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "san_diego_pure_water_phase1"
+city = "san_diego"
+name = "San Diego — Pure Water San Diego Phase 1 Potable Reuse Program"
+fixes = ["centralized_ro", "gac_filtration"]
+cost_million_low = 1400.0
+cost_million_high = 1400.0
+target_year = 2027
+status = "under_construction"
+funding = "EPA WIFIA loans, CA SWRCB SRF loans/grants & San Diego water/sewer revenue bonds"
+source = "https://www.sandiego.gov/public-utilities/sustainability/pure-water-sd"
+note = "Phase 1 multi-barrier advanced water purification (ozonation, biological carbon, membrane filtration, RO, UV/AOP) delivering 30 MGD of local drought-proof drinking water."
+
+[[project]]
+id = "ladwp_pure_water_la"
+city = "los_angeles"
+name = "LADWP — Pure Water Los Angeles & Regional Potable Reuse Program"
+fixes = ["centralized_ro", "source_protection"]
+cost_million_low = 20000.0
+cost_million_high = 25000.0
+target_year = 2035
+status = "design"
+funding = "LADWP water revenue bonds, EPA WIFIA, federal WaterSMART & California Proposition water bonds"
+source = "https://www.ladwp.com/"
+note = "Multi-phase flagship municipal water recycling program (starting with a $500M groundwater replenishment increment) targeting 100% recycled potable supply to cut imported Colorado River/Sierra reliance."

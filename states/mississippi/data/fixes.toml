@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "jxn_water_federal_rebuild"
+city = "jackson"
+name = "JXN Water — Jackson Emergency Drinking Water Recovery & System Rebuild"
+fixes = ["gac_filtration", "lead_line_replacement", "source_protection"]
+cost_million_low = 600.0
+cost_million_high = 900.0
+target_year = 2030
+status = "under_construction"
+funding = "Congressional disaster appropriation ($600M via EPA) + ~$300M MSDH Drinking Water SRF approvals"
+source = "https://jxnwater.com/"
+note = "Court-supervised federal rescue rebuilding the O.B. Curtis and J.H. Fewell treatment plants, pressure/valve network, and distribution mains (toward a $1B–$2B full system rebuild estimate)."

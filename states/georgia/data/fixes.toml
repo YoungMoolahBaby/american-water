@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "atlanta_water_supply_program"
+city = "atlanta"
+name = "Atlanta DWM — Bellwood Quarry Raw Water Tunnel & Hemphill Supply Program"
+fixes = ["source_protection"]
+cost_million_low = 320.0
+cost_million_high = 320.0
+target_year = 2021
+status = "operating"
+funding = "Atlanta Department of Watershed Management municipal water revenue bonds & GEFA loans"
+source = "https://www.atlantawatershed.org/"
+note = "$320M five-mile raw water conveyance tunnel linking the Chattahoochee River, Hemphill WTP, and a 2.4-billion-gallon quarry reservoir — expanding emergency reserve from 3 days to >30 days (inside Atlanta's $2B 20-year water/sewer modernization plan)."

@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "wichita_northwest_water_facility"
+city = "wichita"
+name = "Wichita — Northwest Water Facility (120-MGD Replacement Plant)"
+fixes = ["gac_filtration", "iron_manganese_biofiltration"]
+cost_million_low = 500.0
+cost_million_high = 573.0
+target_year = 2026
+status = "under_construction"
+funding = "EPA WIFIA loan ($280M), Kansas DWSRF & Wichita water revenue bonds"
+source = "https://www.wichita.gov/520/Northwest-Water-Facility"
+note = "Wichita's largest capital project in city history, replacing an 80-year-old plant with a modern 120-MGD multi-barrier water treatment facility."

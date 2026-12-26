@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "billings_fraser_odonnell_wtp"
+city = "billings"
+name = "Billings — Fraser-O'Donnell (West End) 18-MGD Water Treatment Plant"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 68.0
+cost_million_high = 150.0
+target_year = 2028
+status = "under_construction"
+funding = "Billings municipal water revenue bonds & Montana DNRC/DEQ SRF loans"
+source = "https://www.billingsmtpublicworks.gov/"
+note = "Billings's largest public works project ($68M core plant contract; up to $150M including raw-water reservoirs, pump station, and Yellowstone River intake) adding 18 MGD of redundant treatment capacity."
+
+[[project]]
+id = "bozeman_sourdough_membrane_wtp"
+city = "bozeman"
+name = "Bozeman — Sourdough Canyon Membrane-Filtration Water Treatment Plant"
+fixes = ["centralized_ro", "source_protection"]
+cost_million_low = 40.7
+cost_million_high = 40.7
+target_year = 2020
+status = "operating"
+funding = "Bozeman municipal water bonds & Montana SRF financing"
+source = "https://www.bozeman.net/"
+note = "Operating $40.7M membrane-filtration drinking water treatment facility meeting strict turbidity and pathogen barriers for fast-growing Gallatin Valley demand."

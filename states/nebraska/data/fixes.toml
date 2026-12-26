@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "lincoln_water_2_0_second_source"
+city = "lincoln"
+name = "Lincoln Water System — Water 2.0 Missouri River Second Water Source"
+fixes = ["source_protection", "gac_filtration"]
+cost_million_low = 1300.0
+cost_million_high = 1400.0
+target_year = 2035
+status = "design"
+funding = "City of Lincoln water revenue bonds, $36M federal ARPA grant (98th St transmission phase) & NE DWSRF"
+source = "https://www.lincoln.ne.gov/"
+note = "Generational drought-resiliency program building a secondary Missouri River supply to supplement Lincoln's single-point Platte River wellfield near Ashland."

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Kansas capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Kansas projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 1 real Kansas projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -20,6 +20,14 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Watershed, recharge & source protection | source | Nitrate (as N) | $50–$300 per person over 10 yrs (est.) | 5–15 yrs | Cuts upstream pollution before treatment is needed, but takes years to decades to improve deep aquifers and requires multi-agency coordination. |
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
+
+## Real Kansas project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Wichita's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Wichita | Wichita — Northwest Water Facility (120-MGD Replacement Plant) | $500M–$573M | $1,264–1,448/person | 2026 | under_construction | EPA WIFIA loan ($280M), Kansas DWSRF & Wichita water revenue bonds |
 
 ## City gap-to-fix plans
 
@@ -56,7 +64,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Wichita (395,699 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Wichita — Northwest Water Facility (120-MGD Replacement Plant) ($500M–$573M, 2026)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -101,3 +111,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Wichita — Northwest Water Facility (120-MGD Replacement Plant)** (`wichita_northwest_water_facility`)
+  - Wichita's largest capital project in city history, replacing an 80-year-old plant with a modern 120-MGD multi-barrier water treatment facility.
+  - Funding: EPA WIFIA loan ($280M), Kansas DWSRF & Wichita water revenue bonds. [source](https://www.wichita.gov/520/Northwest-Water-Facility)

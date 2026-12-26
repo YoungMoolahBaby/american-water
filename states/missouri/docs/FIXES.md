@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Missouri capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Missouri projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Missouri projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -20,6 +20,15 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Watershed, recharge & source protection | source | Nitrate (as N) | $50–$300 per person over 10 yrs (est.) | 5–15 yrs | Cuts upstream pollution before treatment is needed, but takes years to decades to improve deep aquifers and requires multi-agency coordination. |
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
+
+## Real Missouri project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Kansas City's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| St. Louis City | St. Louis Water Division — Citywide Private Lead Service Line Replacement | $500M | $1,641/person | 2037 | planned | Missouri DNR DWSRF / IIJA Lead allotments, federal grants & city capital programs |
+| St. Louis & St. Charles Counties (Missouri American Water) | Missouri American Water — St. Louis Main & Lead Abatement Program (WIFIA) | $84M–$185M | $76–167/person | 2028 | under_construction | EPA WIFIA loan ($84M) + Missouri American Water annual LSLR capital ($85M–$100M/yr) |
 
 ## City gap-to-fix plans
 
@@ -49,14 +58,18 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### St. Louis City (304,709 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** St. Louis Water Division — Citywide Private Lead Service Line Replacement ($500M, 2037)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### St. Louis & St. Charles Counties (Missouri American Water) (1,111,000 people)
 
 - **Open health/legal gaps (0):** none
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Missouri American Water — St. Louis Main & Lead Abatement Program (WIFIA) ($84M–$185M, 2028)
+- **Closed by those projects:** none
+- **Still open after those projects:** none
 
 ## Notes and sources
 
@@ -99,3 +112,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**St. Louis Water Division — Citywide Private Lead Service Line Replacement** (`st_louis_city_lslr`)
+  - Estimated ~$500M citywide program to identify and replace tens of thousands of privately owned lead service lines across St. Louis under EPA's 10-year LCRI mandate.
+  - Funding: Missouri DNR DWSRF / IIJA Lead allotments, federal grants & city capital programs. [source](https://www.stlouis-mo.gov/government/departments/public-utilities/water/)
+
+**Missouri American Water — St. Louis Main & Lead Abatement Program (WIFIA)** (`moam_st_louis_wifia_lslr`)
+  - Accelerated lead and galvanized pipe removal plus St. Louis County South Plant flood-resilient intake upgrades within Missouri American's multi-year capital cycle.
+  - Funding: EPA WIFIA loan ($84M) + Missouri American Water annual LSLR capital ($85M–$100M/yr). [source](https://www.amwater.com/moaw/)

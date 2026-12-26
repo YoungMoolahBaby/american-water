@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "vancouver_wa_pfas_gac_program"
+city = "vancouver"
+name = "City of Vancouver — System-Wide PFAS GAC Wellhead Treatment Program"
+fixes = ["gac_filtration"]
+cost_million_low = 210.0
+cost_million_high = 235.0
+target_year = 2029
+status = "under_construction"
+funding = "WA DOH DWSRF forgivable & low-interest loans ($25M Water Station 4; $12.6M Water Station 14) + city water bonds"
+source = "https://www.cityofvancouver.us/"
+note = "Multi-station GAC filtration rollout across Vancouver's groundwater water stations to comply with EPA's 2029 4 ppt federal PFOA/PFOS MCL."

@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Arkansas capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Arkansas projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Arkansas projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,6 +21,15 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
 
+## Real Arkansas project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Little Rock's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Little Rock (Central Arkansas Water) | Central Arkansas Water — Jack H. Wilson Water Treatment Plant Overhaul | $230M | $624/person | 2029 | under_construction | Central Arkansas Water revenue bonds & Arkansas Natural Resources Commission DWSRF |
+| Fayetteville, AR | Beaver Water District — Northwest Arkansas 80-MGD New Water Plant & Expansion | $300M–$540M | $2,577–4,639/person | 2032 | design | Wholesale utility revenue bonds (serving Fayetteville, Springdale, Rogers, Bentonville) & AR DWSRF |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
@@ -28,7 +37,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Fayetteville, AR (116,398 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Beaver Water District — Northwest Arkansas 80-MGD New Water Plant & Expansion ($300M–$540M, 2032)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -49,7 +60,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Little Rock (Central Arkansas Water) (368,455 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Central Arkansas Water — Jack H. Wilson Water Treatment Plant Overhaul ($230M, 2029)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -101,3 +114,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Central Arkansas Water — Jack H. Wilson Water Treatment Plant Overhaul** (`caw_jack_wilson_wtp`)
+  - $230M comprehensive modernization of Central Arkansas Water's flagship Little Rock treatment plant protecting Lake Maumelle and Lake Winona supply.
+  - Funding: Central Arkansas Water revenue bonds & Arkansas Natural Resources Commission DWSRF. [source](https://www.carkw.com/)
+
+**Beaver Water District — Northwest Arkansas 80-MGD New Water Plant & Expansion** (`beaver_water_district_expansion`)
+  - $300M new 80-MGD Lowell treatment facility within a $540M 10-year capital program expanding Northwest Arkansas regional capacity from 140 to 220 MGD.
+  - Funding: Wholesale utility revenue bonds (serving Fayetteville, Springdale, Rogers, Bentonville) & AR DWSRF. [source](https://www.bwdh2o.org/)

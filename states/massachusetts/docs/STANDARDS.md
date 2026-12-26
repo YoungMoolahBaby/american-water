@@ -127,6 +127,9 @@ While testing non-detect for PFAS in UCMR 5 and holding tap lead at 3.5 ppb (Dec
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2026-04-01** (Stage 2 DBPR (Rule 220) · Haloacetic Acids (HAA5) & TTHM): EPA SDWIS Serious Violator with 28 health-based Stage 2 DBPR TTHM/HAA5 violations since 2020, including consecutive HAA5 MCL violations from Oct 2025 through Apr 2026 during West Parish filtration plant construction. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MA1281000/IS_HEALTH_BASED_IND/Y/JSON)
+
 ### City notes
 - **Lead**: Passes EPA and Dutch tap-lead limits, but EPA ECHO flags Springfield as a Serious Violator due to three consecutive HAA5 MCL violations (code 2456 / 02) from Oct 2025 through Apr 2026.
 - **PFOA (PFAS)**: Not detected in EPA UCMR 5 sampling (120 records through Nov 2023; all below 4.0 ppt MRL).

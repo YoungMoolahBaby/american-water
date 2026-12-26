@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Montana capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Montana projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Montana projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,6 +21,15 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
 
+## Real Montana project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Billings's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Billings | Billings — Fraser-O'Donnell (West End) 18-MGD Water Treatment Plant | $68M–$150M | $596–1,316/person | 2028 | under_construction | Billings municipal water revenue bonds & Montana DNRC/DEQ SRF loans |
+| Bozeman | Bozeman — Sourdough Canyon Membrane-Filtration Water Treatment Plant | $40.7M | $727/person | 2020 | operating | Bozeman municipal water bonds & Montana SRF financing |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
@@ -28,14 +37,18 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Billings (114,000 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Billings — Fraser-O'Donnell (West End) 18-MGD Water Treatment Plant ($68M–$150M, 2028)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Bozeman (56,000 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Bozeman — Sourdough Canyon Membrane-Filtration Water Treatment Plant ($40.7M, 2020)
+- **Closed by those projects:** none
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -101,3 +114,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Billings — Fraser-O'Donnell (West End) 18-MGD Water Treatment Plant** (`billings_fraser_odonnell_wtp`)
+  - Billings's largest public works project ($68M core plant contract; up to $150M including raw-water reservoirs, pump station, and Yellowstone River intake) adding 18 MGD of redundant treatment capacity.
+  - Funding: Billings municipal water revenue bonds & Montana DNRC/DEQ SRF loans. [source](https://www.billingsmtpublicworks.gov/)
+
+**Bozeman — Sourdough Canyon Membrane-Filtration Water Treatment Plant** (`bozeman_sourdough_membrane_wtp`)
+  - Operating $40.7M membrane-filtration drinking water treatment facility meeting strict turbidity and pathogen barriers for fast-growing Gallatin Valley demand.
+  - Funding: Bozeman municipal water bonds & Montana SRF financing. [source](https://www.bozeman.net/)

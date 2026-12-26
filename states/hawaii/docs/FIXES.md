@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Hawaii capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Hawaii projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 1 real Hawaii projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,6 +21,14 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use protection for rural rainwater catchment and private-well households, but leaves maintenance to homeowners. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap polishing for trace PFHxS and disinfection byproducts when cartridges are replaced on schedule. |
 
+## Real Hawaii project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Honolulu's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Honolulu–Windward–Pearl Harbor (BWS) | Honolulu BWS / NAVFAC — Red Hill Aquifer Mitigation & P-716 Drinking Water Treatment Plant | $309.7M–$1,200M | $491–1,901/person | 2029 | under_construction | Federal NAVFAC contract ($309.65M Project P-716 10-MGD WTP) & Honolulu BWS $1.2B federal cost-recovery claim |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
@@ -33,7 +41,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Honolulu–Windward–Pearl Harbor (BWS) (631,389 people)
 
 - **Open health/legal gaps (0):** none
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Honolulu BWS / NAVFAC — Red Hill Aquifer Mitigation & P-716 Drinking Water Treatment Plant ($309.7M–$1,200M, 2029)
+- **Closed by those projects:** none
+- **Still open after those projects:** none
 
 ### Lihue–Kapaa (Kauaʻi) (34,854 people)
 
@@ -91,3 +101,7 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap polishing for trace PFHxS and disinfection byproducts when cartridges are replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Honolulu BWS / NAVFAC — Red Hill Aquifer Mitigation & P-716 Drinking Water Treatment Plant** (`honolulu_red_hill_remediation`)
+  - NAVFAC's $309.65M Red Hill 10-MGD drinking water treatment plant contract (completion 2029) within Honolulu BWS's $1.2B aquifer protection, replacement-well, and remediation claim after the 2021 Navy fuel/AFFF spills.
+  - Funding: Federal NAVFAC contract ($309.65M Project P-716 10-MGD WTP) & Honolulu BWS $1.2B federal cost-recovery claim. [source](https://www.boardofwatersupply.com/redhill)

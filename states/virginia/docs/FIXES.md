@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Virginia capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Virginia projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Virginia projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,6 +21,15 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
 
+## Real Virginia project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Richmond's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Richmond | City of Richmond — Water Treatment Plant Filter & Electrical Modernization | $32.8M | $140/person | 2028 | under_construction | Virginia Dept of Health (VDH) state/federal grant ($32.8M) + City of Richmond DPU local match & LSLR grants |
+| Fairfax County / Northern VA (Fairfax Water) | Fairfax Water — 10-Year Capital Improvement Program (Corbalis & Griffith Systems) | $1,700M | $1,516/person | 2035 | under_construction | Fairfax Water municipal revenue bonds & wholesale/retail water rates |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
@@ -28,8 +37,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Fairfax County / Northern VA (Fairfax Water) (1,121,613 people)
 
 - **Open health/legal gaps (3):** Lead, PFOA (PFAS), PFOS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** Fairfax Water — 10-Year Capital Improvement Program (Corbalis & Griffith Systems) ($1,700M, 2035)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** PFOA (PFAS), PFOS (PFAS)
+- **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Newport News (Peninsula) (407,300 people)
@@ -49,13 +60,15 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Richmond (233,655 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** City of Richmond — Water Treatment Plant Filter & Electrical Modernization ($32.8M, 2028)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Roanoke (Western VA Water Authority) (182,700 people)
 
-- **Open health/legal gaps (2):** PFOA (PFAS), PFOS (PFAS)
+- **Open health/legal gaps (3):** PFOA (PFAS), PFOS (PFAS), Total Trihalomethanes (TTHM)
 - **Anchored capital projects in this dataset:** none yet.
 - **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
@@ -101,3 +114,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**City of Richmond — Water Treatment Plant Filter & Electrical Modernization** (`richmond_wtp_modernization_lslr`)
+  - Replaces filter media across >20 filters plus electrical and valve-actuator resilience upgrades at the Richmond WTP alongside DPU's residential lead service line replacement grant program.
+  - Funding: Virginia Dept of Health (VDH) state/federal grant ($32.8M) + City of Richmond DPU local match & LSLR grants. [source](https://www.rva.gov/public-utilities)
+
+**Fairfax Water — 10-Year Capital Improvement Program (Corbalis & Griffith Systems)** (`fairfax_water_10yr_cip`)
+  - $1.7B 10-year capital plan maintaining and upgrading Northern Virginia's Corbalis (Potomac) and Griffith (Occoquan) treatment plants and regional distribution network.
+  - Funding: Fairfax Water municipal revenue bonds & wholesale/retail water rates. [source](https://www.fairfaxwater.org/)

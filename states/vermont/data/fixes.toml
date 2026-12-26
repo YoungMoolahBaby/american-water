@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "bennington_saint_gobain_pfoa_lines"
+city = "bennington"
+name = "Bennington — Saint-Gobain PFOA Municipal Water Main Extensions (West & East)"
+fixes = ["source_protection", "gac_filtration"]
+cost_million_low = 40.0
+cost_million_high = 45.0
+target_year = 2022
+status = "operating"
+funding = "Polluter-pays consent orders with Saint-Gobain Performance Plastics + $4.7M State of Vermont contribution"
+source = "https://dec.vermont.gov/"
+note = "Two-phase municipal water main expansion ($20M 2017 west-side + $20M–$25M 2019 east-side) connecting ~470 homes and businesses with PFOA-contaminated private wells to municipal water."

@@ -129,3 +129,17 @@ years_low = 0.0
 years_high = 0.1
 tradeoffs = "Affordable interim tap polishing for trace PFHxS and disinfection byproducts when cartridges are replaced on schedule."
 source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+
+
+[[project]]
+id = "honolulu_red_hill_remediation"
+city = "honolulu"
+name = "Honolulu BWS / NAVFAC — Red Hill Aquifer Mitigation & P-716 Drinking Water Treatment Plant"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 309.7
+cost_million_high = 1200.0
+target_year = 2029
+status = "under_construction"
+funding = "Federal NAVFAC contract ($309.65M Project P-716 10-MGD WTP) & Honolulu BWS $1.2B federal cost-recovery claim"
+source = "https://www.boardofwatersupply.com/redhill"
+note = "NAVFAC's $309.65M Red Hill 10-MGD drinking water treatment plant contract (completion 2029) within Honolulu BWS's $1.2B aquifer protection, replacement-well, and remediation claim after the 2021 Navy fuel/AFFF spills."

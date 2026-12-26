@@ -1784,8 +1784,9 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     assert_eq!(ws.validate(), Vec::<String>::new());
 
     // Foundation degassing guarantees: all 52 core jurisdictions measure impaired_waters,
-    // zero jurisdictions retain "Not Yet Cataloged" funding placeholders, and >=22
-    // jurisdictions carry verified real-world [[project]] capital cost anchors.
+    // zero jurisdictions retain "Not Yet Cataloged" funding placeholders, and ALL 53
+    // jurisdictions (50 states + D.C., Puerto Rico & Tribal Nations) carry verified
+    // real-world [[project]] capital cost anchors.
     let mut jurisdictions_with_projects = 0usize;
     for pack in std::iter::once(&ws.primary).chain(ws.children.iter()) {
         if !pack.profile.kind.is_overlay() {
@@ -1805,15 +1806,18 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
                 );
             }
             if let Some(fixes) = &ex.fixes {
-                if !fixes.project.is_empty() {
-                    jurisdictions_with_projects += 1;
-                }
+                assert!(
+                    !fixes.project.is_empty(),
+                    "{}: expected at least one verified [[project]] capital cost anchor",
+                    pack.profile.id
+                );
+                jurisdictions_with_projects += 1;
             }
         }
     }
-    assert!(
-        jurisdictions_with_projects >= 22,
-        "expected >= 22 jurisdictions with verified [[project]] anchors, got {jurisdictions_with_projects}"
+    assert_eq!(
+        jurisdictions_with_projects, 53,
+        "expected all 53 jurisdictions to have verified [[project]] anchors"
     );
 
     // Spot-check newly enriched EPA SDWIS non-lead/PFAS measured exceedances & violations
@@ -1831,6 +1835,19 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     let veolia = ny.extra.as_ref().unwrap().cities.iter().find(|c| c.id == "veolia_ny").unwrap();
     assert_eq!(veolia.reading.iter().find(|r| r.standard == "pfos").unwrap().value, Some(15.5));
     assert!(!veolia.violation.is_empty());
+
+    let md = ws.children.iter().find(|c| c.profile.id == "maryland").unwrap();
+    let baltimore = md.extra.as_ref().unwrap().cities.iter().find(|c| c.id == "baltimore").unwrap();
+    assert_eq!(baltimore.reading.iter().find(|r| r.standard == "tthm").unwrap().value, Some(83.0));
+
+    let ms = ws.children.iter().find(|c| c.profile.id == "mississippi").unwrap();
+    let jackson = ms.extra.as_ref().unwrap().cities.iter().find(|c| c.id == "jackson").unwrap();
+    assert_eq!(jackson.reading.iter().find(|r| r.standard == "tthm").unwrap().value, Some(92.0));
+    assert_eq!(jackson.reading.iter().find(|r| r.standard == "haa5").unwrap().value, Some(69.0));
+
+    let ne = ws.children.iter().find(|c| c.profile.id == "nebraska").unwrap();
+    let hastings = ne.extra.as_ref().unwrap().cities.iter().find(|c| c.id == "hastings_ne").unwrap();
+    assert_eq!(hastings.reading.iter().find(|r| r.standard == "nitrate").unwrap().value, Some(11.0));
 
     // Introduce intentional drift between federal_triage and a federal-sourced scorecard metric
     let child = ws.children.iter_mut().find(|c| c.profile.id == "nebraska").unwrap();

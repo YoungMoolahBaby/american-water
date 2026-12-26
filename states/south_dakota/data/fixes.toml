@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "lewis_clark_regional_wtp_phases"
+city = "sioux_falls"
+name = "Lewis & Clark Regional Water System — Missouri River WTP Expansion (Phases 2 & 3)"
+fixes = ["source_protection", "iron_manganese_biofiltration"]
+cost_million_low = 152.0
+cost_million_high = 152.0
+target_year = 2030
+status = "under_construction"
+funding = "U.S. Bureau of Reclamation IIJA appropriations, South Dakota DANR grants & member-city cost shares (incl. Sioux Falls)"
+source = "https://www.lcrws.org/"
+note = "Tri-state regional pipeline and Missouri River alluvial WTP expansion ($66.6M Phase 2 + $85.4M Phase 3 base bid) delivering drought-proof wholesale water to Sioux Falls and 19 member utilities."

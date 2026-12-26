@@ -46,7 +46,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Manganese | — | — | — | — | — |
 | Combined Radium (226 + 228) | — | — | — | — | — |
 | Gross Alpha Particle Activity | — | — | — | — | — |
-| Total Trihalomethanes (TTHM) | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | **FAILS LEGAL** | — | — | — |
 | Haloacetic Acids (HAA5) | — | — | — | — | — |
 
 ## Aberdeen, SD (City of Aberdeen Water Treatment Plant, 2026)
@@ -79,17 +79,19 @@ PWSID `SD4600071` · ~23,377 people · Groundwater (Big Sioux Aquifer wellfields
 
 Eastern South Dakota university city (23k residents). EPA SDWIS records a July 2020 Stage 2 TTHM MCL violation (code 02/2950/220) and elevated tap lead that improved from 14.0 ppb (June 2021) and 11.0 ppb (2022) down to 8.0 ppb (2023) — still failing Netherlands' 5 ppb lead cap. No regulated PFAS exceedance was recorded in EPA UCMR 5.
 
-**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
 | Lead | 8 ppb, 90th percentile (EPA SDWIS LCR, period ending 2023-12-31) | 15 ppb | 0 ppb | **passes legal, fails health** |
+| Total Trihalomethanes (TTHM) | 81 ppb, EPA SDWIS Stage 2 DBPR MCL violation (Jul 2020 LRAA = 81.0 ppb vs. 80 ppb federal MCL) | 80 ppb | group (down to 0) | **fails legal limit** |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
-- **2020-07-01** (Stage 2 DBP Rule (Rule 220) · Total Trihalomethanes (TTHM)): EPA SDWIS Stage 2 TTHM MCL violation (code 02/2950) recorded in July 2020. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/SD4600071/IS_HEALTH_BASED_IND/Y/JSON)
+- **2020-07-01** (Stage 2 DBP Rule (Rule 220) · Total Trihalomethanes (TTHM)): EPA SDWIS Stage 2 TTHM MCL violation at 81.0 ppb LRAA (code 02/2950 vs. 80 ppb federal MCL) recorded in July 2020. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/SD4600071/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 0.008 mg/L (8.0 ppb) 90th-percentile tap lead in EPA SDWIS (improved from 14.0 ppb in 2021 and 11.0 ppb in 2022); meets EPA's 15 ppb Action Level but still fails Netherlands' 5 ppb cap.
+- **Total Trihalomethanes (TTHM)**: Exceeded EPA's 80 ppb federal TTHM legal limit in Q3 2020.
 
 ## Rapid City (City of Rapid City Water Division, 2025)
 

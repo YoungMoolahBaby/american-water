@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "baltimore_fullerton_wtp_lslr"
+city = "baltimore"
+name = "Baltimore DPW — Fullerton Regional WTP & Lead Service Line Replacement"
+fixes = ["gac_filtration", "lead_line_replacement"]
+cost_million_low = 500.0
+cost_million_high = 543.6
+target_year = 2032
+status = "design"
+funding = "Regional municipal water bonds (Baltimore City / County / Anne Arundel) + $43.6M MDE/EPA lead grants"
+source = "https://mde.maryland.gov/"
+note = "~$500M regional Fullerton Water Treatment Plant paired with $43.6M in MDE/EPA awards ($21.3M inventory + $22.3M replacements) for Baltimore lead pipe removal."
+
+[[project]]
+id = "wssc_lead_replacement_program"
+city = "wssc_water"
+name = "WSSC Water — Customer Lead Service Line Inventory & Replacement"
+fixes = ["lead_line_replacement"]
+cost_million_low = 22.1
+cost_million_high = 22.1
+target_year = 2028
+status = "under_construction"
+funding = "Maryland MDE / EPA BIL awards ($21.1M replacement + $1.0M inventory) & WSSC capital budget"
+source = "https://www.wsscwater.com/"
+note = "Active MDE/EPA-backed lead service line replacement phase serving Montgomery and Prince George's counties in suburban Maryland."

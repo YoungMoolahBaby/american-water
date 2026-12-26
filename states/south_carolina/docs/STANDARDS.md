@@ -47,7 +47,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Combined Radium (226 + 228) | — | — | — | — | — |
 | Gross Alpha Particle Activity | — | — | — | — | — |
 | Total Trihalomethanes (TTHM) | — | — | — | — | — |
-| Haloacetic Acids (HAA5) | — | — | — | — | — |
+| Haloacetic Acids (HAA5) | **FAILS LEGAL** | — | — | — | — |
 
 ## Beaufort / Hilton Head (BJWSA) (Beaufort-Jasper Water & Sewer Authority (BJWSA), 2024)
 
@@ -55,7 +55,7 @@ PWSID `SC0720003` · ~164,829 people · Surface water (Savannah River canal — 
 
 Serving 165k Lowcountry residents from the Savannah River, BJWSA keeps tap lead very low (0.62 ppb, 2024), but EPA UCMR 5 detected 5.6 ppt PFOA and 5.3 ppt PFOS (both above EPA's 4 ppt MCLs) alongside an Oct 2023 HAA5 MCL violation (69 ppb).
 
-**Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 3 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
@@ -63,12 +63,17 @@ Serving 165k Lowcountry residents from the Savannah River, BJWSA keeps tap lead 
 | PFOA (PFAS) | 5.6 ppt (range 0–5.6), EPA UCMR 5 July 2026 archive entry-point peak (Nov 2023; 660 records through May 2024) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFOS (PFAS) | 5.3 ppt (range 0–5.3), EPA UCMR 5 July 2026 archive entry-point peak (Nov 2024; alongside 5.7 ppt PFBS, 3.6 ppt PFPeA, 3.2 ppt PFHxA) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Haloacetic Acids (HAA5) | 69 ppb, EPA SDWIS Stage 2 DBPR MCL violation (Oct 2023 LRAA = 69.0 ppb vs. 60 ppb federal MCL) | 60 ppb | group (down to 0) | **fails legal limit** |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2023-10-01** (Stage 2 DBPR (Rule 220) · Haloacetic Acids (HAA5)): EPA SDWIS health-based Stage 2 DBPR HAA5 MCL violation at 69.0 ppb LRAA (code 02/2456 vs. 60 ppb federal MCL) recorded in Oct 2023. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/SC0720003/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: Well below EPA and Dutch tap-lead limits; note EPA SDWIS logged an Oct 2023 Haloacetic Acids (HAA5) MCL violation (69 ppb, code 2456).
 - **PFOA (PFAS)**: Exceeds EPA's 4.0 ppt federal PFOA MCL (effective 2029).
 - **PFOS (PFAS)**: Exceeds EPA's 4.0 ppt federal PFOS MCL (effective 2029) and puts combined PFOA+PFOS at 10.9 ppt (5.4x Denmark's 2 ppt cap).
 - **PFHxS (PFAS)**: Not detected in EPA UCMR 5 sampling (660 records through May 2024; all below 3.0 ppt MRL).
+- **Haloacetic Acids (HAA5)**: Failed EPA's 60 ppb federal Haloacetic Acids (HAA5) legal limit in Q4 2023.
 
 ## Charleston (Charleston Water System, 2025)
 
@@ -105,6 +110,9 @@ South Carolina's capital sits right at the Dutch 5.0 ppb lead cap (down from 7.0
 | PFOA (PFAS) | 6.9 ppt (range 0–6.9), EPA UCMR 5 July 2026 archive entry-point peak (Sep 2025; 240 records, alongside 9.2 ppt HFPO-DA/GenX in Dec 2024) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFOS (PFAS) | 8.6 ppt (range 0–8.6), EPA UCMR 5 July 2026 archive entry-point peak (Sep 2025; alongside 6.8 ppt PFPeA, 5.7 ppt PFHxA, 5.2 ppt PFBS) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2024-12-01** (Stage 1 DBPR (Rule 210) · Chlorite): EPA SDWIS health-based Stage 1 DBPR Chlorite MCL violation at 1.33 mg/L (code 02/1009 vs. 1.0 mg/L federal MCL) recorded in Dec 2024, alongside a prior RTCR E. coli health violation. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/SC4010001/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: Sits right at the Netherlands' 5.0 ppb legal cap; note EPA SDWIS also logged a Dec 2024 chlorite MCL violation (1.33 mg/L, code 1009).

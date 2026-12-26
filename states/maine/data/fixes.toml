@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "pwd_sebago_ozone_uv"
+city = "portland"
+name = "Portland Water District — Sebago Lake Ozone & UV Disinfection Facility (Standish)"
+fixes = ["source_protection"]
+cost_million_low = 12.0
+cost_million_high = 12.0
+target_year = 2014
+status = "operating"
+funding = "Portland Water District capital bonds & Efficiency Maine energy grant"
+source = "https://www.pwd.org/"
+note = "$12M ozone modernization and UV pathogen barrier at Standish WTP; rigorous Sebago Lake watershed protection maintains an EPA filtration waiver that avoided $20M–$50M in conventional filtration capex."

@@ -46,7 +46,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Manganese | — | — | — | — | — |
 | Combined Radium (226 + 228) | — | — | — | — | — |
 | Gross Alpha Particle Activity | — | — | — | — | — |
-| Total Trihalomethanes (TTHM) | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | — | **FAILS LEGAL** | — |
 | Haloacetic Acids (HAA5) | — | — | — | — | — |
 
 ## Birmingham (Central Alabama Water) (Central Alabama Water (formerly Birmingham Water Works Board), 2026)
@@ -118,7 +118,7 @@ PWSID `AL0001005` · ~279,000 people · Surface water (Big Creek Lake / J.B. Con
 
 Gulf Coast municipal system serving 279k residents from Big Creek Lake. EPA UCMR 5 through Aug 2025 recorded non-detect regulated PFAS; EPA SDWIS shows 1.5 ppb lead in 2025 (down from a 6.5 ppb spike in 2024 that exceeded the Dutch 5 ppb cap) and one July 2023 Stage 2 TTHM MCL violation.
 
-**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
@@ -126,12 +126,17 @@ Gulf Coast municipal system serving 279k residents from Big Creek Lake. EPA UCMR
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Total Trihalomethanes (TTHM) | 81 ppb, EPA SDWIS Stage 2 DBPR MCL violation (Jul 2023 LRAA = 81.0 ppb vs. 80 ppb federal MCL) | 80 ppb | group (down to 0) | **fails legal limit** |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2023-07-01** (Stage 2 DBPR (Rule 220) · Total Trihalomethanes (TTHM)): EPA SDWIS health-based Stage 2 DBPR TTHM MCL violation at 81.0 ppb LRAA (code 02/2950 vs. 80 ppb federal MCL) recorded in Jul 2023. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/AL0001005/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 0.0015 mg/L (1.5 ppb) 90th-percentile tap lead in 2025 after spiking to 6.5 ppb in 2024 (above the Netherlands' 5 ppb cap) and 3.8 ppb in 2023.
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025.
 - **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025.
 - **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025.
+- **Total Trihalomethanes (TTHM)**: Exceeded EPA's 80 ppb federal TTHM legal limit in Q3 2023.
 
 ## Montgomery (Montgomery Water Works & Sanitary Sewer Board, 2026)
 

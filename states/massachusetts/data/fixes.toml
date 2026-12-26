@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "mwra_metro_water_tunnel"
+city = "boston"
+name = "MWRA — Metropolitan Water Tunnel Program (Northern & Southern Redundancy Tunnels)"
+fixes = ["source_protection"]
+cost_million_low = 2100.0
+cost_million_high = 2100.0
+target_year = 2040
+status = "design"
+funding = "MWRA revenue bonds, Massachusetts Clean Water Trust SRF & municipal assessments"
+source = "https://www.mwra.com/"
+note = "$2.1B deep-rock backup tunnel program providing full transmission redundancy for Greater Boston's Quabbin/Wachusett supply so aging legacy tunnels can be rehabilitated without service interruptions."
+
+[[project]]
+id = "cambridge_sullivan_pfas_gac"
+city = "cambridge"
+name = "Cambridge Water Dept — Walter J. Sullivan WTP PFAS GAC Media & MWRA Switch"
+fixes = ["gac_filtration"]
+cost_million_low = 1.5
+cost_million_high = 8.5
+target_year = 2023
+status = "operating"
+funding = "City of Cambridge Water Enterprise capital funds"
+source = "https://www.cambridgema.gov/water"
+note = "$1.5M rapid GAC filter media replacement at the Sullivan WTP plus ~$7M temporary MWRA wholesale switch that cut Cambridge's PFAS6 below Massachusetts's strict 20 ppt rule and EPA's 4 ppt limits."

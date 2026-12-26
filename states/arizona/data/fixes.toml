@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "phoenix_north_gateway_awp"
+city = "phoenix"
+name = "Phoenix — North Gateway Advanced Water Purification Facility"
+fixes = ["centralized_ro", "gac_filtration"]
+cost_million_low = 300.0
+cost_million_high = 350.0
+target_year = 2030
+status = "design"
+funding = "U.S. Bureau of Reclamation IRA conservation grant ($179M) + Phoenix water revenue bonds"
+source = "https://www.phoenix.gov/waterservices"
+note = "Advanced direct potable reuse facility (8 MGD) backed by $179M federal Bureau of Reclamation funding to harden Phoenix's Colorado River supply."
+
+[[project]]
+id = "tucson_tarp_northwest_pfas"
+city = "tucson"
+name = "Tucson Water — TARP Ion-Exchange & Northwest Wellhead PFAS Treatment"
+fixes = ["anion_ion_exchange", "gac_filtration"]
+cost_million_low = 57.0
+cost_million_high = 110.0
+target_year = 2028
+status = "under_construction"
+funding = "ADEQ/federal TARP grant ($25M + $2M city), EPA BIL loan ($30M incl. $10M forgivable) & AFFF PFAS settlements"
+source = "https://www.tucsonaz.gov/Departments/Water"
+note = "$27M TARP ion-exchange PFAS retrofit plus $30M Northwest Wellhead AOP/GAC facility within Tucson Water's $110M+ cumulative PFAS groundwater response."

@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "nashville_omohundro_resilience"
+city = "nashville"
+name = "Nashville Metro Water Services — Omohundro WTP Power Resilience & Cumberland Mains"
+fixes = ["source_protection", "gac_filtration"]
+cost_million_low = 39.5
+cost_million_high = 77.9
+target_year = 2027
+status = "under_construction"
+funding = "Nashville Metro Water Services revenue bonds & Tennessee DWSRF"
+source = "https://www.nashville.gov/departments/water"
+note = "$39.5M–$45.0M substation and backup power campus at the historic Omohundro WTP plus $32.9M Cumberland transmission redundancy protecting Metro Nashville's Cumberland River supply."

@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "veolia_stanton_pfas_gac"
+city = "veolia_delaware"
+name = "Veolia Water Delaware — Stanton WTP Granular Activated Carbon PFAS Plant"
+fixes = ["gac_filtration"]
+cost_million_low = 35.0
+cost_million_high = 35.0
+target_year = 2024
+status = "operating"
+funding = "Utility capital investment with $34.6M Superior Court cost-recovery litigation against industrial PFAS polluters"
+source = "https://www.mywater.veolia.us/delaware"
+note = "Operating $35M GAC PFAS removal facility at the Stanton WTP filtering Red Clay and White Clay Creek surface water for >100,000 New Castle County residents."
+
+[[project]]
+id = "wilmington_lslr_pfas"
+city = "wilmington"
+name = "City of Wilmington — Lead Pipe Replacement & Emerging Contaminant Upgrades"
+fixes = ["lead_line_replacement", "gac_filtration"]
+cost_million_low = 10.0
+cost_million_high = 19.0
+target_year = 2028
+status = "under_construction"
+funding = "Delaware DWSRF IIJA grants ($9M+ PFAS/EC awards) & $10M distribution lead-removal project"
+source = "https://www.wilmingtonde.gov/residents/water-sewer-stormwater"
+note = "Distribution and service-line replacement replacing legacy lead mains/lines alongside EPA-funded emerging contaminant treatment improvements."

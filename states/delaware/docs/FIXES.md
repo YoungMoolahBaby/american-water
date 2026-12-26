@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Delaware capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Delaware projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Delaware projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -20,6 +20,15 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Watershed, recharge & source protection | source | Nitrate (as N) | $50–$300 per person over 10 yrs (est.) | 5–15 yrs | Cuts upstream pollution before treatment is needed, but takes years to decades to improve deep aquifers and requires multi-agency coordination. |
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), PFNA (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), PFNA (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
+
+## Real Delaware project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Wilmington's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Veolia Water Delaware (New Castle County) | Veolia Water Delaware — Stanton WTP Granular Activated Carbon PFAS Plant | $35M | $348/person | 2024 | operating | Utility capital investment with $34.6M Superior Court cost-recovery litigation against industrial PFAS polluters |
+| Wilmington | City of Wilmington — Lead Pipe Replacement & Emerging Contaminant Upgrades | $10M–$19M | $93–176/person | 2028 | under_construction | Delaware DWSRF IIJA grants ($9M+ PFAS/EC awards) & $10M distribution lead-removal project |
 
 ## City gap-to-fix plans
 
@@ -49,14 +58,18 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Veolia Water Delaware (New Castle County) (100,495 people)
 
 - **Open health/legal gaps (3):** Lead, PFOA (PFAS), PFNA (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** Veolia Water Delaware — Stanton WTP Granular Activated Carbon PFAS Plant ($35M, 2024)
+- **Closed by those projects:** PFOA (PFAS), PFNA (PFAS)
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Wilmington (107,976 people)
 
 - **Open health/legal gaps (1):** PFOA (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** City of Wilmington — Lead Pipe Replacement & Emerging Contaminant Upgrades ($10M–$19M, 2028)
+- **Closed by those projects:** PFOA (PFAS)
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -101,3 +114,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Veolia Water Delaware — Stanton WTP Granular Activated Carbon PFAS Plant** (`veolia_stanton_pfas_gac`)
+  - Operating $35M GAC PFAS removal facility at the Stanton WTP filtering Red Clay and White Clay Creek surface water for >100,000 New Castle County residents.
+  - Funding: Utility capital investment with $34.6M Superior Court cost-recovery litigation against industrial PFAS polluters. [source](https://www.mywater.veolia.us/delaware)
+
+**City of Wilmington — Lead Pipe Replacement & Emerging Contaminant Upgrades** (`wilmington_lslr_pfas`)
+  - Distribution and service-line replacement replacing legacy lead mains/lines alongside EPA-funded emerging contaminant treatment improvements.
+  - Funding: Delaware DWSRF IIJA grants ($9M+ PFAS/EC awards) & $10M distribution lead-removal project. [source](https://www.wilmingtonde.gov/residents/water-sewer-stormwater)

@@ -46,8 +46,8 @@ Passing every federal drinking water test does not mean water meets health-based
 | Manganese | — | — | — | — | — |
 | Combined Radium (226 + 228) | — | — | — | — | — |
 | Gross Alpha Particle Activity | — | — | — | — | — |
-| Total Trihalomethanes (TTHM) | — | — | — | — | — |
-| Haloacetic Acids (HAA5) | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | — | **FAILS LEGAL** | — | — |
+| Haloacetic Acids (HAA5) | — | — | **FAILS LEGAL** | — | — |
 
 ## Gulfport (City of Gulfport Public Works — Water Division, 2025)
 
@@ -97,7 +97,7 @@ PWSID `MS0250008` · ~189,673 people · Surface water (Ross Barnett Reservoir / 
 
 Mississippi's capital city (190k residents) — an EPA Serious Violator placed under federal court receivership (JXN Water) after its 2022 system collapse and repeated 2020-2023 LCR corrosion-control and surface-water turbidity violations. Under federal management, 90th-percentile tap lead declined from 4.5 ppb (Jun 2025) to 3.2 ppb (Jun 2026), and EPA UCMR 5 through Aug 2025 recorded non-detect regulated PFAS.
 
-**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 2 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
@@ -105,12 +105,19 @@ Mississippi's capital city (190k residents) — an EPA Serious Violator placed u
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Total Trihalomethanes (TTHM) | 92 ppb (range 88–92), EPA SDWIS Stage 2 DBPR MCL violations (88 ppb Oct 2024, 92 ppb Jan 2025, 90 ppb Apr 2025 vs. 80 ppb federal MCL) | 80 ppb | group (down to 0) | **fails legal limit** |
+| Haloacetic Acids (HAA5) | 69 ppb (range 61–69), EPA SDWIS Stage 2 DBPR MCL violations (62 ppb Oct 2024, 61 ppb Jan 2025, 69 ppb Apr 2025 vs. 60 ppb federal MCL) | 60 ppb | group (down to 0) | **fails legal limit** |
+
+### Documented EPA SDWIS health-based violations (2020–2026)
+- **2025-04-01** (Stage 2 DBPR (Rule 220) · TTHM & HAA5 Disinfection Byproducts): EPA SDWIS health-based Stage 2 DBPR MCL violations at 90 ppb TTHM and 69 ppb HAA5 (following 92/61 ppb in Jan 2025 and 88/62 ppb in Oct 2024) — part of 32 health violations since 2020 (EPA Serious Violator). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MS0250008/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
 - **Lead**: 0.0032 mg/L (3.2 ppb) 90th-percentile tap lead in Jun 2026 (steadily declining from 4.5 ppb Jun 2025 and 4.1 ppb Dec 2025 under JXN Water corrosion-control stabilization), though system remains an EPA Serious Violator under federal court oversight.
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025.
 - **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025.
 - **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2025.
+- **Total Trihalomethanes (TTHM)**: Failed EPA's 80 ppb federal TTHM legal limit across multiple compliance quarters into Q2 2025.
+- **Haloacetic Acids (HAA5)**: Failed EPA's 60 ppb federal Haloacetic Acids (HAA5) legal limit across three consecutive quarters into Q2 2025.
 
 ## Oxford (City of Oxford Utilities, 2025)
 

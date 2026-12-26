@@ -46,7 +46,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | Manganese | — | — | — | — | — |
 | Combined Radium (226 + 228) | — | — | — | — | — |
 | Gross Alpha Particle Activity | — | — | — | — | — |
-| Total Trihalomethanes (TTHM) | — | — | — | — | — |
+| Total Trihalomethanes (TTHM) | — | **FAILS LEGAL** | — | — | — |
 | Haloacetic Acids (HAA5) | — | — | — | — | — |
 
 ## Anne Arundel County (Glen Burnie / Broadneck) (Anne Arundel County Department of Public Works, 2025)
@@ -76,7 +76,7 @@ PWSID `MD0300002` · ~1,600,000 people · Surface water (Loch Raven, Prettyboy &
 
 Serves ~1.6M residents across Baltimore City and surrounding counties (plus wholesale deliveries to Howard County). Tap lead dropped to 2.74 ppb (2024, down from 3.53 ppb in 2021) and UCMR 5 PFAS was non-detect, but EPA SDWIS records three major health-based violations since 2020: a Sept 2022 RTCR E. coli MCL violation (West Baltimore boil-water advisory) and two consecutive Stage 2 TTHM MCL violations in Q1 and Q2 2026.
 
-**Summary:** 0 legal failures, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
+**Summary:** 1 legal failure, 1 passes legal but fails the health bar, 0 unregulated or peak spikes above health guidance.
 
 | Contaminant | City tap result | Legal bar | Health bar | Verdict |
 |---|---|---|---|---|
@@ -84,9 +84,10 @@ Serves ~1.6M residents across Baltimore City and surrounding counties (plus whol
 | PFOA (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Total Trihalomethanes (TTHM) | 83 ppb (range 81–83), EPA SDWIS Stage 2 DBPR MCL violations (81 ppb Jan 2026; 83 ppb Apr 2026 vs. 80 ppb federal MCL) | 80 ppb | group (down to 0) | **fails legal limit** |
 
 ### Documented EPA SDWIS health-based violations (2020–2026)
-- **2026-04-01** (Stage 2 DBP Rule (Rule 220) · Total Trihalomethanes (TTHM)): Two consecutive EPA SDWIS Stage 2 TTHM MCL violations (code 02/2950) recorded in Q1 and Q2 2026. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON)
+- **2026-04-01** (Stage 2 DBP Rule (Rule 220) · Total Trihalomethanes (TTHM)): Two consecutive EPA SDWIS Stage 2 TTHM MCL violations (code 02/2950): 81 ppb in Jan 2026 and 83 ppb in Apr 2026 (vs. 80 ppb federal MCL). [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON)
 - **2022-09-01** (Revised Total Coliform Rule (Rule 111) · E. coli): EPA SDWIS RTCR E. coli MCL violation (code 1A/8000) associated with the Sept 2022 West Baltimore boil-water advisory. [EPA SDWIS](https://data.epa.gov/efservice/VIOLATION/PWSID/MD0300002/IS_HEALTH_BASED_IND/Y/JSON)
 
 ### City notes
@@ -94,6 +95,7 @@ Serves ~1.6M residents across Baltimore City and surrounding counties (plus whol
 - **PFOA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
 - **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
 - **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+- **Total Trihalomethanes (TTHM)**: Failed EPA's 80 ppb federal TTHM legal limit across two consecutive quarters in Q1–Q2 2026.
 
 ## Harford County (Bel Air / Abingdon) (Harford County Department of Public Works, 2023)
 

@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "rrvwsp_fargo_drought_supply"
+city = "fargo"
+name = "Red River Valley Water Supply Project (RRVWSP) — Missouri River Drought Pipeline"
+fixes = ["source_protection", "centralized_ro"]
+cost_million_low = 1160.0
+cost_million_high = 1240.0
+target_year = 2033
+status = "under_construction"
+funding = "North Dakota State Water Commission cost-share grants (75% state / 25% local municipal partners incl. Fargo)"
+source = "https://www.garrisondiversion.org/"
+note = "167-mile Missouri River emergency/drought supply pipeline protecting Fargo and eastern North Dakota from severe Red River basin drought (paired with Fargo's 45-MGD membrane WTP expansion)."

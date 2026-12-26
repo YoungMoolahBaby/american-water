@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Arizona capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Arizona projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Arizona projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -20,6 +20,15 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Watershed, recharge & source protection | source | Nitrate (as N) | $50–$300 per person over 10 yrs (est.) | 5–15 yrs | Cuts upstream pollution before treatment is needed, but takes years to decades to improve deep aquifers and requires multi-agency coordination. |
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
+
+## Real Arizona project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Phoenix's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Phoenix | Phoenix — North Gateway Advanced Water Purification Facility | $300M–$350M | $176–206/person | 2030 | design | U.S. Bureau of Reclamation IRA conservation grant ($179M) + Phoenix water revenue bonds |
+| Tucson | Tucson Water — TARP Ion-Exchange & Northwest Wellhead PFAS Treatment | $57M–$110M | $76–147/person | 2028 | under_construction | ADEQ/federal TARP grant ($25M + $2M city), EPA BIL loan ($30M incl. $10M forgivable) & AFFF PFAS settlements |
 
 ## City gap-to-fix plans
 
@@ -42,8 +51,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Phoenix (1,700,000 people)
 
 - **Open health/legal gaps (2):** Arsenic, Lead
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Anion exchange treatment; Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** Phoenix — North Gateway Advanced Water Purification Facility ($300M–$350M, 2030)
+- **Closed by those projects:** Arsenic
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Tempe (165,000 people)
@@ -56,8 +67,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Tucson (750,000 people)
 
 - **Open health/legal gaps (2):** Arsenic, Lead
-- **Anchored capital projects in this dataset:** none yet.
-- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH); Anion exchange treatment; Oxidation and biological/gravity filtration; Centralized Reverse Osmosis (RO) plant
+- **Current/planned projects:** Tucson Water — TARP Ion-Exchange & Northwest Wellhead PFAS Treatment ($57M–$110M, 2028)
+- **Closed by those projects:** Arsenic
+- **Still open after those projects:** Lead
+- **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ## Notes and sources
@@ -101,3 +114,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Phoenix — North Gateway Advanced Water Purification Facility** (`phoenix_north_gateway_awp`)
+  - Advanced direct potable reuse facility (8 MGD) backed by $179M federal Bureau of Reclamation funding to harden Phoenix's Colorado River supply.
+  - Funding: U.S. Bureau of Reclamation IRA conservation grant ($179M) + Phoenix water revenue bonds. [source](https://www.phoenix.gov/waterservices)
+
+**Tucson Water — TARP Ion-Exchange & Northwest Wellhead PFAS Treatment** (`tucson_tarp_northwest_pfas`)
+  - $27M TARP ion-exchange PFAS retrofit plus $30M Northwest Wellhead AOP/GAC facility within Tucson Water's $110M+ cumulative PFAS groundwater response.
+  - Funding: ADEQ/federal TARP grant ($25M + $2M city), EPA BIL loan ($30M incl. $10M forgivable) & AFFF PFAS settlements. [source](https://www.tucsonaz.gov/Departments/Water)

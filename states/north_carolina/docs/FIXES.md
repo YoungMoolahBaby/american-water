@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real North Carolina capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real North Carolina projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real North Carolina projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -20,6 +20,15 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Watershed, recharge & source protection | source | Nitrate (as N) | $50–$300 per person over 10 yrs (est.) | 5–15 yrs | Cuts upstream pollution before treatment is needed, but takes years to decades to improve deep aquifers and requires multi-agency coordination. |
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
+
+## Real North Carolina project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Charlotte's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Greensboro | Greensboro — Mitchell & Townsend Water Treatment Plant PFAS GAC Upgrades | $338M | $1,058/person | 2029 | under_construction | Greensboro municipal water bonds, NC DEQ DWSRF Emerging Contaminants funding & PFAS settlements |
+| Fayetteville (PWC — Cape Fear River) | Fayetteville PWC — P.O. Hoffer & Glenville Lake GAC PFAS Facilities | $155.1M | $685/person | 2029 | under_construction | NC DEQ state/federal grants & low-interest DWSRF loans plus Fayetteville PWC revenue bonds |
 
 ## City gap-to-fix plans
 
@@ -40,14 +49,18 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Fayetteville (PWC — Cape Fear River) (226,441 people)
 
 - **Open health/legal gaps (3):** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Fayetteville PWC — P.O. Hoffer & Glenville Lake GAC PFAS Facilities ($155.1M, 2029)
+- **Closed by those projects:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
 ### Greensboro (319,588 people)
 
 - **Open health/legal gaps (3):** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Greensboro — Mitchell & Townsend Water Treatment Plant PFAS GAC Upgrades ($338M, 2029)
+- **Closed by those projects:** PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS)
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Granular Activated Carbon (GAC) plant; Anion exchange treatment; Centralized Reverse Osmosis (RO) plant
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -99,3 +112,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**Greensboro — Mitchell & Townsend Water Treatment Plant PFAS GAC Upgrades** (`greensboro_pfas_gac_plants`)
+  - $338M combined GAC contactor buildout across Greensboro's two surface-water plants (including a $260M Mitchell WTP contract) to meet EPA's 4 ppt federal PFOA/PFOS MCL.
+  - Funding: Greensboro municipal water bonds, NC DEQ DWSRF Emerging Contaminants funding & PFAS settlements. [source](https://www.greensboro-nc.gov/)
+
+**Fayetteville PWC — P.O. Hoffer & Glenville Lake GAC PFAS Facilities** (`fayetteville_pwc_pfas_gac`)
+  - $155.1M deep-bed GAC filtration buildout across Fayetteville's two Cape Fear basin plants removing upstream industrial PFAS and GenX ahead of 2029 federal deadlines.
+  - Funding: NC DEQ state/federal grants & low-interest DWSRF loans plus Fayetteville PWC revenue bonds. [source](https://www.faypwc.com/)

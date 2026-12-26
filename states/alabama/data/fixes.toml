@@ -147,3 +147,30 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "mobile_stickney_wtp_reservoir"
+city = "mobile"
+name = "MAWSS — E.M. Stickney Water Treatment Plant Reservoir & Filter Upgrades"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 13.9
+cost_million_high = 64.0
+target_year = 2025
+status = "under_construction"
+funding = "MAWSS capital revenue bonds & $64M federal/SRF infrastructure financing"
+source = "https://www.mawss.com/"
+note = "$13.9M rehabilitation of the 50-MG E.M. Stickney WTP storage reservoir plus electrical, filter, and SCADA modernizations across Mobile's primary water plant."
+
+[[project]]
+id = "birmingham_lake_purdy_modernization"
+city = "birmingham"
+name = "Birmingham Water Works — Lake Purdy Dam & System Modernization Program"
+fixes = ["source_protection", "lead_line_replacement"]
+cost_million_low = 85.0
+cost_million_high = 115.6
+target_year = 2028
+status = "planned"
+funding = "Central Alabama Water / BWWB capital program ($115.6M 2025 capital budget) & municipal bonds"
+source = "https://www.bwwb.org/"
+note = "$85M Lake Purdy Dam reinforcement alongside AMI metering, main replacements, and lead/copper compliance work across Birmingham's four treatment plants."

@@ -45,7 +45,7 @@ Passing every federal drinking water test does not mean water meets health-based
 | PFNA (PFAS) | — | — | — | **FAILS LEGAL** | — |
 | Arsenic | — | — | — | — | — |
 | Nitrate (as N) | — | — | — | — | — |
-| Manganese | — | — | — | — | — |
+| Manganese | ok | ok | — | — | — |
 | Combined Radium (226 + 228) | — | — | — | — | — |
 | Gross Alpha Particle Activity | — | — | — | — | — |
 | Total Trihalomethanes (TTHM) | — | — | — | — | — |
@@ -66,6 +66,7 @@ Delaware's largest water utility (231k residents — over 21% of the state). EPA
 | PFOS (PFAS) | 6 ppt (range 0–6), UCMR 5 max entry-point detection (EPA July 2026 archive) | 4 ppt | 0 ppt | **fails legal limit** |
 | PFHxS (PFAS) | 8.9 ppt (range 0–8.9), UCMR 5 max entry-point detection (EPA July 2026 archive) | 10 ppt | 10 ppt | passes both |
 | PFNA (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Manganese | 78 ppb, EPA SDWIS Delaware state manganese exceedance (May 2020 = 0.078 mg/L / 78 ppb vs. 50 ppb state SMCL) | unregulated | 300 ppb | passes both |
 
 ### City notes
 - **Lead**: 0.001 mg/L (1.0 ppb) 90th-percentile tap lead in EPA SDWIS (unchanged from 1.0 ppb in 2023); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
@@ -73,6 +74,7 @@ Delaware's largest water utility (231k residents — over 21% of the state). EPA
 - **PFOS (PFAS)**: Max entry-point PFOS of 6.0 ppt exceeds EPA's and Delaware SB 72's 4.0 ppt MCL (plus 8.7 ppt PFBS detected in UCMR 5).
 - **PFHxS (PFAS)**: Max entry-point PFHxS of 8.9 ppt sits just under EPA's 10.0 ppt individual MCL while contributing to EPA's PFAS Hazard Index.
 - **PFNA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Aug 2024.
+- **Manganese**: Exceeded Delaware's 50 ppb state manganese standard in May 2020 (below EPA's 300 ppb health advisory and 100 ppb infant guidance).
 
 ## Dover (City of Dover Department of Public Works — Water Division, 2026)
 
@@ -89,6 +91,7 @@ Delaware's state capital (39.5k residents in Kent County). Deep confined coastal
 | PFOS (PFAS) | not detected | 4 ppt | 0 ppt | not detected |
 | PFHxS (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
 | PFNA (PFAS) | not detected | 10 ppt | 10 ppt | not detected |
+| Manganese | 100 ppb, EPA SDWIS Delaware state manganese exceedance (Feb 2023 = 0.100 mg/L / 100 ppb vs. 50 ppb state SMCL) | unregulated | 300 ppb | passes both |
 
 ### City notes
 - **Lead**: 0.002 mg/L (2.0 ppb) 90th-percentile tap lead in EPA SDWIS (unchanged from 2.0 ppb in 2024); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap.
@@ -96,6 +99,7 @@ Delaware's state capital (39.5k residents in Kent County). Deep confined coastal
 - **PFOS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024.
 - **PFHxS (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024.
 - **PFNA (PFAS)**: Not detected at UCMR 5 reporting limits across EPA UCMR 5 entry-point monitoring through Sept 2024.
+- **Manganese**: Exceeded Delaware's 50 ppb state manganese standard in Feb 2023 and reached the 100 ppb infant health benchmark.
 
 ## Newark, DE (City of Newark Water & Wastewater Department, 2024)
 

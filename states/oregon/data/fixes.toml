@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "portland_bull_run_filtration"
+city = "portland"
+name = "Portland Water Bureau — Bull Run 135-MGD Filtration Facility"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 2460.0
+cost_million_high = 2560.0
+target_year = 2029
+status = "under_construction"
+funding = "EPA WIFIA federal loan, Oregon Safe Drinking Water Revolving Loan Fund & Portland water revenue bonds"
+source = "https://www.portland.gov/water/improvements/bull-run-filtration"
+note = "135-MGD filtration plant mandated under EPA's LT2ESWTR Cryptosporidium rule serving nearly 1 million Portland metro residents, protecting against wildfire ash, turbidity, and pathogen spikes."

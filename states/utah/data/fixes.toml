@@ -147,3 +147,17 @@ source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment
 # status = "design"
 # funding = "DWSRF loan + local water rates"
 # source = "https://example.gov/water-project"
+
+
+[[project]]
+id = "slc_city_creek_wtp_rebuild"
+city = "salt_lake_city"
+name = "Salt Lake City — City Creek 16-MGD Water Treatment Plant Seismic Rebuild"
+fixes = ["gac_filtration", "source_protection"]
+cost_million_low = 140.0
+cost_million_high = 140.0
+target_year = 2027
+status = "under_construction"
+funding = "Salt Lake City Public Utilities revenue bonds + $36.7M FEMA BRIC resilience grant"
+source = "https://www.slc.gov/utilities/"
+note = "$140M seismic and treatment overhaul replacing the 1953 City Creek WTP (parallel to the regional Little Cottonwood WTP $290M–$850M multi-phase rebuild serving 500k Salt Lake Valley residents)."

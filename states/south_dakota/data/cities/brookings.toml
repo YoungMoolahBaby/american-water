@@ -20,9 +20,19 @@ year = 2023
 basis = "90th percentile (EPA SDWIS LCR, period ending 2023-12-31)"
 note = "0.008 mg/L (8.0 ppb) 90th-percentile tap lead in EPA SDWIS (improved from 14.0 ppb in 2021 and 11.0 ppb in 2022); meets EPA's 15 ppb Action Level but still fails Netherlands' 5 ppb cap."
 
+[[reading]]
+standard = "tthm"
+value = 81.0
+low = 81.0
+high = 81.0
+unit = "ppb"
+year = 2020
+basis = "EPA SDWIS Stage 2 DBPR MCL violation (Jul 2020 LRAA = 81.0 ppb vs. 80 ppb federal MCL)"
+note = "Exceeded EPA's 80 ppb federal TTHM legal limit in Q3 2020."
+
 [[violation]]
 date = "2020-07-01"
 rule = "Stage 2 DBP Rule (Rule 220)"
 contaminant = "Total Trihalomethanes (TTHM)"
-summary = "EPA SDWIS Stage 2 TTHM MCL violation (code 02/2950) recorded in July 2020."
+summary = "EPA SDWIS Stage 2 TTHM MCL violation at 81.0 ppb LRAA (code 02/2950 vs. 80 ppb federal MCL) recorded in July 2020."
 source = "https://data.epa.gov/efservice/VIOLATION/PWSID/SD4600071/IS_HEALTH_BASED_IND/Y/JSON"

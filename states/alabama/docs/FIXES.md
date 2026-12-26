@@ -4,7 +4,7 @@ Written by `cargo run -- report` from `data/fixes.toml`, `data/standards.toml` a
 
 No single treatment plant or pipe program removes every hazard. This page maps each intervention to the contaminants it actually removes, anchors costs to real Alabama capital projects, and checks what each city's current projects close — and leave behind.
 
-**10 fixes cataloged, 0 real Alabama projects anchored, 5 cities analyzed.**
+**10 fixes cataloged, 2 real Alabama projects anchored, 5 cities analyzed.**
 
 ## Fix catalog
 
@@ -21,6 +21,15 @@ No single treatment plant or pipe program removes every hazard. This page maps e
 | Under-sink Reverse Osmosis (NSF/ANSI 58) | home (POU) | Lead, Copper, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Manganese, Arsenic, Combined Radium (226 + 228), Gross Alpha Particle Activity, Nitrate (as N), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $300–$800 per home upfront (+$100–$200/yr) | <1 yr | Immediate point-of-use drinking/cooking protection, but shifts maintenance cost onto households (leaving out renters) and wastes reject water. |
 | Certified carbon filter (NSF/ANSI 53) | home (POU) | Lead, PFOA (PFAS), PFOS (PFAS), PFHxS (PFAS), Total Trihalomethanes (TTHM), Haloacetic Acids (HAA5) | $50–$250 per home upfront (+$60–$150/yr) | <1 yr | Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule. |
 
+## Real Alabama project anchors
+
+Notice how per-person cost rises sharply as city size drops: small and mid-size groundwater cities pay far more per resident than Birmingham's regional plant.
+
+| City | Project | Total cost | Cost per resident | Target | Status | Funding |
+|---|---|---|---|---|---|---|
+| Mobile (MAWSS) | MAWSS — E.M. Stickney Water Treatment Plant Reservoir & Filter Upgrades | $13.9M–$64M | $50–229/person | 2025 | under_construction | MAWSS capital revenue bonds & $64M federal/SRF infrastructure financing |
+| Birmingham (Central Alabama Water) | Birmingham Water Works — Lake Purdy Dam & System Modernization Program | $85M–$115.6M | $130–177/person | 2028 | planned | Central Alabama Water / BWWB capital program ($115.6M 2025 capital budget) & municipal bonds |
+
 ## City gap-to-fix plans
 
 Matched automatically from each city's failing legal or health-bar readings in `data/cities/*.toml`.
@@ -28,7 +37,9 @@ Matched automatically from each city's failing legal or health-bar readings in `
 ### Birmingham (Central Alabama Water) (653,322 people)
 
 - **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Current/planned projects:** Birmingham Water Works — Lake Purdy Dam & System Modernization Program ($85M–$115.6M, 2028)
+- **Closed by those projects:** Lead
+- **Still open after those projects:** none
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -48,8 +59,10 @@ Matched automatically from each city's failing legal or health-bar readings in `
 
 ### Mobile (MAWSS) (279,000 people)
 
-- **Open health/legal gaps (1):** Lead
-- **Anchored capital projects in this dataset:** none yet.
+- **Open health/legal gaps (2):** Lead, Total Trihalomethanes (TTHM)
+- **Current/planned projects:** MAWSS — E.M. Stickney Water Treatment Plant Reservoir & Filter Upgrades ($13.9M–$64M, 2025)
+- **Closed by those projects:** Total Trihalomethanes (TTHM)
+- **Still open after those projects:** Lead
 - **Municipal fixes for remaining gaps:** Full lead service line replacement; Corrosion control treatment (orthophosphate / pH)
 - **Interim home (drinking/cooking) options today:** Under-sink Reverse Osmosis (NSF/ANSI 58); Certified carbon filter (NSF/ANSI 53)
 
@@ -99,3 +112,11 @@ Matched automatically from each city's failing legal or health-bar readings in `
 **Certified carbon filter (NSF/ANSI 53)** (`pou_nsf53_carbon`)
   - Tradeoffs: Affordable interim tap protection for lead and PFAS when certified to NSF/ANSI 53, but does not remove nitrate, arsenic, or radium and fails if cartridges are not replaced on schedule.
   - [source](https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water)
+
+**MAWSS — E.M. Stickney Water Treatment Plant Reservoir & Filter Upgrades** (`mobile_stickney_wtp_reservoir`)
+  - $13.9M rehabilitation of the 50-MG E.M. Stickney WTP storage reservoir plus electrical, filter, and SCADA modernizations across Mobile's primary water plant.
+  - Funding: MAWSS capital revenue bonds & $64M federal/SRF infrastructure financing. [source](https://www.mawss.com/)
+
+**Birmingham Water Works — Lake Purdy Dam & System Modernization Program** (`birmingham_lake_purdy_modernization`)
+  - $85M Lake Purdy Dam reinforcement alongside AMI metering, main replacements, and lead/copper compliance work across Birmingham's four treatment plants.
+  - Funding: Central Alabama Water / BWWB capital program ($115.6M 2025 capital budget) & municipal bonds. [source](https://www.bwwb.org/)
