@@ -1286,6 +1286,7 @@
         if (ncsFilter === "pfas" && c.pex <= 0) return false;
         if (ncsFilter === "lead5" && c.l5 <= 0) return false;
         if (ncsFilter === "vio" && c.vio <= 0) return false;
+        if (ncsFilter === "open" && (!c.ovio || c.ovio <= 0)) return false;
         if (ncsFilter === "sigdef" && (!c.sd || c.sd <= 0)) return false;
         if (ncsFilter === "untreated" && (!c.ut || c.ut <= 0)) return false;
         if (ncsFilter === "wells30" && (!c.w || !c.pop || (c.w / c.pop) < 0.30)) return false;
@@ -1294,7 +1295,8 @@
         if (tokens.length > 0) {
           const vcStr = Array.isArray(c.vc) ? c.vc.join(" ") : "";
           const daStr = Array.isArray(c.da) ? c.da.join(" ") : "";
-          const hay = (c.name + " " + c.sh + " " + c.st.replace(/_/g, " ") + " " + c.fips + " " + vcStr + " " + daStr + (c.pn ? " " + c.pn : "")).toLowerCase();
+          const mpStr = Array.isArray(c.mp) ? c.mp.join(" ") : "";
+          const hay = (c.name + " " + c.sh + " " + c.st.replace(/_/g, " ") + " " + c.fips + " " + vcStr + " " + daStr + " " + mpStr + (c.pn ? " " + c.pn : "")).toLowerCase();
           for (let i = 0; i < tokens.length; i++) {
             if (!hay.includes(tokens[i])) return false;
           }
@@ -1304,6 +1306,7 @@
         if (zipFipsList) {
           return zipFipsList.indexOf(a.fips) - zipFipsList.indexOf(b.fips);
         }
+        if (ncsSort === "open") return (b.ovio || 0) - (a.ovio || 0) || b.pop - a.pop;
         if (ncsSort === "pfas") return (b.pfas || -1) - (a.pfas || -1) || b.pop - a.pop;
         if (ncsSort === "lead") return (b.lead || -1) - (a.lead || -1) || b.pop - a.pop;
         if (ncsSort === "vio") return b.vio - a.vio || b.pop - a.pop;
@@ -1329,8 +1332,10 @@
       ncsTbody.innerHTML = shown.map((c) => {
         const href = c.st + "/index.html#counties/" + c.fips;
         const vcTxt = Array.isArray(c.vc) && c.vc.length > 0 ? '<div class="cell-sub">' + escHtml(c.vc.join(" · ")) + '</div>' : "";
+        const mpTxt = Array.isArray(c.mp) && c.mp.length > 0 ? '<div class="cell-sub txt-fail">' + escHtml(c.mp.join(" · ")) + '</div>' : "";
         const sdTxt = c.sd > 0 ? '<div class="cell-sub txt-warn">' + c.sd + ' insp. def' + (Array.isArray(c.da) && c.da.length > 0 ? ': ' + escHtml(c.da.slice(0, 2).join(", ")) : '') + '</div>' : "";
-        const vioCell = (c.vio > 0 ? '<span class="pill pill-fail mono">' + c.vio + ' CWS</span>' + vcTxt : '<span class="muted mono">0</span>') + sdTxt;
+        const openTag = c.ovio > 0 ? ' <span class="pill pill-fail mono">' + c.ovio + ' open</span>' : '';
+        const vioCell = (c.vio > 0 ? '<span class="pill pill-warn mono">' + c.vio + ' CWS</span>' + openTag + mpTxt + vcTxt : '<span class="muted mono">0</span>') + sdTxt;
         const leadCls = c.lead !== null && c.lead > 10 ? "txt-fail" : c.lead !== null && c.lead > 5 ? "txt-warn" : "";
         const leadCell = c.lead !== null ? '<span class="' + leadCls + '"><strong>' + c.lead.toFixed(1) + ' ppb</strong></span>' : '<span class="muted">—</span>';
         const pfasCell = c.pfas !== null ? '<span class="' + (c.pex > 0 ? "pill pill-fail mono" : "mono") + '">' + c.pfas.toFixed(1) + ' ppt ' + escHtml(c.pn || "") + '</span>' : '<span class="muted">—</span>';
@@ -1539,11 +1544,12 @@
       if (nameEl) nameEl.textContent = c.name + " (FIPS " + c.fips + ")";
       if (metaEl) metaEl.textContent = "Census 2024 pop " + c.pop.toLocaleString() + " · " + c.cws + " active CWS (" + c.small_cws + " small <=3,300 pop; " + c.gw + " groundwater, " + c.sw + " surface water) serving " + c.cws_pop.toLocaleString() + " residents";
       if (kpisEl) {
-        const causesSub = Array.isArray(c.vio_causes) && c.vio_causes.length > 0 ? " · Top: " + c.vio_causes.join(", ") : "";
+        const causesSub = Array.isArray(c.vio_causes) && c.vio_causes.length > 0 ? " · " + c.vio_causes.join(", ") : "";
+        const peakSub = Array.isArray(c.mcl_peaks) && c.mcl_peaks.length > 0 ? " · Peak: " + c.mcl_peaks.join("; ") : "";
         const defSub = Array.isArray(c.da) && c.da.length > 0 ? "Latest survey: " + c.da.join(", ") : "Latest EPA/state sanitary survey (>=2021)";
         const cards = [
           { label: "Active Public Systems", value: c.cws + " CWS", sub: c.small_cws + " small (<=3,300) · " + (c.wh || 0) + " hubs · " + (c.wb || 0) + " buyers · " + (c.ut || 0) + " raw" },
-          { label: "3-Yr SDWIS Health Vio", value: c.vio_cws + " CWS", sub: c.vio_tot + " violations (" + c.sv_cws + " SV)" + causesSub },
+          { label: "3-Yr SDWIS Health Vio", value: c.vio_cws + " CWS" + (c.ovio_cws > 0 ? " (" + c.ovio_cws + " open)" : ""), sub: c.vio_tot + " violations (" + c.sv_cws + " SV)" + causesSub + peakSub },
           { label: "Inspector Significant Def.", value: (c.sd || 0) + " CWS", sub: defSub },
           { label: "Peak LCR Lead 90th", value: c.lead !== null ? c.lead.toFixed(1) + " ppb" : "—", sub: c.lead_gt5 + " system(s) over Dutch 5.0 ppb bar" },
           { label: "Peak UCMR 5 PFAS", value: c.pfas !== null ? c.pfas.toFixed(1) + " ppt" : "Non-detect / Untested", sub: c.pfas_name ? c.pfas_name + " (" + c.pfas_ex + " of " + c.pfas_test + " tested > EPA MCL)" : c.pfas_test + " utilities tested in UCMR 5" },
@@ -1564,14 +1570,17 @@
         const q = (ctySearchEl ? ctySearchEl.value : "").trim().toLowerCase();
         uBody.innerHTML = utils.map((u) => {
           const vcList = Array.isArray(u.vio_causes) ? u.vio_causes : [];
+          const mpList = Array.isArray(u.mp) ? u.mp : [];
           const sdList = Array.isArray(u.sd) ? u.sd : [];
           const hit = q && (u.name.toLowerCase().includes(q) || u.pwsid.toLowerCase().includes(q) || vcList.join(" ").toLowerCase().includes(q) || sdList.join(" ").toLowerCase().includes(q));
           const hubBadge = u.buyers > 0 ? ' <span class="pill pill-pass mono">Hub &middot; ' + u.buyers + ' buyer' + (u.buyers === 1 ? '' : 's') + '</span>' : '';
           const rawBadge = u.ut ? ' <span class="pill pill-warn mono">Untreated GW</span>' : '';
           const sellerSub = u.seller ? '<div class="cell-sub">Buys from ' + escHtml(u.seller) + (u.seller_id ? ' (' + escHtml(u.seller_id) + ')' : '') + '</div>' : '';
+          const mpSub = mpList.length > 0 ? '<div class="cell-sub txt-fail"><strong>' + escHtml(mpList.join(" · ")) + '</strong></div>' : '';
           const vcSub = vcList.length > 0 ? '<div class="cell-sub">' + escHtml(vcList.join(" · ")) + '</div>' : '';
           const sdSub = sdList.length > 0 ? '<div class="cell-sub txt-warn">Survey Def: ' + escHtml(sdList.join(" · ")) + '</div>' : '';
-          const vioBadge = (u.vio > 0 ? '<span class="pill pill-fail mono">' + u.vio + (u.sv ? ' · SV' : '') + '</span>' + vcSub : '<span class="muted mono">0</span>') + sdSub;
+          const openPill = u.ovio > 0 ? ' <span class="pill pill-fail mono">' + u.ovio + ' OPEN</span>' : '';
+          const vioBadge = (u.vio > 0 ? '<span class="pill ' + (u.ovio > 0 ? 'pill-warn' : 'pill-fail') + ' mono">' + u.vio + (u.sv ? ' · SV' : '') + '</span>' + openPill + mpSub + vcSub : '<span class="muted mono">0</span>') + sdSub;
           const leadCls = u.lead !== null && u.lead > 10 ? "txt-fail" : u.lead !== null && u.lead > 5 ? "txt-warn" : "";
           const leadTxt = u.lead !== null ? '<span class="' + leadCls + '"><strong>' + u.lead.toFixed(1) + ' ppb</strong></span>' + (u.lead_yr ? ' <span class="small muted">(' + u.lead_yr + ')</span>' : '') : '<span class="muted">—</span>';
           const pfasTxt = u.pfas !== null ? '<span class="' + (u.pfas_ex ? 'pill pill-fail mono' : 'mono') + '">' + u.pfas.toFixed(1) + ' ppt ' + escHtml(u.pfas_name || '') + '</span>' : '<span class="muted">—</span>';
@@ -1603,6 +1612,7 @@
         if (ctyFilter === "pfas" && c.pfas_ex <= 0) return false;
         if (ctyFilter === "lead" && c.lead_gt5 <= 0) return false;
         if (ctyFilter === "vio" && c.vio_cws <= 0) return false;
+        if (ctyFilter === "open" && (!c.ovio_cws || c.ovio_cws <= 0)) return false;
         if (ctyFilter === "sigdef" && (!c.sd || c.sd <= 0)) return false;
         if (ctyFilter === "wells30" && (!c.wells || !c.pop || (c.wells / c.pop) < 0.30)) return false;
         if (ctyFilter === "frag" && c.small_cws < 10) return false;

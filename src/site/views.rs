@@ -1724,6 +1724,7 @@ pub(super) fn render_counties_section(
     <button type="button" class="chip" data-cty-filter="pfas">PFAS &gt; MCL</button>
     <button type="button" class="chip" data-cty-filter="lead">Lead &gt; 5 ppb</button>
     <button type="button" class="chip" data-cty-filter="vio">3-Yr Health Vio</button>
+    <button type="button" class="chip" data-cty-filter="open">Open / Unresolved</button>
     <button type="button" class="chip" data-cty-filter="sigdef">Inspector Def.</button>{wells_filter_btn}
     <button type="button" class="chip" data-cty-filter="frag">10+ Small CWS</button>
   </div>
