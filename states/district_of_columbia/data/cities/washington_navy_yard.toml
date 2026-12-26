@@ -1,0 +1,70 @@
+# Naval Station Washington (Washington Navy Yard) tap check from EPA SDWIS & UCMR 5 (2023-2025).
+
+id = "washington_navy_yard"
+name = "Washington Navy Yard (NSF)"
+utility = "Naval Station Washington — Washington Navy Yard (DoD)"
+pwsid = "DC0000003"
+population = 16800
+source_water = "Purchased surface water (Potomac River via Washington Aqueduct / DC Water)"
+year = 2025
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/DC0000003/IS_HEALTH_BASED_IND/Y/JSON"
+note = "Federal military consecutive system serving 16.8k personnel along the Anacostia River. Tap lead dropped to 0.81 ppb (2023, down from 5.0 ppb in 2020) and UCMR 5 PFAS was non-detect through Oct 2024, but EPA SDWIS logged 3 health violations since 2023 — including consecutive Stage 2 DBPR TTHM MCL exceedances of 85 ppb (Apr 2025) and 82 ppb (Jul 2025) above EPA's 80 ppb legal limit."
+
+[[reading]]
+standard = "lead"
+value = 0.81
+low = 0.81
+high = 5.0
+unit = "ppb"
+year = 2023
+basis = "90th percentile (EPA SDWIS LCR, period ending 2023-12-31; high = 2020)"
+note = "0.00081 mg/L (0.81 ppb) 90th-percentile tap lead in EPA SDWIS (down from 5.0 ppb in 2020)."
+
+[[reading]]
+standard = "tthm"
+value = 85.0
+low = 82.0
+high = 85.0
+unit = "ppb"
+year = 2025
+basis = "Locational Running Annual Average (EPA SDWIS Stage 2 DBPR MCL violations, Apr & Jul 2025)"
+note = "0.085 mg/L (85 ppb) in Apr 2025 and 0.082 mg/L (82 ppb) in Jul 2025 — fails EPA's 80 ppb TTHM legal limit."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Oct 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Oct 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Oct 2024."
+
+[[violation]]
+date = "2025-07-01"
+rule = "Stage 2 DBPR (Rule 220)"
+contaminant = "Total Trihalomethanes (TTHM)"
+summary = "EPA SDWIS health-based Stage 2 DBPR MCL exceedance at 82 ppb LRAA (above EPA's 80 ppb legal limit) in Jul 2025."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/DC0000003/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2025-04-01"
+rule = "Stage 2 DBPR (Rule 220)"
+contaminant = "Total Trihalomethanes (TTHM)"
+summary = "EPA SDWIS health-based Stage 2 DBPR MCL exceedance at 85 ppb LRAA (above EPA's 80 ppb legal limit) in Apr 2025."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/DC0000003/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2023-01-01"
+rule = "RTCR (Rule 111)"
+contaminant = "Total Coliform / Assessment"
+summary = "EPA SDWIS health-based Revised Total Coliform Rule Treatment Technique violation (code 2A) recorded in Jan 2023."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/DC0000003/IS_HEALTH_BASED_IND/Y/JSON"

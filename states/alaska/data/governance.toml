@@ -1,0 +1,149 @@
+# Alaska water: governance, funding streams, and structural seams.
+
+# ----------------------------------------------------------------- State bodies
+
+[[body]]
+id = "ak_dec"
+jurisdiction = "alaska"
+name = "Alaska Department of Environmental Conservation (DEC) — Drinking Water & Village Safe Water"
+role = "regulator"
+owns = "Holds SDWA primacy over 1,288 active public water systems (408 community systems in ECHO), manages Alaska's DWSRF/CWSRF financing, investigates airport/military PFAS plumes, and co-administers rural Village Safe Water grants."
+cannot_do = "Cannot regulate water-right appropriations (DNR does), set municipal/private utility rates (RCA does), or enforce testing on 188,794 Alaskans on private wells and off-grid supply."
+source = "https://dec.alaska.gov/eh/dw/"
+
+[[body]]
+id = "ak_dnr"
+jurisdiction = "alaska"
+name = "Alaska Department of Natural Resources (DNR) — Water Resources Section"
+role = "regulator"
+owns = "Administers surface-water and groundwater appropriation rights, well logs, and dam safety across Alaska's river basins and aquifers."
+cannot_do = "Does not enforce Safe Drinking Water Act health limits (DEC does) or finance municipal treatment upgrades."
+source = "https://dnr.alaska.gov/mlw/water/"
+
+[[body]]
+id = "ak_rca"
+jurisdiction = "alaska"
+name = "Regulatory Commission of Alaska (RCA)"
+role = "regulator"
+owns = "Regulates rates, service territories, and cost recovery for certificated water and wastewater utilities including Golden Heart Utilities (Fairbanks) and College Utilities Corp."
+cannot_do = "Does not enforce drinking-water health standards (DEC does) or directly fund rural capital construction."
+source = "https://rca.alaska.gov/"
+
+[[body]]
+id = "local_utilities"
+jurisdiction = "alaska"
+name = "Alaska Municipal, Private & Village Utilities (408 Community Systems)"
+role = "operator"
+owns = "Urban utilities (Anchorage AWWU 221k, Fairbanks Golden Heart 78k, Juneau 39k, College Utilities 27k) and hundreds of remote Arctic/bush utilities (such as Utqiagvik BUECI 4.9k) operate heated utilidors, glacial surface intakes, and permafrost wells."
+cannot_do = "Remote village utilities lack local rate bases to cover Arctic capital and O&M costs, relying on fragmented federal IHS/ANTHC/EPA and state Village Safe Water grants."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AK&p_systyp=CWS&p_act=Y"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[body]]
+id = "israel_water_authority"
+jurisdiction = "israel"
+name = "Israel Water Authority"
+role = "regulator"
+owns = "Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations."
+cannot_do = "Relies on coastal Mediterranean desalination access and dense temperate corridors."
+source = "https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf"
+
+[[body]]
+id = "israel_mekorot"
+jurisdiction = "israel"
+name = "Mekorot (Israel National Water Company)"
+role = "operator"
+owns = "National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations."
+cannot_do = "Operates bulk supply rather than local household service lines."
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+
+[[body]]
+id = "singapore_pub"
+jurisdiction = "singapore"
+name = "PUB, Singapore's National Water Agency"
+role = "operator"
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+cannot_do = "Operates in a compact tropical island city-state without permafrost or off-road villages."
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+
+[[body]]
+id = "nl_drinking_water_companies"
+jurisdiction = "netherlands"
+name = "10 Dutch Public Regional Drinking Water Companies (Vewin)"
+role = "operator"
+owns = "Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs."
+cannot_do = "Do not directly regulate upstream industrial PFAS discharges."
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+
+[[body]]
+id = "nl_ilt"
+jurisdiction = "netherlands"
+name = "Human Environment and Transport Inspectorate (ILT, Netherlands)"
+role = "regulator"
+owns = "National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities."
+cannot_do = "Cannot directly remediate indoor private plumbing or transboundary river inflows."
+source = "https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025"
+
+[[body]]
+id = "dk_waterworks_framework"
+jurisdiction = "denmark"
+name = "Danish Waterworks & National Groundwater Framework (DANVA / GEUS)"
+role = "operator"
+owns = "Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax."
+cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitive to legacy contamination."
+source = "https://www.danva.dk/vandital"
+
+# -------------------------------------------------------------- Funding streams
+
+[[funding_stream]]
+id = "ak_local_rates_dec_srf_and_vsw"
+name = "Alaska Utility Rates, DEC SRF & Village Safe Water (Full Annual Grants Not Yet Cataloged)"
+administrator = "local_utilities"
+scope = "infrastructure"
+mechanism = "rates"
+cadence = "recurring"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "Local ratepayers and fragmented DEC/IHS/EPA village grants carry Alaska's $2.1B state 20-year backlog ($1.36B drinking water + $775M clean water) plus an additional $868M in separately tracked Alaska Native Village drinking-water needs."
+source = "https://dec.alaska.gov/water/technical-assistance-and-financing/"
+
+# ------------------------------------------------------------- Structural seams
+
+[[seam]]
+id = "ak_58pct_pfas_afff_urban_and_arctic_plumes"
+title = "58.3% of tested Alaskans (332k) exceed 2024 EPA PFAS MCLs from airport & military AFFF plumes"
+bodies = ["ak_dec", "ak_rca", "local_utilities"]
+metrics = ["pfas"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "pou_nsf53_carbon"]
+cities = ["anchorage", "fairbanks", "college_fairbanks", "utqiagvik"]
+what_drops = "EPA UCMR 5 found 4 of 30 tested Alaska utilities (331,575 residents, 58.3% of tested population) above 2024 EPA PFAS MCLs: Anchorage (11.2 ppt PFHxS, 9.1 ppt PFOA), Fairbanks Golden Heart (5.4 ppt PFOA), College Utilities (10.5 ppt PFHxS, 6.4 ppt PFOA), and Utqiagvik/Barrow (46.3 ppt PFOS, 18.5 ppt PFHxS)."
+state_lever = "Pair federal DoD/FAA AFFF cost recovery and BIL Emerging Contaminants grants with DEC/RCA-approved GAC or ion-exchange treatment before EPA's 2029 deadline."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal cap — 23x lower than Utqiagvik's 46.3 ppt PFOS peak."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "ak_76_serious_violators_and_village_gap"
+title = "51 health-violating CWS, 76 EPA Serious Violators (18.6%) & $868M separate Alaska Native Village gap"
+bodies = ["ak_dec", "local_utilities"]
+metrics = ["meets_standards", "water_systems", "funding_need"]
+standards = ["tthm", "haa5", "arsenic"]
+fixes = ["iron_manganese_biofiltration", "centralized_ro"]
+cities = ["utqiagvik", "juneau"]
+what_drops = "12.5% of active Alaska CWS (51 of 408) logged 3-year health violations and 76 (18.6%) are designated EPA Serious Violators — concentrated in tiny off-road rural and Arctic village systems (including Utqiagvik's Oct 2024 SWTR violation) facing permafrost thaw and operator shortages, alongside an $868M separate Alaska Native Village DWINSA backlog."
+state_lever = "Consolidate remote operator support via regional circuit-rider/tribal health consortia (ANTHC/DEC) and align Village Safe Water grants with multi-year O&M funding rather than one-off capital builds."
+benchmark_contrast = "The Netherlands consolidated >200 utilities into 10 regional public companies achieving 99.83% statutory compliance."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AK&p_systyp=CWS&p_act=Y"
+
+[[seam]]
+id = "ak_189k_private_wells_and_424l_flat_rate_use"
+title = "25.6% on unregulated private/rural supply (189k) & 424 L/day home use under unmetered flat tariffs"
+bodies = ["ak_dec", "ak_dnr", "ak_rca", "local_utilities"]
+metrics = ["private_well_people", "home_use", "water_loss"]
+standards = ["arsenic", "nitrate", "pfoa"]
+fixes = ["pou_reverse_osmosis", "source_protection"]
+cities = ["fairbanks", "anchorage", "juneau"]
+what_drops = "188,794 Alaskans (25.6%) rely on private wells or self-supplied rural water exempt from the SDWA — exposing Interior/Mat-Su households to natural arsenic and AFFF PFAS plumes — while unmetered flat residential tariffs and winter freeze-bleed lines push public-supply home use to 424 L/day (4.4x Denmark)."
+state_lever = "Require point-of-sale arsenic/PFAS well testing via DNR/DEC, expand Fairbanks/North Pole piped-water extensions, and transition urban residential accounts to universal smart metering with leak alerts."
+benchmark_contrast = "Denmark holds residential use to 97 L/day and leaks to 6.9% through universal metering, volumetric tariffs, and national aquifer mapping."
+source = "https://doi.org/10.5066/F7TB15V5"

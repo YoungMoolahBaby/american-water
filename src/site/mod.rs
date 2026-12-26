@@ -1,4 +1,4 @@
-//! Pure-Rust static site generator for state water scorecards and the 48-state pyramid.
+//! Pure-Rust static site generator for state water scorecards and the 52-jurisdiction national pyramid.
 //!
 //! Renders an editorial data site directly from validated TOML packs (Profile,
 //! Scorecard, Standards, CityReport, Fixes, Governance, plus optional
@@ -91,7 +91,7 @@ pub fn compute_pyramid_tier(
 }
 
 /// Build relative state-switcher links for a unified multi-state site where the
-/// 48-state national hub lives at `site/index.html` and every state (including
+/// national hub (50 states + D.C. & Puerto Rico) lives at `site/index.html` and every jurisdiction (including
 /// the flagship L4 apex) lives symmetrically at `site/<id>/index.html`.
 pub fn state_links_for(
     root_profile: &Profile,
@@ -166,9 +166,13 @@ pub(super) fn render_pyramid_topbar(
     let mut out = String::new();
     let _ = write!(
         out,
-        "    <div class=\"state-bar\">\n      <div class=\"container state-bar-inner\">\n        <div class=\"state-bar-left\">\n          <a class=\"dir-link{dir_active_cls}\" href=\"{}\"{dir_aria}><span class=\"pyr-tri\" aria-hidden=\"true\">&#9650;</span> American Water · All {} States</a>\n          <label class=\"sr-only\" for=\"state-jump\">Jump to state</label>\n          <select id=\"state-jump\" class=\"state-select\" aria-label=\"Switch state\">\n",
+        "    <div class=\"state-bar\">\n      <div class=\"container state-bar-inner\">\n        <div class=\"state-bar-left\">\n          <a class=\"dir-link{dir_active_cls}\" href=\"{}\"{dir_aria}><span class=\"pyr-tri\" aria-hidden=\"true\">&#9650;</span> American Water · {}</a>\n          <label class=\"sr-only\" for=\"state-jump\">Jump to state or territory</label>\n          <select id=\"state-jump\" class=\"state-select\" aria-label=\"Switch state or territory\">\n",
         esc(directory_href),
-        states.len(),
+        if states.len() == 52 {
+            "50 States + DC &amp; PR".to_string()
+        } else {
+            format!("All {} States", states.len())
+        },
     );
     if directory_active {
         out.push_str("            <option value=\"\" selected>Jump to a state&hellip;</option>\n");
@@ -661,9 +665,9 @@ pub fn build_site_with_context(
             r#"    <div class="vision-banner">
       <div class="vision-copy">
         <span class="pill pill-pass mono">L4 Flagship Blueprint</span>
-        <strong>{}</strong> is the flagship L4 blueprint inside <strong>American Water</strong> — an open, zero-drift drinking-water scorecard spanning <strong>all {} lower U.S. states</strong> and <strong>{} cities</strong>.
+        <strong>{}</strong> is the flagship L4 blueprint inside <strong>American Water</strong> — an open, zero-drift drinking-water scorecard spanning <strong>all 50 U.S. states, D.C. &amp; Puerto Rico</strong> ({} jurisdictions) and <strong>{} cities</strong>.
       </div>
-      <a class="vision-cta" href="{}">Explore 48-State U.S. Map &amp; {cities_total}-City Explorer &rarr;</a>
+      <a class="vision-cta" href="{}">Explore U.S. Map (50 States + DC &amp; PR) &amp; {cities_total}-City Explorer &rarr;</a>
     </div>
 "#,
             esc(&profile.name),

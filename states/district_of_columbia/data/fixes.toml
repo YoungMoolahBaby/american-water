@@ -1,0 +1,131 @@
+# District of Columbia drinking water: treatment fixes, tradeoffs, and local project costs.
+
+[[fix]]
+id = "lead_line_replacement"
+name = "Full lead service line replacement (Lead Free DC)"
+scale = "pipe"
+addresses = ["lead"]
+cost_low = 10000
+cost_high = 15000
+cost_unit = "per service line"
+years_low = 5
+years_high = 10
+tradeoffs = "Permanently eliminates all 18,978 projected buried lead/GRR lines across D.C., but requires homeowner consent on private property and dense urban street excavation."
+source = "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements"
+
+[[fix]]
+id = "corrosion_control"
+name = "Corrosion control treatment (orthophosphate / pH)"
+scale = "plant"
+addresses = ["lead", "copper"]
+cost_low = 1
+cost_high = 5
+cost_unit = "per person/yr (est.)"
+years_low = 1
+years_high = 2
+tradeoffs = "Washington Aqueduct's orthophosphate dosing keeps DC Water 90th-percentile tap lead at 2.0 ppb, but leaves buried lead pipes in the ground and requires constant chemistry vigilance."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "gac_filtration"
+name = "Granular Activated Carbon (GAC) & DBP precursor removal"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "tthm", "haa5"]
+cost_low = 1000
+cost_high = 4500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "Removes Potomac organic DBP precursors (preventing TTHM spikes like Washington Navy Yard's 85 ppb exceedance) and future-proofs against upstream PFAS, but requires media reactivation."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "anion_ion_exchange"
+name = "Anion exchange treatment"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic"]
+cost_low = 1500
+cost_high = 3500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "Compact PFAS and nitrate removal, though generating concentrated regenerant waste."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "radium_softening_hmo"
+name = "Radium removal (HMO media or cation softening)"
+scale = "plant"
+addresses = ["radium", "gross_alpha", "manganese"]
+cost_low = 1000
+cost_high = 3000
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Removes natural radionuclides where present in groundwater."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "iron_manganese_biofiltration"
+name = "Oxidation and biological/gravity filtration"
+scale = "plant"
+addresses = ["manganese", "arsenic"]
+cost_low = 1500
+cost_high = 2500
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Removes seasonal surface-water manganese and arsenic without adding sodium."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "centralized_ro"
+name = "Centralized Reverse Osmosis (RO) plant"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic", "radium", "gross_alpha", "manganese", "tthm", "haa5"]
+cost_low = 2500
+cost_high = 5000
+cost_unit = "per person capex (est.)"
+years_low = 4
+years_high = 7
+tradeoffs = "Broad-spectrum dissolved contaminant removal, though energy-intensive for large Potomac surface-water plants."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "source_protection"
+name = "Potomac watershed & source protection"
+scale = "source"
+addresses = ["nitrate"]
+cost_low = 50
+cost_high = 300
+cost_unit = "per person over 10 yrs (est.)"
+years_low = 5
+years_high = 15
+tradeoffs = "Protects upstream Potomac River water quality across MD, VA, WV, and PA, requiring interstate coordination via ICPRB."
+source = "https://www.epa.gov/sourcewaterprotection"
+
+[[fix]]
+id = "pou_reverse_osmosis"
+name = "Under-sink Reverse Osmosis (NSF/ANSI 58)"
+scale = "home"
+addresses = ["lead", "copper", "pfoa", "pfos", "pfhxs", "manganese", "arsenic", "radium", "gross_alpha", "nitrate", "tthm", "haa5"]
+cost_low = 300
+cost_high = 800
+cost_unit = "per home upfront (+$100–$200/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Immediate point-of-use protection for lead and TTHMs, though shifting upkeep onto households."
+source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+
+[[fix]]
+id = "pou_nsf53_carbon"
+name = "Certified carbon filter (NSF/ANSI 53)"
+scale = "home"
+addresses = ["lead", "pfoa", "pfos", "pfhxs", "tthm", "haa5"]
+cost_low = 50
+cost_high = 250
+cost_unit = "per home upfront (+$60–$150/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Affordable interim tap protection for homes with remaining lead service lines or elevated TTHMs when cartridges are replaced on schedule."
+source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"

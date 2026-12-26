@@ -1,19 +1,20 @@
 # american-water
 
 **American Water** is a zero-drift Rust drinking-water scorecard and national
-48-state pyramid—anchored by Minnesota's flagship **L4 Blueprint & Live WASM
-Sandbox** and extending across **all 48 contiguous U.S. states** (**251 cities /
-100.1 million residents**) measured against global best-in-class peers (Israel,
-Singapore, the Netherlands, and Denmark). The goal is to find where U.S. water
-systems are actually behind on primary federal and state data, then engineer
-honest plans to close each gap.
+52-jurisdiction pyramid—anchored by Minnesota's flagship **L4 Blueprint & Live
+WASM Sandbox** and extending across **all 50 U.S. states, D.C., and Puerto
+Rico** (**269 cities / 103.7 million residents**) measured against global
+best-in-class peers (Israel, Singapore, the Netherlands, and Denmark). The goal
+is to find where U.S. water systems are actually behind on primary federal and
+state data, then engineer honest plans to close each gap.
 
 The interactive static website is generated directly from validated TOML packs
-into [site/index.html](site/index.html) (American Water — Interactive 48-State
-U.S. Tile Map, 6-Pillar Priority Triage, and National 251-City Tap Explorer) and
+into [site/index.html](site/index.html) (American Water — Interactive U.S. Tile
+Map for all 50 states, D.C., and Puerto Rico, 6-Pillar Priority Triage, and
+National 269-City Tap Explorer) and
 [site/minnesota/index.html](site/minnesota/index.html) (Minnesota L4 Blueprint &
-Live WASM Sandbox, alongside all 47 other states at `site/<state>/index.html`)
-via `cargo run -- site` and deployed live at
+Live WASM Sandbox, alongside all 51 other tracked U.S. jurisdictions at
+`site/<id>/index.html`) via `cargo run -- site` and deployed live at
 https://youngmoolahbaby.github.io/american-water/. The generated Markdown
 reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 [docs/STANDARDS.md](docs/STANDARDS.md), [docs/FIXES.md](docs/FIXES.md),
@@ -25,16 +26,17 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
 - `data/profile.toml` + `src/profile.rs` + `src/workspace.rs`: jurisdiction
   metadata, uniform 6-pillar federal triage schema, and shared multi-state
   loader/validator. Minnesota sits at the **L4 · Blueprint & WASM** apex while
-  all 47 other contiguous U.S. states live under `states/<id>/` at **L3 · Metro
-  Taps** (each with primary EPA SDWIS lead/violations, EPA UCMR 5 July 2026 PFAS,
-  EPA 7th DWINSA + Sept 2025 lead-line projections, 2022 CWNS, USGS water use,
-  Census Vintage 2025 population, state agencies, and structural seams).
+  all 51 other tracked U.S. jurisdictions (49 states + D.C. & Puerto Rico) live
+  under `states/<id>/` at **L3 · Metro Taps** (each with primary EPA SDWIS
+  lead/violations, EPA UCMR 5 July 2026 PFAS, EPA 7th DWINSA + Sept 2025
+  lead-line projections, 2022 CWNS, USGS water use, Census Vintage 2025
+  population, agencies, and structural seams).
 - `src/site/{mod.rs, triage.rs, directory.rs, views.rs, charts.rs}` +
   `src/site/assets/{style.css, app.js}`: modular pure-Rust static site generator
-  rendering the 48-state U.S. Tile Map & 251-City Explorer (`site/index.html`),
+  rendering the 52-tile U.S. Map & 269-City Explorer (`site/index.html`),
   Minnesota's flagship L4 Blueprint (`site/minnesota/index.html`), and every other
-  state page (`site/<id>/index.html`) with live national priority rank context
-  and shared root assets.
+  jurisdiction page (`site/<id>/index.html`) with live national priority rank
+  context and shared root assets.
 - `data/scorecard.toml` holds the global `[[benchmark]]` registry and every
   statewide measure: a value, a low/high range, the year, a confidence and a
   source link.
@@ -67,12 +69,13 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
   standards, global benchmarks, treatment technologies, and global governance peers.
 - `cargo run -- report` checks all states (root + `states/*/`), then writes
   `docs/*.md` and `states/<id>/docs/*.md`.
-- `cargo run -- site` checks all 48 states, then writes the unified pyramid
-  static website (the sortable 48-State U.S. Map & Directory at
-  `site/index.html`, plus all 48 states symmetrically at `site/<id>/index.html`
-  including Minnesota's L4 apex at `site/minnesota/index.html`, sharing root
-  `style.css`/`app.js`/`explorer.wasm`, with a compact dropdown state switcher
-  and live L1–L4 pyramid depth indicator on every page).
+- `cargo run -- site` checks all 52 jurisdictions, then writes the unified
+  pyramid static website (the sortable 50-State + D.C. & PR Map & Directory at
+  `site/index.html`, plus all 52 jurisdictions symmetrically at
+  `site/<id>/index.html` including Minnesota's L4 apex at
+  `site/minnesota/index.html`, sharing root `style.css`/`app.js`/`explorer.wasm`,
+  with a compact dropdown switcher and live L1–L4 pyramid depth indicator on
+  every page).
 - `cargo run -- verify` checks all states and fails if any generated docs or
   `site/` files are out of date.
 - `cargo run -- audit` lists remaining weak spots across every state pack
@@ -120,9 +123,10 @@ edit `docs/*.md` or `site/*` by hand.
 
 ## Next
 
-All 48 contiguous U.S. states have graduated from L1 Federal Baseline to L3
-Metro Taps (47 states) or L4 Blueprint (Minnesota), totaling 251 cities and
-100.1M residents (uniform 5+ checked utilities in every state). Next up: expanding Goodhart-gated L4 engineering blueprints to
-the highest-severity states in the Priority Triage Queue (starting with West
-Virginia and Louisiana) and enriching state-level SRF grant streams and local
-project cost anchors.
+All 50 U.S. states, Washington, D.C., and Puerto Rico (52 full-data
+jurisdictions) have graduated from L1 Federal Baseline to L3 Metro Taps (51) or
+L4 Blueprint (Minnesota), totaling 269 cities/utilities and 103.7M residents.
+Next up: expanding Goodhart-gated L4 engineering blueprints to the
+highest-severity jurisdictions in the Priority Triage Queue (starting with West
+Virginia, Louisiana, and Alaska) and enriching state-level SRF grant streams and
+local project cost anchors.

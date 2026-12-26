@@ -1,0 +1,54 @@
+# Aguadilla (PRASA) tap check from EPA SDWIS & UCMR 5 (2020-2025).
+
+id = "aguadilla"
+name = "Aguadilla (PRASA)"
+utility = "Puerto Rico Aqueduct and Sewer Authority (PRASA / AAA)"
+pwsid = "PR0003293"
+population = 124782
+source_water = "Surface water (Rio Culebrinas & Lago Guajataca / Aguadilla filtration plants)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Puerto Rico's #3 utility serving 125k Northwest residents. EPA UCMR 5 through Dec 2025 hit 5.3 ppt PFOS (1.3x EPA's 4 ppt MCL; no LCR lead entry reported in EPA SDWIS), while EPA SDWIS logged 13 health-based violations since 2020 — including an Oct 2022 RTCR E. coli MCL violation, Jul 2020 Stage 2 DBPR TTHM & HAA5 MCL violations, and repeated IESWTR turbidity failures."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Dec 2025."
+
+[[reading]]
+standard = "pfos"
+value = 5.3
+low = 5.3
+high = 5.3
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 peak entry-point sample (through Dec 2025)"
+note = "5.3 ppt PFOS peak in EPA UCMR 5 — 1.3x EPA's 4 ppt MCL (effective 2029) and 2.7x Denmark's 2 ppt cap."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Dec 2025."
+
+[[violation]]
+date = "2022-10-01"
+rule = "RTCR (Rule 111)"
+contaminant = "E. coli (Revised Total Coliform Rule)"
+summary = "EPA SDWIS health-based RTCR E. coli MCL violation (code 1A) recorded in Oct 2022 (part of 13 health violations since 2020)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/PR0003293/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2020-11-01"
+rule = "IESWTR (Rule 122)"
+contaminant = "Surface Water Turbidity / Filtration"
+summary = "EPA SDWIS health-based IESWTR monthly turbidity Treatment Technique violation (code 44) recorded in Nov 2020 (following 4 turbidity violations in Oct 2020)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/PR0003293/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2020-07-01"
+rule = "Stage 2 DBPR (Rule 220)"
+contaminant = "TTHM & HAA5 Disinfection Byproducts"
+summary = "EPA SDWIS health-based Stage 2 DBPR MCL exceedances for both TTHM (2950) and HAA5 (2456) recorded in Jul 2020."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/PR0003293/IS_HEALTH_BASED_IND/Y/JSON"

@@ -700,7 +700,7 @@
     });
   }
 
-  // Interactive 48-State U.S. Tile Map
+  // Interactive U.S. Tile Map (50 States + DC & PR)
   const usMapSvg = document.getElementById("us-map-svg");
   if (usMapSvg) {
     const tiles = Array.from(usMapSvg.querySelectorAll("[data-us-tile]"));
@@ -771,7 +771,7 @@
     });
   }
 
-  // National 242-City Tap Explorer
+  // National City Tap Explorer
   const ncTbody = document.getElementById("nc-tbody");
   if (ncTbody) {
     const ncSearch = document.getElementById("nc-search");

@@ -1,0 +1,39 @@
+# Juneau tap check from EPA SDWIS & UCMR 5 (2025).
+
+id = "juneau"
+name = "Juneau"
+utility = "City and Borough of Juneau Water Utility"
+pwsid = "AK2110342"
+population = 38526
+source_water = "Surface water & groundwater (Salmon Creek Reservoir & Last Chance Basin wells)"
+year = 2025
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/AK2110342/JSON"
+note = "Alaska's state capital (38.5k residents). Clean across primary federal checks: 0.0 ppb 90th-percentile tap lead (2025, down from 0.6 ppb in 2022), non-detect regulated PFAS across EPA UCMR 5 monitoring through Aug 2025, and 0 SDWIS health violations since 2020."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.6
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31; high = 2022)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS (0.6 ppb in 2022)."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Aug 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Aug 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Aug 2025."

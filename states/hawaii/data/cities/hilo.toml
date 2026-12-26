@@ -1,0 +1,39 @@
+# Hilo tap check from EPA SDWIS & UCMR 5 (2022-2024).
+
+id = "hilo"
+name = "Hilo (Hawaiʻi Island)"
+utility = "County of Hawaiʻi Department of Water Supply"
+pwsid = "HI0000101"
+population = 39477
+source_water = "Groundwater & surface water (Hilo basal wells & Wailuku River mountain intakes)"
+year = 2024
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/HI0000101/JSON"
+note = "Largest public water system on Hawaiʻi Island (39.5k residents). Clean across primary federal checks: 0.0 ppb 90th-percentile lead (2022, also 0.0 ppb in 2019), non-detect regulated PFAS through Oct 2024, and 0 SDWIS health violations since 2020 — though Big Island holds the majority of Hawaii's unlined cesspools and rural catchment households."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2022
+basis = "90th percentile (EPA SDWIS LCR, period ending 2022-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across 2016, 2019, and 2022."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Oct 2024."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Oct 2024."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Oct 2024."

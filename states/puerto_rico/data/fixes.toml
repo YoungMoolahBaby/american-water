@@ -1,0 +1,131 @@
+# Puerto Rico drinking water: treatment fixes, tradeoffs, and local project costs.
+
+[[fix]]
+id = "lead_line_replacement"
+name = "Full lead service line replacement"
+scale = "pipe"
+addresses = ["lead"]
+cost_low = 10000
+cost_high = 15000
+cost_unit = "per service line"
+years_low = 5
+years_high = 10
+tradeoffs = "Eliminates the 218 projected lead/GRR service lines statewide, though elevated 6–7 ppb tap lead in San Juan and Caguas also requires optimized corrosion control for indoor premise plumbing."
+source = "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements"
+
+[[fix]]
+id = "corrosion_control"
+name = "Corrosion control treatment (orthophosphate / pH)"
+scale = "plant"
+addresses = ["lead", "copper"]
+cost_low = 1
+cost_high = 5
+cost_unit = "per person/yr (est.)"
+years_low = 1
+years_high = 2
+tradeoffs = "Stabilizes soft tropical surface water to curb indoor lead leaching in Caguas (7.0 ppb) and San Juan (6.0 ppb) without replacing household plumbing."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "gac_filtration"
+name = "Granular Activated Carbon (GAC) plant"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "tthm", "haa5"]
+cost_low = 1000
+cost_high = 4500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "EPA Best Available Technology for the 28 PRASA networks exceeding 2024 PFAS MCLs (1.83M residents) and high-DOC tropical DBP precursors, though requiring resilient pre-filtration against storm turbidity."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "anion_ion_exchange"
+name = "Anion exchange treatment"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic"]
+cost_low = 1500
+cost_high = 3500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "Compact PFAS removal for land-constrained PRASA wellheads and urban filtration plants, though generating spent resin requiring regulated disposal."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "radium_softening_hmo"
+name = "Radium removal (HMO media or cation softening)"
+scale = "plant"
+addresses = ["radium", "gross_alpha", "manganese"]
+cost_low = 1000
+cost_high = 3000
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Removes natural radionuclides from karst groundwater wells where present."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "iron_manganese_biofiltration"
+name = "Enhanced coagulation, clarification & gravity filtration"
+scale = "plant"
+addresses = ["manganese", "arsenic"]
+cost_low = 1500
+cost_high = 2500
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Upgrades surface-water turbidity removal and backup-power filtration resilience to eliminate chronic IESWTR violations in San Juan, Ponce, and Aguadilla."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "centralized_ro"
+name = "Centralized Reverse Osmosis (RO) plant"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic", "radium", "gross_alpha", "manganese", "tthm", "haa5"]
+cost_low = 2500
+cost_high = 5000
+cost_unit = "per person capex (est.)"
+years_low = 4
+years_high = 7
+tradeoffs = "Broad-spectrum PFAS and brackish-coastal removal, but energy-intensive on Puerto Rico's fragile electrical grid."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "source_protection"
+name = "Watershed reforestation, reservoir dredging & source protection"
+scale = "source"
+addresses = ["nitrate"]
+cost_low = 50
+cost_high = 300
+cost_unit = "per person over 10 yrs (est.)"
+years_low = 5
+years_high = 15
+tradeoffs = "Reduces sediment and turbidity loading into Carraizo, La Plata, and Dos Bocas reservoirs before storm events overwhelm treatment plants."
+source = "https://www.epa.gov/sourcewaterprotection"
+
+[[fix]]
+id = "pou_reverse_osmosis"
+name = "Under-sink Reverse Osmosis (NSF/ANSI 58)"
+scale = "home"
+addresses = ["lead", "copper", "pfoa", "pfos", "pfhxs", "manganese", "arsenic", "radium", "gross_alpha", "nitrate", "tthm", "haa5"]
+cost_low = 300
+cost_high = 800
+cost_unit = "per home upfront (+$100–$200/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Immediate household protection against PFAS and lead, though unaffordable for lower-income households without subsidy."
+source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+
+[[fix]]
+id = "pou_nsf53_carbon"
+name = "Certified carbon filter (NSF/ANSI 53)"
+scale = "home"
+addresses = ["lead", "pfoa", "pfos", "pfhxs", "tthm", "haa5"]
+cost_low = 50
+cost_high = 250
+cost_unit = "per home upfront (+$60–$150/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Affordable interim tap protection for PFAS (San Juan, Ponce, Aguadilla, Caguas) and lead when cartridges are replaced on schedule; does not replace boil-water disinfection during turbidity outages."
+source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"

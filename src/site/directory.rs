@@ -1,4 +1,4 @@
-//! 48-state National Pyramid Directory (site/states.html).
+//! 52-jurisdiction National Pyramid Directory (site/index.html: 50 states + D.C. & Puerto Rico).
 
 #![forbid(unsafe_code)]
 
@@ -10,9 +10,10 @@ use crate::number;
 use crate::profile::{ClimateProfile, PyramidTier};
 use std::fmt::Write as _;
 
-/// 11x7 contiguous U.S. tile cartogram coordinates (col, row), zero overlaps.
+/// 11x7 U.S. tile cartogram coordinates (col, row) for all 50 states + D.C. & Puerto Rico, zero overlaps.
 fn us_tile_coords(short: &str) -> Option<(usize, usize)> {
     match short {
+        "AK" => Some((0, 0)),
         "ME" => Some((10, 0)),
         "WA" => Some((0, 1)),
         "MT" => Some((2, 1)),
@@ -55,12 +56,15 @@ fn us_tile_coords(short: &str) -> Option<(usize, usize)> {
         "TN" => Some((5, 5)),
         "NC" => Some((6, 5)),
         "SC" => Some((7, 5)),
+        "DC" => Some((9, 5)),
+        "HI" => Some((0, 6)),
         "TX" => Some((3, 6)),
         "LA" => Some((4, 6)),
         "MS" => Some((5, 6)),
         "AL" => Some((6, 6)),
         "GA" => Some((7, 6)),
         "FL" => Some((8, 6)),
+        "PR" => Some((10, 6)),
         _ => None,
     }
 }
@@ -86,8 +90,8 @@ fn render_us_tile_map(rows: &[StateDirectoryRow], triage: &[ComputedTriage]) -> 
         r#"    <div class="card us-map-card">
       <div class="card-head">
         <div>
-          <h2 class="section-h2" style="margin:0">American Water at a Glance — Interactive 48-State Map</h2>
-          <p class="card-desc">Every tile links to a state&rsquo;s verified scorecard, city tap checks, and governance seams. Switch the lens to see where each drinking-water risk concentrates nationwide.</p>
+          <h2 class="section-h2" style="margin:0">American Water at a Glance — All 50 States, D.C. &amp; Puerto Rico</h2>
+          <p class="card-desc">Every tile links to a full verified scorecard, city tap checks, and governance seams. Switch the lens to see where each drinking-water risk concentrates nationwide.</p>
         </div>
       </div>
       <div class="us-map-controls" role="group" aria-label="Map color lens">
@@ -112,7 +116,7 @@ fn render_us_tile_map(rows: &[StateDirectoryRow], triage: &[ComputedTriage]) -> 
         </div>
       </div>
       <div class="us-map-wrap">
-        <svg id="us-map-svg" viewBox="0 0 704 446" role="img" aria-label="Interactive 48-state U.S. water risk tile map">
+        <svg id="us-map-svg" viewBox="0 0 704 446" role="img" aria-label="Interactive U.S. water risk tile map covering all 50 states, D.C., and Puerto Rico">
 "#,
     );
 
@@ -231,7 +235,7 @@ fn render_us_tile_map(rows: &[StateDirectoryRow], triage: &[ComputedTriage]) -> 
     out.push_str(
         r#"        </svg>
       </div>
-      <div class="us-map-foot small muted">Gold dot marks the flagship <strong>L4 Blueprint Apex</strong> (Minnesota). All 47 other contiguous states are at <strong>L3 Metro Taps</strong>.</div>
+      <div class="us-map-foot small muted">Gold dot marks the flagship <strong>L4 Blueprint Apex</strong> (Minnesota). All 51 other tracked U.S. jurisdictions (49 states + D.C. &amp; Puerto Rico) are at <strong>L3 Metro Taps</strong>.</div>
     </div>
 "#,
     );
@@ -263,7 +267,7 @@ fn render_national_cities_section(cities: &[NationalCityRow]) -> String {
       <div class="card-head">
         <div>
           <h2 class="section-h2" style="margin:0">National {total}-City Tap Explorer ({} Residents)</h2>
-          <p class="card-desc">Search, filter, and rank every city tap check across all 48 lower states on primary EPA SDWIS lead (90th pct), health violations, and EPA UCMR 5 PFAS data. Click any city to jump directly into its tap dossier.</p>
+          <p class="card-desc">Search, filter, and rank every city tap check across all 50 states, D.C., and Puerto Rico on primary EPA SDWIS lead (90th pct), health violations, and EPA UCMR 5 PFAS data. Click any city to jump directly into its tap dossier.</p>
         </div>
       </div>
       <div class="toolbar" id="nc-toolbar">
@@ -383,9 +387,9 @@ pub fn build_national_directory(rows: &[StateDirectoryRow], states: &[SiteStateL
     build_national_directory_with_cities(rows, &[], states)
 }
 
-/// Build the unified National Pyramid Directory (`site/states.html`) ranking
-/// and comparing every tracked U.S. state from L4 Blueprint apex down to L1 federal baseline,
-/// paired with an interactive 48-state U.S. SVG tile map, 6-pillar federal Priority Triage,
+/// Build the unified National Pyramid Directory (`site/index.html`) ranking
+/// and comparing every tracked U.S. jurisdiction from L4 Blueprint apex down to L1 federal baseline,
+/// paired with an interactive 52-tile U.S. SVG map (50 states + D.C. & PR), 6-pillar federal Priority Triage,
 /// and the searchable National City Tap Explorer.
 pub fn build_national_directory_with_cities(
     rows: &[StateDirectoryRow],
@@ -447,8 +451,8 @@ pub fn build_national_directory_with_cities(
         .collect();
     let (queue_heading, queue_desc, queue_badge_cls, queue_badge_txt) = if all_l1_done {
         (
-            "Priority Triage: Worst L3 States Next for L4 Engineering Blueprint",
-            "All 48 contiguous U.S. states have graduated from L1 Federal Baseline to L3 Metro Taps or L4 Blueprint — these highest-severity L3 states are next in queue for Goodhart-gated L4 engineering blueprints, ranked across 6 uniform federal risk pillars.",
+            "Priority Triage: Worst L3 Jurisdictions Next for L4 Engineering Blueprint",
+            "All 50 U.S. states, D.C., and Puerto Rico have graduated from L1 Federal Baseline to L3 Metro Taps or L4 Blueprint — these highest-severity L3 jurisdictions are next in queue for Goodhart-gated L4 engineering blueprints, ranked across 6 uniform federal risk pillars.",
             "tier-3",
             "L3 &rarr; L4 next",
         )
@@ -490,8 +494,8 @@ pub fn build_national_directory_with_cities(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>American Water — 48-State Priority Triage &amp; Pyramid</title>
-  <meta name="description" content="Ranks all {n_total} contiguous U.S. states on uniform federal drinking-water risk (EPA ECHO health violations, UCMR 5 PFAS, lead density, capital backlog, private wells, home use) to find where help is needed most.">
+  <title>American Water — 50 States, D.C. &amp; Puerto Rico Priority Triage</title>
+  <meta name="description" content="Ranks all 50 U.S. states, D.C., and Puerto Rico ({n_total} jurisdictions) on uniform federal drinking-water risk (EPA ECHO health violations, UCMR 5 PFAS, lead density, capital backlog, private wells, home use) to find where help is needed most.">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -504,11 +508,11 @@ pub fn build_national_directory_with_cities(
         html,
         r#"    <div class="container header-inner">
       <div>
-        <div class="brand">American Water <span class="tier-badge tier-4 mono">{n_total} States</span></div>
-        <div class="tagline">Ranking all {n_total} contiguous U.S. states on uniform federal drinking-water risk — finding where help is needed most, then diamonding upward</div>
+        <div class="brand">American Water <span class="tier-badge tier-4 mono">50 States + DC &amp; PR</span></div>
+        <div class="tagline">Ranking all 50 U.S. states, D.C., and Puerto Rico on uniform federal drinking-water risk — finding where help is needed most, then diamonding upward</div>
       </div>
       <div class="meta-pills mono">
-        <span>{n_total} states</span>
+        <span>{n_total} jurisdictions</span>
         <span>{n_l4} L4 blueprint</span>
         <span>{n_l3} L3 metro taps</span>
         <span>{total_cities} cities checked</span>
@@ -541,7 +545,7 @@ pub fn build_national_directory_with_cities(
       <article class="kpi-card">
         <div class="kpi-label">Combined 20-yr EPA need</div>
         <div class="kpi-big mono">${}B</div>
-        <div class="kpi-foot">${}/resident avg across {n_total} states (7th DWINSA + 2022 CWNS)</div>
+        <div class="kpi-foot">${}/resident avg across {n_total} jurisdictions (7th DWINSA + 2022 CWNS)</div>
       </article>
       <article class="kpi-card">
         <div class="kpi-label">UCMR 5 PFAS &gt; EPA limits</div>
@@ -663,7 +667,7 @@ pub fn build_national_directory_with_cities(
         r#"      </div>
       <details class="ref-details" style="margin-top:0.75rem">
         <summary class="ref-summary">How the 6-pillar Priority Triage Score works (zero hidden weights)</summary>
-        <p class="small muted" style="margin:0.45rem 0 0">Every state is scored on the exact same 6 uniform federal datasets using equal-weighted mid-rank percentiles (0 = best in the Lower 48, 100 = worst): (1) <strong>Tap Health Violations</strong> — EPA ECHO/SDWIS 2026 active CWS 3-year health-violation rate + 1.5&times; EPA Serious Violator rate (using system failure rates rather than raw city headcount so one large-city flag like New York City does not obscure chronic statewide breakdowns in West Virginia, Louisiana, and New Mexico); (2) <strong>PFAS Exceedance</strong> — EPA UCMR 5 July 2026 average of % tested utilities and % tested population with a sample above 2024 federal PFAS MCLs; (3) <strong>Lead Density</strong> — EPA Sept 2025 updated lead + GRR lines per 1,000 Census 2025 residents; (4) <strong>Capital Backlog / Person</strong> — EPA 7th DWINSA + 2022 CWNS 20-year need divided by Census 2025 population; (5) <strong>Private-Well Blind Spot</strong> — USGS 2015 self-supplied domestic residents as % of population; (6) <strong>Home Water Use</strong> — USGS 2015 public-supply L/day. Switch to <strong>Total Scale</strong> in the toolbar below to rank by raw total people &amp; dollars hit instead of per-person severity.</p>
+        <p class="small muted" style="margin:0.45rem 0 0">Every jurisdiction is scored on the exact same 6 uniform federal datasets using equal-weighted mid-rank percentiles (0 = best of all 52, 100 = worst): (1) <strong>Tap Health Violations</strong> — EPA ECHO/SDWIS 2026 active CWS 3-year health-violation rate + 1.5&times; EPA Serious Violator rate (using system failure rates rather than raw city headcount so one large-city flag like New York City does not obscure chronic systemwide breakdowns in Puerto Rico, West Virginia, and Louisiana); (2) <strong>PFAS Exceedance</strong> — EPA UCMR 5 July 2026 average of % tested utilities and % tested population with a sample above 2024 federal PFAS MCLs; (3) <strong>Lead Density</strong> — EPA Sept 2025 updated lead + GRR lines per 1,000 Census 2025 residents; (4) <strong>Capital Backlog / Person</strong> — EPA 7th DWINSA + 2022 CWNS 20-year need divided by Census 2025 population; (5) <strong>Private-Well Blind Spot</strong> — USGS 2015 self-supplied domestic residents as % of population; (6) <strong>Home Water Use</strong> — USGS 2015 public-supply L/day. Switch to <strong>Total Scale</strong> in the toolbar below to rank by raw total people &amp; dollars hit instead of per-person severity.</p>
       </details>
     </div>
 
@@ -875,7 +879,7 @@ pub fn build_national_directory_with_cities(
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>Generated directly from validated per-state TOML packs (<code>data/</code> + <code>states/*/data/</code>) via <code>cargo run -- site</code>.</div>
-      <div class="muted">Priority Triage uses uniform primary federal datasets across all 48 lower states: U.S. Census Vintage 2025, EPA ECHO/SDWIS (2026), EPA UCMR 5 (July 2026), EPA 7th DWINSA + Sept 2025 Service Line Projections, EPA 2022 CWNS, and USGS 2015.</div>
+      <div class="muted">Priority Triage uses uniform primary federal datasets across all 50 states, D.C., and Puerto Rico: U.S. Census Vintage 2025, EPA ECHO/SDWIS (2026), EPA UCMR 5 (July 2026), EPA 7th DWINSA + Sept 2025 Service Line Projections, EPA 2022 CWNS, and USGS 2015.</div>
     </div>
   </footer>
 </body>
@@ -896,7 +900,7 @@ pub fn build_states_redirect_html() -> String {
   <link rel="canonical" href="index.html">
 </head>
 <body>
-  <p>American Water&rsquo;s 48-state hub now lives at <a href="index.html">index.html</a>.</p>
+  <p>American Water&rsquo;s national hub (50 states, D.C. &amp; Puerto Rico) now lives at <a href="index.html">index.html</a>.</p>
 </body>
 </html>
 "#

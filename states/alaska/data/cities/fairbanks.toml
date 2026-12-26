@@ -1,0 +1,47 @@
+# Fairbanks tap check from EPA SDWIS & UCMR 5 (2025).
+
+id = "fairbanks"
+name = "Fairbanks (Golden Heart)"
+utility = "Golden Heart Utilities"
+pwsid = "AK2310730"
+population = 78324
+source_water = "Groundwater (Tanana River alluvial aquifer wells)"
+year = 2025
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Alaska's #2 utility serving 78k Interior residents. EPA SDWIS records 2.4 ppb 90th-percentile lead (2025, 2.5 ppb in 2022) and 0 health violations since 2020, while EPA UCMR 5 entry-point samples through Jan 2025 reached 5.4 ppt PFOA (above EPA's 4 ppt MCL) and 8.8 ppt PFHxS (combined 14.2 ppt — 7.1x Denmark's 2 ppt legal cap)."
+
+[[reading]]
+standard = "lead"
+value = 2.4
+low = 2.4
+high = 2.5
+unit = "ppb"
+year = 2025
+basis = "90th percentile (EPA SDWIS LCR, period ending 2025-12-31; high = 2022)"
+note = "0.0024 mg/L (2.4 ppb) 90th-percentile tap lead in EPA SDWIS (2.5 ppb in 2022); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap, though above EPA's 0 ppb health goal."
+
+[[reading]]
+standard = "pfoa"
+value = 5.4
+low = 5.4
+high = 5.4
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 peak entry-point sample (through Jan 2025)"
+note = "5.4 ppt PFOA peak in EPA UCMR 5 — 1.35x EPA's 4 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Jan 2025."
+
+[[reading]]
+standard = "pfhxs"
+value = 8.8
+low = 8.8
+high = 8.8
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 peak entry-point sample (through Jan 2025)"
+note = "8.8 ppt PFHxS peak in EPA UCMR 5 — below EPA's 10 ppt MCL, but pushes combined PFOA+PFHxS to 14.2 ppt (7.1x Denmark's 2 ppt cap)."

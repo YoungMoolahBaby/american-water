@@ -1,0 +1,54 @@
+# Utqiagvik (Barrow) tap check from EPA SDWIS & UCMR 5 (2024-2026).
+
+id = "utqiagvik"
+name = "Utqiagvik / Barrow (BUECI)"
+utility = "Barrow Utilities and Electric Cooperative, Inc. (BUECI)"
+pwsid = "AK2320078"
+population = 4900
+source_water = "Surface water (Isatkoak Lagoon, Arctic North Slope)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "America's northernmost public water utility (4,900 Arctic residents). Tap lead is 0.0 ppb (2026), yet EPA UCMR 5 samples through Dec 2024 hit 46.3 ppt PFOS (11.6x EPA's 4 ppt MCL) and 18.5 ppt PFHxS (1.85x EPA's 10 ppt MCL — the worst regulated PFAS peak in Alaska), alongside an Oct 2024 EPA SDWIS SWTR filtration/disinfection health violation."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS across 2023, 2025, and 2026."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2024
+note = "Not detected at UCMR 5 reporting limits through Dec 2024."
+
+[[reading]]
+standard = "pfos"
+value = 46.3
+low = 46.3
+high = 46.3
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 peak entry-point sample (through Dec 2024)"
+note = "46.3 ppt PFOS peak in EPA UCMR 5 — 11.6x EPA's 4 ppt MCL (effective 2029) and 23x Denmark's 2 ppt sum-of-4-PFAS cap."
+
+[[reading]]
+standard = "pfhxs"
+value = 18.5
+low = 18.5
+high = 18.5
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 peak entry-point sample (through Dec 2024)"
+note = "18.5 ppt PFHxS peak in EPA UCMR 5 — 1.85x EPA's 10 ppt PFHxS MCL and MCLG (combined PFOS+PFHxS reaches 64.8 ppt)."
+
+[[violation]]
+date = "2024-10-01"
+rule = "SWTR (Rule 121)"
+contaminant = "Surface Water Treatment / Filtration"
+summary = "EPA SDWIS health-based Surface Water Treatment Rule (SWTR) Treatment Technique violation (code 41) recorded in Oct 2024."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/AK2320078/IS_HEALTH_BASED_IND/Y/JSON"

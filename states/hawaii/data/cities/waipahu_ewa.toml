@@ -1,0 +1,39 @@
+# Waipahu-Ewa-Waianae tap check from EPA SDWIS & UCMR 5 (2018-2023).
+
+id = "waipahu_ewa"
+name = "Waipahu–Ewa–Waianae (Oʻahu)"
+utility = "Honolulu Board of Water Supply (BWS)"
+pwsid = "HI0000335"
+population = 217479
+source_water = "Groundwater (Pearl Harbor & Ewa basalt aquifers, plus planned Kalaeloa desalination)"
+year = 2023
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/HI0000335/JSON"
+note = "Hawaii's #2 public water system serving 217k West Oʻahu residents. Clean across primary federal checks: 0.0 ppb 90th-percentile lead (2018), non-detect regulated PFAS across EPA UCMR 5 monitoring through Nov 2023, and 0 SDWIS health violations since 2020 — though West Oʻahu faces long-term aquifer chloride and growth pressure."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 0.0
+unit = "ppb"
+year = 2018
+basis = "90th percentile (EPA SDWIS LCR, period ending 2018-12-31)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through Nov 2023."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through Nov 2023."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through Nov 2023."

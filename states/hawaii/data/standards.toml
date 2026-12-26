@@ -1,0 +1,186 @@
+# Hawaii drinking water: federal legal bar vs. health bar.
+
+[[standard]]
+id = "lead"
+name = "Lead"
+unit = "ppb"
+why_gap = "Federal rules only trigger action when more than 10% of sampled homes exceed 15 ppb (dropping to 10 ppb in November 2027), even though EPA states there is no safe level of lead."
+[standard.legal]
+value = 15.0
+label = "EPA Action Level, 90th pct"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "EPA's Lead and Copper Rule Improvements lower the action level to 10 ppb in November 2027."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "No known safe blood lead level."
+
+[[standard]]
+id = "copper"
+name = "Copper"
+unit = "ppb"
+why_gap = "EPA sets both the action level and health goal at 1,300 ppb (1.3 ppm) based on short-term gastrointestinal risk."
+[standard.legal]
+value = 1300.0
+label = "EPA Action Level, 90th pct"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 1300.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfoa"
+name = "PFOA (PFAS)"
+unit = "ppt"
+why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (effective 2029). Hawaii DOH adopts federal EPA PFAS MCLs."
+[standard.legal]
+value = 4.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfos"
+name = "PFOS (PFAS)"
+unit = "ppt"
+why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+[standard.legal]
+value = 4.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfhxs"
+name = "PFHxS (PFAS)"
+unit = "ppt"
+why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025)."
+[standard.legal]
+value = 10.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "arsenic"
+name = "Arsenic"
+unit = "ppb"
+why_gap = "EPA's health goal is 0 ppb (cancer risk), but the federal legal limit is 10 ppb as a cost-and-feasibility compromise."
+[standard.legal]
+value = 10.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "nitrate"
+name = "Nitrate (as N)"
+unit = "ppm"
+why_gap = "Federal legal limit and health goal are both 10 ppm to prevent infant methemoglobinemia (blue baby syndrome), though epidemiology flags lower chronic risks."
+[standard.legal]
+value = 10.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "manganese"
+name = "Manganese"
+unit = "ppb"
+why_gap = "There is no enforceable federal health limit for manganese; EPA sets only an unenforceable 50 ppb Secondary MCL for taste and staining and a 300 ppb lifetime health advisory."
+[standard.health]
+value = 300.0
+label = "EPA lifetime health advisory"
+source = "https://www.epa.gov/sdwa/drinking-water-health-advisories-has"
+note = "Many state health agencies advise 100 ppb for bottle-fed infants."
+
+[[standard]]
+id = "radium"
+name = "Combined Radium (226 + 228)"
+unit = "pCi/L"
+why_gap = "EPA's health goal for radioactive radium is 0 pCi/L, while the legal limit allows up to 5 pCi/L."
+[standard.legal]
+value = 5.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "gross_alpha"
+name = "Gross Alpha Particle Activity"
+unit = "pCi/L"
+why_gap = "EPA's health goal is 0 pCi/L (cancer risk), while the legal limit is 15 pCi/L."
+[standard.legal]
+value = 15.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "tthm"
+name = "Total Trihalomethanes (TTHM)"
+unit = "ppb"
+why_gap = "Regulated as a four-compound disinfection byproduct group at 80 ppb even though individual compounds carry an EPA health goal of 0 ppb."
+health_note = "No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb."
+[standard.legal]
+value = 80.0
+label = "EPA MCL (LRAA)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "haa5"
+name = "Haloacetic Acids (HAA5)"
+unit = "ppb"
+why_gap = "Regulated as a five-compound disinfection byproduct group at 60 ppb even though dichloroacetic acid has an EPA health goal of 0 ppb."
+health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb."
+[standard.legal]
+value = 60.0
+label = "EPA MCL (LRAA)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "hi_545l_island_home_use_and_red_hill_aquifer_risk_vs_singapore"
+topic = "545 L/day island home use (3.9x Singapore's 141 L/day) & Oʻahu Red Hill aquifer redundancy shock"
+standard_ids = ["pfhxs", "pfoa", "pfos"]
+flagship_now = "Honolulu (631k): 0.0 ppb lead & 3.0 ppt PFHxS (passes EPA 10 ppt, >Denmark 2 ppt cap); Waipahu-Ewa, Wailuku (Maui), Hilo & Lihue-Kapaa: 0.0 ppb lead, ND PFAS & 0 SDWIS violations"
+metro_worst = "545 L/person/day public-supply residential use across finite volcanic island aquifers; Nov 2021 Red Hill Navy fuel spill forced Honolulu BWS to shut down Halawa Shaft (20% of urban Honolulu capacity)"
+global_best = "141 L/day urban home use, 100% WHO tap compliance & 65% weather-proof NEWater/desalination capacity"
+global_place = "Singapore"
+why_gap = "Hawaii's volcanic basalt aquifers deliver clean baseline tap water (100% 3-year ECHO compliance, 0 UCMR 5 PFAS exceedances, 0 projected lead lines), but 545 L/day consumption and military fuel/legacy plantation plumes leave island supply margins thin."
+source = "https://doi.org/10.5066/F7TB15V5"
+
+[[global_benchmark]]
+id = "hi_5_6b_backlog_and_88k_cesspools_vs_netherlands"
+topic = "$5.6B ($3,908/person) 20-year water/sewer backlog & ~88,000 unlined cesspools threatening coastal reefs and groundwater"
+standard_ids = ["nitrate", "lead"]
+flagship_now = "All 5 major county systems across Oʻahu, Maui, Hawaiʻi Island, and Kauaʻi hold 0 SDWIS health violations since 2020 and 0.0 ppb tap lead"
+metro_worst = "$3.34B clean-water need (CWNS: #4 highest per-capita secondary treatment & conveyance backlog in U.S.) + $2.31B drinking-water need (DWINSA), alongside Act 125's 2050 deadline to convert ~88,000 cesspools"
+global_best = "99.83% tap compliance & unified sewer/drinking-water asset management across consolidated public utilities"
+global_place = "Netherlands"
+why_gap = "Unlined cesspools discharge raw sewage directly into volcanic soils and coastal waters on Big Island, Maui, Kauaʻi, and rural Oʻahu, driving $3,908/resident in combined 20-year water and wastewater capital needs."
+source = "https://www.epa.gov/system/files/other-files/2023-09/7th%20DWINSA%20Total%20Need.xlsx"

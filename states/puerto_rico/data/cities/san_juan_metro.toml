@@ -1,0 +1,68 @@
+# San Juan Metro (PRASA Metropolitano) tap check from EPA SDWIS & UCMR 5 (2016-2026).
+
+id = "san_juan_metro"
+name = "San Juan Metro (PRASA Metropolitano)"
+utility = "Puerto Rico Aqueduct and Sewer Authority (PRASA / AAA)"
+pwsid = "PR0002591"
+population = 1084637
+source_water = "Surface water (Sergio Cuevas / Carraizo Reservoir, Superaqueduct / Dos Bocas & La Plata Reservoir)"
+year = 2026
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Puerto Rico's flagship system serving 1.08M residents across San Juan, Bayamon, Carolina, Guaynabo, and Trujillo Alto (34% of the entire island). EPA UCMR 5 through Jan 2025 hit 10.9 ppt PFOA (2.7x EPA's 4 ppt MCL) and 7.8 ppt PFOS (1.95x EPA's 4 ppt MCL); EPA SDWIS logs 58 health-based IESWTR turbidity/filtration violations since 2020 (through Apr 2026, EPA Serious Violator), and its last SDWIS LCR lead record (2016) was 6.0 ppb (>Dutch 5 ppb cap)."
+
+[[reading]]
+standard = "lead"
+value = 6.0
+low = 6.0
+high = 6.0
+unit = "ppb"
+year = 2016
+basis = "90th percentile (latest EPA SDWIS LCR record, period ending 2016-12-31)"
+note = "0.006 mg/L (6.0 ppb) 90th-percentile tap lead in EPA SDWIS (2016 — no newer LCR result reported in EPA Envirofacts); passes EPA's 15 ppb Action Level but exceeds the Netherlands' 5 ppb statutory cap."
+
+[[reading]]
+standard = "pfoa"
+value = 10.9
+low = 10.9
+high = 10.9
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 peak entry-point sample (through Jan 2025)"
+note = "10.9 ppt PFOA peak in EPA UCMR 5 — 2.7x EPA's 4 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 7.8
+low = 7.8
+high = 7.8
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 peak entry-point sample (through Jan 2025)"
+note = "7.8 ppt PFOS peak in EPA UCMR 5 — 1.95x EPA's 4 ppt MCL (effective 2029; combined PFOA+PFOS reaches 18.7 ppt, 9.4x Denmark's 2 ppt cap)."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Jan 2025."
+
+[[violation]]
+date = "2026-04-01"
+rule = "IESWTR (Rule 122)"
+contaminant = "Surface Water Turbidity / Filtration"
+summary = "EPA SDWIS health-based IESWTR single combined filter effluent turbidity Treatment Technique violation (code 43) — part of 58 health violations since 2020 (EPA Serious Violator)."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/PR0002591/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2026-02-01"
+rule = "IESWTR (Rule 122)"
+contaminant = "Surface Water Turbidity / Filtration"
+summary = "EPA SDWIS health-based IESWTR monthly combined filter effluent turbidity Treatment Technique violation (code 44) recorded in Feb 2026."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/PR0002591/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2025-05-01"
+rule = "IESWTR (Rule 122)"
+contaminant = "Surface Water Turbidity / Filtration"
+summary = "Multiple EPA SDWIS health-based IESWTR turbidity Treatment Technique violations (codes 43 & 44) recorded in May 2025."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/PR0002591/IS_HEALTH_BASED_IND/Y/JSON"

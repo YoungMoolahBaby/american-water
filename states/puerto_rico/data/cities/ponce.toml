@@ -1,0 +1,55 @@
+# Ponce (PRASA Ponce Urbano) tap check from EPA SDWIS & UCMR 5 (2022-2024).
+
+id = "ponce"
+name = "Ponce (PRASA Ponce Urbano)"
+utility = "Puerto Rico Aqueduct and Sewer Authority (PRASA / AAA)"
+pwsid = "PR0003824"
+population = 113972
+source_water = "Surface water (Lago Cerrillos / Rio Portugues & Ponce filtration plants)"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Southern Puerto Rico's largest utility (114k residents). Fails all three primary EPA 2024 PFAS limits simultaneously in UCMR 5 through Mar 2024 — 25.6 ppt PFOS (6.4x EPA MCL), 16.7 ppt PFHxS (1.7x EPA MCL), and 5.1 ppt PFOA (1.3x EPA MCL; combined 47.4 ppt = 23.7x Denmark's 2 ppt cap) — alongside 17 EPA SDWIS IESWTR turbidity/filtration health violations since 2020 (through Jan 2024). No LCR lead result reported in EPA SDWIS."
+
+[[reading]]
+standard = "pfoa"
+value = 5.1
+low = 5.1
+high = 5.1
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 peak entry-point sample (through Mar 2024)"
+note = "5.1 ppt PFOA peak in EPA UCMR 5 — 1.3x EPA's 4 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+value = 25.6
+low = 25.6
+high = 25.6
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 peak entry-point sample (through Mar 2024)"
+note = "25.6 ppt PFOS peak in EPA UCMR 5 — 6.4x EPA's 4 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfhxs"
+value = 16.7
+low = 16.7
+high = 16.7
+unit = "ppt"
+year = 2024
+basis = "EPA UCMR 5 peak entry-point sample (through Mar 2024)"
+note = "16.7 ppt PFHxS peak in EPA UCMR 5 — 1.67x EPA's 10 ppt PFHxS MCL and MCLG (combined PFOA+PFOS+PFHxS reaches 47.4 ppt)."
+
+[[violation]]
+date = "2024-01-01"
+rule = "IESWTR (Rule 122)"
+contaminant = "Surface Water Turbidity / Filtration"
+summary = "EPA SDWIS health-based IESWTR turbidity Treatment Technique violation (code 43) recorded in Jan 2024 — part of 17 health violations since 2020."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/PR0003824/IS_HEALTH_BASED_IND/Y/JSON"
+
+[[violation]]
+date = "2023-08-01"
+rule = "IESWTR (Rule 122)"
+contaminant = "Surface Water Turbidity / Filtration"
+summary = "Multiple EPA SDWIS health-based IESWTR turbidity Treatment Technique violations (codes 43 & 44) recorded in Aug 2023."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/PR0003824/IS_HEALTH_BASED_IND/Y/JSON"

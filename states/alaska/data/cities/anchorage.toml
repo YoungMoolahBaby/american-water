@@ -1,0 +1,47 @@
+# Anchorage tap check from EPA SDWIS & UCMR 5 (2023-2024).
+
+id = "anchorage"
+name = "Anchorage (AWWU)"
+utility = "Anchorage Water and Wastewater Utility (Municipality of Anchorage)"
+pwsid = "AK2210906"
+population = 221351
+source_water = "Surface water & groundwater (Eklutna Lake, Ship Creek & supplemental Anchorage wells)"
+year = 2024
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+note = "Alaska's largest utility (221k residents — 67% of Alaska's UCMR 5 PFAS exceedance population). EPA SDWIS records 0.0 ppb 90th-percentile tap lead (2024, down from 1.56 ppb in 2021) and 0 health violations since 2020, but EPA UCMR 5 entry-point samples hit 11.2 ppt PFHxS (over EPA's 10 ppt MCL) and 9.1 ppt PFOA (2.3x EPA's 4 ppt MCL) through Oct 2023."
+
+[[reading]]
+standard = "lead"
+value = 0.0
+low = 0.0
+high = 1.56
+unit = "ppb"
+year = 2024
+basis = "90th percentile (EPA SDWIS LCR, period ending 2024-12-31; high = 2021)"
+note = "0 mg/L (0.0 ppb) 90th-percentile tap lead in EPA SDWIS (down from 1.56 ppb in 2021); meets EPA's 15 ppb Action Level and Netherlands' 5 ppb cap."
+
+[[reading]]
+standard = "pfoa"
+value = 9.1
+low = 9.1
+high = 9.1
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 peak entry-point sample (through Oct 2023)"
+note = "9.1 ppt PFOA peak in EPA UCMR 5 — 2.3x EPA's 4 ppt MCL (effective 2029)."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2023
+note = "Not detected at UCMR 5 reporting limits through Oct 2023."
+
+[[reading]]
+standard = "pfhxs"
+value = 11.2
+low = 11.2
+high = 11.2
+unit = "ppt"
+year = 2023
+basis = "EPA UCMR 5 peak entry-point sample (through Oct 2023)"
+note = "11.2 ppt PFHxS peak in EPA UCMR 5 — exceeds EPA's 10 ppt PFHxS MCL and MCLG (combined PFHxS+PFOA reaches 20.3 ppt, 10.2x Denmark's 2 ppt cap)."

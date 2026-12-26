@@ -1,0 +1,149 @@
+# Hawaii water: governance, funding streams, and structural seams.
+
+# ----------------------------------------------------------------- State bodies
+
+[[body]]
+id = "hi_doh"
+jurisdiction = "hawaii"
+name = "Hawaii Department of Health (DOH) — Safe Drinking Water & Wastewater Branches"
+role = "regulator"
+owns = "Holds SDWA primacy over 134 active public water systems (118 community systems), administers Hawaii's DWSRF/CWSRF financing, oversees Red Hill remediation compliance, and leads Hawaii's Act 125 mandate to convert ~88,000 cesspools by 2050."
+cannot_do = "Cannot directly set island groundwater sustainable yields (DLNR CWRM does) or regulate private rainwater catchment systems serving rural Big Island and Maui homes."
+source = "https://health.hawaii.gov/sdwb/"
+
+[[body]]
+id = "hi_cwrm"
+jurisdiction = "hawaii"
+name = "Hawaii DLNR — Commission on Water Resource Management (CWRM)"
+role = "planner"
+owns = "Administers the State Water Code, sets sustainable yields for every volcanic island aquifer, designates Water Management Areas, enforces instream flow standards, and collects Act 169 utility water-loss audits."
+cannot_do = "Does not enforce Safe Drinking Water Act contaminant limits (DOH does) or build municipal treatment or sewer infrastructure."
+source = "https://dlnr.hawaii.gov/cwrm/"
+
+[[body]]
+id = "hi_puc"
+jurisdiction = "hawaii"
+name = "Hawaii Public Utilities Commission (PUC)"
+role = "regulator"
+owns = "Regulates rates and service territories for private investor-owned water and wastewater utilities serving resort and rural subdivisions."
+cannot_do = "Does not regulate the four county water boards/departments (Honolulu BWS, Maui DWS, Hawaii County DWS, Kauai DOW), which serve the vast majority of Hawaii residents."
+source = "https://puc.hawaii.gov/"
+
+[[body]]
+id = "local_utilities"
+jurisdiction = "hawaii"
+name = "Hawaii County Water Boards & Military Systems (118 Community Systems)"
+role = "operator"
+owns = "Four consolidated county agencies (Honolulu BWS 849k across its two main Oʻahu grids, Maui DWS, Hawaii County DWS, Kauai DOW) plus federal military systems (Joint Base Pearl Harbor-Hickam, Schofield Barracks) manage island basal aquifers, tunnels, and surface intakes."
+cannot_do = "County water agencies cannot force military fuel-storage closures unilaterally or fund homeowner cesspool conversions without state/federal subsidies."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=HI&p_systyp=CWS&p_act=Y"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[body]]
+id = "israel_water_authority"
+jurisdiction = "israel"
+name = "Israel Water Authority"
+role = "regulator"
+owns = "Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations."
+cannot_do = "Operates one interconnected continental grid rather than separate oceanic islands."
+source = "https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf"
+
+[[body]]
+id = "israel_mekorot"
+jurisdiction = "israel"
+name = "Mekorot (Israel National Water Company)"
+role = "operator"
+owns = "National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations."
+cannot_do = "Operates bulk supply rather than local household service lines."
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+
+[[body]]
+id = "singapore_pub"
+jurisdiction = "singapore"
+name = "PUB, Singapore's National Water Agency"
+role = "operator"
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs."
+cannot_do = "Manages one compact island city-state rather than an archipelago of four counties."
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+
+[[body]]
+id = "nl_drinking_water_companies"
+jurisdiction = "netherlands"
+name = "10 Dutch Public Regional Drinking Water Companies (Vewin)"
+role = "operator"
+owns = "Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs."
+cannot_do = "Do not directly regulate upstream industrial or agricultural runoff."
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+
+[[body]]
+id = "nl_ilt"
+jurisdiction = "netherlands"
+name = "Human Environment and Transport Inspectorate (ILT, Netherlands)"
+role = "regulator"
+owns = "National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities."
+cannot_do = "Cannot directly remediate indoor private plumbing."
+source = "https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025"
+
+[[body]]
+id = "dk_waterworks_framework"
+jurisdiction = "denmark"
+name = "Danish Waterworks & National Groundwater Framework (DANVA / GEUS)"
+role = "operator"
+owns = "Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax."
+cannot_do = "Reliance on minimally treated groundwater makes wellfields sensitive to legacy plumes."
+source = "https://www.danva.dk/vandital"
+
+# -------------------------------------------------------------- Funding streams
+
+[[funding_stream]]
+id = "hi_county_rates_and_doh_srf"
+name = "Hawaii County Water/Sewer Rates, DOH SRF & Cesspool Financing (Full Annual Grants Not Yet Cataloged)"
+administrator = "local_utilities"
+scope = "infrastructure"
+mechanism = "rates"
+cadence = "recurring"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "County ratepayers and DOH SRF loans carry Hawaii's $5.6B 20-year backlog ($3,908/resident: $3.34B clean water + $2.31B drinking water), compounded by homeowner cesspool-conversion costs and post-Red Hill Oʻahu supply replacement."
+source = "https://health.hawaii.gov/wastewater/financial-support-programs/"
+
+# ------------------------------------------------------------- Structural seams
+
+[[seam]]
+id = "hi_545l_island_use_and_red_hill_resilience"
+title = "545 L/day home water use (3.9x Singapore) collides with Oʻahu Red Hill supply loss & island drought"
+bodies = ["hi_cwrm", "hi_doh", "local_utilities"]
+metrics = ["home_use", "weather_proof_supply", "wastewater_reuse"]
+standards = ["pfhxs", "tthm"]
+fixes = ["centralized_ro", "gac_filtration", "source_protection"]
+cities = ["honolulu", "waipahu_ewa", "wailuku_maui"]
+what_drops = "Hawaii's public-supply residential demand averages 545 L/person/day — 3.9x Singapore's 141 L/day — even as Oʻahu's Red Hill jet-fuel crisis forced Honolulu BWS to shut down Halawa Shaft (~20% of urban Honolulu capacity) and West Maui/Leeward basins face recurring drought and wildfire recovery."
+state_lever = "Pair steeper tiered conservation pricing with mandatory non-potable recycled-water dual plumbing for resorts/irrigation and CWRM-enforced water-loss caps across all four county boards."
+benchmark_contrast = "Singapore — a comparable tropical island — holds urban home use to 141 L/day and supplies up to 65% of demand via NEWater reuse and desalination."
+source = "https://dlnr.hawaii.gov/cwrm/"
+
+[[seam]]
+id = "hi_5_6b_backlog_and_88k_cesspools"
+title = "$5.6B ($3,908/person) 20-year backlog & ~88,000 unlined cesspools discharging into island soils"
+bodies = ["hi_doh", "local_utilities"]
+metrics = ["funding_need", "impaired_waters"]
+standards = ["nitrate"]
+fixes = ["source_protection", "centralized_ro"]
+cities = ["hilo", "wailuku_maui", "lihue_kapaa", "honolulu"]
+what_drops = "EPA's 2022 CWNS ranked Hawaii among the top 5 states in per-capita secondary wastewater ($693/p) and conveyance ($1,448/p) needs ($3.34B clean water + $2.31B drinking water), while ~88,000 unlined cesspools leach nitrogen and pathogens toward reefs and wells ahead of Hawaii's 2050 Act 125 conversion deadline."
+state_lever = "Scale DOH/HGIA low-interest cesspool-conversion loans and tiered tax credits for Priority 1 coastal/aquifer zones while targeting sewer extensions in dense rural pockets on Big Island, Maui, and Kauaʻi."
+benchmark_contrast = "Singapore and the Netherlands maintain near-100% centralized sewerage tied directly to drinking-water catchment protection."
+source = "https://health.hawaii.gov/wastewater/"
+
+[[seam]]
+id = "hi_56k_catchment_and_honolulu_trace_pfhxs"
+title = "56k residents on unmonitored rural catchment/wells & Honolulu 3.0 ppt PFHxS above Denmark's 2 ppt cap"
+bodies = ["hi_doh", "hi_puc", "local_utilities"]
+metrics = ["private_well_people", "pfas", "lead_lines"]
+standards = ["pfhxs", "lead"]
+fixes = ["pou_reverse_osmosis", "pou_nsf53_carbon", "lead_line_replacement"]
+cities = ["honolulu", "hilo"]
+what_drops = "Although all 118 active Hawaii CWS recorded 0 3-year SDWA health violations and 0 EPA PFAS MCL exceedances, 56,296 residents outside public water (heavily Big Island rainwater catchment) receive zero federal testing, 419 GRR lines remain, and Honolulu BWS detected 3.0 ppt PFHxS (above Denmark's 2 ppt legal cap)."
+state_lever = "Expand DOH free water-quality testing vouchers for rural catchment households, finish replacing all 419 GRR lines early, and track military/airport PFAS monitoring around Pearl Harbor and Kahului."
+benchmark_contrast = "Denmark caps sum-of-4-PFAS at 2 ppt legally and achieves universal monitored supply."
+source = "https://health.hawaii.gov/sdwb/"

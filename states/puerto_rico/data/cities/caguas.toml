@@ -1,0 +1,43 @@
+# Caguas Norte (PRASA) tap check from EPA SDWIS & UCMR 5 (2025-2026).
+
+id = "caguas"
+name = "Caguas Norte (PRASA)"
+utility = "Puerto Rico Aqueduct and Sewer Authority (PRASA / AAA)"
+pwsid = "PR0005086"
+population = 47352
+source_water = "Surface water (Rio Grande de Loiza / Caguas filtration plants)"
+year = 2026
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/PR0005086/JSON"
+note = "Serves 47.4k residents in the Caguas Valley south of San Juan. EPA SDWIS records 0 health violations since 2020, yet 90th-percentile tap lead hit 7.0 ppb in Jun 2026 (5.0 ppb Dec 2025, 6.0 ppb Jun 2025 — exceeding the Netherlands' 5 ppb cap) and EPA UCMR 5 through Feb 2025 hit 7.4 ppt PFOS (1.85x EPA's 4 ppt MCL)."
+
+[[reading]]
+standard = "lead"
+value = 7.0
+low = 5.0
+high = 7.0
+unit = "ppb"
+year = 2026
+basis = "90th percentile (EPA SDWIS LCR, period ending 2026-06-30; low = Dec 2025)"
+note = "0.007 mg/L (7.0 ppb) 90th-percentile tap lead in EPA SDWIS (5.0 ppb Dec 2025, 6.0 ppb Jun 2025); passes EPA's 15 ppb Action Level but fails the Netherlands' 5 ppb statutory lead cap."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Feb 2025."
+
+[[reading]]
+standard = "pfos"
+value = 7.4
+low = 7.4
+high = 7.4
+unit = "ppt"
+year = 2025
+basis = "EPA UCMR 5 peak entry-point sample (through Feb 2025)"
+note = "7.4 ppt PFOS peak in EPA UCMR 5 — 1.85x EPA's 4 ppt MCL (effective 2029) and 3.7x Denmark's 2 ppt cap."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Feb 2025."

@@ -1,0 +1,186 @@
+# Puerto Rico drinking water: federal legal bar vs. health bar.
+
+[[standard]]
+id = "lead"
+name = "Lead"
+unit = "ppb"
+why_gap = "Federal rules only trigger action when more than 10% of sampled homes exceed 15 ppb (dropping to 10 ppb in November 2027), even though EPA states there is no safe level of lead."
+[standard.legal]
+value = 15.0
+label = "EPA Action Level, 90th pct"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "EPA's Lead and Copper Rule Improvements lower the action level to 10 ppb in November 2027."
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+note = "No known safe blood lead level."
+
+[[standard]]
+id = "copper"
+name = "Copper"
+unit = "ppb"
+why_gap = "EPA sets both the action level and health goal at 1,300 ppb (1.3 ppm) based on short-term gastrointestinal risk."
+[standard.legal]
+value = 1300.0
+label = "EPA Action Level, 90th pct"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 1300.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfoa"
+name = "PFOA (PFAS)"
+unit = "ppt"
+why_gap = "EPA's health goal is 0 ppt, while the federal legal limit was set at 4 ppt (effective 2029). Puerto Rico enforces federal EPA MCLs under SDWA."
+[standard.legal]
+value = 4.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfos"
+name = "PFOS (PFAS)"
+unit = "ppt"
+why_gap = "EPA's health goal is 0 ppt, while the enforceable federal limit is 4 ppt (effective 2029)."
+[standard.legal]
+value = 4.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "pfhxs"
+name = "PFHxS (PFAS)"
+unit = "ppt"
+why_gap = "EPA finalized a 10 ppt MCL and MCLG in 2024 (reconsideration announced May 2025)."
+[standard.legal]
+value = 10.0
+label = "EPA MCL, effective 2029"
+source = "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "arsenic"
+name = "Arsenic"
+unit = "ppb"
+why_gap = "EPA's health goal is 0 ppb (cancer risk), but the federal legal limit is 10 ppb as a cost-and-feasibility compromise."
+[standard.legal]
+value = 10.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "nitrate"
+name = "Nitrate (as N)"
+unit = "ppm"
+why_gap = "Federal legal limit and health goal are both 10 ppm to prevent infant methemoglobinemia (blue baby syndrome), though epidemiology flags lower chronic risks."
+[standard.legal]
+value = 10.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 10.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "manganese"
+name = "Manganese"
+unit = "ppb"
+why_gap = "There is no enforceable federal health limit for manganese; EPA sets only an unenforceable 50 ppb Secondary MCL for taste and staining and a 300 ppb lifetime health advisory."
+[standard.health]
+value = 300.0
+label = "EPA lifetime health advisory"
+source = "https://www.epa.gov/sdwa/drinking-water-health-advisories-has"
+note = "Many state health agencies advise 100 ppb for bottle-fed infants."
+
+[[standard]]
+id = "radium"
+name = "Combined Radium (226 + 228)"
+unit = "pCi/L"
+why_gap = "EPA's health goal for radioactive radium is 0 pCi/L, while the legal limit allows up to 5 pCi/L."
+[standard.legal]
+value = 5.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "gross_alpha"
+name = "Gross Alpha Particle Activity"
+unit = "pCi/L"
+why_gap = "EPA's health goal is 0 pCi/L (cancer risk), while the legal limit is 15 pCi/L."
+[standard.legal]
+value = 15.0
+label = "EPA MCL"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+[standard.health]
+value = 0.0
+label = "EPA health goal (MCLG)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "tthm"
+name = "Total Trihalomethanes (TTHM)"
+unit = "ppb"
+why_gap = "Regulated as a four-compound disinfection byproduct group at 80 ppb even though individual compounds carry an EPA health goal of 0 ppb."
+health_note = "No single group MCLG; individual THM compounds carry EPA MCLGs down to 0 ppb."
+[standard.legal]
+value = 80.0
+label = "EPA MCL (LRAA)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[standard]]
+id = "haa5"
+name = "Haloacetic Acids (HAA5)"
+unit = "ppb"
+why_gap = "Regulated as a five-compound disinfection byproduct group at 60 ppb even though dichloroacetic acid has an EPA health goal of 0 ppb."
+health_note = "No single group MCLG; dichloroacetic acid carries an EPA MCLG of 0 ppb."
+[standard.legal]
+value = 60.0
+label = "EPA MCL (LRAA)"
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[global_benchmark]]
+id = "pr_59pct_health_vio_and_201_non_prasa_systems_vs_singapore"
+topic = "#1 worst SDWA health-violation rate in the U.S. (59.2% of CWS; 125 Serious Violators) + 58 IESWTR violations in San Juan Metro"
+standard_ids = ["tthm", "haa5", "lead"]
+flagship_now = "San Juan Metro (PRASA, 1.08M): 58 SDWIS IESWTR turbidity violations since 2020 (thru Apr 2026) & Serious Violator; Ponce (17 vio), Aguadilla (13 vio incl. E. coli MCL), Mayaguez (1 vio)"
+metro_worst = "239 of 404 active CWS (59.2%) with 3-year health violations — including 201 of 208 rural non-PRASA community systems (96.6%) and 38 of 196 PRASA systems"
+global_best = "100% WHO drinking-water compliance for ten straight years & 7.2% water loss on a tropical island"
+global_place = "Singapore"
+why_gap = "Tropical storm turbidity spikes, fragile electrical grid backup, >50% distribution losses, and 208 under-resourced rural non-PRASA systems drive chronic filtration and microbiological violations."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_systyp=CWS&p_act=Y"
+
+[[global_benchmark]]
+id = "pr_61pct_pfas_1_83m_residents_and_caguas_7ppb_lead_vs_denmark"
+topic = "60.6% of tested residents (1.83M across 28 PRASA systems) over 2024 EPA PFAS MCLs + 6–7 ppb tap lead in San Juan & Caguas"
+standard_ids = ["pfoa", "pfos", "pfhxs", "lead"]
+flagship_now = "San Juan Metro (1.08M): 10.9 ppt PFOA & 7.8 ppt PFOS; Ponce (114k): 25.6 ppt PFOS, 16.7 ppt PFHxS & 5.1 ppt PFOA; Aguadilla (125k): 5.3 ppt PFOS; Caguas (47k): 7.4 ppt PFOS & 7.0 ppb lead (2026)"
+metro_worst = "28 of 99 UCMR 5 tested utilities (1,832,897 residents, 60.6%) exceed 2024 federal PFAS MCLs — peaking at 46.7 ppt PFOS in Aibonito La Plata and 22.0 ppt PFOA in Experimental"
+global_best = "2 ppt sum-of-4-PFAS legal cap (Denmark) & 5 ppb statutory lead cap (Netherlands)"
+global_place = "Denmark"
+why_gap = "Widespread industrial, military, and landfill PFAS detections across 28 PRASA treatment networks — plus 6–7 ppb lead leaching from indoor plumbing in San Juan and Caguas — sit simultaneously atop $6.4B in core filtration and pipe needs."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

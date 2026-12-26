@@ -1,4 +1,4 @@
-//! Uniform 6-pillar federal priority triage math for the 48-state directory.
+//! Uniform 6-pillar federal priority triage math for the 52-jurisdiction national directory.
 
 #![forbid(unsafe_code)]
 
@@ -16,7 +16,7 @@ pub struct NationalRankContext {
     pub total_cities_nationwide: usize,
 }
 
-/// One city row for the cross-state National 242-City Tap Explorer (`site/states.html`).
+/// One city row for the cross-state National City Tap Explorer (`site/index.html`).
 #[derive(Debug, Clone)]
 pub struct NationalCityRow {
     pub state_id: String,

@@ -1,0 +1,36 @@
+# Mayaguez (PRASA) tap check from EPA SDWIS & UCMR 5 (2022-2025).
+
+id = "mayaguez"
+name = "Mayaguez (PRASA)"
+utility = "Puerto Rico Aqueduct and Sewer Authority (PRASA / AAA)"
+pwsid = "PR0003283"
+population = 152342
+source_water = "Surface water (Rio Grande de Anasco & Mayaguez treatment plants)"
+year = 2025
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/PR0003283/IS_HEALTH_BASED_IND/Y/JSON"
+note = "Puerto Rico's #2 utility serving 152k West Coast residents. EPA UCMR 5 through Dec 2025 recorded non-detect regulated PFAS (no 90th-percentile lead entry is reported in EPA SDWIS LCR_SAMPLE_RESULT), while EPA SDWIS logged 1 health-based IESWTR turbidity Treatment Technique violation in Sept 2022."
+
+[[reading]]
+standard = "pfoa"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Dec 2025."
+
+[[reading]]
+standard = "pfos"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Dec 2025."
+
+[[reading]]
+standard = "pfhxs"
+unit = "ppt"
+year = 2025
+note = "Not detected at UCMR 5 reporting limits through Dec 2025."
+
+[[violation]]
+date = "2022-09-01"
+rule = "IESWTR (Rule 122)"
+contaminant = "Surface Water Turbidity / Filtration"
+summary = "EPA SDWIS health-based IESWTR single combined filter effluent turbidity Treatment Technique violation (code 43) recorded in Sept 2022."
+source = "https://data.epa.gov/efservice/VIOLATION/PWSID/PR0003283/IS_HEALTH_BASED_IND/Y/JSON"

@@ -1,0 +1,28 @@
+# Jurisdiction profile for Alaska.
+
+id = "alaska"
+name = "Alaska"
+short_name = "AK"
+metro_name = "Anchorage, Fairbanks, Juneau, College & Utqiagvik"
+flagship_city = "Anchorage"
+flagship_city_id = "anchorage"
+secondary_city_ids = ["fairbanks", "juneau", "college_fairbanks", "utqiagvik"]
+climate = "water_rich"
+health_agency = "Alaska Department of Environmental Conservation (DEC)"
+has_wasm_sandbox = false
+utilities_label = "408 community utilities"
+
+[federal_triage]
+population = 737270
+population_year = 2025
+population_source = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv"
+cws_count = 408
+cws_health_vio_count = 51
+cws_health_vio_pop = 14376
+cws_serious_vio_count = 76
+echo_source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=AK&p_systyp=CWS&p_act=Y"
+ucmr5_pfas_tested_pws = 30
+ucmr5_pfas_exceed_pws = 4
+ucmr5_pfas_tested_pop = 568978
+ucmr5_pfas_exceed_pop = 331575
+ucmr5_source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"

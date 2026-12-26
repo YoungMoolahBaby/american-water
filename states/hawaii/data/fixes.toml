@@ -1,0 +1,131 @@
+# Hawaii drinking water: treatment fixes, tradeoffs, and local project costs.
+
+[[fix]]
+id = "lead_line_replacement"
+name = "Full lead service line replacement"
+scale = "pipe"
+addresses = ["lead"]
+cost_low = 10000
+cost_high = 15000
+cost_unit = "per service line"
+years_low = 5
+years_high = 10
+tradeoffs = "Permanently removes the 419 projected galvanized-requiring-replacement (GRR) service lines statewide, though indoor brass fixtures remain homeowner responsibility."
+source = "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements"
+
+[[fix]]
+id = "corrosion_control"
+name = "Corrosion control treatment (orthophosphate / pH)"
+scale = "plant"
+addresses = ["lead", "copper"]
+cost_low = 1
+cost_high = 5
+cost_unit = "per person/yr (est.)"
+years_low = 1
+years_high = 2
+tradeoffs = "Controls pipe leaching rapidly, though Hawaii's volcanic groundwater already shows 0.0 ppb 90th-percentile tap lead across major county systems."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "gac_filtration"
+name = "Granular Activated Carbon (GAC) plant"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "tthm", "haa5"]
+cost_low = 1000
+cost_high = 4500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "Already deployed on Oʻahu for legacy agricultural fumigants (DBCP/EDB/TCP) and effective for trace PFHxS and hydrocarbons, but spent carbon must be shipped or reactivated on-island."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "anion_ion_exchange"
+name = "Anion exchange treatment"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic"]
+cost_low = 1500
+cost_high = 3500
+cost_unit = "per person capex"
+years_low = 3
+years_high = 5
+tradeoffs = "Compact PFAS and nitrate removal for island wellheads, but generates brine/resin waste requiring regulated disposal."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "radium_softening_hmo"
+name = "Radium removal (HMO media or cation softening)"
+scale = "plant"
+addresses = ["radium", "gross_alpha", "manganese"]
+cost_low = 1000
+cost_high = 3000
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Removes natural radionuclides from groundwater wells where detected, generating backwash residuals."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "iron_manganese_biofiltration"
+name = "Oxidation and biological/gravity filtration"
+scale = "plant"
+addresses = ["manganese", "arsenic"]
+cost_low = 1500
+cost_high = 2500
+cost_unit = "per person capex"
+years_low = 2
+years_high = 4
+tradeoffs = "Removes iron, manganese, and arsenic without adding sodium, but does not address nitrate or synthetic organics."
+source = "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+[[fix]]
+id = "centralized_ro"
+name = "Centralized Reverse Osmosis (RO) & Brackish/Seawater Desalination"
+scale = "plant"
+addresses = ["pfoa", "pfos", "pfhxs", "nitrate", "arsenic", "radium", "gross_alpha", "manganese", "tthm", "haa5"]
+cost_low = 2500
+cost_high = 5000
+cost_unit = "per person capex (est.)"
+years_low = 4
+years_high = 7
+tradeoffs = "Provides drought-proof island supply and broad-spectrum removal (as planned at Oʻahu's Kalaeloa desalination plant), but carries high island electricity costs and marine brine-outfall permitting."
+source = "https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_treatment_4.8.24.pdf"
+
+[[fix]]
+id = "source_protection"
+name = "Watershed, recharge & cesspool-conversion source protection"
+scale = "source"
+addresses = ["nitrate"]
+cost_low = 50
+cost_high = 300
+cost_unit = "per person over 10 yrs (est.)"
+years_low = 5
+years_high = 15
+tradeoffs = "Replacing Hawaii's ~88,000 unlined cesspools and protecting native forest recharge zones safeguards island basalt aquifers and coral reefs, but requires multi-billion-dollar homeowner financing."
+source = "https://health.hawaii.gov/wastewater/"
+
+[[fix]]
+id = "pou_reverse_osmosis"
+name = "Under-sink Reverse Osmosis (NSF/ANSI 58)"
+scale = "home"
+addresses = ["lead", "copper", "pfoa", "pfos", "pfhxs", "manganese", "arsenic", "radium", "gross_alpha", "nitrate", "tthm", "haa5"]
+cost_low = 300
+cost_high = 800
+cost_unit = "per home upfront (+$100–$200/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Immediate point-of-use protection for rural rainwater catchment and private-well households, but leaves maintenance to homeowners."
+source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"
+
+[[fix]]
+id = "pou_nsf53_carbon"
+name = "Certified carbon filter (NSF/ANSI 53)"
+scale = "home"
+addresses = ["lead", "pfoa", "pfos", "pfhxs", "tthm", "haa5"]
+cost_low = 50
+cost_high = 250
+cost_unit = "per home upfront (+$60–$150/yr)"
+years_low = 0.0
+years_high = 0.1
+tradeoffs = "Affordable interim tap polishing for trace PFHxS and disinfection byproducts when cartridges are replaced on schedule."
+source = "https://www.epa.gov/water-research/point-use-and-point-entry-treatment-drinking-water"

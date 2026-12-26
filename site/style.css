@@ -1195,7 +1195,7 @@ code {
 }
 .vision-cta:hover { background: var(--accent); color: #ffffff; text-decoration: none; }
 
-/* Interactive 48-State U.S. Tile Map */
+/* Interactive U.S. Tile Map (50 States + DC & PR) */
 .us-map-card { margin-bottom: 1rem; }
 .us-map-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
 .us-map-meta {
@@ -1223,7 +1223,7 @@ code {
 .us-tile-val { font-size: 10.5px; font-weight: 600; font-family: var(--mono); opacity: 0.92; pointer-events: none; }
 .us-map-foot { margin-top: 0.55rem; text-align: center; }
 
-/* National 242-City Tap Explorer */
+/* National City Tap Explorer */
 .nc-card { margin-top: 1.2rem; }
 .nc-more-wrap { display: flex; justify-content: center; margin-top: 0.85rem; }
 .cell-sub-inline { font-size: 0.74rem; color: var(--muted); }

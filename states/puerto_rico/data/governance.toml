@@ -1,0 +1,149 @@
+# Puerto Rico water: governance, funding streams, and structural seams.
+
+# ----------------------------------------------------------------- Territorial & federal bodies
+
+[[body]]
+id = "pr_doh"
+jurisdiction = "puerto_rico"
+name = "Puerto Rico Department of Health (Departamento de Salud — Safe Drinking Water Program)"
+role = "regulator"
+owns = "Holds SDWA primacy over 464 active public water systems (404 community water systems: 196 PRASA networks plus 208 rural non-PRASA systems) and administers Puerto Rico's Drinking Water SRF."
+cannot_do = "Lacks staffing and capital authority to directly rebuild 208 chronically non-compliant rural non-PRASA mountain systems or repair Puerto Rico's electrical grid."
+source = "https://www.salud.gov.pr"
+
+[[body]]
+id = "pr_epa_r2"
+jurisdiction = "puerto_rico"
+name = "U.S. EPA Region 2 (Federal Enforcement & PRASA Consent Decree)"
+role = "regulator"
+owns = "Enforces the federal Clean Water Act and Safe Drinking Water Act consent decrees over PRASA, oversees federal IIJA/FEMA drinking-water investments, and runs direct technical assistance for non-PRASA communities."
+cannot_do = "Cannot directly set PRASA customer tariffs or operate local rural treatment facilities."
+source = "https://www.epa.gov/aboutepa/epa-region-2"
+
+[[body]]
+id = "pr_drna"
+jurisdiction = "puerto_rico"
+name = "Puerto Rico Department of Natural and Environmental Resources (DRNA)"
+role = "planner"
+owns = "Manages surface-water and groundwater withdrawals, reservoir watershed protection, coastal water quality, and Clean Water Act permitting across all 78 municipios."
+cannot_do = "Does not enforce Safe Drinking Water Act tap compliance (Department of Health does) or run municipal water pipes."
+source = "https://drna.pr.gov"
+
+[[body]]
+id = "local_utilities"
+jurisdiction = "puerto_rico"
+name = "PRASA / AAA (196 Systems) & Rural Non-PRASA Community Systems (208 Systems)"
+role = "operator"
+owns = "PRASA (Autoridad de Acueductos y Alcantarillados) is a single territory-wide public water and sewer authority serving ~96% of Puerto Rico across 196 regional CWS (led by Metropolitano 1.08M, Mayaguez 152k, Aguadilla 125k, Ponce 114k), while 208 independent rural mountain committees run non-PRASA systems."
+cannot_do = "PRASA struggles with severe water-loss leaks, legacy debt/FOMB oversight, and fragile LUMA power supply; non-PRASA committees lack licensed operators, lab capacity, and capital reserves."
+source = "https://www.acueductospr.com"
+
+# ------------------------------------------------------------ Global benchmarks
+
+[[body]]
+id = "israel_water_authority"
+jurisdiction = "israel"
+name = "Israel Water Authority"
+role = "regulator"
+owns = "Single national statutory authority (since 2007) controlling water allocation, national master planning, quality/leak regulation, and uniform national tariffs across 56 municipal water corporations."
+cannot_do = "Operates with a stable national power grid and full cost-recovery tariffs."
+source = "https://documents1.worldbank.org/curated/en/657531504204943236/pdf/Water-management-in-Israel-key-innovations-and-lessons-learned-for-water-scarce-countries.pdf"
+
+[[body]]
+id = "israel_mekorot"
+jurisdiction = "israel"
+name = "Mekorot (Israel National Water Company)"
+role = "operator"
+owns = "National bulk water operator running the National Water Carrier, major treatment plants, and regional transmission pipelines supplying local corporations."
+cannot_do = "Operates bulk supply rather than local household service lines."
+source = "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.01-74A/EN/2024-74A-305-Water-Taagid-Taktzir-EN.pdf"
+
+[[body]]
+id = "singapore_pub"
+jurisdiction = "singapore"
+name = "PUB, Singapore's National Water Agency"
+role = "operator"
+owns = "Single national statutory board running the entire water loop—catchments, drinking water, piped distribution, wastewater, NEWater reuse, desalination, drainage, and unified tariffs — achieving 100% WHO compliance and 7.2% leaks on a tropical island."
+cannot_do = "Operates in a high-income sovereign city-state without Puerto Rico's mountainous rural non-PRASA topography."
+source = "https://www.pub.gov.sg/-/media/PUB/Publications/Report/PDF/PUBASR-202526-PDFA.pdf"
+
+[[body]]
+id = "nl_drinking_water_companies"
+jurisdiction = "netherlands"
+name = "10 Dutch Public Regional Drinking Water Companies (Vewin)"
+role = "operator"
+owns = "Ten publicly owned regional utilities (consolidated from >200 utilities since 1950) supplying 18.05 million residents through chlorine-free pipes funded by full-cost water tariffs."
+cannot_do = "Do not operate in hurricane-prone tropical terrain."
+source = "https://www.vewin.nl/app/uploads/2025/09/25274-VEW-Kerngegevens-drinkwater-2025-A6-NL-web.pdf"
+
+[[body]]
+id = "nl_ilt"
+jurisdiction = "netherlands"
+name = "Human Environment and Transport Inspectorate (ILT, Netherlands)"
+role = "regulator"
+owns = "National statutory drinking-water inspectorate auditing compliance with the Dutch Drinking Water Decree (99.83% in 2025) and asset resilience across all 10 regional utilities."
+cannot_do = "Cannot directly remediate indoor private plumbing."
+source = "https://www.ilent.nl/documenten/drinkwater/drinkwater/rapporten/drinkwaterkwaliteit-2025"
+
+[[body]]
+id = "dk_waterworks_framework"
+jurisdiction = "denmark"
+name = "Danish Waterworks & National Groundwater Framework (DANVA / GEUS)"
+role = "operator"
+owns = "Decentralized waterworks supplying ~99% groundwater paired with national aquifer mapping, universal volumetric pricing (97 L/person/day), and a >10% water-loss penalty tax."
+cannot_do = "Relies on flat-terrain groundwater rather than steep tropical surface reservoirs."
+source = "https://www.danva.dk/vandital"
+
+# -------------------------------------------------------------- Funding streams
+
+[[funding_stream]]
+id = "pr_prasa_rates_fema_and_srf"
+name = "PRASA Customer Rates, EPA DWSRF/CWSRF & FEMA Recovery Grants (Full Annual Grants Not Yet Cataloged)"
+administrator = "local_utilities"
+scope = "infrastructure"
+mechanism = "rates"
+cadence = "recurring"
+eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
+bottleneck = "PRASA ratepayers and slow-disbursing federal FEMA/SRF/IIJA pots face a $6.4B 20-year backlog ($3.67B drinking water + $2.71B clean water) alongside chronic non-revenue water losses and 208 unfinanced rural non-PRASA systems."
+source = "https://www.epa.gov/aboutepa/epa-region-2"
+
+# ------------------------------------------------------------- Structural seams
+
+[[seam]]
+id = "pr_59pct_health_vio_and_201_non_prasa_collapse"
+title = "#1 worst SDWA health-violation rate in U.S. (59.2% of CWS): 201/208 non-PRASA systems & 58 San Juan IESWTR failures"
+bodies = ["pr_doh", "pr_epa_r2", "local_utilities"]
+metrics = ["meets_standards", "water_systems", "funding_need"]
+standards = ["tthm", "haa5"]
+fixes = ["iron_manganese_biofiltration", "source_protection"]
+cities = ["san_juan_metro", "ponce", "aguadilla", "mayaguez"]
+what_drops = "239 of 404 active Puerto Rico CWS (59.2%) have 3-year health violations and 125 (30.9%) are EPA Serious Violators: 96.6% of rural non-PRASA community systems (201/208) fail federal health rules, while PRASA's flagship Metropolitano plant (1.08M) logged 58 IESWTR turbidity violations since 2020 (through Apr 2026) and Ponce logged 17."
+state_lever = "Dedicate 100%-forgivable federal IIJA/FEMA grants to interconnect or solar-microgrid-harden the 208 non-PRASA systems under regional circuit-rider operators, and tie PRASA capital disbursement to binding turbidity and generator-backup milestones."
+benchmark_contrast = "Singapore's PUB — a single tropical island public utility like PRASA — achieves 100% WHO tap compliance and 7.2% distribution losses."
+source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_systyp=CWS&p_act=Y"
+
+[[seam]]
+id = "pr_1_83m_pfas_exceedances_across_28_prasa_systems"
+title = "60.6% of tested Puerto Ricans (1.83M across 28 systems) exceed 2024 EPA PFAS MCLs"
+bodies = ["pr_doh", "pr_epa_r2", "local_utilities"]
+metrics = ["pfas"]
+standards = ["pfoa", "pfos", "pfhxs"]
+fixes = ["gac_filtration", "anion_ion_exchange", "pou_nsf53_carbon"]
+cities = ["san_juan_metro", "ponce", "aguadilla", "caguas"]
+what_drops = "EPA UCMR 5 found 28 of 99 tested Puerto Rico systems (1,832,897 residents, 60.6%) over 2024 EPA PFAS limits — including San Juan Metro (10.9 ppt PFOA, 7.8 ppt PFOS), Ponce Urbano (25.6 ppt PFOS, 16.7 ppt PFHxS, 5.1 ppt PFOA), Aguadilla (5.3 ppt PFOS), Caguas Norte (7.4 ppt PFOS), and Aibonito La Plata (46.7 ppt PFOS)."
+state_lever = "Use BIL Emerging Contaminants grants and PFAS manufacturer settlement recoveries to add modular GAC/ion-exchange polishing at PRASA's 28 exceeding plants ahead of EPA's 2029 deadline."
+benchmark_contrast = "Denmark enforces a 2 ppt sum-of-4-PFAS legal cap — 23x stricter than Ponce's 47.4 ppt combined PFOS+PFHxS+PFOA peak."
+source = "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+
+[[seam]]
+id = "pr_lead_leaching_and_island_leak_drain"
+title = "6–7 ppb tap lead in San Juan & Caguas + chronic pipe leaks & 369 L/day demand drain reservoir drought margins"
+bodies = ["pr_drna", "pr_doh", "local_utilities"]
+metrics = ["home_use", "water_loss", "lead_lines"]
+standards = ["lead"]
+fixes = ["corrosion_control", "lead_line_replacement", "pou_nsf53_carbon"]
+cities = ["caguas", "san_juan_metro"]
+what_drops = "Even with only 218 projected buried lead/GRR lines statewide, Caguas Norte hit 7.0 ppb 90th-percentile tap lead (Jun 2026) and San Juan Metro logged 6.0 ppb (2016) — both above the Netherlands' 5 ppb cap — while aging leaky mains and 369 L/day demand leave island reservoirs exposed to El Nino drought rationing."
+state_lever = "Deploy active DMA pressure-management and leak-detection zones across PRASA's urban grid (cutting real losses from >50% toward <15%) while updating LCR sampling transparency and corrosion control across all major PRASA plants."
+benchmark_contrast = "The Netherlands caps tap lead at 5 ppb and holds non-revenue water to 6.5%; Singapore holds tropical island losses to 7.2% and home use to 141 L/day."
+source = "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/PR0005086/JSON"
