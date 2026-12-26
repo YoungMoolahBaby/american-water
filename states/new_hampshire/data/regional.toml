@@ -1,0 +1,53 @@
+# New Hampshire (#9 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Portsmouth Seacoast dual-train PFAS & Bellamy Reservoir hub.
+# [[case_study]]  real New Hampshire Seacoast PFAS & Southern NH Regional Water Project (SNHRWP)
+#                 corridors, framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "portsmouth_seacoast_pfas_hub"
+city = "portsmouth"
+name = "City of Portsmouth — Madbury WTP & Pease Dual-Train PFAS System"
+source_water = "Bellamy Reservoir surface water & Pease/Madbury groundwater wells"
+communities_served = 4
+avg_demand_mgd = 4.5
+peak_demand_mgd = 7.0
+design_capacity_mgd = 10.0
+max_capacity_mgd = 10.0
+anchor_project = "portsmouth_pease_pfas"
+source = "https://www.cityofportsmouth.com/publicworks/water"
+note = "Seacoast New Hampshire's regional benchmark hub, combining the Bellamy Reservoir surface plant with the operating $14.3M–$30.0M Pease dual anion-exchange + GAC PFAS plant (achieving non-detect on legacy AFFF plumes) and NHDES-backed Portsmouth–Dover emergency Seacoast interconnects."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "seacoast_pfas_interconnect_corridor"
+title = "Seacoast NH PFAS & Drought Corridor (Portsmouth, Pease & Aquarion): Isolated Coastal Wells vs. Regional Interconnects"
+corridor = "Rockingham & Strafford Counties (Seacoast NH)"
+cities = ["portsmouth", "seacoast_aquarion"]
+standalone_projects = ["portsmouth_pease_pfas"]
+study_year = 2025
+standalone_label = "Treat isolated coastal bedrock/sand wells separately for PFAS & summer tourist demand ($14.3M–$30.0M Pease anchor)"
+standalone_estimate_million_low = 14.3
+standalone_estimate_million_high = 30.0
+regional_label = "Interconnect Portsmouth, Dover, Pease & coastal Aquarion systems via NHDES Drinking Water & Groundwater Trust Fund (DWGTF) trunks"
+outcome = "Portsmouth Pease dual-train PFAS plant operating at non-detect; Portsmouth–Dover Seacoast interconnect advancing with DWGTF grants"
+why_outcome = "Seacoast New Hampshire combines legacy AFFF PFAS plumes (Pease AFB), coastal summer peak surges, and small coastal wellfields vulnerable to drought and saltwater intrusion. Using the state's MtBE-funded DWGTF to finance cross-town interconnects turns Portsmouth's upgraded surface+PFAS treatment hub into a regional shock absorber."
+cortenforge_hook = "Candidate L4 CortenForge model: optimize Seacoast bidirectional interconnect pumping and dual resin+GAC media regeneration schedules across Portsmouth, Dover, and Hampton/Aquarion under summer tourist peaks and strict NH/EPA PFAS limits."
+source = "https://www.cityofportsmouth.com/publicworks/water"
+
+[[case_study]]
+id = "southern_nh_regional_water_project"
+title = "Southern New Hampshire Regional Water Project (SNHRWP): Contaminated Bedrock Wells vs. Manchester Lake Massabesic Wholesale"
+corridor = "Merrimack Valley & Southern NH (Manchester, Derry, Windham, Salem, Plaistow, Nashua)"
+cities = ["manchester", "nashua_pennichuck", "concord"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Hundreds of MtBE-, PFAS-, and arsenic-impacted private bedrock wells & micro-CWS across southern NH towns"
+regional_label = "Wheel wholesale surface water from Manchester Water Works (Lake Massabesic 20.2 MGD safe yield / 50 MGD max plant + 7.2 MGD Merrimack collector) via SNHRWP trunk"
+outcome = "SNHRWP operating with 3.13 MGD committed to Derry, Windham, Salem, Plaistow, Hampstead & Atkinson using NHDES DWGTF funding"
+why_outcome = "Southern New Hampshire has one of the nation's highest densities of contaminated rural bedrock wells (industrial PFAS near Merrimack/Saint-Gobain, legacy MtBE, and natural granite arsenic/radon). Rather than building dozens of fragile small-town plants, NHDES DWGTF financed a regional wholesale transmission spine from Manchester's Lake Massabesic hub—proving New England towns will regionalize when state trust funds underwrite the trunk main."
+cortenforge_hook = "Candidate L4 CortenForge model: size Phase 2 SNHRWP wholesale extensions from Manchester Lake Massabesic and Pennichuck (Nashua) to remaining high-arsenic/PFAS southern NH towns under Lake Massabesic safe-yield drought holdouts."
+source = "https://www.manchesternh.gov/Departments/Water-Works"

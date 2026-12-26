@@ -1905,8 +1905,19 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         "expected verified capital projects summary in site/index.html"
     );
 
-    // Verify Top-3 Priority Triage states (#1 WV, #2 LA, #3 NJ) have validated L3.5 regional.toml packs
-    for st in ["west_virginia", "louisiana", "new_jersey"] {
+    // Verify Top-10 Priority Triage states (#1 WV..#10 WI) have validated L3.5 regional.toml packs
+    for st in [
+        "west_virginia",
+        "louisiana",
+        "new_jersey",
+        "connecticut",
+        "alaska",
+        "wyoming",
+        "rhode_island",
+        "indiana",
+        "new_hampshire",
+        "wisconsin",
+    ] {
         let child = ws.children.iter().find(|c| c.profile.id == st).unwrap();
         let reg = child
             .extra
@@ -1915,6 +1926,8 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
             .unwrap_or_else(|| panic!("{st}: expected L3.5 data/regional.toml"));
         assert!(!reg.hub.is_empty(), "{st}: regional.toml needs >=1 hub");
         assert!(!reg.case_study.is_empty(), "{st}: regional.toml needs >=1 case_study");
+        let reg_md = repo_root().join("states").join(st).join("docs").join("REGIONAL.md");
+        assert!(reg_md.exists(), "{st}: expected synced states/{st}/docs/REGIONAL.md");
         let html = std::fs::read_to_string(repo_root().join("site").join(st).join("index.html"))
             .unwrap();
         assert!(

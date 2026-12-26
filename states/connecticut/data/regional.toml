@@ -1,0 +1,69 @@
+# Connecticut (#4 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         core Connecticut multi-town reservoir & groundwater transmission hubs.
+# [[case_study]]  real Connecticut PFAS remediation & regional interconnect corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "aquarion_swrp_bridgeport"
+city = "bridgeport_aquarion"
+name = "Aquarion Water Co. — Southwest Regional Pipeline (SWRP) & Bridgeport System"
+source_water = "Trap Falls, Hemlocks & Saugatuck surface reservoirs plus Fairfield County wellfields"
+communities_served = 22
+avg_demand_mgd = 58.0
+peak_demand_mgd = 85.0
+design_capacity_mgd = 100.0
+max_capacity_mgd = 115.0
+anchor_project = "aquarion_pfas_program"
+source = "https://www.aquarionwater.com/"
+note = "Connecticut's largest investor-owned regional water network, linking Fairfield County surface reservoirs and wellfields via the Southwest Regional Pipeline (12–13 MGD west-bound transfer corridor reinforced by 36-inch transmission upgrades) alongside a $150M multi-site GAC/ion-exchange PFAS compliance buildout."
+
+[[hub]]
+id = "ctwater_northern_grid"
+city = "ct_water_northern"
+name = "Connecticut Water Co. — Northern & Shenipsit Lake Regional System"
+source_water = "Shenipsit Lake / Rockville surface water & North-Central alluvial wellfields"
+communities_served = 18
+avg_demand_mgd = 16.0
+peak_demand_mgd = 24.0
+design_capacity_mgd = 32.0
+max_capacity_mgd = 36.0
+anchor_project = "ctwater_pfas_program"
+source = "https://www.ctwater.com/"
+note = "Multi-town regional network spanning North-Central Connecticut, pairing Rockville surface filtration with dozens of scattered glacial-valley wellfields that drive Connecticut Water's $190M–$200M statewide PFAS GAC retrofit program."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "fairfield_swrp_pfas_consolidation"
+title = "Fairfield County Southwest Regional Pipeline (SWRP): Local Wellhead PFAS Retrofits vs. Regional Surface Backbone"
+corridor = "Fairfield County (Bridgeport, Greenwich, Stamford & Darien)"
+cities = ["bridgeport_aquarion", "stamford_aquarion"]
+standalone_projects = ["aquarion_pfas_program"]
+study_year = 2025
+standalone_label = "Retrofit scattered small wellheads with standalone GAC/IX skids ($150M program)"
+standalone_estimate_million_low = 150.0
+standalone_estimate_million_high = 150.0
+regional_label = "Expand SWRP surface-reservoir transfers & pool PFAS treatment at regional booster hubs"
+outcome = "Aquarion pairing SWRP 36-inch transmission reinforcement with targeted wellhead GAC/IX upgrades ahead of 2029 EPA MCLs"
+why_outcome = "Southwestern Connecticut suffers from summer irrigation demand spikes and localized groundwater PFAS hits across dense coastal suburbs. Shifting base and peak demand onto Bridgeport's larger surface-reservoir network avoids building high-O&M carbon vessels on marginal wellfields while adding drought resilience across Greenwich, Stamford, and Darien."
+cortenforge_hook = "Candidate L4 CortenForge model: optimize SWRP transmission loop sizing vs. distributed wellhead GAC/IX skids under coastal drought-yield reductions and EPA 4.0 ppt PFOA/PFOS (2.0 ppt Danish stretch) Goodhart holdouts."
+source = "https://www.aquarionwater.com/"
+
+[[case_study]]
+id = "north_central_ct_pfas_vs_mdc_interconnect"
+title = "North-Central CT Groundwater PFAS Corridor: Well-by-Well GAC vs. MDC Hartford Upland Surface Interconnects"
+corridor = "Hartford–Tolland–New Haven Interstate Water Corridor"
+cities = ["ct_water_northern", "hartford", "new_haven_rwa"]
+standalone_projects = ["ctwater_pfas_program"]
+study_year = 2026
+standalone_label = "Install standalone GAC trains across CT Water's Northern groundwater wellfields ($190M–$200M)"
+standalone_estimate_million_low = 190.0
+standalone_estimate_million_high = 200.0
+regional_label = "Use Water Utility Coordinating Committee (WUCC) interconnects to wheel surplus MDC upland surface water (~50 MGD avg vs. 86–100 MGD capacity)"
+outcome = "CT Water proceeding with multi-site GAC compliance plan alongside regional WUCC interconnect evaluations"
+why_outcome = "MDC Greater Hartford holds clean upland surface-water headroom from the Barkhamsted and Nepaug reservoirs (West Hartford 44 MGD avg / 86 MGD max plus Reservoir #6), while neighboring groundwater systems face dispersed PFAS and natural radionuclide exposure. Rate-base ownership boundaries between municipal districts (MDC, RWA New Haven) and investor-owned utilities slow wholesale wheeling even where pipes sit miles apart."
+cortenforge_hook = "Candidate L4 CortenForge model: compare wholesale surface-water wheeling from MDC Hartford and RWA New Haven against standalone Northern Region GAC/IX wellhead plants under wholesale tariff sweeps and 2029 PFAS compliance deadlines."
+source = "https://www.ctwater.com/"

@@ -1,0 +1,53 @@
+# Rhode Island (#7 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Providence Water's Scituate Reservoir statewide wholesale hub (~60% of RI).
+# [[case_study]]  real Rhode Island wholesale network, LSLR & island/northern interconnect corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "providence_scituate_holton"
+city = "providence"
+name = "Providence Water — Philip J. Holton Water Purification Works (Scituate Reservoir)"
+source_water = "Scituate Reservoir protected upland watershed (surface water)"
+communities_served = 10
+avg_demand_mgd = 65.0
+peak_demand_mgd = 105.0
+design_capacity_mgd = 144.0
+max_capacity_mgd = 144.0
+anchor_project = "providence_water_lslr"
+source = "https://www.provwater.com/"
+note = "Rhode Island's dominant regional hub: the 144 MGD Holton plant filters protected Scituate Reservoir surface water for roughly 60% of Rhode Island's entire population (~600,000 retail and wholesale residents across 10+ cities and water districts), pairing ample treatment headroom with aggressive DWSRF-backed lead service line replacement ($26.3M active phase)."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "greater_providence_wholesale_lslr"
+title = "Greater Providence Scituate Wholesale Network: Fragmented Retail Lead Replacement vs. Coordinated Statewide LSLR"
+corridor = "Providence, Kent County & Blackstone Valley Wholesale Corridor"
+cities = ["providence", "kent_county", "pawtucket"]
+standalone_projects = ["providence_water_lslr"]
+study_year = 2025
+standalone_label = "Separate municipal lead-line programs & aging wholesale distribution mains across Providence, Pawtucket & Kent County"
+standalone_estimate_million_low = 26.3
+standalone_estimate_million_high = 26.3
+regional_label = "Leverage Providence Water's 144 MGD Scituate hub + RI Infrastructure Bank pooled DWSRF/IIJA principal forgiveness for unified LSLR"
+outcome = "Providence Water executing zero-cost homeowner LSLR phases via RIIB DWSRF while wholesale customers manage separate local pipes"
+why_outcome = "Rhode Island already solved raw-water fragmentation around the Scituate Reservoir, delivering low-PFAS upland surface water to ~60% of the state. The remaining public-health bottleneck sits in the last 50 feet—thousands of pre-1950 lead service lines and high-corrosion old cast-iron mains across Providence, Pawtucket, and East Providence where wholesale customers have uneven capacity to finance full public+private replacements."
+cortenforge_hook = "Candidate L4 CortenForge model: optimize multi-utility LSLR crew scheduling, corrosion-control orthophosphate stability across wholesale transfer points, and RIIB DWSRF forgiveness allocation to hit 100% lead-line removal before 2037."
+source = "https://www.riib.org/"
+
+[[case_study]]
+id = "northern_and_aquidneck_interconnects"
+title = "Woonsocket & Aquidneck Island (Newport): Vulnerable Local Surface Ponds vs. Cross-Bay & Northern Interconnect Resilience"
+corridor = "Northern RI (Woonsocket) & Aquidneck Island (Newport)"
+cities = ["woonsocket", "newport"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Rely on shallow eutrophic island ponds (Newport) & legacy local plants prone to seasonal TTHM/HAA5 DBP spikes"
+regional_label = "Harden emergency interconnects & advanced precursor removal (GAC/ozone) linked to regional backup supply"
+outcome = "Newport upgraded treatment plants (Station 1 & Lawton Valley) while remaining hydraulically constrained by Narragansett Bay crossings"
+why_outcome = "Unlike the Scituate-served mainland, Aquidneck Island (Newport, Middletown, Portsmouth) relies on shallow local surface reservoirs with high natural organic carbon that drives TTHM/HAA5 disinfection-byproduct pressure and drought vulnerability, while Woonsocket operates its own northern supply. Co-optimizing precursor-removal GAC/biofiltration with redundant regional interconnects prevents summer DBP exceedances without overbuilding island-only backup storage."
+cortenforge_hook = "Candidate L4 CortenForge model: compare advanced DBP-precursor GAC/biofiltration upgrades on Aquidneck Island against redundant East Bay / mainland transmission interconnects under summer algal-bloom TOC and TTHM/HAA5 Goodhart holdouts."
+source = "https://www.provwater.com/water-quality/lead"

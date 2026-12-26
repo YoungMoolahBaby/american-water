@@ -1,0 +1,53 @@
+# Wyoming (#6 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         core Wyoming trans-basin surface-water treatment hub.
+# [[case_study]]  real Wyoming regional wholesale vs. isolated small-system corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "cheyenne_sherard_wtp"
+city = "cheyenne"
+name = "Cheyenne BOPU — R.L. Sherard Water Treatment Plant"
+source_water = "Stage I/II trans-basin surface reservoirs (Medicine Bow & Sierra Madre snowmelt) plus wellfields"
+communities_served = 3
+avg_demand_mgd = 14.0
+peak_demand_mgd = 29.0
+design_capacity_mgd = 35.0
+max_capacity_mgd = 47.7
+anchor_project = "cheyenne_bopu_lslr"
+source = "https://www.cheyennebopu.org/"
+note = "Southeast Wyoming's flagship 35 MGD firm (47.7 MGD master-plan re-rated) surface-water filtration hub fed by trans-basin mountain reservoirs, anchoring regional growth while tackling legacy core-city lead service lines ($20M–$100M inventory & replacement program)."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "cheyenne_transbasin_and_lslr"
+title = "Southeast Wyoming I-80 Corridor (Cheyenne & Laramie): Isolated Fringe Wells vs. Trans-Basin Surface Backbone & LSLR"
+corridor = "Laramie & Albany Counties (I-80 Front Range)"
+cities = ["cheyenne", "laramie"]
+standalone_projects = ["cheyenne_bopu_lslr"]
+study_year = 2025
+standalone_label = "Patch fringe subdivisions on declining High Plains groundwater while pacing legacy city LSLR ($20M–$100M)"
+standalone_estimate_million_low = 20.0
+standalone_estimate_million_high = 100.0
+regional_label = "Pair Sherard WTP firm capacity headroom with coordinated Laramie County satellite extensions & accelerated LSLR"
+outcome = "Cheyenne BOPU advancing LSLR inventory/replacement and Sherard capacity master planning"
+why_outcome = "Semi-arid eastern Wyoming depends heavily on finite snowpack and Ogallala/High Plains groundwater, while older downtown cores in Cheyenne and Laramie still carry century-old galvanized and lead service lines. Concentrating peri-urban growth onto Cheyenne's trans-basin surface backbone prevents fragmented private-well nitrate/arsenic exposure and spreads distribution-modernization debt across a growing customer base."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize Sherard WTP drought-year reservoir storage buffers and suburban transmission tie-ins against High Plains aquifer depletion and 2037 federal LSLR replacement schedules."
+source = "https://www.cheyennebopu.org/"
+
+[[case_study]]
+id = "central_wyoming_cwrws_vs_isolated_towns"
+title = "Central Wyoming Regional Water System (Casper 35-MGD Wholesale) vs. Isolated Small-Town Systems (Riverton, Gillette)"
+corridor = "Natrona, Fremont & Campbell Counties"
+cities = ["casper", "riverton", "gillette"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Small mountain/basin municipalities running standalone surface/groundwater plants with thin operator benches"
+regional_label = "Replicate Casper's Central Wyoming Regional Water System (35 MGD wholesale JPA serving 5+ communities) & Madison regional pipeline model"
+outcome = "CWRWS operating as Wyoming's benchmark joint-powers wholesale hub; distant basin towns remain standalone"
+why_outcome = "Casper's Central Wyoming Regional Water System (35 MGD North Platte River / alluvial treatment serving Casper, Mills, Bar Nunn, Evansville, and Wardwell) and Gillette's Madison Pipeline prove Wyoming's Joint Powers Board model works across long semi-arid distances when Wyoming Water Development Commission (WWDC) grants fund regional transmission trunks. Extending regional wholesale governance to neighboring rural districts and Wind River Basin communities facing PFAS or DBP spikes cuts duplicate plant O&M."
+cortenforge_hook = "Candidate L4 CortenForge model: benchmark WWDC-grant-assisted regional transmission trunks (per-mile semi-arid burial vs. pumping energy) against standalone small-town PFAS/arsenic treatment skids across Natrona and Fremont Counties."
+source = "https://www.casperwy.gov/"

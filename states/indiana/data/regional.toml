@@ -1,0 +1,53 @@
+# Indiana (#8 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Citizens Energy Group's Indianapolis regional surface-water hub.
+# [[case_study]]  real Indiana metro expansion, LSLR & Lake Michigan regionalization corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "citizens_indianapolis_white_river"
+city = "indianapolis"
+name = "Citizens Energy Group — Indianapolis White River & Fall Creek Regional System"
+source_water = "White River, Geist & Morse Reservoirs, and Eagle Creek (surface water + alluvial wells)"
+communities_served = 12
+avg_demand_mgd = 135.0
+peak_demand_mgd = 195.0
+design_capacity_mgd = 230.0
+max_capacity_mgd = 255.0
+anchor_project = "indianapolis_citizens_lslr"
+source = "https://www.citizensenergygroup.com/"
+note = "Central Indiana's public-trust multi-plant hub serving Marion County and surrounding ring suburbs—anchored by the White River North WTP expansion (34 MGD rising to 59 MGD by 2028) and the $490M–$500M citywide program to remove 55,000–75,000 lead service lines."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "central_indiana_growth_and_lslr"
+title = "Central Indiana Regional Water Supply & Indianapolis LSLR: Ring-Suburb Aquifer Stress vs. Integrated Surface Expansion"
+corridor = "Marion, Hamilton, Hendricks & Boone Counties (Central Indiana)"
+cities = ["indianapolis"]
+standalone_projects = ["indianapolis_citizens_lslr"]
+study_year = 2025
+standalone_label = "Pace Indianapolis 55k–75k lead line replacement ($490M–$500M) separately from booming ring-suburb industrial/residential water quests"
+standalone_estimate_million_low = 490.0
+standalone_estimate_million_high = 500.0
+regional_label = "Coordinate Citizens Reservoir + White River North (34 -> 59 MGD) regional capacity with Indiana Finance Authority pooled LSLR financing"
+outcome = "Citizens expanding White River North WTP and Citizens Reservoir while executing multi-year Marion County LSLR"
+why_outcome = "Central Indiana's rapid suburban and industrial growth (including Boone/Hamilton County corridors) outstrips local groundwater yields, sparking high-cost inter-basin transfer debates, while Indianapolis proper still carries one of the Midwest's largest legacy lead service line inventories. Aligning regional wholesale growth revenues with Indiana Finance Authority DWSRF/IIJA principal forgiveness prevents core-city ratepayers from bearing LSLR costs alone."
+cortenforge_hook = "Candidate L4 CortenForge model: co-optimize White River North (59 MGD) + Citizens Reservoir peak storage against suburban wholesale transfers while scheduling Marion County LSLR zones to maximize lead-risk reduction per DWSRF dollar."
+source = "https://www.citizensenergygroup.com/"
+
+[[case_study]]
+id = "northern_indiana_great_lakes_vs_inland"
+title = "Northern Indiana Lake Michigan & Three Rivers Hubs vs. Legacy Industrial Distribution & Small Groundwater Towns"
+corridor = "Lake Michigan Shore (Northwest Indiana), South Bend & Fort Wayne"
+cities = ["fort_wayne", "northwest_indiana", "south_bend"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Fragmented Northwest Indiana municipal distribution systems & aging industrial-era lead/PFAS plumes"
+regional_label = "Consolidate small Lake/Porter County systems onto Lake Michigan surface-water wholesale & Fort Wayne Three Rivers (72 MGD) regional capacity"
+outcome = "Fort Wayne (72 MGD Three Rivers) and Indiana American Water NW IN operate large hubs while smaller neighboring systems face rising compliance costs"
+why_outcome = "Lake Michigan and Fort Wayne's 72 MGD Three Rivers Filtration Plant provide abundant surface-water capacity across northern Indiana, yet legacy industrial cities (Gary, Hammond, East Chicago, South Bend) confront dense lead service lines, aging mains, and localized PFAS/arsenic groundwater detections in surrounding towns. Regional wholesale interconnection paired with coordinated LSLR lowers per-customer compliance costs across small Great Lakes-basin systems."
+cortenforge_hook = "Candidate L4 CortenForge model: compare wholesale Lake Michigan / Three Rivers regional interconnections against standalone PFAS/arsenic wellhead retrofits across northern Indiana counties under Great Lakes Compact boundary and cold-weather main-break holdouts."
+source = "https://utilities.cityoffortwayne.org/"

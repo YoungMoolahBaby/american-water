@@ -1,0 +1,53 @@
+# Wisconsin (#10 Priority Triage) regionalization vs. standalone plant economics.
+#
+# [[hub]]         Milwaukee Water Works' 380 MGD Lake Michigan regional wholesale hub.
+# [[case_study]]  real Wisconsin Great Lakes Compact diversion, LSLR & inland PFAS/radium corridors,
+#                 framing future Goodhart-gated CortenForge models.
+
+# --------------------------------------------------------- Core regional hubs
+
+[[hub]]
+id = "milwaukee_lake_michigan_hub"
+city = "milwaukee"
+name = "Milwaukee Water Works — Linnwood (275 MGD) & Howard Ave (105 MGD) Lake Michigan Plants"
+source_water = "Lake Michigan (deep-intake Great Lakes surface water)"
+communities_served = 17
+avg_demand_mgd = 95.0
+peak_demand_mgd = 155.0
+design_capacity_mgd = 380.0
+max_capacity_mgd = 380.0
+anchor_project = "milwaukee_lslr_program"
+source = "https://city.milwaukee.gov/water"
+note = "One of the Midwest's largest surplus-capacity freshwater hubs: 380 MGD combined Lake Michigan ozone/filtration capacity operating at ~25% average utilization, serving 17 southeastern Wisconsin communities (including Waukesha's 8.2 MGD Great Lakes Compact pipeline) while executing a $630M–$650M program to replace ~65,000 lead service lines."
+
+# ------------------------------------------ Standalone vs. regional case studies
+
+[[case_study]]
+id = "se_wisconsin_lake_michigan_regionalization"
+title = "Southeastern Wisconsin Lake Michigan Backbone: Deep-Aquifer Radium & Core-City LSLR vs. Great Lakes Wholesale Expansion"
+corridor = "Milwaukee & Waukesha Counties (Lake Michigan Basin & Straddling County)"
+cities = ["milwaukee"]
+standalone_projects = ["milwaukee_lslr_program"]
+study_year = 2025
+standalone_label = "Inland radium-laden deep sandstone wells + Milwaukee's $630M–$650M core-city LSLR burden borne by shrinking legacy rate base"
+standalone_estimate_million_low = 630.0
+standalone_estimate_million_high = 650.0
+regional_label = "Export Milwaukee's 225+ MGD spare Lake Michigan capacity (modeled on Waukesha's 8.2 MGD return-flow pipeline) to stabilize wholesale revenue & retire radium wells"
+outcome = "Waukesha Lake Michigan pipeline operating since 2023; Milwaukee accelerating LSLR toward 2037 with WI DNR IIJA forgiveness"
+why_outcome = "Milwaukee Water Works sits on massive underutilized Lake Michigan filtration capacity (~95 MGD avg vs. 380 MGD design) while inner-ring and straddling-county suburbs wrestled for decades with naturally high radium and declining deep sandstone aquifers. Waukesha's 2023 switch to Milwaukee wholesale water (with 100% treated wastewater return flow under the Great Lakes Compact) solved radium compliance permanently and added steady wholesale revenue while Milwaukee works down ~65,000 lead service lines."
+cortenforge_hook = "Candidate L4 CortenForge model: evaluate additional southeastern Wisconsin straddling-community wholesale connections to Milwaukee's 380 MGD hub (including return-flow pipe capex and Great Lakes Compact rules) alongside accelerated Milwaukee LSLR financing."
+source = "https://city.milwaukee.gov/water"
+
+[[case_study]]
+id = "wisconsin_inland_pfas_radium_vs_lakes"
+title = "Inland Wisconsin Groundwater Cities (Madison, Eau Claire, La Crosse) vs. Green Bay Lake Michigan Wholesale"
+corridor = "Fox Valley (Green Bay), Dane County (Madison) & Western WI (Eau Claire, La Crosse)"
+cities = ["green_bay", "madison", "eau_claire", "la_crosse"]
+standalone_projects = []
+study_year = 2025
+standalone_label = "Well-by-well PFAS/radium/nitrate retrofits across municipal groundwater wells in Madison, Eau Claire & La Crosse"
+regional_label = "Expand Green Bay's 42 MGD Lake Michigan regional pipelines in Fox Valley & build shared metropolitan PFAS/radium treatment hubs inland"
+outcome = "Green Bay & Central Brown County operate Lake Michigan pipelines; Eau Claire & La Crosse advancing PFAS treatment/interconnect plans"
+why_outcome = "Wisconsin splits cleanly along the Great Lakes sub-continental divide: Green Bay (42 MGD Lake Michigan plant) and Central Brown County replaced arsenic/radium-prone groundwater with regional lake pipelines, whereas inland cities like Madison, Eau Claire, and La Crosse (French Island AFFF plume) must rely on groundwater. For inland corridors, regionalization means shared PFAS GAC/IX treatment hubs and municipal extensions to contaminated town-of-Campbell/rural private wells."
+cortenforge_hook = "Candidate L4 CortenForge model: compare standalone wellhead PFAS GAC/IX plants in Eau Claire and La Crosse/French Island against consolidated metropolitan wellfield piping and centralized reactivation under Wisconsin's 70 ppt vs. EPA's 4.0 ppt PFAS MCL transition."
+source = "https://www.gbwater.org/"
