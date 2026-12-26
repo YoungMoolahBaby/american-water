@@ -2,7 +2,7 @@
 #
 # Anchored to Indiana's three core water bodies (IDEM, IFA/SRF, IURC), 767
 # active community systems, Indiana's #1 nationwide lead service line density
-# (262,135 lines = 37.6 per 1k residents), and the four seams driving Indiana's
+# (261,897 lines = 37.6 per 1k residents), and the four seams driving Indiana's
 # #7 national federal triage rank.
 
 # ----------------------------------------------------------------- State bodies
@@ -40,7 +40,7 @@ jurisdiction = "indiana"
 name = "767 Community Utilities (Citizens Water, Fort Wayne, INAW, & Local Boards)"
 role = "operator"
 owns = "Operate surface-water and groundwater systems serving 5.3M residents — anchored by Citizens Water (Indianapolis, 880k), Fort Wayne (270k), Indiana American Water (NW/Gary 211k + Southern IN), Evansville (182k), and South Bend (115k)."
-cannot_do = "Carry 262,135 buried lead/GRR service lines (#1 density in the Lower 48) plus 19 UCMR 5 PFAS-exceeding systems and 32 small utilities failing 3-year federal health rules."
+cannot_do = "Carry 261,897 buried lead/GRR service lines (#1 density in the Lower 48) plus 19 UCMR 5 PFAS-exceeding systems and 32 small utilities failing 3-year federal health rules."
 source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=IN&p_systyp=CWS&p_act=Y"
 
 # ------------------------------------------------------------ Global benchmarks
@@ -149,21 +149,21 @@ scope = "infrastructure"
 mechanism = "rates"
 cadence = "recurring"
 eligible_fixes = ["lead_line_replacement", "corrosion_control", "gac_filtration", "anion_ion_exchange", "radium_softening_hmo", "iron_manganese_biofiltration", "centralized_ro", "source_protection"]
-bottleneck = "Indiana faces $21.9B in 20-year EPA pipe and plant need ($1,095M/yr, $3,141/resident) plus $2.6B–$3.9B for 262,135 buried lead/GRR lines; annual IFA SRF loan and state grant totals are left unfabricated until extracted from IFA annual financial reports."
+bottleneck = "Indiana faces $21.9B in 20-year EPA pipe and plant need ($1,095M/yr, $3,141/resident) plus $2.6B–$3.9B for 261,897 buried lead/GRR lines; annual IFA SRF loan and state grant totals are left unfabricated until extracted from IFA annual financial reports."
 source = "https://www.in.gov/ifa/srf/"
 
 # ------------------------------------------------------------- Structural seams
 
 [[seam]]
 id = "in_lead_density_number1"
-title = "262,135 buried lead/GRR lines (37.6 per 1k residents — #1 highest density in America)"
+title = "261,897 buried lead/GRR lines (37.6 per 1k residents — #1 highest density in America)"
 bodies = ["in_idem", "in_ifa_srf", "in_iurc", "local_utilities"]
 metrics = ["lead_lines", "funding_need"]
 standards = ["lead"]
 fixes = ["lead_line_replacement", "corrosion_control", "pou_nsf53_carbon"]
 cities = ["indianapolis", "northwest_indiana", "fort_wayne", "south_bend"]
 what_drops = "EPA's Sept 2025 updated projections put Indiana #1 in the contiguous U.S. for per-capita lead service line density (37.6 per 1,000 residents). Corrosion control keeps recent 90th-pct tap lead at 2.6–4.7 ppb in major metros (down from 5.2–6.0 ppb in Indianapolis and NW Indiana), yet over a quarter-million lead pipes remain underground."
-state_lever = "Scale IFA full-replacement 0% loans and IURC customer-side cost-recovery orders into mandatory neighborhood-by-neighborhood excavation blocks to clear all 262,135 lines by 2037."
+state_lever = "Scale IFA full-replacement 0% loans and IURC customer-side cost-recovery orders into mandatory neighborhood-by-neighborhood excavation blocks to clear all 261,897 lines by 2037."
 benchmark_contrast = "The Netherlands enforces a 5 ppb legal limit with nearly zero remaining lead service lines."
 source = "https://www.epa.gov/system/files/documents/2025-09/2025-updated-service-line-projections.xlsx"
 

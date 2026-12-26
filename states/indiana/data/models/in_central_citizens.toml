@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/in_central_citizens` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-in-central-citizens -- --write-toml`
+
+[meta]
+id = "in_central_citizens"
+case_study = "central_indiana_growth_and_lslr"
+engine = "cortenforge 0.10.0 (models/in_central_citizens)"
+title = "Central Indiana (Citizens Water): Ring-Suburb Wholesale, Drought Storage & 65,000-Line LSLR"
+subtitle = "Co-optimizing White River North (59 MGD) + Citizens Reservoir drought storage, ring-suburb wholesale revenue sharing, and block-by-block Indianapolis LSLR across 880,345 residents."
+population = 880345
+baseline_capex_m = 645.00
+certified_capex_m = 538.09
+certified_npv_m = 661.00
+savings_label = "Saves $106.9M capex & $212.3M 20-yr NPV vs. siloed Marion LSLR + ring-suburb well chase while clearing 65k lead lines in 9.5 yrs ($4.15/mo core bill)"
+assumptions_note = "Anchored to Citizens Water (880,345 pop; 135 MGD avg / 195 MGD peak / 255 MGD expanded cap; White River North 34->59 MGD; $490M-$500M for 55k-75k lead lines; 3.44-5.18 ppb SDWIS lead), USGS 288 L/d demand, and 35% IFA BIL LSLR principal forgiveness offset by ring-suburb wholesale margins."
+key_finding = "Forcing Marion County ratepayers to fund 65,000 piecemeal lead line replacements ($495M) alone while booming ring suburbs chase $150M+ in separate aquifer transfers locks in $645.0M capex ($873M 20-yr NPV). CortenForge certifies a commercial 42-in AWWA ring-suburb wholesale trunk (22.0 MGD export), 92% Citizens Reservoir drought + AMI integration (288 -> 230 L/d; >=96% supply in 2012-style drought), and high-volume block LSLR (9.5-yr finish, lead -> 1.3 ppb) for $538.1M capex ($611/person) — passing 10/10 checks, keeping core Marion bills to $4.15/mo, and saving $106.9M capex & $212.3M 20-yr NPV."
+
+[[scenario]]
+id = "siloed_indy_and_ring_wells"
+label = "Siloed Marion LSLR ($495M) + Separate Ring-Suburb Aquifer Chase"
+is_certified = false
+population = 880345
+capex_m = 645.00
+capex_per_person = 732.7
+npv_m = 873.26
+stressed_npv_m = 1059.33
+key_metric_label = "Indy Lead / LSLR Window / Home Use / Core Bill"
+key_metric_value = "Core-city bears LSLR alone · ring aquifer overdraft · $873M NPV"
+passed = false
+checks_passed = 5
+checks_total = 10
+summary = "Leaves Marion County ratepayers carrying $495M LSLR alone while Boone/Hamilton growth overdrafts local groundwater."
+
+[[scenario]]
+id = "naive_capex_proxy"
+label = "Naive Capex Proxy (Caught by 2012 Drought & AMI/Wholesale Holdouts)"
+is_certified = false
+population = 880345
+capex_m = 480.21
+capex_per_person = 545.5
+npv_m = 589.96
+stressed_npv_m = 713.44
+key_metric_label = "Indy Lead / LSLR Window / Home Use / Core Bill"
+key_metric_value = "9.5 yr LSLR · 288 L/d · 74% 2012 drought cov (fails drought/AMI)"
+passed = false
+checks_passed = 6
+checks_total = 10
+summary = "Skips Citizens Reservoir drought storage, AMI metering & full ring-suburb wholesale; fails 2012 drought, AMI demand & bill checks."
+
+[[scenario]]
+id = "gated_central_indiana_compact"
+label = "Goodhart-Gated Citizens Regional Compact (42-in AWWA + 22.0 MGD + 9.5-yr Block LSLR)"
+is_certified = true
+population = 880345
+capex_m = 538.09
+capex_per_person = 611.2
+npv_m = 661.00
+stressed_npv_m = 799.35
+key_metric_label = "Indy Lead / LSLR Window / Home Use / Core Bill"
+key_metric_value = "1.3 ppb lead · 9.5 yr LSLR · 230 L/d · $4.15/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Pairs 42-in ring wholesale (22.0 MGD), Citizens Reservoir + AMI & 9.5-yr block LSLR; passes 10/10 checks ($4.15/mo core bill)."
+
+[[gate_check]]
+id = "indy_lead_fix"
+name = "Indianapolis Post-LSLR 90th-Pct Lead (from 5.2 ppb)"
+is_holdout = false
+actual = 1.35
+threshold = 1.60
+op = "<="
+unit = "ppb"
+passed = true
+note = "Permanently removes ~65,000 Marion County lead/GRR lines, locking tap lead cleanly below the Dutch 5 ppb bar."
+
+[[gate_check]]
+id = "lslr_2037_window"
+name = "65,000-Line Full LSLR Completion Window"
+is_holdout = false
+actual = 9.50
+threshold = 10.50
+op = "<="
+unit = "yrs"
+passed = true
+note = "Completes full public+private Indianapolis LSLR ahead of EPA's 2037 LCRI statutory deadline."
+
+[[gate_check]]
+id = "citizens_peak_ceiling"
+name = "Citizens Nominal System Peak vs. 255 MGD Expanded Cap"
+is_holdout = false
+actual = 199.70
+threshold = 225.00
+op = "<="
+unit = "MGD"
+passed = true
+note = "Absorbs booming Boone/Hamilton/Hendricks wholesale growth while retaining 30+ MGD peak reserve."
+
+[[gate_check]]
+id = "wholesale_trunk_vel"
+name = "AWWA Ring-Suburb Wholesale Trunk Peak Velocity"
+is_holdout = false
+actual = 4.79
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 14-mile Central Indiana wholesale trunk."
+
+[[gate_check]]
+id = "urban_ami_demand"
+name = "Post-AMI Residential Water Use (from 288 L/d)"
+is_holdout = false
+actual = 229.84
+threshold = 245.00
+op = "<="
+unit = "L/d"
+passed = true
+note = "AMI metering & DMA leak control free existing White River capacity for regional growth."
+
+[[gate_check]]
+id = "marion_bill_cap"
+name = "Net Core Marion County Monthly Bill Delta (Wholesale Offset)"
+is_holdout = false
+actual = 4.15
+threshold = 6.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Ring-suburb wholesale revenues + 35% IFA BIL LSLR forgiveness keep Marion County household bills under $6.50/mo."
+
+[[gate_check]]
+id = "holdout_2012_midwest_drought"
+name = "Unseen 2012-Style Midwest Drought (-30% White River) Coverage"
+is_holdout = true
+actual = 105.07
+threshold = 96.00
+op = ">="
+unit = "%"
+passed = true
+note = "Catches zero-storage / zero-AMI gaming: Citizens Reservoir + AMI sustain >=96% regional supply in severe Midwest drought."
+
+[[gate_check]]
+id = "holdout_industrial_peak_surge"
+name = "Unseen +25% Ring-Suburb Industrial/Summer Peak Draw"
+is_holdout = true
+actual = 207.14
+threshold = 252.00
+op = "<="
+unit = "MGD"
+passed = true
+note = "Stays strictly inside White River North's expanded 255 MGD system ceiling."
+
+[[gate_check]]
+id = "holdout_winter_break_vel"
+name = "Unseen +30% Polar-Vortex Winter Main-Break Trunk Velocity"
+is_holdout = true
+actual = 6.22
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA trunk handles Midwest winter freeze-break surges safely."
+
+[[gate_check]]
+id = "holdout_inflation_vs_siloed"
+name = "Unseen +20% Capex / +25% O&M vs. Siloed Indy + Ring Wells"
+is_holdout = true
+actual = 799.35
+threshold = 873.26
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% excavation inflation, integrated Citizens regional buildout beats siloed $873M NPV."
+

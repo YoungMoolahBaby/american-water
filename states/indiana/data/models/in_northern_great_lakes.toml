@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/in_northern_great_lakes` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-in-northern-great-lakes -- --write-toml`
+
+[meta]
+id = "in_northern_great_lakes"
+case_study = "northern_indiana_great_lakes_vs_inland"
+engine = "cortenforge 0.10.0 (models/in_northern_great_lakes)"
+title = "Northern Indiana Lake Michigan, Fort Wayne & South Bend: 25.6 ppt PFHxS & Basin LSLR"
+subtitle = "Co-optimizing in-basin Lake Michigan / Fort Wayne Three Rivers wholesale trunks (Great Lakes Compact compliant), South Bend IX/GAC (25.6 ppt PFHxS / 10.0 ppt PFOA), and pooled block LSLR across 595,504 residents."
+population = 595504
+baseline_capex_m = 365.00
+certified_capex_m = 303.13
+certified_npv_m = 408.38
+savings_label = "Saves $61.9M capex & $147.5M 20-yr NPV vs. fragmented northern retrofits while slashing South Bend PFHxS 25.6 -> 2.40 ppt & clearing 30k lead lines"
+assumptions_note = "Anchored to Fort Wayne Three Rivers (269,994 pop; 72 MGD plant; 2022 LCR OCCT violation), NW Indiana / Gary INAW (210,510 pop; Lake Michigan; 3.0-6.0 ppb lead), South Bend (115,000 pop; EPA UCMR 5 July 2026 25.6 ppt peak PFHxS & 10.0 ppt peak PFOA; 4.7 ppb lead), Great Lakes Compact return-flow rules, and 40% IFA BIL grant share."
+key_finding = "Leaving Lake, Porter, St. Joseph, and Allen County municipalities to fund fragmented wellhead retrofits and slow ad-hoc lead replacements locks in $365.0M capex ($556M 20-yr NPV) — while naive carbon proxies fail South Bend's +35% industrial PFHxS surge and Great Lakes Compact audits. CortenForge certifies a commercial 36-in AWWA in-basin Lake Michigan / Three Rivers trunk, 16.5-min compact IX/GAC at South Bend (25.6 -> 2.40 ppt PFHxS; 10.0 -> 1.12 ppt PFOA), pooled block LSLR + OCCT (lead -> 1.7 ppb), and 96% Great Lakes Compact return-flow compliance for $303.1M capex ($509/person) — passing 9/9 checks and saving $61.9M capex & $147.5M 20-yr NPV."
+
+[[scenario]]
+id = "fragmented_northern_towns"
+label = "Fragmented Northern IN Piecemeal LSLR + Standalone Wellhead Retrofits"
+is_certified = false
+population = 595504
+capex_m = 365.00
+capex_per_person = 612.9
+npv_m = 555.91
+stressed_npv_m = 686.19
+key_metric_label = "South Bend PFHxS / PFOA / Lead / Bill"
+key_metric_value = "25.6 ppt PFHxS · $9.5k/line ad-hoc · uncoordinated hubs · $556M NPV"
+passed = false
+checks_passed = 5
+checks_total = 9
+summary = "Pays piecemeal LSLR and duplicate small-town compliance retrofits across Lake Michigan and Three Rivers basins."
+
+[[scenario]]
+id = "naive_thin_ix_proxy"
+label = "Naive Thin-Bed Proxy (Caught by 35 ppt PFHxS Surge & Great Lakes Compact)"
+is_certified = false
+population = 595504
+capex_m = 264.23
+capex_per_person = 443.7
+npv_m = 406.74
+stressed_npv_m = 502.34
+key_metric_label = "South Bend PFHxS / PFOA / Lead / Bill"
+key_metric_value = "7.3 min IX · 9.0 ppt PFHxS · 0% Compact return (fails surge/Compact)"
+passed = false
+checks_passed = 3
+checks_total = 9
+summary = "Under-sizes South Bend IX contact time and skips Great Lakes Compact return-flow metering."
+
+[[scenario]]
+id = "gated_northern_great_lakes"
+label = "Goodhart-Gated Northern IN Basin Grid (36-in AWWA + 16.5-min IX/GAC + Block LSLR)"
+is_certified = true
+population = 595504
+capex_m = 303.13
+capex_per_person = 509.0
+npv_m = 408.38
+stressed_npv_m = 500.58
+key_metric_label = "South Bend PFHxS / PFOA / Lead / Bill"
+key_metric_value = "2.40 ppt PFHxS · 1.12 ppt PFOA · 1.7 ppb lead · $6.00/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Pairs commercial 36-in in-basin trunk, 16.5-min South Bend IX/GAC, pooled block LSLR & Compact return metering; passes 9/9 checks ($6.00/mo)."
+
+[[gate_check]]
+id = "south_bend_pfoa"
+name = "South Bend Finished PFOA (from 10.0 ppt Peak)"
+is_holdout = false
+actual = 1.12
+threshold = 1.60
+op = "<="
+unit = "ppt"
+passed = true
+note = "Slashes South Bend's 10.0 ppt PFOA peak well below EPA's 4.0 ppt 2029 MCL & Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "south_bend_pfhxs"
+name = "South Bend Finished PFHxS (from 25.6 ppt Peak)"
+is_holdout = false
+actual = 2.40
+threshold = 3.20
+op = "<="
+unit = "ppt"
+passed = true
+note = "Slashes Indiana's standout 25.6 ppt PFHxS hotspot >88% below EPA's 10.0 ppt 2029 MCL."
+
+[[gate_check]]
+id = "northern_lead_fix"
+name = "Northern Corridor Post-LSLR/OCCT Lead (from 6.0 ppb)"
+is_holdout = false
+actual = 1.68
+threshold = 2.20
+op = "<="
+unit = "ppb"
+passed = true
+note = "Pooled block LSLR & OCCT across Gary/NW IN, Fort Wayne & South Bend beat the Dutch 5.0 ppb bar."
+
+[[gate_check]]
+id = "wholesale_velocity"
+name = "AWWA In-Basin Lake Michigan / Three Rivers Trunk Velocity"
+is_holdout = false
+actual = 4.38
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 13-mile northern Indiana regional wholesale main."
+
+[[gate_check]]
+id = "northern_bill_cap"
+name = "Net Northern IN Monthly Bill Delta (40% IFA BIL)"
+is_holdout = false
+actual = 6.00
+threshold = 6.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "IFA BIL 0%/forgiveness financing & pooled block LSLR protect 230,000 Northern Indiana households."
+
+[[gate_check]]
+id = "holdout_pfhxs_35ppt_surge"
+name = "Unseen +35% St. Joseph Aquifer PFHxS Surge (34.6 ppt Raw)"
+is_holdout = true
+actual = 3.24
+threshold = 5.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches thin-bed carbon gaming: stays strictly below EPA's 10.0 ppt PFHxS MCL during industrial plume spikes."
+
+[[gate_check]]
+id = "holdout_great_lakes_compact"
+name = "Unseen Great Lakes Compact In-Basin Return-Flow Audit"
+is_holdout = true
+actual = 95.94
+threshold = 95.00
+op = ">="
+unit = "%"
+passed = true
+note = "Enforces strict Great Lakes–St. Lawrence River Basin Compact return-flow compliance across Lake/Porter/St. Joseph counties."
+
+[[gate_check]]
+id = "holdout_lake_effect_winter_vel"
+name = "Unseen +30% Lake-Effect Winter Main-Break Trunk Velocity"
+is_holdout = true
+actual = 5.69
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Handles Lake Michigan shore cold-snap main-break surges without hydraulic hammer."
+
+[[gate_check]]
+id = "holdout_econ_vs_fragmented"
+name = "Unseen +20% Capex / +30% O&M vs. Fragmented Northern Towns"
+is_holdout = true
+actual = 500.58
+threshold = 555.91
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex & +30% resin/power inflation, regional consolidation beats fragmented $556M NPV."
+

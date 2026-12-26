@@ -1,0 +1,9 @@
+[package]
+name = "american-water-in-central-citizens"
+version = "0.1.0"
+edition = "2021"
+description = "Goodhart-gated CortenForge model for Central Indiana (Citizens Water): ring-suburb wholesale expansion, 2012-drought storage, and 65,000-line Indianapolis LSLR (Indiana L4)."
+publish = false
+
+[dependencies]
+cortenforge = { version = "0.10.0", default-features = false, features = ["sim"] }
