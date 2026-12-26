@@ -80,10 +80,11 @@ reports are in [docs/SCORECARD.md](docs/SCORECARD.md),
   independent cities, and PR municipios plus 10 Tribal primacy regions**,
   **49,213 active community water systems** (99.996% mapped, with SDWIS
   violation causes, **2,357** still-open/unresolved health-violation CWS &
-  **2,186** measured MCL exceedance peaks, **11,104** permanent wholesale
-  buyers / **4,594** regional hubs, **4,958** untreated-GW sources, and
-  **8,813** latest-survey inspector Significant Deficiencies), **34,877 5-digit
-  ZIP codes** (Census 2020 ZCTAs + EPA SDWIS + Tribal overlays), **42.45M
+  **2,186** measured MCL exceedance peaks, full UCMR 5 (**1,687** regulated
+  PFAS > MCL, **3,166** unregulated short-chain PFAS & **3,409** Lithium
+  >= 10 ppb EPA HRL), **11,104** permanent wholesale buyers / **4,594**
+  regional hubs, **4,958** untreated-GW sources, and **8,813** latest-survey
+  inspector Significant Deficiencies), **34,877 5-digit ZIP codes** (Census 2020 ZCTAs + EPA SDWIS + Tribal overlays), **42.45M
   unregulated private-well residents** (USGS 2015 `DOI: 10.5066/F7TB15V5`), and
   **3,221/3,221 county Median Household Income & poverty rates** (2024 Census
   SAIPE + 2024 ACS 5-Year; **1,136 DWSRF Disadvantaged Community counties + 10

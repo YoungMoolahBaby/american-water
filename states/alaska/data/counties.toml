@@ -170,6 +170,9 @@ max_lead_ppb = 6
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 37.1
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "02066"
@@ -278,6 +281,9 @@ max_pfas_ppt = 10.5
 max_pfas_name = "PFHxS"
 pfas_exceed_cws = 2
 pfas_tested_cws = 6
+unreg_pfas_cws = 4
+max_unreg_pfas_ppt = 4.3
+max_unreg_pfas_name = "PFHxA"
 
 [[county]]
 fips = "02100"
@@ -377,6 +383,7 @@ max_lead_ppb = 15
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+max_lithium_ppb = 9
 
 [[county]]
 fips = "02130"
@@ -570,6 +577,9 @@ max_pfas_ppt = 46.3
 max_pfas_name = "PFOS"
 pfas_exceed_cws = 1
 pfas_tested_cws = 1
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 11.5
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "02188"
@@ -2391,6 +2401,9 @@ serious_violator = false
 lead_90th_ppb = 6
 lead_year = 2024
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 37.1
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "AK2291229"
@@ -2799,6 +2812,9 @@ lead_year = 2025
 pfas_peak_ppt = 8.8
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 3.7
+unreg_pfas_peak_name = "PFHxA"
 
 [[utility]]
 pwsid = "AK2310900"
@@ -2817,6 +2833,9 @@ lead_year = 2025
 pfas_peak_ppt = 10.5
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 4.3
+unreg_pfas_peak_name = "PFHxA"
 
 [[utility]]
 pwsid = "AK2310918"
@@ -2846,6 +2865,9 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 1.2
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3
+unreg_pfas_peak_name = "PFPeA"
 
 [[utility]]
 pwsid = "AK2310683"
@@ -2863,6 +2885,9 @@ lead_year = 2024
 pfas_peak_ppt = 5.7
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.1
+unreg_pfas_peak_name = "PFHxA"
 
 [[utility]]
 pwsid = "AK2310675"
@@ -3220,6 +3245,7 @@ serious_violator = false
 lead_90th_ppb = 4.53
 lead_year = 2024
 pfas_exceeds_epa = false
+lithium_peak_ppb = 9
 
 [[utility]]
 pwsid = "AK2240757"
@@ -5421,6 +5447,9 @@ lead_year = 2026
 pfas_peak_ppt = 46.3
 pfas_peak_name = "PFOS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 11.5
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "AK2320426"

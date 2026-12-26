@@ -1471,6 +1471,7 @@ pub fn build_national_directory_with_cities(
         <div class="filter-group" role="group" aria-label="Filter all U.S. counties">
           <button type="button" class="chip active" data-ncs-filter="all">All <span class="mono">{}</span></button>
           <button type="button" class="chip" data-ncs-filter="pfas">PFAS &gt; EPA MCL</button>
+          <button type="button" class="chip" data-ncs-filter="li10">Lithium &ge; 10 ppb</button>
           <button type="button" class="chip" data-ncs-filter="lead5">Lead &gt; 5 ppb</button>
           <button type="button" class="chip" data-ncs-filter="vio">3-Yr Health Vio</button>
           <button type="button" class="chip" data-ncs-filter="open">Open / Unresolved</button>
@@ -1486,6 +1487,7 @@ pub fn build_national_directory_with_cities(
           <button type="button" class="chip" data-ncs-sort="open">Open Vio CWS</button>
           <button type="button" class="chip" data-ncs-sort="mhi">Lowest MHI</button>
           <button type="button" class="chip" data-ncs-sort="pfas">Peak PFAS</button>
+          <button type="button" class="chip" data-ncs-sort="lithium">Peak Lithium</button>
           <button type="button" class="chip" data-ncs-sort="lead">Peak Lead</button>
           <button type="button" class="chip" data-ncs-sort="vio">Health Vio CWS</button>
           <button type="button" class="chip" data-ncs-sort="sigdef">Inspector Def.</button>
@@ -1509,7 +1511,7 @@ pub fn build_national_directory_with_cities(
               <th class="num">Active CWS</th>
               <th class="num">3-Yr Health Vio &amp; Causes</th>
               <th class="num">Peak Lead (90th)</th>
-              <th class="num">Peak UCMR 5 PFAS</th>
+              <th class="num">UCMR 5 PFAS &amp; Lithium</th>
               <th>Explore</th>
             </tr>
           </thead>

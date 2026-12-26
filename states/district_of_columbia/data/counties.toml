@@ -39,6 +39,11 @@ max_lead_ppb = 2
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 3
+unreg_pfas_cws = 3
+max_unreg_pfas_ppt = 5.6
+max_unreg_pfas_name = "PFPeA"
+max_lithium_ppb = 12
+lithium_over_10ppb_cws = 1
 
 [[utility]]
 pwsid = "DC0000002"
@@ -54,6 +59,9 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 4.7
+unreg_pfas_peak_name = "PFPeA"
 
 [[utility]]
 pwsid = "DC0000004"
@@ -70,6 +78,9 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 0.5
 lead_year = 2024
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 5.6
+unreg_pfas_peak_name = "PFPeA"
 
 [[utility]]
 pwsid = "DC0000003"
@@ -87,6 +98,10 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 0.81
 lead_year = 2023
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 4.3
+unreg_pfas_peak_name = "PFPeA"
+lithium_peak_ppb = 12
 
 [[utility]]
 pwsid = "DC0000001"

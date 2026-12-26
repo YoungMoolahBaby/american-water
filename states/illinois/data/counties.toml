@@ -39,6 +39,11 @@ max_lead_ppb = 5
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 13.5
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 20
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17003"
@@ -93,6 +98,10 @@ max_lead_ppb = 14
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 14
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 9.6
 
 [[county]]
 fips = "17007"
@@ -173,6 +182,8 @@ max_lead_ppb = 22.3
 lead_over_5ppb_cws = 4
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+max_lithium_ppb = 70
+lithium_over_10ppb_cws = 2
 
 [[county]]
 fips = "17013"
@@ -196,6 +207,8 @@ max_lead_ppb = 4.5
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+max_lithium_ppb = 36
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17015"
@@ -278,6 +291,8 @@ max_lead_ppb = 15
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 5
+max_lithium_ppb = 14.1
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17021"
@@ -306,6 +321,9 @@ max_lead_ppb = 4.8
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 5.2
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17023"
@@ -418,6 +436,9 @@ max_lead_ppb = 3
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 5
+unreg_pfas_cws = 2
+max_unreg_pfas_ppt = 6.7
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17031"
@@ -448,6 +469,11 @@ max_pfas_ppt = 5.5
 max_pfas_name = "PFOS"
 pfas_exceed_cws = 2
 pfas_tested_cws = 109
+unreg_pfas_cws = 6
+max_unreg_pfas_ppt = 9.3
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 90.2
+lithium_over_10ppb_cws = 6
 
 [[county]]
 fips = "17033"
@@ -530,6 +556,11 @@ max_lead_ppb = 13
 lead_over_5ppb_cws = 6
 pfas_exceed_cws = 0
 pfas_tested_cws = 6
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 5.2
+max_unreg_pfas_name = "PFPeA"
+max_lithium_ppb = 20.3
+lithium_over_10ppb_cws = 3
 
 [[county]]
 fips = "17039"
@@ -609,6 +640,11 @@ max_pfas_ppt = 7.3
 max_pfas_name = "PFOA"
 pfas_exceed_cws = 1
 pfas_tested_cws = 32
+unreg_pfas_cws = 3
+max_unreg_pfas_ppt = 6.3
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 42
+lithium_over_10ppb_cws = 4
 
 [[county]]
 fips = "17045"
@@ -687,6 +723,9 @@ max_lead_ppb = 12.1
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 5.5
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17051"
@@ -742,6 +781,8 @@ max_lead_ppb = 7.43
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+max_lithium_ppb = 11
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17055"
@@ -769,6 +810,9 @@ max_lead_ppb = 3.27
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 5.1
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17057"
@@ -797,6 +841,9 @@ max_lead_ppb = 14
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+unreg_pfas_cws = 2
+max_unreg_pfas_ppt = 13
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17059"
@@ -876,6 +923,11 @@ max_lead_ppb = 8.1
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 5
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 4
+max_unreg_pfas_name = "PFBS"
+max_lithium_ppb = 150
+lithium_over_10ppb_cws = 5
 
 [[county]]
 fips = "17065"
@@ -902,6 +954,9 @@ max_lead_ppb = 0
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 6
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17067"
@@ -1007,6 +1062,11 @@ max_lead_ppb = 11
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 8.4
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 35
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17075"
@@ -1036,6 +1096,8 @@ max_lead_ppb = 21
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 3
+max_lithium_ppb = 24
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17077"
@@ -1063,6 +1125,9 @@ max_lead_ppb = 9.5
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 6.3
+max_unreg_pfas_name = "6:2 FTS"
 
 [[county]]
 fips = "17079"
@@ -1088,6 +1153,9 @@ max_lead_ppb = 7.2
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 6.2
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17081"
@@ -1114,6 +1182,9 @@ max_lead_ppb = 6.2
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 3
+unreg_pfas_cws = 3
+max_unreg_pfas_ppt = 9.9
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17083"
@@ -1139,6 +1210,11 @@ max_lead_ppb = 2.8
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 19
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 13.9
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17085"
@@ -1220,6 +1296,11 @@ max_pfas_ppt = 8
 max_pfas_name = "PFHxS"
 pfas_exceed_cws = 2
 pfas_tested_cws = 18
+unreg_pfas_cws = 5
+max_unreg_pfas_ppt = 9.7
+max_unreg_pfas_name = "PFBS"
+max_lithium_ppb = 34.6
+lithium_over_10ppb_cws = 12
 
 [[county]]
 fips = "17091"
@@ -1272,6 +1353,8 @@ max_lead_ppb = 6.89
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 3
+max_lithium_ppb = 114
+lithium_over_10ppb_cws = 2
 
 [[county]]
 fips = "17095"
@@ -1302,6 +1385,11 @@ max_pfas_ppt = 14
 max_pfas_name = "PFOA"
 pfas_exceed_cws = 2
 pfas_tested_cws = 3
+unreg_pfas_cws = 2
+max_unreg_pfas_ppt = 85
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 100
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17097"
@@ -1333,6 +1421,11 @@ max_pfas_ppt = 5
 max_pfas_name = "PFOS"
 pfas_exceed_cws = 1
 pfas_tested_cws = 35
+unreg_pfas_cws = 3
+max_unreg_pfas_ppt = 5.1
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 43.3
+lithium_over_10ppb_cws = 7
 
 [[county]]
 fips = "17099"
@@ -1361,6 +1454,11 @@ max_lead_ppb = 31.6
 lead_over_5ppb_cws = 7
 pfas_exceed_cws = 0
 pfas_tested_cws = 8
+unreg_pfas_cws = 2
+max_unreg_pfas_ppt = 7.1
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 110
+lithium_over_10ppb_cws = 7
 
 [[county]]
 fips = "17101"
@@ -1444,6 +1542,11 @@ max_lead_ppb = 3.6
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 3
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 3.2
+max_unreg_pfas_name = "PFPeA"
+max_lithium_ppb = 13.3
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17107"
@@ -1472,6 +1575,9 @@ max_pfas_ppt = 5.7
 max_pfas_name = "PFOA"
 pfas_exceed_cws = 1
 pfas_tested_cws = 1
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 233.2
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17109"
@@ -1500,6 +1606,8 @@ max_lead_ppb = 4.3
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+max_lithium_ppb = 50
+lithium_over_10ppb_cws = 3
 
 [[county]]
 fips = "17111"
@@ -1528,6 +1636,11 @@ max_pfas_ppt = 8.3
 max_pfas_name = "PFOA"
 pfas_exceed_cws = 1
 pfas_tested_cws = 12
+unreg_pfas_cws = 6
+max_unreg_pfas_ppt = 14
+max_unreg_pfas_name = "PFPeA"
+max_lithium_ppb = 11
+lithium_over_10ppb_cws = 2
 
 [[county]]
 fips = "17113"
@@ -1557,6 +1670,9 @@ max_lead_ppb = 13.5
 lead_over_5ppb_cws = 8
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 5.2
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17115"
@@ -1586,6 +1702,9 @@ max_lead_ppb = 7
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 3.4
+max_unreg_pfas_name = "PFPeA"
 
 [[county]]
 fips = "17117"
@@ -1613,6 +1732,9 @@ max_lead_ppb = 9.9
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 6
+unreg_pfas_cws = 2
+max_unreg_pfas_ppt = 23
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17119"
@@ -1643,6 +1765,11 @@ max_pfas_ppt = 18
 max_pfas_name = "PFOA"
 pfas_exceed_cws = 4
 pfas_tested_cws = 19
+unreg_pfas_cws = 17
+max_unreg_pfas_ppt = 27
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 18
+lithium_over_10ppb_cws = 3
 
 [[county]]
 fips = "17121"
@@ -1820,6 +1947,11 @@ max_lead_ppb = 9.1
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+unreg_pfas_cws = 2
+max_unreg_pfas_ppt = 16.9
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 81
+lithium_over_10ppb_cws = 4
 
 [[county]]
 fips = "17135"
@@ -1876,6 +2008,9 @@ max_lead_ppb = 2
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 3
+unreg_pfas_cws = 3
+max_unreg_pfas_ppt = 13
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17139"
@@ -1955,6 +2090,11 @@ max_pfas_ppt = 14
 max_pfas_name = "PFHxS"
 pfas_exceed_cws = 2
 pfas_tested_cws = 4
+unreg_pfas_cws = 4
+max_unreg_pfas_ppt = 17
+max_unreg_pfas_name = "PFBS"
+max_lithium_ppb = 20.8
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17145"
@@ -1983,6 +2123,9 @@ max_lead_ppb = 4.18
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 5.8
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17147"
@@ -2146,6 +2289,11 @@ max_lead_ppb = 8.3
 lead_over_5ppb_cws = 4
 pfas_exceed_cws = 0
 pfas_tested_cws = 3
+unreg_pfas_cws = 2
+max_unreg_pfas_ppt = 11
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 18
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17159"
@@ -2202,6 +2350,11 @@ max_pfas_ppt = 4.6
 max_pfas_name = "PFOA"
 pfas_exceed_cws = 1
 pfas_tested_cws = 8
+unreg_pfas_cws = 4
+max_unreg_pfas_ppt = 24
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 130
+lithium_over_10ppb_cws = 4
 
 [[county]]
 fips = "17163"
@@ -2232,6 +2385,11 @@ max_pfas_ppt = 7
 max_pfas_name = "PFOS"
 pfas_exceed_cws = 2
 pfas_tested_cws = 10
+unreg_pfas_cws = 7
+max_unreg_pfas_ppt = 23
+max_unreg_pfas_name = "PFBS"
+max_lithium_ppb = 25.5
+lithium_over_10ppb_cws = 5
 
 [[county]]
 fips = "17165"
@@ -2261,6 +2419,8 @@ max_lead_ppb = 5.29
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 3
+max_lithium_ppb = 54
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17167"
@@ -2288,6 +2448,9 @@ max_lead_ppb = 5.61
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 7
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 6
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17169"
@@ -2448,6 +2611,11 @@ max_pfas_ppt = 8.3
 max_pfas_name = "PFHxS"
 pfas_exceed_cws = 2
 pfas_tested_cws = 8
+unreg_pfas_cws = 2
+max_unreg_pfas_ppt = 10.4
+max_unreg_pfas_name = "PFBS"
+max_lithium_ppb = 17.2
+lithium_over_10ppb_cws = 2
 
 [[county]]
 fips = "17181"
@@ -2476,6 +2644,8 @@ max_lead_ppb = 4.1
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+max_lithium_ppb = 16
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17183"
@@ -2505,6 +2675,11 @@ max_lead_ppb = 9
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 7.3
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 10
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17185"
@@ -2534,6 +2709,9 @@ max_pfas_ppt = 4.8
 max_pfas_name = "PFOS"
 pfas_exceed_cws = 1
 pfas_tested_cws = 1
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 4.1
+max_unreg_pfas_name = "PFBS"
 
 [[county]]
 fips = "17187"
@@ -2561,6 +2739,8 @@ max_lead_ppb = 75.8
 lead_over_5ppb_cws = 1
 pfas_exceed_cws = 0
 pfas_tested_cws = 1
+max_lithium_ppb = 230
+lithium_over_10ppb_cws = 1
 
 [[county]]
 fips = "17189"
@@ -2586,6 +2766,9 @@ max_lead_ppb = 2.2
 lead_over_5ppb_cws = 0
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 8.2
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17191"
@@ -2669,6 +2852,11 @@ max_lead_ppb = 8.2
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+unreg_pfas_cws = 2
+max_unreg_pfas_ppt = 11
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 33.4
+lithium_over_10ppb_cws = 3
 
 [[county]]
 fips = "17197"
@@ -2698,6 +2886,11 @@ max_pfas_ppt = 13.7
 max_pfas_name = "PFOA"
 pfas_exceed_cws = 2
 pfas_tested_cws = 22
+unreg_pfas_cws = 8
+max_unreg_pfas_ppt = 52.1
+max_unreg_pfas_name = "PFBS"
+max_lithium_ppb = 100
+lithium_over_10ppb_cws = 15
 
 [[county]]
 fips = "17199"
@@ -2725,6 +2918,9 @@ max_lead_ppb = 9.8
 lead_over_5ppb_cws = 2
 pfas_exceed_cws = 0
 pfas_tested_cws = 7
+unreg_pfas_cws = 5
+max_unreg_pfas_ppt = 11
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "17201"
@@ -2753,6 +2949,10 @@ max_pfas_ppt = 18.2
 max_pfas_name = "PFHxS"
 pfas_exceed_cws = 2
 pfas_tested_cws = 6
+unreg_pfas_cws = 3
+max_unreg_pfas_ppt = 7
+max_unreg_pfas_name = "PFBA"
+max_lithium_ppb = 9.3
 
 [[county]]
 fips = "17203"
@@ -2781,6 +2981,8 @@ max_lead_ppb = 37
 lead_over_5ppb_cws = 4
 pfas_exceed_cws = 0
 pfas_tested_cws = 4
+max_lithium_ppb = 10
+lithium_over_10ppb_cws = 1
 
 [[utility]]
 pwsid = "IL0010650"
@@ -2795,6 +2997,9 @@ serious_violator = false
 lead_90th_ppb = 1.3
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 13.5
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0015350"
@@ -2823,6 +3028,7 @@ serious_violator = false
 lead_90th_ppb = 1.8
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 20
 
 [[utility]]
 pwsid = "IL0015200"
@@ -3159,6 +3365,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 14
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 9.6
 
 [[utility]]
 pwsid = "IL0050200"
@@ -3517,6 +3727,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 27
 
 [[utility]]
 pwsid = "IL0110300"
@@ -3653,6 +3864,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 70
 
 [[utility]]
 pwsid = "IL0110800"
@@ -3835,6 +4047,7 @@ serious_violator = false
 lead_90th_ppb = 4.5
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 36
 
 [[utility]]
 pwsid = "IL0130200"
@@ -4123,6 +4336,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 14.1
 
 [[utility]]
 pwsid = "IL0195500"
@@ -4651,6 +4865,9 @@ serious_violator = false
 lead_90th_ppb = 2.6
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.2
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0210250"
@@ -5319,6 +5536,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 6.7
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0290100"
@@ -5334,6 +5554,9 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 3
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.2
+unreg_pfas_peak_name = "PFPeA"
 
 [[utility]]
 pwsid = "IL0295100"
@@ -5798,6 +6021,9 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 11
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 3.2
+unreg_pfas_peak_name = "PFPeA"
 
 [[utility]]
 pwsid = "IL0312070"
@@ -5914,6 +6140,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 9.3
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0310450"
@@ -6040,6 +6269,9 @@ serious_violator = false
 lead_90th_ppb = 4.6
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 7.3
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0314740"
@@ -6052,6 +6284,7 @@ serious_violator = false
 lead_90th_ppb = 2.3
 lead_year = 2023
 pfas_exceeds_epa = false
+lithium_peak_ppb = 21.5
 
 [[utility]]
 pwsid = "IL0310240"
@@ -6192,6 +6425,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 25
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 53.8
 
 [[utility]]
 pwsid = "IL0310960"
@@ -6417,6 +6651,7 @@ vio_causes = ["Radium"]
 lead_90th_ppb = 3.6
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 66.7
 
 [[utility]]
 pwsid = "IL0311650"
@@ -6477,6 +6712,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 2.14
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 90
 
 [[utility]]
 pwsid = "IL0311770"
@@ -6491,6 +6727,9 @@ serious_violator = false
 lead_90th_ppb = 1.51
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3
+unreg_pfas_peak_name = "PFHxA"
 
 [[utility]]
 pwsid = "IL0313330"
@@ -6565,6 +6804,9 @@ serious_violator = false
 lead_90th_ppb = 7
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 8.9
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0313360"
@@ -6669,6 +6911,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2023
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.2
+unreg_pfas_peak_name = "4:2 FTS"
+lithium_peak_ppb = 90.2
 
 [[utility]]
 pwsid = "IL0314860"
@@ -6682,6 +6928,7 @@ serious_violator = false
 lead_90th_ppb = 1.85
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 39
 
 [[utility]]
 pwsid = "IL0311680"
@@ -8041,6 +8288,7 @@ serious_violator = false
 lead_90th_ppb = 13
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 18.9
 
 [[utility]]
 pwsid = "IL0370550"
@@ -8053,6 +8301,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 20.3
 
 [[utility]]
 pwsid = "IL0374850"
@@ -8096,6 +8345,9 @@ vio_causes = ["Radium"]
 lead_90th_ppb = 6.3
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 5.2
+unreg_pfas_peak_name = "PFPeA"
 
 [[utility]]
 pwsid = "IL0370051"
@@ -8109,6 +8361,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2024
 pfas_exceeds_epa = false
+lithium_peak_ppb = 13
 
 [[utility]]
 pwsid = "IL0370200"
@@ -8623,6 +8876,9 @@ serious_violator = false
 lead_90th_ppb = 5.52
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 6.3
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0430600"
@@ -8653,6 +8909,9 @@ serious_violator = false
 lead_90th_ppb = 1.05
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.1
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0430050"
@@ -8725,6 +8984,7 @@ serious_violator = false
 lead_90th_ppb = 0.81
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 36.8
 
 [[utility]]
 pwsid = "IL0430551"
@@ -8872,6 +9132,7 @@ serious_violator = false
 lead_90th_ppb = 1.58
 lead_year = 2027
 pfas_exceeds_epa = false
+lithium_peak_ppb = 39.9
 
 [[utility]]
 pwsid = "IL0434190"
@@ -8917,6 +9178,10 @@ serious_violator = false
 lead_90th_ppb = 0.86
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.8
+unreg_pfas_peak_name = "PFPeA"
+lithium_peak_ppb = 26
 
 [[utility]]
 pwsid = "IL0430700"
@@ -9185,6 +9450,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 1.4
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 42
 
 [[utility]]
 pwsid = "IL0430040"
@@ -9451,6 +9717,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.5
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0490050"
@@ -9755,6 +10024,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 11
 
 [[utility]]
 pwsid = "IL0530300"
@@ -9906,6 +10176,9 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.1
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0555100"
@@ -10208,6 +10481,9 @@ serious_violator = false
 lead_90th_ppb = 2.6
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 12
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0570500"
@@ -10306,6 +10582,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 13
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0575150"
@@ -10708,6 +10987,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 28.5
 
 [[utility]]
 pwsid = "IL0630550"
@@ -10721,6 +11001,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 4
+unreg_pfas_peak_name = "PFBS"
+lithium_peak_ppb = 47.9
 
 [[utility]]
 pwsid = "IL0630200"
@@ -10736,6 +11020,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 150
 
 [[utility]]
 pwsid = "IL0630250"
@@ -10789,6 +11074,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2024
 pfas_exceeds_epa = false
+lithium_peak_ppb = 32
 
 [[utility]]
 pwsid = "IL0630050"
@@ -10845,6 +11131,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2024
 pfas_exceeds_epa = false
+lithium_peak_ppb = 100
 
 [[utility]]
 pwsid = "IL0630100"
@@ -10978,6 +11265,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2024
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 6
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0650200"
@@ -11361,6 +11651,7 @@ serious_violator = false
 lead_90th_ppb = 3.3
 lead_year = 2024
 pfas_exceeds_epa = false
+lithium_peak_ppb = 35
 
 [[utility]]
 pwsid = "IL0730500"
@@ -11374,6 +11665,9 @@ serious_violator = false
 lead_90th_ppb = 1.4
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 8.4
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0730550"
@@ -12021,6 +12315,7 @@ vio_causes = ["Arsenic", "LCR"]
 lead_90th_ppb = 5
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 24
 
 [[utility]]
 pwsid = "IL0750300"
@@ -12266,6 +12561,9 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 6.3
+unreg_pfas_peak_name = "6:2 FTS"
 
 [[utility]]
 pwsid = "IL0775400"
@@ -12544,6 +12842,9 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 6.2
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0790100"
@@ -12600,6 +12901,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 9.9
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0810010"
@@ -12614,6 +12918,9 @@ serious_violator = false
 lead_90th_ppb = 6.2
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.7
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0810450"
@@ -12629,6 +12936,9 @@ serious_violator = false
 lead_90th_ppb = 0.7
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0815100"
@@ -12788,6 +13098,9 @@ serious_violator = false
 lead_90th_ppb = 2.8
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 19
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0830250"
@@ -12802,6 +13115,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 13.9
 
 [[utility]]
 pwsid = "IL0830010"
@@ -13116,6 +13430,10 @@ serious_violator = false
 lead_90th_ppb = 25.7
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 5.9
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 18.6
 
 [[utility]]
 pwsid = "IL0894380"
@@ -13130,6 +13448,10 @@ serious_violator = false
 lead_90th_ppb = 18.5
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 7.6
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 19.3
 
 [[utility]]
 pwsid = "IL0890200"
@@ -13143,6 +13465,7 @@ serious_violator = false
 lead_90th_ppb = 1.1
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 10.7
 
 [[utility]]
 pwsid = "IL0894830"
@@ -13157,6 +13480,10 @@ serious_violator = false
 lead_90th_ppb = 3.9
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 7.5
+unreg_pfas_peak_name = "PFPeA"
+lithium_peak_ppb = 28.6
 
 [[utility]]
 pwsid = "IL0894690"
@@ -13169,6 +13496,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 32.7
 
 [[utility]]
 pwsid = "IL0894130"
@@ -13182,6 +13510,7 @@ serious_violator = false
 lead_90th_ppb = 3.82
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 34.5
 
 [[utility]]
 pwsid = "IL0890800"
@@ -13198,6 +13527,10 @@ lead_year = 2026
 pfas_peak_ppt = 5.7
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 9.7
+unreg_pfas_peak_name = "PFBS"
+lithium_peak_ppb = 19.1
 
 [[utility]]
 pwsid = "IL0890350"
@@ -13222,6 +13555,7 @@ serious_violator = false
 lead_90th_ppb = 6.2
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 34.6
 
 [[utility]]
 pwsid = "IL0890850"
@@ -13237,6 +13571,7 @@ lead_year = 2025
 pfas_peak_ppt = 8
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = false
+lithium_peak_ppb = 18.4
 
 [[utility]]
 pwsid = "IL0890160"
@@ -13274,6 +13609,7 @@ serious_violator = false
 lead_90th_ppb = 1.26
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 27
 
 [[utility]]
 pwsid = "IL0890950"
@@ -13313,6 +13649,7 @@ lead_year = 2025
 pfas_peak_ppt = 7.5
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+lithium_peak_ppb = 24
 
 [[utility]]
 pwsid = "IL0890110"
@@ -13325,6 +13662,7 @@ serious_violator = false
 lead_90th_ppb = 1.51
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 17
 
 [[utility]]
 pwsid = "IL0890250"
@@ -13423,6 +13761,9 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 5.4
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0895300"
@@ -13906,6 +14247,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 114
 
 [[utility]]
 pwsid = "IL0930250"
@@ -13919,6 +14261,7 @@ serious_violator = false
 lead_90th_ppb = 0.75
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 49.5
 
 [[utility]]
 pwsid = "IL0930200"
@@ -14022,6 +14365,9 @@ lead_year = 2025
 pfas_peak_ppt = 14
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 85
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0950050"
@@ -14039,6 +14385,9 @@ lead_year = 2025
 pfas_peak_ppt = 9.4
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 50
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0950300"
@@ -14150,6 +14499,7 @@ serious_violator = false
 lead_90th_ppb = 4.1
 lead_year = 2024
 pfas_exceeds_epa = false
+lithium_peak_ppb = 100
 
 [[utility]]
 pwsid = "IL0950250"
@@ -14347,6 +14697,7 @@ serious_violator = false
 lead_90th_ppb = 11.2
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 43.3
 
 [[utility]]
 pwsid = "IL0975227"
@@ -14388,6 +14739,9 @@ serious_violator = false
 lead_90th_ppb = 5.61
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.1
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL0970850"
@@ -14401,6 +14755,10 @@ serious_violator = false
 lead_90th_ppb = 6.88
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 3.5
+unreg_pfas_peak_name = "PFPeA"
+lithium_peak_ppb = 26
 
 [[utility]]
 pwsid = "IL0970800"
@@ -14500,6 +14858,7 @@ serious_violator = false
 lead_90th_ppb = 7.2
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 13.4
 
 [[utility]]
 pwsid = "IL0977350"
@@ -14528,6 +14887,10 @@ lead_year = 2026
 pfas_peak_ppt = 5
 pfas_peak_name = "PFOS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.5
+unreg_pfas_peak_name = "PFPeA"
+lithium_peak_ppb = 10.6
 
 [[utility]]
 pwsid = "IL0974080"
@@ -14541,6 +14904,7 @@ serious_violator = false
 lead_90th_ppb = 13
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 12
 
 [[utility]]
 pwsid = "IL0970840"
@@ -14584,6 +14948,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 12
 
 [[utility]]
 pwsid = "IL0970950"
@@ -14719,6 +15084,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 31
 
 [[utility]]
 pwsid = "IL0971450"
@@ -14747,6 +15113,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 9.6
 
 [[utility]]
 pwsid = "IL0975040"
@@ -15653,6 +16020,10 @@ serious_violator = false
 lead_90th_ppb = 1
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 7.1
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 14.5
 
 [[utility]]
 pwsid = "IL0990800"
@@ -15669,6 +16040,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 13.1
 
 [[utility]]
 pwsid = "IL0990850"
@@ -15683,6 +16055,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 75.7
 
 [[utility]]
 pwsid = "IL0990300"
@@ -15696,6 +16069,10 @@ serious_violator = false
 lead_90th_ppb = 9.03
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 6.7
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 20
 
 [[utility]]
 pwsid = "IL0990550"
@@ -15710,6 +16087,7 @@ serious_violator = false
 lead_90th_ppb = 7.06
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 27
 
 [[utility]]
 pwsid = "IL0990500"
@@ -15724,6 +16102,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 42
 
 [[utility]]
 pwsid = "IL0995200"
@@ -15750,6 +16129,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 110
 
 [[utility]]
 pwsid = "IL0991050"
@@ -16501,6 +16881,10 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.2
+unreg_pfas_peak_name = "PFPeA"
+lithium_peak_ppb = 13.3
 
 [[utility]]
 pwsid = "IL1050250"
@@ -16720,6 +17104,9 @@ lead_year = 2025
 pfas_peak_ppt = 5.7
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 233.2
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1070050"
@@ -16906,6 +17293,7 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 4.3
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 45.5
 
 [[utility]]
 pwsid = "IL1095510"
@@ -16921,6 +17309,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2023
 pfas_exceeds_epa = false
+lithium_peak_ppb = 50
 
 [[utility]]
 pwsid = "IL1090150"
@@ -16933,6 +17322,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 44
 
 [[utility]]
 pwsid = "IL1090030"
@@ -17102,6 +17492,9 @@ serious_violator = false
 lead_90th_ppb = 6.8
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 4.6
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1110050"
@@ -17126,6 +17519,7 @@ serious_violator = false
 lead_90th_ppb = 2.7
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 10.8
 
 [[utility]]
 pwsid = "IL1110350"
@@ -17165,6 +17559,10 @@ serious_violator = false
 lead_90th_ppb = 6.7
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.9
+unreg_pfas_peak_name = "PFBS"
+lithium_peak_ppb = 9.1
 
 [[utility]]
 pwsid = "IL1110100"
@@ -17177,6 +17575,9 @@ serious_violator = false
 lead_90th_ppb = 2.8
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 5
+unreg_pfas_peak_ppt = 12
+unreg_pfas_peak_name = "PFPeA"
 
 [[utility]]
 pwsid = "IL1110250"
@@ -17205,6 +17606,10 @@ lead_year = 2025
 pfas_peak_ppt = 8.3
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+unreg_pfas_count = 5
+unreg_pfas_peak_ppt = 14
+unreg_pfas_peak_name = "PFPeA"
+lithium_peak_ppb = 11
 
 [[utility]]
 pwsid = "IL1110650"
@@ -17217,6 +17622,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 11
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1110200"
@@ -17231,6 +17639,9 @@ lead_year = 2026
 pfas_peak_ppt = 4.6
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 5.6
+unreg_pfas_peak_name = "PFPeA"
 
 [[utility]]
 pwsid = "IL1115760"
@@ -17509,6 +17920,9 @@ serious_violator = false
 lead_90th_ppb = 2.5
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.2
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1130900"
@@ -18037,6 +18451,9 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 1.5
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.4
+unreg_pfas_peak_name = "PFPeA"
 
 [[utility]]
 pwsid = "IL1150200"
@@ -18232,6 +18649,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.3
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1174160"
@@ -18247,6 +18667,9 @@ serious_violator = false
 lead_90th_ppb = 2.8
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 23
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1170400"
@@ -18678,6 +19101,10 @@ serious_violator = false
 lead_90th_ppb = 3
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 17.8
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 9.6
 
 [[utility]]
 pwsid = "IL1195030"
@@ -18693,6 +19120,10 @@ serious_violator = false
 lead_90th_ppb = 6
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 17.4
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 13.4
 
 [[utility]]
 pwsid = "IL1194280"
@@ -18708,6 +19139,9 @@ lead_year = 2025
 pfas_peak_ppt = 18
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+unreg_pfas_count = 5
+unreg_pfas_peak_ppt = 22
+unreg_pfas_peak_name = "PFHxA"
 
 [[utility]]
 pwsid = "IL1190250"
@@ -18722,6 +19156,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.5
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1191000"
@@ -18735,6 +19172,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.9
+unreg_pfas_peak_name = "PFBS"
+lithium_peak_ppb = 10.9
 
 [[utility]]
 pwsid = "IL1190150"
@@ -18751,6 +19192,9 @@ lead_year = 2026
 pfas_peak_ppt = 3.6
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 4.5
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1190300"
@@ -18767,6 +19211,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 16
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 9.4
 
 [[utility]]
 pwsid = "IL1190550"
@@ -18781,6 +19229,9 @@ serious_violator = false
 lead_90th_ppb = 1.7
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 7.2
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1191150"
@@ -18797,6 +19248,9 @@ lead_year = 2026
 pfas_peak_ppt = 4.1
 pfas_peak_name = "PFOS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 20
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1190750"
@@ -18825,6 +19279,9 @@ serious_violator = false
 lead_90th_ppb = 2.8
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 19
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1190200"
@@ -18840,6 +19297,10 @@ lead_year = 2026
 pfas_peak_ppt = 17
 pfas_peak_name = "PFOS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 5
+unreg_pfas_peak_ppt = 16
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 18
 
 [[utility]]
 pwsid = "IL1195210"
@@ -18856,6 +19317,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2023
 pfas_exceeds_epa = false
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 21
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1195280"
@@ -18873,6 +19337,9 @@ lead_year = 2024
 pfas_peak_ppt = 4.1
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 27
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1195450"
@@ -18921,6 +19388,9 @@ serious_violator = false
 lead_90th_ppb = 1.2
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 19
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1195110"
@@ -18936,6 +19406,9 @@ lead_year = 2025
 pfas_peak_ppt = 4
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 6.2
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1195550"
@@ -18951,6 +19424,9 @@ serious_violator = false
 lead_90th_ppb = 1.8
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 3.7
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1190950"
@@ -19151,6 +19627,9 @@ lead_year = 2025
 pfas_peak_ppt = 4.6
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 4.7
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1195160"
@@ -20084,6 +20563,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 11.5
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 28.2
 
 [[utility]]
 pwsid = "IL1330300"
@@ -20097,6 +20580,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 16.9
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 19.5
 
 [[utility]]
 pwsid = "IL1330020"
@@ -20112,6 +20599,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 9.1
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 81
 
 [[utility]]
 pwsid = "IL1330250"
@@ -20127,6 +20615,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 72
 
 [[utility]]
 pwsid = "IL1330150"
@@ -20434,6 +20923,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 9.8
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1370400"
@@ -20449,6 +20941,9 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 2
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 13
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1370030"
@@ -20585,6 +21080,9 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 12
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1370100"
@@ -21027,6 +21525,10 @@ lead_year = 2026
 pfas_peak_ppt = 6.5
 pfas_peak_name = "PFOS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 8.8
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 20.8
 
 [[utility]]
 pwsid = "IL1430200"
@@ -21040,6 +21542,9 @@ serious_violator = false
 lead_90th_ppb = 1.7
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 5
+unreg_pfas_peak_name = "6:2 FTS"
 
 [[utility]]
 pwsid = "IL1434750"
@@ -21055,6 +21560,9 @@ lead_year = 2025
 pfas_peak_ppt = 6.5
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = false
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 17
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1435470"
@@ -21071,6 +21579,9 @@ lead_year = 2026
 pfas_peak_ppt = 14
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 11
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1430030"
@@ -21323,6 +21834,9 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0.5
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.8
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1450150"
@@ -21944,6 +22458,10 @@ serious_violator = false
 lead_90th_ppb = 2.6
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 11
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 18
 
 [[utility]]
 pwsid = "IL1570600"
@@ -21960,6 +22478,9 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 5.2
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.4
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1570450"
@@ -21973,6 +22494,7 @@ serious_violator = false
 lead_90th_ppb = 6
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 9.4
 
 [[utility]]
 pwsid = "IL1575550"
@@ -22246,6 +22768,9 @@ serious_violator = false
 lead_90th_ppb = 3.1
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 22
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1610650"
@@ -22259,6 +22784,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 16
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1610250"
@@ -22273,6 +22801,9 @@ serious_violator = false
 lead_90th_ppb = 16
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 24
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1615387"
@@ -22288,6 +22819,9 @@ lead_year = 2026
 pfas_peak_ppt = 4.6
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 16
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1610700"
@@ -22304,6 +22838,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 4.1
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 23
 
 [[utility]]
 pwsid = "IL1610400"
@@ -22318,6 +22853,7 @@ serious_violator = false
 lead_90th_ppb = 7.18
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 130
 
 [[utility]]
 pwsid = "IL1614260"
@@ -22332,6 +22868,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 46
 
 [[utility]]
 pwsid = "IL1610100"
@@ -22405,6 +22942,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 3
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 13
 
 [[utility]]
 pwsid = "IL1610600"
@@ -22916,6 +23454,10 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 18.1
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 13.1
 
 [[utility]]
 pwsid = "IL1631100"
@@ -22931,6 +23473,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 13
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 11.6
 
 [[utility]]
 pwsid = "IL1630250"
@@ -22946,6 +23492,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 12.2
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 25.5
 
 [[utility]]
 pwsid = "IL1635000"
@@ -22961,6 +23511,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 14.8
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 21.8
 
 [[utility]]
 pwsid = "IL1630800"
@@ -22991,6 +23545,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 11
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 9.2
 
 [[utility]]
 pwsid = "IL1630650"
@@ -23038,6 +23596,10 @@ lead_year = 2026
 pfas_peak_ppt = 5.6
 pfas_peak_name = "PFOS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.7
+unreg_pfas_peak_name = "PFBS"
+lithium_peak_ppb = 24
 
 [[utility]]
 pwsid = "IL1631300"
@@ -23068,6 +23630,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 23
+unreg_pfas_peak_name = "PFBS"
+lithium_peak_ppb = 9.2
 
 [[utility]]
 pwsid = "IL1631050"
@@ -23365,6 +23931,7 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 54
 
 [[utility]]
 pwsid = "IL1650050"
@@ -23498,6 +24065,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 6
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1670300"
@@ -24604,6 +25174,10 @@ lead_year = 2025
 pfas_peak_ppt = 8.3
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 10.4
+unreg_pfas_peak_name = "PFBS"
+lithium_peak_ppb = 17.2
 
 [[utility]]
 pwsid = "IL1790200"
@@ -24618,6 +25192,9 @@ lead_year = 2026
 pfas_peak_ppt = 4.2
 pfas_peak_name = "PFOS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 7.3
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1790500"
@@ -24631,6 +25208,7 @@ serious_violator = false
 lead_90th_ppb = 1.8
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 9.5
 
 [[utility]]
 pwsid = "IL1790750"
@@ -24658,6 +25236,7 @@ serious_violator = false
 lead_90th_ppb = 5.1
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 9.4
 
 [[utility]]
 pwsid = "IL1790100"
@@ -24671,6 +25250,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 12
 
 [[utility]]
 pwsid = "IL1790350"
@@ -25005,6 +25585,7 @@ vio_causes = ["TTHM"]
 lead_90th_ppb = 1.7
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 16
 
 [[utility]]
 pwsid = "IL1815100"
@@ -25136,6 +25717,9 @@ serious_violator = false
 lead_90th_ppb = 9
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 7.3
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1830450"
@@ -25148,6 +25732,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 10
 
 [[utility]]
 pwsid = "IL1830350"
@@ -25409,6 +25994,9 @@ lead_year = 2025
 pfas_peak_ppt = 4.8
 pfas_peak_name = "PFOS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 4.1
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1850010"
@@ -25478,6 +26066,7 @@ vio_causes = ["Radium"]
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 230
 
 [[utility]]
 pwsid = "IL1870200"
@@ -25563,6 +26152,9 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2023
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 8.2
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1890300"
@@ -26021,6 +26613,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 33.4
 
 [[utility]]
 pwsid = "IL1950450"
@@ -26034,6 +26627,9 @@ serious_violator = false
 lead_90th_ppb = 3.1
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 11
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1950350"
@@ -26046,6 +26642,7 @@ serious_violator = false
 lead_90th_ppb = 4.6
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 14
 
 [[utility]]
 pwsid = "IL1950250"
@@ -26060,6 +26657,10 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 6.7
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 18
 
 [[utility]]
 pwsid = "IL1950400"
@@ -26183,6 +26784,7 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 6.53
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 54.7
 
 [[utility]]
 pwsid = "IL1974151"
@@ -26210,6 +26812,10 @@ serious_violator = false
 lead_90th_ppb = 8.22
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 21.2
+unreg_pfas_peak_name = "PFPeA"
+lithium_peak_ppb = 54.6
 
 [[utility]]
 pwsid = "IL1970800"
@@ -26268,6 +26874,7 @@ serious_violator = false
 lead_90th_ppb = 0.98
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 62.6
 
 [[utility]]
 pwsid = "IL1970500"
@@ -26283,6 +26890,10 @@ lead_year = 2026
 pfas_peak_ppt = 9.2
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = false
+unreg_pfas_count = 3
+unreg_pfas_peak_ppt = 8.2
+unreg_pfas_peak_name = "PFPeA"
+lithium_peak_ppb = 65
 
 [[utility]]
 pwsid = "IL1970250"
@@ -26300,6 +26911,10 @@ lead_year = 2025
 pfas_peak_ppt = 13.7
 pfas_peak_name = "PFOA"
 pfas_exceeds_epa = true
+unreg_pfas_count = 5
+unreg_pfas_peak_ppt = 52.1
+unreg_pfas_peak_name = "PFBS"
+lithium_peak_ppb = 34.8
 
 [[utility]]
 pwsid = "IL1970600"
@@ -26327,6 +26942,10 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.2
+unreg_pfas_peak_name = "PFPeA"
+lithium_peak_ppb = 27.9
 
 [[utility]]
 pwsid = "IL1970200"
@@ -26341,6 +26960,10 @@ lead_year = 2025
 pfas_peak_ppt = 5.9
 pfas_peak_name = "PFOS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 17
+unreg_pfas_peak_name = "PFBS"
+lithium_peak_ppb = 69
 
 [[utility]]
 pwsid = "IL1970550"
@@ -26353,6 +26976,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 100
 
 [[utility]]
 pwsid = "IL1970300"
@@ -26366,6 +26990,7 @@ serious_violator = false
 lead_90th_ppb = 2.6
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 34
 
 [[utility]]
 pwsid = "IL1975030"
@@ -26382,6 +27007,9 @@ vio_causes = ["SWTR"]
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 5.3
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL1970150"
@@ -26395,6 +27023,7 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 86
 
 [[utility]]
 pwsid = "IL1971100"
@@ -26409,6 +27038,9 @@ serious_violator = false
 lead_90th_ppb = 2.26
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 5.7
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1970650"
@@ -26422,6 +27054,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 42
 
 [[utility]]
 pwsid = "IL1977870"
@@ -26435,6 +27068,7 @@ serious_violator = false
 lead_90th_ppb = 1.9
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 52
 
 [[utility]]
 pwsid = "IL1970050"
@@ -26448,6 +27082,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 78
 
 [[utility]]
 pwsid = "IL1970750"
@@ -26462,6 +27097,7 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+lithium_peak_ppb = 46
 
 [[utility]]
 pwsid = "IL1970350"
@@ -26532,6 +27168,10 @@ serious_violator = false
 lead_90th_ppb = 3.42
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 2
+unreg_pfas_peak_ppt = 3.7
+unreg_pfas_peak_name = "PFBS"
+lithium_peak_ppb = 33
 
 [[utility]]
 pwsid = "IL1975140"
@@ -26897,6 +27537,9 @@ serious_violator = false
 lead_90th_ppb = 1.2
 lead_year = 2027
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.6
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1990400"
@@ -26912,6 +27555,9 @@ serious_violator = false
 lead_90th_ppb = 9.8
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 11
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1995200"
@@ -26941,6 +27587,9 @@ serious_violator = false
 lead_90th_ppb = 7.54
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.7
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1995250"
@@ -26971,6 +27620,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.6
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1990500"
@@ -26986,6 +27638,9 @@ vio_causes = ["LCR"]
 lead_90th_ppb = 0
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.2
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "IL1990600"
@@ -27262,6 +27917,9 @@ lead_year = 2026
 pfas_peak_ppt = 6.6
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 4.4
+unreg_pfas_peak_name = "PFPeA"
 
 [[utility]]
 pwsid = "IL2015500"
@@ -27277,6 +27935,10 @@ lead_year = 2026
 pfas_peak_ppt = 18.2
 pfas_peak_name = "PFHxS"
 pfas_exceeds_epa = true
+unreg_pfas_count = 4
+unreg_pfas_peak_ppt = 7
+unreg_pfas_peak_name = "PFBA"
+lithium_peak_ppb = 9.3
 
 [[utility]]
 pwsid = "IL2010150"
@@ -27307,6 +27969,9 @@ serious_violator = false
 lead_90th_ppb = 2
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.7
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "IL2010350"
@@ -27827,6 +28492,7 @@ serious_violator = false
 lead_90th_ppb = 1.2
 lead_year = 2026
 pfas_exceeds_epa = false
+lithium_peak_ppb = 10
 
 [[utility]]
 pwsid = "IL2035225"

@@ -115,6 +115,9 @@ max_lead_ppb = 25.6
 lead_over_5ppb_cws = 3
 pfas_exceed_cws = 0
 pfas_tested_cws = 10
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 5.2
+max_unreg_pfas_name = "PFBA"
 
 [[county]]
 fips = "50009"
@@ -376,6 +379,9 @@ max_lead_ppb = 98
 lead_over_5ppb_cws = 7
 pfas_exceed_cws = 0
 pfas_tested_cws = 2
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 3
+max_unreg_pfas_name = "PFBS"
 
 [[utility]]
 pwsid = "VT0005004"
@@ -1257,6 +1263,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2025
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 5.2
+unreg_pfas_peak_name = "PFBA"
 
 [[utility]]
 pwsid = "VT0005079"
@@ -4932,6 +4941,9 @@ serious_violator = false
 lead_90th_ppb = 1.6
 lead_year = 2026
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3
+unreg_pfas_peak_name = "PFBS"
 
 [[utility]]
 pwsid = "VT0005319"

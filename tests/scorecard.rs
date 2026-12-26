@@ -1345,6 +1345,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(nat_cty_idx.contains("\"total_untreated\":4958") && nat_cty_idx.contains("\"total_sig_def\":8813"), "counties_index.json must carry untreated-GW and latest-survey significant deficiency totals");
     assert!(nat_cty_idx.contains("\"total_open_vio_cws\":2357") && nat_cty_idx.contains("\"mp\":["), "counties_index.json must carry still-open health violation CWS count and measured MCL exceedance peaks");
     assert!(nat_cty_idx.contains("\"total_dac\":1136") && mn_cty_json.contains("\"income_year\":2024"), "counties_index.json & counties.json must carry 2024 Census MHI/poverty and 1,136 DWSRF DAC counties");
+    assert!(nat_cty_idx.contains("\"total_li_over10\":3409") && nat_cty_idx.contains("\"total_unreg_pfas_cws\":3166"), "counties_index.json must carry full UCMR 5 Lithium >=10 ppb and 24 unregulated PFAS counts");
     assert!(mn_cty_json.contains("\"usgs_year\":2015"), "Minnesota counties.json must carry USGS 2015 metadata");
     let zips_idx = std::fs::read_to_string(repo_root().join("site").join("zips_index.json")).expect("read site/zips_index.json");
     assert!(zips_idx.contains("\"55101\":\"27123\""), "zips_index.json must map St. Paul 55101 -> Ramsey County 27123");

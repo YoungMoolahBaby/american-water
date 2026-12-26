@@ -68,6 +68,9 @@ max_pfas_ppt = 3
 max_pfas_name = "PFHxS"
 pfas_exceed_cws = 0
 pfas_tested_cws = 18
+unreg_pfas_cws = 1
+max_unreg_pfas_ppt = 3.3
+max_unreg_pfas_name = "PFPeA"
 
 [[county]]
 fips = "15005"
@@ -632,6 +635,9 @@ serious_violator = false
 lead_90th_ppb = 0
 lead_year = 2018
 pfas_exceeds_epa = false
+unreg_pfas_count = 1
+unreg_pfas_peak_ppt = 3.3
+unreg_pfas_peak_name = "PFPeA"
 
 [[utility]]
 pwsid = "HI0000360"
