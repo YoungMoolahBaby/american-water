@@ -25,7 +25,7 @@ Three accounting rules keep this table honest:
 
 | Jurisdiction | Body | Role | Legally owns | Cannot do / seam |
 |---|---|---|---|---|
-| Connecticut | Connecticut Department of Public Health — Drinking Water Section (DPH) | regulator | Holds Safe Drinking Water Act primacy for 476 active community water systems and ~1,890 non-community systems; publishes health-based Drinking Water Action Levels (10 PFAS, manganese 300 ppb) and manages Drinking Water State Revolving Fund (DWSRF) project priority lists (~$1.1B across ~190 projects). | Action Levels are health advisories rather than enforceable state MCLs, and DPH cannot mandate routine testing of Connecticut's ~862,553 private bedrock well residents outside new-well/real-estate rules. |
+| Connecticut | Connecticut Department of Public Health — Drinking Water Section (DPH) | regulator | Holds Safe Drinking Water Act primacy for 476 active community water systems and ~1,890 non-community systems; publishes health-based Drinking Water Action Levels (10 PFAS, manganese 300 ppb) and manages Drinking Water State Revolving Fund (DWSRF) project priority lists (~$1.1B across ~190 projects). | Action Levels are health advisories rather than enforceable state MCLs, and DPH cannot mandate routine testing of Connecticut's ~861,472 private bedrock well residents outside new-well/real-estate rules. |
 | Connecticut | CT Department of Energy and Environmental Protection (DEEP) | regulator | Administers the Clean Water Act, Clean Water Fund (CWSRF), watershed/reservoir protection, and Release-Based Cleanup Regulations requiring reporting when human-made PFAS contaminates groundwater or private wells. | Does not regulate finished tap water at customer meters (DPH jurisdiction) or set private utility rates. |
 | Connecticut | Connecticut Public Utilities Regulatory Authority (PURA) | regulator | Regulates rates, service reliability, and water-company acquisitions/consolidations for investor-owned water utilities (including Aquarion Water Company and Connecticut Water Company). | Does not regulate rates or capital budgets of regional public authorities (Hartford MDC, New Haven RWA) or municipal water departments. |
 | Connecticut | Office of the State Treasurer (OTT) & CT Water Planning Council | funder | Issues Clean Water Fund and Drinking Water Fund revenue bonds under MOUs with DEEP and DPH, and coordinates Connecticut's State Water Plan across agencies. | Relies on legislative bond authorizations; combined DWSRF/CWSRF annual capacity does not cover Connecticut's $14.7B 20-year pipe and plant need ($735M/yr) without steep local rate increases. |
@@ -70,7 +70,7 @@ Three accounting rules keep this table honest:
 - **Global benchmark contrast:** The Netherlands consolidated >200 local utilities into 10 regional public water companies, eliminating micro-system administrative and technical failures.
 - [source](https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=CT&p_systyp=CWS&p_act=Y)
 
-### 862,553 Connecticut residents (23.4%) drink from unregulated private bedrock wells
+### 861,472 Connecticut residents (23.4%) drink from unregulated private bedrock wells
 
 - **Bodies involved:** Connecticut Department of Public Health — Drinking Water Section (DPH); CT Department of Energy and Environmental Protection (DEEP)
 - **Hazards affected:** Arsenic, Manganese, Combined Radium (226 + 228), PFOA (PFAS)
@@ -86,7 +86,7 @@ Three accounting rules keep this table honest:
 - **Visible right now in:** Hartford (MDC), New Haven (Regional Water Authority)
 - **Hazards affected:** PFOA (PFAS), PFOS (PFAS), Lead
 - **Scorecard measures:** Drinking water and wastewater work needed over 20 years; Lead service lines still in the ground
-- **What drops through the seam:** Connecticut faces $735M/yr in 20-year pipe and plant need ($3,985/resident) plus 11,481 remaining lead/GRR lines and statewide PFAS retrofits — while DPH's DWSRF comprehensive priority list already holds ~190 projects totaling ~$1.1B competing for limited state bond authorizations.
+- **What drops through the seam:** Connecticut faces $735M/yr in 20-year pipe and plant need ($3,985/resident) plus 11,307 remaining lead/GRR lines and statewide PFAS retrofits — while DPH's DWSRF comprehensive priority list already holds ~190 projects totaling ~$1.1B competing for limited state bond authorizations.
 - **Concrete Connecticut lever:** Pair expanded Clean Water Fund / DWSRF bond authorizations with multi-year principal forgiveness targeted at small towns and PFAS-affected regional authorities.
 - **Global benchmark contrast:** Singapore and the Netherlands align multi-decade capital plans under unified regional balance sheets rather than fragmented project queues.
 - [source](https://portal.ct.gov/ott)
@@ -95,7 +95,7 @@ Three accounting rules keep this table honest:
 
 **Connecticut Department of Public Health — Drinking Water Section (DPH)** (`ct_dph`) — Connecticut
   - Owns: Holds Safe Drinking Water Act primacy for 476 active community water systems and ~1,890 non-community systems; publishes health-based Drinking Water Action Levels (10 PFAS, manganese 300 ppb) and manages Drinking Water State Revolving Fund (DWSRF) project priority lists (~$1.1B across ~190 projects).
-  - Limit: Action Levels are health advisories rather than enforceable state MCLs, and DPH cannot mandate routine testing of Connecticut's ~862,553 private bedrock well residents outside new-well/real-estate rules. [source](https://portal.ct.gov/dph)
+  - Limit: Action Levels are health advisories rather than enforceable state MCLs, and DPH cannot mandate routine testing of Connecticut's ~861,472 private bedrock well residents outside new-well/real-estate rules. [source](https://portal.ct.gov/dph)
 
 **CT Department of Energy and Environmental Protection (DEEP)** (`ct_deep`) — Connecticut
   - Owns: Administers the Clean Water Act, Clean Water Fund (CWSRF), watershed/reservoir protection, and Release-Based Cleanup Regulations requiring reporting when human-made PFAS contaminates groundwater or private wells.

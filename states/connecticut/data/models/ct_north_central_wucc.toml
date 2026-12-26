@@ -1,0 +1,175 @@
+# Verified CortenForge L4 snapshot exported by `models/ct_north_central_wucc` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-ct-north-central-wucc -- --write-toml`
+
+[meta]
+id = "ct_north_central_wucc"
+case_study = "north_central_ct_pfas_vs_mdc_interconnect"
+engine = "cortenforge 0.10.0 (models/ct_north_central_wucc)"
+title = "North-Central CT WUCC Corridor: MDC Hartford Upland Wheeling vs. Standalone Wellhead GAC"
+subtitle = "Co-optimizing wholesale non-detect Barkhamsted/Nepaug surface-water wheeling from Hartford MDC, right-sized regional GAC, and small-CWS consolidation across 911,100 Hartford–Northern CT–New Haven corridor residents."
+population = 911100
+baseline_capex_m = 195.00
+certified_capex_m = 110.98
+certified_npv_m = 197.63
+savings_label = "Saves $84.0M capex & $160.6M 20-yr NPV vs. $195M standalone Northern GAC while consolidating failing micro-systems and surviving a +35% wholesale tariff hike"
+assumptions_note = "Anchored to EPA UCMR 5 July 2026 detections for Hartford MDC (non-detect PFAS, 44/86 MGD West Hartford headroom), CT Water Northern (5.3 ppt PFOA / 4.8 ppt PFOS; $190M-$200M standalone GAC plan), New Haven RWA (5.7 ppt PFOA / 5.7 ppt PFOS; 10.7 peak), 125 failing CT small CWS (26.3% rate), $2.35/kgal base wholesale wheeling (+35% tariff holdout), and 25% CT DWSRF subsidy."
+key_finding = "Installing standalone GAC across dozens of scattered Northern CT wellfields locks in $195.0M capex ($358M 20-yr NPV) while stranding +42 MGD of non-detect forested reservoir headroom at Hartford MDC miles away and leaving Connecticut's 125 failing micro-systems untouched. CortenForge's Goodhart-gated WUCC design wheels 4.0 MGD of clean MDC surface water through a commercial 18-in AWWA trunk paired with 10.5-min right-sized regional GAC and 90% corridor micro-system absorption for $111.0M capex ($122/person) — passing 10/10 checks (including New England drought and +35% wholesale tariff hike holdouts) and saving $84.0M capex & $160.6M 20-yr NPV."
+
+[[scenario]]
+id = "standalone_northern_gac"
+label = "Standalone Northern CT Wellhead GAC Program ($195M Midpoint, Zero Consolidation)"
+is_certified = false
+population = 911100
+capex_m = 195.00
+capex_per_person = 214.0
+npv_m = 358.24
+stressed_npv_m = 446.22
+key_metric_label = "Finished PFOA / PFOS / Micro-CWS / Bill"
+key_metric_value = "30+ wellhead vessels · stranded MDC headroom · 0% micro-CWS fix"
+passed = false
+checks_passed = 6
+checks_total = 10
+summary = "Builds standalone GAC trains across scattered Northern CT wellfields ($195M capex / $358M NPV) without unlocking MDC surplus or fixing tiny failing systems."
+
+[[scenario]]
+id = "naive_wucc_proxy"
+label = "Naive Wheeling-Only Proxy (Caught by Drought & Micro-System Holdouts)"
+is_certified = false
+population = 911100
+capex_m = 66.89
+capex_per_person = 73.4
+npv_m = 234.10
+stressed_npv_m = 297.64
+key_metric_label = "Finished PFOA / PFOS / Micro-CWS / Bill"
+key_metric_value = "19.3 MGD wheel · 6.0 min GAC · 0% micro-CWS (fails drought)"
+passed = false
+checks_passed = 7
+checks_total = 10
+summary = "Skips right-sized GAC backup and ignores failing small systems; violates drought PFOA and micro-system consolidation gates."
+
+[[scenario]]
+id = "gated_wucc_regional_grid"
+label = "Goodhart-Gated WUCC Grid (18-in AWWA + 4.0 MGD MDC + 10.5-min GAC + Micro-CWS)"
+is_certified = true
+population = 911100
+capex_m = 110.98
+capex_per_person = 121.8
+npv_m = 197.63
+stressed_npv_m = 245.82
+key_metric_label = "Finished PFOA / PFOS / Micro-CWS / Bill"
+key_metric_value = "1.44 ppt PFOA · 1.05 ppt PFOS · 90% micro-CWS · $6.20/mo"
+passed = true
+checks_passed = 10
+checks_total = 10
+summary = "Wheels 4.0 MGD non-detect MDC water via 18-in AWWA trunk with 10.5-min regional GAC & 90% micro-CWS takeover; passes 10/10 checks ($6.20/mo)."
+
+[[gate_check]]
+id = "nominal_pfoa"
+name = "Nominal Corridor Finished PFOA (from 5.5 ppt)"
+is_holdout = false
+actual = 1.44
+threshold = 1.80
+op = "<="
+unit = "ppt"
+passed = true
+note = "Cuts CT Water Northern (5.3 ppt) & RWA (5.7 ppt) PFOA below both EPA's 4.0 ppt MCL and Denmark's 2.0 ppt bar."
+
+[[gate_check]]
+id = "nominal_pfos"
+name = "Nominal Corridor Finished PFOS (from 5.2 ppt)"
+is_holdout = false
+actual = 1.05
+threshold = 1.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Cuts Northern CT (4.8 ppt) & RWA (5.7 ppt, 10.7 peak) PFOS cleanly below EPA's 4.0 ppt 2029 MCL."
+
+[[gate_check]]
+id = "mdc_safe_headroom"
+name = "Hartford MDC West Hartford Capacity Ceiling"
+is_holdout = false
+actual = 48.00
+threshold = 78.00
+op = "<="
+unit = "MGD"
+passed = true
+note = "Preserves an 8+ MGD reserve margin below MDC West Hartford's 86 MGD capacity (plus Reservoir #6)."
+
+[[gate_check]]
+id = "wucc_velocity"
+name = "AWWA WUCC Interconnect Peak Velocity"
+is_holdout = false
+actual = 4.38
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 12-mile Hartford-Tolland-New Haven WUCC trunk."
+
+[[gate_check]]
+id = "micro_system_absorption"
+name = "Corridor Failing Micro-System Consolidation Share"
+is_holdout = false
+actual = 89.54
+threshold = 85.00
+op = ">="
+unit = "%"
+passed = true
+note = "Uses CT DPH/PURA takeover statutes to fold chronically failing small CWS (CT's #1 26.3% violation rate) onto the WUCC backbone."
+
+[[gate_check]]
+id = "corridor_bill_cap"
+name = "Benefiting Corridor Monthly Household Bill Delta"
+is_holdout = false
+actual = 6.20
+threshold = 9.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Shared WUCC wheeling + 25% DWSRF subsidy avoids piling $195M+ of standalone wellhead debt onto Northern CT ratepayers."
+
+[[gate_check]]
+id = "holdout_drought_pfoa"
+name = "Unseen New England Drought (-30% MDC + 25% Well PFAS) PFOA"
+is_holdout = true
+actual = 1.88
+threshold = 3.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches wheeling-only gaming: right-sized regional GAC holds PFOA strictly below EPA's 4.0 ppt MCL during drought."
+
+[[gate_check]]
+id = "holdout_wholesale_tariff_hike"
+name = "Unseen +35% MDC Wholesale Tariff Hike 20-yr NPV"
+is_holdout = true
+actual = 214.24
+threshold = 358.24
+op = "<="
+unit = "$M"
+passed = true
+note = "Even if MDC raises wholesale wheeling tariffs by +35%, the WUCC interconnect still beats standalone Northern GAC ($358M NPV)."
+
+[[gate_check]]
+id = "holdout_winter_surge_vel"
+name = "Unseen +30% Winter Main-Break Transfer Surge Velocity"
+is_holdout = true
+actual = 5.69
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Maintains safe transient hydraulic velocity during New England winter main-break surges."
+
+[[gate_check]]
+id = "holdout_econ_vs_standalone"
+name = "Unseen +20% Capex / +30% O&M Shock vs. Standalone Northern GAC"
+is_holdout = true
+actual = 236.73
+threshold = 358.24
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% construction & +30% carbon/power shocks, WUCC regional wheeling beats standalone wellhead plants."
+

@@ -1,0 +1,164 @@
+# Verified CortenForge L4 snapshot exported by `models/ct_fairfield_swrp` (`cortenforge 0.10.0`).
+# Regenerate with: `cargo run -p american-water-ct-fairfield-swrp -- --write-toml`
+
+[meta]
+id = "ct_fairfield_swrp"
+case_study = "fairfield_swrp_pfas_consolidation"
+engine = "cortenforge 0.10.0 (models/ct_fairfield_swrp)"
+title = "Fairfield County SWRP Backbone: Reservoir Transfer vs. Scattered Wellhead PFAS Retrofits"
+subtitle = "Co-optimizing Aquarion Southwest Regional Pipeline (SWRP) reservoir transfers, pooled booster-hub GAC/IX polishing, and coastal irrigation peak-shaving across 470,970 Bridgeport & Stamford residents."
+population = 470970
+baseline_capex_m = 150.00
+certified_capex_m = 108.28
+certified_npv_m = 164.38
+savings_label = "Saves $41.7M capex & $143.3M 20-yr NPV vs. 24 standalone wellhead retrofits while holding PFOA <= 1.72 ppt nominal & <4.0 ppt in coastal drought"
+assumptions_note = "Anchored to EPA UCMR 5 July 2026 detections for Aquarion Bridgeport (7.7 ppt PFOA / 6.3 ppt PFOS; 10.9 ppt peak) and Stamford (4.2 ppt PFOA), Aquarion's published $150M multi-site PFAS program, Bridgeport's 100 MGD reservoir design capacity (+42 MGD avg headroom), CT commercial power ($0.165/kWh), and 22% CT DWSRF Emerging Contaminants / PFAS settlement recovery."
+key_finding = "Retrofitting 24 scattered Fairfield County wellfields with standalone GAC/IX skids locks in $150.0M capex and $308M 20-yr NPV in distributed carbon O&M while leaving coastal suburbs vulnerable to summer irrigation peaks. Conversely, naive SWRP transfer-only designs under-size GAC and fail EPA's 4.0 ppt 2029 MCL during an unseen coastal drought. CortenForge's Goodhart-gated plan pairs a 36-in AWWA SWRP reinforcement (26.0 MGD transfer) with 11.5-min pooled booster-hub GAC and 63% coastal AMI peak-shaving for $108.3M capex ($230/person) — passing 9/9 checks and saving $41.7M capex & $143.3M 20-yr NPV."
+
+[[scenario]]
+id = "standalone_24_wellheads"
+label = "24 Standalone Wellhead GAC/IX Retrofits ($150M Distributed Program)"
+is_certified = false
+population = 470970
+capex_m = 150.00
+capex_per_person = 318.5
+npv_m = 307.71
+stressed_npv_m = 385.02
+key_metric_label = "Finished PFOA / PFOS / Peak Draw / Bill"
+key_metric_value = "24 scattered vessels · high distributed carbon O&M · $308M NPV"
+passed = false
+checks_passed = 6
+checks_total = 9
+summary = "Builds carbon/IX skids on dozens of marginal coastal wellfields, driving $11.4M/yr in distributed media changeout & maintenance."
+
+[[scenario]]
+id = "naive_swrp_dilution"
+label = "Naive SWRP Transfer-Only Proxy (Caught by Coastal Drought Holdout)"
+is_certified = false
+population = 470970
+capex_m = 91.22
+capex_per_person = 193.7
+npv_m = 153.69
+stressed_npv_m = 190.67
+key_metric_label = "Finished PFOA / PFOS / Peak Draw / Bill"
+key_metric_value = "26.0 MGD transfer · 6.0 min GAC · 2.65 ppt nom (fails drought)"
+passed = false
+checks_passed = 4
+checks_total = 9
+summary = "Relies on reservoir dilution and skips coastal peak-shaving; fails Bridgeport peak reserve and drought PFOA holdouts."
+
+[[scenario]]
+id = "gated_swrp_pooled_hub"
+label = "Goodhart-Gated SWRP + Pooled GAC (36-in AWWA + 26.0 MGD + 11.5-min GAC)"
+is_certified = true
+population = 470970
+capex_m = 108.28
+capex_per_person = 229.9
+npv_m = 164.38
+stressed_npv_m = 202.86
+key_metric_label = "Finished PFOA / PFOS / Peak Draw / Bill"
+key_metric_value = "1.72 ppt PFOA · 0.93 ppt PFOS · 88.0 MGD peak · $4.84/mo"
+passed = true
+checks_passed = 9
+checks_total = 9
+summary = "Combines 36-in AWWA SWRP reinforcement, 11.5-min pooled GAC hubs, and coastal AMI peak-shaving; passes 9/9 checks ($4.84/mo)."
+
+[[gate_check]]
+id = "nominal_pfoa"
+name = "Nominal Blended Finished PFOA (from 7.7 ppt)"
+is_holdout = false
+actual = 1.72
+threshold = 2.00
+op = "<="
+unit = "ppt"
+passed = true
+note = "Cuts Bridgeport (7.7 ppt) & Stamford (4.2 ppt) PFOA 2x below EPA's 4.0 ppt 2029 MCL."
+
+[[gate_check]]
+id = "nominal_pfos"
+name = "Nominal Blended Finished PFOS (from 6.3 ppt)"
+is_holdout = false
+actual = 0.93
+threshold = 1.50
+op = "<="
+unit = "ppt"
+passed = true
+note = "Cuts Bridgeport PFOS (6.3 ppt) safely below EPA's 4.0 ppt MCL and near Denmark's 2-3 ppt sum bar."
+
+[[gate_check]]
+id = "bridgeport_peak_margin"
+name = "Bridgeport Reservoir Network Peak Demand Ceiling"
+is_holdout = false
+actual = 88.00
+threshold = 92.00
+op = "<="
+unit = "MGD"
+passed = true
+note = "Preserves an 8+ MGD reserve below Bridgeport's 100 MGD design capacity via coastal irrigation peak-shaving."
+
+[[gate_check]]
+id = "swrp_velocity"
+name = "AWWA SWRP Reinforcement Nominal Velocity"
+is_holdout = false
+actual = 5.04
+threshold = 6.00
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Commercial AWWA C151 velocity ceiling across the 14.5-mile Southwest Regional Pipeline."
+
+[[gate_check]]
+id = "fairfield_bill_cap"
+name = "Fairfield County Monthly Household Bill Delta"
+is_holdout = false
+actual = 4.84
+threshold = 7.50
+op = "<="
+unit = "$/mo"
+passed = true
+note = "Pooling treatment hubs + 22% DWSRF/settlement recovery protects 175,000 Fairfield households."
+
+[[gate_check]]
+id = "holdout_coastal_drought_pfoa"
+name = "Unseen Coastal Drought (-28% Reservoir + 20% Well PFAS) PFOA"
+is_holdout = true
+actual = 1.96
+threshold = 3.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Catches dilution-only SWRP gaming: even during severe Fairfield drought, pooled GAC keeps PFOA strictly <4.0 ppt."
+
+[[gate_check]]
+id = "holdout_wellfield_spike_pfoa"
+name = "Unseen +40% Wellfield PFAS Spike (10.8+ ppt) PFOA"
+is_holdout = true
+actual = 1.95
+threshold = 3.40
+op = "<="
+unit = "ppt"
+passed = true
+note = "Matches Bridgeport's 10.9 ppt UCMR 5 peak while staying comfortably below EPA's 4.0 ppt 2029 legal limit."
+
+[[gate_check]]
+id = "holdout_irrigation_surge_vel"
+name = "Unseen +30% August Coastal Irrigation Surge Velocity"
+is_holdout = true
+actual = 6.56
+threshold = 7.50
+op = "<="
+unit = "ft/s"
+passed = true
+note = "Prevents transient surge issues during peak Fairfield summer lawn-irrigation demand."
+
+[[gate_check]]
+id = "holdout_econ_vs_wellheads"
+name = "Unseen +20% Capex / +30% O&M Shock vs. 24 Standalone Wellheads"
+is_holdout = true
+actual = 202.86
+threshold = 307.71
+op = "<="
+unit = "$M"
+passed = true
+note = "Even under +20% capex & +30% CT power/carbon inflation, SWRP + pooled hubs beats standalone wellhead retrofits."
+

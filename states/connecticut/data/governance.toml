@@ -13,7 +13,7 @@ jurisdiction = "connecticut"
 name = "Connecticut Department of Public Health — Drinking Water Section (DPH)"
 role = "regulator"
 owns = "Holds Safe Drinking Water Act primacy for 476 active community water systems and ~1,890 non-community systems; publishes health-based Drinking Water Action Levels (10 PFAS, manganese 300 ppb) and manages Drinking Water State Revolving Fund (DWSRF) project priority lists (~$1.1B across ~190 projects)."
-cannot_do = "Action Levels are health advisories rather than enforceable state MCLs, and DPH cannot mandate routine testing of Connecticut's ~862,553 private bedrock well residents outside new-well/real-estate rules."
+cannot_do = "Action Levels are health advisories rather than enforceable state MCLs, and DPH cannot mandate routine testing of Connecticut's ~861,472 private bedrock well residents outside new-well/real-estate rules."
 source = "https://portal.ct.gov/dph"
 
 [[body]]
@@ -191,7 +191,7 @@ source = "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSO
 
 [[seam]]
 id = "ct_private_bedrock_wells"
-title = "862,553 Connecticut residents (23.4%) drink from unregulated private bedrock wells"
+title = "861,472 Connecticut residents (23.4%) drink from unregulated private bedrock wells"
 bodies = ["ct_dph", "ct_deep"]
 metrics = ["private_well_people"]
 standards = ["arsenic", "manganese", "radium", "pfoa"]
@@ -210,7 +210,7 @@ metrics = ["funding_need", "lead_lines"]
 standards = ["pfoa", "pfos", "lead"]
 fixes = ["gac_filtration", "lead_line_replacement"]
 cities = ["hartford", "new_haven_rwa"]
-what_drops = "Connecticut faces $735M/yr in 20-year pipe and plant need ($3,985/resident) plus 11,481 remaining lead/GRR lines and statewide PFAS retrofits — while DPH's DWSRF comprehensive priority list already holds ~190 projects totaling ~$1.1B competing for limited state bond authorizations."
+what_drops = "Connecticut faces $735M/yr in 20-year pipe and plant need ($3,985/resident) plus 11,307 remaining lead/GRR lines and statewide PFAS retrofits — while DPH's DWSRF comprehensive priority list already holds ~190 projects totaling ~$1.1B competing for limited state bond authorizations."
 state_lever = "Pair expanded Clean Water Fund / DWSRF bond authorizations with multi-year principal forgiveness targeted at small towns and PFAS-affected regional authorities."
 benchmark_contrast = "Singapore and the Netherlands align multi-decade capital plans under unified regional balance sheets rather than fragmented project queues."
 source = "https://portal.ct.gov/ott"
