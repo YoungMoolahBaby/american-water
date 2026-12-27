@@ -938,30 +938,10 @@ pub fn build_national_directory_with_cities(
 "#
     );
     html.push_str(&render_pyramid_topbar(states, "index.html", true, None));
-    let bp_word = if n_l4 == 1 { "blueprint" } else { "blueprints" };
-    let tier_status_pill = if all_l4_done {
-        "<span>Tribal L4 overlay</span>".to_string()
-    } else {
-        format!("<span>{n_l3} L3.5 regional hubs</span>")
-    };
+    let _ = (total_headroom_mgd, total_active_cws);
     let _ = write!(
         html,
-        r#"    <div class="container header-inner">
-      <div>
-        <div class="brand">American Water <span class="tier-badge tier-4 mono">50 States + DC &amp; PR</span></div>
-        <div class="tagline">Ranking all 50 U.S. states, D.C., and Puerto Rico on uniform federal drinking-water risk — finding where help is needed most, then diamonding upward</div>
-      </div>
-      <div class="meta-pills mono">
-        <span>{n_total} jurisdictions + Tribal overlay</span>
-        <span>{n_l4} L4 {bp_word}</span>
-        {tier_status_pill}
-        <span>{total_cities} flagship cities</span>
-        <span>{} counties &middot; {} active CWS</span>
-        <span>{total_hubs} hubs &middot; {total_corridors} corridors (+{} MGD)</span>
-        <span>{total_projects} capital projects (${total_proj_low_bn:.0}B&ndash;${total_proj_high_bn:.0}B)</span>
-      </div>
-    </div>
-  </header>
+        r#"  </header>
 
   <main class="container main-content" id="national-directory">
     <section class="card zip-hero-card" id="zip-hero" aria-label="Check Your Tap Water by ZIP or County">
@@ -992,7 +972,7 @@ pub fn build_national_directory_with_cities(
 
     <nav class="hub-nav-bar no-print" id="hub-nav-bar" role="tablist" aria-label="Explore national water data">
       <button type="button" class="hub-tab active" role="tab" aria-selected="true" data-hub-tab="overview">Overview &amp; U.S. Map <span class="hub-tab-count mono">53</span></button>
-      <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub-tab="funding">Compare States &amp; Funding <span class="hub-tab-count mono">107 L4</span></button>
+      <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub-tab="funding">Compare States &amp; Funding <span class="hub-tab-count mono">107</span></button>
       <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub-tab="counties">All Counties &amp; Comparator <span class="hub-tab-count mono">{}</span></button>
       <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub-tab="cities">Flagship Cities &amp; Briefings <span class="hub-tab-count mono">{total_cities}</span></button>
     </nav>
@@ -1000,31 +980,7 @@ pub fn build_national_directory_with_cities(
     <div class="hub-panel" id="hub-panel-overview" data-hub-panel="overview">
 "#,
         esc(&number(total_counties as f64)),
-        esc(&number(total_active_cws as f64)),
-        esc(&number(total_headroom_mgd.round())),
-        esc(&number(total_counties as f64)),
     );
-    if let Some(apex) = rows.iter().find(|r| r.tier == PyramidTier::L4Blueprint) {
-        let _ = write!(
-            html,
-            r##"    <div class="vision-banner">
-      <div class="vision-copy">
-        <span class="pill pill-pass mono">L4 Flagship Blueprint</span>
-        <strong>{}</strong> is our flagship L4 engineering apex — part of <strong>53/53 L4 jurisdictions (107 CortenForge Goodhart-gated models)</strong> all running live in your browser via Rust&rarr;WASM.
-      </div>
-      <div class="vision-actions">
-        <a class="vision-cta" href="#national-county-search" data-jump-hub="counties">Browse All {} Counties &rarr;</a>
-        <a class="vision-cta" href="#national-funding-tool" data-jump-hub="funding">Compare States &amp; Funding &rarr;</a>
-        <a class="vision-cta" href="{}">Open {} L4 Blueprint &rarr;</a>
-      </div>
-    </div>
-"##,
-            esc(&apex.name),
-            esc(&number(total_counties as f64)),
-            esc(&apex.href),
-            esc(&apex.name),
-        );
-    }
     let _ = write!(
         html,
         r#"    <div class="kpi-grid">

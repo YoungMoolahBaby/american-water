@@ -1189,7 +1189,7 @@ basis = "system average"
         assert!(std_md.contains(&format!("Legal bar ({short_name} city must meet)")));
         assert!(fix_md.contains(&format!("# {state_name} drinking water: fixes, tradeoffs and costs")));
         assert!(gov_md.contains(&format!("# {state_name} water: governance, funding and structural seams")));
-        assert!(html.contains(&format!("<div class=\"brand\">{state_name} Water <span class=\"tier-badge")));
+        assert!(html.contains(&format!("<div class=\"brand\">{state_name} Water</div>")));
         assert!(html.contains(city_name) || label == "michigan");
         assert!(!html.contains("view-blueprint"), "{label} should omit blueprint tab when absent");
         assert!(!html.contains("view-sandbox"), "{label} should omit WASM sandbox tab when disabled");
@@ -1282,8 +1282,12 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert_eq!(dir_row_count, 52, "expected all 52 core U.S. jurisdictions in site/index.html");
     assert!(dir_html.contains("American Water"));
     assert!(dir_html.contains("50 States, DC, PR &amp; Tribal"));
-    assert!(dir_html.contains("52 L4 blueprints"));
-    assert!(dir_html.contains("Tribal L4 overlay"));
+    assert!(dir_html.contains("id=\"state-jump\""));
+    assert!(!dir_html.contains("meta-pills"), "Layer 0 header must omit meta-pill stat spam");
+    assert!(!dir_html.contains("vision-banner"), "Layer 0 must omit redundant vision banners");
+    assert!(!mn_html.contains("meta-pills"), "Layer 0 state header must omit meta-pill stat spam");
+    assert!(!mn_html.contains("vision-banner"), "Layer 0 state page must omit redundant vision banner");
+    assert!(!mn_html.contains("pyramid-steps"), "Layer 0 state header must omit internal L1-L4 pyramid pills");
     assert!(
         dir_html.contains("national-l4-rollup"),
         "expected National L4 Blueprint Rollup section in site/index.html"
@@ -1319,8 +1323,7 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(dir_html.contains("district_of_columbia/index.html#tap/washington_dc"));
     assert!(dir_html.contains("puerto_rico/index.html#tap/san_juan_metro"));
     assert!(dir_html.contains("tribal_nations/index.html#tap/hopi_polacca"));
-    assert!(dir_html.contains("vision-banner"), "American Water root should spotlight Minnesota's L4 Flagship Blueprint");
-    assert!(mn_html.contains("vision-banner"), "Minnesota L4 page should display the national vision banner");
+    assert!(mn_html.contains("class=\"back-pill\" href=\"../index.html\""), "Minnesota page should link cleanly back to All U.S.");
     assert!(mn_html.contains("data-wasm-src=\"../explorer.wasm\""), "Minnesota L4 sandbox must point to root ../explorer.wasm");
     assert!(mn_html.contains("id=\"view-counties\""), "Minnesota page must render All-87-County & Utility Explorer tab");
     assert!(mn_html.contains("data-counties-src=\"counties.json\""), "Minnesota county explorer must reference lazy-loaded counties.json");
@@ -1360,9 +1363,9 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(trb_html.contains("data-wasm-src=\"../explorer.wasm\""), "Tribal Nations overlay must expose live WASM sandbox");
     assert!(trb_html.contains("data-sb-model=\"tribal_sw_navajo_hopi_pipelines\""), "Tribal Nations overlay must expose coupled SW pipeline WASM tab");
     assert!(mn_html.contains("rank-pill-link"), "Minnesota header should display national priority rank pill");
-    assert!(mn_html.contains("L4 · Blueprint Apex (52)"));
+    assert!(mn_html.contains("States &amp; Territories (52)"));
     assert!(!mn_html.contains("L3 · Metro Tap States"));
-    assert!(mn_html.contains("Tribal Nations · Federal Overlay (1)"));
+    assert!(mn_html.contains("Tribal Nations (1)"));
     assert!(ne_html.contains("rank-pill-link"), "Child state pages should display national priority rank pill");
     assert!(!trb_html.contains("rank-pill-link"), "Tribal overlay should not receive a distorted 52-state rank pill");
     assert!(dir_html.contains("data-dir-lens=\"scale\""));
@@ -1957,7 +1960,7 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         "expected National Regionalization Snapshot (L3.5) section in site/index.html"
     );
     assert!(
-        index_html.contains("72 hubs"),
+        index_html.contains("72 regional hubs"),
         "expected live 72 regional hubs count in site/index.html"
     );
 
@@ -2446,7 +2449,16 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     );
     let mn_html = std::fs::read_to_string(repo_root().join("site/minnesota/index.html")).unwrap();
     assert!(
-        mn_html.contains("id=\"state-hero\"")
+        mn_html.contains("data-step-tab=\"water\"")
+            && mn_html.contains("data-step-tab=\"fixes\"")
+            && mn_html.contains("data-step-tab=\"plan\"")
+            && mn_html.contains("id=\"step-subnav\"")
+            && mn_html.contains("id=\"top-gaps-grid\"")
+            && mn_html.contains("id=\"sc-ledger-drawer\"")
+            && mn_html.contains("id=\"tap-matrix-drawer\"")
+            && mn_html.contains("id=\"fixes-models-drawer\"")
+            && mn_html.contains("id=\"gov-bodies-drawer\"")
+            && mn_html.contains("id=\"state-hero\"")
             && mn_html.contains("id=\"st-hero-search\"")
             && mn_html.contains("class=\"sc-meter\"")
             && mn_html.contains("class=\"tap-meter\"")
@@ -2461,7 +2473,7 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
             && mn_html.contains("id=\"bp-copy-brief\"")
             && mn_html.contains("id=\"bp-outreach-card\"")
             && mn_html.contains("id=\"bp-print-brief\""),
-        "site/minnesota/index.html missing state hero, visual meters, sandbox summary, county/blueprint UX controls, share-link, outreach briefing, export & print buttons"
+        "site/minnesota/index.html missing 3-step nav, progressive drawers, state hero, visual meters, sandbox summary, county/blueprint UX controls, share-link, outreach briefing, export & print buttons"
     );
     let app_js = std::fs::read_to_string(repo_root().join("site/app.js")).unwrap();
     assert!(

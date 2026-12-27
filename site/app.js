@@ -136,12 +136,42 @@
   syncHubTabFromHash();
   window.addEventListener("hashchange", syncHubTabFromHash);
 
+  const stepTabs = Array.from(document.querySelectorAll("[data-step-tab]"));
+  const stepGroups = Array.from(document.querySelectorAll("[data-step-group]"));
   const navTabs = Array.from(document.querySelectorAll("[data-nav]"));
   const panels = Array.from(document.querySelectorAll("[data-view]"));
   const views = panels.map((p) => p.dataset.view);
+  const VIEW_TO_STEP = {
+    scorecard: "water",
+    tap: "water",
+    counties: "water",
+    fixes: "fixes",
+    governance: "fixes",
+    sandbox: "plan",
+    blueprint: "plan",
+  };
+  const stepLastView = {};
+
+  function openAncestorDetails(el) {
+    let cur = el ? el.parentElement : null;
+    while (cur) {
+      if (cur.tagName === "DETAILS") cur.open = true;
+      cur = cur.parentElement;
+    }
+  }
 
   function showView(name, pushHash) {
     const target = views.includes(name) ? name : "scorecard";
+    const step = VIEW_TO_STEP[target] || "water";
+    stepLastView[step] = target;
+    stepTabs.forEach((btn) => {
+      const on = btn.dataset.stepTab === step;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    stepGroups.forEach((grp) => {
+      grp.hidden = grp.dataset.stepGroup !== step;
+    });
     navTabs.forEach((btn) => {
       const on = btn.dataset.nav === target;
       btn.classList.toggle("active", on);
@@ -150,10 +180,23 @@
     panels.forEach((p) => {
       p.hidden = p.dataset.view !== target;
     });
+    if (target === "counties" && typeof window.__awSelectCounty === "function") {
+      window.__awSelectCounty("");
+    }
     if (pushHash) {
       history.replaceState(null, "", "#" + target);
     }
   }
+
+  stepTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const step = btn.dataset.stepTab;
+      const fallback = btn.dataset.stepDefault || "scorecard";
+      const target = stepLastView[step] || fallback;
+      showView(target, true);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+  });
 
   function selectCity(cityId, focusStd) {
     const tabs = Array.from(document.querySelectorAll("[data-city-tab]"));
@@ -176,6 +219,7 @@
       const row = document.querySelector('[data-tap-row="' + key + '"]');
       const detail = document.querySelector('[data-tap-detail="' + key + '"]');
       if (row && detail) {
+        openAncestorDetails(row);
         row.classList.add("open");
         row.setAttribute("aria-expanded", "true");
         detail.hidden = false;
@@ -198,6 +242,7 @@
     } else if (view === "fixes" && sub) {
       const el = document.getElementById("fix-" + sub);
       if (el) {
+        openAncestorDetails(el);
         el.classList.remove("flash");
         void el.offsetWidth;
         el.classList.add("flash");

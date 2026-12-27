@@ -133,32 +133,18 @@ pub fn state_links_for(
     links
 }
 
-pub(super) fn render_pyramid_topbar(
+pub(super) fn render_state_jump_select(
     states: &[SiteStateLink],
-    directory_href: &str,
     directory_active: bool,
-    current_tier: Option<PyramidTier>,
 ) -> String {
     if states.len() <= 1 {
         return String::new();
     }
-    let mut apex: Vec<&SiteStateLink> = states
+    let mut core: Vec<&SiteStateLink> = states
         .iter()
-        .filter(|s| !s.kind.is_overlay() && s.tier == PyramidTier::L4Blueprint)
+        .filter(|s| !s.kind.is_overlay())
         .collect();
-    apex.sort_by(|a, b| a.name.cmp(&b.name));
-
-    let mut metro: Vec<&SiteStateLink> = states
-        .iter()
-        .filter(|s| !s.kind.is_overlay() && s.tier == PyramidTier::L3MetroTaps)
-        .collect();
-    metro.sort_by(|a, b| a.name.cmp(&b.name));
-
-    let mut baseline: Vec<&SiteStateLink> = states
-        .iter()
-        .filter(|s| !s.kind.is_overlay() && s.tier.level() < PyramidTier::L3MetroTaps.level())
-        .collect();
-    baseline.sort_by(|a, b| a.name.cmp(&b.name));
+    core.sort_by(|a, b| a.name.cmp(&b.name));
 
     let mut overlays: Vec<&SiteStateLink> = states
         .iter()
@@ -166,134 +152,91 @@ pub(super) fn render_pyramid_topbar(
         .collect();
     overlays.sort_by(|a, b| a.name.cmp(&b.name));
 
-    let core_count = states.len() - overlays.len();
-    let dir_active_cls = if directory_active { " active" } else { "" };
-    let dir_aria = if directory_active {
-        " aria-current=\"page\""
-    } else {
-        ""
-    };
-
-    let nav_label = if core_count == 52 && !overlays.is_empty() {
-        "50 States, DC, PR &amp; Tribal".to_string()
-    } else if core_count == 52 {
-        "50 States + DC &amp; PR".to_string()
-    } else {
-        format!("All {core_count} States")
-    };
-
     let mut out = String::new();
-    let _ = write!(
-        out,
-        "    <div class=\"state-bar\">\n      <div class=\"container state-bar-inner\">\n        <div class=\"state-bar-left\">\n          <a class=\"dir-link{dir_active_cls}\" href=\"{}\"{dir_aria}><span class=\"pyr-tri\" aria-hidden=\"true\">&#9650;</span> American Water · {nav_label}</a>\n          <label class=\"sr-only\" for=\"state-jump\">Jump to state, territory, or Tribal Nations</label>\n          <select id=\"state-jump\" class=\"state-select\" aria-label=\"Switch state, territory, or Tribal Nations\">\n",
-        esc(directory_href),
+    out.push_str(
+        "          <label class=\"sr-only\" for=\"state-jump\">Switch state, territory, or Tribal Nations</label>\n          <select id=\"state-jump\" class=\"state-select\" aria-label=\"Switch state, territory, or Tribal Nations\">\n",
     );
     if directory_active {
         out.push_str("            <option value=\"\" selected>Jump to a state&hellip;</option>\n");
     }
-    if !apex.is_empty() {
+    if !core.is_empty() {
         let _ = writeln!(
             out,
-            "            <optgroup label=\"L4 · Blueprint Apex ({})\">",
-            apex.len()
+            "            <optgroup label=\"States &amp; Territories ({})\">",
+            core.len()
         );
-        for st in &apex {
+        for st in &core {
             let sel = if st.active { " selected" } else { "" };
             let _ = writeln!(
                 out,
-                "              <option value=\"{}\"{sel}>{} · {} [{}]</option>",
+                "              <option value=\"{}\"{sel}>{} · {}</option>",
                 esc(&st.href),
                 esc(&st.short_name),
                 esc(&st.name),
-                st.tier.code(),
-            );
-        }
-        out.push_str("            </optgroup>\n");
-    }
-    if !metro.is_empty() {
-        let _ = writeln!(
-            out,
-            "            <optgroup label=\"L3 · Metro Tap States ({}, A–Z)\">",
-            metro.len()
-        );
-        for st in &metro {
-            let sel = if st.active { " selected" } else { "" };
-            let _ = writeln!(
-                out,
-                "              <option value=\"{}\"{sel}>{} · {} [{}]</option>",
-                esc(&st.href),
-                esc(&st.short_name),
-                esc(&st.name),
-                st.tier.code(),
-            );
-        }
-        out.push_str("            </optgroup>\n");
-    }
-    if !baseline.is_empty() {
-        let label = format!("L1–L2 · Baseline States ({}, A–Z)", baseline.len());
-        let _ = writeln!(out, "            <optgroup label=\"{}\">", esc(&label));
-        for st in &baseline {
-            let sel = if st.active { " selected" } else { "" };
-            let _ = writeln!(
-                out,
-                "              <option value=\"{}\"{sel}>{} · {} [{}]</option>",
-                esc(&st.href),
-                esc(&st.short_name),
-                esc(&st.name),
-                st.tier.code(),
             );
         }
         out.push_str("            </optgroup>\n");
     }
     if !overlays.is_empty() {
-        let label = format!("Tribal Nations · Federal Overlay ({})", overlays.len());
-        let _ = writeln!(out, "            <optgroup label=\"{}\">", esc(&label));
+        let _ = writeln!(
+            out,
+            "            <optgroup label=\"Tribal Nations ({})\">",
+            overlays.len()
+        );
         for st in &overlays {
             let sel = if st.active { " selected" } else { "" };
             let _ = writeln!(
                 out,
-                "              <option value=\"{}\"{sel}>{} · {} [{}]</option>",
+                "              <option value=\"{}\"{sel}>{} · {}</option>",
                 esc(&st.href),
                 esc(&st.short_name),
                 esc(&st.name),
-                st.tier.code(),
             );
         }
         out.push_str("            </optgroup>\n");
     }
-    out.push_str("          </select>\n        </div>\n");
+    out.push_str("          </select>\n");
+    out
+}
 
-    if let Some(tier) = current_tier {
+pub(super) fn render_pyramid_topbar(
+    states: &[SiteStateLink],
+    directory_href: &str,
+    directory_active: bool,
+    _current_tier: Option<PyramidTier>,
+) -> String {
+    let mut overlays_count = 0usize;
+    for s in states {
+        if s.kind.is_overlay() {
+            overlays_count += 1;
+        }
+    }
+    let core_count = states.len().saturating_sub(overlays_count);
+    let scope_txt = if core_count == 52 && overlays_count > 0 {
+        "50 States, DC, PR &amp; Tribal".to_string()
+    } else if core_count == 52 {
+        "50 States + DC &amp; PR".to_string()
+    } else if core_count > 1 {
+        format!("{core_count} States")
+    } else {
+        String::new()
+    };
+
+    let mut out = String::new();
+    let _ = write!(
+        out,
+        "    <div class=\"container topbar-inner\">\n      <div class=\"topbar-left\">\n        <a class=\"brand-mark\" href=\"{}\"{}><span class=\"brand-drop\" aria-hidden=\"true\">&#9679;</span><strong>American Water</strong></a>\n",
+        esc(directory_href),
+        if directory_active { " aria-current=\"page\"" } else { "" },
+    );
+    if !scope_txt.is_empty() {
         let _ = writeln!(
             out,
-            "        <div class=\"pyramid-steps\" title=\"Pyramid depth: {}\" aria-label=\"State pyramid depth: {}\">",
-            esc(tier.title()),
-            esc(tier.title()),
+            "        <span class=\"topbar-scope\">{scope_txt}</span>"
         );
-        for step in [
-            PyramidTier::L1Baseline,
-            PyramidTier::L2StateRules,
-            PyramidTier::L3MetroTaps,
-            PyramidTier::L4Blueprint,
-        ] {
-            let cls = if step == tier {
-                "pstep current"
-            } else if step.level() < tier.level() {
-                "pstep done"
-            } else {
-                "pstep upcoming"
-            };
-            let _ = write!(
-                out,
-                "          <span class=\"{cls}\"><span class=\"mono\">{}</span> {}</span>",
-                step.code(),
-                step.short_label(),
-            );
-        }
-        out.push_str("\n        </div>\n");
-    } else {
-        out.push_str("        <div class=\"pyramid-steps\" aria-label=\"Pyramid build order\"><span class=\"pstep done\"><span class=\"mono\">L1</span> Baseline</span><span class=\"pstep done\"><span class=\"mono\">L2</span> State Rules</span><span class=\"pstep done\"><span class=\"mono\">L3</span> City Taps</span><span class=\"pstep current\"><span class=\"mono\">L4</span> Blueprint</span></div>\n");
     }
+    out.push_str("      </div>\n      <div class=\"topbar-right no-print\">\n");
+    out.push_str(&render_state_jump_select(states, directory_active));
     out.push_str("      </div>\n    </div>\n");
     out
 }
@@ -660,87 +603,51 @@ pub fn build_site_full(
         esc(&profile.site_title()),
         esc(&profile.site_description()),
     );
-    html.push_str(&render_pyramid_topbar(
-        states,
-        directory_href,
-        false,
-        Some(tier),
-    ));
+    let _ = tier;
     let city_word = if cities.len() == 1 { "city" } else { "cities" };
     let seam_word = if governance.seam.len() == 1 { "seam" } else { "seams" };
+    let back_link = if states.len() > 1 {
+        format!(
+            "        <a class=\"back-pill\" href=\"{}\">&larr; All U.S.</a>\n",
+            esc(directory_href),
+        )
+    } else {
+        String::new()
+    };
     let rank_pill = match national_rank {
         Some(nr) => format!(
-            "\n        <a class=\"rank-pill-link\" href=\"{}\" title=\"Uniform 6-pillar federal priority rank (score {:.1}/100)\">US #{}/{} · {}</a>",
+            "        <a class=\"rank-pill-link mono\" href=\"{}\" title=\"Uniform 6-pillar federal priority rank (score {:.1}/100)\">US #{}/{}</a>\n",
             esc(directory_href),
             nr.severity_score,
             nr.rank,
             nr.total_states,
-            esc(nr.top_driver),
         ),
         None => String::new(),
     };
+    let state_select = render_state_jump_select(states, false);
+    let has_sandbox = profile.has_wasm_sandbox || !state_models.is_empty();
+    let has_plan_step = has_sandbox || blueprint.is_some();
+    let default_plan_view = if has_sandbox { "sandbox" } else { "blueprint" };
     let _ = write!(
         html,
-        r#"    <div class="container header-inner">
-      <div>
-        <div class="brand">{} Water <span class="tier-badge tier-{} mono">{}</span></div>
-        <div class="tagline">{}</div>
+        r#"    <div class="container topbar-inner">
+      <div class="topbar-left">
+{back_link}        <div class="brand">{} Water</div>
       </div>
-      <div class="meta-pills mono">{rank_pill}
-        <span>{} measures</span>
-        <span>{} {city_word}</span>
-        <span>{} hazards</span>
-        <span>{} fixes</span>
-        <span>{} {seam_word}</span>
-      </div>
+      <div class="topbar-right no-print">
+{rank_pill}{state_select}      </div>
     </div>
-    <nav class="nav-bar" aria-label="Main sections">
-      <div class="container nav-inner" role="tablist">
-        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-nav="scorecard">Scorecard <span class="tab-count mono">{}</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="tap">Your Tap <span class="tab-count mono">{} {city_word}</span></button>
+    <nav class="nav-bar" aria-label="Main steps">
+      <div class="container step-bar" role="tablist">
+        <button type="button" class="step-tab active" role="tab" aria-selected="true" data-step-tab="water" data-step-default="scorecard"><span class="step-num mono">1</span> Check Your Water</button>
+        <button type="button" class="step-tab" role="tab" aria-selected="false" data-step-tab="fixes" data-step-default="fixes"><span class="step-num mono">2</span> Fixes &amp; Who Pays</button>
 "#,
         esc(&profile.name),
-        tier.level(),
-        tier.code(),
-        esc(&profile.tagline()),
-        scorecard.metric.len(),
-        cities.len(),
-        standards.standard.len(),
-        fixes.fix.len(),
-        governance.seam.len(),
-        scorecard.metric.len(),
-        cities.len(),
     );
-    if let Some(cty) = counties {
-        let cty_lbl = if profile.kind.is_overlay() {
-            "All Tribal Regions"
-        } else {
-            "All Counties"
-        };
+    if has_plan_step {
         let _ = writeln!(
             html,
-            "        <button type=\"button\" class=\"nav-tab\" role=\"tab\" aria-selected=\"false\" data-nav=\"counties\">{cty_lbl} <span class=\"tab-count mono\">{} &middot; {} CWS</span></button>",
-            cty.county.len(),
-            cty.utility.len(),
-        );
-    }
-    let _ = write!(
-        html,
-        r#"        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="fixes">Fixes &amp; Regional Scale <span class="tab-count mono">{}</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">{} {seam_word}</span></button>
-"#,
-        fixes.fix.len(),
-        governance.seam.len(),
-    );
-    if blueprint.is_some() {
-        html.push_str(
-            "        <button type=\"button\" class=\"nav-tab\" role=\"tab\" aria-selected=\"false\" data-nav=\"blueprint\">Blueprint <span class=\"tab-count mono\">10-yr</span></button>\n",
-        );
-    }
-    let has_sandbox = profile.has_wasm_sandbox || !state_models.is_empty();
-    if has_sandbox {
-        html.push_str(
-            "        <button type=\"button\" class=\"nav-tab\" role=\"tab\" aria-selected=\"false\" data-nav=\"sandbox\">Live Sandbox <span class=\"tab-count mono\">WASM</span></button>\n",
+            "        <button type=\"button\" class=\"step-tab\" role=\"tab\" aria-selected=\"false\" data-step-tab=\"plan\" data-step-default=\"{default_plan_view}\"><span class=\"step-num mono\">3</span> Simulate &amp; Plan</button>",
         );
     }
     html.push_str(
@@ -749,43 +656,54 @@ pub fn build_site_full(
   </header>
 
   <main class="container main-content">
+    <div class="step-subnav no-print" id="step-subnav" aria-label="Section switcher">
+      <div class="subnav-group" data-step-group="water" role="tablist">
+        <button type="button" class="subnav-pill active" role="tab" aria-selected="true" data-nav="scorecard">State Report Card</button>
 "#,
     );
-    if tier == PyramidTier::L4Blueprint && states.len() > 1 {
-        let cities_total = national_rank
-            .map(|nr| nr.total_cities_nationwide)
-            .unwrap_or(cities.len());
-        let has_tribal = states.iter().any(|s| s.kind.is_overlay());
-        let scope_phrase = if has_tribal {
-            "all 50 U.S. states, D.C., Puerto Rico &amp; Tribal Nations"
+    let _ = writeln!(
+        html,
+        "        <button type=\"button\" class=\"subnav-pill\" role=\"tab\" aria-selected=\"false\" data-nav=\"tap\">City Tap Checks <span class=\"tab-count mono\">{} {city_word}</span></button>",
+        cities.len(),
+    );
+    if let Some(cty) = counties {
+        let cty_lbl = if profile.kind.is_overlay() {
+            "All Tribal Regions"
         } else {
-            "all 50 U.S. states, D.C. &amp; Puerto Rico"
+            "All Counties &amp; Utilities"
         };
-        let cta_phrase = if has_tribal {
-            "Explore U.S. Map (50 States, DC, PR &amp; Tribal)"
-        } else {
-            "Explore U.S. Map (50 States + DC &amp; PR)"
-        };
-        let (badge_txt, lead_phrase) = if profile.has_wasm_sandbox {
-            ("L4 Flagship Blueprint", "is the flagship L4 blueprint")
-        } else {
-            ("L4 Engineering Blueprint", "is a Goodhart-gated L4 blueprint")
-        };
-        let _ = write!(
+        let _ = writeln!(
             html,
-            r#"    <div class="vision-banner">
-      <div class="vision-copy">
-        <span class="pill pill-pass mono">{badge_txt}</span>
-        <strong>{}</strong> {lead_phrase} inside <strong>American Water</strong> — an open, zero-drift drinking-water scorecard spanning <strong>{scope_phrase}</strong> and <strong>{} utilities</strong>.
-      </div>
-      <a class="vision-cta" href="{}">{cta_phrase} &amp; {cities_total}-Utility Explorer &rarr;</a>
-    </div>
-"#,
-            esc(&profile.name),
-            cities_total,
-            esc(directory_href),
+            "        <button type=\"button\" class=\"subnav-pill\" role=\"tab\" aria-selected=\"false\" data-nav=\"counties\">{cty_lbl} <span class=\"tab-count mono\">{}</span></button>",
+            cty.county.len(),
         );
     }
+    let _ = write!(
+        html,
+        r#"      </div>
+      <div class="subnav-group" data-step-group="fixes" role="tablist" hidden>
+        <button type="button" class="subnav-pill" role="tab" aria-selected="false" data-nav="fixes">Home &amp; Plant Fixes <span class="tab-count mono">{}</span></button>
+        <button type="button" class="subnav-pill" role="tab" aria-selected="false" data-nav="governance">Who Pays &amp; Runs It <span class="tab-count mono">{} {seam_word}</span></button>
+      </div>
+"#,
+        fixes.fix.len(),
+        governance.seam.len(),
+    );
+    if has_plan_step {
+        html.push_str("      <div class=\"subnav-group\" data-step-group=\"plan\" role=\"tablist\" hidden>\n");
+        if has_sandbox {
+            html.push_str(
+                "        <button type=\"button\" class=\"subnav-pill\" role=\"tab\" aria-selected=\"false\" data-nav=\"sandbox\">Live Fix Simulator <span class=\"tab-count mono\">Interactive</span></button>\n",
+            );
+        }
+        if blueprint.is_some() {
+            html.push_str(
+                "        <button type=\"button\" class=\"subnav-pill\" role=\"tab\" aria-selected=\"false\" data-nav=\"blueprint\">10-Year Blueprint <span class=\"tab-count mono\">Action Plan</span></button>\n",
+            );
+        }
+        html.push_str("      </div>\n");
+    }
+    html.push_str("    </div>\n");
 
     html.push_str(&render_scorecard_section(
         scorecard,
