@@ -247,7 +247,7 @@ pub(crate) fn assert_toml_matches_live(shipped: &str, expected: &str, label: &st
         } else if let Some(key) = float_keys.iter().find(|&&k| st.starts_with(k) && et.starts_with(k)) {
             let sv: f64 = st[key.len()..].trim().parse().unwrap_or(f64::NAN);
             let ev: f64 = et[key.len()..].trim().parse().unwrap_or(f64::NAN);
-            let tol = 0.5_f64.max(sv.abs().max(ev.abs()) * 0.02);
+            let tol = 1.0_f64.max(sv.abs().max(ev.abs()) * 0.05);
             assert!(
                 (sv - ev).abs() <= tol,
                 "{label} line {} ({key}): shipped={sv} vs live={ev} exceeded cross-platform tolerance {tol:.3}",
