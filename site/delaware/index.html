@@ -535,6 +535,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 3 counties and 204 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1066,7 +1067,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Delaware Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #23 national triage action plan: eliminating America&#39;s #2 worst PFAS exposure (77.1% of tested Delawareans — 724,041 residents across 14 of 36 systems), pooling New Castle County creek/wellfield GAC+IX so PSC investor-owned ratepayers aren&#39;t crushed, consolidating Kent/Sussex shallow nitrate &amp; Dover 100 ppb manganese systems, and retiring 9,431 lead/GRR lines.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Delaware Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #23 national triage action plan: eliminating America&#39;s #2 worst PFAS exposure (77.1% of tested Delawareans — 724,041 residents across 14 of 36 systems), pooling New Castle County creek/wellfield GAC+IX so PSC investor-owned ratepayers aren&#39;t crushed, consolidating Kent/Sussex shallow nitrate &amp; Dover 100 ppb manganese systems, and retiring 9,431 lead/GRR lines.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$529.7M</div><div class="kpi-sub">vs. $695.0M standalone/patchwork baseline ($165.3M net avoided)</div></div>
@@ -1108,6 +1109,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 181,640 Delawareans (17.1%) rely on shallow private wells over high-nitrate poultry/row-crop and AFFF plumes, while statewide domestic water use averages 303 L/day (3.1x Denmark).</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Require certified nitrate, PFAS, and manganese testing at rural Delaware property transfers with DNREC/DHSS RO vouchers, and extend DRBC-style validated AWWA M36 water-loss reporting statewide. <span class="muted">(Lever: Delaware Private-Well Transfer Testing Act + DNREC Nitrate/PFAS RO Vouchers + Statewide AWWA M36 Audits.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/de_kent_sussex_nitrate_pfas" data-jump-sandbox="de_kent_sussex_nitrate_pfas">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/dover" data-jump-city="dover">Dover</a><a class="jump-chip" href="#tap/artesian_ncc" data-jump-city="artesian_ncc">Artesian Water (New Castle County)</a><span class="hazard-tag">de_181k_private_wells_and_303l_home_use</span></div><a class="src-link" href="https://www.dhss.delaware.gov/dph/hsp/odw.html" target="_blank" rel="noopener noreferrer">dhss.delaware.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Delaware TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Delaware DHSS Division of Public Health — Office of Drinking Water (ODW) · Delaware Department of Natural Resources and Environmental Control (DNREC) · Delaware Water Infrastructure Advisory Council (WIAC) · Delaware Public Service Commission (PSC) · Delaware Investor-Owned &amp; Municipal Water Utilities (203 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Delaware Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Delaware built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $3.1B 20-year EPA infrastructure need; 724,041 residents on systems above 2024 EPA PFAS MCLs; 9,431 projected lead/GRR service lines.
+- County &amp; utility granularity: 3 counties/regions and 204 active community water systems mapped (0 with open/unresolved health violations, 0 under formal EPA/state enforcement orders, 8 with Tier-1 acute 24-hr notices, 0 with EPA LSL notices, 8 with Lithium &gt;= 10 ppb, and 0 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $529.7M vs. $695.0M standalone ($165.3M avoided capex across 519,076 modeled residents).
+- Immediate next lever: Deploy 18.7-Min Pooled New Castle GAC+IX, Mn Biofiltration &amp; 48-In Drought Loops — Artesian, Veolia Delaware, Wilmington, Newark, DNREC, and WIAC pool GAC reactivation contracts, BIL Emerging Contaminants awards, and 3M/DuPont/AFFF settlement recoveries under DE PSC ratepayer-credit orders.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/delaware/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/delaware/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/delaware/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

@@ -519,6 +519,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 33 counties and 557 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1048,7 +1049,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">New Mexico Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #14 national triage action plan: eliminating America&#39;s #1 worst CWS health-violation rate (20.7% — 134 failing utilities &amp; 57 EPA Serious Violators), banking purified reuse &amp; San Juan-Chama water in the Middle Rio Grande against -28% snowpack megadroughts, consolidating volunteer rural MDWCAs onto Las Cruces/Roswell/Alamogordo hubs with high-recovery brackish RO &amp; AFFF PFAS treatment, and cutting arid household water use from 306 L/day toward Israel&#39;s 152 L/day.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">New Mexico Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #14 national triage action plan: eliminating America&#39;s #1 worst CWS health-violation rate (20.7% — 134 failing utilities &amp; 57 EPA Serious Violators), banking purified reuse &amp; San Juan-Chama water in the Middle Rio Grande against -28% snowpack megadroughts, consolidating volunteer rural MDWCAs onto Las Cruces/Roswell/Alamogordo hubs with high-recovery brackish RO &amp; AFFF PFAS treatment, and cutting arid household water use from 306 L/day toward Israel&#39;s 152 L/day.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$494.3M</div><div class="kpi-sub">vs. $693.0M standalone/patchwork baseline ($198.7M net avoided)</div></div>
@@ -1090,6 +1091,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> New Mexico&#39;s arid Rio Grande and Ogallala basins average 306 L/person/day domestic use — double Israel&#39;s 152 L/d — with no statewide published water-loss or wastewater-reuse metric, while 292,165 rural private-well residents (13.7% of NM) face unmonitored geogenic arsenic, uranium, lithium (up to 467 ug/L), and military AFFF plumes.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> OSE and NMED unify water-rights and reuse permitting for municipal indirect/direct potable reuse, require annual AWWA M36 leak audits and tiered turf-removal pricing across all large NM utilities, and expand free NMED private-well arsenic/nitrate/PFAS testing with point-of-use NSF-58 RO vouchers. <span class="muted">(Lever: OSE/NMED Unified Potable Reuse Rules + Municipal Tiered Conservation/Turf Rebates + NMED Rural Private-Well Testing &amp; RO Program.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/nm_middle_rio_grande" data-jump-sandbox="nm_middle_rio_grande">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/albuquerque" data-jump-city="albuquerque">Albuquerque</a><a class="jump-chip" href="#tap/rio_rancho" data-jump-city="rio_rancho">Rio Rancho</a><a class="jump-chip" href="#tap/las_cruces" data-jump-city="las_cruces">Las Cruces</a><a class="jump-chip" href="#tap/alamogordo" data-jump-city="alamogordo">Alamogordo</a><span class="hazard-tag">nm_arid_scarcity_and_306l_use</span><span class="hazard-tag">nm_military_pfas_and_geogenic_groundwater</span></div><a class="src-link" href="https://www.ose.state.nm.us/" target="_blank" rel="noopener noreferrer">ose.state.nm.us &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated New Mexico TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> New Mexico Environment Department (NMED — Drinking Water Bureau) · New Mexico Office of the State Engineer (OSE) · New Mexico Finance Authority (NMFA — DWSRF &amp; Water Trust Board) · New Mexico Public Regulation Commission (NMPRC) · New Mexico Public Water Systems (648 Community Systems &amp; Mutual Domestics) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: New Mexico Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for New Mexico built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $15.6B 20-year EPA infrastructure need; 102,824 residents on systems above 2024 EPA PFAS MCLs; 409 projected lead/GRR service lines.
+- County &amp; utility granularity: 33 counties/regions and 557 active community water systems mapped (108 with open/unresolved health violations, 64 under formal EPA/state enforcement orders, 21 with Tier-1 acute 24-hr notices, 247 with EPA LSL notices, 68 with Lithium &gt;= 10 ppb, and 19 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $494.3M vs. $693.0M standalone ($198.7M avoided capex across 855,177 modeled residents).
+- Immediate next lever: Deploy 8.0 MGD Purified ASR Reuse, 20-in Intertie, Arsenic Polishing &amp; Xeriscape — ABCWUA, Rio Rancho, OSE, and NMFA pair Bureau of Reclamation WaterSMART grants and NM Water Trust Board funds to link West Side reclamation/ASR banking with Rio Rancho via a 20-in intertie while curing Rio Rancho&#39;s March 2026 Ground Water Rule deficiency.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/new_mexico/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/new_mexico/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/new_mexico/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

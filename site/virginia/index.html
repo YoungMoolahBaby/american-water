@@ -521,6 +521,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 133 counties and 1056 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1051,7 +1052,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Virginia Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #19 national triage action plan: eliminating single-plant failure risk exposed by Richmond&#39;s January 2025 winter outage through bidirectional interconnects &amp; 60-hr switchgear autonomy, deploying ozone/GAC across four major PFAS-exceeding hubs serving 2.46 million Virginians (35.3% tested), scaling SWIFT coastal aquifer recharge, and bridging Virginia&#39;s $55.2B ($6,216/resident — #7 in U.S.) backlog.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Virginia Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #19 national triage action plan: eliminating single-plant failure risk exposed by Richmond&#39;s January 2025 winter outage through bidirectional interconnects &amp; 60-hr switchgear autonomy, deploying ozone/GAC across four major PFAS-exceeding hubs serving 2.46 million Virginians (35.3% tested), scaling SWIFT coastal aquifer recharge, and bridging Virginia&#39;s $55.2B ($6,216/resident — #7 in U.S.) backlog.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1663.3M</div><div class="kpi-sub">vs. $2100.0M standalone/patchwork baseline ($436.7M net avoided)</div></div>
@@ -1093,6 +1094,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 1.56 million Virginians (17.5%) rely on untested private wells over karst nitrate and PFAS plumes, public-supply deliveries average 303 L/day (3.1x Denmark), and Virginia publishes no statewide AWWA M36 water-loss audit.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Enact rural property-transfer private-well testing with VDH RO grants near mapped VDEQ plumes, expand volumetric conservation tariffs and HRSD SWIFT recharge across Coastal Plain aquifers, and mandate annual AWWA M36 leak audits. <span class="muted">(Lever: Virginia Private-Well Transfer Testing Act + Coastal Plain Groundwater Management Area + Mandatory AWWA M36 Audits.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/va_nova_fairfax_potomac_pfas" data-jump-sandbox="va_nova_fairfax_potomac_pfas">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/fairfax_water" data-jump-city="fairfax_water">Fairfax County / Northern VA (Fairfax Water)</a><a class="jump-chip" href="#tap/newport_news" data-jump-city="newport_news">Newport News (Peninsula)</a><a class="jump-chip" href="#tap/norfolk" data-jump-city="norfolk">Norfolk (also supplying Virginia Beach)</a><a class="jump-chip" href="#tap/roanoke_wvwa" data-jump-city="roanoke_wvwa">Roanoke (Western VA Water Authority)</a><span class="hazard-tag">va_private_wells_156m</span><span class="hazard-tag">va_303l_home_use_and_coastal_aquifers</span></div><a class="src-link" href="https://www.vdh.virginia.gov/drinking-water/" target="_blank" rel="noopener noreferrer">vdh.virginia.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Virginia TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Virginia Department of Health (VDH — Office of Drinking Water) · Virginia Department of Environmental Quality (VDEQ) · Virginia Resources Authority (VRA) · Virginia State Corporation Commission (SCC) · Virginia Public Water Utilities &amp; Authorities (1,056 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Virginia Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Virginia built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $55.2B 20-year EPA infrastructure need; 2,459,748 residents on systems above 2024 EPA PFAS MCLs; 18,404 projected lead/GRR service lines.
+- County &amp; utility granularity: 133 counties/regions and 1,056 active community water systems mapped (7 with open/unresolved health violations, 9 under formal EPA/state enforcement orders, 16 with Tier-1 acute 24-hr notices, 550 with EPA LSL notices, 20 with Lithium &gt;= 10 ppb, and 79 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1663.3M vs. $2100.0M standalone ($436.7M avoided capex across 2,179,488 modeled residents).
+- Immediate next lever: Deploy 11.2-Min Ozone/GAC Across Corbalis &amp; Griffith Plus 72-In Dual-Basin Loops — Fairfax Water, VDH, VDEQ, and VRA align EPA WIFIA loans, BIL Emerging Contaminants grants, and Virginia&#39;s statutory VDH-to-VDEQ upstream PFAS source-tracing law across Corbalis (225 MGD) and Griffith (120 MGD).
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/virginia/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/virginia/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/virginia/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

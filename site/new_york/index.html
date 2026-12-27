@@ -534,6 +534,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 62 counties and 2245 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1064,7 +1065,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">New York Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #16 national triage action plan: retiring 383,390 buried lead/GRR lines and dropping NYC (10.0 ppb) and Monroe County (5.0 ppb) cleanly below the Dutch 5 ppb cap ahead of EPA&#39;s Nov 2027 10 ppb LCRI action level, replicating SCWA&#39;s countywide GAC/AOP scale across fragmented Nassau &amp; Rockland aquifers (2.46M PFAS-exposed New Yorkers), sustaining $89.1B (#2 U.S.) WIIA/SRF capital across 2,253 utilities, and closing New York&#39;s 2.50 million private-well blind spot.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">New York Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #16 national triage action plan: retiring 383,390 buried lead/GRR lines and dropping NYC (10.0 ppb) and Monroe County (5.0 ppb) cleanly below the Dutch 5 ppb cap ahead of EPA&#39;s Nov 2027 10 ppb LCRI action level, replicating SCWA&#39;s countywide GAC/AOP scale across fragmented Nassau &amp; Rockland aquifers (2.46M PFAS-exposed New Yorkers), sustaining $89.1B (#2 U.S.) WIIA/SRF capital across 2,253 utilities, and closing New York&#39;s 2.50 million private-well blind spot.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$3698.4M</div><div class="kpi-sub">vs. $4540.0M standalone/patchwork baseline ($841.6M net avoided)</div></div>
@@ -1106,6 +1107,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 2.50 million New Yorkers (12.5% of the state) drink from private wells outside federal SDWA testing in Hudson Valley, Finger Lakes, and Eastern Long Island aquifers — and New York still publishes no statewide audited AWWA M36 water-loss total across its 2,253 utilities.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Expand local county private-well sale-testing ordinances into a statewide NYSDOH real-estate testing standard (PFAS, nitrate, arsenic, coliform), pair NYSDEC plume maps with free NSF-58 RO or public-main hookups, and mandate annual validated AWWA M36 leak audits for all large NY utilities. <span class="muted">(Lever: NYS Statewide Private-Well Transfer Testing Statute + NYSDEC/EFC Plume Main-Extension Grants + Mandatory AWWA M36 Audits.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/ny_long_island_pfas_aop" data-jump-sandbox="ny_long_island_pfas_aop">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/suffolk_county" data-jump-city="suffolk_county">Suffolk County (Long Island)</a><a class="jump-chip" href="#tap/veolia_ny" data-jump-city="veolia_ny">Rockland County (Veolia NY)</a><span class="hazard-tag">ny_private_wells_250m</span></div><a class="src-link" href="https://dec.ny.gov/environmental-protection/water" target="_blank" rel="noopener noreferrer">dec.ny.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated New York TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> New York State Department of Health (NYSDOH) · New York State Department of Environmental Conservation (NYSDEC) · New York State Environmental Facilities Corporation (EFC) · New York State Public Service Commission (NYPSC) · New York Public Water Utilities (2,253 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: New York Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for New York built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $89.1B 20-year EPA infrastructure need; 2,458,110 residents on systems above 2024 EPA PFAS MCLs; 383,390 projected lead/GRR service lines.
+- County &amp; utility granularity: 62 counties/regions and 2,245 active community water systems mapped (45 with open/unresolved health violations, 143 under formal EPA/state enforcement orders, 16 with Tier-1 acute 24-hr notices, 67 with EPA LSL notices, 43 with Lithium &gt;= 10 ppb, and 22 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $3698.4M vs. $4540.0M standalone ($841.6M avoided capex across 10,442,262 modeled residents).
+- Immediate next lever: Pair 215 MGD Aqueduct/Great Lakes Backup with 9.4-Yr No-Cost Block LSLR &amp; OCCT Cure — NYC DEP, Buffalo Water Authority, MCWA, and NYS EFC pair WIIA grants, EPA WIFIA loans, and BIL LSLR funds to launch no-cost private-side block LSLR across NYC, Buffalo, and Rochester while curing Monroe County&#39;s Jan 2025 OCCT violation and expanding MCWA Lake Ontario wholesale.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/new_york/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/new_york/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/new_york/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

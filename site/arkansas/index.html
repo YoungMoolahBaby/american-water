@@ -517,6 +517,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 75 counties and 658 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1047,7 +1048,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Arkansas Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #35 national triage action plan: expanding Central Arkansas Water &amp; Beaver Water District&#39;s national-model wholesale backbones (where all 5 anchor metros test at 1.0 ppb lead) to absorb 54 health-violating rural Delta &amp; River Valley systems (8.2% of CWS / 74,899 residents), bridging Arkansas&#39;s $4,206/person backlog ($13.1B), retiring 19,233 GRR/lead lines, and halting Eastern Arkansas alluvial aquifer depletion.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Arkansas Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #35 national triage action plan: expanding Central Arkansas Water &amp; Beaver Water District&#39;s national-model wholesale backbones (where all 5 anchor metros test at 1.0 ppb lead) to absorb 54 health-violating rural Delta &amp; River Valley systems (8.2% of CWS / 74,899 residents), bridging Arkansas&#39;s $4,206/person backlog ($13.1B), retiring 19,233 GRR/lead lines, and halting Eastern Arkansas alluvial aquifer depletion.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1072.8M</div><div class="kpi-sub">vs. $1225.0M standalone/patchwork baseline ($152.2M net avoided)</div></div>
@@ -1089,6 +1090,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Eastern Arkansas&#39;s Mississippi River Valley Alluvial and Sparta aquifers face severe critical-groundwater drawdown, while 144,444 private-well Arkansans live in porous Ozarks karst or Delta ag zones outside SDWA oversight.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> ANRD accelerates conjunctive surface-water delivery in critical groundwater areas, ADEQ strengthens Ozarks karst nutrient/CAFO buffer enforcement, and ADH funds free private-well bacteria/nitrate testing. <span class="muted">(Lever: Arkansas Water Plan Critical Groundwater Surface Conversions + ADEQ Karst Protection + ADH Well Vouchers.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/ar_delta_river_valley_consol" data-jump-sandbox="ar_delta_river_valley_consol">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/jonesboro" data-jump-city="jonesboro">Jonesboro</a><a class="jump-chip" href="#tap/fayetteville_ar" data-jump-city="fayetteville_ar">Fayetteville, AR</a><a class="jump-chip" href="#tap/springdale" data-jump-city="springdale">Springdale</a><span class="hazard-tag">ar_4206_per_person_backlog_and_delta_aquifer</span><span class="hazard-tag">ar_144k_private_wells_and_karst_watersheds</span></div><a class="src-link" href="https://www.adeq.state.ar.us/water/" target="_blank" rel="noopener noreferrer">adeq.state.ar.us &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Arkansas TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Arkansas Department of Health (ADH — Engineering Section) · Arkansas Dept. of Agriculture — Natural Resources Division (NRD) · Arkansas Division of Environmental Quality (DEQ — Dept. of Energy &amp; Environment) · Arkansas Public Service Commission (APSC) · Arkansas Regional Water Authorities &amp; Municipal Systems (661 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Arkansas Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Arkansas built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $13.1B 20-year EPA infrastructure need; 4,517 residents on systems above 2024 EPA PFAS MCLs; 19,233 projected lead/GRR service lines.
+- County &amp; utility granularity: 75 counties/regions and 658 active community water systems mapped (53 with open/unresolved health violations, 91 under formal EPA/state enforcement orders, 10 with Tier-1 acute 24-hr notices, 433 with EPA LSL notices, 48 with Lithium &gt;= 10 ppb, and 32 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1072.8M vs. $1225.0M standalone ($152.2M avoided capex across 753,745 modeled residents).
+- Immediate next lever: Scale 35 MGD Regional Backup Trunks &amp; 9.3-Yr Pooled GRR/Lead Removal — Central Arkansas Water (CAW) and Beaver Water District pair AR Natural Resources Division (ANRD) BIL DWSRF/LSLR funds with regional wholesale extensions into surrounding counties and permanent Lake Maumelle/Beaver Lake watershed land conservation.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/arkansas/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/arkansas/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/arkansas/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

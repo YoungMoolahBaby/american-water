@@ -620,6 +620,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 10 counties and 748 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1144,7 +1145,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Tribal Nations (Indian Country) Federal Water Blueprint (2026–2036)</h2><p class="callout-sub">Non-double-counted Federal Overlay L4 action plan across all 748 active Tribal Community Water Systems (1.12M residents; 16.4% health-violation rate / 123 failing CWS / 86 serious violators; $4.07B separate EPA 7th DWINSA need): completing Navajo-Gallup &amp; Hopi HAMP pipelines to end water-hauling and Hopi&#39;s 18.0 ppb arsenic, curing Warm Springs (14.0 ppb lead), Standing Rock (6.27 ppb), Pala (12.5 ppm nitrate) &amp; 51,854 Tribal PFAS exposures, and closing the permanent federal O&amp;M funding cliff.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased federal trust buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Tribal Nations (Indian Country) Federal Water Blueprint (2026–2036)</h2><p class="callout-sub">Non-double-counted Federal Overlay L4 action plan across all 748 active Tribal Community Water Systems (1.12M residents; 16.4% health-violation rate / 123 failing CWS / 86 serious violators; $4.07B separate EPA 7th DWINSA need): completing Navajo-Gallup &amp; Hopi HAMP pipelines to end water-hauling and Hopi&#39;s 18.0 ppb arsenic, curing Warm Springs (14.0 ppb lead), Standing Rock (6.27 ppb), Pala (12.5 ppm nitrate) &amp; 51,854 Tribal PFAS exposures, and closing the permanent federal O&amp;M funding cliff.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased federal trust buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$902.3M</div><div class="kpi-sub">vs. $1125.0M standalone/patchwork baseline ($222.7M net avoided)</div></div>
@@ -1186,6 +1187,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 6 of 115 tested Tribal CWS serve 51,854 residents above EPA&#39;s 4.0 ppt PFAS MCLs (including Wind River Fort Washakie 9.3 ppt, Mashantucket 7.4 ppt, Pala 6.1 ppt) without municipal property-tax bases — and EPA&#39;s Sept 2025 lead-line table omitted Indian Country totals entirely.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> EPA dedicates 100% grant-funded BIL Emerging Contaminants and LSLR allocations (including ongoing GAC media-changeout O&amp;M) to all PFAS-impacted Tribal CWS and publishes a transparent national Tribal lead service line inventory alongside IHS. <span class="muted">(Lever: 100% Grant Tribal BIL EC + Permanent GAC O&amp;M Coverage + National Tribal Lead Service Line Inventory.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/tribal_plains_nw_om_hubs" data-jump-sandbox="tribal_plains_nw_om_hubs">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/fort_washakie" data-jump-city="fort_washakie">Wind River Reservation — Fort Washakie (WY)</a><a class="jump-chip" href="#tap/mashantucket_pequot" data-jump-city="mashantucket_pequot">Mashantucket Pequot Tribal Nation (CT)</a><a class="jump-chip" href="#tap/pala_north" data-jump-city="pala_north">Pala Band of Mission Indians — Pala North (CA)</a><a class="jump-chip" href="#tap/standing_rock" data-jump-city="standing_rock">Standing Rock Sioux Tribe — Standing Rock RWS (ND/SD)</a><span class="hazard-tag">tribal_52k_pfas_exceedances_without_rate_base</span></div><a class="src-link" href="https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule" target="_blank" rel="noopener noreferrer">epa.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Tribal Nations (Indian Country) TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> U.S. EPA Regions 1–10 (Direct Tribal SDWA Primacy &amp; Drinking Water Grants) · Navajo Nation EPA (Sole Tribe with SDWA Primacy) · Indian Health Service (IHS) — Sanitation Facilities Construction (SFC) · BIA / BIE, Bureau of Reclamation &amp; USDA Rural Development · Tribal Water Authorities &amp; Utility Boards (748 Community Systems across 574 Tribes) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Tribal Nations (Indian Country) Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Tribal Nations (Indian Country) built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $4.1B 20-year EPA infrastructure need; 51,854 residents on systems above 2024 EPA PFAS MCLs; lead service line inventories active.
+- County &amp; utility granularity: 10 counties/regions and 748 active community water systems mapped (97 with open/unresolved health violations, 28 under formal EPA/state enforcement orders, 32 with Tier-1 acute 24-hr notices, 31 with EPA LSL notices, 59 with Lithium &gt;= 10 ppb, and 10 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $902.3M vs. $1125.0M standalone ($222.7M avoided capex across 240,000 modeled residents).
+- Immediate next lever: Replace $130/kgal Water-Hauling With Piped Hookups, Hopi GFO Arsenic &amp; Pala IX Nitrate — USBR, Indian Health Service (IHS) Sanitation Facilities Construction, Navajo Tribal Utility Authority (NTUA), Navajo Nation EPA (NNEPA), Hopi Tribe, and Pala Band complete Navajo-Gallup Water Supply Project lateral hookups, Hopi Arsenic Mitigation Project (HAMP), and Pala nitrate/PFAS IX treatment.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/tribal_nations/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/tribal_nations/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/tribal_nations/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

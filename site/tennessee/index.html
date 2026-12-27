@@ -517,6 +517,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 95 counties and 445 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1045,7 +1046,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Tennessee Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #42 national triage action plan: eliminating PFAS across 37 exceeding Tennessee utilities (1.02M residents / 13.2% tested — led by Jackson 20.0 ppt PFOS / 16.3 ppt PFHxS &amp; Tennessee River industrial plumes), protecting the irreplaceable Memphis Sand Aquifer and curing Memphis&#39;s 4.73 ppb lead alongside 81,796 statewide lead lines, hardening Nashville&#39;s Cumberland River grid, and curbing utility-district water loss.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Tennessee Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #42 national triage action plan: eliminating PFAS across 37 exceeding Tennessee utilities (1.02M residents / 13.2% tested — led by Jackson 20.0 ppt PFOS / 16.3 ppt PFHxS &amp; Tennessee River industrial plumes), protecting the irreplaceable Memphis Sand Aquifer and curing Memphis&#39;s 4.73 ppb lead alongside 81,796 statewide lead lines, hardening Nashville&#39;s Cumberland River grid, and curbing utility-district water loss.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1845.9M</div><div class="kpi-sub">vs. $2120.0M standalone/patchwork baseline ($274.1M net avoided)</div></div>
@@ -1087,6 +1088,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 594,482 Tennesseans rely on unregulated private wells in Middle/East TN karst and West TN aquifers, 67.7% of assessed surface waters are impaired, and 307 L/day domestic water use reflects high rural utility-district leakage.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> TDH funds free private-well bacteria/nitrate/PFAS testing, Shelby County and TDEC enforce strict Memphis Sand Aquifer recharge-zone wellhead rules (backed by Univ. of Memphis CAESER), and TBUR tightens non-revenue water caps. <span class="muted">(Lever: Memphis Sand Aquifer Wellhead Recharge Protection + TDH Private-Well Testing + TBUR Water-Loss Enforcement.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/tn_west_east_pfas_aquifer" data-jump-sandbox="tn_west_east_pfas_aquifer">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/memphis" data-jump-city="memphis">Memphis</a><a class="jump-chip" href="#tap/nashville" data-jump-city="nashville">Nashville</a><a class="jump-chip" href="#tap/knoxville" data-jump-city="knoxville">Knoxville</a><span class="hazard-tag">tn_594k_private_wells_and_memphis_aquifer_protection</span><span class="hazard-tag">tn_fragmented_utility_districts_and_water_loss</span></div><a class="src-link" href="https://www.tn.gov/health/cedep/environmental.html" target="_blank" rel="noopener noreferrer">tn.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Tennessee TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Tennessee Department of Environment and Conservation (TDEC — Division of Water Resources) · Tennessee Board of Utility Regulation (TBUR — Comptroller of the Treasury) · Tennessee Public Utility Commission (TPUC) · Tennessee Department of Health (TDH) · Tennessee Municipal Utilities, Utility Districts &amp; Private Systems (454 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Tennessee Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Tennessee built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $15.4B 20-year EPA infrastructure need; 1,016,845 residents on systems above 2024 EPA PFAS MCLs; 81,796 projected lead/GRR service lines.
+- County &amp; utility granularity: 95 counties/regions and 445 active community water systems mapped (1 with open/unresolved health violations, 39 under formal EPA/state enforcement orders, 5 with Tier-1 acute 24-hr notices, 163 with EPA LSL notices, 10 with Lithium &gt;= 10 ppb, and 33 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1845.9M vs. $2120.0M standalone ($274.1M avoided capex across 2,002,297 modeled residents).
+- Immediate next lever: Build 17.3-Min Pooled GAC+IX &amp; UV-AOP Hubs Across West &amp; East Tennessee — MLGW (Memphis), Jackson Energy Authority, KUB (Knoxville), and Tennessee American Water (Chattanooga, under TPUC settlement-credit rules) pool GAC+IX procurement under TDEC BIL Emerging Contaminants grants while funding permanent Memphis Sand Aquifer breach mapping and clay-layer protection.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/tennessee/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/tennessee/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/tennessee/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

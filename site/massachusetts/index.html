@@ -523,6 +523,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 14 counties and 528 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1053,7 +1054,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Massachusetts Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #25 national triage action plan: exporting MWRA&#39;s ~100 MGD spare clean reservoir capacity to PFAS-hit suburbs facing the MassDEP 20 ppt PFAS6 -&gt; EPA 4.0 ppt cliff (106 utilities / 2.21M residents), retiring 51,506 lead/GRR lines to eliminate Boston (22.5 ppb Dec 2025 spike) &amp; Cambridge (8.0 ppb) lead risk, curing Springfield&#39;s chronic HAA5 violations, and protecting 615,948 private-well residents.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Massachusetts Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #25 national triage action plan: exporting MWRA&#39;s ~100 MGD spare clean reservoir capacity to PFAS-hit suburbs facing the MassDEP 20 ppt PFAS6 -&gt; EPA 4.0 ppt cliff (106 utilities / 2.21M residents), retiring 51,506 lead/GRR lines to eliminate Boston (22.5 ppb Dec 2025 spike) &amp; Cambridge (8.0 ppb) lead risk, curing Springfield&#39;s chronic HAA5 violations, and protecting 615,948 private-well residents.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1566.0M</div><div class="kpi-sub">vs. $1880.0M standalone/patchwork baseline ($314.0M net avoided)</div></div>
@@ -1095,6 +1096,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 615,948 Massachusetts residents rely on private wells governed by a patchwork of 351 local Boards of Health with no uniform statewide PFAS/arsenic testing mandate.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Pass uniform statewide private-well construction and property-transfer testing (PFAS, arsenic, radon, nitrate) with MassDEP free testing/RO grants for low-income households and transparent statewide AWWA M36 leak scorecards. <span class="muted">(Lever: MA Uniform Private-Well Protection Act + MassDEP Free Private-Well PFAS Program + WMA 10% Water-Loss Audits.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/ma_merrimack_gateway_hubs" data-jump-sandbox="ma_merrimack_gateway_hubs">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/worcester" data-jump-city="worcester">Worcester</a><a class="jump-chip" href="#tap/lowell" data-jump-city="lowell">Lowell</a><span class="hazard-tag">ma_private_wells_616k</span></div><a class="src-link" href="https://www.mass.gov/private-wells" target="_blank" rel="noopener noreferrer">mass.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Massachusetts TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Massachusetts Department of Environmental Protection (MassDEP) · Massachusetts Clean Water Trust (DWSRF / CWSRF) · Massachusetts Water Resources Authority (MWRA) · Massachusetts Department of Public Utilities (MA DPU) · Massachusetts Municipal &amp; Local Public Water Systems (529 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Massachusetts Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Massachusetts built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $36.9B 20-year EPA infrastructure need; 2,211,573 residents on systems above 2024 EPA PFAS MCLs; 51,506 projected lead/GRR service lines.
+- County &amp; utility granularity: 14 counties/regions and 528 active community water systems mapped (7 with open/unresolved health violations, 184 under formal EPA/state enforcement orders, 4 with Tier-1 acute 24-hr notices, 0 with EPA LSL notices, 10 with Lithium &gt;= 10 ppb, and 5 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1566.0M vs. $1880.0M standalone ($314.0M avoided capex across 1,289,967 modeled residents).
+- Immediate next lever: Export MWRA Clean Supply (58 MGD) to PFAS Towns &amp; Finish 9.4-Yr Metro Full LSLR — MWRA, BWSC, Cambridge, MassDEP, and the Clean Water Trust waive MWRA entrance fees for PFAS-hit South Shore/MetroWest towns while scaling no-cost full curb-to-tap LSLR across Boston and Cambridge.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/massachusetts/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/massachusetts/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/massachusetts/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

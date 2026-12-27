@@ -517,6 +517,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 44 counties and 762 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1044,7 +1045,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Idaho Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #17 national triage action plan: slashing America&#39;s #1 highest arid domestic water use (704 L/person/day — 5x Singapore) through universal metering and Treasure Valley conjunctive reuse, cutting Meridian&#39;s 4.9 ppt PFOS below federal limits, curing 42 rural EPA Serious Violators across Snake River Plain nitrate/arsenic aquifers, and protecting 396,215 private-well Idahoans.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Idaho Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #17 national triage action plan: slashing America&#39;s #1 highest arid domestic water use (704 L/person/day — 5x Singapore) through universal metering and Treasure Valley conjunctive reuse, cutting Meridian&#39;s 4.9 ppt PFOS below federal limits, curing 42 rural EPA Serious Violators across Snake River Plain nitrate/arsenic aquifers, and protecting 396,215 private-well Idahoans.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$619.3M</div><div class="kpi-sub">vs. $785.0M standalone/patchwork baseline ($165.7M net avoided)</div></div>
@@ -1086,6 +1087,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 19.5% of Idaho residents rely on private domestic wells above shallow agricultural nitrate and volcanic arsenic zones with zero recurring testing.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Enact certified nitrate, arsenic, and uranium testing at rural property transfer and fund low-income NSF-58 RO rebates in all DEQ-designated Nitrate Priority Areas. <span class="muted">(Lever: Idaho Rural Well Transfer Testing Legislation + DEQ Nitrate Priority Area RO Rebates.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/id_snake_plain_nitrate_arsenic" data-jump-sandbox="id_snake_plain_nitrate_arsenic">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/nampa" data-jump-city="nampa">Nampa</a><a class="jump-chip" href="#tap/caldwell" data-jump-city="caldwell">Caldwell</a><span class="hazard-tag">id_private_wells_396k_nitrate_arsenic</span></div><a class="src-link" href="https://www.deq.idaho.gov/water-quality/drinking-water/" target="_blank" rel="noopener noreferrer">deq.idaho.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Idaho TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Idaho Department of Environmental Quality (Idaho DEQ) · Idaho Department of Water Resources (IDWR) · Idaho Public Utilities Commission (IPUC) · Idaho Public Water Utilities (771 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Idaho Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Idaho built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $5.7B 20-year EPA infrastructure need; 173,570 residents on systems above 2024 EPA PFAS MCLs; 3,270 projected lead/GRR service lines.
+- County &amp; utility granularity: 44 counties/regions and 762 active community water systems mapped (20 with open/unresolved health violations, 14 under formal EPA/state enforcement orders, 39 with Tier-1 acute 24-hr notices, 190 with EPA LSL notices, 38 with Lithium &gt;= 10 ppb, and 12 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $619.3M vs. $785.0M standalone ($165.7M avoided capex across 665,438 modeled residents).
+- Immediate next lever: Deploy 15.2 MGD Conjunctive Reuse/ASR, 10.7-Min PFOS Polish &amp; Universal Metering — Veolia Water Idaho, Meridian, IDWR, IPUC, and Idaho DEQ pair Boise&#39;s $272M EPA WIFIA modernization, BIL Emerging Contaminants grants, and inclining-block outdoor tariffs to link Boise River filtration/ASR with Meridian PFOS polishing.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/idaho/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/idaho/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/idaho/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

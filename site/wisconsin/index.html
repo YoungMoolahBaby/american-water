@@ -518,6 +518,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 72 counties and 1022 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1065,7 +1066,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Wisconsin Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #10 national triage action plan: eliminating 193,389 buried lead/GRR lines (32.4/1k — top 5 worst density in the U.S.) led by Milwaukee&#39;s 65,000-line program, exporting Milwaukee&#39;s 225+ MGD spare Lake Michigan capacity under strict Great Lakes Compact return-flow rules to retire deep-sandstone radium wells, upgrading inland PFAS groundwater cities (Eau Claire, La Crosse, Madison) ahead of EPA&#39;s 2029 limits, and protecting 1.60 million rural private-well residents.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Wisconsin Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #10 national triage action plan: eliminating 193,389 buried lead/GRR lines (32.4/1k — top 5 worst density in the U.S.) led by Milwaukee&#39;s 65,000-line program, exporting Milwaukee&#39;s 225+ MGD spare Lake Michigan capacity under strict Great Lakes Compact return-flow rules to retire deep-sandstone radium wells, upgrading inland PFAS groundwater cities (Eau Claire, La Crosse, Madison) ahead of EPA&#39;s 2029 limits, and protecting 1.60 million rural private-well residents.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$910.6M</div><div class="kpi-sub">vs. $1047.0M standalone/patchwork baseline ($136.4M net avoided)</div></div>
@@ -1107,6 +1108,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Over one in four Wisconsinites (1.60 million residents) drink from private domestic wells outside ch. NR 809 enforcement across agricultural nitrate basins, Fox Valley arsenic zones, and AFFF plumes like French Island — while PSC already collects annual municipal water-loss filings that can be unified into a public AWWA M36 scorecard.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Require certified nitrate, arsenic, and PFAS testing at all rural residential well transfers, modernize Wisconsin&#39;s Well Compensation Grant Program to cover NSF-58 RO and PFAS treatment, and publish an annual PSC/DNR statewide AWWA M36 leakage leaderboard. <span class="muted">(Lever: WI Well Compensation Grant Modernization (Wis. Stat. § 281.75) + ch. NR 812 transfer testing + PSC annual water-loss public scorecard.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/wi_inland_pfas_fox_valley" data-jump-sandbox="wi_inland_pfas_fox_valley">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/madison" data-jump-city="madison">Madison</a><a class="jump-chip" href="#tap/eau_claire" data-jump-city="eau_claire">Eau Claire</a><a class="jump-chip" href="#tap/la_crosse" data-jump-city="la_crosse">La Crosse</a><span class="hazard-tag">wi_private_wells_27pct</span></div><a class="src-link" href="https://dnr.wisconsin.gov/topic/DrinkingWater" target="_blank" rel="noopener noreferrer">dnr.wisconsin.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Wisconsin TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Wisconsin Department of Natural Resources (WI DNR) · Public Service Commission of Wisconsin (PSC) · Wisconsin Department of Administration (DOA — Environmental Improvement Fund) · Wisconsin Local Public Water Systems (1,051 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Wisconsin Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Wisconsin built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $23.8B 20-year EPA infrastructure need; 296,635 residents on systems above 2024 EPA PFAS MCLs; 193,389 projected lead/GRR service lines.
+- County &amp; utility granularity: 72 counties/regions and 1,022 active community water systems mapped (26 with open/unresolved health violations, 31 under formal EPA/state enforcement orders, 12 with Tier-1 acute 24-hr notices, 532 with EPA LSL notices, 23 with Lithium &gt;= 10 ppb, and 6 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $910.6M vs. $1047.0M standalone ($136.4M avoided capex across 1,128,956 modeled residents).
+- Immediate next lever: Export Milwaukee Spare Lake Michigan Capacity with 99% Compact Return Flow &amp; 9.5-Year Block LSLR — PSC approves expanded southeastern Wisconsin wholesale tariffs and private-side LSLR cost recovery dedicating net wholesale margins + 45% WI DNR SDWLP/IIJA forgiveness directly into Milwaukee&#39;s neighborhood-block LSLR crews alongside Waukesha-style Great Lakes Compact return-flow pipelines.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/wisconsin/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/wisconsin/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/wisconsin/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

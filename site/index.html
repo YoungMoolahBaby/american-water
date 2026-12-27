@@ -876,6 +876,7 @@
           </div>
           <div class="toolbar-right">
             <input type="search" id="nt-alloc-search" class="search-input" placeholder="Filter 53 jurisdictions..." aria-label="Filter allocation table">
+            <button type="button" class="chip no-print" id="nt-alloc-copy-link">Copy Share Link</button>
             <button type="button" class="chip no-print" id="nt-export-csv">Export Allocation CSV</button>
           </div>
         </div>
@@ -1127,7 +1128,15 @@
             <option value="tribal_nations">Tribal Nations (Indian Country) (Federal Overlay)</option>
 </select></label>
         </div>
-        <div class="table-wrap" style="margin-top:0.85rem">
+        <div class="toolbar no-print" style="margin-top:0.75rem">
+          <div class="small muted">Share or export this exact 2&ndash;4 jurisdiction comparison directly:</div>
+          <div class="toolbar-right">
+            <button type="button" class="chip" id="nt-cmp-copy-link">Copy Share Link</button>
+            <button type="button" class="chip" id="nt-cmp-export-csv">Export Comparison CSV</button>
+            <button type="button" class="chip" id="nt-cmp-print" data-print-brief>Print / Save (PDF)</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:0.5rem">
           <table class="data-table nt-cmp-table" id="nt-cmp-table">
             <thead id="nt-cmp-thead"></thead>
             <tbody id="nt-cmp-tbody"></tbody>
@@ -1264,6 +1273,7 @@
         <div class="toolbar no-print" style="margin-top:0.75rem">
           <div class="small muted" id="ncs-cmp-status">Compare any 2&ndash;4 U.S. counties or Tribal regions side-by-side across 16 primary federal metrics.</div>
           <div class="toolbar-right">
+            <button type="button" class="chip" id="ncs-cmp-copy-link">Copy Share Link</button>
             <button type="button" class="chip" id="ncs-cmp-export-csv">Export Comparison CSV</button>
             <button type="button" class="chip" id="ncs-cmp-print" data-print-brief>Print / Save Comparison (PDF)</button>
           </div>
@@ -1592,6 +1602,34 @@
       <div class="nc-more-wrap">
         <button type="button" class="chip" id="nc-show-all" data-total="277">Show all 277 cities</button>
       </div>
+    </section>
+    <section class="card outreach-card" id="national-outreach-card" aria-label="National Outreach and Media Briefing">
+      <div class="card-head">
+        <div>
+          <h2 class="section-h2" style="margin:0">National Outreach &amp; Media Briefing (ASDWA, EPA, Congress &amp; Press)</h2>
+          <p class="card-desc">Zero-hype, primary-sourced executive memo generated directly from all 53 validated jurisdiction packs—ready to paste into an email to state drinking-water directors, congressional water staff, or reporters.</p>
+        </div>
+        <div class="filter-group no-print">
+          <button type="button" class="chip" id="nat-copy-brief" data-copy-target="nat-outreach-memo">Copy National Briefing</button>
+        </div>
+      </div>
+      <div class="small muted" style="margin:0.35rem 0 0.55rem"><strong>Primary recipients:</strong> ASDWA (Association of State Drinking Water Administrators) &middot; EPA Office of Ground Water &amp; Drinking Water / Regional Administrators &middot; State SRF / PFA Directors &middot; Congressional Water Infrastructure Staff &middot; Environmental &amp; Local Press</div>
+      <pre class="outreach-memo" id="nat-outreach-memo">Subject: American Water — Open 53-Jurisdiction, All-County &amp; Live WASM Drinking Water Platform (EPA 2026Q3)
+
+Hello,
+
+American Water is an open, zero-drift drinking-water engineering scorecard and federal funding simulator covering all 50 U.S. states, D.C., Puerto Rico, and a non-double-counted Tribal Nations Federal Overlay (53/53 jurisdictions at L4 Blueprint depth):
+
+- National baseline: $1,253B in 20-year EPA capital need (7th DWINSA + 2022 CWNS), 80.4M residents on systems above 2024 EPA PFAS MCLs (UCMR 5 July 2026), 15.5M residents affected by 3-yr SDWIS health violations, and 42.5M unregulated private-well residents (USGS 2015).
+- Complete county &amp; utility granularity: 3,221 U.S. counties/municipios + 10 Tribal primacy regions, 34,877 ZIP codes, and 49,213 active community water systems (99.996% of U.S. CWS) with open violations, formal EPA/state enforcement orders, Tier-1 acute 24-hr notices, EPA LSL notices, interconnects, sanitary survey deficiencies, UCMR 5 Lithium &amp; short-chain PFAS, and 2024 Census MHI/DAC flags.
+- Verified engineering savings: 107 Goodhart-gated CortenForge physical &amp; lifecycle models proving $20.95B in modeled regionalization savings—all running live in any browser via Rust-&gt;WebAssembly (&lt;1 ms, zero host imports) with one-click CSV export, Print-to-PDF briefings, and shareable deep links.
+
+Explore live:
+- National Hub &amp; 53-Jurisdiction Funding Allocator: https://youngmoolahbaby.github.io/american-water/
+- Minnesota Flagship L4 Blueprint &amp; Live WASM: https://youngmoolahbaby.github.io/american-water/minnesota/index.html#blueprint
+- Compare Twin Cities Metro Counties: https://youngmoolahbaby.github.io/american-water/#compare-counties=27123,27163,27037,27053
+
+Happy to share custom county/state CSV extracts or walk through any corridor or SRF allocation scenario.</pre>
     </section>
     <section class="card" id="public-data-blind-spots" aria-label="Public Data Blind Spots">
       <div class="card-head">

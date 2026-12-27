@@ -517,6 +517,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 64 counties and 1058 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1065,7 +1066,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Colorado Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #15 national triage action plan: slashing Colorado&#39;s 466 L/person/day arid home water use (3.3x Singapore) amid Colorado River Compact scarcity, scaling WISE Prairie Waters &amp; 2023-permitted Direct Potable Reuse (DPR) instead of solo buy-and-dry farm pipelines, treating downstream South Platte/AFFF PFAS across 528,933 residents (8.4% tested), eliminating 24,017 lead/GRR lines by 2037, and curing 58 failing rural plains/mountain community systems.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Colorado Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #15 national triage action plan: slashing Colorado&#39;s 466 L/person/day arid home water use (3.3x Singapore) amid Colorado River Compact scarcity, scaling WISE Prairie Waters &amp; 2023-permitted Direct Potable Reuse (DPR) instead of solo buy-and-dry farm pipelines, treating downstream South Platte/AFFF PFAS across 528,933 residents (8.4% tested), eliminating 24,017 lead/GRR lines by 2037, and curing 58 failing rural plains/mountain community systems.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1393.0M</div><div class="kpi-sub">vs. $2000.0M standalone/patchwork baseline ($607.0M net avoided)</div></div>
@@ -1107,6 +1108,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Colorado averages 466 L/person/day domestic use (3.3x Singapore&#39;s 141 L/d) with no statewide published water-loss or wastewater-reuse total, while 286,474 rural and mountain private-well residents (4.8% of CO) sit outside federal SDWA testing for natural uranium, radium, arsenic, and wildfire-watershed nitrates.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> CWCB and DWR expand Colorado&#39;s non-functional turf ban to residential rebates and universal tiered outdoor pricing, require annual validated AWWA M36 leak and reuse reporting across all large utilities, and pair CDPHE private-well testing clinics with NSF-58 RO vouchers. <span class="muted">(Lever: CWCB Colorado Turf Replacement &amp; Conservation Act + Mandatory AWWA M36 Water-Loss Audits + CDPHE Private-Well Testing Grants.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/co_wise_front_range" data-jump-sandbox="co_wise_front_range">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/denver" data-jump-city="denver">Denver</a><a class="jump-chip" href="#tap/aurora" data-jump-city="aurora">Aurora</a><a class="jump-chip" href="#tap/colorado_springs" data-jump-city="colorado_springs">Colorado Springs</a><a class="jump-chip" href="#tap/westminster" data-jump-city="westminster">Westminster</a><span class="hazard-tag">co_arid_466l_use_and_colorado_river</span><span class="hazard-tag">co_5189_backlog_and_58_violators</span></div><a class="src-link" href="https://cwcb.colorado.gov/" target="_blank" rel="noopener noreferrer">cwcb.colorado.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Colorado TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Colorado Department of Public Health and Environment (CDPHE — Water Quality Control Division) · Colorado Division of Water Resources (Office of the State Engineer) · Colorado Water Conservation Board (CWCB) · Colorado Water Resources and Power Development Authority (CWRPDA) · Colorado Public Water Utilities &amp; Special Districts (1,060 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Colorado Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Colorado built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $31.2B 20-year EPA infrastructure need; 528,933 residents on systems above 2024 EPA PFAS MCLs; 24,017 projected lead/GRR service lines.
+- County &amp; utility granularity: 64 counties/regions and 1,058 active community water systems mapped (51 with open/unresolved health violations, 53 under formal EPA/state enforcement orders, 30 with Tier-1 acute 24-hr notices, 222 with EPA LSL notices, 86 with Lithium &gt;= 10 ppb, and 38 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1393.0M vs. $2000.0M standalone ($607.0M avoided capex across 2,713,061 modeled residents).
+- Immediate next lever: Expand WISE Purified Reuse (14.6 MGD), 30-in Trunk, Xeriscape &amp; 9.3-Yr Pooled LSLR — Denver Water, Aurora Water, South Metro WISE authorities, CWCB, and CWRPDA pair USBR WaterSMART grants, CWCB turf-replacement incentives, and BIL LSLR funds to expand Prairie Waters/WISE delivery and replicate Denver&#39;s no-cost Lead Reduction Program across Aurora.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/colorado/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/colorado/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/colorado/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

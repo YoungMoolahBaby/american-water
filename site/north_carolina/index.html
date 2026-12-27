@@ -517,6 +517,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 100 counties and 1978 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1047,7 +1048,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">North Carolina Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #30 national triage action plan: eliminating extreme Cape Fear &amp; Haw River PFAS across 117 exceeding utilities (4.15M residents / 46.4% tested — led by Greensboro 35.6 ppt PFOS &amp; Fayetteville 21.8 ppt PFOS / 19.1 ppt PFHxS), pooling Charlotte, Raleigh &amp; Durham under NC&#39;s Viable Utility Reserve to consolidate 1,982 fragmented CWS (49 violators) and bridge a $41.1B backlog, and protecting 2.41M private-well residents.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">North Carolina Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #30 national triage action plan: eliminating extreme Cape Fear &amp; Haw River PFAS across 117 exceeding utilities (4.15M residents / 46.4% tested — led by Greensboro 35.6 ppt PFOS &amp; Fayetteville 21.8 ppt PFOS / 19.1 ppt PFHxS), pooling Charlotte, Raleigh &amp; Durham under NC&#39;s Viable Utility Reserve to consolidate 1,982 fragmented CWS (49 violators) and bridge a $41.1B backlog, and protecting 2.41M private-well residents.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1542.0M</div><div class="kpi-sub">vs. $2105.0M standalone/patchwork baseline ($563.0M net avoided)</div></div>
@@ -1089,6 +1090,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 2,407,661 North Carolinians rely on unregulated private wells — spanning Chemours GenX/PFAS plumes around Fayetteville/Bladen/Cumberland Counties and Piedmont bedrock arsenic — while rapid metro growth drives 265 L/day home use.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> NC DHHS and county health departments scale free private-well PFAS/arsenic/nitrate testing and point-of-use RO grants statewide (building on the Chemours consent-order model) while Piedmont metros adopt AMI leak detection and drought tiers. <span class="muted">(Lever: NC DHHS Statewide Private-Well Protection Fund + Point-of-Sale Well Disclosure + Piedmont AMI Standards.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/nc_piedmont_viable_utility" data-jump-sandbox="nc_piedmont_viable_utility">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/fayetteville" data-jump-city="fayetteville">Fayetteville (PWC — Cape Fear River)</a><a class="jump-chip" href="#tap/charlotte" data-jump-city="charlotte">Charlotte (Charlotte Water)</a><a class="jump-chip" href="#tap/raleigh" data-jump-city="raleigh">Raleigh</a><span class="hazard-tag">nc_24m_private_wells_outside_sdwa</span><span class="hazard-tag">nc_265l_home_use_and_piedmont_growth</span></div><a class="src-link" href="https://epi.dph.ncdhhs.gov/oee/programs/wellwater.html" target="_blank" rel="noopener noreferrer">epi.dph.ncdhhs.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated North Carolina TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> NC DEQ Division of Water Resources — Public Water Supply Section · NC State Water Infrastructure Authority (SWIA) &amp; Division of Water Infrastructure · NC Department of Health and Human Services (NC DHHS — Division of Public Health) · North Carolina Utilities Commission (NCUC) · North Carolina Municipal Utilities &amp; Regional Authorities (1,960 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: North Carolina Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for North Carolina built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $41.1B 20-year EPA infrastructure need; 4,145,552 residents on systems above 2024 EPA PFAS MCLs; 15,260 projected lead/GRR service lines.
+- County &amp; utility granularity: 100 counties/regions and 1,978 active community water systems mapped (46 with open/unresolved health violations, 1152 under formal EPA/state enforcement orders, 26 with Tier-1 acute 24-hr notices, 9 with EPA LSL notices, 38 with Lithium &gt;= 10 ppb, and 39 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1542.0M vs. $2105.0M standalone ($563.0M avoided capex across 2,735,804 modeled residents).
+- Immediate next lever: Build 20.8-Min Pooled GAC+IX &amp; UV-AOP Hubs Across Greensboro &amp; Fayetteville — Greensboro Water Resources, Fayetteville PWC, Pittsboro, and Lower Cape Fear Water &amp; Sewer Authority pair NCDEQ BIL Emerging Contaminants grants with binding industrial NPDES PFAS/1,4-dioxane limits on upstream dischargers (Chemours and Haw River textile/chemical plants).
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/north_carolina/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/north_carolina/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/north_carolina/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

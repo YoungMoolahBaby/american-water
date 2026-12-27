@@ -818,6 +818,8 @@ pub fn build_site_full(
             bp,
             &rollup,
             state_models,
+            scorecard,
+            counties,
             cities,
             governance,
             profile,

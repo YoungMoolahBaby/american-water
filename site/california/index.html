@@ -526,6 +526,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 58 counties and 2803 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1059,7 +1060,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">California Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #26 national triage action plan: scaling drought-proof Pure Water SoCal &amp; Pure Water San Diego potable reuse (moving CA from 24% reuse toward Israel&#39;s 87%) while cutting arid home use from 324 L/day, treating America&#39;s largest PFAS population (11.14 million across 166 utilities including Sacramento 41.4 ppt &amp; Fresno 30 ppt PFOS), consolidating 505 failing Central Valley/rural community systems via SAFER, and bridging America&#39;s #1 backlog ($149.0B).</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">California Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #26 national triage action plan: scaling drought-proof Pure Water SoCal &amp; Pure Water San Diego potable reuse (moving CA from 24% reuse toward Israel&#39;s 87%) while cutting arid home use from 324 L/day, treating America&#39;s largest PFAS population (11.14 million across 166 utilities including Sacramento 41.4 ppt &amp; Fresno 30 ppt PFOS), consolidating 505 failing Central Valley/rural community systems via SAFER, and bridging America&#39;s #1 backlog ($149.0B).</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$5880.9M</div><div class="kpi-sub">vs. $8120.0M standalone/patchwork baseline ($2239.1M net avoided)</div></div>
@@ -1101,6 +1102,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> California already leads the U.S. with audited 8.5% water loss and 24% wastewater reuse, yet 1.44 million rural residents on private domestic wells still face dry wells and agricultural nitrate under uneven SGMA enforcement.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> DWR and SWRCB enforce binding SGMA domestic-well mitigation plans (free replacement/POU RO for impacted rural homes) while enforcing SB 606/AB 1668 urban conservation budgets and expanding potable reuse beyond 50%. <span class="muted">(Lever: SGMA Domestic-Well Mitigation Enforcement + SB 606/AB 1668 Urban Water Objectives + SWRCB Reuse Goals.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/ca_socal_pure_water_reuse" data-jump-sandbox="ca_socal_pure_water_reuse">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/fresno" data-jump-city="fresno">Fresno</a><a class="jump-chip" href="#tap/los_angeles" data-jump-city="los_angeles">Los Angeles (LADWP)</a><a class="jump-chip" href="#tap/san_diego" data-jump-city="san_diego">San Diego</a><span class="hazard-tag">ca_arid_324l_use_and_14m_private_wells</span></div><a class="src-link" href="https://water.ca.gov/Programs/Groundwater-Management/SGMA-Groundwater-Management" target="_blank" rel="noopener noreferrer">water.ca.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated California TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> California State Water Resources Control Board (Division of Drinking Water &amp; 9 Regional Boards) · California Department of Water Resources (DWR) · California Public Utilities Commission (CPUC) · Metropolitan Water District of Southern California (MWD) &amp; Regional Wholesalers · California Local Water Utilities &amp; Districts (3,063 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: California Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for California built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $149.0B 20-year EPA infrastructure need; 11,135,550 residents on systems above 2024 EPA PFAS MCLs; 12,243 projected lead/GRR service lines.
+- County &amp; utility granularity: 58 counties/regions and 2,803 active community water systems mapped (465 with open/unresolved health violations, 652 under formal EPA/state enforcement orders, 105 with Tier-1 acute 24-hr notices, 365 with EPA LSL notices, 329 with Lithium &gt;= 10 ppb, and 30 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $5880.9M vs. $8120.0M standalone ($2239.1M avoided capex across 7,398,372 modeled residents).
+- Immediate next lever: Scale 112.9 MGD Pure Water Potable Reuse, Basin PFAS Polishing &amp; Turf Conservation — MWD, LADWP, San Diego Public Utilities, SWRCB, and DWR pair Prop 4 climate bonds, USBR WaterSMART grants, and EPA WIFIA loans to accelerate Pure Water SoCal and Pure Water San Diego under California&#39;s 2023 Direct Potable Reuse rules.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/california/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/california/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/california/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

@@ -518,6 +518,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 92 counties and 767 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1046,7 +1047,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Indiana Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #8 national triage action plan: eliminating 261,897 buried lead/GRR lines (37.6/1k — #1 worst density in the U.S.) ahead of EPA&#39;s 2037 LCRI deadline, leveraging Citizens Water&#39;s 255 MGD White River North expansion + Citizens Reservoir to serve booming ring suburbs without starving Marion County ratepayers, slashing South Bend&#39;s 25.6 ppt PFHxS hotspot under Great Lakes Compact rules, and curing 32 failing small utilities.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Indiana Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #8 national triage action plan: eliminating 261,897 buried lead/GRR lines (37.6/1k — #1 worst density in the U.S.) ahead of EPA&#39;s 2037 LCRI deadline, leveraging Citizens Water&#39;s 255 MGD White River North expansion + Citizens Reservoir to serve booming ring suburbs without starving Marion County ratepayers, slashing South Bend&#39;s 25.6 ppt PFHxS hotspot under Great Lakes Compact rules, and curing 32 failing small utilities.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$841.2M</div><div class="kpi-sub">vs. $1010.0M standalone/patchwork baseline ($168.8M net avoided)</div></div>
@@ -1088,6 +1089,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Nearly one in four Hoosiers (1.68 million residents) drink from private domestic wells exempt from SDWA rules across row-crop nitrate and glacial-drift arsenic basins, while Indiana still lacks a single published statewide AWWA M36 water-loss percentage across all 767 utilities.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> IDEM and county health departments fund free private-well nitrate, arsenic, and PFAS screening vouchers plus rural NSF-58 RO rebates, while IFA expands its statutory water-loss audit reporting (SEA 4) into a transparent annual public statewide leakage scorecard. <span class="muted">(Lever: Indiana Senate Enrolled Act 4 (IFA validated water-loss audits) + IDEM / County Private Well Testing &amp; Agricultural Source Protection.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/in_central_citizens" data-jump-sandbox="in_central_citizens">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/indianapolis" data-jump-city="indianapolis">Indianapolis (Citizens Water)</a><a class="jump-chip" href="#tap/evansville" data-jump-city="evansville">Evansville</a><span class="hazard-tag">in_private_wells_24pct</span></div><a class="src-link" href="https://www.in.gov/ifa/srf/" target="_blank" rel="noopener noreferrer">in.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Indiana TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Indiana Department of Environmental Management (IDEM — Office of Water Quality) · Indiana Finance Authority (IFA — State Revolving Fund Loan Programs) · Indiana Utility Regulatory Commission (IURC) · 767 Community Utilities (Citizens Water, Fort Wayne, INAW, &amp; Local Boards) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Indiana Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Indiana built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $21.9B 20-year EPA infrastructure need; 457,978 residents on systems above 2024 EPA PFAS MCLs; 261,897 projected lead/GRR service lines.
+- County &amp; utility granularity: 92 counties/regions and 767 active community water systems mapped (31 with open/unresolved health violations, 19 under formal EPA/state enforcement orders, 12 with Tier-1 acute 24-hr notices, 370 with EPA LSL notices, 40 with Lithium &gt;= 10 ppb, and 4 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $841.2M vs. $1010.0M standalone ($168.8M avoided capex across 1,475,849 modeled residents).
+- Immediate next lever: Pair Citizens Water 42-in Ring-Suburb Wholesale &amp; Citizens Reservoir AMI with 9.5-Year Block LSLR — IURC approves multi-year Citizens Water ring-suburb wholesale contracts dedicating net wholesale margins + 35% IFA BIL 0%/forgiveness funds directly into block-by-block full public+private Indianapolis LSLR alongside Citizens Reservoir and AMI metering.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/indiana/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/indiana/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/indiana/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

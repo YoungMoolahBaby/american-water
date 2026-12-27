@@ -518,6 +518,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 30 counties and 407 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1040,7 +1041,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Alaska Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #5 national triage action plan: eliminating 58.3% UCMR 5 airport/military AFFF PFAS exposure (including Utqiagvik&#39;s 46.3 ppt PFOS &amp; Anchorage&#39;s 11.2 ppt PFHxS), hardening Anchorage&#39;s single-source Eklutna supply, and pairing off-road Arctic modular hubs with freeze-proof Interior pipelines.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Alaska Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #5 national triage action plan: eliminating 58.3% UCMR 5 airport/military AFFF PFAS exposure (including Utqiagvik&#39;s 46.3 ppt PFOS &amp; Anchorage&#39;s 11.2 ppt PFHxS), hardening Anchorage&#39;s single-source Eklutna supply, and pairing off-road Arctic modular hubs with freeze-proof Interior pipelines.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$235.5M</div><div class="kpi-sub">vs. $286.5M standalone/patchwork baseline ($51.0M net avoided)</div></div>
@@ -1082,6 +1083,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Alaska already has the lowest buried lead-line count in the United States (0 lead + 4 GRR lines statewide, 0.0 ppb tap lead in Anchorage, Juneau, and Utqiagvik), yet 188,794 Alaskans (25.6%) drink from unregulated private wells in natural arsenic and AFFF PFAS zones.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> DNR and DEC require arsenic, nitrate, and PFAS testing on all Fairbanks, Mat-Su, and Kenai private-well real-estate transfers with low-income NSF-58 RO/carbon filter vouchers, while DEC verifies removal of the final 4 projected GRR service lines statewide. <span class="muted">(Lever: AK DNR well-log &amp; real-estate disclosure rules + AK DEC public-health well testing vouchers.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/ak_fairbanks_pfas" data-jump-sandbox="ak_fairbanks_pfas">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/fairbanks" data-jump-city="fairbanks">Fairbanks (Golden Heart)</a><a class="jump-chip" href="#tap/anchorage" data-jump-city="anchorage">Anchorage (AWWU)</a><span class="hazard-tag">ak_189k_private_wells_and_424l_flat_rate_use</span></div><a class="src-link" href="https://dnr.alaska.gov/mlw/water/" target="_blank" rel="noopener noreferrer">dnr.alaska.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Alaska TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Alaska Department of Environmental Conservation (DEC) — Drinking Water &amp; Village Safe Water · Alaska Department of Natural Resources (DNR) — Water Resources Section · Regulatory Commission of Alaska (RCA) · Alaska Municipal, Private &amp; Village Utilities (408 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Alaska Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Alaska built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $2.1B 20-year EPA infrastructure need; 331,575 residents on systems above 2024 EPA PFAS MCLs; 4 projected lead/GRR service lines.
+- County &amp; utility granularity: 30 counties/regions and 407 active community water systems mapped (44 with open/unresolved health violations, 2 under formal EPA/state enforcement orders, 26 with Tier-1 acute 24-hr notices, 26 with EPA LSL notices, 0 with Lithium &gt;= 10 ppb, and 14 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $235.5M vs. $286.5M standalone ($51.0M avoided capex across 370,101 modeled residents).
+- Immediate next lever: Harden Ship Creek Seismic Backup, Deploy Urban AMI &amp; Launch Off-Road Arctic Modular UF/IX Hubs — AWWU pairs Ship Creek seismic hardening and Anchorage supplemental-well IX/GAC with universal residential AMI meters, while AK DEC, ANTHC, and North Slope/rural cooperatives standardize modular UF/IX treatment skids and seasonal barge spare-parts hubs starting with Utqiagvik BUECI.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/alaska/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/alaska/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/alaska/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

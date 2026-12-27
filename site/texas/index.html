@@ -520,6 +520,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 254 counties and 4757 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1067,7 +1068,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Texas Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #37 national triage action plan: scaling Texas Triangle potable reuse, ASR &amp; brackish desalination across Houston (2.97M; subsidence &amp; 5.0 ppb lead), San Antonio SAWS (2.64M) &amp; Austin (1.12M; 6.2 ppt PFHxS) while cutting 308 L/d use, eliminating DFW &amp; statewide PFAS across 103 utilities (8.42M Texans — #2 in U.S., led by Fort Worth 25.8 ppt PFHxS), consolidating 4,760 fragmented CWS (315 violators / 282 serious violators — #1 in U.S.), and deploying Texas&#39;s $80.1B need.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Texas Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #37 national triage action plan: scaling Texas Triangle potable reuse, ASR &amp; brackish desalination across Houston (2.97M; subsidence &amp; 5.0 ppb lead), San Antonio SAWS (2.64M) &amp; Austin (1.12M; 6.2 ppt PFHxS) while cutting 308 L/d use, eliminating DFW &amp; statewide PFAS across 103 utilities (8.42M Texans — #2 in U.S., led by Fort Worth 25.8 ppt PFHxS), consolidating 4,760 fragmented CWS (315 violators / 282 serious violators — #1 in U.S.), and deploying Texas&#39;s $80.1B need.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$5756.4M</div><div class="kpi-sub">vs. $7520.0M standalone/patchwork baseline ($1763.6M net avoided)</div></div>
@@ -1109,6 +1110,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Texas loses tens of billions of gallons annually through aging mains (with 308 L/day home use), 1,315,073 rural Texans rely on unregulated private wells (facing High Plains/Gulf arsenic and nitrate), and 43.2% of surface waters are impaired.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> TWDB links Texas Water Fund financing to binding AWWA M36 pipe-loss reduction and SAWS-style outdoor watering tiers, expands Texas A&amp;M AgriLife Well Owner Network free testing/RO vouchers, and strengthens GCD Desired Future Conditions. <span class="muted">(Lever: TWDB Mandatory Water-Loss Mitigation Thresholds + GCD Sustainable Pumping Caps + AgriLife Private-Well Grants.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/tx_triangle_subsidence_reuse" data-jump-sandbox="tx_triangle_subsidence_reuse">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/san_antonio" data-jump-city="san_antonio">San Antonio (SAWS)</a><a class="jump-chip" href="#tap/austin" data-jump-city="austin">Austin</a><a class="jump-chip" href="#tap/houston" data-jump-city="houston">Houston</a><span class="hazard-tag">tx_308l_home_use_aquifer_stress_and_13m_private_wells</span></div><a class="src-link" href="https://www.twdb.texas.gov/conservation/municipal/waterloss/index.asp" target="_blank" rel="noopener noreferrer">twdb.texas.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Texas TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Texas Commission on Environmental Quality (TCEQ) · Texas Water Development Board (TWDB) · Public Utility Commission of Texas (PUCT) · Texas Groundwater Conservation Districts (~100 Local Districts) · Texas Municipal Utilities, Water Supply Corps &amp; MUDs (4,631 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Texas Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Texas built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $80.1B 20-year EPA infrastructure need; 8,424,912 residents on systems above 2024 EPA PFAS MCLs; 143,988 projected lead/GRR service lines.
+- County &amp; utility granularity: 254 counties/regions and 4,757 active community water systems mapped (291 with open/unresolved health violations, 258 under formal EPA/state enforcement orders, 137 with Tier-1 acute 24-hr notices, 1423 with EPA LSL notices, 787 with Lithium &gt;= 10 ppb, and 111 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $5756.4M vs. $7520.0M standalone ($1763.6M avoided capex across 9,041,974 modeled residents).
+- Immediate next lever: Scale 114.7 MGD Conjunctive Reuse/ASR, Polishing &amp; 308 -&gt; 179 L/d Conservation — Houston Public Works (NEWPP 400-MGD regional surface shift), San Antonio Water System (H2Oaks ASR &amp; brackish desal), and Austin Water (Water Forward reuse) pair TWDB SWIFT/Texas Water Fund loans and EPA WIFIA financing with regional Groundwater Conservation District (GCD) subsidence caps.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/texas/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/texas/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/texas/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

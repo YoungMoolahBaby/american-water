@@ -518,6 +518,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 102 counties and 1788 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1047,7 +1048,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Illinois Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #34 national triage action plan: retiring America&#39;s #1 lead-pipe inventory (631,642 lead lines / 49.7 per 1k — where all 5 checked metros fail the 5 ppb Dutch bar, led by Aurora 25.7 ppb, Peoria 11.0 ppb &amp; Rockford 10.0 ppb), completing the Grand Prairie Lake Michigan pipeline replacing Joliet&#39;s collapsing sandstone aquifer, treating 29 PFAS-exceeding utilities (517k residents), and curing 73 violating / 38 serious-violator rural CWS.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Illinois Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #34 national triage action plan: retiring America&#39;s #1 lead-pipe inventory (631,642 lead lines / 49.7 per 1k — where all 5 checked metros fail the 5 ppb Dutch bar, led by Aurora 25.7 ppb, Peoria 11.0 ppb &amp; Rockford 10.0 ppb), completing the Grand Prairie Lake Michigan pipeline replacing Joliet&#39;s collapsing sandstone aquifer, treating 29 PFAS-exceeding utilities (517k residents), and curing 73 violating / 38 serious-violator rural CWS.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$4653.3M</div><div class="kpi-sub">vs. $5290.0M standalone/patchwork baseline ($636.7M net avoided)</div></div>
@@ -1089,6 +1090,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 1,151,113 Illinoisans rely on unregulated private wells in high-nitrate/arsenic agricultural belts, 70.2% of assessed Illinois surface waters are impaired, and 303 L/day home use reflects unmetered legacy Chicago accounts and pipe losses.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> IDPH funds free private-well testing and rural RO rebates, Illinois Nutrient Loss Reduction Strategy scales saturated buffers/woodchip bioreactors across tile-drained watersheds, and IDNR enforces Lake Michigan 10% non-revenue water caps. <span class="muted">(Lever: IDNR Lake Michigan Non-Revenue Water Enforcement + Illinois NLRS Tile-Drainage Incentives + IDPH Well Vouchers.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/il_chicagoland_lake_lslr" data-jump-sandbox="il_chicagoland_lake_lslr">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/peoria" data-jump-city="peoria">Peoria (Illinois American Water)</a><a class="jump-chip" href="#tap/rockford" data-jump-city="rockford">Rockford</a><a class="jump-chip" href="#tap/chicago" data-jump-city="chicago">Chicago</a><span class="hazard-tag">il_115m_private_wells_and_ag_nitrate</span></div><a class="src-link" href="https://dph.illinois.gov/topics-services/environmental-health-protection/private-water.html" target="_blank" rel="noopener noreferrer">dph.illinois.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Illinois TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Illinois Environmental Protection Agency (Illinois EPA — Bureau of Water) · Illinois Pollution Control Board (IPCB) · Illinois Department of Public Health (IDPH) · Illinois Department of Natural Resources (IDNR — Office of Water Resources) · Illinois Commerce Commission (ICC) · Illinois Municipal Utilities &amp; Investor-Owned Companies (1,784 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Illinois Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Illinois built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $33.6B 20-year EPA infrastructure need; 516,644 residents on systems above 2024 EPA PFAS MCLs; 631,642 projected lead/GRR service lines.
+- County &amp; utility granularity: 102 counties/regions and 1,788 active community water systems mapped (71 with open/unresolved health violations, 65 under formal EPA/state enforcement orders, 59 with Tier-1 acute 24-hr notices, 681 with EPA LSL notices, 105 with Lithium &gt;= 10 ppb, and 38 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $4653.3M vs. $5290.0M standalone ($636.7M avoided capex across 3,348,934 modeled residents).
+- Immediate next lever: Build 115 MGD Lake Michigan Backup Spine &amp; 6.9-Yr Pooled Block LSLR — Chicago DWM, Grand Prairie Water Commission (Joliet + 5 suburbs), Aurora, and IEPA pair EPA WIFIA loans, BIL LSLR principal forgiveness, and a dedicated Illinois LSLR bond fund to accelerate zero-fee block-by-block full replacement.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/illinois/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/illinois/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/illinois/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

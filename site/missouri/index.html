@@ -517,6 +517,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 115 counties and 1434 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1046,7 +1047,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Missouri Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #28 national triage action plan: pooling St. Louis City &amp; St. Louis County (Missouri American Water) into a 1.42M-resident lead-free regional grid to retire 117,273 Missouri lead/GRR lines, protecting Ozarks karst groundwater &amp; Springfield&#39;s 5.1 ppb lead / 4.3 ppt PFOS alongside KC Water and Columbia, consolidating 1,434 fragmented CWS (24 serious violators), and curbing 347 L/day home use.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Missouri Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #28 national triage action plan: pooling St. Louis City &amp; St. Louis County (Missouri American Water) into a 1.42M-resident lead-free regional grid to retire 117,273 Missouri lead/GRR lines, protecting Ozarks karst groundwater &amp; Springfield&#39;s 5.1 ppb lead / 4.3 ppt PFOS alongside KC Water and Columbia, consolidating 1,434 fragmented CWS (24 serious violators), and curbing 347 L/day home use.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1930.8M</div><div class="kpi-sub">vs. $2270.0M standalone/patchwork baseline ($339.2M net avoided)</div></div>
@@ -1088,6 +1089,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 821,343 Missourians drink from untested private wells (often in karst or legacy mining belts with lead/nitrate/bacteria risk), 48.6% of assessed surface waters are impaired, and 347 L/day home use sits nearly 3x Netherlands (123 L/d).</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> MoDHSS funds free point-of-sale and postpartum private-well testing (bacteria, nitrate, lead, arsenic, PFAS), while urban utilities deploy AMI leak alerts and Missouri Soil &amp; Water Districts target riparian nutrient buffers. <span class="muted">(Lever: MoDHSS Private-Well Testing Grant Program + Municipal AMI Conservation Tiers + MO Nutrient Reduction Strategy.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/mo_st_louis_regional_lslr" data-jump-sandbox="mo_st_louis_regional_lslr">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/columbia_mo" data-jump-city="columbia_mo">Columbia, MO</a><a class="jump-chip" href="#tap/springfield_mo" data-jump-city="springfield_mo">Springfield, MO</a><a class="jump-chip" href="#tap/kansas_city" data-jump-city="kansas_city">Kansas City (KC Water)</a><span class="hazard-tag">mo_821k_private_wells_and_347l_home_use</span></div><a class="src-link" href="https://health.mo.gov/living/environment/water/" target="_blank" rel="noopener noreferrer">health.mo.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Missouri TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Missouri Department of Natural Resources (MoDNR — Public Drinking Water Branch) · Missouri Public Service Commission (MoPSC) · Missouri Department of Health and Senior Services (DHSS) · Missouri Utilities &amp; Public Water Supply Districts (1,693 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Missouri Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Missouri built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $20.2B 20-year EPA infrastructure need; 305,345 residents on systems above 2024 EPA PFAS MCLs; 117,273 projected lead/GRR service lines.
+- County &amp; utility granularity: 115 counties/regions and 1,434 active community water systems mapped (17 with open/unresolved health violations, 11 under formal EPA/state enforcement orders, 25 with Tier-1 acute 24-hr notices, 834 with EPA LSL notices, 122 with Lithium &gt;= 10 ppb, and 39 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1930.8M vs. $2270.0M standalone ($339.2M avoided capex across 2,306,156 modeled residents).
+- Immediate next lever: Link St. Louis City &amp; MoAm Grids with 84 MGD Backup &amp; 9.3-Yr Pooled LSLR — St. Louis Water Division and Missouri American Water (under MoPSC rate-base recovery and MoDNR BIL LSLR grants) establish bi-directional Missouri/Mississippi river interconnects and block-by-block zero-fee public-plus-private LSLR.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/missouri/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/missouri/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/missouri/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

@@ -33,8 +33,58 @@
       .replace(/^-+|-+$/g, "") || "export";
   }
 
+  function buildShareUrl(hash) {
+    const cleanHash = String(hash || "").replace(/^#*/, "");
+    return location.href.split("#")[0] + (cleanHash ? "#" + cleanHash : "");
+  }
+
+  function copyTextWithFeedback(btn, text) {
+    const flash = () => {
+      if (!btn) return;
+      const orig = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = orig;
+      btn.textContent = "Copied!";
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => { btn.textContent = orig; }, 1800);
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(flash).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        flash();
+      });
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      flash();
+    }
+  }
+
   document.querySelectorAll("[data-print-brief]").forEach((btn) => {
     btn.addEventListener("click", () => window.print());
+  });
+  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const el = document.getElementById(btn.dataset.copyTarget);
+      if (el) copyTextWithFeedback(btn, el.textContent || "");
+    });
+  });
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      copyTextWithFeedback(btn, buildShareUrl(btn.dataset.copyLink));
+    });
   });
 
   const navTabs = Array.from(document.querySelectorAll("[data-nav]"));
@@ -1234,8 +1284,35 @@
       });
     }
 
+    const ntAllocCopyBtn = document.getElementById("nt-alloc-copy-link");
+    if (ntAllocCopyBtn) {
+      ntAllocCopyBtn.addEventListener("click", () => {
+        const h = "alloc=b=" + parseFloat(budgetEl.value || "15").toFixed(1)
+          + "&t=" + parseFloat(tribalEl.value || "3.5").toFixed(1)
+          + "&w=" + [wNeedEl, wHealthEl, wPfasEl, wLeadEl, wEquityEl].map((e) => Math.round(parseFloat((e && e.value) || "0"))).join(",")
+          + "&reg=" + (regEffEl && regEffEl.checked ? "1" : "0");
+        history.replaceState(null, "", "#" + h);
+        copyTextWithFeedback(ntAllocCopyBtn, buildShareUrl(h));
+      });
+    }
+
     // ---- Part B: Head-to-Head Jurisdiction Comparator (2-4 of 53) ----
     const cmpSels = [0, 1, 2, 3].map((i) => document.getElementById("nt-cmp-" + i));
+    const NT_CMP_SPEC = [
+      { label: "Priority Triage Score (0–100)", dir: "low", val: (r) => (r.score >= 0 ? r.score : null), fmt: (r) => (r.score >= 0 ? r.score.toFixed(1) + " (#" + r.rank + ")" : "Federal Overlay") },
+      { label: "Top Risk Driver", dir: "none", val: () => null, fmt: (r) => r.driver },
+      { label: "Population (Census 2025 / IHS)", dir: "none", val: () => null, fmt: (r) => fmtPop(r.pop) },
+      { label: "20-Yr EPA Backlog (DWINSA+CWNS)", dir: "low", val: (r) => r.need_bn, fmt: (r) => "$" + r.need_bn.toFixed(2) + "B ($" + (r.pop > 0 ? Math.round((r.need_bn * 1e9) / r.pop).toLocaleString() : "—") + "/p)" },
+      { label: "FY26 EPA Federal SRF Base", dir: "high", val: (r) => (r.pop > 0 ? (r.srf_base_m * 1e6) / r.pop : null), fmt: (r) => fmtDollarsM(r.srf_base_m) + "/yr (+ " + fmtDollarsM(r.iija_m) + " expiring IIJA)" },
+      { label: "Years to Clear @ FY26 Base SRF", dir: "low", val: (r) => (r.srf_base_m > 0 ? (r.need_bn * 1000) / r.srf_base_m : null), fmt: (r) => (r.srf_base_m > 0 ? Math.round((r.need_bn * 1000) / r.srf_base_m) + " yrs" : "—") },
+      { label: "SDWIS CWS Health Violations", dir: "low", val: (r) => (r.hb_pct >= 0 ? r.hb_pct : null), fmt: (r) => (r.hb_pct >= 0 ? r.hb_pct.toFixed(1) + "% (" + r.hb_cws + " CWS · " + r.sv_cws + " SV)" : "—") },
+      { label: "UCMR 5 PFAS > EPA MCL", dir: "low", val: (r) => (r.pfas_pct >= 0 ? r.pfas_pct : null), fmt: (r) => (r.pfas_pct >= 0 ? r.pfas_pct.toFixed(1) + "% (" + fmtPop(r.pfas_pop) + ")" : "—") },
+      { label: "Lead Service Lines (per 1k)", dir: "low", val: (r) => (r.pop > 0 && r.lead > 0 ? (r.lead / r.pop) * 1000 : null), fmt: (r) => (r.lead > 0 ? fmtPop(r.lead) + " (" + ((r.lead / Math.max(r.pop, 1)) * 1000).toFixed(1) + "/1k)" : "Unmeasured") },
+      { label: "Unregulated Private Wells", dir: "low", val: (r) => (r.pop > 0 && r.wells > 0 ? (r.wells / r.pop) * 100 : null), fmt: (r) => (r.wells > 0 ? ((r.wells / Math.max(r.pop, 1)) * 100).toFixed(1) + "% (" + fmtPop(r.wells) + ")" : "Unmeasured") },
+      { label: "Home Water Use (vs. DK 97 L/d)", dir: "low", val: (r) => (r.home_l > 0 ? r.home_l : null), fmt: (r) => (r.home_l > 0 ? Math.round(r.home_l) + " L/person/day" : "Unmeasured") },
+      { label: "CortenForge L4 Avoided Capex", dir: "high", val: (r) => r.l4_saved_m, fmt: (r) => "$" + r.l4_saved_m.toFixed(1) + "M saved (" + r.l4_models + " models · " + fmtPop(r.l4_pop) + ")" },
+      { label: "Live Blueprint & WASM Sandbox", dir: "none", val: () => null, fmt: (r) => '<a class="jump-chip" href="' + escHtml(r.href) + '#blueprint">Blueprint</a> <a class="jump-chip" href="' + escHtml(r.href) + '#sandbox">Live WASM &rarr;</a>', html: true },
+    ];
     function setMatchup(ids) {
       cmpSels.forEach((sel, idx) => {
         if (!sel) return;
@@ -1256,23 +1333,7 @@
         '<th><a class="state-link" href="' + escHtml(r.href) + '"><strong>' + escHtml(r.name) + '</strong></a><div class="small muted">' + escHtml(r.climate) + ' · ' + (r.overlay ? 'Federal Overlay' : 'US #' + r.rank + '/52') + '</div></th>'
       ).join("") + '</tr>';
 
-      const rowsSpec = [
-        { label: "Priority Triage Score (0–100)", dir: "low", val: (r) => (r.score >= 0 ? r.score : null), fmt: (r) => (r.score >= 0 ? r.score.toFixed(1) + " (#" + r.rank + ")" : "Federal Overlay") },
-        { label: "Top Risk Driver", dir: "none", val: () => null, fmt: (r) => r.driver },
-        { label: "Population (Census 2025 / IHS)", dir: "none", val: () => null, fmt: (r) => fmtPop(r.pop) },
-        { label: "20-Yr EPA Backlog (DWINSA+CWNS)", dir: "low", val: (r) => r.need_bn, fmt: (r) => "$" + r.need_bn.toFixed(2) + "B ($" + (r.pop > 0 ? Math.round((r.need_bn * 1e9) / r.pop).toLocaleString() : "—") + "/p)" },
-        { label: "FY26 EPA Federal SRF Base", dir: "high", val: (r) => (r.pop > 0 ? (r.srf_base_m * 1e6) / r.pop : null), fmt: (r) => fmtDollarsM(r.srf_base_m) + "/yr (+ " + fmtDollarsM(r.iija_m) + " expiring IIJA)" },
-        { label: "Years to Clear @ FY26 Base SRF", dir: "low", val: (r) => (r.srf_base_m > 0 ? (r.need_bn * 1000) / r.srf_base_m : null), fmt: (r) => (r.srf_base_m > 0 ? Math.round((r.need_bn * 1000) / r.srf_base_m) + " yrs" : "—") },
-        { label: "SDWIS CWS Health Violations", dir: "low", val: (r) => (r.hb_pct >= 0 ? r.hb_pct : null), fmt: (r) => (r.hb_pct >= 0 ? r.hb_pct.toFixed(1) + "% (" + r.hb_cws + " CWS · " + r.sv_cws + " SV)" : "—") },
-        { label: "UCMR 5 PFAS > EPA MCL", dir: "low", val: (r) => (r.pfas_pct >= 0 ? r.pfas_pct : null), fmt: (r) => (r.pfas_pct >= 0 ? r.pfas_pct.toFixed(1) + "% (" + fmtPop(r.pfas_pop) + ")" : "—") },
-        { label: "Lead Service Lines (per 1k)", dir: "low", val: (r) => (r.pop > 0 && r.lead > 0 ? (r.lead / r.pop) * 1000 : null), fmt: (r) => (r.lead > 0 ? fmtPop(r.lead) + " (" + ((r.lead / Math.max(r.pop, 1)) * 1000).toFixed(1) + "/1k)" : "Unmeasured") },
-        { label: "Unregulated Private Wells", dir: "low", val: (r) => (r.pop > 0 && r.wells > 0 ? (r.wells / r.pop) * 100 : null), fmt: (r) => (r.wells > 0 ? ((r.wells / Math.max(r.pop, 1)) * 100).toFixed(1) + "% (" + fmtPop(r.wells) + ")" : "Unmeasured") },
-        { label: "Home Water Use (vs. DK 97 L/d)", dir: "low", val: (r) => (r.home_l > 0 ? r.home_l : null), fmt: (r) => (r.home_l > 0 ? Math.round(r.home_l) + " L/person/day" : "Unmeasured") },
-        { label: "CortenForge L4 Avoided Capex", dir: "high", val: (r) => r.l4_saved_m, fmt: (r) => "$" + r.l4_saved_m.toFixed(1) + "M saved (" + r.l4_models + " models · " + fmtPop(r.l4_pop) + ")" },
-        { label: "Live Blueprint & WASM Sandbox", dir: "none", val: () => null, fmt: (r) => '<a class="jump-chip" href="' + escHtml(r.href) + '#blueprint">Blueprint</a> <a class="jump-chip" href="' + escHtml(r.href) + '#sandbox">Live WASM &rarr;</a>', html: true },
-      ];
-
-      tbody.innerHTML = rowsSpec.map((row) => {
+      tbody.innerHTML = NT_CMP_SPEC.map((row) => {
         const nums = picked.map((r) => row.val(r)).filter((v) => v !== null && Number.isFinite(v));
         const hasSpread = nums.length >= 2 && Math.max(...nums) > Math.min(...nums);
         const bestVal = hasSpread ? (row.dir === "low" ? Math.min(...nums) : row.dir === "high" ? Math.max(...nums) : null) : null;
@@ -1288,6 +1349,64 @@
       }).join("");
     }
 
+    const ntCmpCopyBtn = document.getElementById("nt-cmp-copy-link");
+    if (ntCmpCopyBtn) {
+      ntCmpCopyBtn.addEventListener("click", () => {
+        const ids = cmpSels.map((s) => (s ? s.value : "")).filter((id) => id && byId[id]);
+        if (!ids.length) return;
+        const h = "compare-states=" + ids.join(",");
+        history.replaceState(null, "", "#" + h);
+        copyTextWithFeedback(ntCmpCopyBtn, buildShareUrl(h));
+      });
+    }
+    const ntCmpCsvBtn = document.getElementById("nt-cmp-export-csv");
+    if (ntCmpCsvBtn) {
+      ntCmpCsvBtn.addEventListener("click", () => {
+        const picked = cmpSels.map((s) => (s ? byId[s.value] : null)).filter(Boolean);
+        if (!picked.length) return;
+        const headers = ["metric"].concat(picked.map((r) => r.name + " (" + r.short + ")"));
+        const rows = NT_CMP_SPEC.filter((s) => !s.html).map((s) => [s.label].concat(picked.map((r) => s.fmt(r))));
+        downloadCsv("american-water-state-comparison.csv", headers, rows);
+      });
+    }
+
+    function showNtTab(target) {
+      document.querySelectorAll("[data-nt-tab]").forEach((b) => {
+        const on = b.dataset.ntTab === target;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll("[data-nt-panel]").forEach((p) => {
+        p.hidden = p.dataset.ntPanel !== target;
+      });
+    }
+
+    function applyNatToolHash() {
+      const raw = (location.hash || "").replace(/^#/, "");
+      if (raw.startsWith("compare-states=")) {
+        const ids = raw.slice("compare-states=".length).split(",").map((s) => s.trim()).filter((id) => byId[id]).slice(0, 4);
+        if (ids.length > 0) {
+          setMatchup(ids);
+          showNtTab("compare");
+          natTool.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } else if (raw.startsWith("alloc=")) {
+        const qs = new URLSearchParams(raw.slice("alloc=".length));
+        const b = parseFloat(qs.get("b"));
+        const t = parseFloat(qs.get("t"));
+        if (Number.isFinite(b) && budgetEl) budgetEl.value = String(Math.max(1, Math.min(65, b)));
+        if (Number.isFinite(t) && tribalEl) tribalEl.value = String(Math.max(1, Math.min(10, t)));
+        const ws = (qs.get("w") || "").split(",").map((v) => parseFloat(v));
+        [wNeedEl, wHealthEl, wPfasEl, wLeadEl, wEquityEl].forEach((el, idx) => {
+          if (el && Number.isFinite(ws[idx])) el.value = String(Math.max(0, Math.min(100, ws[idx])));
+        });
+        if (regEffEl && qs.has("reg")) regEffEl.checked = qs.get("reg") !== "0";
+        renderAllocator();
+        showNtTab("allocator");
+        natTool.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
     cmpSels.forEach((sel) => {
       if (sel) sel.addEventListener("change", renderCompare);
     });
@@ -1301,6 +1420,8 @@
     if (natRows.length > 0) {
       renderAllocator();
       setMatchup(["minnesota", "wisconsin", "michigan", "new_jersey"]);
+      applyNatToolHash();
+      window.addEventListener("hashchange", applyNatToolHash);
     }
   }
 
@@ -1493,6 +1614,29 @@
         setNcsMatchup((btn.dataset.ncsMatchup || "").split(","));
       });
     });
+
+    const ncsCmpCopyBtn = document.getElementById("ncs-cmp-copy-link");
+    if (ncsCmpCopyBtn) {
+      ncsCmpCopyBtn.addEventListener("click", () => {
+        const picked = ncsCmpFips.filter((f) => f && ncsByFips[f]);
+        if (!picked.length) return;
+        const h = "compare-counties=" + picked.join(",");
+        history.replaceState(null, "", "#" + h);
+        copyTextWithFeedback(ncsCmpCopyBtn, buildShareUrl(h));
+      });
+    }
+
+    function applyNcsCompareHash() {
+      const raw = (location.hash || "").replace(/^#/, "");
+      if (raw.startsWith("compare-counties=") && ncsData) {
+        const list = raw.slice("compare-counties=".length).split(",").map((s) => s.trim()).filter((f) => ncsByFips[f]).slice(0, 4);
+        if (list.length > 0) {
+          setNcsMatchup(list);
+          showNcsTab("compare");
+          ncsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
 
     if (ncsCmpExportBtn) {
       ncsCmpExportBtn.addEventListener("click", () => {
@@ -1766,6 +1910,8 @@
         if (dl && frag) dl.appendChild(frag);
         syncCmpInputs();
         renderNcsCompare();
+        applyNcsCompareHash();
+        window.addEventListener("hashchange", applyNcsCompareHash);
         renderNcs();
       } catch (err) {
         if (ncsStatus) {
@@ -2113,6 +2259,13 @@
       });
     });
     if (ctySearchEl) ctySearchEl.addEventListener("input", renderCountyList);
+    const ctyCopyLinkBtn = document.getElementById("cty-copy-link");
+    if (ctyCopyLinkBtn) {
+      ctyCopyLinkBtn.addEventListener("click", () => {
+        if (!activeFips) return;
+        copyTextWithFeedback(ctyCopyLinkBtn, buildShareUrl("#counties/" + activeFips));
+      });
+    }
     const ctyExportBtn = document.getElementById("cty-export-csv");
     if (ctyExportBtn) {
       ctyExportBtn.addEventListener("click", () => {

@@ -517,6 +517,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 159 counties and 1743 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1064,7 +1065,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Georgia Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #31 national triage action plan: hardening Metro Atlanta &amp; Gwinnett County&#39;s 2.06M-resident Lake Lanier / Chattahoochee grid against main-break outages and retiring 53,857 lead/GRR lines, deploying 22.0-min pooled GAC+IX &amp; IX/AOP hubs across Augusta (51.0 ppt PFOS / 51.2 ppt PFHxS), Columbus (33.9 ppt PFOA) &amp; Savannah (3.9 ppb lead), curing 25 serious violators across 1,743 CWS, and bridging Georgia&#39;s $45.2B backlog.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Georgia Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #31 national triage action plan: hardening Metro Atlanta &amp; Gwinnett County&#39;s 2.06M-resident Lake Lanier / Chattahoochee grid against main-break outages and retiring 53,857 lead/GRR lines, deploying 22.0-min pooled GAC+IX &amp; IX/AOP hubs across Augusta (51.0 ppt PFOS / 51.2 ppt PFHxS), Columbus (33.9 ppt PFOA) &amp; Savannah (3.9 ppb lead), curing 25 serious violators across 1,743 CWS, and bridging Georgia&#39;s $45.2B backlog.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$2285.6M</div><div class="kpi-sub">vs. $2775.0M standalone/patchwork baseline ($489.4M net avoided)</div></div>
@@ -1106,6 +1107,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 1,514,397 Georgians depend on unregulated private wells, 56.8% of assessed Georgia surface waters are impaired, Savannah faces Floridan Aquifer saltwater intrusion caps, and statewide home use (288 L/day) still exceeds cold-climate peers by &gt;2x.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> GA DPH and UGA Cooperative Extension subsidize rural private-well PFAS/bacteria/arsenic testing, coastal utilities expand industrial/non-potable reuse to relieve the Floridan Aquifer, and MNGWPD&#39;s strong toilet/AMI conservation standards expand statewide. <span class="muted">(Lever: GA DPH/UGA Private-Well Testing Vouchers + Coastal Georgia Floridan Aquifer Plan + Statewide MNGWPD Efficiency.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/ga_metro_atlanta_lanier_grid" data-jump-sandbox="ga_metro_atlanta_lanier_grid">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/savannah" data-jump-city="savannah">Savannah</a><a class="jump-chip" href="#tap/atlanta" data-jump-city="atlanta">Atlanta</a><a class="jump-chip" href="#tap/gwinnett_county" data-jump-city="gwinnett_county">Gwinnett County (Metro Atlanta)</a><span class="hazard-tag">ga_151m_private_wells_and_288l_home_use</span></div><a class="src-link" href="https://dph.georgia.gov/environmental-health" target="_blank" rel="noopener noreferrer">dph.georgia.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Georgia TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Georgia Environmental Protection Division (GA EPD — Watershed Protection Branch) · Georgia Environmental Finance Authority (GEFA) · Metropolitan North Georgia Water Planning District (MNGWPD) · Georgia Department of Public Health (GA DPH) · Georgia County &amp; Municipal Water Utilities (1,722 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Georgia Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Georgia built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $45.2B 20-year EPA infrastructure need; 1,738,033 residents on systems above 2024 EPA PFAS MCLs; 53,857 projected lead/GRR service lines.
+- County &amp; utility granularity: 159 counties/regions and 1,743 active community water systems mapped (1 with open/unresolved health violations, 24 under formal EPA/state enforcement orders, 31 with Tier-1 acute 24-hr notices, 539 with EPA LSL notices, 25 with Lithium &gt;= 10 ppb, and 98 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $2285.6M vs. $2775.0M standalone ($489.4M avoided capex across 2,666,851 modeled residents).
+- Immediate next lever: Build an 84-In Metro Atlanta / Gwinnett Interconnect Grid &amp; Retire All Lead Lines — Atlanta Department of Watershed Management, Gwinnett County Water Resources, and MNGWPD pair GEFA DWSRF/WIFIA financing with binding mutual-aid interconnects, automated pressure-zone isolation valves, and audited AWWA M36 loss reduction.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/georgia/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/georgia/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/georgia/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

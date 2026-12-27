@@ -520,6 +520,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 16 counties and 386 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1068,7 +1069,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Maine Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #29 national triage action plan: bridging Maine&#39;s 20 ppt interim PFAS standard to EPA&#39;s 4.0 ppt MCL across Sanford (7.1 ppt PFOS / 6.8 ppt PFOA), Waterville (6.4 ppt PFOA) &amp; Sebago-linked southern districts, eliminating Bangor&#39;s 7.45 ppb lead via pooled corrosive-water OCCT/LSLR, pooling 386 small water districts against Maine&#39;s $4,241/person backlog ($6.0B), and protecting America&#39;s #1 private-well share (46.7%, 660,497 residents).</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Maine Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #29 national triage action plan: bridging Maine&#39;s 20 ppt interim PFAS standard to EPA&#39;s 4.0 ppt MCL across Sanford (7.1 ppt PFOS / 6.8 ppt PFOA), Waterville (6.4 ppt PFOA) &amp; Sebago-linked southern districts, eliminating Bangor&#39;s 7.45 ppb lead via pooled corrosive-water OCCT/LSLR, pooling 386 small water districts against Maine&#39;s $4,241/person backlog ($6.0B), and protecting America&#39;s #1 private-well share (46.7%, 660,497 residents).</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$394.7M</div><div class="kpi-sub">vs. $530.0M standalone/patchwork baseline ($135.3M net avoided)</div></div>
@@ -1110,6 +1111,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Maine already achieves one of the lowest home water uses in America (201 L/day), yet 386 small community systems face a $6.0B 20-year backlog ($4,241/person) and 7 serious violators that tiny rate bases cannot finance alone.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> MMBB, MPUC, and Maine Rural Water Association establish regional shared-operator/billing cooperatives and automatic DWSRF principal-forgiveness tiers for small districts consolidating or joining regional wholesale hubs. <span class="muted">(Lever: MMBB Regional Shared-Services Financing + MPUC Expedited District Consolidation + DWSRF Disadvantaged Grants.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/me_central_north_districts" data-jump-sandbox="me_central_north_districts">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/bangor" data-jump-city="bangor">Bangor</a><a class="jump-chip" href="#tap/waterville_kwd" data-jump-city="waterville_kwd">Waterville (Kennebec Water District)</a><a class="jump-chip" href="#tap/biddeford_saco" data-jump-city="biddeford_saco">Biddeford &amp; Saco (Maine Water Co.)</a><span class="hazard-tag">me_4241_per_person_backlog_and_360_small_districts</span></div><a class="src-link" href="https://www.mmbb.com/" target="_blank" rel="noopener noreferrer">mmbb.com &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Maine TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Maine CDC Drinking Water Program (DHSS) · Maine Department of Environmental Protection (Maine DEP) · Maine Public Utilities Commission (MPUC) · Maine Municipal Bond Bank (SRF Financing) · Maine Water Districts &amp; Utilities (360 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Maine Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Maine built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $6.0B 20-year EPA infrastructure need; 55,766 residents on systems above 2024 EPA PFAS MCLs; 2,017 projected lead/GRR service lines.
+- County &amp; utility granularity: 16 counties/regions and 386 active community water systems mapped (4 with open/unresolved health violations, 11 under formal EPA/state enforcement orders, 11 with Tier-1 acute 24-hr notices, 0 with EPA LSL notices, 4 with Lithium &gt;= 10 ppb, and 4 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $394.7M vs. $530.0M standalone ($135.3M avoided capex across 241,262 modeled residents).
+- Immediate next lever: Build 11.0-Min Pooled GAC+IX &amp; UV-AOP Hubs Linking Portland, Biddeford &amp; Sanford — Portland Water District, Maine Water (Biddeford-Saco), and Sanford Water District execute wholesale/shared-media contracts funded by Maine CDC DWP BIL Emerging Contaminants grants and Maine Municipal Bond Bank (MMBB) loans.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/maine/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/maine/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/maine/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

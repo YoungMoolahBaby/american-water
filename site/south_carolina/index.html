@@ -522,6 +522,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 46 counties and 559 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1051,7 +1052,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">South Carolina Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #20 national triage action plan: closing America&#39;s #5 worst PFAS exposure (53.9% tested — 2.44 million residents across 69 utilities), eliminating coastal swamp-river HAA5 violations &amp; Charleston&#39;s 2025 LCR Serious Violator citations, interconnecting 40%-loss Piedmont mill towns onto Greenville (165 MGD) &amp; Columbia (150 MGD) hubs, and protecting 1.18 million private-well South Carolinians.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">South Carolina Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #20 national triage action plan: closing America&#39;s #5 worst PFAS exposure (53.9% tested — 2.44 million residents across 69 utilities), eliminating coastal swamp-river HAA5 violations &amp; Charleston&#39;s 2025 LCR Serious Violator citations, interconnecting 40%-loss Piedmont mill towns onto Greenville (165 MGD) &amp; Columbia (150 MGD) hubs, and protecting 1.18 million private-well South Carolinians.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1117.7M</div><div class="kpi-sub">vs. $1520.0M standalone/patchwork baseline ($402.3M net avoided)</div></div>
@@ -1093,6 +1094,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 1.18 million South Carolinians (21.2%) rely on unregulated private wells near Midlands/Lowcountry PFAS and nitrate zones, public domestic deliveries average 378 L/day (3.9x Denmark), and South Carolina publishes no statewide AWWA M36 water-loss total.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Enact certified PFAS/nitrate/bacteria testing at rural home sale with SCDES NSF-58 RO vouchers near mapped plumes, adopt inclining-block outdoor irrigation rates statewide, and require validated annual AWWA M36 water-loss reporting. <span class="muted">(Lever: SC Rural Private-Well Transfer Testing Act + SCDES Coastal Capacity Use Rules + Mandatory AWWA M36 Audits.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/sc_lowcountry_coastal_pfas" data-jump-sandbox="sc_lowcountry_coastal_pfas">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/columbia" data-jump-city="columbia">Columbia</a><a class="jump-chip" href="#tap/grand_strand" data-jump-city="grand_strand">Myrtle Beach / Grand Strand (GSWSA)</a><a class="jump-chip" href="#tap/charleston" data-jump-city="charleston">Charleston</a><a class="jump-chip" href="#tap/greenville" data-jump-city="greenville">Greenville</a><span class="hazard-tag">sc_private_wells_118m</span><span class="hazard-tag">sc_378l_home_use_and_growth</span></div><a class="src-link" href="https://des.sc.gov/programs/bureau-water/drinking-water" target="_blank" rel="noopener noreferrer">des.sc.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated South Carolina TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> South Carolina Department of Environmental Services (SCDES — Bureau of Water) · South Carolina Rural Infrastructure Authority (RIA — Office of Local Government) · Public Service Commission of South Carolina (SC PSC) · South Carolina Public Water Utilities (559 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: South Carolina Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for South Carolina built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $15.5B 20-year EPA infrastructure need; 2,437,368 residents on systems above 2024 EPA PFAS MCLs; 30,786 projected lead/GRR service lines.
+- County &amp; utility granularity: 46 counties/regions and 559 active community water systems mapped (0 with open/unresolved health violations, 32 under formal EPA/state enforcement orders, 12 with Tier-1 acute 24-hr notices, 48 with EPA LSL notices, 22 with Lithium &gt;= 10 ppb, and 21 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1117.7M vs. $1520.0M standalone ($402.3M avoided capex across 1,476,565 modeled residents).
+- Immediate next lever: Deploy 13.9-Min Lowcountry GAC+IX, Coastal TOC Oxidation &amp; 48-In Hurricane Loops — Charleston Water (Hanahan 115.4 MGD), Grand Strand WSA, Beaufort-Jasper WSA, SCDES, and SC RIA pool SCIIP grants, BIL Emerging Contaminants awards, and 3M/DuPont PFAS settlements to build regional GAC/TOC trains and cure Charleston&#39;s 2025 LCR Serious Violator citations.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/south_carolina/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/south_carolina/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/south_carolina/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

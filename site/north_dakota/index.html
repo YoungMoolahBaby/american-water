@@ -517,6 +517,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 53 counties and 305 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1063,7 +1064,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">North Dakota Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #48 national triage action plan: accelerating Minot&#39;s 13.5 ppb lead (&gt;2027 EPA LCRI) &amp; Grand Forks&#39;s 8.91 ppb lead full-LSLR across 10,050 statewide lead lines, completing the Red River Valley Water Supply Project (RRVWSP) &amp; NAWS/SWPP Missouri River backbones against 1930s-scale prairie drought, defending North Dakota&#39;s rare 0% UCMR 5 PFAS baseline, and deploying Resources Trust Fund energy revenue cleanly.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">North Dakota Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #48 national triage action plan: accelerating Minot&#39;s 13.5 ppb lead (&gt;2027 EPA LCRI) &amp; Grand Forks&#39;s 8.91 ppb lead full-LSLR across 10,050 statewide lead lines, completing the Red River Valley Water Supply Project (RRVWSP) &amp; NAWS/SWPP Missouri River backbones against 1930s-scale prairie drought, defending North Dakota&#39;s rare 0% UCMR 5 PFAS baseline, and deploying Resources Trust Fund energy revenue cleanly.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$811.0M</div><div class="kpi-sub">vs. $970.0M standalone/patchwork baseline ($159.0M net avoided)</div></div>
@@ -1105,6 +1106,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> North Dakota achieves 0% UCMR 5 PFAS exceedances and just 18.3% impaired assessed waters — among the cleanest in America — yet Minot AFB, Grand Forks AFB, and Bakken oilfield brine pose localized groundwater threats to 46,353 private-well residents.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> ND DEQ maintains proactive sentinel monitoring around military bases and Bakken saltwater disposal wells while funding free rural private-well arsenic/nitrate/PFAS/chloride testing via NDSU Extension. <span class="muted">(Lever: ND DEQ Proactive AFFF &amp; Bakken Sentinel Monitoring + NDSU Extension Private-Well Vouchers.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/nd_missouri_souris_minot_lslr" data-jump-sandbox="nd_missouri_souris_minot_lslr">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/minot" data-jump-city="minot">Minot</a><a class="jump-chip" href="#tap/grand_forks" data-jump-city="grand_forks">Grand Forks</a><a class="jump-chip" href="#tap/bismarck" data-jump-city="bismarck">Bismarck</a><span class="hazard-tag">nd_46k_private_wells_and_zero_pfas_defense</span></div><a class="src-link" href="https://deq.nd.gov/WQ/" target="_blank" rel="noopener noreferrer">deq.nd.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated North Dakota TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> North Dakota Department of Environmental Quality (NDDEQ — Division of Municipal Facilities) · North Dakota Department of Water Resources &amp; State Water Commission (DWR / SWC) · North Dakota Public Finance Authority (PFA — Industrial Commission) · North Dakota Municipal Utilities &amp; Regional Rural Water Districts (317 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: North Dakota Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for North Dakota built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $5.8B 20-year EPA infrastructure need; 0 residents on systems above 2024 EPA PFAS MCLs; 10,050 projected lead/GRR service lines.
+- County &amp; utility granularity: 53 counties/regions and 305 active community water systems mapped (1 with open/unresolved health violations, 1 under formal EPA/state enforcement orders, 4 with Tier-1 acute 24-hr notices, 262 with EPA LSL notices, 34 with Lithium &gt;= 10 ppb, and 8 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $811.0M vs. $970.0M standalone ($159.0M avoided capex across 334,119 modeled residents).
+- Immediate next lever: Fast-Track 6.3-Yr Full-LSLR in Minot &amp; 13 MGD Missouri-Souris Pipeline Backup — Minot, Bismarck, USBR, and ND Department of Water Resources (DWR) pair 80% federal/Resources Trust Fund cost-share with ND DEQ BIL LSLR principal forgiveness to retire Minot&#39;s lead lines within 6.3 years and complete NAWS/SWPP.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/north_dakota/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/north_dakota/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/north_dakota/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

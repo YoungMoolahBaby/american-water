@@ -519,6 +519,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 5 counties and 88 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1043,7 +1044,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Rhode Island Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #7 national triage action plan: clearing 38,954 buried lead/GRR lines (35.0/1k — #2 worst density in the U.S.) by Rhode Island&#39;s 2033 target, shifting Kent County off PFAS wells onto PFAS-free Scituate headroom, and protecting Woonsocket &amp; Aquidneck Island from PFAS and algal-bloom DBPs.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Rhode Island Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #7 national triage action plan: clearing 38,954 buried lead/GRR lines (35.0/1k — #2 worst density in the U.S.) by Rhode Island&#39;s 2033 target, shifting Kent County off PFAS wells onto PFAS-free Scituate headroom, and protecting Woonsocket &amp; Aquidneck Island from PFAS and algal-bloom DBPs.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$400.6M</div><div class="kpi-sub">vs. $541.0M standalone/patchwork baseline ($140.4M net avoided)</div></div>
@@ -1085,6 +1086,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Despite Rhode Island&#39;s compact size and 60% Scituate coverage, 112,853 rural western RI residents remain on unregulated bedrock wells exposed to arsenic, radon, manganese, and local PFAS — and Rhode Island does not yet publish a unified statewide AWWA M36 water-loss percentage.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> RIDOH and RIDEM expand free bedrock private-well testing and low-income NSF-58/53 filter rebates across rural western Rhode Island towns, while PUC and WRB require annual validated AWWA M36 water-loss scorecards across all 88 community utilities. <span class="muted">(Lever: RIDOH Private Well Protection Program + RI Water Resources Board Water Supply System Management Plan (WSSMP) audit rules.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/ri_island_northern" data-jump-sandbox="ri_island_northern">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/providence" data-jump-city="providence">Providence (Providence Water)</a><a class="jump-chip" href="#tap/kent_county" data-jump-city="kent_county">Kent County (Warwick / Coventry)</a><span class="hazard-tag">ri_small_systems_and_wells</span></div><a class="src-link" href="https://dem.ri.gov/" target="_blank" rel="noopener noreferrer">dem.ri.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Rhode Island TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Rhode Island Department of Health (RIDOH — Center for Drinking Water Quality) · Rhode Island Department of Environmental Management (RIDEM) · Rhode Island Infrastructure Bank (RIIB) · RI Public Utilities Commission (PUC) &amp; Water Resources Board (WRB) · 88 Community Utilities (Providence Water, Kent County, Pawtucket, &amp; Local Boards) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Rhode Island Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Rhode Island built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $4.3B 20-year EPA infrastructure need; 267,093 residents on systems above 2024 EPA PFAS MCLs; 38,954 projected lead/GRR service lines.
+- County &amp; utility granularity: 5 counties/regions and 88 active community water systems mapped (5 with open/unresolved health violations, 3 under formal EPA/state enforcement orders, 3 with Tier-1 acute 24-hr notices, 2 with EPA LSL notices, 1 with Lithium &gt;= 10 ppb, and 0 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $400.6M vs. $541.0M standalone ($140.4M avoided capex across 613,362 modeled residents).
+- Immediate next lever: Pool Providence–Pawtucket–Kent Block LSLR Crews &amp; Shift Kent County onto PFAS-Free Scituate Supply — RIIB, Providence Water, Pawtucket, and Kent County execute a pooled block-by-block LSLR procurement compact backed by 45% RIIB BIL principal forgiveness and mandatory full public+private right-of-entry ordinances, while expanding Kent County&#39;s wholesale Scituate tie-in ahead of April 2029.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/rhode_island/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/rhode_island/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/rhode_island/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

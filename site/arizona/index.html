@@ -522,6 +522,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 15 counties and 746 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1045,7 +1046,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Arizona Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #44 national triage action plan: scaling Valley of the Sun Advanced Water Purification (AWP) direct potable reuse replacing post-2026 Colorado River CAP cutbacks while cutting 553 L/day desert use and treating Tempe&#39;s 70.5 ppt PFHxS / 55.8 ppt PFOS &amp; Phoenix&#39;s 7.0 ppb arsenic, remediating Tucson&#39;s AFFF PFAS plume &amp; 25 statewide PFAS systems (1.04M residents), curing 70 failing rural arsenic CWS (48 serious violators), and closing outside-AMA groundwater mining.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Arizona Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #44 national triage action plan: scaling Valley of the Sun Advanced Water Purification (AWP) direct potable reuse replacing post-2026 Colorado River CAP cutbacks while cutting 553 L/day desert use and treating Tempe&#39;s 70.5 ppt PFHxS / 55.8 ppt PFOS &amp; Phoenix&#39;s 7.0 ppb arsenic, remediating Tucson&#39;s AFFF PFAS plume &amp; 25 statewide PFAS systems (1.04M residents), curing 70 failing rural arsenic CWS (48 serious violators), and closing outside-AMA groundwater mining.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$3623.9M</div><div class="kpi-sub">vs. $4530.0M standalone/patchwork baseline ($906.1M net avoided)</div></div>
@@ -1087,6 +1088,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Arizona&#39;s 553 L/day domestic water use sits &gt;3.6x Israel (152 L/d), while ADWR&#39;s 2023 Phoenix/Pinal groundwater models proved unreplenished groundwater can no longer back unlimited suburban growth under shrinking Colorado River flows.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> ADWR enforces strict 100-year Assured Water Supply rules backed by AWP potable reuse (not mined groundwater), Valley cities adopt SNWA-style non-functional turf bans funded by WIFA Water Conservation Grants, and ADEQ funds free private-well arsenic/nitrate testing. <span class="muted">(Lever: ADWR 100-Yr Assured Water Supply Enforcement + Statewide Non-Functional Turf Ban + WIFA Conservation Fund.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/az_phoenix_valley_awp_reuse" data-jump-sandbox="az_phoenix_valley_awp_reuse">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/phoenix" data-jump-city="phoenix">Phoenix</a><a class="jump-chip" href="#tap/mesa" data-jump-city="mesa">Mesa</a><a class="jump-chip" href="#tap/gilbert" data-jump-city="gilbert">Gilbert</a><a class="jump-chip" href="#tap/tempe" data-jump-city="tempe">Tempe</a><span class="hazard-tag">colorado_river_vs_growth</span><span class="hazard-tag">rural_groundwater_outside_amas</span></div><a class="src-link" href="https://www.azwater.gov/aaws" target="_blank" rel="noopener noreferrer">azwater.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Arizona TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Arizona Department of Water Resources (ADWR) · Arizona Department of Environmental Quality (ADEQ) · Water Infrastructure Finance Authority of Arizona (WIFA) · Central Arizona Project (CAWCD) · Arizona Local Public Water Systems (751 community systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Arizona Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Arizona built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $16.8B 20-year EPA infrastructure need; 1,041,906 residents on systems above 2024 EPA PFAS MCLs; 3,048 projected lead/GRR service lines.
+- County &amp; utility granularity: 15 counties/regions and 746 active community water systems mapped (28 with open/unresolved health violations, 53 under formal EPA/state enforcement orders, 57 with Tier-1 acute 24-hr notices, 460 with EPA LSL notices, 138 with Lithium &gt;= 10 ppb, and 9 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $3623.9M vs. $4530.0M standalone ($906.1M avoided capex across 3,328,600 modeled residents).
+- Immediate next lever: Scale 80.6 MGD Direct Potable Reuse/ASR, 20.1-Min Polishing &amp; Turf Bans — Phoenix, Mesa, Gilbert, Tempe, and Scottsdale pair Arizona WIFA augmentation funds, USBR Colorado River Conservation grants, and ADEQ&#39;s 2025 Advanced Water Purification (AWP) direct potable reuse rules to convert regional wastewater into drought-proof drinking supply while polishing Tempe&#39;s 70.5 ppt PFHxS / 55.8 ppt PFOS and Phoenix&#39;s 7.0 ppb arsenic.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/arizona/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/arizona/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/arizona/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

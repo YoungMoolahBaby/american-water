@@ -528,6 +528,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 64 counties and 898 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1064,7 +1065,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Louisiana Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #2 national triage action plan: ending SWBNO&#39;s 73% non-revenue water loss, saltwater-wedge &amp; hurricane blackout vulnerability, Shreveport&#39;s 157 ppb TTHM violations, and 204 failing parish systems through Goodhart-gated regional consolidation.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Louisiana Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #2 national triage action plan: ending SWBNO&#39;s 73% non-revenue water loss, saltwater-wedge &amp; hurricane blackout vulnerability, Shreveport&#39;s 157 ppb TTHM violations, and 204 failing parish systems through Goodhart-gated regional consolidation.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$453.9M</div><div class="kpi-sub">vs. $566.0M standalone/patchwork baseline ($112.1M net avoided)</div></div>
@@ -1106,6 +1107,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Preserving Baton Rouge&#39;s naturally clean, PFAS-free Southern Hills Aquifer avoids hundreds of millions in future Mississippi River filtration capex, while expanding rural parish hookups and free LDH well testing closes the compliance blind spot for 489,909 Louisianans (10.6%) on unregulated private wells.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Capital Area Ground Water Conservation Commission and LPSC/LDEQ accelerate shifting industrial process users onto treated Mississippi River water, adopt tiered volumetric conservation rates, and fund free LDH private-well testing and NSF-58/53 filter vouchers in rural parishes. <span class="muted">(Lever: Capital Area Ground Water Conservation Commission pumping fees + LPSC conservation rate approval + LDH rural public-health appropriation.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/la_new_orleans" data-jump-sandbox="la_new_orleans">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/baton_rouge" data-jump-city="baton_rouge">Baton Rouge</a><a class="jump-chip" href="#tap/tangipahoa_parish" data-jump-city="tangipahoa_parish">Tangipahoa Parish</a><span class="hazard-tag">aquifer_saltwater_and_private_wells</span></div><a class="src-link" href="https://ldh.la.gov/page/4815" target="_blank" rel="noopener noreferrer">ldh.la.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Louisiana TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Louisiana Department of Health — Office of Public Health (LDH/OPH) · Louisiana Department of Environmental Quality (LDEQ) · Louisiana Office of Community Development (Water Sector Program &amp; CWEF) · Louisiana Public Service Commission (LPSC) · 898 Community Utilities (SWBNO, Parish Districts, Towns, &amp; Private Water Companies) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Louisiana Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Louisiana built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $35.9B 20-year EPA infrastructure need; 440,926 residents on systems above 2024 EPA PFAS MCLs; 36,189 projected lead/GRR service lines.
+- County &amp; utility granularity: 64 counties/regions and 898 active community water systems mapped (151 with open/unresolved health violations, 64 under formal EPA/state enforcement orders, 23 with Tier-1 acute 24-hr notices, 248 with EPA LSL notices, 184 with Lithium &gt;= 10 ppb, and 35 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $453.9M vs. $566.0M standalone ($112.1M avoided capex across 924,154 modeled residents).
+- Immediate next lever: Fix SWBNO&#39;s 73% Water Loss First, Then Size Carrollton GAC, 54-in Jefferson Interconnect &amp; 18 MW Hurricane Power — Execute an intergovernmental Orleans–Jefferson East Bank emergency interconnect agreement, accelerate SWBNO citywide AMI smart-meter &amp; DMA acoustic leak zones ahead of Carrollton GAC vessel sizing, and complete dedicated modern N+1 turbine/microgrid power at Carrollton.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/louisiana/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/louisiana/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/louisiana/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

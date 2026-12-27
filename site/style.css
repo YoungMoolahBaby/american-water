@@ -1434,6 +1434,19 @@ code {
   gap: 0.45rem;
   flex-wrap: wrap;
 }
+.outreach-memo {
+  white-space: pre-wrap;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  margin: 0;
+  overflow-x: auto;
+  color: var(--ink);
+}
 
 .site-footer {
   border-top: 1px solid var(--border);

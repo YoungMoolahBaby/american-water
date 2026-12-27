@@ -559,6 +559,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 21 counties and 555 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1094,7 +1095,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">New Jersey Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #3 national triage action plan: beating the nation&#39;s #1 PFAS exposure (6.81M residents, 78.5%) before April 2029, ending Trenton Water Works&#39; governance and TTHM failure via a 5-municipality Mercer authority, and clearing 206,711 lead/GRR lines by New Jersey&#39;s binding 2031 deadline.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">New Jersey Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #3 national triage action plan: beating the nation&#39;s #1 PFAS exposure (6.81M residents, 78.5%) before April 2029, ending Trenton Water Works&#39; governance and TTHM failure via a 5-municipality Mercer authority, and clearing 206,711 lead/GRR lines by New Jersey&#39;s binding 2031 deadline.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$630.0M</div><div class="kpi-sub">vs. $810.0M standalone/patchwork baseline ($180.0M net avoided)</div></div>
@@ -1136,6 +1137,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> New Jersey enforces the nation&#39;s strictest 5 ppb arsenic MCL on public utilities, yet 966,024 residents on private wells only trigger testing when selling or leasing a home — and New Jersey still lacks a unified public statewide water-loss percentage despite aging urban cast-iron networks.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Expand New Jersey&#39;s Private Well Testing Act with periodic 5-year free NJDEP arsenic/PFAS testing and NSF-58/53 filter rebates for low-income well owners, and require NJDEP/NJDCA to publish annual validated AWWA M36 water-loss scores for all 555 community utilities under WQAA. <span class="muted">(Lever: NJ Private Well Testing Act expansion + Water Quality Accountability Act (WQAA) annual AWWA M36 public dashboard.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/nj_passaic_pfas" data-jump-sandbox="nj_passaic_pfas">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/raritan_njaw" data-jump-city="raritan_njaw">Raritan / Central NJ (NJAW)</a><a class="jump-chip" href="#tap/newark" data-jump-city="newark">Newark</a><span class="hazard-tag">road_salt_and_private_wells</span></div><a class="src-link" href="https://www.nj.gov/dep/watersupply/" target="_blank" rel="noopener noreferrer">nj.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated New Jersey TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> New Jersey Department of Environmental Protection (NJDEP) · New Jersey Infrastructure Bank (NJ I-Bank / NJ Water Bank) · New Jersey Board of Public Utilities (NJBPU) · NJ Department of Community Affairs (DCA — Local Government Services) · 555 Community Utilities (Investor-Owned Utilities, MUAs, &amp; Municipal Boards) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: New Jersey Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for New Jersey built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $31.6B 20-year EPA infrastructure need; 6,809,251 residents on systems above 2024 EPA PFAS MCLs; 206,711 projected lead/GRR service lines.
+- County &amp; utility granularity: 21 counties/regions and 555 active community water systems mapped (11 with open/unresolved health violations, 27 under formal EPA/state enforcement orders, 17 with Tier-1 acute 24-hr notices, 333 with EPA LSL notices, 73 with Lithium &gt;= 10 ppb, and 3 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $630.0M vs. $810.0M standalone ($180.0M avoided capex across 1,614,470 modeled residents).
+- Immediate next lever: Pool NJDWSC Wanaque Upland Blending, Shared Little Falls GAC &amp; Regional Carbon Reactivation — Execute a joint NJDWSC–PVWC–Newark–Veolia North Jersey PFAS Interconnect &amp; Thermal Carbon Reactivation Compact, break ground on pooled post-filter GAC contactors ahead of April 2029, and dedicate NJDEP PFAS Natural Resource Damages settlements to offset 25% of regional capital.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/new_jersey/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/new_jersey/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/new_jersey/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

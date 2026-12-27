@@ -520,6 +520,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 23 counties and 323 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1049,7 +1050,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Wyoming Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #6 national triage action plan: slashing 667 L/day arid home water use (4.7x Singapore), cutting Cheyenne&#39;s 15.0 ppb tap lead before EPA&#39;s Nov 2027 10 ppb LCRI bar, fixing Riverton&#39;s 37.0 ppt PFHxS hotspot, and scaling CWRWS-style WWDC Joint Powers Boards.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Wyoming Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #6 national triage action plan: slashing 667 L/day arid home water use (4.7x Singapore), cutting Cheyenne&#39;s 15.0 ppb tap lead before EPA&#39;s Nov 2027 10 ppb LCRI bar, fixing Riverton&#39;s 37.0 ppt PFHxS hotspot, and scaling CWRWS-style WWDC Joint Powers Boards.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$145.3M</div><div class="kpi-sub">vs. $210.0M standalone/patchwork baseline ($64.7M net avoided)</div></div>
@@ -1091,6 +1092,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> With only 5,322 projected lead/GRR service lines across the entire state (concentrated heavily in Cheyenne and older railroad towns), Wyoming can eliminate 100% of buried lead lines well ahead of EPA&#39;s 2037 deadline while WDEQ/SEO baseline clinics close the testing blind spot for 119,066 rural private-well residents.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> WDEQ and county health offices launch free periodic arsenic, nitrate, radium, methane, and PFAS private-well testing clinics with NSF-58/53 filter rebates across Campbell, Fremont, and Laramie counties, while OSLI reserves BIL LSLR forgiveness to finish all 5,322 remaining lines. <span class="muted">(Lever: WDEQ Groundwater Protection Program + Wyoming Oil &amp; Gas Conservation Commission baseline testing + OSLI BIL LSLR allotment.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/wy_cheyenne_i80" data-jump-sandbox="wy_cheyenne_i80">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/cheyenne" data-jump-city="cheyenne">Cheyenne</a><a class="jump-chip" href="#tap/gillette" data-jump-city="gillette">Gillette</a><a class="jump-chip" href="#tap/riverton" data-jump-city="riverton">Riverton</a><span class="hazard-tag">wy_rural_private_wells</span><span class="hazard-tag">wy_cheyenne_lead_and_riverton_pfas</span></div><a class="src-link" href="https://deq.wyoming.gov/water-quality/" target="_blank" rel="noopener noreferrer">deq.wyoming.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Wyoming TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> U.S. EPA Region 8 — Wyoming Drinking Water Program (Direct Federal Primacy) · Wyoming Department of Environmental Quality (WDEQ — Water Quality Division) · Wyoming State Engineer&#39;s Office (SEO) · Wyoming Water Development Commission (WWDC) &amp; Office of State Lands &amp; Investments (OSLI) · 327 Community Water Systems (Municipal Utilities &amp; Rural Water Districts) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Wyoming Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Wyoming built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $2.3B 20-year EPA infrastructure need; 10,330 residents on systems above 2024 EPA PFAS MCLs; 5,322 projected lead/GRR service lines.
+- County &amp; utility granularity: 23 counties/regions and 323 active community water systems mapped (14 with open/unresolved health violations, 44 under formal EPA/state enforcement orders, 9 with Tier-1 acute 24-hr notices, 200 with EPA LSL notices, 14 with Lithium &gt;= 10 ppb, and 2 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $145.3M vs. $210.0M standalone ($64.7M avoided capex across 198,112 modeled residents).
+- Immediate next lever: Slash Cheyenne&#39;s 15.0 ppb Lead via Block LSLR &amp; Cut 667 L/Day Arid Demand to Unlock Sherard Headroom — Cheyenne BOPU immediately optimizes orthophosphate corrosion control ahead of Nov 2027 while launching block-by-block LSLR funded by OSLI BIL principal forgiveness, and pairs tiered summer irrigation rates + turf rebates with Laramie County satellite tie-ins onto Sherard WTP.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/wyoming/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/wyoming/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/wyoming/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

@@ -2424,29 +2424,43 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         );
     }
 
-    // One-click CSV export, Print-to-PDF board briefing & 2-4 County Comparator hooks across hub + jurisdictions
+    // One-click CSV export, Print-to-PDF board briefing, Shareable Deep Links, Outreach Memo & 2-4 County Comparator hooks
     assert!(
         index_html.contains("id=\"ncs-export-csv\"")
             && index_html.contains("id=\"nt-export-csv\"")
+            && index_html.contains("id=\"nt-alloc-copy-link\"")
+            && index_html.contains("id=\"nt-cmp-copy-link\"")
+            && index_html.contains("id=\"nt-cmp-export-csv\"")
             && index_html.contains("id=\"ncs-panel-compare\"")
+            && index_html.contains("id=\"ncs-cmp-copy-link\"")
             && index_html.contains("id=\"ncs-cmp-export-csv\"")
-            && index_html.contains("id=\"ncs-cmp-datalist\""),
-        "site/index.html missing CSV export or 2-4 County Comparator hooks"
+            && index_html.contains("id=\"ncs-cmp-datalist\"")
+            && index_html.contains("id=\"national-outreach-card\"")
+            && index_html.contains("id=\"nat-copy-brief\""),
+        "site/index.html missing CSV export, share-link, outreach briefing, or 2-4 County Comparator hooks"
     );
     let mn_html = std::fs::read_to_string(repo_root().join("site/minnesota/index.html")).unwrap();
     assert!(
         mn_html.contains("id=\"cty-export-csv\"")
+            && mn_html.contains("id=\"cty-copy-link\"")
             && mn_html.contains("id=\"cty-print-brief\"")
+            && mn_html.contains("id=\"bp-copy-link\"")
+            && mn_html.contains("id=\"bp-copy-brief\"")
+            && mn_html.contains("id=\"bp-outreach-card\"")
             && mn_html.contains("id=\"bp-print-brief\""),
-        "site/minnesota/index.html missing county/blueprint export & print buttons"
+        "site/minnesota/index.html missing county/blueprint share-link, outreach briefing, export & print buttons"
     );
     let app_js = std::fs::read_to_string(repo_root().join("site/app.js")).unwrap();
     assert!(
         app_js.contains("function downloadCsv(")
+            && app_js.contains("function copyTextWithFeedback(")
+            && app_js.contains("compare-counties=")
+            && app_js.contains("compare-states=")
+            && app_js.contains("alloc=")
             && app_js.contains("data-print-brief")
             && app_js.contains("eval_county_screening_v3")
             && app_js.contains("function renderNcsCompare("),
-        "site/app.js missing RFC-4180 downloadCsv, print handler, v3 WASM hook, or County Comparator"
+        "site/app.js missing RFC-4180 downloadCsv, deep-link share handlers, print handler, v3 WASM hook, or County Comparator"
     );
     let idx_json = std::fs::read_to_string(repo_root().join("site/counties_index.json")).unwrap();
     assert!(

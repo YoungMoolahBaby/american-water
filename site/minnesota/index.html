@@ -1295,6 +1295,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 87 counties and 969 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -2470,7 +2471,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Twin Cities Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Sequenced 10-year capital, tariff, and statutory roadmap to bring St. Paul and the Twin Cities metro to global best-in-class without wasting hundreds of millions on isolated plants.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Twin Cities Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Sequenced 10-year capital, tariff, and statutory roadmap to bring St. Paul and the Twin Cities metro to global best-in-class without wasting hundreds of millions on isolated plants.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">Net Capex Avoided</div><div class="kpi-value mono txt-pass">$222M–$323M</div><div class="kpi-sub">$298M–$399M gross savings minus $75.8M shared McCarrons peak expansion</div></div>
 <div class="kpi-card"><div class="kpi-label">McCarrons Triad Fit</div><div class="kpi-value mono txt-pass">37.6 / 42 MGD</div><div class="kpi-sub">Simultaneous peak (31.7/44 avg) across 725,763 residents</div></div>
@@ -2541,6 +2542,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> CortenForge (models/joint_powers, 9/9 checks) proves Minnesota&#39;s $5M/city Emerging Contaminants grant cap covers just 4%–14% of non-settlement builds. Hybrid split-stream RO/GAC (62% RO @ 82% recovery) cuts Apple Valley&#39;s radioactive brine by 38% and capex from $103.3M to $97.7M while passing unseen +20% silica/radium &amp; 4C winter pressure holdouts; pooling Apple Valley + Burnsville into a 40 MGD joint-powers plant drops capital to $1,378/person (-26% vs. standalone AV); Brooklyn Park needs 65% RO ($117.6M) to clear both 23.5 ppt PFAS and 13 pCi/L alpha; Stillwater&#39;s 1-plant GAC saves a modest, bluff-sensitive $5M ($35.0M vs. $40M).</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Amend MS § 446A.082 to lift the $5M EC grant cap to $25M+ specifically for multi-city joint-powers or brine-minimized hybrid plants; enact an enforceable 50 ppb EU/Danish Minnesota manganese MCL paired with PFA grant eligibility; mandate certified private-well testing (nitrate, arsenic, manganese, PFAS) at property sale; and fund shared regional OT cybersecurity &amp; AWWA water-loss circuit riders. <span class="muted">(Lever: Minnesota Legislature amendments to MS § 446A.082 (PFA EC cap), MS Chapter 144 (MDH state MCL authority &amp; point-of-sale well testing), and Clean Water Fund wellhead targeting.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/joint_powers" data-jump-sandbox="joint_powers">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/apple_valley" data-jump-city="apple_valley">Apple Valley</a><a class="jump-chip" href="#tap/burnsville" data-jump-city="burnsville">Burnsville</a><a class="jump-chip" href="#tap/brooklyn_park" data-jump-city="brooklyn_park">Brooklyn Park</a><a class="jump-chip" href="#tap/stillwater" data-jump-city="stillwater">Stillwater</a><a class="jump-chip" href="#tap/coon_rapids" data-jump-city="coon_rapids">Coon Rapids</a><a class="jump-chip" href="#tap/lino_lakes" data-jump-city="lino_lakes">Lino Lakes</a><span class="hazard-tag">pfas_geography_lottery</span><span class="hazard-tag">unregulated_tap_hazards</span><span class="hazard-tag">untested_private_wells</span><span class="hazard-tag">source_vs_tap_split</span></div><a class="src-link" href="https://www.applevalleymn.gov/908/PFAS" target="_blank" rel="noopener noreferrer">applevalleymn.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Minnesota TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Minnesota Department of Health (MDH) · Minnesota Pollution Control Agency (MPCA) · Minnesota Department of Natural Resources (DNR) · Minnesota Department of Agriculture (MDA) · Board of Water and Soil Resources (BWSR) · Environmental Quality Board (EQB) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Minnesota Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Minnesota built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $16.9B 20-year EPA infrastructure need; 264,871 residents on systems above 2024 EPA PFAS MCLs; 100,000 projected lead/GRR service lines.
+- County &amp; utility granularity: 87 counties/regions and 969 active community water systems mapped (7 with open/unresolved health violations, 32 under formal EPA/state enforcement orders, 6 with Tier-1 acute 24-hr notices, 0 with EPA LSL notices, 79 with Lithium &gt;= 10 ppb, and 16 DWSRF Disadvantaged Community counties).
+- Engineering finding: Five Goodhart-gated CortenForge engineering models prove St. Paul&#39;s McCarrons hub can absorb the Twin Cities regional triad simultaneously (31.7/44 MGD avg, 37.6/42 MGD peak), avoiding $222M-$323M net capital across 950,398 metro residents and lowering St. Paul&#39;s household upgrade bill from $13.67/mo to $10.50/mo.
+- Immediate next lever: Reform SPRWS Wholesale Pricing &amp; Suburban Governance Seat — SPRWS Board of Water Commissioners adopts a transparent two-part wholesale tariff: (1) marginal commodity charge ($1.25–$2.50/kgal covering chemical/power O&amp;M plus a modest headroom contribution to St. Paul) + (2) dedicated bond repayment for suburban trunk mains &amp; McCarrons peak expansion, governed by a joint-powers wholesale rate committee.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/minnesota/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/minnesota/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/minnesota/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

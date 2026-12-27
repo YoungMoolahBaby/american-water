@@ -529,6 +529,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 10 counties and 706 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1052,7 +1053,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">New Hampshire Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #9 national triage action plan: closing New Hampshire&#39;s 12 ppt state PFAS vs. 4.0 ppt EPA 2029 cliff across 16 utilities (313,322 residents — 42.8% of tested NH), expanding Manchester&#39;s SNHRWP spine to displace granite-bedrock arsenic and PFAS wells, interconnecting Seacoast coastal hubs against summer drought and saltwater intrusion, and protecting 497,180 unregulated private-well residents (#2 highest share in the U.S.).</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">New Hampshire Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #9 national triage action plan: closing New Hampshire&#39;s 12 ppt state PFAS vs. 4.0 ppt EPA 2029 cliff across 16 utilities (313,322 residents — 42.8% of tested NH), expanding Manchester&#39;s SNHRWP spine to displace granite-bedrock arsenic and PFAS wells, interconnecting Seacoast coastal hubs against summer drought and saltwater intrusion, and protecting 497,180 unregulated private-well residents (#2 highest share in the U.S.).</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$236.1M</div><div class="kpi-sub">vs. $276.0M standalone/patchwork baseline ($39.9M net avoided)</div></div>
@@ -1094,6 +1095,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Over one-third of New Hampshire (497,180 residents — #2 highest share in the nation) drinks from unregulated crystalline granite-bedrock private wells exposed to natural arsenic, uranium, radon, and southern NH industrial PFAS plumes where NHDES&#39;s binding 5 ppb arsenic MCL does not apply, while NH does not yet publish a statewide AWWA M36 water-loss total.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Enact certified arsenic, radon, uranium, and PFAS testing at all residential well real-estate transfers paired with expanded NHDES point-of-entry/NSF-58 RO rebates for low-income well owners, and require validated annual AWWA M36 water-loss reporting across major NH utilities. <span class="muted">(Lever: NH Residential Well Transfer Testing Statute + NHDES Private Well PFAS/Arsenic Rebate Program + NHDES Water Conservation Rules.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/nh_seacoast_pfas" data-jump-sandbox="nh_seacoast_pfas">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/concord" data-jump-city="concord">Concord</a><a class="jump-chip" href="#tap/manchester" data-jump-city="manchester">Manchester</a><span class="hazard-tag">nh_private_wells_35pct</span></div><a class="src-link" href="https://www4.des.state.nh.us/nh-dwg-trust/" target="_blank" rel="noopener noreferrer">www4.des.state.nh.us &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated New Hampshire TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> New Hampshire Department of Environmental Services (NHDES — Water Division) · NH Drinking Water &amp; Groundwater Trust Fund (DWGTF) · New Hampshire Public Utilities Commission (NHPUC) · 706 Community Utilities (Manchester, Pennichuck, Municipal &amp; Micro-Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: New Hampshire Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for New Hampshire built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $6.7B 20-year EPA infrastructure need; 313,322 residents on systems above 2024 EPA PFAS MCLs; 9,292 projected lead/GRR service lines.
+- County &amp; utility granularity: 10 counties/regions and 706 active community water systems mapped (2 with open/unresolved health violations, 2 under formal EPA/state enforcement orders, 14 with Tier-1 acute 24-hr notices, 0 with EPA LSL notices, 9 with Lithium &gt;= 10 ppb, and 1 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $236.1M vs. $276.0M standalone ($39.9M avoided capex across 323,568 modeled residents).
+- Immediate next lever: Expand SNHRWP Phase 2 (30-in Trunk + Merrimack Collector/AMI) &amp; Upgrade Manchester GAC — NHDES and the DWGTF Advisory Commission pair permanent MtBE trust grants with BIL Emerging Contaminants forgiveness to fund Manchester Water Works GAC polishing ahead of April 2029 and extend Phase 2 SNHRWP wholesale tie-ins into remaining high-arsenic/PFAS southern NH towns.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/new_hampshire/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/new_hampshire/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/new_hampshire/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

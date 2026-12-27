@@ -590,6 +590,7 @@ fn render_national_comparison_and_funding_tool(
           </div>
           <div class="toolbar-right">
             <input type="search" id="nt-alloc-search" class="search-input" placeholder="Filter 53 jurisdictions..." aria-label="Filter allocation table">
+            <button type="button" class="chip no-print" id="nt-alloc-copy-link">Copy Share Link</button>
             <button type="button" class="chip no-print" id="nt-export-csv">Export Allocation CSV</button>
           </div>
         </div>
@@ -629,7 +630,15 @@ fn render_national_comparison_and_funding_tool(
           <label class="nt-sel-wrap"><span class="small muted">Jurisdiction C (optional)</span><select id="nt-cmp-2" class="state-select"><option value="">— None —</option>{options_html}</select></label>
           <label class="nt-sel-wrap"><span class="small muted">Jurisdiction D (optional)</span><select id="nt-cmp-3" class="state-select"><option value="">— None —</option>{options_html}</select></label>
         </div>
-        <div class="table-wrap" style="margin-top:0.85rem">
+        <div class="toolbar no-print" style="margin-top:0.75rem">
+          <div class="small muted">Share or export this exact 2&ndash;4 jurisdiction comparison directly:</div>
+          <div class="toolbar-right">
+            <button type="button" class="chip" id="nt-cmp-copy-link">Copy Share Link</button>
+            <button type="button" class="chip" id="nt-cmp-export-csv">Export Comparison CSV</button>
+            <button type="button" class="chip" id="nt-cmp-print" data-print-brief>Print / Save (PDF)</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:0.5rem">
           <table class="data-table nt-cmp-table" id="nt-cmp-table">
             <thead id="nt-cmp-thead"></thead>
             <tbody id="nt-cmp-tbody"></tbody>
@@ -1556,6 +1565,7 @@ pub fn build_national_directory_with_cities(
         <div class="toolbar no-print" style="margin-top:0.75rem">
           <div class="small muted" id="ncs-cmp-status">Compare any 2&ndash;4 U.S. counties or Tribal regions side-by-side across 16 primary federal metrics.</div>
           <div class="toolbar-right">
+            <button type="button" class="chip" id="ncs-cmp-copy-link">Copy Share Link</button>
             <button type="button" class="chip" id="ncs-cmp-export-csv">Export Comparison CSV</button>
             <button type="button" class="chip" id="ncs-cmp-print" data-print-brief>Print / Save Comparison (PDF)</button>
           </div>
@@ -1576,6 +1586,37 @@ pub fn build_national_directory_with_cities(
         );
     }
     html.push_str(&render_national_cities_section(cities));
+    let l4_saved_all_bn: f64 = all_rows.iter().map(|r| r.l4_capex_saved_m).sum::<f64>() / 1000.0;
+    let l4_models_all: usize = all_rows.iter().map(|r| r.l4_models_count).sum();
+    let nat_memo = format!(
+        "Subject: American Water — Open 53-Jurisdiction, All-County & Live WASM Drinking Water Platform (EPA 2026Q3)\n\nHello,\n\nAmerican Water is an open, zero-drift drinking-water engineering scorecard and federal funding simulator covering all 50 U.S. states, D.C., Puerto Rico, and a non-double-counted Tribal Nations Federal Overlay (53/53 jurisdictions at L4 Blueprint depth):\n\n- National baseline: ${}B in 20-year EPA capital need (7th DWINSA + 2022 CWNS), {} residents on systems above 2024 EPA PFAS MCLs (UCMR 5 July 2026), {} residents affected by 3-yr SDWIS health violations, and {} unregulated private-well residents (USGS 2015).\n- Complete county & utility granularity: {} U.S. counties/municipios + 10 Tribal primacy regions, 34,877 ZIP codes, and {} active community water systems (99.996% of U.S. CWS) with open violations, formal EPA/state enforcement orders, Tier-1 acute 24-hr notices, EPA LSL notices, interconnects, sanitary survey deficiencies, UCMR 5 Lithium & short-chain PFAS, and 2024 Census MHI/DAC flags.\n- Verified engineering savings: {} Goodhart-gated CortenForge physical & lifecycle models proving ${:.2}B in modeled regionalization savings—all running live in any browser via Rust->WebAssembly (<1 ms, zero host imports) with one-click CSV export, Print-to-PDF briefings, and shareable deep links.\n\nExplore live:\n- National Hub & 53-Jurisdiction Funding Allocator: https://youngmoolahbaby.github.io/american-water/\n- Minnesota Flagship L4 Blueprint & Live WASM: https://youngmoolahbaby.github.io/american-water/minnesota/index.html#blueprint\n- Compare Twin Cities Metro Counties: https://youngmoolahbaby.github.io/american-water/#compare-counties=27123,27163,27037,27053\n\nHappy to share custom county/state CSV extracts or walk through any corridor or SRF allocation scenario.",
+        number(total_need_bn.round()),
+        fmt_millions_people(total_pfas_pop),
+        fmt_millions_people(total_hb_pop),
+        fmt_millions_people(total_wells.round() as u64),
+        number(total_counties as f64),
+        number(total_active_cws as f64),
+        l4_models_all,
+        l4_saved_all_bn,
+    );
+    let _ = write!(
+        html,
+        r##"    <section class="card outreach-card" id="national-outreach-card" aria-label="National Outreach and Media Briefing">
+      <div class="card-head">
+        <div>
+          <h2 class="section-h2" style="margin:0">National Outreach &amp; Media Briefing (ASDWA, EPA, Congress &amp; Press)</h2>
+          <p class="card-desc">Zero-hype, primary-sourced executive memo generated directly from all 53 validated jurisdiction packs—ready to paste into an email to state drinking-water directors, congressional water staff, or reporters.</p>
+        </div>
+        <div class="filter-group no-print">
+          <button type="button" class="chip" id="nat-copy-brief" data-copy-target="nat-outreach-memo">Copy National Briefing</button>
+        </div>
+      </div>
+      <div class="small muted" style="margin:0.35rem 0 0.55rem"><strong>Primary recipients:</strong> ASDWA (Association of State Drinking Water Administrators) &middot; EPA Office of Ground Water &amp; Drinking Water / Regional Administrators &middot; State SRF / PFA Directors &middot; Congressional Water Infrastructure Staff &middot; Environmental &amp; Local Press</div>
+      <pre class="outreach-memo" id="nat-outreach-memo">{}</pre>
+    </section>
+"##,
+        esc(&nat_memo),
+    );
     html.push_str(&render_public_data_blind_spots(
         all_rows,
         cities,

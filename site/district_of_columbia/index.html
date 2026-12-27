@@ -457,6 +457,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 1 counties and 4 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -930,7 +931,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">District of Columbia Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #21 national triage action plan: retiring 18,978 remaining Lead Free DC lead/GRR service lines (27.4/1k) without crushing local ratepayers under America&#39;s #1 per-capita water backlog ($8,073/resident), hardening single-river Potomac intake redundancy with USACE Washington Aqueduct, and curing chronic TTHM (85 ppb) and SDWIS health violations on federal military bases.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">District of Columbia Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #21 national triage action plan: retiring 18,978 remaining Lead Free DC lead/GRR service lines (27.4/1k) without crushing local ratepayers under America&#39;s #1 per-capita water backlog ($8,073/resident), hardening single-river Potomac intake redundancy with USACE Washington Aqueduct, and curing chronic TTHM (85 ppb) and SDWIS health violations on federal military bases.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">1 (9/9)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1459.8M</div><div class="kpi-sub">vs. $1650.0M standalone/patchwork baseline ($190.2M net avoided)</div></div>
@@ -961,6 +962,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> D.C. carries $5.6B in EPA-documented 20-year water and CSO needs ($8,073/person — #1 highest per capita in the U.S.) and 100% impaired assessed urban waterways, while hosting tax-exempt federal facilities and monuments.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Pair permanent federal Clean Rivers / Lead Free DC appropriations with regional WSSC/Fairfax Potomac drought sharing and validated annual AWWA M36 water-loss reporting. <span class="muted">(Lever: Federal D.C. Clean Rivers &amp; Lead Free DC Appropriations + ICPRB Interstate Potomac Drought Sharing.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/dc_potomac_lead_free_grid" data-jump-sandbox="dc_potomac_lead_free_grid">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/washington_dc" data-jump-city="washington_dc">Washington, D.C. (DC Water)</a><span class="hazard-tag">dc_8073_per_capita_backlog_and_18978_lead_lines</span></div><a class="src-link" href="https://doee.dc.gov/" target="_blank" rel="noopener noreferrer">doee.dc.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated District of Columbia TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> U.S. EPA Region 3 (Direct SDWA Primacy for D.C.) · U.S. Army Corps of Engineers — Washington Aqueduct · D.C. Department of Energy and Environment (DOEE) · DC Water &amp; Federal Consecutive Systems (4 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: District of Columbia Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for District of Columbia built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $5.6B 20-year EPA infrastructure need; 0 residents on systems above 2024 EPA PFAS MCLs; 18,978 projected lead/GRR service lines.
+- County &amp; utility granularity: 1 counties/regions and 4 active community water systems mapped (0 with open/unresolved health violations, 0 under formal EPA/state enforcement orders, 0 with Tier-1 acute 24-hr notices, 0 with EPA LSL notices, 1 with Lithium &gt;= 10 ppb, and 0 DWSRF Disadvantaged Community counties).
+- Engineering finding: 1 Goodhart-gated CortenForge L4 model(s) (9/9 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1459.8M vs. $1650.0M standalone ($190.2M avoided capex across 669,534 modeled residents).
+- Immediate next lever: Deploy 61 MGD Potomac Backup, 9.4-Yr Block Lead Free DC &amp; Military Base DBP Controls — DC Water, USACE Washington Aqueduct, DOEE, and EPA Region 3 pair 52% federal BIL LSLR/USACE/DOD appropriations to accelerate block-by-block no-cost private-side lead removal and build off-stream Potomac intake redundancy.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/district_of_columbia/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/district_of_columbia/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/district_of_columbia/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

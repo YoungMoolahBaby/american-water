@@ -559,6 +559,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 55 counties and 413 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1093,7 +1094,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">West Virginia Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #1 national triage action plan: ending single-intake Kanawha Valley spill risk, 40%+ mountain PSD leakage, 101 ppb TTHM spikes, and 46.5 ppt Ohio River C8/PFOA plumes through Goodhart-gated regional consolidation.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">West Virginia Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #1 national triage action plan: ending single-intake Kanawha Valley spill risk, 40%+ mountain PSD leakage, 101 ppb TTHM spikes, and 46.5 ppt Ohio River C8/PFOA plumes through Goodhart-gated regional consolidation.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$228.5M</div><div class="kpi-sub">vs. $260.8M standalone/patchwork baseline ($32.3M net avoided)</div></div>
@@ -1135,6 +1136,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Our Kanawha mountain-trunk hydraulics prove that beyond ~18–20 miles of rocky ridge trenching, piping ultra-dispersed hollows becomes prohibitively expensive per household. For the 391,591 West Virginians on private domestic wells exposed to coal-mine drainage, brine, arsenic, and bacteria, free county testing clinics paired with low-income NSF-58 RO / NSF-53 carbon filter vouchers deliver immediate, verifiable tap safety.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> WV Legislature dedicates a recurring slice of severance-tax / IJDC funds to (1) free annual BPH/OEHS private-well water quality testing in rural counties, (2) income-qualified NSF-58/53 point-of-use filter vouchers, and (3) permanent 20% state SRF match so West Virginia never forfeits federal drinking-water allotments. <span class="muted">(Lever: West Virginia Legislature recurring IJDC / Public Health appropriation + point-of-sale private-well testing disclosure.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/wv_kanawha" data-jump-sandbox="wv_kanawha">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/morgantown" data-jump-city="morgantown">Morgantown</a><a class="jump-chip" href="#tap/charleston" data-jump-city="charleston">Charleston (Kanawha Valley)</a><a class="jump-chip" href="#tap/parkersburg" data-jump-city="parkersburg">Parkersburg</a><span class="hazard-tag">unregulated_rural_private_wells</span><span class="hazard-tag">distressed_rural_psds</span></div><a class="src-link" href="https://www.wvinfrastructure.com/" target="_blank" rel="noopener noreferrer">wvinfrastructure.com &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated West Virginia TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> WV Bureau for Public Health — Office of Environmental Health Services (OEHS) · West Virginia Department of Environmental Protection (WVDEP) · Public Service Commission of West Virginia (WVPSC) · WV Infrastructure &amp; Jobs Development Council (IJDC) &amp; Water Development Authority (WDA) · 413 Community Utilities (Public Service Districts, Municipal Boards, &amp; WVAWC) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: West Virginia Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for West Virginia built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $15.7B 20-year EPA infrastructure need; 155,628 residents on systems above 2024 EPA PFAS MCLs; 13,792 projected lead/GRR service lines.
+- County &amp; utility granularity: 55 counties/regions and 413 active community water systems mapped (83 with open/unresolved health violations, 5 under formal EPA/state enforcement orders, 26 with Tier-1 acute 24-hr notices, 166 with EPA LSL notices, 13 with Lithium &gt;= 10 ppb, and 11 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $228.5M vs. $260.8M standalone ($32.3M avoided capex across 277,534 modeled residents).
+- Immediate next lever: Pair WVPSC Senate Bill 739 Distressed PSD Consolidation with Single-Tariff District Pricing — WVPSC issues a standardized Senate Bill 739 regional consolidation template tying automatic IJDC 45%–75% principal-forgiveness priority points to repeat EPA Serious Violator PSDs (152 statewide) that merge into capable regional hubs under single-tariff rate spreading.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/west_virginia/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/west_virginia/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/west_virginia/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

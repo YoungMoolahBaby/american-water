@@ -520,6 +520,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 67 counties and 501 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1050,7 +1051,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Alabama Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #27 national triage action plan: eliminating industrial Tennessee &amp; Coosa River PFAS across 81 exceeding Alabama utilities (1.97M residents, led by Florence 17.0 ppt PFOS &amp; Huntsville 9.0 ppt PFOS), curing Mobile&#39;s 81.0 ppb TTHM SDWIS violation alongside Central Alabama Water leak/governance reform, retiring 67,963 lead/GRR service lines, and protecting 539,394 private-well and Black Belt residents.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Alabama Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #27 national triage action plan: eliminating industrial Tennessee &amp; Coosa River PFAS across 81 exceeding Alabama utilities (1.97M residents, led by Florence 17.0 ppt PFOS &amp; Huntsville 9.0 ppt PFOS), curing Mobile&#39;s 81.0 ppb TTHM SDWIS violation alongside Central Alabama Water leak/governance reform, retiring 67,963 lead/GRR service lines, and protecting 539,394 private-well and Black Belt residents.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1081.4M</div><div class="kpi-sub">vs. $1435.0M standalone/patchwork baseline ($353.6M net avoided)</div></div>
@@ -1092,6 +1093,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> 539,394 Alabamians rely on untested private wells outside federal SDWA protection, Black Belt clay soils compound failing septic/well sanitation gaps, and 43.5% of assessed Alabama surface waters remain impaired alongside 281 L/day home use.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> ADPH and ADEM deploy USDA Rural Utilities Service, EPA EJ/Black Belt decentralized wastewater grants, free private-well PFAS/bacteria testing vouchers, and Alabama Office of Water Resources (OWR) drought/AMI metering standards. <span class="muted">(Lever: Alabama Black Belt Water &amp; Wastewater Initiative + ADPH Free Well Testing + OWR Statewide Water Management Plan.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/al_central_gulf_consolidation" data-jump-sandbox="al_central_gulf_consolidation">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/montgomery" data-jump-city="montgomery">Montgomery</a><a class="jump-chip" href="#tap/mobile" data-jump-city="mobile">Mobile (MAWSS)</a><a class="jump-chip" href="#tap/birmingham" data-jump-city="birmingham">Birmingham (Central Alabama Water)</a><span class="hazard-tag">al_539k_private_wells_and_black_belt</span></div><a class="src-link" href="https://www.alabamapublichealth.gov/" target="_blank" rel="noopener noreferrer">alabamapublichealth.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Alabama TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Alabama Department of Environmental Management (ADEM) · ADECA Office of Water Resources (OWR) · Alabama Department of Public Health (ADPH) · Alabama Public Service Commission (PSC) · Alabama Water Boards &amp; Municipal Utilities (545 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Alabama Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Alabama built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $16.2B 20-year EPA infrastructure need; 1,970,193 residents on systems above 2024 EPA PFAS MCLs; 67,963 projected lead/GRR service lines.
+- County &amp; utility granularity: 67 counties/regions and 501 active community water systems mapped (9 with open/unresolved health violations, 3 under formal EPA/state enforcement orders, 7 with Tier-1 acute 24-hr notices, 2 with EPA LSL notices, 48 with Lithium &gt;= 10 ppb, and 26 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1081.4M vs. $1435.0M standalone ($353.6M avoided capex across 1,596,195 modeled residents).
+- Immediate next lever: Build 16.3-Min Pooled GAC+IX &amp; UV-AOP Hubs Along the Tennessee River Corridor — Huntsville Utilities, Florence Water, Decatur, and Shoals-area systems pool GAC+IX procurement and reactivation contracts under ADEM BIL Emerging Contaminants grants while crediting 3M/Daikin/DuPont industrial settlements directly to customer bills.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/alabama/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/alabama/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/alabama/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

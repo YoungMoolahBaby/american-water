@@ -521,6 +521,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 93 counties and 583 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1068,7 +1069,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Nebraska Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #50 national triage action plan: slashing Omaha MUD&#39;s 12.3 ppb lead (&gt;2027 EPA LCRI) alongside 55,754 statewide lead lines (27.6/1k) and completing Lincoln Water 2.0&#39;s Missouri River second source, curing Hastings&#39;s 11.0 ppm agricultural nitrate violation (&gt;10 ppm MCL) plus Grand Island (24.6 ppt PFHxS) &amp; North Platte (17.0 ppt PFOS), and aligning Nebraska&#39;s 23 Natural Resources Districts (NRDs) to halt fertilizer nitrate &amp; uranium mobilization.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Nebraska Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #50 national triage action plan: slashing Omaha MUD&#39;s 12.3 ppb lead (&gt;2027 EPA LCRI) alongside 55,754 statewide lead lines (27.6/1k) and completing Lincoln Water 2.0&#39;s Missouri River second source, curing Hastings&#39;s 11.0 ppm agricultural nitrate violation (&gt;10 ppm MCL) plus Grand Island (24.6 ppt PFHxS) &amp; North Platte (17.0 ppt PFOS), and aligning Nebraska&#39;s 23 Natural Resources Districts (NRDs) to halt fertilizer nitrate &amp; uranium mobilization.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1774.0M</div><div class="kpi-sub">vs. $1915.0M standalone/patchwork baseline ($141.0M net avoided)</div></div>
@@ -1110,6 +1111,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Nebraska maintains an ultra-low 0.5% CWS violation rate across 595 mostly tiny rural systems, yet 171,440 private-well residents sit directly in high-nitrate irrigated basins alongside 51.1% impaired surface waters.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> NE DHHS and NRDs make Nebraska&#39;s Reverse Osmosis Rebate Program permanent for private-well families over 10 ppm nitrate or 30 ppb uranium, fund Nebraska Rural Water circuit riders for all 4 serious violators, and scale urban AMI conservation. <span class="muted">(Lever: Permanent Nebraska Private-Well RO Rebate Fund + NDEE Circuit-Rider Consolidation + Urban AMI Tiers.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/ne_omaha_lincoln_i80_lslr" data-jump-sandbox="ne_omaha_lincoln_i80_lslr">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/hastings_ne" data-jump-city="hastings_ne">Hastings, NE</a><a class="jump-chip" href="#tap/grand_island" data-jump-city="grand_island">Grand Island</a><a class="jump-chip" href="#tap/omaha" data-jump-city="omaha">Omaha (M.U.D.)</a><span class="hazard-tag">ne_592_small_systems_and_283l_home_use</span><span class="hazard-tag">ne_ag_nitrate_uranium_mobilization_and_nrds</span></div><a class="src-link" href="https://dhhs.ne.gov/Pages/Public-Health.aspx" target="_blank" rel="noopener noreferrer">dhhs.ne.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Nebraska TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Nebraska Department of Environment and Energy (NDEE — Drinking Water &amp; Water Wells Division) · Nebraska Department of Natural Resources (NeDNR) · Nebraska&#39;s 23 Natural Resources Districts (NRDs) · Nebraska Department of Health and Human Services (DHHS — Division of Public Health) · Nebraska Municipal Utilities &amp; Public Water Systems (592 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Nebraska Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Nebraska built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $6.4B 20-year EPA infrastructure need; 108,085 residents on systems above 2024 EPA PFAS MCLs; 55,754 projected lead/GRR service lines.
+- County &amp; utility granularity: 93 counties/regions and 583 active community water systems mapped (1 with open/unresolved health violations, 10 under formal EPA/state enforcement orders, 49 with Tier-1 acute 24-hr notices, 419 with EPA LSL notices, 50 with Lithium &gt;= 10 ppb, and 11 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1774.0M vs. $1915.0M standalone ($141.0M avoided capex across 1,057,405 modeled residents).
+- Immediate next lever: Certify 60 MGD Dual-River Backup &amp; 7.4-Yr Pooled Block LSLR Along I-80 — Omaha Metropolitan Utilities District (MUD) and Lincoln Transportation &amp; Utilities pair NDEE BIL LSLR principal forgiveness with EPA WIFIA loans to finish Lincoln Water 2.0&#39;s Missouri River supply and retire Omaha&#39;s lead lines at zero homeowner cost.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/nebraska/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/nebraska/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/nebraska/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

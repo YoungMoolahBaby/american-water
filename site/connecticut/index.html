@@ -519,6 +519,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 8 counties and 474 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1050,7 +1051,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Connecticut Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #4 national triage action plan: eliminating 65.7% UCMR 5 PFAS exposure (1.70M residents) before April 2029, folding Connecticut&#39;s 125 failing micro-systems (26.3% — #1 rate in the U.S.) into regional WUCC networks, and protecting 861,472 private bedrock-well residents.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Connecticut Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #4 national triage action plan: eliminating 65.7% UCMR 5 PFAS exposure (1.70M residents) before April 2029, folding Connecticut&#39;s 125 failing micro-systems (26.3% — #1 rate in the U.S.) into regional WUCC networks, and protecting 861,472 private bedrock-well residents.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (19/19)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$219.3M</div><div class="kpi-sub">vs. $345.0M standalone/patchwork baseline ($125.7M net avoided)</div></div>
@@ -1092,6 +1093,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Connecticut already achieves one of the lowest home water-use footprints in the U.S. (133 L/day vs. Denmark&#39;s 97 L/day and Netherlands&#39; 123 L/day), yet 1 in 4 residents rely on unregulated crystalline bedrock wells exposed to natural arsenic, uranium, radon, manganese, and local PFAS — and CT still lacks a unified public statewide AWWA M36 water-loss score.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Enact mandatory arsenic, uranium, manganese, and PFAS bedrock-well testing at real-estate transfer paired with DPH/DEEP point-of-entry/NSF-58 filter grants for low-income households, and require annual validated AWWA M36 water-loss publication across all 476 community utilities. <span class="muted">(Lever: CT General Assembly Private Well Testing &amp; Remediation Act + CT Water Planning Council / DPH annual AWWA M36 public dashboard.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/ct_fairfield_swrp" data-jump-sandbox="ct_fairfield_swrp">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/ct_water_northern" data-jump-city="ct_water_northern">Northern CT (CT Water Co.)</a><a class="jump-chip" href="#tap/hartford" data-jump-city="hartford">Hartford (MDC)</a><span class="hazard-tag">ct_private_bedrock_wells</span></div><a class="src-link" href="https://portal.ct.gov/dph" target="_blank" rel="noopener noreferrer">portal.ct.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Connecticut TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Connecticut Department of Public Health — Drinking Water Section (DPH) · CT Department of Energy and Environmental Protection (DEEP) · Connecticut Public Utilities Regulatory Authority (PURA) · Office of the State Treasurer (OTT) &amp; CT Water Planning Council · 476 Community Utilities (Regional Authorities, Investor-Owned Utilities, &amp; Micro-Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Connecticut Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Connecticut built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $14.7B 20-year EPA infrastructure need; 1,703,168 residents on systems above 2024 EPA PFAS MCLs; 11,307 projected lead/GRR service lines.
+- County &amp; utility granularity: 8 counties/regions and 474 active community water systems mapped (124 with open/unresolved health violations, 16 under formal EPA/state enforcement orders, 11 with Tier-1 acute 24-hr notices, 178 with EPA LSL notices, 5 with Lithium &gt;= 10 ppb, and 0 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (19/19 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $219.3M vs. $345.0M standalone ($125.7M avoided capex across 1,382,070 modeled residents).
+- Immediate next lever: Unlock WUCC Wheeling from Hartford MDC, Pool Northern CT GAC &amp; Consolidate Failing Micro-Systems — Direct the Central and Eastern Water Utility Coordinating Committees (WUCC) to execute a Hartford MDC–CT Water–RWA wholesale wheeling compact, replace 30+ standalone Northern wellhead GAC skids with pooled regional treatment, and trigger CT DPH/PURA mandatory takeover orders on repeat small-system violators.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/connecticut/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/connecticut/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/connecticut/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>

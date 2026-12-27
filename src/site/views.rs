@@ -1434,10 +1434,13 @@ pub(super) fn render_governance_section(
 }
 
 
+#[allow(clippy::too_many_arguments)]
 pub(super) fn render_blueprint_section(
     bp: &Blueprint,
     rollup: &BlueprintRollup,
     state_models: &[StateModel],
+    scorecard: &Scorecard,
+    counties: Option<&CountyDataset>,
     cities: &[CityReport],
     gov: &Governance,
     profile: &Profile,
@@ -1447,7 +1450,7 @@ pub(super) fn render_blueprint_section(
 
     let _ = writeln!(
         out,
-        "<div class=\"callout-bar\"><div><h2 class=\"callout-title\">{}</h2><p class=\"callout-sub\">{}</p></div><div class=\"filter-group\" style=\"align-items:center\"><span class=\"pill pill-pass mono\">{}</span><button type=\"button\" class=\"chip no-print\" id=\"bp-print-brief\" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>",
+        "<div class=\"callout-bar\"><div><h2 class=\"callout-title\">{}</h2><p class=\"callout-sub\">{}</p></div><div class=\"filter-group\" style=\"align-items:center\"><span class=\"pill pill-pass mono\">{}</span><button type=\"button\" class=\"chip no-print\" id=\"bp-copy-link\" data-copy-link=\"#blueprint\">Copy Link</button><button type=\"button\" class=\"chip no-print\" id=\"bp-print-brief\" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>",
         esc(&bp.meta.title),
         esc(&bp.meta.subtitle),
         esc(&bp.meta.horizon),
@@ -1572,7 +1575,7 @@ pub(super) fn render_blueprint_section(
     let mut pillars: Vec<&BlueprintPillar> = bp.pillar.iter().collect();
     pillars.sort_by_key(|p| p.order);
     out.push_str("<div class=\"seam-grid\">\n");
-    for p in pillars {
+    for p in &pillars {
         let _ = writeln!(
             out,
             "<article class=\"card seam-card\" data-blueprint-pillar=\"{}\"><div class=\"seam-top\"><span class=\"seam-num mono\">{:02}</span><div><h3 class=\"seam-title\">{}</h3><div class=\"small muted\">{} · {}</div></div></div>",
@@ -1644,7 +1647,148 @@ pub(super) fn render_blueprint_section(
         }
         let _ = writeln!(out, "</div>{}</div></article>", source_pill(&p.source));
     }
-    out.push_str("</div>\n</section>\n");
+    out.push_str("</div>\n");
+
+    // Executive Outreach Briefing Card (State Directors, Legislators, Utility Boards & Media)
+    let state_bodies: Vec<&str> = gov
+        .body
+        .iter()
+        .filter(|b| b.is_state(profile))
+        .map(|b| b.name.as_str())
+        .take(6)
+        .collect();
+    let targets_line = if state_bodies.is_empty() {
+        format!("{} Drinking Water Primacy & SRF Agencies, Utility Boards, State Legislative Water Committees & ASDWA", profile.name)
+    } else {
+        format!("{} (+ ASDWA & local water boards)", state_bodies.join(" · "))
+    };
+    let need_bn_opt = scorecard
+        .metric
+        .iter()
+        .find(|m| m.id == "funding_need")
+        .and_then(|m| m.state.value);
+    let pfas_ppl_opt = scorecard
+        .metric
+        .iter()
+        .find(|m| m.id == "pfas")
+        .and_then(|m| m.state.value);
+    let lead_opt = scorecard
+        .metric
+        .iter()
+        .find(|m| m.id == "lead_lines")
+        .and_then(|m| m.state.value);
+
+    let (cty_n, cws_n, open_n, enf_n, t1_n, lsl_n, li10_n, dac_n) = if let Some(cty) = counties {
+        (
+            cty.county.len(),
+            cty.utility.len(),
+            cty.county.iter().map(|c| c.open_vio_cws).sum::<u32>(),
+            cty.county.iter().map(|c| c.formal_enf_cws).sum::<u32>(),
+            cty.county.iter().map(|c| c.tier1_acute_cws).sum::<u32>(),
+            cty.county.iter().map(|c| c.lsl_notice_cws).sum::<u32>(),
+            cty.county.iter().map(|c| c.lithium_over_10ppb_cws).sum::<u32>(),
+            cty.county.iter().filter(|c| c.dac_eligible).count(),
+        )
+    } else {
+        (0, 0, 0, 0, 0, 0, 0, 0)
+    };
+
+    let model_line = if profile.id == "minnesota" {
+        format!(
+            "Five Goodhart-gated CortenForge engineering models prove St. Paul's McCarrons hub can absorb the Twin Cities regional triad simultaneously ({:.1}/44 MGD avg, {:.1}/42 MGD peak), avoiding ${:.0}M-${:.0}M net capital across {} metro residents and lowering St. Paul's household upgrade bill from ${:.2}/mo to ${:.2}/mo.",
+            rollup.triad_avg_mgd,
+            rollup.triad_peak_mgd,
+            rollup.net_capex_avoided_low_m,
+            rollup.net_capex_avoided_high_m,
+            number(rollup.total_metro_reach as f64),
+            rollup.st_paul_standalone_bill_usd,
+            rollup.st_paul_15mgd_bill_usd,
+        )
+    } else {
+        let total_pop: u64 = state_models.iter().map(|m| m.meta.population).sum();
+        let total_base: f64 = state_models.iter().map(|m| m.meta.baseline_capex_m).sum();
+        let total_cert: f64 = state_models.iter().map(|m| m.meta.certified_capex_m).sum();
+        let saved = (total_base - total_cert).max(0.0);
+        let checks_ok: usize = state_models
+            .iter()
+            .flat_map(|m| m.gate_check.iter())
+            .filter(|c| c.passed)
+            .count();
+        let checks_tot: usize = state_models.iter().map(|m| m.gate_check.len()).sum();
+        format!(
+            "{} Goodhart-gated CortenForge L4 model(s) ({}/{} code & unseen holdout checks passing) size regional treatment & interconnection at ${:.1}M vs. ${:.1}M standalone (${:.1}M avoided capex across {} modeled residents).",
+            state_models.len(),
+            checks_ok,
+            checks_tot,
+            total_cert,
+            total_base,
+            saved,
+            number(total_pop as f64),
+        )
+    };
+
+    let base_url = format!(
+        "https://youngmoolahbaby.github.io/american-water/{}/index.html",
+        profile.id
+    );
+    let need_str = need_bn_opt
+        .map(|v| format!("${v:.1}B 20-year EPA infrastructure need"))
+        .unwrap_or_else(|| "multi-billion-dollar 20-year capital need".into());
+    let pfas_str = pfas_ppl_opt
+        .map(|v| format!("{} residents on systems above 2024 EPA PFAS MCLs", number(v.round())))
+        .unwrap_or_else(|| "UCMR 5 PFAS monitoring underway".into());
+    let lead_str = lead_opt
+        .map(|v| format!("{} projected lead/GRR service lines", number(v.round())))
+        .unwrap_or_else(|| "lead service line inventories active".into());
+
+    let top_action = pillars
+        .first()
+        .map(|p| format!("{} — {}", p.title, p.concrete_action))
+        .unwrap_or_else(|| "Sequence regional hubs and SRF grant targeting.".into());
+
+    let memo_text = format!(
+        "Subject: {} Drinking Water Engineering Blueprint & Open County/Utility Data (EPA 2026Q3 + Live WASM)\n\nHello,\n\nI compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for {} built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:\n\n- Statewide baseline: {}; {}; {}.\n- County & utility granularity: {} counties/regions and {} active community water systems mapped ({} with open/unresolved health violations, {} under formal EPA/state enforcement orders, {} with Tier-1 acute 24-hr notices, {} with EPA LSL notices, {} with Lithium >= 10 ppb, and {} DWSRF Disadvantaged Community counties).\n- Engineering finding: {}\n- Immediate next lever: {}\n\nLive interactive links (every figure carries its primary source URL, plus one-click CSV export & Print-to-PDF):\n- 10-Year Blueprint: {}#blueprint\n- Live Engineering WASM Sandbox: {}#sandbox\n- All Counties & Active CWS Explorer: {}#counties\n\nHappy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.",
+        profile.name,
+        profile.name,
+        need_str,
+        pfas_str,
+        lead_str,
+        cty_n,
+        number(cws_n as f64),
+        open_n,
+        enf_n,
+        t1_n,
+        lsl_n,
+        li10_n,
+        dac_n,
+        model_line,
+        top_action,
+        base_url,
+        base_url,
+        base_url,
+    );
+
+    let _ = write!(
+        out,
+        r##"<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated {} TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> {}</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">{}</pre>
+</div>
+</section>
+"##,
+        esc(&profile.name),
+        esc(&targets_line),
+        esc(&memo_text),
+    );
     out
 }
 
@@ -1779,6 +1923,7 @@ pub(super) fn render_counties_section(
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading {} counties and {} active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>

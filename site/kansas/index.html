@@ -517,6 +517,7 @@
           <p class="card-desc" id="cty-sel-meta" style="margin:0.2rem 0 0">Loading 105 counties and 853 active water systems&hellip;</p>
         </div>
         <div class="filter-group no-print">
+          <button type="button" class="chip" id="cty-copy-link">Copy Link</button>
           <button type="button" class="chip" id="cty-export-csv">Download Utility CSV</button>
           <button type="button" class="chip" id="cty-print-brief" data-print-brief>Print / Save Briefing (PDF)</button>
         </div>
@@ -1045,7 +1046,7 @@
 </tbody></table></div></div>
 </section>
 <section id="view-blueprint" class="view-panel" data-view="blueprint" hidden>
-<div class="callout-bar"><div><h2 class="callout-title">Kansas Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #38 national triage action plan: retiring 97,421 Kansas lead/GRR service lines (32.7/1k — led by Kansas City KS 7.5 ppb &amp; Johnson County WaterOne 6.48 ppb), remediating Fort Riley&#39;s 21.1 ppt PFOA / 20.1 ppt PFHxS military AFFF plume, scaling Wichita&#39;s Equus Beds ASR &amp; Northwest Plant regional backbone against Cheney drought &amp; brine intrusion, and consolidating 41 serious-violator rural systems across 856 CWS.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
+<div class="callout-bar"><div><h2 class="callout-title">Kansas Regional Water Blueprint (2026–2036)</h2><p class="callout-sub">Priority #38 national triage action plan: retiring 97,421 Kansas lead/GRR service lines (32.7/1k — led by Kansas City KS 7.5 ppb &amp; Johnson County WaterOne 6.48 ppb), remediating Fort Riley&#39;s 21.1 ppt PFOA / 20.1 ppt PFHxS military AFFF plume, scaling Wichita&#39;s Equus Beds ASR &amp; Northwest Plant regional backbone against Cheney drought &amp; brine intrusion, and consolidating 41 serious-violator rural systems across 856 CWS.</p></div><div class="filter-group" style="align-items:center"><span class="pill pill-pass mono">2026–2036 (10-year phased buildout)</span><button type="button" class="chip no-print" id="bp-copy-link" data-copy-link="#blueprint">Copy Link</button><button type="button" class="chip no-print" id="bp-print-brief" data-print-brief>Print / Save Blueprint (PDF)</button></div></div>
 <div class="kpi-grid">
 <div class="kpi-card"><div class="kpi-label">CortenForge Models Certified</div><div class="kpi-value mono txt-pass">2 (18/18)</div><div class="kpi-sub">Goodhart Gate code &amp; unseen holdout checks passing</div></div>
 <div class="kpi-card"><div class="kpi-label">Certified Regional Capex</div><div class="kpi-value mono">$1547.6M</div><div class="kpi-sub">vs. $1740.0M standalone/patchwork baseline ($192.4M net avoided)</div></div>
@@ -1087,6 +1088,35 @@
 <div class="seam-row seam-lever"><strong>What the model proves:</strong> Western Kansas faces acute Ogallala Aquifer depletion alongside agricultural nitrate affecting rural wells (149,282 private-well residents), while 79.0% of assessed Kansas surface waters are impaired by sediment, nutrients, and harmful algal blooms.</div>
 <div class="seam-row" style="background:#f8f7f3;border-left-color:#0f4c81"><strong>Concrete next action:</strong> Kansas Division of Water Resources (DWR) enforces statutory Local Enhanced Management Areas (LEMAs) across all 5 Groundwater Management Districts, KWO funds federal reservoir sediment management, and KDHE provides free private-well nitrate/uranium testing and POU RO grants. <span class="muted">(Lever: Kansas HB 2279 GMD Action Plan / LEMA Mandate + KWO Reservoir Sedimentation Program + KDHE Well RO Grants.)</span></div>
 <div class="seam-foot"><div class="tag-list"><a class="jump-chip" href="#sandbox/ks_wichita_equus_asr_hub" data-jump-sandbox="ks_wichita_equus_asr_hub">Open Live WASM &rarr;</a><a class="jump-chip" href="#tap/wichita" data-jump-city="wichita">Wichita</a><a class="jump-chip" href="#tap/topeka" data-jump-city="topeka">Topeka</a><span class="hazard-tag">ks_ogallala_depletion_and_149k_private_wells</span></div><a class="src-link" href="https://www.agriculture.ks.gov/divisions-programs/dwr" target="_blank" rel="noopener noreferrer">agriculture.ks.gov &#8599;</a></div></article>
+</div>
+<div class="card outreach-card" id="bp-outreach-card" style="margin-top:1rem">
+  <div class="card-head">
+    <div>
+      <h3 class="card-title" style="margin:0">Executive Outreach Briefing (State Directors, Utility Boards &amp; Media)</h3>
+      <p class="card-desc" style="margin:0.2rem 0 0">Zero-hype, source-backed 1-page briefing generated directly from validated Kansas TOML data &amp; EPA 2026Q3 records—ready to paste into an email or briefing packet.</p>
+    </div>
+    <div class="filter-group no-print">
+      <button type="button" class="chip" id="bp-copy-brief" data-copy-target="bp-outreach-memo">Copy Plain-Text Briefing</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin:0.45rem 0 0.55rem"><strong>Primary recipients:</strong> Kansas Department of Health and Environment (KDHE — Bureau of Water) · Kansas Water Office (KWO) · Kansas Dept. of Agriculture — Division of Water Resources (KDA-DWR) · Kansas Corporation Commission (KCC) · Kansas Municipal Utilities &amp; Rural Water Districts (853 Community Systems) (+ ASDWA &amp; local water boards)</div>
+  <pre class="outreach-memo" id="bp-outreach-memo">Subject: Kansas Drinking Water Engineering Blueprint &amp; Open County/Utility Data (EPA 2026Q3 + Live WASM)
+
+Hello,
+
+I compiled an open, zero-drift drinking-water engineering scorecard and 10-year Blueprint for Kansas built strictly from primary EPA SDWIS (2026Q3), EPA UCMR 5 (July 2026), USGS 2015, and Census 2024 data—paired with live Rust-to-WebAssembly sizing models you can stress-test in any browser:
+
+- Statewide baseline: $11.3B 20-year EPA infrastructure need; 104,473 residents on systems above 2024 EPA PFAS MCLs; 97,421 projected lead/GRR service lines.
+- County &amp; utility granularity: 105 counties/regions and 853 active community water systems mapped (10 with open/unresolved health violations, 1 under formal EPA/state enforcement orders, 42 with Tier-1 acute 24-hr notices, 533 with EPA LSL notices, 75 with Lithium &gt;= 10 ppb, and 17 DWSRF Disadvantaged Community counties).
+- Engineering finding: 2 Goodhart-gated CortenForge L4 model(s) (18/18 code &amp; unseen holdout checks passing) size regional treatment &amp; interconnection at $1547.6M vs. $1740.0M standalone ($192.4M avoided capex across 1,200,406 modeled residents).
+- Immediate next lever: Build 48 MGD Dual-River Backup, 9.4-Yr Pooled LSLR &amp; Fort Riley AFFF Polishing — WaterOne, KCK Board of Public Utilities, Topeka Water, and KDHE deploy BIL LSLR principal forgiveness for zero-fee full lead-line removal while enforcing DoD/Army AFFF GAC+IX cost recovery at Fort Riley and McConnell AFB corridors.
+
+Live interactive links (every figure carries its primary source URL, plus one-click CSV export &amp; Print-to-PDF):
+- 10-Year Blueprint: https://youngmoolahbaby.github.io/american-water/kansas/index.html#blueprint
+- Live Engineering WASM Sandbox: https://youngmoolahbaby.github.io/american-water/kansas/index.html#sandbox
+- All Counties &amp; Active CWS Explorer: https://youngmoolahbaby.github.io/american-water/kansas/index.html#counties
+
+Happy to walk through the underlying EPA data or run custom grant/consolidation scenarios for any utility or county.</pre>
 </div>
 </section>
 <section id="view-sandbox" class="view-panel" data-view="sandbox" data-wasm-src="../explorer.wasm" hidden>
