@@ -627,13 +627,25 @@
           <input type="range" id="cty-s-grant" min="0" max="95" step="5" value="55">
         </div>
       </div>
+      <div class="sb-gauge-strip" id="cty-gauge-strip" aria-live="polite"></div>
       <div class="sb-kpi-grid" id="cty-wasm-kpis" style="margin-top:0.75rem"></div>
-      <div class="table-wrap" style="margin-top:0.75rem">
-        <table class="data-table">
-          <thead><tr><th>Type <span class="info-tip" tabindex="0" data-tip="CODE = normal day-to-day safety &amp; affordability rule. HOLDOUT = unseen stress test (+50% PFAS spike or +20% cost inflation).">?</span></th><th>Safety &amp; Cost Check</th><th class="num">Result</th><th class="num">Target</th><th>Status</th></tr></thead>
-          <tbody id="cty-wasm-checks"></tbody>
-        </table>
-      </div>
+      <details class="pro-drawer" id="cty-checks-drawer" style="margin-top:0.85rem;margin-bottom:0">
+        <summary class="pro-drawer-summary">
+          <div>
+            <strong>Inspect All 10 Safety, Stress-Test &amp; Bill Equations</strong>
+            <div class="small muted">Normal day-to-day targets (CODE) plus +50% PFAS spike &amp; +20% cost inflation stress tests (HOLDOUT)</div>
+          </div>
+          <span class="drawer-cta mono">Show checks</span>
+        </summary>
+        <div class="pro-drawer-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Type <span class="info-tip" tabindex="0" data-tip="CODE = normal day-to-day safety &amp; affordability rule. HOLDOUT = unseen stress test (+50% PFAS spike or +20% cost inflation).">?</span></th><th>Safety &amp; Cost Check</th><th class="num">Result</th><th class="num">Target</th><th>Status</th></tr></thead>
+              <tbody id="cty-wasm-checks"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 </div>
@@ -1226,7 +1238,7 @@ Happy to walk through the underlying EPA data or run custom grant/consolidation 
     <h3 class="card-title" id="sb-model-title">Central &amp; Western North Dakota (Bismarck, Minot &amp; NAWS/SWPP): 13.5 ppb Lead &amp; Missouri Pipelines</h3>
     <p class="card-desc" id="sb-model-desc" style="margin-bottom:0.75rem">Co-optimizing accelerated full LSLR slashing Minot&#39;s 13.5 ppb lead (&gt;2027 EPA 10 ppb LCRI) alongside NAWS &amp; Southwest Pipeline Missouri River expansion across 121,160 anchor residents.</p>
     <div class="sb-presets-wrap">
-      <div class="small muted" style="margin-bottom:0.35rem;font-weight:600">One-click presets (including Goodhart failure traps):</div>
+      <div class="small muted" style="margin-bottom:0.35rem;font-weight:600">Can you pass every hidden stress test? Try a scenario or break it on purpose:</div>
       <div class="filter-group" id="sb-presets"></div>
     </div>
     <div class="sb-sliders" id="sb-controls"></div>
@@ -1238,19 +1250,34 @@ Happy to walk through the underlying EPA data or run custom grant/consolidation 
         <h3 class="card-title" style="margin:0">Live Safety, Stress-Test &amp; Cost Audit <span class="info-tip" tabindex="0" data-tip="A Goodhart Gate prevents paper shortcuts: every design must pass both day-to-day targets (CODE) and unseen stress tests (HOLDOUT) like droughts, pollution spikes, or +20% cost inflation.">?</span></h3>
         <p class="card-desc" id="sb-eval-meta">Running compiled Rust physics &amp; hidden stress tests in your browser</p>
       </div>
-      <span class="pill pill-neutral mono" id="sb-verdict-pill">&mdash;</span>
+      <div class="filter-group no-print" style="align-items:center">
+        <button type="button" class="chip" id="sb-reset-btn">Reset to Passing</button>
+        <span class="pill pill-neutral mono" id="sb-verdict-pill">&mdash;</span>
+      </div>
     </div>
+    <div class="sb-gauge-strip" id="sb-gauge-strip" aria-live="polite"></div>
     <div class="sb-plain-summary" id="sb-plain-summary" hidden></div>
     <div class="sb-kpi-grid" id="sb-kpis"></div>
     <div class="sb-bars" id="sb-bars"></div>
-    <div class="table-wrap" style="margin-top:0.85rem">
-      <table class="data-table">
-        <thead>
-          <tr><th>Type <span class="info-tip" tabindex="0" data-tip="CODE = normal day-to-day safety, capacity &amp; bill rule. HOLDOUT = unseen stress test (e.g. +50% pollution spike or +20% cost inflation).">?</span></th><th>Safety &amp; Cost Check</th><th class="num">Result <span class="info-tip" tabindex="0" data-tip="Live predicted value calculated by the Rust physics model at your current slider settings.">?</span></th><th class="num">Target <span class="info-tip" tabindex="0" data-tip="Required safety, hydraulic, or household-bill threshold that this design must satisfy.">?</span></th><th>Status</th><th>Plain-English Margin &amp; Why</th></tr>
-        </thead>
-        <tbody id="sb-checks-body"></tbody>
-      </table>
-    </div>
+    <details class="pro-drawer" id="sb-checks-drawer" style="margin-top:0.9rem;margin-bottom:0">
+      <summary class="pro-drawer-summary">
+        <div>
+          <strong>Inspect All Check-by-Check Engineering Equations</strong>
+          <div class="small muted">Exact numbers, safety thresholds, hidden stress tests &amp; plain-English margins</div>
+        </div>
+        <span class="drawer-cta mono">Show checks</span>
+      </summary>
+      <div class="pro-drawer-body">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Type <span class="info-tip" tabindex="0" data-tip="CODE = normal day-to-day safety, capacity &amp; bill rule. HOLDOUT = unseen stress test (e.g. +50% pollution spike or +20% cost inflation).">?</span></th><th>Safety &amp; Cost Check</th><th class="num">Result <span class="info-tip" tabindex="0" data-tip="Live predicted value calculated by the Rust physics model at your current slider settings.">?</span></th><th class="num">Target <span class="info-tip" tabindex="0" data-tip="Required safety, hydraulic, or household-bill threshold that this design must satisfy.">?</span></th><th>Status</th><th>Plain-English Margin &amp; Why</th></tr>
+            </thead>
+            <tbody id="sb-checks-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
   </div>
 </div>
 </section>

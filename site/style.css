@@ -1959,6 +1959,210 @@ code {
   color: #7f1d1d;
 }
 
+/* Playful U.S. Map Studio + Live State Preview Card (Layer 2) */
+.us-map-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+.us-map-preview {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.map-prev-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.map-prev-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.map-prev-title {
+  margin: 0.1rem 0 0;
+  font-size: 1.24rem;
+  line-height: 1.2;
+}
+.map-prev-driver {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  padding: 0.5rem 0.65rem;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.map-prev-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.map-prev-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.48rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.map-prev-stat.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.map-prev-lbl {
+  font-size: 0.7rem;
+  font-weight: 650;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.map-prev-stat strong {
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+.map-prev-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.map-prev-btn {
+  width: 100%;
+  text-align: center;
+  padding: 0.58rem 0.9rem;
+  font-size: 0.88rem;
+}
+.us-tile.tile-selected .us-tile-rect {
+  stroke: var(--accent) !important;
+  stroke-width: 3.5 !important;
+  filter: drop-shadow(0 2px 6px rgba(11, 83, 148, 0.35));
+}
+@media (max-width: 960px) {
+  .us-map-stage { grid-template-columns: 1fr; }
+}
+
+/* Layer 3: Tactile Live Simulator Gauge, Check-Dot Strip & Smooth Sliders */
+input[type="range"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.sb-bar-fill {
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+.chip-trap {
+  border-style: dashed;
+}
+.chip-trap:not(.active)::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d97706;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.sb-gauge-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.sb-gauge-ring-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+.sb-gauge-svg {
+  width: 64px;
+  height: 64px;
+  transform: rotate(-90deg);
+}
+.sb-gauge-bg {
+  fill: none;
+  stroke: #e2e8f0;
+  stroke-width: 6;
+}
+.sb-gauge-arc {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.28s ease, stroke 0.22s ease;
+}
+.sb-gauge-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.sb-gauge-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.sb-gauge-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sb-dot-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.sb-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, background-color 0.18s ease;
+}
+.sb-dot:hover { transform: scale(1.14); }
+.sb-dot-pass {
+  background: var(--pass-bg);
+  color: var(--pass-ink);
+  border-color: var(--pass-bd);
+}
+.sb-dot-fail {
+  background: var(--fail-bg);
+  color: var(--fail-ink);
+  border-color: var(--fail-bd);
+}
+.sb-dot-hold {
+  border-style: dashed;
+  border-width: 2px;
+}
+@media (max-width: 600px) {
+  .sb-gauge-strip { flex-direction: column; align-items: flex-start; }
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);

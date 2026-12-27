@@ -616,6 +616,62 @@
     return JSON.parse(new TextDecoder("utf-8").decode(bytes));
   }
 
+  function renderScoreGauge(containerEl, data, drawerId) {
+    if (!containerEl || !data) return;
+    const total = Math.max(1, data.total_checks || 1);
+    const passed = data.passed_count || 0;
+    const pct = Math.min(1, Math.max(0, passed / total));
+    const circ = 163.36;
+    const offset = circ * (1 - pct);
+    const color = data.passed ? "#15803d" : pct >= 0.7 ? "#d97706" : "#b91c1c";
+    const checks = Array.isArray(data.checks) ? data.checks : [];
+    const failed = checks.filter((c) => !c.passed);
+    const holdFails = failed.filter((c) => c.holdout).length;
+    const headline = data.passed
+      ? "All " + total + " checks pass — stress-test certified"
+      : failed.length + " of " + total + " checks failing" + (holdFails > 0 ? " (" + holdFails + " hidden stress " + (holdFails === 1 ? "test" : "tests") + ")" : "");
+    const dotsHtml = checks.map((c, idx) => {
+      const cls = "sb-dot " + (c.passed ? "sb-dot-pass" : "sb-dot-fail") + (c.holdout ? " sb-dot-hold" : "");
+      const tip = (c.holdout ? "[Stress Test] " : "") + c.name + ": " + c.actual.toFixed(1) + " " + (c.unit || "") + " (" + c.op + " " + c.threshold.toFixed(1) + ")";
+      return '<button type="button" class="' + cls + '" data-open-drawer="' + escHtml(drawerId) + '" title="' + escHtml(tip) + '" aria-label="' + escHtml(tip) + '">' + (c.passed ? "&#10003;" : "&#10005;") + '<span class="sr-only">' + (idx + 1) + '</span></button>';
+    }).join("");
+    containerEl.innerHTML =
+      '<div class="sb-gauge-ring-wrap">' +
+        '<svg class="sb-gauge-svg" viewBox="0 0 64 64" aria-hidden="true">' +
+          '<circle class="sb-gauge-bg" cx="32" cy="32" r="26"></circle>' +
+          '<circle class="sb-gauge-arc" cx="32" cy="32" r="26" style="stroke:' + color + ';stroke-dasharray:' + circ + ';stroke-dashoffset:' + offset.toFixed(2) + '"></circle>' +
+        '</svg>' +
+        '<div class="sb-gauge-num mono" style="color:' + color + '">' + passed + '/' + total + '</div>' +
+      '</div>' +
+      '<div class="sb-gauge-info">' +
+        '<div class="sb-gauge-title">' + escHtml(headline) + '</div>' +
+        '<div class="sb-dot-strip">' + dotsHtml + '</div>' +
+        '<div class="small muted">Green = pass · Red = fail · Dashed ring = hidden stress test (click any dot to inspect math)</div>' +
+      '</div>';
+    containerEl.querySelectorAll("[data-open-drawer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dr = document.getElementById(btn.dataset.openDrawer);
+        if (dr) {
+          dr.open = true;
+          dr.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+  }
+
+  function syncActivePresetBtns(modelId) {
+    const spec = SB_SPECS[modelId];
+    const presetsEl = document.getElementById("sb-presets");
+    if (!spec || !presetsEl) return;
+    const st = sbState[modelId] || {};
+    Array.from(presetsEl.querySelectorAll("[data-sb-preset-idx]")).forEach((btn) => {
+      const p = spec.presets[Number(btn.dataset.sbPresetIdx)];
+      if (!p || !p.vals) return;
+      const match = Object.keys(p.vals).every((k) => Math.abs(Number(st[k]) - Number(p.vals[k])) < 1e-6);
+      btn.classList.toggle("active", match);
+    });
+  }
+
   function renderSandboxControls(modelId) {
     const spec = SB_SPECS[modelId];
     const titleEl = document.getElementById("sb-model-title");
@@ -628,10 +684,12 @@
     descEl.textContent = spec.desc;
 
     presetsEl.innerHTML = "";
-    spec.presets.forEach((p) => {
+    spec.presets.forEach((p, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "chip";
+      const isTrap = /fail|status quo|0%|no |naive|cut|under/i.test(p.label || "");
+      btn.className = "chip" + (isTrap ? " chip-trap" : "");
+      btn.dataset.sbPresetIdx = String(idx);
       btn.textContent = p.label;
       btn.addEventListener("click", () => {
         Object.assign(sbState[modelId], p.vals);
@@ -640,6 +698,7 @@
       });
       presetsEl.appendChild(btn);
     });
+    syncActivePresetBtns(modelId);
 
     controlsEl.innerHTML = "";
     spec.controls.forEach((c) => {
@@ -659,6 +718,7 @@
         });
         sel.addEventListener("change", () => {
           sbState[modelId][c.id] = Number(sel.value);
+          syncActivePresetBtns(modelId);
           runSandboxEval();
         });
         wrap.appendChild(sel);
@@ -677,11 +737,27 @@
           sbState[modelId][c.id] = nv;
           const vs = document.getElementById(valSpanId);
           if (vs) vs.textContent = c.fmt(nv);
+          syncActivePresetBtns(modelId);
           runSandboxEval();
         });
         wrap.appendChild(inp);
       }
       controlsEl.appendChild(wrap);
+    });
+  }
+
+  const sbResetBtn = document.getElementById("sb-reset-btn");
+  if (sbResetBtn) {
+    sbResetBtn.addEventListener("click", () => {
+      const spec = SB_SPECS[activeSbModel];
+      if (!spec) return;
+      if (spec.presets && spec.presets.length > 0 && spec.presets[0].vals) {
+        Object.assign(sbState[activeSbModel], spec.presets[0].vals);
+      } else {
+        spec.controls.forEach((c) => { sbState[activeSbModel][c.id] = c.val; });
+      }
+      renderSandboxControls(activeSbModel);
+      runSandboxEval();
     });
   }
 
@@ -703,6 +779,8 @@
     if (meta) {
       meta.textContent = "Rust WASM evaluated all " + data.total_checks + " code & unseen holdout checks in " + dt.toFixed(2) + " ms";
     }
+
+    renderScoreGauge(document.getElementById("sb-gauge-strip"), data, "sb-checks-drawer");
 
     const plainEl = document.getElementById("sb-plain-summary");
     if (plainEl) {
@@ -1041,24 +1119,94 @@
       });
     }
 
-    function showTileReadout(tile) {
-      if (!readout) return;
+    const previewEl = document.getElementById("us-map-preview");
+    const randomBtn = document.getElementById("us-map-random");
+    let selectedTile = tiles.find((t) => t.dataset.short === "MN") || tiles[0] || null;
+
+    function renderMapPreview(tile) {
+      if (!tile) return;
       const cfg = LENS_META[activeLens];
       const lbl = tile.dataset[cfg.lbl] || "—";
-      readout.innerHTML =
-        "<strong>" + escHtml(tile.dataset.state || "") + "</strong> " +
-        "<span class=\"mono\">[" + escHtml(tile.dataset.tier || "") + " · " + escHtml(tile.dataset.rank || "") + "]</span> — " +
-        escHtml(cfg.title) + ": <strong class=\"mono\">" + escHtml(lbl) + "</strong> · Top driver: " +
-        escHtml(tile.dataset.driver || "");
+      if (readout) {
+        readout.innerHTML =
+          "<strong>" + escHtml(tile.dataset.state || "") + "</strong> " +
+          "<span class=\"mono\">(" + escHtml(tile.dataset.rank || "") + " of 52)</span> — " +
+          escHtml(cfg.title) + ": <strong class=\"mono\">" + escHtml(lbl) + "</strong> · Top issue: " +
+          escHtml(tile.dataset.driver || "");
+      }
+      if (!previewEl) return;
+      const href = tile.getAttribute("href") || "#";
+      const sevScore = parseFloat(tile.dataset.mSeverity || "0");
+      const badgeCls = sevScore >= 58 ? "pill-fail" : sevScore >= 46 ? "pill-warn" : "pill-pass";
+      const badgeTxt = sevScore >= 58 ? "HIGH PRIORITY" : sevScore >= 46 ? "ELEVATED RISK" : "MODERATE RISK";
+      const stats = [
+        { k: "health", label: "Health Violations", val: tile.dataset.lblHealth || "—" },
+        { k: "pfas", label: "PFAS > EPA Limit", val: tile.dataset.lblPfas || "—" },
+        { k: "lead", label: "Lead Pipes / 1k", val: tile.dataset.lblLead || "—" },
+        { k: "need", label: "20-Yr Backlog", val: tile.dataset.lblNeed || "—" },
+        { k: "wells", label: "Private Wells", val: tile.dataset.lblWells || "—" },
+        { k: "home", label: "Home Water Use", val: tile.dataset.lblHome || "—" },
+      ];
+      previewEl.innerHTML =
+        '<div class="map-prev-head">' +
+          '<div>' +
+            '<div class="map-prev-kicker mono">' + escHtml(tile.dataset.short || "") + ' · Priority ' + escHtml(tile.dataset.rank || "") + ' of 52</div>' +
+            '<h3 class="map-prev-title">' + escHtml(tile.dataset.state || "") + '</h3>' +
+          '</div>' +
+          '<span class="pill ' + badgeCls + ' mono">' + badgeTxt + '</span>' +
+        '</div>' +
+        '<div class="map-prev-driver"><strong>Top driver:</strong> ' + escHtml(tile.dataset.driver || "") + ' <span class="mono muted">(' + escHtml(tile.dataset.lblSeverity || "") + ')</span></div>' +
+        '<div class="map-prev-grid">' +
+          stats.map((s) =>
+            '<div class="map-prev-stat' + (activeLens === s.k ? ' active' : '') + '">' +
+              '<span class="map-prev-lbl">' + escHtml(s.label) + '</span>' +
+              '<strong class="mono">' + escHtml(s.val) + '</strong>' +
+            '</div>'
+          ).join("") +
+        '</div>' +
+        '<div class="map-prev-actions">' +
+          '<a class="zip-hero-btn map-prev-btn" href="' + escHtml(href) + '">Open ' + escHtml(tile.dataset.state || "") + ' Report Card &rarr;</a>' +
+          '<a class="chip" href="' + escHtml(href) + '#sandbox">Play Fix Simulator &rarr;</a>' +
+        '</div>';
+    }
+
+    function selectMapTile(tile) {
+      if (!tile) return;
+      selectedTile = tile;
+      tiles.forEach((t) => t.classList.toggle("tile-selected", t === tile));
+      renderMapPreview(tile);
     }
 
     mapLensBtns.forEach((btn) => {
-      btn.addEventListener("click", () => applyMapLens(btn.dataset.mapLens));
+      btn.addEventListener("click", () => {
+        applyMapLens(btn.dataset.mapLens);
+        if (selectedTile) renderMapPreview(selectedTile);
+      });
     });
     tiles.forEach((tile) => {
-      tile.addEventListener("mouseenter", () => showTileReadout(tile));
-      tile.addEventListener("focus", () => showTileReadout(tile));
+      tile.addEventListener("mouseenter", () => renderMapPreview(tile));
+      tile.addEventListener("focus", () => renderMapPreview(tile));
+      tile.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (selectedTile !== tile) {
+          e.preventDefault();
+          selectMapTile(tile);
+        }
+      });
     });
+    if (usMapSvg) {
+      usMapSvg.addEventListener("mouseleave", () => {
+        if (selectedTile) renderMapPreview(selectedTile);
+      });
+    }
+    if (randomBtn && tiles.length > 1) {
+      randomBtn.addEventListener("click", () => {
+        const pool = tiles.filter((t) => t !== selectedTile);
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        selectMapTile(pick);
+      });
+    }
+    if (selectedTile) selectMapTile(selectedTile);
   }
 
   // National City Tap Explorer
@@ -2466,6 +2614,7 @@
         verdict.className = "pill mono " + (data.passed ? "pill-pass" : "pill-fail");
         verdict.textContent = (data.passed ? "PASS " : "FAIL ") + data.passed_count + "/" + data.total_checks;
       }
+      renderScoreGauge(document.getElementById("cty-gauge-strip"), data, "cty-checks-drawer");
       const kpisEl = document.getElementById("cty-wasm-kpis");
       if (kpisEl) {
         kpisEl.innerHTML = data.kpis.map((k) =>

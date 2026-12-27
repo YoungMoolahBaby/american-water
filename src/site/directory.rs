@@ -90,21 +90,22 @@ fn render_us_tile_map(rows: &[StateDirectoryRow], triage: &[ComputedTriage]) -> 
         r#"    <div class="card us-map-card">
       <div class="card-head">
         <div>
-          <h2 class="section-h2" style="margin:0">American Water at a Glance — All 50 States, D.C. &amp; Puerto Rico</h2>
-          <p class="card-desc">Every tile links to a full verified scorecard, city tap checks, and governance seams. Switch the lens to see where each drinking-water risk concentrates nationwide.</p>
+          <h2 class="section-h2" style="margin:0">Explore the U.S. Map — Click Any State to Preview</h2>
+          <p class="card-desc">Switch lenses to see where each water risk concentrates nationwide. Click any tile for an instant report card preview on the right, or click again to open its full page.</p>
         </div>
+        <button type="button" class="chip no-print" id="us-map-random">Surprise Me (Random State)</button>
       </div>
       <div class="us-map-controls" role="group" aria-label="Map color lens">
         <button type="button" class="chip active" data-map-lens="severity">Priority Score</button>
-        <button type="button" class="chip" data-map-lens="pfas">PFAS &gt; EPA MCL</button>
-        <button type="button" class="chip" data-map-lens="lead">Lead Lines / 1k</button>
-        <button type="button" class="chip" data-map-lens="health">CWS Health Vio</button>
+        <button type="button" class="chip" data-map-lens="pfas">PFAS &gt; EPA Limit</button>
+        <button type="button" class="chip" data-map-lens="lead">Lead Pipes / 1k</button>
+        <button type="button" class="chip" data-map-lens="health">Health Violations</button>
         <button type="button" class="chip" data-map-lens="need">Backlog / Person</button>
         <button type="button" class="chip" data-map-lens="wells">Private Wells %</button>
         <button type="button" class="chip" data-map-lens="home">Home Use (L/d)</button>
       </div>
       <div class="us-map-meta">
-        <div class="us-map-readout" id="us-map-readout">Hover or tap any state tile to inspect its federal risk profile, or click to open its full scorecard.</div>
+        <div class="us-map-readout" id="us-map-readout">Click any state tile to pin its live report card on the right — or click a second time to open it.</div>
         <div class="us-map-legend mono" aria-label="Color scale">
           <span>Lower</span>
           <span class="leg-sw" style="background:#d8eadb"></span>
@@ -115,6 +116,7 @@ fn render_us_tile_map(rows: &[StateDirectoryRow], triage: &[ComputedTriage]) -> 
           <span>Higher risk</span>
         </div>
       </div>
+      <div class="us-map-stage">
       <div class="us-map-wrap">
         <svg id="us-map-svg" viewBox="0 0 704 446" role="img" aria-label="Interactive U.S. water risk tile map covering all 50 states, D.C., and Puerto Rico">
 "#,
@@ -238,8 +240,16 @@ fn render_us_tile_map(rows: &[StateDirectoryRow], triage: &[ComputedTriage]) -> 
         .map(|r| r.name.as_str())
         .collect();
     let n_l3_map = rows.len().saturating_sub(l4_names.len());
+    let preview_panel = r#"      <aside class="us-map-preview" id="us-map-preview" aria-live="polite">
+        <div class="muted small">Click any state tile on the map to inspect its drinking-water snapshot here.</div>
+      </aside>
+      </div>
+"#;
     if n_l3_map == 0 {
-        out.push_str("        </svg>\n      </div>\n      <div class=\"us-map-foot small muted\">Gold dots mark <strong>L4 Blueprint</strong> apex — <strong>100% of all 52 core U.S. jurisdictions</strong> (50 states, D.C. &amp; Puerto Rico) plus Indian Country / Tribal Nations have graduated to Goodhart-gated L4 Engineering Blueprints.</div>\n    </div>\n");
+        let _ = write!(
+            out,
+            "        </svg>\n      </div>\n{preview_panel}      <div class=\"us-map-foot small muted\">Every tile across all 50 states, D.C., and Puerto Rico (plus Tribal Nations below) has a full verified report card, county/utility breakdown, and live interactive fix simulator.</div>\n    </div>\n"
+        );
     } else {
         let dot_word = if l4_names.len() == 1 {
             "Gold dot marks the"
@@ -248,7 +258,7 @@ fn render_us_tile_map(rows: &[StateDirectoryRow], triage: &[ComputedTriage]) -> 
         };
         let _ = writeln!(
             out,
-            "        </svg>\n      </div>\n      <div class=\"us-map-foot small muted\">{dot_word} <strong>L4 Blueprint</strong> apex ({}). All {n_l3_map} other tracked U.S. jurisdictions plus Tribal Nations are at <strong>L3.5 Metro Taps &amp; Regional Hubs</strong>.</div>\n    </div>",
+            "        </svg>\n      </div>\n{preview_panel}      <div class=\"us-map-foot small muted\">{dot_word} <strong>L4 Blueprint</strong> apex ({}). All {n_l3_map} other tracked U.S. jurisdictions plus Tribal Nations are at <strong>L3.5 Metro Taps &amp; Regional Hubs</strong>.</div>\n    </div>",
             esc(&l4_names.join(", ")),
         );
     }
@@ -1020,7 +1030,16 @@ pub fn build_national_directory_with_cities(
     html.push_str(&render_overlay_spotlights(&overlays));
     let _ = write!(
         html,
-        r#"    <div class="card triage-card-wrap">
+        r#"    <details class="pro-drawer" id="dir-triage-drawer">
+      <summary class="pro-drawer-summary">
+        <div>
+          <strong>See Highest-Priority States &amp; Top-3 National Leaders by Risk</strong>
+          <div class="small muted">Uniform 6-pillar federal triage (Health Violations, PFAS, Lead, Pipe Backlog, Private Wells &amp; Home Water Use)</div>
+        </div>
+        <span class="drawer-cta mono">Show triage</span>
+      </summary>
+      <div class="pro-drawer-body">
+    <div class="card triage-card-wrap" style="margin-bottom:0">
       <div class="card-head">
         <div>
           <h2 class="section-h2" style="margin:0">{queue_heading}</h2>
@@ -1113,7 +1132,18 @@ pub fn build_national_directory_with_cities(
         <p class="small muted" style="margin:0.45rem 0 0">Every jurisdiction is scored on the exact same 6 uniform federal datasets using equal-weighted mid-rank percentiles (0 = best of all 52, 100 = worst): (1) <strong>Tap Health Violations</strong> — EPA ECHO/SDWIS 2026 active CWS 3-year health-violation rate + 1.5&times; EPA Serious Violator rate (using system failure rates rather than raw city headcount so one large-city flag like New York City does not obscure chronic systemwide breakdowns in Puerto Rico, West Virginia, and Louisiana); (2) <strong>PFAS Exceedance</strong> — EPA UCMR 5 July 2026 average of % tested utilities and % tested population with a sample above 2024 federal PFAS MCLs; (3) <strong>Lead Density</strong> — EPA Sept 2025 updated lead + GRR lines per 1,000 Census 2025 residents; (4) <strong>Capital Backlog / Person</strong> — EPA 7th DWINSA + 2022 CWNS 20-year need divided by Census 2025 population; (5) <strong>Private-Well Blind Spot</strong> — USGS 2015 self-supplied domestic residents as % of population; (6) <strong>Home Water Use</strong> — USGS 2015 public-supply L/day. Switch to <strong>Total Scale</strong> in the toolbar below to rank by raw total people &amp; dollars hit instead of per-person severity.</p>
       </details>
     </div>
+      </div>
+    </details>
 
+    <details class="pro-drawer" id="dir-table-drawer">
+      <summary class="pro-drawer-summary">
+        <div>
+          <strong>Inspect Full 52-State Ranking Table &amp; Filters</strong>
+          <div class="small muted">Sort and filter all 50 states, D.C., and Puerto Rico across all 6 federal water pillars + climate &amp; scale</div>
+        </div>
+        <span class="drawer-cta mono">Show table</span>
+      </summary>
+      <div class="pro-drawer-body">
     <div class="card pyramid-card">
       <div class="card-head">
         <div>
@@ -1320,6 +1350,8 @@ pub fn build_national_directory_with_cities(
       </table>
     </div>
     <p class="empty-msg" id="dir-empty" hidden>No states match that filter.</p>
+      </div>
+    </details>
     </div>
 
     <div class="hub-panel" id="hub-panel-funding" data-hub-panel="funding" hidden>

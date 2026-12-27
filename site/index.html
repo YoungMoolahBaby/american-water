@@ -142,21 +142,22 @@
     <div class="card us-map-card">
       <div class="card-head">
         <div>
-          <h2 class="section-h2" style="margin:0">American Water at a Glance — All 50 States, D.C. &amp; Puerto Rico</h2>
-          <p class="card-desc">Every tile links to a full verified scorecard, city tap checks, and governance seams. Switch the lens to see where each drinking-water risk concentrates nationwide.</p>
+          <h2 class="section-h2" style="margin:0">Explore the U.S. Map — Click Any State to Preview</h2>
+          <p class="card-desc">Switch lenses to see where each water risk concentrates nationwide. Click any tile for an instant report card preview on the right, or click again to open its full page.</p>
         </div>
+        <button type="button" class="chip no-print" id="us-map-random">Surprise Me (Random State)</button>
       </div>
       <div class="us-map-controls" role="group" aria-label="Map color lens">
         <button type="button" class="chip active" data-map-lens="severity">Priority Score</button>
-        <button type="button" class="chip" data-map-lens="pfas">PFAS &gt; EPA MCL</button>
-        <button type="button" class="chip" data-map-lens="lead">Lead Lines / 1k</button>
-        <button type="button" class="chip" data-map-lens="health">CWS Health Vio</button>
+        <button type="button" class="chip" data-map-lens="pfas">PFAS &gt; EPA Limit</button>
+        <button type="button" class="chip" data-map-lens="lead">Lead Pipes / 1k</button>
+        <button type="button" class="chip" data-map-lens="health">Health Violations</button>
         <button type="button" class="chip" data-map-lens="need">Backlog / Person</button>
         <button type="button" class="chip" data-map-lens="wells">Private Wells %</button>
         <button type="button" class="chip" data-map-lens="home">Home Use (L/d)</button>
       </div>
       <div class="us-map-meta">
-        <div class="us-map-readout" id="us-map-readout">Hover or tap any state tile to inspect its federal risk profile, or click to open its full scorecard.</div>
+        <div class="us-map-readout" id="us-map-readout">Click any state tile to pin its live report card on the right — or click a second time to open it.</div>
         <div class="us-map-legend mono" aria-label="Color scale">
           <span>Lower</span>
           <span class="leg-sw" style="background:#d8eadb"></span>
@@ -167,6 +168,7 @@
           <span>Higher risk</span>
         </div>
       </div>
+      <div class="us-map-stage">
       <div class="us-map-wrap">
         <svg id="us-map-svg" viewBox="0 0 704 446" role="img" aria-label="Interactive U.S. water risk tile map covering all 50 states, D.C., and Puerto Rico">
           <a class="us-tile" href="minnesota/index.html" data-us-tile data-state="Minnesota" data-short="MN" data-tier="L4" data-rank="#49" data-driver="Lead/1k" data-m-severity="40.20" data-m-pfas="9.24" data-m-lead="17.15" data-m-health="1.80" data-m-need="2898.6" data-m-wells="20.58" data-m-home="208.0" data-lbl-severity="40.2/100 (#49 of 52)" data-lbl-pfas="9.2% (388k ppl)" data-lbl-lead="17.2 / 1k" data-lbl-health="1.8% (18 CWS)" data-lbl-need="$2,899/person" data-lbl-wells="20.6%" data-lbl-home="208 L/day">
@@ -535,7 +537,11 @@
           </a>
         </svg>
       </div>
-      <div class="us-map-foot small muted">Gold dots mark <strong>L4 Blueprint</strong> apex — <strong>100% of all 52 core U.S. jurisdictions</strong> (50 states, D.C. &amp; Puerto Rico) plus Indian Country / Tribal Nations have graduated to Goodhart-gated L4 Engineering Blueprints.</div>
+      <aside class="us-map-preview" id="us-map-preview" aria-live="polite">
+        <div class="muted small">Click any state tile on the map to inspect its drinking-water snapshot here.</div>
+      </aside>
+      </div>
+      <div class="us-map-foot small muted">Every tile across all 50 states, D.C., and Puerto Rico (plus Tribal Nations below) has a full verified report card, county/utility breakdown, and live interactive fix simulator.</div>
     </div>
     <section class="tribal-spotlight" data-tribal-overlay aria-label="Tribal Nations (Indian Country)">
       <div class="tribal-spotlight-top">
@@ -548,7 +554,16 @@
       <p class="small" style="margin:0;color:var(--ink-2)">Tracked alongside (never double-counted inside) the 52 state/territory rankings because EPA strips Tribal &amp; Alaska Native Village drinking-water needs ($4.07B in 7th DWINSA) out of every state row, CWNS excludes Tribal wastewater (tracked separately by IHS), and EPA Regions 1&ndash;10 directly regulate 599 of 748 Tribal CWS (with Navajo Nation holding the sole Tribal SDWA primacy).</p>
       <div class="tribal-spotlight-stats"><span class="tribal-stat-pill mono"><strong>748</strong> active Tribal CWS (1.1M served)</span><span class="tribal-stat-pill mono"><strong class="txt-fail">16.4%</strong> 3-yr health vio (123 CWS · 86 SV)</span><span class="tribal-stat-pill mono"><strong>7.8%</strong> UCMR 5 PFAS &gt; MCL (52k ppl)</span><span class="tribal-stat-pill mono"><strong>$4.1B</strong> separate EPA 7th DWINSA need</span><span class="tribal-stat-pill mono"><strong>8</strong> flagship Tribal utilities checked</span></div>
     </section>
-    <div class="card triage-card-wrap">
+    <details class="pro-drawer" id="dir-triage-drawer">
+      <summary class="pro-drawer-summary">
+        <div>
+          <strong>See Highest-Priority States &amp; Top-3 National Leaders by Risk</strong>
+          <div class="small muted">Uniform 6-pillar federal triage (Health Violations, PFAS, Lead, Pipe Backlog, Private Wells &amp; Home Water Use)</div>
+        </div>
+        <span class="drawer-cta mono">Show triage</span>
+      </summary>
+      <div class="pro-drawer-body">
+    <div class="card triage-card-wrap" style="margin-bottom:0">
       <div class="card-head">
         <div>
           <h2 class="section-h2" style="margin:0">Priority Triage: Highest-Severity U.S. Jurisdictions (All 53/53 L4 Blueprints Live)</h2>
@@ -648,7 +663,18 @@
         <p class="small muted" style="margin:0.45rem 0 0">Every jurisdiction is scored on the exact same 6 uniform federal datasets using equal-weighted mid-rank percentiles (0 = best of all 52, 100 = worst): (1) <strong>Tap Health Violations</strong> — EPA ECHO/SDWIS 2026 active CWS 3-year health-violation rate + 1.5&times; EPA Serious Violator rate (using system failure rates rather than raw city headcount so one large-city flag like New York City does not obscure chronic systemwide breakdowns in Puerto Rico, West Virginia, and Louisiana); (2) <strong>PFAS Exceedance</strong> — EPA UCMR 5 July 2026 average of % tested utilities and % tested population with a sample above 2024 federal PFAS MCLs; (3) <strong>Lead Density</strong> — EPA Sept 2025 updated lead + GRR lines per 1,000 Census 2025 residents; (4) <strong>Capital Backlog / Person</strong> — EPA 7th DWINSA + 2022 CWNS 20-year need divided by Census 2025 population; (5) <strong>Private-Well Blind Spot</strong> — USGS 2015 self-supplied domestic residents as % of population; (6) <strong>Home Water Use</strong> — USGS 2015 public-supply L/day. Switch to <strong>Total Scale</strong> in the toolbar below to rank by raw total people &amp; dollars hit instead of per-person severity.</p>
       </details>
     </div>
+      </div>
+    </details>
 
+    <details class="pro-drawer" id="dir-table-drawer">
+      <summary class="pro-drawer-summary">
+        <div>
+          <strong>Inspect Full 52-State Ranking Table &amp; Filters</strong>
+          <div class="small muted">Sort and filter all 50 states, D.C., and Puerto Rico across all 6 federal water pillars + climate &amp; scale</div>
+        </div>
+        <span class="drawer-cta mono">Show table</span>
+      </summary>
+      <div class="pro-drawer-body">
     <div class="card pyramid-card">
       <div class="card-head">
         <div>
@@ -775,6 +801,8 @@
       </table>
     </div>
     <p class="empty-msg" id="dir-empty" hidden>No states match that filter.</p>
+      </div>
+    </details>
     </div>
 
     <div class="hub-panel" id="hub-panel-funding" data-hub-panel="funding" hidden>
