@@ -1405,8 +1405,8 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(mi_html.contains("value=\"../arizona/index.html\""));
 
     // State-specific facts rendered cleanly with zero misleading $0M/yr or grammar glitches
-    assert!(mn_html.contains("6,582 separate public systems"));
-    assert!(!mn_html.contains("systems separate public systems"));
+    assert!(mn_html.contains("6,582 <span class=\"kpi-sub\">systems</span>"));
+    assert!(!mn_html.contains("systems systems"));
     assert!(az_html.contains("Arizona Water"));
     assert!(az_html.contains("Phoenix"));
     assert!(az_html.contains("Tucson"));
@@ -1414,9 +1414,9 @@ fn shipped_multi_state_site_links_minnesota_arizona_and_michigan() {
     assert!(az_html.contains("Gilbert"));
     assert!(az_html.contains("Tempe"));
     assert!(az_html.contains("70.5 ppt"));
-    assert!(az_html.contains("553 <span class=\"kpi-sub\">L/day at home</span>"));
+    assert!(az_html.contains("553 L/day"));
     assert!(!az_html.contains("$0M/yr"), "Arizona should say 'not yet cataloged', never $0M/yr");
-    assert!(!az_html.contains("systems separate public systems"));
+    assert!(!az_html.contains("systems systems"));
     assert!(!az_html.contains("Minnesota Water"));
     assert!(mi_html.contains("Michigan Water"));
     assert!(mi_html.contains("Detroit"));
@@ -2446,7 +2446,12 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
     );
     let mn_html = std::fs::read_to_string(repo_root().join("site/minnesota/index.html")).unwrap();
     assert!(
-        mn_html.contains("id=\"cty-export-csv\"")
+        mn_html.contains("id=\"state-hero\"")
+            && mn_html.contains("id=\"st-hero-search\"")
+            && mn_html.contains("class=\"sc-meter\"")
+            && mn_html.contains("class=\"tap-meter\"")
+            && mn_html.contains("id=\"sb-plain-summary\"")
+            && mn_html.contains("id=\"cty-export-csv\"")
             && mn_html.contains("id=\"cty-copy-link\"")
             && mn_html.contains("id=\"cty-print-brief\"")
             && mn_html.contains("id=\"cty-util-filter\"")
@@ -2456,7 +2461,7 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
             && mn_html.contains("id=\"bp-copy-brief\"")
             && mn_html.contains("id=\"bp-outreach-card\"")
             && mn_html.contains("id=\"bp-print-brief\""),
-        "site/minnesota/index.html missing county/blueprint UX controls, share-link, outreach briefing, export & print buttons"
+        "site/minnesota/index.html missing state hero, visual meters, sandbox summary, county/blueprint UX controls, share-link, outreach briefing, export & print buttons"
     );
     let app_js = std::fs::read_to_string(repo_root().join("site/app.js")).unwrap();
     assert!(

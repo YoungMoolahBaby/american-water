@@ -217,6 +217,36 @@
     });
   });
 
+  // Cross-view jump buttons (State Hero & Blueprint -> Counties, Blueprint, Sandbox, Fixes)
+  document.querySelectorAll("[data-nav-jump]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const target = btn.dataset.navJump;
+      showView(target, true);
+      if (target === "counties" && typeof window.__awSelectCounty === "function") {
+        window.__awSelectCounty("");
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+  });
+
+  // State Hero instant ZIP / county / utility lookup -> jumps into #view-counties pre-filtered
+  const stHeroForm = document.getElementById("st-hero-search-form");
+  const stHeroInput = document.getElementById("st-hero-search");
+  if (stHeroForm && stHeroInput) {
+    stHeroForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = stHeroInput.value.trim();
+      showView("counties", true);
+      if (typeof window.__awSearchCounties === "function") {
+        window.__awSearchCounties(q);
+      } else if (typeof window.__awSelectCounty === "function") {
+        window.__awSelectCounty("");
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+  }
+
   window.addEventListener("hashchange", routeFromHash);
 
   // Generic expandable table rows (scorecard, city tap rows, funding streams)
@@ -627,6 +657,23 @@
     }
     if (meta) {
       meta.textContent = "Rust WASM evaluated all " + data.total_checks + " code & unseen holdout checks in " + dt.toFixed(2) + " ms";
+    }
+
+    const plainEl = document.getElementById("sb-plain-summary");
+    if (plainEl) {
+      plainEl.hidden = false;
+      if (data.passed) {
+        plainEl.className = "sb-plain-summary sb-plain-pass";
+        plainEl.textContent = "Verdict: All " + data.total_checks + " safety, engineering, and household-bill checks pass — including hidden stress tests.";
+      } else {
+        const failed = (data.checks || []).filter((c) => !c.passed);
+        const holdFails = failed.filter((c) => c.holdout).length;
+        const names = failed.slice(0, 2).map((c) => c.name).join(", ");
+        const extra = failed.length > 2 ? " (+" + (failed.length - 2) + " more)" : "";
+        const stressNote = holdFails > 0 ? " (including " + holdFails + " hidden stress " + (holdFails === 1 ? "test" : "tests") + ")" : "";
+        plainEl.className = "sb-plain-summary sb-plain-fail";
+        plainEl.textContent = "Verdict: " + failed.length + " of " + data.total_checks + " checks failed" + stressNote + ": " + names + extra + ". Adjust sliders or pick a certified preset to see a passing design.";
+      }
     }
 
     const kpisEl = document.getElementById("sb-kpis");
@@ -2556,6 +2603,19 @@
       if (fips) pendingFips = fips;
       if (ctyData && fips) {
         selectCounty(fips, false);
+      } else {
+        loadCountiesOnce();
+      }
+    };
+
+    window.__awSearchCounties = function (query) {
+      ctyFilter = "all";
+      document.querySelectorAll("[data-cty-filter]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.ctyFilter === "all");
+      });
+      if (ctySearchEl) ctySearchEl.value = query || "";
+      if (ctyData) {
+        renderCountyList();
       } else {
         loadCountiesOnce();
       }

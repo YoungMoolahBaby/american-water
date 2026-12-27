@@ -787,7 +787,17 @@ pub fn build_site_full(
         );
     }
 
-    html.push_str(&render_scorecard_section(scorecard, fixes, cities, governance, profile));
+    html.push_str(&render_scorecard_section(
+        scorecard,
+        fixes,
+        cities,
+        governance,
+        counties,
+        blueprint,
+        national_rank,
+        has_sandbox,
+        profile,
+    ));
     html.push_str(&render_tap_section(standards, cities, fixes, st_paul_upgrade_model, profile));
     if let Some(cty) = counties {
         html.push_str(&render_counties_section(cty, asset_prefix, profile));

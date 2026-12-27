@@ -10,7 +10,7 @@ use super::charts::{
 };
 use super::{
     city_order, city_status_meta, esc, metric_status_key, metric_status_pill,
-    reading_cell_html, reading_detail_card, source_pill, standard_gap_pill,
+    reading_cell_html, reading_detail_card, source_pill, standard_gap_pill, NationalRankContext,
 };
 use crate::blueprint::{Blueprint, BlueprintPillar, BlueprintRollup};
 use crate::counties::CountyDataset;
@@ -30,11 +30,16 @@ use crate::standards::{
 use crate::{number, with_unit, Better, Scorecard, Status};
 use std::collections::{HashMap, HashSet};
 use std::fmt::Write as _;
+#[allow(clippy::too_many_arguments)]
 pub(super) fn render_scorecard_section(
     scorecard: &Scorecard,
     fixes: &Fixes,
     cities: &[CityReport],
     governance: &Governance,
+    counties: Option<&CountyDataset>,
+    blueprint: Option<&Blueprint>,
+    national_rank: Option<&NationalRankContext>,
+    has_sandbox: bool,
     profile: &Profile,
 ) -> String {
     let count = |want: fn(&Status) -> bool| scorecard.metric.iter().filter(|m| want(&m.status())).count();
@@ -44,6 +49,13 @@ pub(super) fn render_scorecard_section(
     let n_unmeas = count(|s| matches!(s, Status::NotMeasured));
     let n_notarget = count(|s| matches!(s, Status::NoTarget));
 
+    let metric_val = |id: &str| -> Option<f64> {
+        scorecard
+            .metric
+            .iter()
+            .find(|m| m.id == id)
+            .and_then(|m| m.state.value)
+    };
     let metric_opt = |id: &str| -> Option<String> {
         scorecard
             .metric
@@ -97,172 +109,404 @@ pub(super) fn render_scorecard_section(
         }
     }
 
+    let ordered_cities = city_order(cities, profile);
+    let (cty_count, cty_cws, cty_small, cty_vio, cty_open, cty_pfas, cty_lead5) =
+        if let Some(cty) = counties {
+            (
+                cty.county.len(),
+                cty.utility.len(),
+                cty.county.iter().map(|c| c.small_cws_count).sum::<u32>(),
+                cty.county.iter().map(|c| c.health_vio_cws).sum::<u32>(),
+                cty.county.iter().map(|c| c.open_vio_cws).sum::<u32>(),
+                cty.county.iter().map(|c| c.pfas_exceed_cws).sum::<u32>(),
+                cty.county.iter().map(|c| c.lead_over_5ppb_cws).sum::<u32>(),
+            )
+        } else {
+            (0, 0, 0, 0, 0, 0, 0)
+        };
+
+    let (verdict_cls, verdict_txt) = if n_behind >= 9 || (cty_open >= 20 && n_behind >= 6) {
+        ("pill-fail", "MAJOR UPGRADES NEEDED")
+    } else if n_behind >= 4 || cty_vio > 0 {
+        ("pill-warn", "TARGETED FIXES NEEDED")
+    } else {
+        ("pill-pass", "STRONG BASELINE · GAPS REMAIN")
+    };
+
+    let eyebrow = if profile.kind.is_overlay() {
+        "FEDERAL TRIBAL OVERLAY · WATER REPORT CARD"
+    } else if profile.kind == crate::profile::JurisdictionKind::Territory {
+        "TERRITORY WATER REPORT CARD"
+    } else {
+        "STATE WATER REPORT CARD"
+    };
+
+    let rank_badge = match national_rank {
+        Some(nr) => format!(
+            "<span class=\"pill pill-neutral mono\">US #{}/{} · Top Driver: {}</span>",
+            nr.rank,
+            nr.total_states,
+            esc(nr.top_driver)
+        ),
+        None => String::new(),
+    };
+
+    // Vital 1: Tap Safety & Violations
+    let (v1_val, v1_cls, v1_meter, v1_sub) = if cty_cws > 0 {
+        let flagged = (cty_vio + cty_pfas + cty_lead5).min(cty_cws as u32);
+        let pct_flagged = ((flagged as f64 / (cty_cws as f64)) * 100.0).clamp(2.0, 100.0);
+        let fill_cls = if cty_pfas > 0 || cty_open > 0 {
+            "fill-fail"
+        } else if cty_vio > 0 || cty_lead5 > 0 {
+            "fill-warn"
+        } else {
+            "fill-pass"
+        };
+        let mut details = Vec::new();
+        if cty_pfas > 0 {
+            details.push(format!("{cty_pfas} over EPA PFAS"));
+        }
+        if cty_lead5 > 0 {
+            details.push(format!("{cty_lead5} over Dutch 5 ppb lead"));
+        }
+        if let Some(lead) = metric_opt("lead_lines") {
+            details.push(format!("{} lead lines", esc(&lead.replace(" lines", ""))));
+        }
+        let sub = if details.is_empty() {
+            format!("{cty_cws} active public utilities tracked from EPA SDWIS")
+        } else {
+            details.join(" · ")
+        };
+        let meter = format!(
+            "<div class=\"zip-meter-wrap\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill {fill_cls}\" style=\"width:{pct_flagged:.1}%\"></div></div><div class=\"zip-meter-cap mono\">{cty_vio} w/ 3-yr violations · {cty_open} still open (goal: 0)</div></div>"
+        );
+        let val_cls = if cty_vio > 0 || cty_pfas > 0 {
+            "txt-fail"
+        } else if cty_lead5 > 0 {
+            "txt-warn"
+        } else {
+            "txt-pass"
+        };
+        (format!("{cty_vio} utilities"), val_cls, meter, sub)
+    } else if let Some(lead) = metric_opt("lead_lines") {
+        let sub = metric_opt("pfas")
+            .map(|p| format!("{} on PFAS-exceeding systems", esc(&p)))
+            .unwrap_or_else(|| "Compared against 0 lead lines & global PFAS caps".into());
+        (
+            esc(&lead),
+            "txt-fail",
+            "<div class=\"zip-meter-wrap\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill fill-fail\" style=\"width:100%\"></div></div><div class=\"zip-meter-cap mono\">Health &amp; Dutch goal: 0 lead lines</div></div>".into(),
+            sub,
+        )
+    } else {
+        (
+            format!("{n_behind} of {n_total} behind"),
+            "txt-warn",
+            String::new(),
+            format!("{n_at} at global level · {n_unmeas} not measured"),
+        )
+    };
+
+    // Vital 2: Water Leaks & Daily Home Use (honest when water_loss is unmeasured!)
+    let loss_v = metric_val("water_loss");
+    let home_v = metric_val("home_use");
+    let (v2_val, v2_cls, v2_meter, v2_sub) = match (loss_v, home_v) {
+        (Some(loss), Some(home)) if profile.climate != ClimateProfile::Arid && loss >= 12.0 => {
+            let max_s = (loss.max(25.0) * 1.1).max(20.0);
+            let w_pct = (loss / max_s * 100.0).clamp(4.0, 100.0);
+            let m_pct = (6.5 / max_s * 100.0).clamp(4.0, 96.0);
+            let fill_cls = if loss > 15.0 { "fill-fail" } else { "fill-warn" };
+            let meter = format!(
+                "<div class=\"zip-meter-wrap\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill {fill_cls}\" style=\"width:{w_pct:.1}%\"></div><div class=\"zip-meter-mark\" style=\"left:{m_pct:.1}%\" title=\"Netherlands benchmark: 6.5%\"></div></div><div class=\"zip-meter-cap mono\">Tick = Netherlands 6.5% · Home use: {} L/day</div></div>",
+                number(home.round())
+            );
+            (
+                format!("{loss:.1}% pipe leaks"),
+                if loss > 15.0 { "txt-fail" } else { "txt-warn" },
+                meter,
+                format!(
+                    "Home use is {} L/person/day vs. Denmark's 97 L/day",
+                    number(home.round())
+                ),
+            )
+        }
+        (loss_opt, Some(home)) => {
+            let max_s = (home.max(250.0) * 1.1).max(150.0);
+            let w_pct = (home / max_s * 100.0).clamp(4.0, 100.0);
+            let m_pct = (97.0 / max_s * 100.0).clamp(4.0, 96.0);
+            let fill_cls = if home <= 125.0 {
+                "fill-pass"
+            } else if home <= 220.0 {
+                "fill-warn"
+            } else {
+                "fill-fail"
+            };
+            let loss_note = match loss_opt {
+                Some(l) => format!("Pipe leaks avg {l:.1}% (vs. NL 6.5%)"),
+                None => "Statewide pipe-leak average not published".into(),
+            };
+            let meter = format!(
+                "<div class=\"zip-meter-wrap\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill {fill_cls}\" style=\"width:{w_pct:.1}%\"></div><div class=\"zip-meter-mark\" style=\"left:{m_pct:.1}%\" title=\"Denmark benchmark: 97 L/day\"></div></div><div class=\"zip-meter-cap mono\">Tick = Denmark 97 L/d · NL 123 L/d</div></div>"
+            );
+            let cls = if home <= 125.0 {
+                "txt-pass"
+            } else if home <= 220.0 {
+                "txt-warn"
+            } else {
+                "txt-fail"
+            };
+            (format!("{} L/day", number(home.round())), cls, meter, loss_note)
+        }
+        (Some(loss), None) => {
+            let max_s = (loss.max(25.0) * 1.1).max(20.0);
+            let w_pct = (loss / max_s * 100.0).clamp(4.0, 100.0);
+            let m_pct = (6.5 / max_s * 100.0).clamp(4.0, 96.0);
+            let fill_cls = if loss <= 7.0 {
+                "fill-pass"
+            } else if loss <= 14.0 {
+                "fill-warn"
+            } else {
+                "fill-fail"
+            };
+            let meter = format!(
+                "<div class=\"zip-meter-wrap\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill {fill_cls}\" style=\"width:{w_pct:.1}%\"></div><div class=\"zip-meter-mark\" style=\"left:{m_pct:.1}%\" title=\"Netherlands benchmark: 6.5%\"></div></div><div class=\"zip-meter-cap mono\">Tick = Netherlands 6.5% · Israel 7%</div></div>"
+            );
+            (
+                format!("{loss:.1}% pipe leaks"),
+                if loss <= 7.0 { "txt-pass" } else { "txt-warn" },
+                meter,
+                "Daily home use figure not yet published".into(),
+            )
+        }
+        (None, None) => (
+            "Not published".into(),
+            "muted",
+            String::new(),
+            "Neither statewide water loss nor home use published yet".into(),
+        ),
+    };
+
+    // Vital 3: Fragmented Utilities
+    let systems_count = metric_opt("water_systems")
+        .map(|s| s.replace(" systems", "").replace(" system", ""))
+        .unwrap_or_else(|| {
+            if cty_cws > 0 {
+                number(cty_cws as f64)
+            } else {
+                "—".into()
+            }
+        });
+    let small_pct = if cty_cws > 0 {
+        (cty_small as f64 / cty_cws as f64) * 100.0
+    } else {
+        0.0
+    };
+    let v3_meter = if cty_cws > 0 {
+        let fill_cls = if small_pct >= 75.0 {
+            "fill-fail"
+        } else if small_pct >= 50.0 {
+            "fill-warn"
+        } else {
+            "fill-pass"
+        };
+        format!(
+            "<div class=\"zip-meter-wrap\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill {fill_cls}\" style=\"width:{small_pct:.1}%\"></div></div><div class=\"zip-meter-cap mono\">{small_pct:.0}% serve &le;3,300 people · NL has 10 regional utilities</div></div>"
+        )
+    } else {
+        String::new()
+    };
+    let v3_sub = match (&scale_ratio, metric_opt("state_agencies")) {
+        (Some(ratio), Some(ag)) => format!(
+            "{} oversight bodies (vs. 1 globally) · small cities pay up to <strong>{}</strong> more/resident",
+            esc(&ag),
+            esc(ratio)
+        ),
+        (None, Some(ag)) => format!("{} oversight bodies vs. 1 unified agency in Israel &amp; Singapore", esc(&ag)),
+        _ => "Separate public systems sharing the job vs. 10 regional companies in the Netherlands".into(),
+    };
+
+    // Vital 4: 20-Year Pipe & Plant Bill
+    let need_bn_txt = metric_val("funding_need")
+        .map(|b| format!("${}B over 20 years", concentration(b)))
+        .unwrap_or_else(|| "EPA 20-year pipe & plant need".into());
+    let (v4_meter, v4_sub) = if let Some(need_m) = funding.annual_need_million {
+        if funding.has_recurring_infra_grants {
+            let grants_mid = (funding.recurring_infra_grants_low + funding.recurring_infra_grants_high) / 2.0;
+            let cov_pct = ((grants_mid / need_m.max(1.0)) * 100.0).clamp(2.0, 100.0);
+            let meter = format!(
+                "<div class=\"zip-meter-wrap\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill fill-pass\" style=\"width:{cov_pct:.1}%\"></div></div><div class=\"zip-meter-cap mono\">{cov_pct:.0}% covered by recurring grants · rest on local bills</div></div>"
+            );
+            (
+                meter,
+                format!(
+                    "{need_bn_txt} · {} grants vs. <strong>{}</strong> on local bills &amp; debt",
+                    esc(&grants_range),
+                    esc(&ratepayer_range)
+                ),
+            )
+        } else if funding.has_recurring_infra_loans {
+            let loans_range = format_millions_range(
+                funding.recurring_infra_loans_low,
+                funding.recurring_infra_loans_high,
+                "/yr",
+            );
+            (
+                "<div class=\"zip-meter-wrap\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill fill-warn\" style=\"width:28%\"></div></div><div class=\"zip-meter-cap mono\">Repayable SRF loans save interest, repaid on bills</div></div>".into(),
+                format!("{need_bn_txt} · {} SRF loans cataloged", esc(&loans_range)),
+            )
+        } else {
+            (String::new(), format!("{need_bn_txt} · see Who Pays &amp; Runs It"))
+        }
+    } else {
+        (String::new(), "Add EPA 20-year DWINSA + CWNS need in data/scorecard.toml".into())
+    };
+
+    // Plain-English 2-sentence bottom line
+    let gap_summary = if cty_cws > 0 {
+        format!(
+            "{} falls behind global water leaders on <strong>{} of {}</strong> tracked measures ({} at global level), with <strong>{}</strong> public utilities logging recent EPA health violations and <strong>{}</strong> over 2024 EPA PFAS limits.",
+            esc(&profile.name),
+            n_behind,
+            n_total,
+            n_at,
+            cty_vio,
+            cty_pfas,
+        )
+    } else {
+        format!(
+            "{} falls behind global water leaders on <strong>{} of {}</strong> tracked measures ({} at global level, {} unmeasured).",
+            esc(&profile.name),
+            n_behind,
+            n_total,
+            n_at,
+            n_unmeas,
+        )
+    };
+    let action_summary = if blueprint.is_some() {
+        "Shared regional plants, targeted grants, and block-by-block lead replacement cut household costs dramatically — search your ZIP below, pick a flagship city, or open the 10-year Blueprint."
+    } else {
+        "Search your ZIP or county below to see every local water utility and test cleanup costs live."
+    };
+
     let mut out = String::new();
     out.push_str("<section id=\"view-scorecard\" class=\"view-panel\" data-view=\"scorecard\">\n");
 
-    // Executive strip: 4 dense reality cards (adapting honestly to measured metrics & climate)
-    let pct = |n: usize| -> f64 { (n as f64) * 100.0 / (n_total.max(1) as f64) };
-    let (gap_label, gap_big, gap_sub, gap_foot) = if profile.climate == ClimateProfile::Arid {
-        if let Some(home) = metric_opt("home_use") {
-            let mut parts = Vec::new();
-            if let Some(t) = scorecard
-                .metric
-                .iter()
-                .find(|m| m.id == "home_use")
-                .and_then(|m| m.target.as_ref())
-            {
-                parts.push(format!(
-                    "vs. {} ({})",
-                    esc(&with_unit(t.value, "L")),
-                    esc(&scorecard.benchmark_name_for(&t.from, profile))
-                ));
-            }
-            if let Some(lead) = metric_opt("lead_lines") {
-                parts.push(format!("{} lead/GRR lines", esc(&lead.replace(" lines", ""))));
-            }
-            if let Some(wells) = metric_opt("private_well_people") {
-                parts.push(format!("{} on private wells", esc(&wells)));
-            }
-            (
-                "The real gap: arid demand &amp; supply",
-                esc(&home.replace(" L", "")),
-                "L/day at home",
-                parts.join(" · "),
-            )
-        } else {
-            (
-                "The real gap: arid demand &amp; supply",
-                "—".into(),
-                "not yet measured",
-                "Add sourced statewide readings in data/scorecard.toml".into(),
-            )
-        }
-    } else if let Some(lead) = metric_opt("lead_lines") {
-        let mut parts = Vec::new();
-        if let Some(pfas) = metric_opt("pfas") {
-            parts.push(format!("{} on PFAS-exceeding systems", esc(&pfas)));
-        }
-        if let Some(mn) = metric_opt("manganese_people") {
-            parts.push(format!("{} above infant manganese", esc(&mn)));
-        }
-        if let Some(wells) = metric_opt("private_well_people") {
-            parts.push(format!("{} on private wells", esc(&wells)));
-        }
-        if parts.is_empty() {
-            parts.push("Statewide PFAS and private-well counts not yet entered".into());
-        }
-        (
-            "The real gap: safe tap water",
-            esc(&lead.replace(" lines", "")),
-            "lead lines",
-            parts.join(" · "),
-        )
+    let cty_label_short = if profile.kind.is_overlay() {
+        format!("All {cty_count} Tribal Regions")
     } else {
-        (
-            "The real gap: safe tap water",
-            "—".into(),
-            "not yet measured",
-            "Add sourced statewide readings in data/scorecard.toml".into(),
-        )
+        format!("All {cty_count} Counties")
     };
-
-    let systems_count = metric_opt("water_systems")
-        .map(|s| s.replace(" systems", "").replace(" system", ""))
-        .unwrap_or_else(|| "—".into());
-    let (gov_big, gov_sub, gov_foot) = if let Some(agencies) = metric_opt("state_agencies") {
-        let foot = match &scale_ratio {
-            Some(ratio) => format!(
-                "{} separate public systems — small metro cities pay up to <strong>{}</strong> more/resident",
-                esc(&systems_count),
-                esc(ratio)
-            ),
-            None => {
-                if let Some(ul) = &profile.utilities_label {
-                    format!(
-                        "{} separate public systems (including {})",
-                        esc(&systems_count),
-                        esc(ul)
-                    )
-                } else {
-                    format!("{} separate public systems", esc(&systems_count))
-                }
-            }
-        };
-        (esc(&agencies), "vs. 1 globally", foot)
+    let search_placeholder = if profile.kind.is_overlay() {
+        "Search a Tribal region, community water system, or contaminant (e.g. Arsenic)...".to_string()
     } else {
-        let foot = if let Some(ul) = &profile.utilities_label {
-            format!(
-                "{} (EPA SDWIS) · state agency split mapped at L2",
-                esc(ul)
-            )
-        } else {
-            "Active systems (EPA SDWIS) · state agency split mapped at L2".into()
-        };
-        (esc(&systems_count), "public systems", foot)
-    };
-
-    let cap_foot = if funding.has_recurring_infra_grants {
         format!(
-            "{} recurring grants → <strong>{}</strong> left on local bills &amp; debt",
-            esc(&grants_range),
-            esc(&ratepayer_range)
+            "Search a 5-digit ZIP, county, town, or water utility in {}...",
+            profile.name
         )
-    } else if funding.has_recurring_infra_loans {
-        let loans_range = format_millions_range(
-            funding.recurring_infra_loans_low,
-            funding.recurring_infra_loans_high,
-            "/yr",
-        );
-        format!(
-            "{} revolving SRF loans cataloged · recurring state grants not yet cataloged",
-            esc(&loans_range)
-        )
-    } else if funding.annual_need_million.is_some() {
-        "Recurring state grant &amp; SRF capacities not yet cataloged — see Who Pays &amp; Runs It".into()
-    } else {
-        "Add EPA 20-year DWINSA + CWNS need in data/scorecard.toml".into()
     };
 
     let _ = write!(
         out,
-        r#"<div class="kpi-grid">
-  <article class="kpi-card">
-    <div class="kpi-label">Scorecard tally</div>
-    <div class="kpi-big mono"><span class="txt-fail">{n_behind}</span> <span class="kpi-sub">of {n_total} behind</span></div>
-    <div class="micro-bar" aria-label="Scorecard status breakdown">
-      <span class="mb-pass" style="width:{:.1}%" title="{n_at} at level"></span>
-      <span class="mb-fail" style="width:{:.1}%" title="{n_behind} behind"></span>
-      <span class="mb-muted" style="width:{:.1}%" title="{n_unmeas} not measured"></span>
-      <span class="mb-neutral" style="width:{:.1}%" title="{n_notarget} no target"></span>
+        r##"<section class="card zip-hero-card state-hero-card" id="state-hero">
+  <div class="state-hero-top">
+    <div>
+      <div class="zip-hero-eyebrow">{eyebrow} {rank_badge}</div>
+      <h1 class="zip-hero-title">How {}&rsquo;s Water Grades at a Glance</h1>
+      <p class="zip-hero-sub">Plain-English summary comparing {} against global leaders ({}) — every number linked to primary EPA, USGS, Census, and state reports.</p>
     </div>
-    <div class="kpi-foot">{n_at} at level · {n_unmeas} not measured · {n_notarget} no target</div>
-  </article>
-  <article class="kpi-card">
-    <div class="kpi-label">{gap_label}</div>
-    <div class="kpi-big mono">{gap_big} <span class="kpi-sub">{gap_sub}</span></div>
-    <div class="kpi-foot">{gap_foot}</div>
-  </article>
-  <article class="kpi-card">
-    <div class="kpi-label">Fragmented governance</div>
-    <div class="kpi-big mono">{gov_big} <span class="kpi-sub">{gov_sub}</span></div>
-    <div class="kpi-foot">{gov_foot}</div>
-  </article>
-  <article class="kpi-card">
-    <div class="kpi-label">Pipe &amp; plant capital gap</div>
-    <div class="kpi-big mono">{} <span class="kpi-sub">20-yr need</span></div>
-    <div class="kpi-foot">{cap_foot}</div>
-  </article>
-</div>
-"#,
-        pct(n_at),
-        pct(n_behind),
-        pct(n_unmeas),
-        pct(n_notarget),
+    <span class="pill {verdict_cls} mono zip-verdict-pill">{verdict_txt}</span>
+  </div>
+"##,
+        esc(&profile.name),
+        esc(&profile.name),
+        esc(profile.climate.global_peer_phrase()),
+    );
+
+    if counties.is_some() {
+        let _ = write!(
+            out,
+            r##"  <form class="zip-hero-form no-print" id="st-hero-search-form" autocomplete="off">
+    <label class="sr-only" for="st-hero-search">Find your town, ZIP code, or county in {}</label>
+    <input type="search" id="st-hero-search" class="zip-hero-input" placeholder="{}">
+    <button type="submit" id="st-hero-go" class="zip-hero-btn">Check My Tap &rarr;</button>
+  </form>
+"##,
+            esc(&profile.name),
+            esc(&search_placeholder),
+        );
+    }
+
+    // Quick-jump action row (flagship cities + counties + blueprint + live sandbox)
+    out.push_str("  <div class=\"state-hero-actions no-print\">\n");
+    if !ordered_cities.is_empty() {
+        out.push_str("    <span class=\"small muted\">Jump to a city tap report:</span>\n");
+        for c in ordered_cities.iter().take(4) {
+            let _ = writeln!(
+                out,
+                "    <a class=\"chip\" href=\"#tap/{}\" data-jump-city=\"{}\">{}</a>",
+                esc(&c.id),
+                esc(&c.id),
+                esc(&c.name),
+            );
+        }
+    }
+    if counties.is_some() {
+        let _ = writeln!(
+            out,
+            "    <button type=\"button\" class=\"chip\" data-nav-jump=\"counties\">{cty_label_short} ({cty_cws} CWS) &rarr;</button>",
+        );
+    }
+    if blueprint.is_some() {
+        out.push_str("    <button type=\"button\" class=\"chip\" data-nav-jump=\"blueprint\">10-Yr Blueprint &rarr;</button>\n");
+    }
+    if has_sandbox {
+        out.push_str("    <button type=\"button\" class=\"chip\" data-nav-jump=\"sandbox\">Try Live Fix Simulator &rarr;</button>\n");
+    }
+    out.push_str("  </div>\n");
+
+    // 4 Plain-English Vitals Tiles with visual benchmark meters
+    let _ = write!(
+        out,
+        r##"  <div class="zip-vitals-grid">
+    <article class="zip-vital">
+      <div class="zip-vital-lbl">Tap Safety &amp; Violations <span class="info-tip" tabindex="0" data-tip="Active public water systems with 3-year EPA health violations, forever chemicals (PFAS) above 2024 EPA limits, or tap lead above the Dutch 5 ppb cap.">?</span></div>
+      <div class="zip-vital-val mono {v1_cls}">{v1_val}</div>
+      {v1_meter}
+      <p class="zip-vital-sub">{v1_sub}</p>
+    </article>
+    <article class="zip-vital">
+      <div class="zip-vital-lbl">Leaks &amp; Daily Home Use <span class="info-tip" tabindex="0" data-tip="Compares pipe water loss against the Netherlands (6.5%) and daily home water use against Denmark (97 L/day) and the Netherlands (123 L/day).">?</span></div>
+      <div class="zip-vital-val mono {v2_cls}">{v2_val}</div>
+      {v2_meter}
+      <p class="zip-vital-sub">{v2_sub}</p>
+    </article>
+    <article class="zip-vital">
+      <div class="zip-vital-lbl">System Fragmentation <span class="info-tip" tabindex="0" data-tip="The Netherlands consolidated over 200 local waterworks into 10 regional public utilities; Israel and Singapore run 1 unified agency. Small systems pay far more per person to upgrade.">?</span></div>
+      <div class="zip-vital-val mono">{} <span class="kpi-sub">systems</span></div>
+      {v3_meter}
+      <p class="zip-vital-sub">{v3_sub}</p>
+    </article>
+    <article class="zip-vital">
+      <div class="zip-vital-lbl">20-Year Pipe &amp; Plant Bill <span class="info-tip" tabindex="0" data-tip="EPA 20-year Drinking Water + Clean Water upgrade need divided by 20 years, compared against recurring state grants. Repayable loans lower interest but still land on water bills.">?</span></div>
+      <div class="zip-vital-val mono">{} <span class="kpi-sub">needed</span></div>
+      {v4_meter}
+      <p class="zip-vital-sub">{v4_sub}</p>
+    </article>
+  </div>
+  <div class="zip-takeaway"><strong>Bottom line:</strong> {gap_summary} {action_summary}</div>
+</section>
+"##,
+        esc(&systems_count),
         esc(&annual_need),
     );
 
-    // Benchmarks context strip
-    out.push_str("<div class=\"bench-strip\"><div class=\"bench-strip-title\">Global benchmarks tracked</div><div class=\"bench-items\">");
+    // Collapsible global peer context (keeps page scannable while preserving full methodology)
+    let peer_names: Vec<&str> = benchmarks.iter().map(|b| b.name.as_str()).collect();
+    let _ = write!(
+        out,
+        "<details class=\"bench-details\"><summary class=\"bench-summary\">Global leaders we benchmark against: <strong>{}</strong> <span class=\"muted small\">(click for context)</span></summary><div class=\"bench-items\" style=\"margin-top:0.65rem\">",
+        esc(&peer_names.join(", ")),
+    );
     for b in &benchmarks {
         let _ = write!(out, "<div class=\"bench-item\"><strong>{}</strong>", esc(&b.name));
         if let Some(ctx) = &b.context {
@@ -271,7 +515,7 @@ pub(super) fn render_scorecard_section(
         out.push_str("</div>");
     }
     out.push_str("<div class=\"bench-item bench-future\"><strong>Extensible</strong><span>Add more global leaders (e.g. Switzerland, Tokyo, Vienna) directly in <code>data/scorecard.toml</code> — tables and governance views update automatically.</span></div>");
-    out.push_str("</div></div>\n");
+    out.push_str("</div></details>\n");
 
     // Filter toolbar
     let _ = write!(
@@ -305,7 +549,7 @@ pub(super) fn render_scorecard_section(
 "#,
     );
 
-    // Theme-grouped expandable tables
+    // Theme-grouped expandable tables with visual target meters
     let col_count = 4 + benchmarks.len();
     for theme in &themes {
         let _ = write!(
@@ -318,7 +562,7 @@ pub(super) fn render_scorecard_section(
         for b in &benchmarks {
             let _ = write!(out, "<th class=\"num\">{}</th>", esc(&b.name));
         }
-        out.push_str("<th class=\"num\">Target</th><th>Status</th></tr></thead>\n<tbody>\n");
+        out.push_str("<th class=\"num\">Target <span class=\"info-tip\" tabindex=\"0\" data-tip=\"Global best-in-class bar set by Israel, Singapore, the Netherlands, Denmark, or a zero-harm health goal.\">?</span></th><th>Status vs. Target <span class=\"info-tip\" tabindex=\"0\" data-tip=\"Shows whether this state already meets the global bar or how far behind it sits. Click any row for sources and uncertainty ranges.\">?</span></th></tr></thead>\n<tbody>\n");
 
         for m in scorecard.metric.iter().filter(|m| m.theme == *theme) {
             let st_key = metric_status_key(m.status());
@@ -333,6 +577,52 @@ pub(super) fn render_scorecard_section(
                     esc(&with_unit(t.value, &m.unit)),
                     esc(&t.from)
                 ),
+            };
+            let meter_html = match (m.state.value, &m.target) {
+                (Some(v), Some(t)) => match m.better {
+                    Better::Lower => {
+                        if t.value <= 0.0 {
+                            if v <= 0.0 {
+                                "<div class=\"sc-meter\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill fill-pass\" style=\"width:100%\"></div></div><div class=\"tap-meter-cap mono\">At 0 goal</div></div>".into()
+                            } else {
+                                "<div class=\"sc-meter\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill fill-fail\" style=\"width:100%\"></div></div><div class=\"tap-meter-cap mono\">Goal: 0</div></div>".into()
+                            }
+                        } else {
+                            let scale = v.max(t.value) * 1.12;
+                            let v_pct = ((v / scale) * 100.0).clamp(4.0, 100.0);
+                            let t_pct = ((t.value / scale) * 100.0).clamp(4.0, 96.0);
+                            let ratio = v / t.value;
+                            let (fill, cap) = if v <= t.value {
+                                ("fill-pass", "At global bar".to_string())
+                            } else if ratio < 1.5 {
+                                ("fill-warn", format!("{ratio:.1}× target"))
+                            } else {
+                                ("fill-fail", format!("{ratio:.1}× target"))
+                            };
+                            format!(
+                                "<div class=\"sc-meter\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill {fill}\" style=\"width:{v_pct:.1}%\"></div><div class=\"zip-meter-mark\" style=\"left:{t_pct:.1}%\" title=\"Target: {}\"></div></div><div class=\"tap-meter-cap mono\">{cap}</div></div>",
+                                esc(&with_unit(t.value, &m.unit)),
+                            )
+                        }
+                    }
+                    Better::Higher => {
+                        let scale = t.value.max(v).max(1e-9);
+                        let v_pct = ((v / scale) * 100.0).clamp(3.0, 100.0);
+                        let t_pct = ((t.value / scale) * 100.0).clamp(4.0, 98.0);
+                        let (fill, cap) = if v >= t.value {
+                            ("fill-pass", "Meets target".to_string())
+                        } else if v >= t.value * 0.65 {
+                            ("fill-warn", format!("{:.0}% of target", (v / t.value.max(1e-9)) * 100.0))
+                        } else {
+                            ("fill-fail", format!("{:.0}% of target", (v / t.value.max(1e-9)) * 100.0))
+                        };
+                        format!(
+                            "<div class=\"sc-meter\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill {fill}\" style=\"width:{v_pct:.1}%\"></div><div class=\"zip-meter-mark\" style=\"left:{t_pct:.1}%\" title=\"Target: {}\"></div></div><div class=\"tap-meter-cap mono\">{cap}</div></div>",
+                            esc(&with_unit(t.value, &m.unit)),
+                        )
+                    }
+                },
+                _ => String::new(),
             };
             let mut search_blob = format!("{} {} {}", m.id, m.name, m.theme);
             if let Some(n) = &m.note {
@@ -371,7 +661,7 @@ pub(super) fn render_scorecard_section(
             }
             let _ = writeln!(
                 out,
-                "<td class=\"num\">{target_html}</td><td>{}</td></tr>",
+                "<td class=\"num\">{target_html}</td><td>{}{meter_html}</td></tr>",
                 metric_status_pill(m)
             );
 
@@ -646,8 +936,8 @@ pub(super) fn render_tap_section(
         }
         out.push_str("</div>\n");
 
-        // City Tap Results Table
-        out.push_str("<div class=\"card\"><div class=\"card-head\"><h4 class=\"card-title\">Tap Water Results vs. Legal &amp; Health Bars</h4><span class=\"muted small\">Click any row for city notes &amp; regulatory basis</span></div>\n<div class=\"table-wrap\"><table class=\"data-table city-table\">\n<thead><tr><th>Contaminant</th><th>City Tap Result</th><th class=\"num\">Legal Bar</th><th class=\"num\">Health Bar</th><th>Verdict</th><th>Project Plan</th></tr></thead><tbody>\n");
+        // City Tap Results Table with visual legal/health limit meters
+        out.push_str("<div class=\"card\"><div class=\"card-head\"><h4 class=\"card-title\">Tap Water Results vs. Legal &amp; Health Bars</h4><span class=\"muted small\">Click any row for city notes &amp; regulatory basis</span></div>\n<div class=\"table-wrap\"><table class=\"data-table city-table\">\n<thead><tr><th>Contaminant</th><th>City Tap Result</th><th class=\"num\">Legal Bar <span class=\"info-tip\" tabindex=\"0\" data-tip=\"Highest level a U.S. utility is legally allowed to serve under EPA or state law. Legal does not always equal safe.\">?</span></th><th class=\"num\">Health Bar <span class=\"info-tip\" tabindex=\"0\" data-tip=\"Strict health-based goal (EPA MCLG, state health limit, or Dutch/Danish cap) set purely for human health.\">?</span></th><th>Verdict <span class=\"info-tip\" tabindex=\"0\" data-tip=\"Compares this utility's tap reading against both the legal ceiling and the stricter health goal.\">?</span></th><th>Project Plan <span class=\"info-tip\" tabindex=\"0\" data-tip=\"Shows whether an active or funded capital upgrade already closes this contaminant gap.\">?</span></th></tr></thead><tbody>\n");
         for r in &c.reading {
             let Some(std) = standards.by_id(&r.standard) else { continue };
             let status = r.evaluate(std);
@@ -667,10 +957,77 @@ pub(super) fn render_tap_section(
             } else {
                 "<span class=\"val-na\">—</span>"
             };
+            let tap_meter_html = if let Some(val) = r.value {
+                let l_val = std.legal.as_ref().map(|b| b.value).filter(|&x| x > 0.0);
+                let h_val = std.health.as_ref().map(|b| b.value).filter(|&x| x > 0.0);
+                let max_ref = l_val.unwrap_or(0.0).max(h_val.unwrap_or(0.0));
+                if max_ref > 0.0 {
+                    let scale = val.max(max_ref) * 1.15;
+                    let fill_pct = ((val / scale) * 100.0).clamp(3.0, 100.0);
+                    let fill_cls = match status {
+                        CityStatus::FailsLegal => "fill-fail",
+                        CityStatus::PassesLegalFailsHealth
+                        | CityStatus::UnregulatedAboveHealth
+                        | CityStatus::PeakAboveHealth => "fill-warn",
+                        _ => "fill-pass",
+                    };
+                    let mut marks = String::new();
+                    if let Some(lv) = l_val {
+                        let lp = ((lv / scale) * 100.0).clamp(4.0, 97.0);
+                        let _ = write!(
+                            marks,
+                            "<div class=\"tap-meter-mark-legal\" style=\"left:{lp:.1}%\" title=\"Legal bar: {} {}\"></div>",
+                            esc(&concentration(lv)),
+                            esc(&std.unit),
+                        );
+                    }
+                    if let Some(hv) = h_val {
+                        let distinct = l_val.is_none_or(|lv| (lv - hv).abs() > 1e-9);
+                        if distinct {
+                            let hp = ((hv / scale) * 100.0).clamp(4.0, 97.0);
+                            let _ = write!(
+                                marks,
+                                "<div class=\"tap-meter-mark-health\" style=\"left:{hp:.1}%\" title=\"Health bar: {} {}\"></div>",
+                                esc(&concentration(hv)),
+                                esc(&std.unit),
+                            );
+                        }
+                    }
+                    let cap = if let Some(lv) = l_val {
+                        if val > lv {
+                            format!("{:.1}× legal limit", val / lv)
+                        } else if matches!(status, CityStatus::PassesLegalFailsHealth) {
+                            let pct_l = (val / lv) * 100.0;
+                            if std.health.as_ref().is_some_and(|h| h.value == 0.0) {
+                                format!("{pct_l:.0}% of legal · health goal 0")
+                            } else {
+                                format!("{pct_l:.0}% of legal · above health")
+                            }
+                        } else {
+                            format!("{:.0}% of legal limit", (val / lv) * 100.0)
+                        }
+                    } else if let Some(hv) = h_val {
+                        if val > hv {
+                            format!("{:.1}× health bar (unregulated)", val / hv)
+                        } else {
+                            format!("{:.0}% of health bar", (val / hv) * 100.0)
+                        }
+                    } else {
+                        String::new()
+                    };
+                    format!(
+                        "<div class=\"tap-meter\"><div class=\"zip-meter-track\"><div class=\"zip-meter-fill {fill_cls}\" style=\"width:{fill_pct:.1}%\"></div>{marks}</div><div class=\"tap-meter-cap mono\">{cap}</div></div>"
+                    )
+                } else {
+                    String::new()
+                }
+            } else {
+                String::new()
+            };
             let row_key = format!("{}__{}", c.id, std.id);
             let _ = writeln!(
                 out,
-                "<tr class=\"expand-row\" data-city-std=\"{}\" data-tap-row=\"{}\" tabindex=\"0\" aria-expanded=\"false\"><td><span class=\"chev\" aria-hidden=\"true\">&#9656;</span><strong>{}</strong></td><td class=\"mono\">{}</td><td class=\"num mono\">{}</td><td class=\"num mono\">{}</td><td><span class=\"hm-badge {hm_cls}\">{}</span></td><td>{proj_badge}</td></tr>",
+                "<tr class=\"expand-row\" data-city-std=\"{}\" data-tap-row=\"{}\" tabindex=\"0\" aria-expanded=\"false\"><td><span class=\"chev\" aria-hidden=\"true\">&#9656;</span><strong>{}</strong></td><td class=\"mono\"><div>{}</div>{tap_meter_html}</td><td class=\"num mono\">{}</td><td class=\"num mono\">{}</td><td><span class=\"hm-badge {hm_cls}\">{}</span></td><td>{proj_badge}</td></tr>",
                 esc(&std.id),
                 esc(&row_key),
                 esc(&std.name),
@@ -2045,10 +2402,10 @@ pub(super) fn render_sandbox_section(
         state_models.iter().map(|m| m.gate_check.len()).sum()
     };
     let scope_note = if profile.has_wasm_sandbox {
-        "Drag any tariff, grant share, pipe size, or treatment lever below. Your browser executes the <strong>exact Rust physics and all 59 Goodhart Gate checks</strong> compiled from <code>models/*</code> into <code>explorer.wasm</code> &mdash; zero duplicated math, sub-millisecond evaluation.".to_string()
+        "Drag any slider below to test real-world upgrades in your browser. Every scenario runs the compiled Rust physics and <strong>all 59 pass/fail checks</strong> — including hidden stress tests (like +50% pollution spikes or +20% cost inflation) so fake shortcuts can&rsquo;t pass.".to_string()
     } else {
         format!(
-            "Drag any treatment contact time, pipe size, storage, conservation, or federal/state grant slider below. Your browser executes the <strong>exact {} Rust physics and all {} Goodhart Gate checks</strong> compiled from <code>models/corridor_engine</code> into <code>explorer.wasm</code> &mdash; zero duplicated math, sub-millisecond evaluation.",
+            "Drag any slider below to test real-world {} upgrades in your browser. Every scenario runs the compiled Rust physics and <strong>all {} pass/fail checks</strong> — including hidden stress tests (like +50% pollution spikes or +20% cost inflation) so fake shortcuts can&rsquo;t pass.",
             esc(&profile.name),
             total_checks,
         )
@@ -2128,17 +2485,18 @@ pub(super) fn render_sandbox_section(
   <div class="card sb-results-card">
     <div class="card-head">
       <div>
-        <h3 class="card-title" style="margin:0">Live Goodhart Gate &amp; Cost Audit</h3>
-        <p class="card-desc" id="sb-eval-meta">Executing compiled Rust physics &amp; unseen holdout stress suite</p>
+        <h3 class="card-title" style="margin:0">Live Safety, Stress-Test &amp; Cost Audit <span class="info-tip" tabindex="0" data-tip="A Goodhart Gate prevents paper shortcuts: every design must pass both day-to-day targets (CODE) and unseen stress tests (HOLDOUT) like droughts, pollution spikes, or +20% cost inflation.">?</span></h3>
+        <p class="card-desc" id="sb-eval-meta">Running compiled Rust physics &amp; hidden stress tests in your browser</p>
       </div>
       <span class="pill pill-neutral mono" id="sb-verdict-pill">&mdash;</span>
     </div>
+    <div class="sb-plain-summary" id="sb-plain-summary" hidden></div>
     <div class="sb-kpi-grid" id="sb-kpis"></div>
     <div class="sb-bars" id="sb-bars"></div>
     <div class="table-wrap" style="margin-top:0.85rem">
       <table class="data-table">
         <thead>
-          <tr><th>Type</th><th>Check</th><th class="num">Actual</th><th class="num">Req.</th><th>Result</th><th>Margin &amp; Rationale</th></tr>
+          <tr><th>Type <span class="info-tip" tabindex="0" data-tip="CODE = normal day-to-day safety, capacity &amp; bill rule. HOLDOUT = unseen stress test (e.g. +50% pollution spike or +20% cost inflation).">?</span></th><th>Safety &amp; Cost Check</th><th class="num">Result <span class="info-tip" tabindex="0" data-tip="Live predicted value calculated by the Rust physics model at your current slider settings.">?</span></th><th class="num">Target <span class="info-tip" tabindex="0" data-tip="Required safety, hydraulic, or household-bill threshold that this design must satisfy.">?</span></th><th>Status</th><th>Plain-English Margin &amp; Why</th></tr>
         </thead>
         <tbody id="sb-checks-body"></tbody>
       </table>
