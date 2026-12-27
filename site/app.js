@@ -87,6 +87,55 @@
     });
   });
 
+  // Clean "+ More filters" expandable toggle across Hub & County toolbars
+  document.querySelectorAll("[data-toggle-more]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.toggleMore);
+      if (!target) return;
+      target.hidden = !target.hidden;
+      btn.textContent = target.hidden ? "+ More filters" : "− Fewer filters";
+      btn.classList.toggle("active", !target.hidden);
+    });
+  });
+
+  // National Hub 4-Tab Switcher (Overview & Map | Compare States & Funding | All Counties | Cities & Briefings)
+  function showHubTab(target) {
+    const hubTabs = document.querySelectorAll("[data-hub-tab]");
+    const hubPanels = document.querySelectorAll("[data-hub-panel]");
+    if (!hubTabs.length || !hubPanels.length) return;
+    hubTabs.forEach((b) => {
+      const on = b.dataset.hubTab === target;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    hubPanels.forEach((p) => {
+      p.hidden = p.dataset.hubPanel !== target;
+    });
+  }
+  document.querySelectorAll("[data-hub-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => showHubTab(btn.dataset.hubTab));
+  });
+  document.querySelectorAll("[data-jump-hub]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      showHubTab(link.dataset.jumpHub);
+      const nav = document.getElementById("hub-nav-bar");
+      if (nav) nav.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  function syncHubTabFromHash() {
+    const raw = (location.hash || "").replace(/^#/, "");
+    if (raw.startsWith("compare-states=") || raw.startsWith("alloc=") || raw === "national-funding-tool" || raw === "national-l4-rollup") {
+      showHubTab("funding");
+    } else if (raw.startsWith("compare-counties=") || raw === "national-county-search") {
+      showHubTab("counties");
+    } else if (raw === "national-cities" || raw === "national-outreach-card") {
+      showHubTab("cities");
+    }
+  }
+  syncHubTabFromHash();
+  window.addEventListener("hashchange", syncHubTabFromHash);
+
   const navTabs = Array.from(document.querySelectorAll("[data-nav]"));
   const panels = Array.from(document.querySelectorAll("[data-view]"));
   const views = panels.map((p) => p.dataset.view);
@@ -1386,6 +1435,7 @@
       if (raw.startsWith("compare-states=")) {
         const ids = raw.slice("compare-states=".length).split(",").map((s) => s.trim()).filter((id) => byId[id]).slice(0, 4);
         if (ids.length > 0) {
+          showHubTab("funding");
           setMatchup(ids);
           showNtTab("compare");
           natTool.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1401,6 +1451,7 @@
           if (el && Number.isFinite(ws[idx])) el.value = String(Math.max(0, Math.min(100, ws[idx])));
         });
         if (regEffEl && qs.has("reg")) regEffEl.checked = qs.get("reg") !== "0";
+        showHubTab("funding");
         renderAllocator();
         showNtTab("allocator");
         natTool.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1633,6 +1684,7 @@
       if (raw.startsWith("compare-counties=") && ncsData) {
         const list = raw.slice("compare-counties=".length).split(",").map((s) => s.trim()).filter((f) => ncsByFips[f]).slice(0, 4);
         if (list.length > 0) {
+          showHubTab("counties");
           setNcsMatchup(list);
           showNcsTab("compare");
           ncsSection.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1787,6 +1839,14 @@
         renderNcs();
       });
     });
+    const ncsSortSel = document.getElementById("ncs-sort-select");
+    if (ncsSortSel) {
+      ncsSortSel.addEventListener("change", () => {
+        ncsSort = ncsSortSel.value || "risk";
+        ncsLimit = 25;
+        renderNcs();
+      });
+    }
     document.querySelectorAll("[data-ncs-sort]").forEach((btn) => {
       btn.addEventListener("click", () => {
         ncsSort = btn.dataset.ncsSort;
@@ -2078,6 +2138,7 @@
               .sort((a, b) => b.pop - a.pop)
               .slice(0, 3)
               .map((x) => x.fips);
+            showHubTab("counties");
             setNcsMatchup([c.fips].concat(peers));
             showNcsTab("compare");
             ncsSection.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2198,6 +2259,8 @@
     let activeFips = "";
     let pendingFips = ((location.hash || "").match(/^#counties\/(\d{5})/) || [])[1] || "";
     const ctySearchEl = document.getElementById("cty-search");
+    const ctyUtilFilterEl = document.getElementById("cty-util-filter");
+    const ctySortSel = document.getElementById("cty-sort-select");
     const sConsol = document.getElementById("cty-s-consol");
     const sEbct = document.getElementById("cty-s-ebct");
     const sLslr = document.getElementById("cty-s-lslr");
@@ -2375,8 +2438,16 @@
           '<div class="sb-kpi"><div class="sb-kpi-lbl">' + escHtml(k.label) + '</div><div class="sb-kpi-val mono">' + escHtml(k.value) + '</div><div class="sb-kpi-sub">' + escHtml(k.sub) + '</div></div>'
         ).join("");
       }
-      const utils = ctyData.utilities.filter((u) => u.fips === fips);
-      if (uTitle) uTitle.textContent = "All " + utils.length + " Active Public Water Systems in " + c.name;
+      const allUtils = ctyData.utilities.filter((u) => u.fips === fips);
+      if (ctyUtilFilterEl && pushHash !== "util-filter") ctyUtilFilterEl.value = "";
+      const uq = (ctyUtilFilterEl ? ctyUtilFilterEl.value : "").trim().toLowerCase();
+      const utils = uq
+        ? allUtils.filter((u) => {
+            const hay = (u.name + " " + u.pwsid + " " + (u.seller || "") + " " + (Array.isArray(u.vio_causes) ? u.vio_causes.join(" ") : "") + " " + (Array.isArray(u.sd) ? u.sd.join(" ") : "")).toLowerCase();
+            return hay.includes(uq);
+          })
+        : allUtils;
+      if (uTitle) uTitle.textContent = (uq ? "Showing " + utils.length + " of " + allUtils.length : "All " + allUtils.length) + " Active Public Water Systems in " + c.name;
       if (uBody) {
         const q = (ctySearchEl ? ctySearchEl.value : "").trim().toLowerCase();
         uBody.innerHTML = utils.map((u) => {
@@ -2605,8 +2676,40 @@
         downloadCsv(slugifyName(c.name) + "-" + c.fips + "-utilities.csv", headers, rows);
       });
     }
+    if (ctySortSel) {
+      ctySortSel.addEventListener("change", () => {
+        ctySort = ctySortSel.value || "risk";
+        renderCountyList();
+      });
+    }
+    if (ctyUtilFilterEl) {
+      ctyUtilFilterEl.addEventListener("input", () => {
+        if (activeFips) selectCounty(activeFips, "util-filter");
+      });
+    }
+    const CTY_PRESETS = {
+      status_quo: { consol: 15, ebct: 2, lslr: 20, well: 10, grant: 15 },
+      balanced: { consol: 90, ebct: 15, lslr: 10, well: 80, grant: 55 },
+      max: { consol: 100, ebct: 18, lslr: 6, well: 95, grant: 75 },
+    };
+    document.querySelectorAll("[data-cty-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = CTY_PRESETS[btn.dataset.ctyPreset];
+        if (!p) return;
+        document.querySelectorAll("[data-cty-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+        if (sConsol) sConsol.value = String(p.consol);
+        if (sEbct) sEbct.value = String(p.ebct);
+        if (sLslr) sLslr.value = String(p.lslr);
+        if (sWell) sWell.value = String(p.well);
+        if (sGrant) sGrant.value = String(p.grant);
+        runCountyWasm();
+      });
+    });
     [sConsol, sEbct, sLslr, sWell, sGrant].forEach((el) => {
-      if (el) el.addEventListener("input", runCountyWasm);
+      if (el) el.addEventListener("input", () => {
+        document.querySelectorAll("[data-cty-preset]").forEach((b) => b.classList.remove("active"));
+        runCountyWasm();
+      });
     });
     document.querySelectorAll('[data-nav="counties"]').forEach((btn) => {
       btn.addEventListener("click", loadCountiesOnce);

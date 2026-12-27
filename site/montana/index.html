@@ -425,7 +425,7 @@
 <div class="callout-bar">
   <div>
     <h2 class="callout-title">All 56 Montana Counties &amp; 804 Active Community Water Systems</h2>
-    <p class="callout-sub">100% primary federal records (2026Q3 &middot; July 2026 &middot; U.S. Census 2024 &middot; USGS 2015). Search any county, town, utility, PWSID, or violation contaminant (e.g. Arsenic, Nitrate, TTHM) below—click any row to inspect every active public water system inside it and run live <strong>Screening-Level Rust WASM</strong> sizing.</p>
+    <p class="callout-sub">100% primary federal records (2026Q3 &middot; July 2026 &middot; U.S. Census 2024 &middot; USGS 2015). Click any county below to inspect every active public water utility inside it and test live cleanup scenarios in your browser.</p>
   </div>
   <span class="pill pill-pass mono" id="cty-status-pill">56 Counties &middot; 804 CWS</span>
 </div>
@@ -456,31 +456,34 @@
 <div class="toolbar">
   <div class="filter-group" role="group" aria-label="Filter counties">
     <button type="button" class="chip active" data-cty-filter="all">All 56</button>
-    <button type="button" class="chip" data-cty-filter="pfas">PFAS &gt; MCL</button>
-    <button type="button" class="chip" data-cty-filter="li10">Lithium &ge; 10 ppb</button>
+    <button type="button" class="chip" data-cty-filter="pfas">PFAS Over Limit</button>
     <button type="button" class="chip" data-cty-filter="lead">Lead &gt; 5 ppb</button>
-    <button type="button" class="chip" data-cty-filter="lsl">LSL Notices</button>
-    <button type="button" class="chip" data-cty-filter="vio">3-Yr Health Vio</button>
-    <button type="button" class="chip" data-cty-filter="open">Open / Unresolved</button>
-    <button type="button" class="chip" data-cty-filter="enf">Formal Enf.</button>
-    <button type="button" class="chip" data-cty-filter="t1">Tier-1 Acute</button>
-    <button type="button" class="chip" data-cty-filter="dac">DAC Eligible</button>
-    <button type="button" class="chip" data-cty-filter="sigdef">Inspector Def.</button>
-    <button type="button" class="chip" data-cty-filter="wells30">Private Wells &ge; 30%</button>
-    <button type="button" class="chip" data-cty-filter="frag">10+ Small CWS</button>
-  </div>
-  <div class="filter-group" role="group" aria-label="Sort counties">
-    <button type="button" class="chip active" data-cty-sort="risk">Sort: Risk</button>
-    <button type="button" class="chip" data-cty-sort="pfas">Peak PFAS</button>
-    <button type="button" class="chip" data-cty-sort="lead">Peak Lead</button>
-    <button type="button" class="chip" data-cty-sort="sigdef">Inspector Def.</button>
-    <button type="button" class="chip" data-cty-sort="wells">Private Wells</button>
-    <button type="button" class="chip" data-cty-sort="home">Home Use</button>
-    <button type="button" class="chip" data-cty-sort="small">Small CWS</button>
-    <button type="button" class="chip" data-cty-sort="pop">Population</button>
+    <button type="button" class="chip" data-cty-filter="vio">Health Violations</button>
+    <button type="button" class="chip" data-cty-filter="enf">Formal Enforcement</button>
+    <button type="button" class="chip" data-cty-filter="dac">Low-Income (DAC)</button>
+    <button type="button" class="chip chip-more" data-toggle-more="cty-more-filters">+ More filters</button>
+    <span class="more-filters" id="cty-more-filters" hidden>
+      <button type="button" class="chip" data-cty-filter="open">Open / Unresolved</button>
+      <button type="button" class="chip" data-cty-filter="t1">Tier-1 Acute</button>
+      <button type="button" class="chip" data-cty-filter="lsl">Lead Pipe Notices</button>
+      <button type="button" class="chip" data-cty-filter="li10">Lithium &ge; 10 ppb</button>
+      <button type="button" class="chip" data-cty-filter="sigdef">Inspector Defects</button>
+      <button type="button" class="chip" data-cty-filter="wells30">Private Wells &ge; 30%</button>
+      <button type="button" class="chip" data-cty-filter="frag">10+ Small Utilities</button>
+    </span>
   </div>
   <div class="toolbar-right">
-    <input type="search" id="cty-search" class="search-input" placeholder="Search 5-digit ZIP, county, utility, PWSID, or Arsenic..." aria-label="Search counties or utilities">
+    <select id="cty-sort-select" class="state-select sort-select" aria-label="Sort counties">
+      <option value="risk">Sort: Priority Risk</option>
+      <option value="pfas">Sort: Peak PFAS</option>
+      <option value="lead">Sort: Peak Lead</option>
+      <option value="sigdef">Sort: Inspector Defects</option>
+        <option value="wells">Sort: Private Wells</option>
+        <option value="home">Sort: Home Water Use (L/d)</option>
+      <option value="small">Sort: Small Utilities</option>
+      <option value="pop">Sort: Population</option>
+    </select>
+    <input type="search" id="cty-search" class="search-input" placeholder="Search 5-digit ZIP, county, utility, or Arsenic..." aria-label="Search counties or utilities">
   </div>
 </div>
 
@@ -491,7 +494,7 @@
 
 <div class="cty-layout" id="cty-workspace">
   <div class="card cty-list-card">
-    <div class="small muted" style="margin-bottom:0.45rem">Click any county row to inspect all public water systems &amp; run live screening physics:</div>
+    <div class="small muted" style="margin-bottom:0.45rem">Pick any county to see every local water utility &amp; run the live fix simulator:</div>
     <div class="table-wrap cty-table-scroll">
       <table class="data-table cty-table">
         <thead>
@@ -500,8 +503,8 @@
             <th class="num">Pop</th>
             <th class="num">CWS</th>
             <th class="num">Vio</th>
-            <th class="num">Peak Lead</th>
-            <th class="num">Peak PFAS</th>
+            <th class="num">Lead</th>
+            <th class="num">PFAS</th>
           </tr>
         </thead>
         <tbody id="cty-list-tbody"></tbody>
@@ -525,65 +528,76 @@
       <div class="sb-kpi-grid" id="cty-sel-kpis" style="margin-top:0.75rem"></div>
     </div>
 
-    <div class="card" id="cty-wasm-card">
-      <div class="card-head">
-        <div>
-          <h3 class="card-title" style="margin:0">Live County Screening Simulator (Rust WASM)</h3>
-          <p class="card-desc" style="margin:0.2rem 0 0">Parametric 10-check screening model anchored to this county&rsquo;s real EPA SDWIS fragmentation, wholesale hubs, untreated GW, sanitary survey deficiencies, LSL notices, formal enforcement, LCR lead, UCMR 5 PFAS/Lithium, USGS private wells &amp; Census MHI (distinct from site-specific L4 corridor blueprints).</p>
-        </div>
-        <span class="pill pill-neutral mono" id="cty-wasm-verdict">&mdash;</span>
-      </div>
-      <div class="cty-sliders-grid" style="margin-top:0.75rem">
-        <div class="sb-ctrl">
-          <div class="sb-ctrl-head"><label for="cty-s-consol">Small-System Consolidation / Circuit-Rider</label><span class="sb-ctrl-val mono" id="cty-v-consol">85%</span></div>
-          <input type="range" id="cty-s-consol" min="0" max="100" step="5" value="85">
-        </div>
-        <div class="sb-ctrl">
-          <div class="sb-ctrl-head"><label for="cty-s-ebct">Pooled GAC+IX EBCT (PFAS)</label><span class="sb-ctrl-val mono" id="cty-v-ebct">15.0 min</span></div>
-          <input type="range" id="cty-s-ebct" min="0" max="22" step="0.5" value="15">
-        </div>
-        <div class="sb-ctrl">
-          <div class="sb-ctrl-head"><label for="cty-s-lslr">Block LSLR Horizon</label><span class="sb-ctrl-val mono" id="cty-v-lslr">10.0 yr</span></div>
-          <input type="range" id="cty-s-lslr" min="5" max="20" step="1" value="10">
-        </div>
-        <div class="sb-ctrl">
-          <div class="sb-ctrl-head"><label for="cty-s-well">Private-Well Testing &amp; POU Vouchers</label><span class="sb-ctrl-val mono" id="cty-v-well">80%</span></div>
-          <input type="range" id="cty-s-well" min="0" max="100" step="5" value="80">
-        </div>
-        <div class="sb-ctrl">
-          <div class="sb-ctrl-head"><label for="cty-s-grant">Federal / State SRF Grant Share</label><span class="sb-ctrl-val mono" id="cty-v-grant">55%</span></div>
-          <input type="range" id="cty-s-grant" min="0" max="95" step="5" value="55">
-        </div>
-      </div>
-      <div class="sb-kpi-grid" id="cty-wasm-kpis" style="margin-top:0.75rem"></div>
-      <div class="table-wrap" style="margin-top:0.75rem">
-        <table class="data-table">
-          <thead><tr><th>Type</th><th>Screening Check</th><th class="num">Actual</th><th class="num">Req.</th><th>Result</th></tr></thead>
-          <tbody id="cty-wasm-checks"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
+    <div class="card" id="cty-utils-card">
       <div class="card-head">
         <div>
           <h3 class="card-title" style="margin:0" id="cty-utils-title">Active Public Water Systems in County</h3>
-          <p class="card-desc" style="margin:0.2rem 0 0">Primary federal EPA ECHO SDWA (2026Q3) &amp; UCMR 5 (July 2026) utility-level records — sorted by population.</p>
+          <p class="card-desc" style="margin:0.2rem 0 0">Every community utility from EPA SDWA (2026Q3) &amp; UCMR 5 (July 2026), sorted largest first.</p>
+        </div>
+        <div class="toolbar-right no-print">
+          <input type="search" id="cty-util-filter" class="search-input" style="min-width:210px" placeholder="Find your town or utility..." aria-label="Filter utilities in selected county">
         </div>
       </div>
-      <div class="table-wrap cty-utils-scroll" style="margin-top:0.5rem">
+      <div class="table-wrap cty-utils-scroll" style="margin-top:0.55rem">
         <table class="data-table">
           <thead>
             <tr>
               <th>Utility &amp; PWSID</th>
               <th class="num">Pop</th>
               <th>Source</th>
-              <th class="num">3-Yr Vio</th>
-              <th class="num">Lead 90th</th>
-              <th class="num">UCMR 5 PFAS &amp; Lithium</th>
+              <th class="num">3-Yr Safety <span class="info-tip" tabindex="0" data-tip="Health-based EPA Safe Drinking Water Act violations, still-open violations, formal orders, and urgent 24-hr Tier-1 notices.">?</span></th>
+              <th class="num">Lead 90th <span class="info-tip" tabindex="0" data-tip="90th-percentile tap lead in parts per billion (ppb). U.S. Action Level is 15 ppb (10 ppb in 2027); the Netherlands cap is 5 ppb.">?</span></th>
+              <th class="num">PFAS &amp; Lithium <span class="info-tip" tabindex="0" data-tip="Peak EPA UCMR 5 forever chemicals in parts per trillion (ppt; EPA limit 4 ppt PFOA/PFOS, Denmark 2 ppt) and Lithium in ppb (EPA health reference 10 ppb).">?</span></th>
             </tr>
           </thead>
           <tbody id="cty-utils-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="cty-wasm-card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" style="margin:0">Interactive County Fix Simulator <span class="pill pill-group mono" style="font-size:0.7rem">Live Rust &rarr; WASM</span></h3>
+          <p class="card-desc" style="margin:0.2rem 0 0">Test what it takes to bring this county&rsquo;s water to global health bars—and what it costs per household. Anchored to real EPA violations, PFAS, Lithium, lead pipes, private wells &amp; local median income.</p>
+        </div>
+        <span class="pill pill-neutral mono" id="cty-wasm-verdict">&mdash;</span>
+      </div>
+      <div class="sb-presets-wrap no-print" style="margin-top:0.65rem">
+        <div class="small muted" style="margin-bottom:0.35rem;font-weight:600">Try a quick scenario (watch the 10 safety &amp; cost checks update live):</div>
+        <div class="filter-group" id="cty-wasm-presets">
+          <button type="button" class="chip" data-cty-preset="status_quo">Do Nothing (Status Quo)</button>
+          <button type="button" class="chip active" data-cty-preset="balanced">Balanced Fix (Recommended)</button>
+          <button type="button" class="chip" data-cty-preset="max">Max Protection (Fastest Cleanup)</button>
+        </div>
+      </div>
+      <div class="cty-sliders-grid" style="margin-top:0.75rem">
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-consol">Share Staff &amp; Plants Across Towns <span class="info-tip" tabindex="0" data-tip="Pooling small utilities into shared treatment hubs or circuit-rider operators cuts capital costs ~25-30%.">?</span></label><span class="sb-ctrl-val mono" id="cty-v-consol">90%</span></div>
+          <input type="range" id="cty-s-consol" min="0" max="100" step="5" value="90">
+        </div>
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-ebct">PFAS &amp; Carbon Filter Strength <span class="info-tip" tabindex="0" data-tip="Empty Bed Contact Time (EBCT) in carbon/ion-exchange beds. Longer contact (12-18 min) removes more PFAS &amp; DBP precursors.">?</span></label><span class="sb-ctrl-val mono" id="cty-v-ebct">15.0 min</span></div>
+          <input type="range" id="cty-s-ebct" min="0" max="22" step="0.5" value="15">
+        </div>
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-lslr">Lead Pipe Replacement Speed <span class="info-tip" tabindex="0" data-tip="Years to finish replacing known/potential lead service lines block-by-block. EPA's LCRI target is 10 years.">?</span></label><span class="sb-ctrl-val mono" id="cty-v-lslr">10 yr</span></div>
+          <input type="range" id="cty-s-lslr" min="5" max="20" step="1" value="10">
+        </div>
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-well">Free Private-Well Tests &amp; Filters <span class="info-tip" tabindex="0" data-tip="Share of untested private-well households offered free county lab screens + under-sink RO/GFO filter vouchers.">?</span></label><span class="sb-ctrl-val mono" id="cty-v-well">80%</span></div>
+          <input type="range" id="cty-s-well" min="0" max="100" step="5" value="80">
+        </div>
+        <div class="sb-ctrl">
+          <div class="sb-ctrl-head"><label for="cty-s-grant">Federal &amp; State Grant Funding <span class="info-tip" tabindex="0" data-tip="Share of upgrade capex paid by EPA/State Revolving Fund grants or principal forgiveness instead of local monthly water bills.">?</span></label><span class="sb-ctrl-val mono" id="cty-v-grant">55%</span></div>
+          <input type="range" id="cty-s-grant" min="0" max="95" step="5" value="55">
+        </div>
+      </div>
+      <div class="sb-kpi-grid" id="cty-wasm-kpis" style="margin-top:0.75rem"></div>
+      <div class="table-wrap" style="margin-top:0.75rem">
+        <table class="data-table">
+          <thead><tr><th>Type <span class="info-tip" tabindex="0" data-tip="CODE = normal day-to-day safety &amp; affordability rule. HOLDOUT = unseen stress test (+50% PFAS spike or +20% cost inflation).">?</span></th><th>Safety &amp; Cost Check</th><th class="num">Result</th><th class="num">Target</th><th>Status</th></tr></thead>
+          <tbody id="cty-wasm-checks"></tbody>
         </table>
       </div>
     </div>

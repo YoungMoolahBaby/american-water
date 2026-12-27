@@ -2429,6 +2429,8 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         index_html.contains("id=\"zip-hero\"")
             && index_html.contains("id=\"zip-hero-input\"")
             && index_html.contains("id=\"zip-quote-card\"")
+            && index_html.contains("id=\"hub-nav-bar\"")
+            && index_html.contains("id=\"ncs-sort-select\"")
             && index_html.contains("id=\"ncs-export-csv\"")
             && index_html.contains("id=\"nt-export-csv\"")
             && index_html.contains("id=\"nt-alloc-copy-link\"")
@@ -2440,18 +2442,21 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
             && index_html.contains("id=\"ncs-cmp-datalist\"")
             && index_html.contains("id=\"national-outreach-card\"")
             && index_html.contains("id=\"nat-copy-brief\""),
-        "site/index.html missing ZIP Quote Hero, CSV export, share-link, outreach briefing, or 2-4 County Comparator hooks"
+        "site/index.html missing ZIP Quote Hero, Hub tabs, CSV export, share-link, outreach briefing, or 2-4 County Comparator hooks"
     );
     let mn_html = std::fs::read_to_string(repo_root().join("site/minnesota/index.html")).unwrap();
     assert!(
         mn_html.contains("id=\"cty-export-csv\"")
             && mn_html.contains("id=\"cty-copy-link\"")
             && mn_html.contains("id=\"cty-print-brief\"")
+            && mn_html.contains("id=\"cty-util-filter\"")
+            && mn_html.contains("id=\"cty-sort-select\"")
+            && mn_html.contains("id=\"cty-wasm-presets\"")
             && mn_html.contains("id=\"bp-copy-link\"")
             && mn_html.contains("id=\"bp-copy-brief\"")
             && mn_html.contains("id=\"bp-outreach-card\"")
             && mn_html.contains("id=\"bp-print-brief\""),
-        "site/minnesota/index.html missing county/blueprint share-link, outreach briefing, export & print buttons"
+        "site/minnesota/index.html missing county/blueprint UX controls, share-link, outreach briefing, export & print buttons"
     );
     let app_js = std::fs::read_to_string(repo_root().join("site/app.js")).unwrap();
     assert!(

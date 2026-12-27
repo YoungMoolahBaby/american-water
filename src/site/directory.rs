@@ -989,10 +989,20 @@ pub fn build_national_directory_with_cities(
       <div id="zip-hero-switcher" class="filter-group no-print" style="margin-top:0.45rem" hidden></div>
       <div id="zip-quote-card" class="zip-quote-card" hidden></div>
     </section>
+
+    <nav class="hub-nav-bar no-print" id="hub-nav-bar" role="tablist" aria-label="Explore national water data">
+      <button type="button" class="hub-tab active" role="tab" aria-selected="true" data-hub-tab="overview">Overview &amp; U.S. Map <span class="hub-tab-count mono">53</span></button>
+      <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub-tab="funding">Compare States &amp; Funding <span class="hub-tab-count mono">107 L4</span></button>
+      <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub-tab="counties">All Counties &amp; Comparator <span class="hub-tab-count mono">{}</span></button>
+      <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub-tab="cities">Flagship Cities &amp; Briefings <span class="hub-tab-count mono">{total_cities}</span></button>
+    </nav>
+
+    <div class="hub-panel" id="hub-panel-overview" data-hub-panel="overview">
 "#,
         esc(&number(total_counties as f64)),
         esc(&number(total_active_cws as f64)),
         esc(&number(total_headroom_mgd.round())),
+        esc(&number(total_counties as f64)),
     );
     if let Some(apex) = rows.iter().find(|r| r.tier == PyramidTier::L4Blueprint) {
         let _ = write!(
@@ -1003,9 +1013,9 @@ pub fn build_national_directory_with_cities(
         <strong>{}</strong> is our flagship L4 engineering apex — part of <strong>53/53 L4 jurisdictions (107 CortenForge Goodhart-gated models)</strong> all running live in your browser via Rust&rarr;WASM.
       </div>
       <div class="vision-actions">
-        <a class="vision-cta" href="#national-county-search">Search ZIP or {} Counties &darr;</a>
-        <a class="vision-cta" href="#national-funding-tool">Compare States &amp; Allocate Funding &darr;</a>
-        <a class="vision-cta" href="{}">Open {} L4 Blueprint &amp; Live WASM &rarr;</a>
+        <a class="vision-cta" href="#national-county-search" data-jump-hub="counties">Browse All {} Counties &rarr;</a>
+        <a class="vision-cta" href="#national-funding-tool" data-jump-hub="funding">Compare States &amp; Funding &rarr;</a>
+        <a class="vision-cta" href="{}">Open {} L4 Blueprint &rarr;</a>
       </div>
     </div>
 "##,
@@ -1354,6 +1364,9 @@ pub fn build_national_directory_with_cities(
       </table>
     </div>
     <p class="empty-msg" id="dir-empty" hidden>No states match that filter.</p>
+    </div>
+
+    <div class="hub-panel" id="hub-panel-funding" data-hub-panel="funding" hidden>
 "#,
     );
     let mut l4_rows: Vec<&StateDirectoryRow> = all_rows
@@ -1495,7 +1508,10 @@ pub fn build_national_directory_with_cities(
     if total_counties > 0 {
         let _ = write!(
             html,
-            r##"    <section class="card nc-card" id="national-county-search" data-counties-index="counties_index.json" data-zips-index="zips_index.json" aria-label="National All-County Search and Comparator">
+            r##"    </div>
+
+    <div class="hub-panel" id="hub-panel-counties" data-hub-panel="counties" hidden>
+    <section class="card nc-card" id="national-county-search" data-counties-index="counties_index.json" data-zips-index="zips_index.json" aria-label="National All-County Search and Comparator">
       <div class="card-head">
         <div>
           <h2 class="section-h2" style="margin:0">Search &amp; Compare Any U.S. ZIP, County, Parish &amp; Tribal Region ({} Counties + 10 Tribal Regions · {} Active CWS)</h2>
@@ -1511,38 +1527,41 @@ pub fn build_national_directory_with_cities(
       <div class="toolbar">
         <div class="filter-group" role="group" aria-label="Filter all U.S. counties">
           <button type="button" class="chip active" data-ncs-filter="all">All <span class="mono">{}</span></button>
-          <button type="button" class="chip" data-ncs-filter="pfas">PFAS &gt; EPA MCL</button>
-          <button type="button" class="chip" data-ncs-filter="li10">Lithium &ge; 10 ppb</button>
+          <button type="button" class="chip" data-ncs-filter="pfas">PFAS Over Limit</button>
           <button type="button" class="chip" data-ncs-filter="lead5">Lead &gt; 5 ppb</button>
-          <button type="button" class="chip" data-ncs-filter="lsl">LSL Notices</button>
-          <button type="button" class="chip" data-ncs-filter="vio">3-Yr Health Vio</button>
-          <button type="button" class="chip" data-ncs-filter="open">Open / Unresolved</button>
+          <button type="button" class="chip" data-ncs-filter="vio">Health Violations</button>
           <button type="button" class="chip" data-ncs-filter="enf">Formal Enforcement</button>
-          <button type="button" class="chip" data-ncs-filter="t1">Tier-1 Acute</button>
-          <button type="button" class="chip" data-ncs-filter="dac">DAC Eligible (Low-MHI)</button>
-          <button type="button" class="chip" data-ncs-filter="sigdef">Inspector Deficiencies</button>
-          <button type="button" class="chip" data-ncs-filter="untreated">Untreated GW</button>
-          <button type="button" class="chip" data-ncs-filter="wells30">Private Wells &ge; 30%</button>
-          <button type="button" class="chip" data-ncs-filter="frag">15+ Small CWS</button>
-          <button type="button" class="chip" data-ncs-filter="tribal">Tribal Regions</button>
-        </div>
-        <div class="filter-group" role="group" aria-label="Sort all U.S. counties">
-          <button type="button" class="chip active" data-ncs-sort="risk">Sort: Priority Risk</button>
-          <button type="button" class="chip" data-ncs-sort="enf">Formal Enf.</button>
-          <button type="button" class="chip" data-ncs-sort="open">Open Vio CWS</button>
-          <button type="button" class="chip" data-ncs-sort="mhi">Lowest MHI</button>
-          <button type="button" class="chip" data-ncs-sort="pfas">Peak PFAS</button>
-          <button type="button" class="chip" data-ncs-sort="lithium">Peak Lithium</button>
-          <button type="button" class="chip" data-ncs-sort="lead">Peak Lead</button>
-          <button type="button" class="chip" data-ncs-sort="lsl">LSL Notices</button>
-          <button type="button" class="chip" data-ncs-sort="vio">Health Vio CWS</button>
-          <button type="button" class="chip" data-ncs-sort="sigdef">Inspector Def.</button>
-          <button type="button" class="chip" data-ncs-sort="wells">Private Wells</button>
-          <button type="button" class="chip" data-ncs-sort="home">Home Use (L/d)</button>
-          <button type="button" class="chip" data-ncs-sort="small">Small Systems</button>
-          <button type="button" class="chip" data-ncs-sort="pop">Population</button>
+          <button type="button" class="chip" data-ncs-filter="dac">Low-Income (DAC)</button>
+          <button type="button" class="chip chip-more" data-toggle-more="ncs-more-filters">+ More filters</button>
+          <span class="more-filters" id="ncs-more-filters" hidden>
+            <button type="button" class="chip" data-ncs-filter="open">Open / Unresolved</button>
+            <button type="button" class="chip" data-ncs-filter="t1">Tier-1 Acute</button>
+            <button type="button" class="chip" data-ncs-filter="lsl">Lead Pipe Notices</button>
+            <button type="button" class="chip" data-ncs-filter="li10">Lithium &ge; 10 ppb</button>
+            <button type="button" class="chip" data-ncs-filter="sigdef">Inspector Defects</button>
+            <button type="button" class="chip" data-ncs-filter="untreated">Untreated GW</button>
+            <button type="button" class="chip" data-ncs-filter="wells30">Private Wells &ge; 30%</button>
+            <button type="button" class="chip" data-ncs-filter="frag">15+ Small Utilities</button>
+            <button type="button" class="chip" data-ncs-filter="tribal">Tribal Regions</button>
+          </span>
         </div>
         <div class="toolbar-right">
+          <select id="ncs-sort-select" class="state-select sort-select" aria-label="Sort all U.S. counties">
+            <option value="risk">Sort: Priority Risk</option>
+            <option value="enf">Sort: Formal Enforcement</option>
+            <option value="open">Sort: Open Violations</option>
+            <option value="pfas">Sort: Peak PFAS</option>
+            <option value="lithium">Sort: Peak Lithium</option>
+            <option value="lead">Sort: Peak Lead</option>
+            <option value="lsl">Sort: Lead Pipe Notices</option>
+            <option value="mhi">Sort: Lowest Income (MHI)</option>
+            <option value="vio">Sort: 3-Yr Health Violations</option>
+            <option value="sigdef">Sort: Inspector Defects</option>
+            <option value="wells">Sort: Private Wells</option>
+            <option value="home">Sort: Home Water Use (L/d)</option>
+            <option value="small">Sort: Small Utilities</option>
+            <option value="pop">Sort: Population</option>
+          </select>
           <input type="search" id="ncs-search" class="search-input" placeholder="Type 5-digit ZIP (55101), county, Tribal region, or Arsenic..." aria-label="Search by ZIP, county, Tribal region, or contaminant">
           <button type="button" class="chip no-print" id="ncs-export-csv">Export Filtered CSV</button>
         </div>
@@ -1556,9 +1575,9 @@ pub fn build_national_directory_with_cities(
               <th class="num">Pop &amp; Private Wells</th>
               <th class="num">Home Use</th>
               <th class="num">Active CWS</th>
-              <th class="num">3-Yr Health Vio &amp; Causes</th>
-              <th class="num">Peak Lead (90th)</th>
-              <th class="num">UCMR 5 PFAS &amp; Lithium</th>
+              <th class="num">3-Yr Safety &amp; Causes <span class="info-tip" tabindex="0" data-tip="Health-based EPA Safe Drinking Water Act violations, open violations, formal orders, and urgent Tier-1 acute notices.">?</span></th>
+              <th class="num">Lead 90th <span class="info-tip" tabindex="0" data-tip="Peak utility 90th-percentile tap lead (ppb). U.S. Action Level: 15 ppb (10 ppb in 2027); Netherlands bar: 5 ppb.">?</span></th>
+              <th class="num">PFAS &amp; Lithium <span class="info-tip" tabindex="0" data-tip="Peak UCMR 5 forever chemicals (ppt; EPA limit 4 ppt PFOA/PFOS, Denmark 2 ppt) and Lithium (ppb; EPA health reference 10 ppb).">?</span></th>
               <th>Explore</th>
             </tr>
           </thead>
@@ -1609,7 +1628,10 @@ pub fn build_national_directory_with_cities(
             esc(&number(total_counties as f64)),
             esc(&number(total_counties as f64)),
         );
+    } else {
+        html.push_str("    </div>\n    <div class=\"hub-panel\" id=\"hub-panel-counties\" data-hub-panel=\"counties\" hidden>\n");
     }
+    html.push_str("    </div>\n\n    <div class=\"hub-panel\" id=\"hub-panel-cities\" data-hub-panel=\"cities\" hidden>\n");
     html.push_str(&render_national_cities_section(cities));
     let l4_saved_all_bn: f64 = all_rows.iter().map(|r| r.l4_capex_saved_m).sum::<f64>() / 1000.0;
     let l4_models_all: usize = all_rows.iter().map(|r| r.l4_models_count).sum();
@@ -1647,6 +1669,7 @@ pub fn build_national_directory_with_cities(
         cities,
         total_wells,
     ));
+    html.push_str("    </div>\n");
     html.push_str(
         r#"  </main>
 
