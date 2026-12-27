@@ -1448,6 +1448,199 @@ code {
   color: var(--ink);
 }
 
+/* Instant Robinhood/Yahoo-Finance-style ZIP Water Quote Hero */
+.zip-hero-card {
+  border-top: 4px solid var(--accent);
+  background: linear-gradient(180deg, #f4f8fc 0%, var(--surface) 45%);
+  padding: 1.35rem 1.4rem;
+}
+.zip-hero-eyebrow {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.zip-hero-title {
+  margin: 0;
+  font-size: 1.65rem;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.zip-hero-sub {
+  margin: 0.35rem 0 0.9rem;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  max-width: 74ch;
+}
+.zip-hero-form {
+  display: flex;
+  gap: 0.55rem;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.zip-hero-input {
+  flex: 1 1 280px;
+  min-width: 220px;
+  padding: 0.72rem 0.95rem;
+  font-size: 1.02rem;
+  font-family: var(--sans);
+  border: 2px solid var(--border-strong);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+}
+.zip-hero-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
+}
+.zip-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.68rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zip-hero-btn:hover { background: #0b3a63; }
+.zip-hero-examples {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-top: 0.65rem;
+}
+.zip-quote-card {
+  margin-top: 1.05rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+.zip-quote-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+.zip-quote-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+.zip-quote-name {
+  margin: 0;
+  font-size: 1.32rem;
+  line-height: 1.2;
+}
+.zip-verdict-pill {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  letter-spacing: 0.02em;
+}
+.zip-vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.85rem;
+}
+.zip-vital {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+.zip-vital-lbl {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.zip-vital-val {
+  font-size: 1.15rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.zip-vital-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.zip-meter-wrap { margin: 0.2rem 0 0.1rem; }
+.zip-meter-track {
+  position: relative;
+  height: 7px;
+  border-radius: 99px;
+  background: #e2e8f0;
+  overflow: visible;
+}
+.zip-meter-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+.zip-meter-fill.fill-pass { background: #15803d; }
+.zip-meter-fill.fill-warn { background: #b45309; }
+.zip-meter-fill.fill-fail { background: #b91c1c; }
+.zip-meter-mark {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 13px;
+  background: #0f172a;
+  border-radius: 1px;
+}
+.zip-meter-cap {
+  font-size: 0.67rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+.zip-takeaway {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 7px;
+  background: #f0f6fc;
+  border-left: 3.5px solid var(--accent);
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+.zip-quote-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+@media (max-width: 960px) {
+  .zip-vitals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .zip-vitals-grid { grid-template-columns: 1fr; }
+  .zip-hero-title { font-size: 1.35rem; }
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);

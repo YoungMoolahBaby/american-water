@@ -964,6 +964,31 @@ pub fn build_national_directory_with_cities(
   </header>
 
   <main class="container main-content" id="national-directory">
+    <section class="card zip-hero-card" id="zip-hero" aria-label="Check Your Tap Water by ZIP or County">
+      <div class="zip-hero-head">
+        <div>
+          <div class="zip-hero-eyebrow mono">Instant Tap-Water Report Card &middot; All 34,877 U.S. ZIPs &middot; 49,213 Utilities</div>
+          <h1 class="zip-hero-title">Check your tap water in 5 seconds.</h1>
+          <p class="zip-hero-sub">Enter any 5-digit U.S. ZIP code or county to see forever chemicals (PFAS), lead, recent safety violations, private-well risk, and what actually fixes it&mdash;translated into plain English alongside U.S. limits and European health bars.</p>
+        </div>
+      </div>
+      <div class="zip-hero-form no-print">
+        <input type="search" id="zip-hero-input" class="zip-hero-input" list="ncs-cmp-datalist" placeholder="Type any 5-digit ZIP (e.g. 55101) or county name..." autocomplete="off" aria-label="Enter 5-digit U.S. ZIP code or county">
+        <button type="button" class="zip-hero-btn" id="zip-hero-go">Check Water</button>
+      </div>
+      <div class="zip-hero-examples no-print">
+        <span class="small muted">Try one:</span>
+        <button type="button" class="chip" data-zip-try="55101">55101 &middot; St. Paul, MN</button>
+        <button type="button" class="chip" data-zip-try="55082">55082 &middot; Washington Co., MN</button>
+        <button type="button" class="chip" data-zip-try="93301">93301 &middot; Kern Co., CA</button>
+        <button type="button" class="chip" data-zip-try="25301">25301 &middot; Charleston, WV</button>
+        <button type="button" class="chip" data-zip-try="00901">00901 &middot; San Juan, PR</button>
+        <button type="button" class="chip" data-zip-try="86515">86515 &middot; Window Rock (Tribal)</button>
+      </div>
+      <div class="small muted" id="zip-hero-status" style="margin-top:0.5rem" hidden></div>
+      <div id="zip-hero-switcher" class="filter-group no-print" style="margin-top:0.45rem" hidden></div>
+      <div id="zip-quote-card" class="zip-quote-card" hidden></div>
+    </section>
 "#,
         esc(&number(total_counties as f64)),
         esc(&number(total_active_cws as f64)),

@@ -2424,9 +2424,12 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
         );
     }
 
-    // One-click CSV export, Print-to-PDF board briefing, Shareable Deep Links, Outreach Memo & 2-4 County Comparator hooks
+    // One-click CSV export, Print-to-PDF board briefing, Shareable Deep Links, Outreach Memo, ZIP Quote Hero & 2-4 County Comparator hooks
     assert!(
-        index_html.contains("id=\"ncs-export-csv\"")
+        index_html.contains("id=\"zip-hero\"")
+            && index_html.contains("id=\"zip-hero-input\"")
+            && index_html.contains("id=\"zip-quote-card\"")
+            && index_html.contains("id=\"ncs-export-csv\"")
             && index_html.contains("id=\"nt-export-csv\"")
             && index_html.contains("id=\"nt-alloc-copy-link\"")
             && index_html.contains("id=\"nt-cmp-copy-link\"")
@@ -2437,7 +2440,7 @@ fn workspace_cross_check_catches_triage_scorecard_drift() {
             && index_html.contains("id=\"ncs-cmp-datalist\"")
             && index_html.contains("id=\"national-outreach-card\"")
             && index_html.contains("id=\"nat-copy-brief\""),
-        "site/index.html missing CSV export, share-link, outreach briefing, or 2-4 County Comparator hooks"
+        "site/index.html missing ZIP Quote Hero, CSV export, share-link, outreach briefing, or 2-4 County Comparator hooks"
     );
     let mn_html = std::fs::read_to_string(repo_root().join("site/minnesota/index.html")).unwrap();
     assert!(

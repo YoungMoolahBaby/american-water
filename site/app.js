@@ -1449,6 +1449,8 @@
   const ncsSection = document.getElementById("national-county-search");
   if (ncsSection) {
     let ncsData = null;
+    let ncsReadyResolve = null;
+    const ncsReadyPromise = new Promise((res) => { ncsReadyResolve = res; });
     let ncsByFips = {};
     let ncsLabelToFips = {};
     let ncsFilter = "all";
@@ -1908,17 +1910,282 @@
           }
         });
         if (dl && frag) dl.appendChild(frag);
+        if (ncsReadyResolve) ncsReadyResolve(ncsData);
         syncCmpInputs();
         renderNcsCompare();
         applyNcsCompareHash();
         window.addEventListener("hashchange", applyNcsCompareHash);
         renderNcs();
       } catch (err) {
+        if (ncsReadyResolve) ncsReadyResolve(null);
         if (ncsStatus) {
           ncsStatus.textContent = "All-county index unavailable (" + err.message + "). Open via GitHub Pages or a local HTTP server in site/ (browsers block fetch() on file://).";
         }
       }
     })();
+
+    // ---- Instant Robinhood/Yahoo-Finance-Style ZIP Water Quote Hero (#zip-hero) ----
+    const zipHero = document.getElementById("zip-hero");
+    const zipInput = document.getElementById("zip-hero-input");
+    const zipGoBtn = document.getElementById("zip-hero-go");
+    const zipStatus = document.getElementById("zip-hero-status");
+    const zipSwitcher = document.getElementById("zip-hero-switcher");
+    const zipQuote = document.getElementById("zip-quote-card");
+
+    if (zipHero && zipInput && zipQuote) {
+      let heroActiveZip = "";
+      let heroActiveFips = "";
+
+      function renderMeter(val, maxScale, barPos, barLbl, fillCls) {
+        const pct = Math.max(0, Math.min(100, (val / Math.max(maxScale, 1e-6)) * 100));
+        const markPct = Math.max(2, Math.min(96, (barPos / Math.max(maxScale, 1e-6)) * 100));
+        return '<div class="zip-meter-wrap"><div class="zip-meter-track"><div class="zip-meter-fill ' + fillCls + '" style="width:' + pct.toFixed(1) + '%"></div><div class="zip-meter-mark" style="left:' + markPct.toFixed(1) + '%" title="' + escHtml(barLbl) + '"></div></div><div class="zip-meter-cap mono">' + escHtml(barLbl) + '</div></div>';
+      }
+
+      function renderZipQuoteCard(c, zipCode) {
+        if (!c) return;
+        heroActiveFips = c.fips;
+        heroActiveZip = zipCode || "";
+
+        const stTitle = c.ov ? "Indian Country (Federal Tribal Overlay)" : c.st.replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+        const countyUrl = c.st + "/index.html#counties/" + c.fips;
+        const bpUrl = c.st + "/index.html#blueprint";
+
+        // Plain-English overall signal badge
+        let badgeCls = "pill-pass";
+        let badgeTxt = "MEETS U.S. & GLOBAL HEALTH BARS";
+        if (c.t1 > 0 || c.enf > 0 || c.ovio > 0) {
+          badgeCls = "pill-fail";
+          badgeTxt = "ACTION NEEDED — ACTIVE VIOLATIONS OR ENFORCEMENT";
+        } else if (c.pex > 0 || c.vio > 0 || (c.lead !== null && c.lead > 10)) {
+          badgeCls = "pill-fail";
+          badgeTxt = "ABOVE U.S. LEGAL PFAS, LEAD OR SAFETY LIMIT";
+        } else if ((c.lead !== null && c.lead > 5) || (c.pfas !== null && c.pfas > 2) || (c.up > 0 && c.up_ppt >= 10) || (c.li10 > 0) || c.lsl > 0 || c.sd > 0) {
+          badgeCls = "pill-warn";
+          badgeTxt = "PASSES U.S. LAW, FAILS EUROPEAN HEALTH BARS";
+        }
+
+        // Tile 1: Forever Chemicals (PFAS) & Lithium
+        const pfasVal = c.pfas !== null ? c.pfas.toFixed(1) + " ppt " + (c.pn || "PFAS") : (c.up > 0 && c.up_ppt !== null ? c.up_ppt.toFixed(1) + " ppt " + (c.up_nm || "Short-Chain") : "None detected");
+        const pfasCls = c.pex > 0 ? "txt-fail" : ((c.pfas !== null && c.pfas > 2) || (c.up > 0 && c.up_ppt >= 10) || c.li10 > 0 ? "txt-warn" : "txt-pass");
+        const pfasNotes = [];
+        if (c.pfas !== null) {
+          const is10 = c.pn === "PFHxS" || c.pn === "PFNA" || c.pn === "HFPO-DA";
+          const epaLim = is10 ? 10 : 4;
+          pfasNotes.push(c.pex > 0
+            ? (c.pfas / epaLim).toFixed(1) + "× EPA's " + epaLim + " ppt legal limit (" + c.pex + " utility over MCL)"
+            : (c.pfas > 2 ? "Under EPA's " + epaLim + " ppt limit, " + (c.pfas / 2).toFixed(1) + "× Denmark's 2 ppt health bar" : "Below both EPA & Denmark's 2 ppt bar"));
+        } else {
+          pfasNotes.push("No regulated PFAS above EPA reporting limits in latest UCMR 5 tests");
+        }
+        if (c.up > 0 && c.up_ppt !== null) {
+          pfasNotes.push("Plus " + c.up_ppt.toFixed(1) + " ppt unregulated " + (c.up_nm || "short-chain PFAS") + " (" + c.up + " CWS)");
+        }
+        if (c.li !== null && c.li >= 10) {
+          pfasNotes.push("Lithium " + c.li.toFixed(0) + " ppb (" + (c.li / 10).toFixed(1) + "× EPA 10 ppb health reference)");
+        }
+        const pfasMeterVal = c.pfas !== null ? c.pfas : 0;
+        const pfasMeterMax = Math.max(20, pfasMeterVal * 1.15);
+        const pfasMeter = renderMeter(pfasMeterVal, pfasMeterMax, 4.0, "EPA 4 ppt PFOA/PFOS limit (Denmark: 2 ppt)", c.pex > 0 ? "fill-fail" : (pfasMeterVal > 2 ? "fill-warn" : "fill-pass"));
+
+        // Tile 2: Lead & Old Pipes
+        const leadVal = c.lead !== null ? c.lead.toFixed(1) + " ppb" : "No recent test";
+        const leadCls = c.lead !== null && c.lead > 10 ? "txt-fail" : ((c.lead !== null && c.lead > 5) || c.lsl > 0 ? "txt-warn" : "txt-pass");
+        const leadNotes = [];
+        if (c.lead !== null) {
+          if (c.lead > 15) leadNotes.push("Above EPA's 15 ppb Action Level (" + c.l5 + " utilities > 5 ppb)");
+          else if (c.lead > 10) leadNotes.push("Passes today's 15 ppb rule, fails EPA's 2027 10 ppb rule & Dutch 5 ppb bar");
+          else if (c.lead > 5) leadNotes.push("Legal in the U.S., but exceeds the Netherlands' 5 ppb limit (" + c.l5 + " utilities > 5 ppb)");
+          else leadNotes.push("Peak utility 90th-percentile tap lead sits under the Dutch 5 ppb bar");
+        }
+        if (c.lsl > 0) leadNotes.push(c.lsl + " utility/utilities formally warned customers of known or potential lead pipes");
+        const leadMeterVal = c.lead !== null ? c.lead : 0;
+        const leadMeter = renderMeter(leadMeterVal, Math.max(20, leadMeterVal * 1.15), 5.0, "Dutch 5 ppb bar (U.S. EPA Action Level: 15 ppb)", leadMeterVal > 10 ? "fill-fail" : (leadMeterVal > 5 ? "fill-warn" : "fill-pass"));
+
+        // Tile 3: Safety & Enforcement Record (Last 3 Yrs)
+        const vioVal = c.vio === 0 && c.enf === 0 && c.t1 === 0 ? "0 health violations" : (c.vio + " " + (c.vio === 1 ? "utility" : "utilities") + " w/ violations");
+        const vioCls = (c.ovio > 0 || c.enf > 0 || c.t1 > 0) ? "txt-fail" : (c.vio > 0 || c.sd > 0 ? "txt-warn" : "txt-pass");
+        const vioNotes = [];
+        if (c.ovio > 0) vioNotes.push(c.ovio + " still unresolved/open right now");
+        if (c.enf > 0) vioNotes.push(c.enf + " under formal EPA/state enforcement orders");
+        if (c.t1 > 0) vioNotes.push(c.t1 + " issued urgent 24-hr Tier-1 acute notices");
+        if (Array.isArray(c.vc) && c.vc.length > 0) vioNotes.push("Top issues: " + c.vc.slice(0, 3).join(", "));
+        if (c.sd > 0) vioNotes.push(c.sd + " flagged for physical defects in latest state inspection");
+        if (vioNotes.length === 0) vioNotes.push("Clean 3-year EPA health-violation and formal enforcement record across all " + c.cws + " systems");
+
+        // Tile 4: Private Wells, Water Use & Grant Eligibility
+        const wellPct = (c.w !== null && c.pop > 0) ? Math.min(100, (c.w / c.pop) * 100) : null;
+        const wellVal = wellPct !== null ? Math.round(wellPct) + "% private wells" : (c.mhi ? "$" + Math.round(c.mhi / 1000) + "k median income" : c.cws + " public systems");
+        const wellCls = (wellPct !== null && wellPct >= 30) || c.dac ? "txt-warn" : "";
+        const wellNotes = [];
+        if (c.w !== null) wellNotes.push(c.w.toLocaleString() + " residents rely on private wells exempt from federal EPA testing");
+        if (c.hl !== null) wellNotes.push("Home water use averages " + Math.round(c.hl) + " L/person/day (" + (c.hl / 97).toFixed(1) + "× Denmark's 97 L/day)");
+        if (c.mhi !== null) wellNotes.push("Median household income $" + c.mhi.toLocaleString() + (c.dac ? " — Disadvantaged Community (qualifies for federal grant forgiveness)" : ""));
+
+        // Plain-English 2-sentence takeaway ("What this means & what fixes it")
+        const takes = [];
+        if (c.ovio > 0 || c.enf > 0 || c.t1 > 0) {
+          takes.push("At least one local utility has unresolved safety violations or active state/EPA enforcement—open the utility list below to see the exact system and contaminant peak.");
+        } else if (c.pex > 0) {
+          takes.push("Local tap water tested above EPA's 2024 forever-chemical (PFAS) limits; activated carbon or ion-exchange filters remove this reliably, and pooling plants with neighboring towns typically cuts upgrade costs ~25–30%.");
+        } else if (c.lead !== null && c.lead > 5) {
+          takes.push("Tap lead passes today's federal rule on paper but exceeds the Netherlands' 5 ppb health standard—accelerated block lead-pipe replacement plus corrosion control closes the gap.");
+        } else if (c.li !== null && c.li >= 10) {
+          takes.push("Elevated natural Lithium (" + c.li.toFixed(0) + " ppb) was detected under EPA UCMR 5; standard carbon filters do not remove Lithium, so reverse osmosis or selective ion exchange is required.");
+        } else if (c.up > 0 && c.up_ppt >= 10) {
+          takes.push("Regulated PFAS are low, but unregulated short-chain PFAS (" + c.up_ppt.toFixed(1) + " ppt " + (c.up_nm || "") + ") were detected—short-chain compounds break through standard carbon quickly and require dedicated ion-exchange polishing.");
+        } else {
+          takes.push("Public water utilities here meet current federal and global headline bars; the main focus is maintaining pipes, testing private wells, and preventing small-system operator turnover.");
+        }
+        if (c.sm >= 10) {
+          takes.push("With " + c.sm + " small utilities (<=3,300 people) sharing this county, regionalizing or tying into nearby wholesale hubs (" + (c.wh || 0) + " existing hubs) is the fastest way to keep household bills affordable.");
+        } else if (wellPct !== null && wellPct >= 25) {
+          takes.push("Because " + Math.round(wellPct) + "% of residents drink from untested private wells, free county lab testing and under-sink filter vouchers matter just as much as municipal plant upgrades.");
+        } else if (c.dac) {
+          takes.push("Because county median income qualifies as a DWSRF Disadvantaged Community, upgrades here should target 50%–100% federal/state principal-forgiveness grants rather than ratepayer loans.");
+        }
+
+        const zipPill = zipCode ? '<span class="pill pill-group mono">ZIP ' + escHtml(zipCode) + '</span> ' : '';
+        zipQuote.innerHTML =
+          '<div class="zip-quote-top">'
+            + '<div>'
+              + '<div class="zip-quote-kicker">' + zipPill + '<span class="small muted">' + escHtml(stTitle) + ' &middot; FIPS ' + escHtml(c.fips) + '</span></div>'
+              + '<h2 class="zip-quote-name">' + escHtml(c.name) + '</h2>'
+              + '<div class="small muted">' + c.pop.toLocaleString() + ' residents &middot; ' + c.cws + ' active public water ' + (c.cws === 1 ? 'utility' : 'utilities') + ' (' + c.sm + ' small)</div>'
+            + '</div>'
+            + '<span class="pill ' + badgeCls + ' mono zip-verdict-pill">' + escHtml(badgeTxt) + '</span>'
+          + '</div>'
+          + '<div class="zip-vitals-grid">'
+            + '<article class="zip-vital"><div class="zip-vital-lbl">Forever Chemicals (PFAS) &amp; Lithium</div><div class="zip-vital-val mono ' + pfasCls + '">' + escHtml(pfasVal) + '</div>' + pfasMeter + '<p class="zip-vital-sub">' + escHtml(pfasNotes.join(" · ")) + '</p></article>'
+            + '<article class="zip-vital"><div class="zip-vital-lbl">Lead &amp; Service Pipes</div><div class="zip-vital-val mono ' + leadCls + '">' + escHtml(leadVal) + '</div>' + leadMeter + '<p class="zip-vital-sub">' + escHtml(leadNotes.join(" · ")) + '</p></article>'
+            + '<article class="zip-vital"><div class="zip-vital-lbl">3-Year Safety &amp; Enforcement</div><div class="zip-vital-val mono ' + vioCls + '">' + escHtml(vioVal) + '</div><p class="zip-vital-sub">' + escHtml(vioNotes.join(" · ")) + '</p></article>'
+            + '<article class="zip-vital"><div class="zip-vital-lbl">Private Wells, Use &amp; Affordability</div><div class="zip-vital-val mono ' + wellCls + '">' + escHtml(wellVal) + '</div><p class="zip-vital-sub">' + escHtml(wellNotes.join(" · ")) + '</p></article>'
+          + '</div>'
+          + '<div class="zip-takeaway"><strong>Plain-English Takeaway:</strong> ' + escHtml(takes.join(" ")) + '</div>'
+          + '<div class="zip-quote-actions no-print">'
+            + '<a class="zip-hero-btn" href="' + escHtml(countyUrl) + '">See Every Utility &amp; Live Fix Simulator &rarr;</a>'
+            + '<button type="button" class="chip" id="zip-cmp-neighbors">Compare vs. Neighbors in ' + escHtml(c.sh) + '</button>'
+            + '<a class="chip" href="' + escHtml(bpUrl) + '" style="text-decoration:none">Open ' + escHtml(c.sh) + ' 10-Yr Blueprint &rarr;</a>'
+            + '<button type="button" class="chip" id="zip-copy-link">Copy Share Link</button>'
+          + '</div>';
+        zipQuote.hidden = false;
+
+        const nbrBtn = document.getElementById("zip-cmp-neighbors");
+        if (nbrBtn) {
+          nbrBtn.addEventListener("click", () => {
+            const peers = ncsData.counties
+              .filter((x) => x.st === c.st && x.fips !== c.fips)
+              .sort((a, b) => b.pop - a.pop)
+              .slice(0, 3)
+              .map((x) => x.fips);
+            setNcsMatchup([c.fips].concat(peers));
+            showNcsTab("compare");
+            ncsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+        const shareBtn = document.getElementById("zip-copy-link");
+        if (shareBtn) {
+          shareBtn.addEventListener("click", () => {
+            const h = heroActiveZip ? ("zip=" + heroActiveZip) : ("county=" + heroActiveFips);
+            history.replaceState(null, "", "#" + h);
+            copyTextWithFeedback(shareBtn, buildShareUrl(h));
+          });
+        }
+      }
+
+      async function lookupHeroQuery(rawQuery, pushHash) {
+        const q = String(rawQuery || "").trim();
+        if (!q) return;
+        if (zipStatus) {
+          zipStatus.hidden = false;
+          zipStatus.textContent = "Looking up " + q + "…";
+        }
+        const idx = await ncsReadyPromise;
+        if (!idx) {
+          if (zipStatus) zipStatus.textContent = "County data unavailable on file:// — open via GitHub Pages or a local HTTP server.";
+          return;
+        }
+        const isZip5 = /^\d{5}$/.test(q);
+        if (isZip5) {
+          const zips = await ensureZipsIndex(ncsSection.dataset.zipsIndex || "zips_index.json");
+          const rawFips = zips && zips[q] ? zips[q].split(",").filter((f) => ncsByFips[f]) : [];
+          if (!rawFips.length) {
+            if (zipStatus) zipStatus.textContent = "ZIP " + q + " not found in Census 2020 ZCTAs (try a nearby residential ZIP or county name).";
+            zipQuote.hidden = true;
+            if (zipSwitcher) zipSwitcher.hidden = true;
+            return;
+          }
+          if (zipStatus) zipStatus.hidden = true;
+          if (pushHash) history.replaceState(null, "", "#zip=" + q);
+          if (zipSwitcher) {
+            if (rawFips.length > 1) {
+              zipSwitcher.hidden = false;
+              zipSwitcher.innerHTML = '<span class="small muted">ZIP ' + escHtml(q) + ' spans ' + rawFips.length + ' jurisdictions:</span>'
+                + rawFips.map((f, i) => '<button type="button" class="chip' + (i === 0 ? ' active' : '') + '" data-zip-pick="' + escHtml(f) + '">' + escHtml(ncsByFips[f].name) + ' (' + escHtml(ncsByFips[f].sh) + ')</button>').join("");
+              zipSwitcher.querySelectorAll("[data-zip-pick]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  zipSwitcher.querySelectorAll("[data-zip-pick]").forEach((b) => b.classList.toggle("active", b === btn));
+                  renderZipQuoteCard(ncsByFips[btn.dataset.zipPick], q);
+                });
+              });
+            } else {
+              zipSwitcher.hidden = true;
+            }
+          }
+          renderZipQuoteCard(ncsByFips[rawFips[0]], q);
+          return;
+        }
+
+        const fips = resolveCountyInput(q);
+        if (!fips || !ncsByFips[fips]) {
+          if (zipStatus) zipStatus.textContent = "No county matched '" + q + "'. Type a 5-digit ZIP (like 55101) or pick a county from the list.";
+          zipQuote.hidden = true;
+          if (zipSwitcher) zipSwitcher.hidden = true;
+          return;
+        }
+        if (zipStatus) zipStatus.hidden = true;
+        if (zipSwitcher) zipSwitcher.hidden = true;
+        if (pushHash) history.replaceState(null, "", "#county=" + fips);
+        renderZipQuoteCard(ncsByFips[fips], "");
+      }
+
+      if (zipGoBtn) zipGoBtn.addEventListener("click", () => lookupHeroQuery(zipInput.value, true));
+      zipInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          lookupHeroQuery(zipInput.value, true);
+        }
+      });
+      zipInput.addEventListener("input", () => {
+        const v = zipInput.value.trim();
+        if (/^\d{5}$/.test(v) || /\(\d{5}\)\s*$/.test(v)) lookupHeroQuery(v, true);
+      });
+      document.querySelectorAll("[data-zip-try]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          zipInput.value = btn.dataset.zipTry;
+          lookupHeroQuery(btn.dataset.zipTry, true);
+        });
+      });
+
+      function applyHeroHash() {
+        const raw = (location.hash || "").replace(/^#/, "");
+        if (raw.startsWith("zip=")) {
+          const z = raw.slice(4).trim();
+          if (/^\d{5}$/.test(z)) {
+            zipInput.value = z;
+            lookupHeroQuery(z, false);
+          }
+        } else if (raw.startsWith("county=")) {
+          const f = raw.slice(7).trim();
+          if (/^\d{5}$/.test(f)) {
+            zipInput.value = f;
+            lookupHeroQuery(f, false);
+          }
+        }
+      }
+      applyHeroHash();
+      window.addEventListener("hashchange", applyHeroHash);
+    }
   }
 
   // All-County & Active Utility Explorer (#view-counties)
