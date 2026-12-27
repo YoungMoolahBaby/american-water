@@ -449,9 +449,7 @@ impl BackboneDesign {
     pub fn to_vec(self, coalition: Coalition) -> Vec<f64> {
         let n_seg = coalition.segment_count();
         let mut v = Vec::with_capacity(Self::n_params_for(coalition));
-        for i in 0..n_seg {
-            v.push(self.diameters_in[i]);
-        }
+        v.extend_from_slice(&self.diameters_in[..n_seg]);
         v.push(self.main_booster_head_ft);
         if coalition.uses_south_booster() {
             v.push(self.south_booster_head_ft);
