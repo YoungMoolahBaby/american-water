@@ -91,8 +91,13 @@ mod tests {
             let rep = &summary.certified_ref.report;
             assert!(rep.passed(), "{}", rep);
             // Verify every active trunk uses a real commercial AWWA C151/C200 diameter.
-            for seg in 0..coalition.segment_count() {
-                let d = rep.design.diameters_in[seg];
+            for (seg, &d) in rep
+                .design
+                .diameters_in
+                .iter()
+                .enumerate()
+                .take(coalition.segment_count())
+            {
                 assert!(
                     AWWA_TRUNK_DIAMETERS_IN
                         .iter()

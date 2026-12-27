@@ -99,8 +99,14 @@ mod tests {
         )
         .expect("Phase I + Lino Lakes should certify");
         assert!(lino.report.passed(), "{}", lino.report);
-        for seg in 0..NeCorridor::PhaseOnePlusLinoLakes.seg_count() {
-            let d = lino.report.design.diameters_in[seg];
+        for (seg, &d) in lino
+            .report
+            .design
+            .diameters_in
+            .iter()
+            .enumerate()
+            .take(NeCorridor::PhaseOnePlusLinoLakes.seg_count())
+        {
             assert!(
                 AWWA_PIPE_IN.iter().any(|&std_d| (std_d - d).abs() < 1e-6),
                 "Segment {seg} diameter {d} is not commercial AWWA"
