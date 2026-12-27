@@ -763,10 +763,6 @@ mod tests {
             .join("../../states/florida/data/models/fl_atlantic_coastal_ro.toml");
         let shipped =
             std::fs::read_to_string(&path).expect("shipped fl_atlantic_coastal_ro.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "fl_atlantic_coastal_ro.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "fl_atlantic_coastal_ro.toml");
     }
 }

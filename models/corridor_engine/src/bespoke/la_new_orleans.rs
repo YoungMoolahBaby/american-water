@@ -716,7 +716,7 @@ mod tests {
         if toml_path.exists() {
             let shipped = std::fs::read_to_string(&toml_path).unwrap().replace("\r\n", "\n");
             let fresh = render_la_new_orleans_toml().unwrap().replace("\r\n", "\n");
-            assert_eq!(shipped, fresh, "la_new_orleans.toml out of sync — re-run --write-toml");
+            crate::assert_toml_matches_live(&shipped, &fresh, "la_new_orleans.toml");
         }
     }
 }

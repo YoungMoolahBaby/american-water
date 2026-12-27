@@ -738,10 +738,6 @@ mod tests {
             .join("../../states/rhode_island/data/models/ri_island_northern.toml");
         let shipped =
             std::fs::read_to_string(&path).expect("shipped ri_island_northern.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "ri_island_northern.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "ri_island_northern.toml");
     }
 }

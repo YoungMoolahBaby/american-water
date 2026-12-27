@@ -772,10 +772,6 @@ mod tests {
         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../states/new_jersey/data/models/nj_trenton_mercer.toml");
         let shipped = std::fs::read_to_string(&path).expect("shipped nj_trenton_mercer.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "nj_trenton_mercer.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "nj_trenton_mercer.toml");
     }
 }

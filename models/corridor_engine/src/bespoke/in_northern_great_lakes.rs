@@ -721,10 +721,6 @@ mod tests {
             .join("../../states/indiana/data/models/in_northern_great_lakes.toml");
         let shipped =
             std::fs::read_to_string(&path).expect("shipped in_northern_great_lakes.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "in_northern_great_lakes.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "in_northern_great_lakes.toml");
     }
 }

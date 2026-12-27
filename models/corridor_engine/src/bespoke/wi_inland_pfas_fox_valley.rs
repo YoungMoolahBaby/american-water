@@ -726,10 +726,6 @@ mod tests {
             .join("../../states/wisconsin/data/models/wi_inland_pfas_fox_valley.toml");
         let shipped = std::fs::read_to_string(&path)
             .expect("shipped wi_inland_pfas_fox_valley.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "wi_inland_pfas_fox_valley.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "wi_inland_pfas_fox_valley.toml");
     }
 }

@@ -742,10 +742,6 @@ mod tests {
         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../states/colorado/data/models/co_wise_front_range.toml");
         let shipped = std::fs::read_to_string(&path).expect("shipped co_wise_front_range.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "co_wise_front_range.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "co_wise_front_range.toml");
     }
 }

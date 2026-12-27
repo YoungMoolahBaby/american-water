@@ -749,10 +749,6 @@ mod tests {
             .join("../../states/colorado/data/models/co_north_front_pikes_peak.toml");
         let shipped =
             std::fs::read_to_string(&path).expect("shipped co_north_front_pikes_peak.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "co_north_front_pikes_peak.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "co_north_front_pikes_peak.toml");
     }
 }

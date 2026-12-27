@@ -748,10 +748,6 @@ mod tests {
             .join("../../states/florida/data/models/fl_tampa_central_cfwi.toml");
         let shipped =
             std::fs::read_to_string(&path).expect("shipped fl_tampa_central_cfwi.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "fl_tampa_central_cfwi.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "fl_tampa_central_cfwi.toml");
     }
 }

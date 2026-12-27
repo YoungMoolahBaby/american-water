@@ -765,10 +765,6 @@ mod tests {
             .join("../../states/pennsylvania/data/models/pa_se_delaware_pfas.toml");
         let shipped =
             std::fs::read_to_string(&path).expect("shipped pa_se_delaware_pfas.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "pa_se_delaware_pfas.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "pa_se_delaware_pfas.toml");
     }
 }

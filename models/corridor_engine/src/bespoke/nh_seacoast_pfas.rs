@@ -744,10 +744,6 @@ mod tests {
             .join("../../states/new_hampshire/data/models/nh_seacoast_pfas.toml");
         let shipped =
             std::fs::read_to_string(&path).expect("shipped nh_seacoast_pfas.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "nh_seacoast_pfas.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "nh_seacoast_pfas.toml");
     }
 }

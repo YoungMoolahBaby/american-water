@@ -722,10 +722,6 @@ mod tests {
             .join("../../states/wyoming/data/models/wy_central_basin_jpa.toml");
         let shipped =
             std::fs::read_to_string(&path).expect("shipped wy_central_basin_jpa.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "wy_central_basin_jpa.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "wy_central_basin_jpa.toml");
     }
 }

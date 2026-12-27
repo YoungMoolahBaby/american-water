@@ -760,10 +760,6 @@ mod tests {
         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../states/alaska/data/models/ak_fairbanks_pfas.toml");
         let shipped = std::fs::read_to_string(&path).expect("shipped ak_fairbanks_pfas.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "ak_fairbanks_pfas.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "ak_fairbanks_pfas.toml");
     }
 }

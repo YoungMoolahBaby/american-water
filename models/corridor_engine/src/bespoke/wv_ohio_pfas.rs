@@ -665,7 +665,7 @@ mod tests {
         if toml_path.exists() {
             let shipped = std::fs::read_to_string(&toml_path).unwrap().replace("\r\n", "\n");
             let fresh = render_wv_ohio_pfas_toml().unwrap().replace("\r\n", "\n");
-            assert_eq!(shipped, fresh, "wv_ohio_pfas.toml out of sync — re-run --write-toml");
+            crate::assert_toml_matches_live(&shipped, &fresh, "wv_ohio_pfas.toml");
         }
     }
 }

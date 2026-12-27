@@ -746,10 +746,6 @@ mod tests {
         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../states/wyoming/data/models/wy_cheyenne_i80.toml");
         let shipped = std::fs::read_to_string(&path).expect("shipped wy_cheyenne_i80.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "wy_cheyenne_i80.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "wy_cheyenne_i80.toml");
     }
 }

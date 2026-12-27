@@ -735,10 +735,6 @@ mod tests {
         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../states/rhode_island/data/models/ri_scituate_lslr.toml");
         let shipped = std::fs::read_to_string(&path).expect("shipped ri_scituate_lslr.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "ri_scituate_lslr.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "ri_scituate_lslr.toml");
     }
 }

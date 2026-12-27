@@ -751,10 +751,6 @@ mod tests {
             .join("../../states/ohio/data/models/oh_lake_erie_corridor.toml");
         let shipped =
             std::fs::read_to_string(&path).expect("shipped oh_lake_erie_corridor.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "oh_lake_erie_corridor.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "oh_lake_erie_corridor.toml");
     }
 }

@@ -755,10 +755,6 @@ mod tests {
             .join("../../states/wisconsin/data/models/wi_milwaukee_great_lakes.toml");
         let shipped =
             std::fs::read_to_string(&path).expect("shipped wi_milwaukee_great_lakes.toml");
-        assert_eq!(
-            shipped.replace("\r\n", "\n"),
-            expected.replace("\r\n", "\n"),
-            "wi_milwaukee_great_lakes.toml drifted from live CortenForge run"
-        );
+        crate::assert_toml_matches_live(&shipped, &expected, "wi_milwaukee_great_lakes.toml");
     }
 }
